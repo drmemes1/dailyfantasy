@@ -3,7 +3,7 @@ subprocess.check_call([sys.executable, "tools/build_content.py"])   # validates 
 D = json.load(open("narration.json"))
 shutil.rmtree("public/audio", ignore_errors=True)   # no stale recordings from earlier builds
 os.makedirs("public/audio", exist_ok=True)
-for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json"):
+for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json", "family.js", "together.js"):
     shutil.copy(f, "public/" + f)
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
@@ -30,22 +30,43 @@ try:
 except Exception as e:
     lameenc = None
     print("no mp3 encoder:", e)
-n = 0
-for k, text in D["lines"].items():
+import base64, hashlib
+CACHE = "_audio_cache"   # recordings already made, by their words, so a rebuild only records what changed
+os.makedirs(CACHE, exist_ok=True)
+
+
+def record(text, rate=64):
+    """Juniper saying the text, as mp3 bytes (or wav without the encoder)."""
+    key = os.path.join(CACHE, hashlib.sha1(f"{text}|{rate}|1.12|{bool(lameenc)}".encode()).hexdigest())
+    if os.path.exists(key):
+        return open(key, "rb").read()
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
         if cfg is not None:
             voice.synthesize_wav(text, w, syn_config=cfg)
         else:
             voice.synthesize_wav(text, w)
-    raw = buf.getvalue()
+    data = buf.getvalue()
     if lameenc:
-        with wave.open(io.BytesIO(raw)) as r:
-            pcm = r.readframes(r.getnframes()); rate = r.getframerate()
-        enc = lameenc.Encoder(); enc.set_bit_rate(64); enc.set_in_sample_rate(rate); enc.set_channels(1); enc.set_quality(2)
-        open(f"public/audio/{k}.mp3", "wb").write(enc.encode(pcm) + enc.flush())
-    else:
-        open(f"public/audio/{k}.wav", "wb").write(raw)
+        with wave.open(io.BytesIO(data)) as r:
+            pcm = r.readframes(r.getnframes()); sr = r.getframerate()
+        enc = lameenc.Encoder(); enc.set_bit_rate(rate); enc.set_in_sample_rate(sr); enc.set_channels(1); enc.set_quality(2)
+        data = enc.encode(pcm) + enc.flush()
+    open(key, "wb").write(data)
+    return data
+
+
+ext = "mp3" if lameenc else "wav"
+n = 0
+for k, text in D["lines"].items():
+    open(f"public/audio/{k}.{ext}", "wb").write(record(text))
     n += 1
-json.dump({"ext": "mp3" if lameenc else "wav"}, open("public/audio/format.json", "w"))
+json.dump({"ext": ext}, open("public/audio/format.json", "w"))
 print("built", n, "clips")
+
+# The names pack: every name on Juniper's list in one file. A family that turns it on downloads the whole list,
+# so the name they typed is looked up on their own device and never sent anywhere.
+os.makedirs("public/names", exist_ok=True)
+pack = {k: base64.b64encode(record(name + "!", 32)).decode() for k, name in D.get("names", {}).items()}
+json.dump({"schema": 1, "ext": ext, "names": pack}, open("public/names/pack.json", "w"), separators=(",", ":"))
+print("names pack:", len(pack), "names,", os.path.getsize("public/names/pack.json") // 1024, "KB")

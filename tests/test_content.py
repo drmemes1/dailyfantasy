@@ -99,3 +99,71 @@ class Bundle(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def tmp(text, suffix):
+    f = tempfile.NamedTemporaryFile('w', suffix=suffix, delete=False, encoding='utf-8'); f.write(text); f.close()
+    return f.name
+
+
+def games(obj):
+    import json
+    return bc.compile_all([(tmp(json.dumps(obj), '.json'), bc.read_games)])
+
+
+GAME = {'id': 'g-x', 'kind': 'would_you_rather', 'title': 'Would you rather', 'intro': 'Choose!',
+        'prompts': [{'id': 'a', 'text': 'Would you rather fly or swim?'}]}
+
+
+class Family(unittest.TestCase):
+    def test_five_family_games_each_with_prompts_and_recordings(self):
+        items, narration, _ = bc.compile_all()
+        g = [i for i in items if i['type'] == 'game']
+        self.assertEqual(sorted(i['data']['kind'] for i in g), sorted(bc.GAME_KINDS))
+        for i in g:
+            self.assertTrue(narration.get(i['voice']['intro']))
+            for p in i['data']['prompts']:
+                self.assertTrue(narration.get(p['voice']), p['id'])
+                if i['data']['kind'] == 'story_chain':
+                    self.assertTrue(narration.get(p['endVoice']), p['id'])
+
+    def test_lines_the_family_layer_needs_are_recorded(self):
+        _, narration, _ = bc.compile_all()
+        for clip in ['crew_intro', 'hello1', 'hello2', 'hello3', 'hello_driver', 'hello_all', 'to_you1', 'to_you2', 'to_you3', 'to_kids',
+                     'to_grownups', 'to_car', 'first_person', 'next_person', 'your_turn', 'quiet_on', 'quiet_off', 'ask_ask', 'ask_anyone',
+                     'story_next', 'memory_next', 'wyr_next', 'moment_saved', 'game_end'] + [f'praise{i}' for i in range(1, 7)]:
+            self.assertTrue(narration.get(clip), clip)
+        self.assertGreaterEqual(sum(1 for k in narration if k.startswith('amb_')), 20)
+
+    def test_good_game_passes(self):
+        self.assertEqual(games({'games': [GAME]})[2], [])
+
+    def test_unknown_game_kind_fails(self):
+        self.assertTrue(any('kind' in p for p in games({'games': [dict(GAME, kind='race')]})[2]))
+
+    def test_game_without_prompts_fails(self):
+        self.assertTrue(any('prompt' in p for p in games({'games': [dict(GAME, prompts=[])]})[2]))
+
+    def test_game_prompt_with_bad_age_or_link_fails(self):
+        bad = dict(GAME, prompts=[{'id': 'a', 'text': 'Visit www.example.com', 'ages': ['teen']}])
+        problems = games({'games': [bad]})[2]
+        self.assertTrue(any('age band' in p for p in problems))
+        self.assertTrue(any('contact' in p for p in problems))
+
+    def test_story_needs_an_ending(self):
+        story = dict(GAME, kind='story_chain', prompts=[{'id': 'a', 'text': 'Once upon a time.'}])
+        self.assertTrue(any('ending' in p for p in games({'games': [story]})[2]))
+
+    def test_callsigns_become_recorded_items(self):
+        items, narration, problems = bc.compile_all([(tmp('Captain Comet\nStar Scout\n', '.txt'), bc.read_callsigns)])
+        self.assertEqual(problems, [])
+        self.assertEqual([i['id'] for i in items], ['cs-captain-comet', 'cs-star-scout'])
+        self.assertEqual(narration['cs-captain-comet'], 'Captain Comet!')
+
+    def test_names_list_is_clean_and_keys_ignore_accents(self):
+        names, problems = bc.read_names()
+        self.assertEqual(problems, [])
+        self.assertGreaterEqual(len(names), 400)
+        self.assertEqual(bc.name_key('Zoë'), 'zoe')
+        _, problems = bc.read_names(tmp('Mia\nmia\nR2D2\nhttp://x\n', '.txt'))
+        self.assertEqual(len(problems), 3)

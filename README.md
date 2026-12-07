@@ -60,4 +60,4 @@ Map labels use the game's own Nunito font, turned into map glyph files by `tools
 - The Nunito font is stored in `vendor/fonts/` (SIL Open Font License), so no font is fetched from another site.
 
 ## Tests and flags
-Run `./test.sh` for the content and game tests. Features that are built but not live are switched off in `flags.json`; add `?flags=name` to the address to try one.
+Run `./test.sh` for the content and game tests. Features that are built but not live are switched off in `flags.json`; add `?flags=name` to the address to try one. Family play (roll call, turn-taking, energy, family games, names pack) is described in [docs/FAMILY.md](docs/FAMILY.md).

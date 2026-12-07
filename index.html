@@ -29,6 +29,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 #setup{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
 #setup h1{font-size:56px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:14px}
 #setup p{max-width:44ch;margin:0 0 24px;color:var(--mute);font-weight:700}
+#setup{justify-content:flex-start}#setup>:first-child{margin-top:auto}#setup>:last-child{margin-bottom:auto}
+#crew,#moments{width:min(760px,100%);margin:0 0 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#crew h2,#moments h2{margin:0;font-size:28px;font-weight:800}#setup p.small{font-size:15px;margin:0}
+#crewlist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#crewlist .empty{color:var(--mute);font-weight:700}
+.rider{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:22px;border:2px solid #fff;background:#fff;text-align:left;font:inherit}
+.rider .av{font-size:30px;width:46px;height:46px;border-radius:50%;background:var(--accentPale);display:grid;place-items:center}.rider b{display:block;font-size:19px}.rider small{color:var(--mute);font-weight:700}
+button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border-radius:18px;border:2px solid var(--line);background:#fff}
+#crewform{flex-direction:column;gap:12px;width:100%;padding:18px;border-radius:24px;background:#fff;text-align:left}
+.cf{display:flex;flex-direction:column;gap:6px;font-weight:800}.cf>span{font-size:15px;color:var(--mute)}.cf input,.cf select{font:inherit;font-size:20px;padding:10px 12px;border-radius:14px;border:2px solid var(--line)}
+.cf.tick{flex-direction:row;align-items:center;gap:10px}.cf.tick input{width:24px;height:24px}.cf.tick span{color:var(--ink);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:inherit;font-weight:800;font-size:17px;padding:8px 16px;border-radius:16px;border:2px solid var(--line);background:#fff}
+.chips.av button{font-size:26px;padding:4px 10px}.chips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accentPale)}
+.cfbtns{display:flex;gap:10px;flex-wrap:wrap}.cfbtns .go{font-size:18px;padding:10px 26px;height:auto}
+#energyopt{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:22px}
+#momentlist{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.moment{width:220px;padding:14px 16px;border-radius:20px;background:#fff;border:2px solid #fff;text-align:left;display:flex;flex-direction:column;gap:6px}
+.moment small{color:var(--mute);font-weight:800}.moment b{font-size:16px}.moment span{font-size:14px;color:var(--mute);font-weight:700}
+#famrow h3{margin:4px 0 8px;font-size:22px}#famgames{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+#famgames button,#famquiet{font:inherit;font-weight:800;font-size:18px;padding:12px 18px;border-radius:18px;border:2px solid var(--line);background:#fff;min-height:56px}
+#famquiet[aria-pressed="true"]{border-color:var(--accent);background:var(--accentPale)}
+#layerlog{position:absolute;left:12px;top:90px;display:none;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.88);font:12px/1.5 ui-monospace,monospace;max-width:360px;pointer-events:none}
+#layerlog span{color:var(--mute)}
 .pick{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .pick button{font-size:26px;font-weight:800;padding:22px 30px;border-radius:26px;border:3px solid #fff;background:#fff;min-width:230px}
 .pick button:hover,.pick button:focus-visible{border-color:var(--accent);outline:0}
@@ -252,6 +274,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="setup">
   <h1><svg width="50" height="50"><use href="#spark"/></svg>Groo</h1>
   <p>Pick who is playing while you are parked. After that nobody needs to touch the screen: Juniper asks out loud, and you answer out loud.</p>
+  <div id="crew" style="display:none">
+    <h2>Who's riding?</h2>
+    <div id="crewlist"></div>
+    <button id="crewadd" class="soft">Add a rider</button>
+    <div id="crewform" style="display:none">
+      <label class="cf"><span>First name or nickname</span><input id="cfname" maxlength="20" autocomplete="off" spellcheck="false"></label>
+      <div class="cf"><span>Age</span><div class="chips" id="cfbands"></div></div>
+      <div class="cf"><span>Avatar</span><div class="chips av" id="cfavatars"></div></div>
+      <label class="cf"><span>Callsign Juniper says</span><select id="cfcall"></select></label>
+      <label class="cf"><span>Favourite ride</span><select id="cfride"></select></label>
+      <label class="cf tick"><input type="checkbox" id="cfdriver"><span>This is the driver. Juniper never asks the driver anything.</span></label>
+      <label class="cf tick" id="cfjoinsrow"><input type="checkbox" id="cfjoins"><span>The driver plays along, out loud only.</span></label>
+      <div class="cfbtns"><button id="cfsave" class="go">Save</button><button id="cfremove" class="soft">Remove</button><button id="cfcancel" class="soft">Cancel</button></div>
+    </div>
+    <p class="small">Names stay in this browser and are never sent anywhere. Juniper calls each person by their callsign.</p>
+    <label class="opt" id="namesopt" style="display:none"><input type="checkbox" id="nameson"><span><b>Juniper says first names.</b> Downloads Juniper's list of about 500 recorded first names in one go, so the name you typed is looked up on this device and never sent. Names not on the list use the callsign.</span></label>
+  </div>
+  <div class="opt" id="energyopt" style="display:none"><span><b>How chatty is Juniper?</b> Calm talks least, Non-stop most.</span><div class="chips"><button data-e="calm">Calm</button><button data-e="lively">Lively</button><button data-e="nonstop">Non-stop</button></div></div>
   <div class="pick">
     <button data-m="e">Little explorers<small>Ages 4 to 6</small></button>
     <button data-m="m">Whole family<small>A mix of both</small></button>
@@ -263,6 +303,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="journal"></div>
   <label class="opt" id="styleopt"><span><b>Map detail.</b> Automatic uses the simpler map if this screen draws it slowly.</span><select id="mapstyle"><option value="auto">Automatic</option><option value="full">Full</option><option value="simple">Simple</option></select></label>
   <p id="sofar" style="margin-top:20px"></p>
+  <div id="moments" style="display:none"><h2>Family moments</h2><div id="momentlist"></div><p class="small">Only the date, the question and who played are kept, on this device. Nothing anyone said is recorded. <button id="momentclear" class="soft">Clear</button></p></div>
 </div>
 
 <div id="garage">
@@ -312,6 +353,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="pill" id="explorebtn"><svg class="ico"><use href="#i-look"/></svg>Explore the map</button>
   <div id="exploreui"><button class="pill" id="backcar"><svg class="ico"><use href="#i-road"/></svg>Back to the car</button><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button></div>
   <div class="pill" id="explorehint">Drag and zoom to find places. Tap an icon to learn about it.</div>
+  <div id="layerlog"></div>
   <button class="pill" id="askbtn"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
   <div id="card">
     <div class="av"><svg><use href="#fox"/></svg></div>
@@ -333,10 +375,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="head"><h2><svg><use href="#fox"/></svg>Ask Groo anything</h2><button id="askclose" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
     <div id="askgrid"></div>
     <div id="askans"></div>
+    <div id="famrow" style="display:none"><h3>Family time</h3><div id="famgames"></div><button id="famquiet" aria-pressed="false"><span>Quiet time</span></button></div>
     <div class="note">Tap only while parked. These buttons go away when the car moves.</div>
   </div>
 </div>
 <script src="content.js"></script>
+<script src="family.js"></script>
 <script src="tiles.js"></script>
 <script src="map.js"></script>
 <script src="cars.js"></script>
@@ -430,8 +474,9 @@ function listen(max){
   },100)});
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
-function pick(place){
-  const tier=mode==='m'?(flip++%2?'b':'e'):mode;
+function pick(place,want){
+  let tier=want||(mode==='m'?(flip++%2?'b':'e'):mode);
+  if(!D.questions.some(q=>q.tier===tier))tier='b';   // no grown-up questions yet: grown-ups get the big ones
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
   if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
@@ -452,13 +497,16 @@ async function treasure(){
   busy=true;round=true;draw();setParked();
   let place=null,d=null;
   if(mapOn&&pos&&T()-lastFixT<15000){try{d=await Promise.race([Tiles.describe(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
-  const q=pick(place);
+  const who=Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
+  const q=pick(place,who&&who.tier);
   // the real name of where the treasure is, or a plain description; the storybook nickname is an optional small line
   const where=(d&&d.name)||(place&&PLAIN[place])||(d&&d.town&&'Near '+d.town)||'Treasure ahead';
   card('ask',{where,q:q.q,st:'Listen…'});$('#where2').textContent=place&&nickOn?placeName(place):'';
   $('#card').classList.add('on');$('#game').classList.add('asking');
   say('Treasure time');
-  await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));await clip(q.vq);
+  await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));
+  if(who){await Together.announce(who);card('ask',{st:who.label})}
+  await clip(q.vq);
   card('ask',{st:micAn&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
   const heard=await listen(11000);
   card('ask',{st:heard?'I heard you!':'Let\'s find out!'});
@@ -480,6 +528,7 @@ async function treasure(){
   await wait(2500);$('#card').classList.remove('on');$('#game').classList.remove('asking');say('Watching for treasure');
   lastPlace=place;spot=null;WorldMap.setTreasure(null);
   prevAt=dist;nextAt=dist+SPACING;lastT=T();busy=false;round=false;draw();setParked();
+  Together.fired('encounter','treasure'+(who?' · '+who.label:''));
 }
 
 // ---------- Ask Groo: fixed answers, tapped only while the car is parked ----------
@@ -599,7 +648,7 @@ function checkSpies(){
   WorldMap.setSpots(spies);
 }
 async function spyMoment(kind){
-  busy=true;lastSpyT=T();
+  busy=true;lastSpyT=T();Together.spotted();
   const n=(spyTurn[kind]=(spyTurn[kind]||0)%3+1);
   say('Spotted '+(here.kind===kind&&here.name?here.name:KINDS[kind])+'!');
   await sparkle();await clip('spy_'+kind+n);
@@ -644,7 +693,7 @@ function checkPois(){
   if(discQueue.length&&!busy&&!askOpen&&!poiOpen&&T()-lastSpyT>15000&&T()-lastT>8000)discover(discQueue.shift());
 }
 async function discover(p){
-  busy=true;lastSpyT=T();
+  busy=true;lastSpyT=T();Together.spotted();
   say('Discovered '+plabel(p)+'!');
   await sparkle();await clip('poi_'+p.type+'_spot');
   spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
@@ -742,8 +791,9 @@ function tick(){
   }
   setParked();
   checkSpies();checkPois();
-  if(!busy&&!askOpen&&!exploring&&!poiOpen&&now-lastT>60000&&(due||now-lastT>180000))treasure();
-  else{draw();seekSpies();seekPois();seekHere()}
+  const free=!busy&&!askOpen&&!exploring&&!poiOpen;
+  if(free&&Together.encounterOk(now,due,now-lastT>60000&&(due||now-lastT>180000)))treasure();
+  else{if(free)Together.tick(now);draw();seekSpies();seekPois();seekHere()}
 }
 async function start(){
   mapOn=$('#mapon').checked;try{localStorage.setItem('tr_map',mapOn?'on':'off')}catch(e){}
@@ -754,6 +804,7 @@ async function start(){
   draw();paintMapCar();
   try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
   await loadContent();
+  await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}
   buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}
@@ -767,7 +818,7 @@ async function start(){
     micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(hp).connect(lp).connect(micAn)}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
-  say('Saying hello');await chime();await clip('intro');say('Watching for treasure');
+  say('Saying hello');await chime();await clip('intro');await Together.rollCall();say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
   lastT=T()-20000;busy=false;
 }
@@ -775,5 +826,6 @@ async function start(){
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#setup').style.display='none';Garage.show()});
 $('#startTrip').onclick=start;
 </script>
+<script src="together.js"></script>
 </body>
 </html>

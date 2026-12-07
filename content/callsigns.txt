@@ -1,0 +1,26 @@
+# Callsigns a rider can pick at roll call. Juniper says the callsign out loud, so a child's name never needs to be recorded or sent anywhere.
+# One per line. Keep them kind and fun, and never about being fast. The id is made from the words (Captain Comet becomes cs-captain-comet).
+Captain Comet
+Star Scout
+Trail Blazer
+River Otter
+Moonbeam
+Navigator
+Firefly
+Pathfinder
+Bear Cub
+Little Fox
+Owl Eyes
+Wave Rider
+Map Maker
+Sunflower
+Dragonfly
+Pebble
+Maple
+Rocket
+Thunder
+Captain Kindness
+Sky Pilot
+Dino Hunter
+Star Gazer
+Busy Bee

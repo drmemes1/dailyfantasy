@@ -1,0 +1,80 @@
+{
+  "about": "Family games. Each game has a kind (how turns work, see docs/FAMILY.md), a title, an intro Juniper says, and prompts. Prompts can carry ages (4-6, 7-10, grown-up or all): Juniper picks one that suits the youngest person playing. Nothing anyone says is recorded or kept; share a moment saves only the date, the question and who played, on this device.",
+  "games": [
+    {
+      "id": "g-ask",
+      "kind": "ask_each",
+      "title": "Ask each other",
+      "intro": "Let's play ask each other! I will give somebody a question to ask somebody else.",
+      "listen": 15000,
+      "prompts": [
+        {"id": "pet", "text": "If you could have any animal as a pet, what would it be?"},
+        {"id": "food", "text": "What food could you eat every single day?"},
+        {"id": "power", "text": "If you had a superpower, what would it be?"},
+        {"id": "laugh", "text": "What is the funniest thing that ever happened to you?"},
+        {"id": "place", "text": "Where in the whole world would you like to visit?"},
+        {"id": "song", "text": "What song makes you want to dance?"},
+        {"id": "kid", "text": "What was your favourite game when you were little?", "ages": ["grown-up"]},
+        {"id": "invent", "text": "If you could invent anything, what would you invent?", "ages": ["7-10", "grown-up"]}
+      ]
+    },
+    {
+      "id": "g-moment",
+      "kind": "share_moment",
+      "title": "Share a moment",
+      "intro": "Time to share a moment! I will ask everybody the same question.",
+      "listen": 15000,
+      "reward": "moment",
+      "prompts": [
+        {"id": "best", "text": "What was the best part of today so far?"},
+        {"id": "smile", "text": "What made you smile today?"},
+        {"id": "thanks", "text": "Who is somebody you are thankful for, and why?"},
+        {"id": "proud", "text": "What is something you did that you are proud of?"},
+        {"id": "kind", "text": "What is something kind somebody did for you?"}
+      ]
+    },
+    {
+      "id": "g-story",
+      "kind": "story_chain",
+      "title": "Story chain",
+      "intro": "Let's build a story together! I will start, and then each of you adds the next part.",
+      "listen": 15000,
+      "prompts": [
+        {"id": "turtle", "text": "Once upon a time, a little turtle found a shiny map under a rock. The map had a big red X on it.", "ending": "And that is how the little turtle found the best treasure of all: good friends. The end!"},
+        {"id": "dragon", "text": "Once upon a time, there was a very small dragon who was scared of the dark.", "ending": "And from that day on, the little dragon was never scared of the dark again. The end!"},
+        {"id": "robot", "text": "One morning, a friendly robot woke up and found that it could fly.", "ending": "And the robot flew home, happy and tired, just in time for dinner. The end!"},
+        {"id": "boat", "text": "A family of ducks built a boat out of an old shoe and sailed down the river.", "ending": "And the duck family sailed home together, singing all the way. The end!"}
+      ]
+    },
+    {
+      "id": "g-wyr",
+      "kind": "would_you_rather",
+      "title": "Would you rather",
+      "intro": "Would you rather time! Everybody gets to choose.",
+      "listen": 9000,
+      "prompts": [
+        {"id": "fly", "text": "Would you rather fly like a bird, or swim like a dolphin?"},
+        {"id": "giant", "text": "Would you rather be as tall as a giraffe, or as small as a mouse?"},
+        {"id": "talk", "text": "Would you rather talk to animals, or talk to trees?"},
+        {"id": "snow", "text": "Would you rather live where it always snows, or where it is always summer?"},
+        {"id": "dino", "text": "Would you rather ride a dinosaur, or ride a dragon?"},
+        {"id": "space", "text": "Would you rather visit the moon, or the bottom of the ocean?"},
+        {"id": "past", "text": "Would you rather travel to the past, or to the future?", "ages": ["7-10", "grown-up"]},
+        {"id": "know", "text": "Would you rather know every language, or play every instrument?", "ages": ["7-10", "grown-up"]}
+      ]
+    },
+    {
+      "id": "g-memory",
+      "kind": "memory_chain",
+      "title": "Memory chain",
+      "intro": "Let's play the memory game! I will start a list. Each person says the whole list, and adds one new thing.",
+      "listen": 15000,
+      "prompts": [
+        {"id": "picnic", "text": "I packed a picnic basket, and in it I put a banana!"},
+        {"id": "zoo", "text": "I went to the zoo, and I saw a lion!"},
+        {"id": "space", "text": "I flew to space, and I took my teddy bear!"},
+        {"id": "beach", "text": "I went to the beach, and I found a seashell!"}
+      ]
+    }
+  ]
+}

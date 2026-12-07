@@ -1,0 +1,189 @@
+# Juniper's family lines: roll call, whose turn it is, quiet time, family games and the little things she says while you drive.
+# Same format as juniper.txt: an id (names the recording; never change it once published) and say.
+# A rider's callsign or first name is played just before lines that start with a lower-case word, like "welcome aboard!".
+
+# ---- roll call (while parked, at the start of the trip)
+id: crew_intro
+say: Let's see who is riding with us today!
+
+id: hello1
+say: welcome aboard!
+
+id: hello2
+say: great to have you with us!
+
+id: hello3
+say: hello, explorer!
+
+id: hello_driver
+say: you are our driver today. Eyes on the road. I will keep the crew busy!
+
+id: hello_all
+say: What a crew! Let's go exploring.
+
+# ---- whose turn it is
+id: to_you1
+say: this one is for you!
+
+id: to_you2
+say: your turn!
+
+id: to_you3
+say: here is one just for you.
+
+id: to_kids
+say: Kids, this one is for you!
+
+id: to_grownups
+say: Grown-ups, your turn! Kids, no helping. Well, maybe a little.
+
+id: to_car
+say: Everybody together! Say it out loud!
+
+id: first_person
+say: Who wants to go first?
+
+id: next_person
+say: Now somebody else!
+
+id: your_turn
+say: your turn!
+
+# ---- praise (never about speed)
+id: praise1
+say: What a great answer!
+
+id: praise2
+say: I love that!
+
+id: praise3
+say: Wonderful thinking!
+
+id: praise4
+say: That made me smile.
+
+id: praise5
+say: Thank you for sharing that.
+
+id: praise6
+say: Ooh, I like it!
+
+# ---- quiet time
+id: quiet_on
+say: Quiet time. I will be right here when you want me.
+
+id: quiet_off
+say: I'm back! Let's keep exploring.
+
+# ---- family games
+id: ask_ask
+say: please ask
+
+id: ask_anyone
+say: please ask somebody in the car.
+
+id: story_next
+say: what happens next?
+
+id: memory_next
+say: your turn! Say everything so far, and add one more thing.
+
+id: wyr_next
+say: which would you choose?
+
+id: moment_saved
+say: I saved that as a family moment card. You can look at it when we are parked.
+
+id: game_end
+say: That was so much fun. Let's play again soon!
+
+# ---- little things Juniper says while you drive. They never need an answer.
+id: amb_clouds
+say: I wonder what the clouds are dreaming about today.
+
+id: amb_flamingo
+say: Here is a fun fact. A group of flamingos is called a flamboyance.
+
+id: amb_octopus
+say: Fun fact! An octopus has three hearts.
+
+id: amb_honey
+say: Did you know? Honey can stay good to eat for thousands of years.
+
+id: amb_wheels
+say: Our wheels are going round and round, all the way to adventure.
+
+id: amb_trees
+say: Every tree we pass is making fresh air for us to breathe. Thank you, trees!
+
+id: amb_sloth
+say: Fun fact! A sloth can hold its breath longer than a dolphin.
+
+id: amb_moon
+say: The moon is always up there, even in the daytime sometimes. Keep an eye out.
+
+id: amb_cows
+say: Cows have best friends, and they feel calmer when they are together.
+
+id: amb_hum
+say: I love a nice calm drive. Hmm hmm hmm.
+
+id: amb_stars
+say: There are more stars in the sky than grains of sand on every beach. Wow.
+
+id: amb_bees
+say: Bees do a little wiggle dance to tell their friends where the flowers are.
+
+id: amb_rainbow
+say: A rainbow is sunlight playing with raindrops. Maybe we will see one today.
+
+id: amb_otters
+say: Sea otters hold hands when they sleep, so they don't drift apart.
+
+id: amb_crew
+say: This is a really good crew. I can tell.
+
+id: amb_snail
+say: A snail can sleep for three whole years. That is a long nap!
+
+id: amb_heart
+say: Your heart is about the size of your fist, and it works all day and all night.
+
+id: amb_roads
+say: Every road goes somewhere. I love finding out where.
+
+id: amb_owl
+say: Owls can turn their heads almost all the way around.
+
+id: amb_penguin
+say: Penguins give each other pebbles as presents.
+
+id: amb_window
+say: Look out the window. What colour do you see the most of? You don't have to tell me.
+
+id: amb_giraffe
+say: A giraffe's tongue is purple, and it is almost as long as your arm.
+
+id: amb_kind
+say: Being kind is a little like sunshine. It spreads.
+
+id: amb_whale
+say: The blue whale is the biggest animal that has ever lived. Even bigger than the dinosaurs!
+
+id: amb_ants
+say: Ants can carry things much heavier than their own bodies.
+
+id: amb_butterfly
+say: Butterflies taste with their feet. Imagine tasting your socks!
+
+id: amb_explorers
+say: Explorers notice little things. You are all great explorers.
+
+id: amb_sun
+say: The sun is a star, just like the ones we see at night. It is just much closer.
+
+id: amb_dino
+say: Some dinosaurs had feathers, a bit like birds today.
+
+id: amb_breathe
+say: Let's all take one big slow breath together. In, and out. Lovely.

@@ -149,11 +149,64 @@ def read_places(path, where):
                                           topic='places', voice=voice, data=data), {voice['fact']: t.get('fact', ''), voice['spot']: t.get('spot', '')}
 
 
+def read_callsigns(path, where):
+    for n, name in lines_of(path):
+        cid = 'cs-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+        yield f'{where} line {n}', item(id=cid, type='callsign', text=name, voice={'say': cid}), {cid: name + '!'}
+
+
+GAME_KINDS = ('ask_each', 'share_moment', 'story_chain', 'would_you_rather', 'memory_chain')
+
+
+def read_games(path, where):
+    g = json.load(open(path, encoding='utf-8'))
+    for game in g.get('games', []):
+        gid = game.get('id') or ''
+        w = f'{where} game {gid or "?"}'
+        voices = {f'{gid}_intro': game.get('intro', '')}
+        prompts = []
+        for p in game.get('prompts', []):
+            pid = f"{gid}-{p.get('id', '')}"
+            pr = {'id': pid, 'text': p.get('text', ''), 'ages': p.get('ages') or ['all'], 'voice': pid}
+            voices[pid] = p.get('text', '')
+            if game.get('kind') == 'story_chain':
+                pr['ending'] = p.get('ending', '')
+                pr['endVoice'] = pid + '_end'
+                voices[pid + '_end'] = p.get('ending', '')
+            prompts.append(pr)
+        data = {'kind': game.get('kind'), 'listen': int(game.get('listen') or 12000), 'reward': game.get('reward'), 'prompts': prompts}
+        yield w, item(id=gid or None, type='game', text=game.get('title', ''), ages=game.get('ages') or ['all'],
+                      voice={'intro': f'{gid}_intro'}, data=data, **common({k: str(v) for k, v in game.items() if k in ('status', 'credit', 'created', 'updated')})), voices
+
+
+def read_names(path=None):
+    """Juniper's names list for the names pack: {key: name}. The key is the name in lower case without accents."""
+    path = path or P('content', 'names.txt')
+    out, problems = {}, []
+    for n, name in lines_of(path):
+        if not re.fullmatch(r"[^\W\d_][^\W\d_' -]{0,19}", name):
+            problems.append(f'content/names.txt line {n}: "{name}" is not a plain first name')
+            continue
+        key = name_key(name)
+        if key in out:
+            problems.append(f'content/names.txt line {n}: "{name}" is already in the list')
+        out[key] = name
+    return out, problems
+
+
+def name_key(name):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', name.strip().lower()) if not unicodedata.combining(c))
+
+
 SOURCES = [
     ('content/trivia.txt', read_trivia),
     ('content/ask.txt', read_ask),
     ('content/kindness.txt', read_kindness),
     ('content/juniper.txt', read_juniper),
+    ('content/family.txt', read_juniper),
+    ('content/callsigns.txt', read_callsigns),
+    ('content/games.json', read_games),
     ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
@@ -205,6 +258,29 @@ def check(it, where, problems):
     for s in it['data'].get('says', []) if isinstance(it['data'], dict) else []:
         if CONTACT.search(s):
             say('a say line contains contact details')
+    if it['type'] == 'game':
+        d = it['data']
+        if d.get('kind') not in GAME_KINDS:
+            say(f'kind "{d.get("kind")}" is not one of {", ".join(GAME_KINDS)}')
+        if not d.get('prompts'):
+            say('needs at least one prompt')
+        if not it['voice'].get('intro') or not it['id']:
+            say('needs an id and an intro')
+        for p in d.get('prompts', []):
+            if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{1,60}', p['id']):
+                say(f'prompt id "{p["id"]}" needs lower-case letters and numbers')
+            if not p['text'].strip():
+                say(f'prompt {p["id"]} has no text')
+            if len(p['text']) > lim['text']:
+                say(f'prompt {p["id"]} is longer than {lim["text"]} letters')
+            for a in p['ages']:
+                if a not in S['ages']:
+                    say(f'prompt {p["id"]}: age band "{a}" is not one of {", ".join(S["ages"])}')
+            for k in ('text', 'ending'):
+                if p.get(k) and CONTACT.search(p[k]):
+                    say(f'prompt {p["id"]} contains contact details')
+            if d.get('kind') == 'story_chain' and not p.get('ending', '').strip():
+                say(f'story prompt {p["id"]} needs an ending')
     for d in ('created', 'updated'):
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(it[d])):
             say(f'{d} must be a date like 2026-12-07')
@@ -255,6 +331,8 @@ def bundle(items):
 
 def main():
     items, narration, problems = compile_all()
+    names, name_problems = read_names()
+    problems += name_problems
     if problems:
         print(f'Content check failed: {len(problems)} problem(s)')
         for p in problems:
@@ -266,7 +344,7 @@ def main():
         return
     os.makedirs(P('public', 'content'), exist_ok=True)
     json.dump(b, open(P('public', 'content', 'bundle.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    json.dump({'lines': narration}, open(P('narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump({'lines': narration, 'names': names}, open(P('narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 
 if __name__ == '__main__':

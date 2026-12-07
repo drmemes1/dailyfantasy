@@ -7,7 +7,7 @@ Everything Juniper can say or show is one kind of thing: a **content item**. Tri
 | Field | Meaning |
 |---|---|
 | `id` | Short unique name, like `t-4abfd108`. Never change it once published: it names the recording. |
-| `type` | `trivia`, `ask`, `kindness`, `line`, `treasure`, `place_fact`; planned: `riddle`, `sound`, `mystery`, `discovery`, `game`, `collectible` |
+| `type` | `trivia`, `ask`, `kindness`, `line`, `treasure`, `place_fact`, `callsign`, `game`; planned: `riddle`, `sound`, `mystery`, `discovery`, `collectible` |
 | `ages` | Age bands it suits: `4-6`, `7-10`, `grown-up`, or `all` |
 | `topic` | One of the topics in `content/schema.json` |
 | `theme` | Expedition: `jurassic`, `space`, `deepblue`, `wild`, `history`, `engineers` |
@@ -33,6 +33,10 @@ The authoring files stay easy to edit. `tools/build_content.py` compiles them in
 | `content/kindness.txt` | `kindness` |
 | `content/juniper.txt` | `line` |
 | `content/treasures.txt` | `treasure` |
+| `content/family.txt` | `line` (roll call, turns, quiet time, games, little lines) |
+| `content/callsigns.txt` | `callsign` |
+| `content/games.json` | `game` |
+| `content/names.txt` | not in the bundle: the names pack (`public/names/pack.json`) |
 | `world.json` (places) | `line` (what Juniper says at a treasure spot) |
 | `places.json` | `place_fact` |
 
