@@ -1,19 +1,5 @@
 import json
-def blocks(path):
-    out, cur = [], {}
-    for ln in open(path, encoding="utf-8"):
-        ln = ln.strip()
-        if ln.startswith("#"):
-            continue
-        if not ln:
-            if cur:
-                out.append(cur); cur = {}
-            continue
-        k, _, v = ln.partition(":")
-        cur[k.strip().lower()] = v.strip()
-    if cur:
-        out.append(cur)
-    return out
+from content import blocks, missions
 treasures = ["Golden Acorn", "River Pearl", "Moon Stone", "Star Shell", "Rainbow Feather", "Crystal Leaf", "Sun Coin", "Cloud Gem", "Ruby Berry", "Silver Key"]
 L = {
  "intro": "Welcome to Treasure Road! I'm Juniper, your trail guide. As we drive, we will find treasures. Every treasure comes with a question. Say your answer out loud. Here we go!",
@@ -37,7 +23,7 @@ for i, b in enumerate(blocks("trivia.txt")):
     qid = f"{tier}{count[tier]}"
     L[qid + "q"] = b["ask"]; L[qid + "a"] = b["say"]
     Q.append({"id": qid, "tier": tier, "q": b["ask"], "a": b["answer"]})
-M = [ln.strip() for ln in open("kindness.txt", encoding="utf-8") if ln.strip() and not ln.startswith("#")]
+M = missions()
 for i, m in enumerate(M):
     L[f"k{i+1}"] = "Kindness mission! " + m
 for i, t in enumerate(treasures):

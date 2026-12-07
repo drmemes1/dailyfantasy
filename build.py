@@ -2,7 +2,9 @@ import json, os, sys, tarfile, urllib.request, wave, io, shutil, subprocess
 subprocess.check_call([sys.executable, "lines.py"])
 D = json.load(open("data.json"))
 os.makedirs("public/audio", exist_ok=True)
-shutil.copy("index.html", "public/index.html")
+for f in ("index.html", "test.html"):
+    shutil.copy(f, "public/" + f)
+shutil.copytree("routes", "public/routes", dirs_exist_ok=True)
 json.dump({k: D[k] for k in ("questions", "treasures", "missions")}, open("public/data.json", "w"))
 URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz"
 os.makedirs("_voice", exist_ok=True)

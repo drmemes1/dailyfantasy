@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treasure Road: car browser check</title>
+<style>
+:root{--bg:#fbf7ec;--ink:#22332d;--mute:#5c6d66;--line:#d8d1bd;--accent:#d9622b;--ok:#2f7d4f;--bad:#b3402a}
+@media (prefers-color-scheme:dark){:root{--bg:#141c22;--ink:#e9efe9;--mute:#9db0a8;--line:#2c3a42;--accent:#f0a05c;--ok:#7fd1a0;--bad:#f08c74}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 ui-rounded,"Trebuchet MS",system-ui,sans-serif;padding:24px 32px}
+h1{color:var(--accent);margin:0 0 6px;font-size:40px}
+p{color:var(--mute);margin:0 0 18px;max-width:60ch}
+button{font:inherit;font-weight:700;padding:14px 22px;border-radius:14px;border:2px solid var(--accent);background:transparent;color:var(--accent);margin:0 10px 10px 0;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{width:260px;color:var(--mute)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+#meter{height:16px;background:var(--line);border-radius:8px;overflow:hidden;max-width:420px}
+#lvl{height:100%;width:0;background:var(--accent)}
+#log{white-space:pre-wrap;font:15px/1.4 ui-monospace,monospace;background:rgba(127,127,127,.08);padding:12px;border-radius:10px;max-height:40vh;overflow:auto}
+</style>
+</head>
+<body>
+<h1>Car browser check</h1>
+<p>Run this while parked, then again while someone else drives. Tap Start once. The log stays in this browser only and never contains your position, only accuracy, speed and timing.</p>
+<button id="go">Start</button>
+<button id="quiet">Road-noise check (15 s of silence)</button>
+<button id="sr">Try speech recognition</button>
+<button id="copy">Copy log</button>
+<button id="clear">Clear log</button>
+<table id="t"></table>
+<div id="meter"><div id="lvl"></div></div>
+<h2>Log</h2>
+<div id="log"></div>
+<script>
+const $=s=>document.querySelector(s),rows={},t0=Date.now();
+let ctx,an,buf,logTxt='';
+try{logTxt=localStorage.getItem('tr_testlog')||''}catch(e){}
+function log(s){const line=new Date().toLocaleTimeString()+'  '+s;logTxt=(logTxt+line+'\n').slice(-20000);try{localStorage.setItem('tr_testlog',logTxt)}catch(e){}$('#log').textContent=logTxt;$('#log').scrollTop=1e9}
+function row(k,v,good){if(!rows[k]){const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td>';tr.firstChild.textContent=k;$('#t').appendChild(tr);rows[k]=tr.lastChild}rows[k].textContent=v;rows[k].className=good===true?'ok':good===false?'bad':''}
+$('#log').textContent=logTxt;
+
+// Checks that need no tap
+row('Browser',navigator.userAgent);
+row('Screen',screen.width+' x '+screen.height+' at '+devicePixelRatio+'x, window '+innerWidth+' x '+innerHeight);
+row('Secure page (needed for mic and location)',String(isSecureContext),isSecureContext);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+row('Speech recognition exists',SR?'Yes ('+(window.SpeechRecognition?'SpeechRecognition':'webkitSpeechRecognition')+')':'No',!!SR);
+row('Speech synthesis exists',('speechSynthesis' in window)?'Yes (known to fail in Tesla, not used)':'No');
+(function(){
+  const c=document.createElement('canvas');let gl=c.getContext('webgl2'),v='WebGL 2';
+  if(!gl){gl=c.getContext('webgl')||c.getContext('experimental-webgl');v='WebGL 1'}
+  if(!gl)return row('WebGL (for the map)','None: map will use the simple 2D drawing',false);
+  const ext=gl.getExtension('WEBGL_debug_renderer_info'),ren=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+  const weak=/swiftshader|llvmpipe|software/i.test(ren);
+  row('WebGL (for the map)',v+' · '+ren+' · max texture '+gl.getParameter(gl.MAX_TEXTURE_SIZE)+(weak?' · software only, map will use 2D':''),!weak);
+})();
+let ls=false;try{localStorage.setItem('tr_t','1');ls=localStorage.getItem('tr_t')==='1'}catch(e){}
+row('Local storage (saves treasures)',ls?'Works':'Blocked',ls);
+row('Online',String(navigator.onLine),navigator.onLine);
+
+// Page pauses: a 1 s timer that should never stall
+let lastBeat=Date.now(),pauses=0;
+setInterval(()=>{const n=Date.now(),gap=n-lastBeat;lastBeat=n;if(gap>2500){pauses++;log('Page paused for '+(gap/1000).toFixed(1)+' s');row('Page pauses',pauses+' (longest last: '+(gap/1000).toFixed(1)+' s)',false)}},1000);
+row('Page pauses','0 so far',true);
+document.addEventListener('visibilitychange',()=>log('Page '+document.visibilityState));
+
+function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95)}
+function level(){if(!an)return 0;an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;return Math.sqrt(s/buf.length)}
+
+$('#go').onclick=async()=>{
+  log('--- Start ---');
+  // Web Audio, same chain as the game: gain 2.4 then compressor
+  try{
+    ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();chime();
+    const g=ctx.createGain(),cmp=ctx.createDynamicsCompressor();g.gain.value=2.4;g.connect(cmp).connect(ctx.destination);
+    row('Web Audio','Running at '+ctx.sampleRate+' Hz. You should hear a chime',ctx.state==='running');
+    setTimeout(async()=>{try{let ext='mp3';try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
+      const r=await fetch('audio/intro.'+ext);const b=await ctx.decodeAudioData(await r.arrayBuffer());
+      const s=ctx.createBufferSource();s.buffer=b;s.connect(g);s.start();row('Narration clip','Playing Juniper intro ('+b.duration.toFixed(1)+' s)',true);log('Narration clip played')}
+      catch(e){row('Narration clip','Failed: '+e,false);log('Narration failed: '+e)}},1200);
+    log('Web Audio '+ctx.state);
+  }catch(e){row('Web Audio','Failed: '+e,false);log('Web Audio failed: '+e)}
+
+  // Microphone with a live level meter
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    an=ctx.createAnalyser();an.fftSize=1024;buf=new Float32Array(1024);ctx.createMediaStreamSource(st).connect(an);
+    row('Microphone','On. The bar moves when you talk',true);log('Mic on');
+    (function draw(){$('#lvl').style.width=Math.min(100,level()*800)+'%';requestAnimationFrame(draw)})();
+  }catch(e){row('Microphone','Failed: '+e.name,false);log('Mic failed: '+e.name)}
+
+  // Wake lock
+  try{if(!navigator.wakeLock)throw new Error('not supported');await navigator.wakeLock.request('screen');row('Screen wake lock','Granted',true);log('Wake lock granted')}
+  catch(e){row('Screen wake lock','Not available ('+e.message+')',false);log('Wake lock: '+e.message)}
+
+  // Location: timing, accuracy and speed only. Coordinates are never shown or logged.
+  if(!('geolocation' in navigator)){row('Location','Not supported',false);return}
+  let n=0,lastT=0,gaps=[],prev=null,moved=0,first='';
+  row('Location','Waiting for first fix…');
+  navigator.geolocation.watchPosition(p=>{
+    const c=p.coords,now=Date.now();n++;if(n===1)first=((now-t0)/1000).toFixed(1)+' s';
+    if(lastT)gaps.push((now-lastT)/1000);lastT=now;
+    if(prev){const R=3958.8,r=Math.PI/180,dLa=(c.latitude-prev.la)*r,dLo=(c.longitude-prev.lo)*r,a=Math.sin(dLa/2)**2+Math.cos(prev.la*r)*Math.cos(c.latitude*r)*Math.sin(dLo/2)**2;moved+=2*R*Math.asin(Math.sqrt(a))}
+    prev={la:c.latitude,lo:c.longitude};
+    const sorted=gaps.slice().sort((a,b)=>a-b),med=sorted.length?sorted[sorted.length>>1]:0;
+    const mph=c.speed!=null&&!isNaN(c.speed)?(c.speed*2.23694).toFixed(1)+' mph':'no speed';
+    row('Location',n+' fixes · first after '+first+' · every '+med.toFixed(1)+' s (median) · accuracy '+Math.round(c.accuracy)+' m · '+mph+' · heading '+(c.heading!=null&&!isNaN(c.heading)?Math.round(c.heading)+'°':'none')+' · moved '+moved.toFixed(2)+' mi',c.accuracy<=60);
+    if(n===1)log('First location fix after '+((now-t0)/1000).toFixed(1)+' s');
+    if(n%10===0||n<=3)log('Fix '+n+': accuracy '+Math.round(c.accuracy)+' m, '+mph+', median gap '+med.toFixed(1)+' s, moved '+moved.toFixed(2)+' mi');
+  },e=>{row('Location','Error: '+e.message+' (code '+e.code+')',false);log('Location error '+e.code+': '+e.message)},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+};
+
+// Runs the game's exact listening rule while everyone stays quiet, to count false triggers from road noise.
+$('#quiet').onclick=()=>{
+  if(!an){log('Press Start first');return}
+  log('Road-noise check: everyone stay quiet for 15 s');row('Road-noise check','Listening… stay quiet');
+  let base=0,n=0,hot=0,trig=0,peak=0;const t=performance.now();
+  const iv=setInterval(()=>{const l=level(),e=performance.now()-t;
+    if(e<600){base+=l;n++;return}
+    const th=Math.max(base/n,.004)*2.2;peak=Math.max(peak,l/(base/n||1));
+    if(l>th){hot++;if(hot===3)trig++}else hot=0;
+    if(e>15600){clearInterval(iv);
+      const msg=trig?trig+' false trigger(s). Road noise could make Juniper think someone answered':'No false triggers';
+      row('Road-noise check',msg+' · noise floor '+(base/n).toFixed(4)+' · loudest '+peak.toFixed(1)+'x floor',!trig);log('Road-noise check: '+msg+', floor '+(base/n).toFixed(4))}
+  },100);
+};
+
+$('#sr').onclick=()=>{
+  if(!SR){row('Speech recognition result','Not available in this browser',false);log('Speech recognition: not available');return}
+  const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=3;
+  row('Speech recognition result','Say "a beaver"…');log('Speech recognition started');
+  rec.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript+' ('+(a.confidence*100|0)+'%)').join(' / ');row('Speech recognition result','Heard: '+alts,true);log('Speech recognition heard: '+alts)};
+  rec.onerror=e=>{row('Speech recognition result','Error: '+e.error,false);log('Speech recognition error: '+e.error)};
+  rec.onend=()=>log('Speech recognition ended');
+  try{rec.start()}catch(e){row('Speech recognition result','Failed to start: '+e.message,false)}
+};
+$('#copy').onclick=()=>{const all=[...document.querySelectorAll('#t tr')].map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('\n')+'\n\n'+logTxt;
+  (navigator.clipboard?navigator.clipboard.writeText(all):Promise.reject()).then(()=>log('Copied'),()=>{const w=window.open('','_blank');w&&w.document.write('<pre>'+all.replace(/</g,'&lt;')+'</pre>')})};
+$('#clear').onclick=()=>{logTxt='';try{localStorage.removeItem('tr_testlog')}catch(e){}$('#log').textContent=''};
+</script>
+</body>
+</html>

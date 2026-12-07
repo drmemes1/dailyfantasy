@@ -67,6 +67,9 @@ h1{font-size:54px;margin:0 0 8px;color:var(--accent)}
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>Math.random()<.5;
 const COL=['#e0a526','#7fb8d8','#b9b4e6','#f2b6a0','#c084d8','#6fc3a0','#f0c040','#a9c7e8','#d64f5a','#b8bcc4'];
 const SPACING=1,FIRST=.25,MPS=30/3600;
+// Simulated drive for desk testing: ?sim=sample replays routes/sample.json, ?sim=none tests the no-location fallback, &speed=10 runs ten times faster.
+const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,Math.min(60,+P.get('speed')||1)),T0=Date.now();
+const T=()=>SIM?T0+(Date.now()-T0)*SPEED:Date.now();
 let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[]},mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
 let found=[],asked=[],calm=0,hearts=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
 try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0}catch(e){}
@@ -136,10 +139,10 @@ async function treasure(){
     else{$('#st').textContent='';await clip('kindlater')}
   }
   await wait(2500);$('#card').classList.remove('on');
-  prevAt=dist;nextAt=dist+SPACING;lastT=Date.now();busy=false;draw();
+  prevAt=dist;nextAt=dist+SPACING;lastT=T();busy=false;draw();
 }
 function fix(p){
-  const c=p.coords,t=Date.now();
+  const c=p.coords,t=T();
   if(last&&c.accuracy<=60){
     const R=3958.8,r=Math.PI/180,dLa=(c.latitude-last.la)*r,dLo=(c.longitude-last.lo)*r,
       a=Math.sin(dLa/2)**2+Math.cos(last.la*r)*Math.cos(c.latitude*r)*Math.sin(dLo/2)**2,
@@ -149,15 +152,35 @@ function fix(p){
       const sp=c.speed!=null&&!isNaN(c.speed)?c.speed*2.23694:d/dt,ds=(t-lastSpT)/1000;
       if(lastSp!=null&&ds>=.8&&ds<=3&&c.accuracy<=30&&Math.max(sp,lastSp)>8&&Math.abs(sp-lastSp)/ds>8)harsh=true;
       lastSp=sp;lastSpT=t;
-    }
+    }else if(d/dt>=130){last={la:c.latitude,lo:c.longitude,t};lastSp=null}
   }else if(c.accuracy<=60)last={la:c.latitude,lo:c.longitude,t};
   lastFixT=t;
 }
+async function simulate(){
+  // Route file: {"points":[[lat,lon,mph],...]}. mph is optional and applies from that point on (default 30).
+  let pts;try{pts=(await (await fetch('routes/'+encodeURIComponent(SIM)+'.json')).json()).points}catch(e){return}
+  if(!pts||pts.length<2)return;
+  const R=3958.8,r=Math.PI/180,seg=[];let mph=30;
+  for(let i=0;i<pts.length-1;i++){
+    const [a,b]=[pts[i],pts[i+1]];if(a[2])mph=a[2];
+    const x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;
+    seg.push({a,b,len:R*Math.hypot(x,y),mph});
+  }
+  let i=0,into=0,lastEmit=T();
+  const iv=setInterval(()=>{
+    const now=T(),dt=(now-lastEmit)/1000;if(dt<1)return;lastEmit=now;
+    let move=seg[i].mph*dt/3600;
+    while(i<seg.length&&into+move>=seg[i].len){move-=seg[i].len-into;into=0;i++}
+    if(i>=seg.length){clearInterval(iv);return}
+    into+=move;const s=seg[i],f=into/s.len;
+    fix({coords:{latitude:s.a[0]+(s.b[0]-s.a[0])*f,longitude:s.a[1]+(s.b[1]-s.a[1])*f,accuracy:8,speed:s.mph/2.23694}});
+  },250);
+}
 function tick(){
-  const now=Date.now(),dt=Math.min(5,(now-lastTick)/1000);lastTick=now;
+  const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
   const gps=now-lastFixT<15000;
   if(!gps)dist+=MPS*dt;
-  $('#status').textContent=(gps?'Following the car':'No location: using time')+' · '+(micAn?'Mic on':'Mic off');
+  $('#status').textContent=(SIM?'Simulated drive · ':'')+(gps?'Following the car':'No location: using time')+' · '+(micAn?'Mic on':'Mic off');
   if(!busy&&now-lastT>45000&&(dist>=nextAt||now-lastT>300000))treasure();else draw();
 }
 async function start(m){
@@ -167,11 +190,12 @@ async function start(m){
   draw();
   try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
   try{D=await (await fetch('data.json')).json()}catch(e){}
-  if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+  if(SIM)simulate();
+  else if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const src=ctx.createMediaStreamSource(st);micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(micAn)}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   await chime();await clip('intro');
-  lastT=Date.now()-20000;lastTick=Date.now();busy=false;setInterval(tick,1000);
+  lastT=T()-20000;lastTick=T();busy=false;setInterval(tick,1000);
 }
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>start(b.dataset.m));
 </script>
