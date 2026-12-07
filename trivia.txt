@@ -1,4 +1,4 @@
-# Treasure Road trivia. Anyone can add questions to this file.
+# Groo trivia. Anyone can add questions to this file.
 # Leave one blank line between questions. Each question has four lines:
 #   ages:   little (ages 4 to 6) or big (ages 7 to 10)
 #   ask:    the question Juniper reads aloud

@@ -4,7 +4,7 @@ PLACES = sorted(world["places"])
 from content import blocks, missions
 treasures = ["Golden Acorn", "River Pearl", "Moon Stone", "Star Shell", "Rainbow Feather", "Crystal Leaf", "Sun Coin", "Cloud Gem", "Ruby Berry", "Silver Key"]
 L = {
- "intro": "Welcome to Treasure Road! I'm Juniper, your trail guide. As we drive, we will find treasures. Every treasure comes with a question. Say your answer out loud. Here we go!",
+ "intro": "Welcome to Groo! I'm Juniper, your trail guide. As we drive, we will find treasures. Every treasure comes with a question. Say your answer out loud. Here we go!",
  "found1": "Treasure ahead! Here is your question.",
  "found2": "Ooh, I see a treasure! Listen carefully.",
  "heard1": "Good thinking! The answer is.",

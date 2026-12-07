@@ -1,4 +1,4 @@
-// tiles.js: map data for Treasure Road.
+// tiles.js: map data for Groo.
 // Fetches OpenStreetMap vector tiles from OpenFreeMap, keeps them in the browser's cache, decodes them without any
 // library, follows the road the car is on, and picks treasure spots along it (bridges, water, parks, villages).
 // Fetching a tile tells OpenFreeMap roughly where the car is. Nothing else leaves the device.
