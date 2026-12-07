@@ -32,5 +32,5 @@ Every addition is read by a person before it goes live. Questions must be true, 
 
 ## How the map works
 - `tiles.js` downloads and caches vector tiles, decodes them, follows the road the car is on, and chooses treasure spots on it. If the network is slow, treasures simply come by distance instead.
-- `map.js` draws the world: a 3D MapLibre GL map (in `vendor/`, BSD licence) when the car has good WebGL, a simple 2D drawing when it does not, and the original side-view road scene when there is no location at all. Force one for testing with `?map=gl`, `?map=2d` or `?map=side`.
+- `map.js` draws the world as a 3D MapLibre GL map (in `vendor/`, BSD licence). If there is no location yet, the map is turned off, or the screen cannot draw 3D, Juniper shows a short note instead and the game carries on by voice.
 - Map data © OpenStreetMap contributors, tiles from OpenFreeMap © OpenMapTiles.

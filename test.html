@@ -51,10 +51,10 @@ row('Speech synthesis exists',('speechSynthesis' in window)?'Yes (known to fail 
 (function(){
   const c=document.createElement('canvas');let gl=c.getContext('webgl2'),v='WebGL 2';
   if(!gl){gl=c.getContext('webgl')||c.getContext('experimental-webgl');v='WebGL 1'}
-  if(!gl)return row('WebGL (for the map)','None: map will use the simple 2D drawing',false);
+  if(!gl)return row('WebGL (for the map)','None: this screen cannot show the map',false);
   const ext=gl.getExtension('WEBGL_debug_renderer_info'),ren=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
   const weak=/swiftshader|llvmpipe|software/i.test(ren);
-  row('WebGL (for the map)',v+' · '+ren+' · max texture '+gl.getParameter(gl.MAX_TEXTURE_SIZE)+(weak?' · software only, map will use 2D':''),!weak);
+  row('WebGL (for the map)',v+' · '+ren+' · max texture '+gl.getParameter(gl.MAX_TEXTURE_SIZE)+(weak?' · software only, the map may be slow':''),!weak);
 })();
 let ls=false;try{localStorage.setItem('tr_t','1');ls=localStorage.getItem('tr_t')==='1'}catch(e){}
 row('Local storage (saves treasures)',ls?'Works':'Blocked',ls);
