@@ -69,6 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shapes button{height:116px;border-radius:22px;background:#fff;border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;font-weight:800;padding:4px}
 .shapes button[aria-pressed=true],.paints button[aria-pressed=true]{border-color:var(--accent)}
 .shapes img{display:block;width:100%;max-width:128px}
+.shapes small{font-size:13px;font-weight:700;color:var(--mute);line-height:1}
 .shapes .ico{width:40px;height:40px;color:var(--accent)}
 .gfoot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .paints{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -229,7 +230,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="ghead"><div><h1>Pick your ride</h1><div class="sub">Match the car you are riding in, or use one you drew.</div></div><button class="go" id="startTrip">Start the trip</button></div>
     <div class="hero">
       <div class="sun"></div><div class="hill1"></div><div class="hill2"></div><div class="road"></div><div class="lane"></div>
-      <span class="chip" id="rideName">Sedan</span>
+      <span class="chip" id="rideName">Swift · Sedan</span>
       <div class="shadow" id="shadow"></div><canvas id="sideCar"></canvas>
       <div class="maptile" id="maptile"><div class="strip"></div><canvas id="topCar"></canvas><span>On the map</span></div>
       <div id="pad">

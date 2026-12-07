@@ -15,7 +15,7 @@ const Garage = (() => {
   function build() {
     Cars.SHAPES.forEach(s => {
       const b = document.createElement('button'); b.dataset.id = s.id;
-      b.innerHTML = '<img alt="">' + s.name;
+      b.innerHTML = '<img alt=""><span></span><small></small>'; b.querySelector('span').textContent = s.name; b.querySelector('small').textContent = s.kind;
       const im = b.querySelector('img'); im.src = Cars.DIR + s.id + '-side.png'; im.onerror = () => im.remove();
       b.onclick = () => { state.shape = s.id; padOpen = false; Cars.save(state); render(); };
       $('shapes').appendChild(b);
@@ -41,7 +41,7 @@ const Garage = (() => {
   async function render() {
     const draw = padOpen || state.shape === 'draw';
     const shape = Cars.SHAPES.find(s => s.id === state.shape);
-    $('rideName').textContent = draw ? 'My drawing' : shape.name;
+    $('rideName').textContent = draw ? 'My drawing' : shape.name + ' · ' + shape.kind;
     document.querySelectorAll('#shapes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === (padOpen ? 'draw' : state.shape)));
     document.querySelectorAll('#paints button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state.paint));
     $('paintName').textContent = (Cars.PAINTS.find(p => p.c === state.paint) || {}).name || '';

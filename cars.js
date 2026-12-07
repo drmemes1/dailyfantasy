@@ -3,7 +3,7 @@
 // Everything is painted on a canvas, so it works the same in every browser and on the map. Nothing leaves the device.
 const Cars = (() => {
   const DIR = 'assets/cars/';
-  const SHAPES = [['sedan', 'Sedan'], ['hatch', 'Hatchback'], ['suv', 'SUV'], ['pickup', 'Pickup'], ['van', 'Van']].map(([id, name]) => ({ id, name }));
+  const SHAPES = [['sedan', 'Swift', 'Sedan'], ['hatch', 'Pebble', 'Hatchback'], ['suv', 'Roamer', 'SUV'], ['pickup', 'Timber', 'Pickup'], ['van', 'Wander', 'Van']].map(([id, name, kind]) => ({ id, name, kind }));
   const PAINTS = [['Red', '#C8273B'], ['Blue', '#1F5FD0'], ['White', '#F4F5F7'], ['Silver', '#AEB4C0'], ['Black', '#2A2D36'], ['Green', '#2F6B4A'], ['Sunshine', '#F2B544'], ['Grape', '#7A5CE0']].map(([name, c]) => ({ name, c }));
   const imgs = {};
   const img = src => imgs[src] || (imgs[src] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }));

@@ -21,7 +21,7 @@ Edit `world.json`: the colours for day and night, which real map things become w
 While the car is parked, an "Ask Groo" button appears. It opens six starter questions with fixed, pre-recorded answers. Edit them in `ask.txt`. The buttons disappear as soon as the car moves; there is no open voice question yet (that needs a speech service and a kid-safe filter, and is not built).
 
 ## Pick your ride
-Before the trip, children pick a car shape and paint, or draw their own car (or choose a photo on this device). A grown-up holds a button for two seconds before a drawing is used. The choice and the drawing stay in this browser. The car pictures are in `assets/cars/`: each shape has a grey base picture and a mask marking the painted panels, and the game paints them on a canvas. Without the pictures it draws a simple car instead. **Before release, confirm the car pictures are original or licensed; some look like real production cars.**
+Before the trip, children pick a car shape and paint, or draw their own car (or choose a photo on this device). A grown-up holds a button for two seconds before a drawing is used. The choice and the drawing stay in this browser. The cars (Swift, Pebble, Roamer, Timber and Wander) are original concept art from `assets/reference/car-sheet.png`. `tools/cut_cars.py` cuts that sheet into `assets/cars/`: for each shape, a grey base picture and a mask marking the painted panels, which the game paints on a canvas. Without the pictures it draws a simple car instead.
 
 ## Add kindness missions
 Edit `kindness.txt`, one mission per line.
