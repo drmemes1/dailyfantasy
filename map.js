@@ -4,7 +4,7 @@
 // Nobody touches this map: it has no buttons, and it only moves slowly with the car.
 const WorldMap = (() => {
   let world, el, tier = null, map = null, chest = null, chestEl = null, trail = [];
-  let bear = 0, zoom = 16, why = '';
+  let bear = 0, zoom = 16, why = '', simple = false;
   const PITCH = 40;   // a gentle tilt: you can see what is ahead, but shapes stay flat and calm
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const pal = () => world.palette[dark.matches ? 'night' : 'day'];
@@ -47,14 +47,18 @@ const WorldMap = (() => {
     return c;
   }
   const patternData = (kind, p) => pattern(kind, p).getContext('2d').getImageData(0, 0, 64, 64);
+  // The simpler style (for slow screens) leaves out the looks and labels marked as detail.
   function style() {
     const p = pal(), mode = dark.matches ? 'night' : 'day', layers = [{ id: 'land', type: 'background', paint: { 'background-color': p.land } }];
     world.looks.forEach((L, n) => {
+      if (simple && L.detail) return;
       const filter = ['all'];
       if (L.classes) filter.push(['in', ['get', 'class'], ['literal', L.classes]]);
-      if (L.layer === 'transportation') filter.push(['!=', ['get', 'brunnel'], 'tunnel']);
+      if (L.layer === 'transportation') filter.push(L.tunnel ? ['==', ['get', 'brunnel'], 'tunnel'] : ['!=', ['get', 'brunnel'], 'tunnel']);
       const base = { source: 'osm', 'source-layer': L.layer, filter };
-      if (L.layer === 'building') {
+      if (L.outline) {
+        layers.push({ ...base, id: 'look' + n, type: 'line', paint: { 'line-color': p[L.becomes], 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.5, 17, 2] } });
+      } else if (L.layer === 'building') {
         const h = ['coalesce', ['get', 'render_height'], 5];
         layers.push({ ...base, id: 'look' + n, type: 'fill-extrusion', minzoom: 14, paint: {
           'fill-extrusion-color': ['case', ['>=', h, L.tallMeters || 25], p[L.tallBecomes] || p.castle,
@@ -63,24 +67,39 @@ const WorldMap = (() => {
       } else if (L.line) {
         const w = L.width || 1, width = k => ['interpolate', ['exponential', 1.6], ['zoom'], 12, 0.5 * w * k, 15, 4 * w * k, 18, 22 * w * k];
         if (L.edge) layers.push({ ...base, id: 'edge' + n, type: 'line', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': p[L.edge], 'line-width': width(1.35) } });
-        layers.push({ ...base, id: 'look' + n, type: 'line', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': p[L.becomes], 'line-width': width(1) } });
+        const paint = { 'line-color': p[L.becomes] || p.trailEdge, 'line-width': width(1) };
+        if (L.opacity) paint['line-opacity'] = L.opacity;
+        if (L.dash) paint['line-dasharray'] = [2, 1.5];
+        layers.push({ ...base, id: 'look' + n, type: 'line', layout: { 'line-cap': L.dash ? 'butt' : 'round', 'line-join': 'round' }, paint });
       } else if (L.becomes === 'forest' || L.becomes === 'water') {
         layers.push({ ...base, id: 'look' + n, type: 'fill', paint: { 'fill-pattern': (L.becomes === 'forest' ? 'trees-' : 'waves-') + mode } });
       } else {
         layers.push({ ...base, id: 'look' + n, type: 'fill', paint: { 'fill-color': p[L.becomes] || p.meadow } });
       }
     });
-    // the road ahead to the next treasure, in the accent colour
-    layers.push({ id: 'trail', type: 'line', source: 'trail', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': p.magic, 'line-width': 7 } });
-    const line = c => ({ type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c.length > 1 ? c : [] } } });
+    // real names: few, well spaced, upright, in the game's own font (vendor/glyphs, made by tools/make_glyphs.py)
+    (world.labels || []).forEach((L, n) => {
+      if (simple && !L.simple) return;
+      const filter = ['all', ['has', 'name']];
+      if (L.classes) filter.push(['in', ['get', 'class'], ['literal', L.classes]]);
+      const layout = { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']], 'text-font': ['Nunito Bold'], 'text-size': L.size || 14,
+        'text-max-width': 9, 'text-padding': 24, 'text-pitch-alignment': 'viewport', 'text-letter-spacing': 0.02 };
+      if (L.along) Object.assign(layout, { 'symbol-placement': 'line', 'symbol-spacing': 600, 'text-rotation-alignment': 'map', 'text-keep-upright': true });
+      else layout['text-rotation-alignment'] = 'viewport';
+      layers.push({ id: 'label' + n, type: 'symbol', source: 'osm', 'source-layer': L.layer, filter, minzoom: L.minzoom || 0, layout,
+        paint: { 'text-color': p[L.color] || p.label, 'text-halo-color': p.labelHalo, 'text-halo-width': 2, 'text-halo-blur': 0.5 } });
+    });
     return {
       version: 8,
-      sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: ATTR }, trail: line(trail) },
+      glyphs: new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
+      sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: ATTR } },
       sky: { 'sky-color': p.sky, 'horizon-color': p.sky, 'fog-color': p.sky, 'sky-horizon-blend': 0.8, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 },
       layers
     };
   }
   function makeGL(lat, lon) {
+    try { styleChoice = localStorage.getItem('tr_mapstyle') || 'auto'; } catch (e) {}
+    simple = styleChoice === 'simple';
     try {
       map = new maplibregl.Map({
         container: el, style: style(), center: [lon, lat], zoom, pitch: PITCH, bearing: bear, interactive: false, fadeDuration: 0,
@@ -91,6 +110,7 @@ const WorldMap = (() => {
     if (window.ResizeObserver) new ResizeObserver(() => map && map.resize()).observe(el);   // keep the map sized to the screen, e.g. when a phone turns
     map.on('styleimagemissing', e => { const [kind, mode] = e.id.split('-'); if (kind === 'trees' || kind === 'waves') map.addImage(e.id, patternData(kind, world.palette[mode] || pal())); });
     dark.addEventListener('change', () => map.setStyle(style()));
+    requestAnimationFrame(countFrames);
   }
   function setLine(id, coords) { if (map && map.getSource(id)) map.getSource(id).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords.length > 1 ? coords : [] } }); }
 
@@ -123,6 +143,44 @@ const WorldMap = (() => {
     }
   }
 
+  // ---------- places with icons: a round icon and the real name; they respond to a tap only while parked (see index.html) ----------
+  const poiEls = new Map();
+  function setPois(list, onTap, typeOf) {
+    if (tier !== 'gl' || !map) return;
+    const keep = new Set(list);
+    for (const [p, m] of poiEls) if (!keep.has(p)) { m.remove(); poiEls.delete(p); }
+    for (const p of list) if (!poiEls.has(p)) {
+      const t = typeOf(p.type); if (!t) continue;
+      const d = document.createElement('div'); d.className = 'poi';
+      d.innerHTML = '<div class="pd"><svg viewBox="0 0 24 24"><path></path></svg></div><div class="pn"></div>';
+      d.querySelector('path').setAttribute('d', t.icon); d.querySelector('.pn').textContent = p.name || t.plain; if (t.nameOnMap && p.name) d.querySelector('.pn').remove();   // the map already labels it
+      d.addEventListener('click', e => { e.stopPropagation(); onTap(p); });
+      poiEls.set(p, new maplibregl.Marker({ element: d, anchor: 'center' }).setLngLat([p.lon, p.lat]).addTo(map));
+    }
+  }
+
+  // ---------- how smoothly the map draws: frames per second, measured while it runs ----------
+  // If it stays under 20 for half a minute, the map switches to the simpler style. ?fps=1 shows the number on screen.
+  const SHOW_FPS = new URLSearchParams(location.search).get('fps') === '1';
+  let frames = 0, fpsT = performance.now(), slow = 0, fpsNow = null, styleChoice = 'auto';
+  try { styleChoice = localStorage.getItem('tr_mapstyle') || 'auto'; } catch (e) {}
+  function countFrames() {
+    frames++;
+    const now = performance.now();
+    if (now - fpsT >= 5000) {
+      const f = frames * 1000 / (now - fpsT); frames = 0; fpsT = now;
+      if (!document.hidden && map) {
+        fpsNow = f;
+        slow = f < 20 ? slow + 1 : 0;
+        if (slow >= 6 && !simple && styleChoice === 'auto') setSimple(true);
+        if (SHOW_FPS) { let b = document.getElementById('fps'); if (!b) { b = document.createElement('div'); b.id = 'fps'; b.style.cssText = 'position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:9;background:#1f2440;color:#fff;font:800 18px Nunito,sans-serif;padding:6px 14px;border-radius:14px'; el.parentNode.appendChild(b); }
+          b.textContent = Math.round(f) + ' frames a second · ' + (simple ? 'simple' : 'full') + ' map'; }
+      }
+    }
+    requestAnimationFrame(countFrames);
+  }
+  function setSimple(on) { if (simple === on) return; simple = on; if (map) map.setStyle(style()); }
+
   // ---------- follow the car ----------
   function follow(lat, lon, heading, mph) {
     if (!tier) return;
@@ -142,5 +200,5 @@ const WorldMap = (() => {
 
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
-  return { init, follow, setTreasure, setSpots, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
+  return { init, follow, setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
 })();

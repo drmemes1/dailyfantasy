@@ -8,14 +8,16 @@
       "water": "#D8E9F2", "waterEdge": "#C3DBE6", "sparkle": "#F4F9FC",
       "trail": "#F7F1E1", "trailEdge": "#E0D6BA", "royalRoad": "#F8ECCB", "royalEdge": "#DCCB9E",
       "cottage1": "#FFF7E8", "cottage2": "#F5EDDD", "cottage3": "#ECEEF3", "castle": "#E3E0F2",
-      "sky": "#E4EFF4", "magic": "#6C5CE7"
+      "sky": "#E4EFF4", "magic": "#6C5CE7",
+      "label": "#4B5468", "labelHalo": "#F4F6EF", "waterLabel": "#5E86A0", "path": "#E9DFC6"
     },
     "night": {
       "land": "#1C3038", "meadow": "#1E343B", "forest": "#213B3F", "tree": "#284749", "sand": "#263538",
       "water": "#14233A", "waterEdge": "#1A2C46", "sparkle": "#1F3452",
       "trail": "#3B4D61", "trailEdge": "#2B3B4C", "royalRoad": "#465A70", "royalEdge": "#2B3B4C",
       "cottage1": "#2F3F4D", "cottage2": "#2C3A47", "cottage3": "#33405A", "castle": "#3A3F5E",
-      "sky": "#14233A", "magic": "#9D8CFF"
+      "sky": "#14233A", "magic": "#9D8CFF",
+      "label": "#C9D2E0", "labelHalo": "#1C3038", "waterLabel": "#8FB3CF", "path": "#33465A"
     }
   },
 
@@ -27,9 +29,24 @@
     {"real": "beaches and sand", "layer": "landcover", "classes": ["sand"], "becomes": "sand"},
     {"real": "lakes, rivers and sea", "layer": "water", "becomes": "water"},
     {"real": "streams and rivers", "layer": "waterway", "becomes": "water", "line": true, "width": 0.6},
+    {"real": "water edges", "layer": "water", "becomes": "waterEdge", "outline": true, "detail": true},
+    {"real": "piers and docks", "layer": "transportation", "classes": ["pier"], "becomes": "sand", "line": true, "width": 0.8, "detail": true},
+    {"real": "footpaths and tracks", "layer": "transportation", "classes": ["path", "track"], "becomes": "path", "line": true, "width": 0.35, "dash": true, "detail": true},
+    {"real": "railways", "layer": "transportation", "classes": ["rail", "transit"], "becomes": "trailEdge", "line": true, "width": 0.3, "detail": true},
+    {"real": "roads in tunnels, drawn faintly", "layer": "transportation", "classes": ["motorway", "trunk", "primary", "secondary", "tertiary", "minor"], "tunnel": true, "becomes": "trailEdge", "line": true, "width": 0.8, "opacity": 0.35, "detail": true},
     {"real": "streets", "layer": "transportation", "classes": ["minor", "service", "tertiary", "secondary"], "becomes": "trail", "edge": "trailEdge", "line": true, "width": 1},
     {"real": "big roads and highways", "layer": "transportation", "classes": ["motorway", "trunk", "primary"], "becomes": "royalRoad", "edge": "royalEdge", "line": true, "width": 1.5},
-    {"real": "buildings", "layer": "building", "becomes": "cottage", "tallBecomes": "castle", "tallMeters": 25}
+    {"real": "buildings", "layer": "building", "becomes": "cottage", "tallBecomes": "castle", "tallMeters": 25, "detail": true}
+  ],
+
+  "labels_about": "Real names drawn on the map, kept few and well spaced. 'minzoom' hides small places when the map zooms out at highway speed. 'simple' labels also show in the simpler map style used on slow screens.",
+  "labels": [
+    {"real": "cities", "layer": "place", "classes": ["city"], "size": 20, "color": "label", "simple": true},
+    {"real": "towns", "layer": "place", "classes": ["town"], "size": 17, "color": "label", "simple": true},
+    {"real": "villages and neighbourhoods", "layer": "place", "classes": ["village", "suburb", "hamlet", "neighbourhood"], "size": 15, "color": "label", "minzoom": 15.5},
+    {"real": "lakes, bays and the sea", "layer": "water_name", "size": 15, "color": "waterLabel"},
+    {"real": "rivers", "layer": "waterway", "classes": ["river", "canal"], "size": 13, "color": "waterLabel", "along": true, "minzoom": 15},
+    {"real": "major roads", "layer": "transportation_name", "classes": ["motorway", "trunk", "primary"], "size": 13, "color": "label", "along": true, "minzoom": 15.5}
   ],
 
   "roads_about": "Road classes a treasure can sit on. Treasures follow the road the car is on.",

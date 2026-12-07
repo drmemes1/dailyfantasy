@@ -17,6 +17,12 @@ Add an optional `place:` line (bridge, river, lake, park, forest or town) to mak
 ## Re-theme the world
 Edit `world.json`: the colours for day and night, which real map things become which story things, and the names and lines Juniper uses for special places. No code changes needed.
 
+## Places on the map
+
+`places.json` lists the kinds of place Groo shows as icons (bridges, lakes, airports, lighthouses, ferries, museums, libraries, fire stations, schools, playgrounds and parks): which OpenStreetMap entries each one matches, its outline icon, a two-sentence fact and the line Juniper says when the car passes one. Facts and lines become audio at build time. At most five icons show at once, well spaced, and only bridges, lakes and airports at highway speed. Icons respond to a tap only while the car is parked; the card shows the real name, the fact and a "Hear Juniper tell it" button. Driving within 80 m of one counts as a discovery (kept as a count per kind; names only if the grown-up travel journal is on). `window.Groo.nearestPoi()` and `Groo.tellAbout(p)` are ready for a future "what is that?" voice question.
+
+Real names come from the map data on the device and are shown on screen only (Juniper's voice is recorded ahead, so she says the kind of place, not its name). The storybook nicknames from `world.json` are an optional small second line, set on the start screen.
+
 ## I spy
 
 While driving, small sparkles appear beside the road the car is already on: bridges, rivers, lakes, woods, parks, farms and towns, read from the map on this device. Drive past one and Juniper says what you spotted; it counts in the sparkle number. Nothing to tap, and nothing ever leads off your route: sparkles come from whatever road you choose. The lines Juniper says are in `lines.py` (SPY), recorded at build time.
@@ -25,6 +31,8 @@ While driving, small sparkles appear beside the road the car is already on: brid
 While the car is parked, an "Ask Groo" button appears. It opens six starter questions with fixed, pre-recorded answers. Edit them in `ask.txt`. The buttons disappear as soon as the car moves; there is no open voice question yet (that needs a speech service and a kid-safe filter, and is not built).
 
 ## Pick your ride
+
+The rides are listed in `rides.json`. A new ride is one entry plus four pictures in `assets/cars/`: `<id>-side.png`, `<id>-top.png`, `<id>-side-mask.png`, `<id>-top-mask.png`. Use `"status": "soon"` for a locked "Coming soon" tile. `tools/cut_cars.py` cuts the car sheet and `tools/cut_rides.py` cuts the ATV, jet ski and plane from `assets/reference/ride-sheet-2.png`.
 Before the trip, children pick a car shape and paint, or draw their own car (or choose a photo on this device). A grown-up holds a button for two seconds before a drawing is used. The choice and the drawing stay in this browser. The cars (Swift, Pebble, Roamer, Timber and Wander) are original concept art from `assets/reference/car-sheet.png`. `tools/cut_cars.py` cuts that sheet into `assets/cars/`: for each shape, a grey base picture and a mask marking the painted panels, which the game paints on a canvas. Without the pictures it draws a simple car instead.
 
 ## Add kindness missions
@@ -41,6 +49,8 @@ Every addition is read by a person before it goes live. Questions must be true, 
 - **Car browser check:** open `/test.html` in the car. It checks audio, microphone, location timing and speed, speech recognition, WebGL, wake lock and page pauses, and keeps a log you can copy. The log never contains your position.
 
 ## How the map works
+
+Map labels use the game's own Nunito font, turned into map glyph files by `tools/make_glyphs.py` (in `vendor/glyphs`), so no font server is used. `world.json` lists the looks and labels; ones marked `detail` are left out of the simpler style. Open the game with `?fps=1` to see how many frames a second the map draws; under 20 for half a minute switches to the simpler style automatically (or choose Full or Simple on the start screen).
 - `tiles.js` downloads and caches vector tiles, decodes them, follows the road the car is on, and chooses treasure spots on it. If the network is slow, treasures simply come by distance instead.
 - `map.js` draws the world as a gently tilted MapLibre GL map (in `vendor/`, BSD licence), with the family's car drawn on top. If there is no location yet, the map is turned off, or the screen cannot draw 3D, Juniper shows a short note instead and the game carries on by voice.
 - Map data © OpenStreetMap contributors, tiles from OpenFreeMap © OpenMapTiles.

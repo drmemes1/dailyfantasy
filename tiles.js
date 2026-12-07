@@ -4,10 +4,10 @@
 // Fetching a tile tells OpenFreeMap roughly where the car is. Nothing else leaves the device.
 const Tiles = (() => {
   const TILEJSON = 'https://tiles.openfreemap.org/planet', Z = 14, CACHE = 'tr-tiles-1', MAX_CACHED = 2000;
-  const KEEP = new Set(['water', 'waterway', 'park', 'landcover', 'transportation', 'building', 'place']);
+  const KEEP = new Set(['water', 'waterway', 'park', 'landcover', 'transportation', 'building', 'place', 'poi', 'aerodrome_label', 'water_name', 'transportation_name']);
   const N = 4096 * 2 ** Z;            // size of the world in "G" units: z14 tile pixels at 4096 per tile
   const td = new TextDecoder();
-  let urlTmpl = null, world = null, puts = 0;
+  let urlTmpl = null, world = null, places = null, puts = 0;
   const mem = new Map();               // "x/y" -> Promise of a decoded z14 tile
 
   // ---------- coordinates ----------
@@ -146,10 +146,32 @@ const Tiles = (() => {
     polys('park', () => true, P.parks);
     polys('landcover', p => p.class === 'wood' || p.class === 'forest', P.woods);
     polys('landcover', p => p.class === 'farmland', P.farms);
-    for (const f of ((L.waterway || {}).features || [])) if (f.type === 2) for (const r of f.geo()) P.waterways.push(toWorld(t, r));
-    for (const f of ((L.place || {}).features || [])) if (f.type === 1 && ['city', 'town', 'village', 'hamlet', 'suburb'].includes(f.props.class)) for (const r of f.geo()) P.towns.push(toWorld(t, r)[0]);
+    for (const f of ((L.waterway || {}).features || [])) if (f.type === 2) for (const r of f.geo()) { const w = toWorld(t, r); w.name = nameOf(f.props); P.waterways.push(w); }
+    for (const f of ((L.place || {}).features || [])) if (f.type === 1 && ['city', 'town', 'village', 'hamlet', 'suburb'].includes(f.props.class)) for (const r of f.geo()) { const p = toWorld(t, r)[0]; p.push(nameOf(f.props), f.props.class); P.towns.push(p); }
+    for (const o of P.parks) o.name = o.name || null;
+    (((L.park || {}).features) || []).filter(f => f.type === 3).forEach((f, i) => { if (P.parks[i]) P.parks[i].name = nameOf(f.props); });
+    // places with icons (places.json): one point each, with its real name when the map has one
+    P.pois = [];
+    if (places) {
+      const seen = new Set();
+      for (const ty of places.types) for (const m of ty.match) for (const f of ((L[m.layer] || {}).features || [])) {
+        if (m.where && !Object.entries(m.where).every(([k, vals]) => vals.includes(f.props[k]))) continue;
+        if (m.nameHas && !(nameOf(f.props) || '').includes(m.nameHas)) continue;
+        const rings = f.geo(); if (!rings.length || !rings[0].length) continue;
+        let pt;
+        if (f.type === 1) pt = rings[0][0];
+        else { let best = rings[0]; for (const r of rings) if (r.length > best.length) best = r; pt = best[Math.floor(best.length / 2)]; }   // the middle of a line, or a point on an outline
+        const [x, y] = toWorld(t, [pt])[0], name = nameOf(f.props);
+        const key = ty.id + '|' + (name || Math.round(x / 400) + ',' + Math.round(y / 400));   // a named bridge is many pieces of road: keep one per tile
+        if (seen.has(key)) continue; seen.add(key);
+        P.pois.push({ x, y, type: ty.id, name });
+      }
+    }
     return (t.prep = P);
   }
+
+  // The best name for a map feature: English first, then the local name. Null if it has none.
+  function nameOf(p) { const n = p['name:en'] || p.name_en || p.name || p['name:latin']; return typeof n === 'string' && n.trim() ? n.trim() : null; }
 
   // ---------- small geometry helpers ----------
   function inside(rings, x, y) { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
@@ -220,21 +242,40 @@ const Tiles = (() => {
     return null;
   }
 
-  // The most interesting kind of place close to a point, for Ask Groo's "What's around us?". Null if the map has nothing nearby.
-  async function around(lat, lon) {
-    const [gx, gy] = toG(lat, lon), m = metresPerG(lat), tx = Math.floor(gx / 4096), ty = Math.floor(gy / 4096), keys = [];
+  async function tilesAround(lat, lon) {
+    const [gx, gy] = toG(lat, lon), tx = Math.floor(gx / 4096), ty = Math.floor(gy / 4096), keys = [];
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) keys.push([tx + i, ty + j]);
-    const tiles = (await Promise.allSettled(keys.map(([x, y]) => get(x, y)))).filter(r => r.status === 'fulfilled').map(r => prepared(r.value));
-    const onBridge = tiles.some(P => P.lines.some(l => l.bridge && nearLine(l.pts, gx, gy, 25 / m)));
-    if (onBridge) return 'bridge';
+    return (await Promise.allSettled(keys.map(([x, y]) => get(x, y)))).filter(r => r.status === 'fulfilled').map(r => prepared(r.value));
+  }
+  // The most interesting kind of place close to a point, with its real name when the map has one, and the nearest town.
+  // { kind: 'bridge' | 'river' | 'lake' | 'forest' | 'park' | 'farm' | 'town' | null, name, town }
+  async function describe(lat, lon) {
+    const [gx, gy] = toG(lat, lon), m = metresPerG(lat), tiles = await tilesAround(lat, lon);
+    const dist = (x, y) => Math.hypot(x - gx, y - gy) * m;
+    const nearestPoi = (type, within) => { let b = null, bd = within; for (const P of tiles) for (const p of P.pois || []) if (p.type === type && p.name) { const d = dist(p.x, p.y); if (d < bd) { bd = d; b = p; } } return b && b.name; };
+    let town = null, td = 6000; for (const P of tiles) for (const [x, y, n] of P.towns) if (n && dist(x, y) < td) { td = dist(x, y); town = n; }
+    const out = (kind, name) => ({ kind, name: name || null, town });
+    if (tiles.some(P => P.lines.some(l => l.bridge && nearLine(l.pts, gx, gy, 25 / m)))) return out('bridge', nearestPoi('bridge', 1500));
     const water = tiles.map(P => P.water.find(o => nearPoly(o, gx, gy, 300 / m))).find(Boolean);
-    if (water) return water.cls === 'river' ? 'river' : 'lake';
-    if (tiles.some(P => P.waterways.some(w => nearLine(w, gx, gy, 250 / m)))) return 'river';
-    if (tiles.some(P => P.woods.some(o => nearPoly(o, gx, gy, 200 / m)))) return 'forest';
-    if (tiles.some(P => P.parks.some(o => nearPoly(o, gx, gy, 200 / m)))) return 'park';
-    if (tiles.some(P => P.farms.some(o => nearPoly(o, gx, gy, 200 / m)))) return 'farm';
-    if (tiles.some(P => P.towns.some(([x, y]) => Math.hypot(x - gx, y - gy) * m < 2000))) return 'town';
-    return null;
+    const river = tiles.map(P => P.waterways.find(w => nearLine(w, gx, gy, 250 / m))).find(Boolean);
+    if (water && water.cls !== 'river') return out('lake', nearestPoi('lake', 2000));
+    if (water || river) return out('river', river && river.name);
+    if (tiles.some(P => P.woods.some(o => nearPoly(o, gx, gy, 200 / m)))) return out('forest', null);
+    const park = tiles.map(P => P.parks.find(o => nearPoly(o, gx, gy, 200 / m))).find(Boolean);
+    if (park) return out('park', park.name || nearestPoi('park', 400));
+    if (tiles.some(P => P.farms.some(o => nearPoly(o, gx, gy, 200 / m)))) return out('farm', null);
+    if (town && td < 2000) return out('town', town);
+    return out(null, null);
+  }
+  const around = async (lat, lon) => (await describe(lat, lon)).kind;
+  // Places with icons within `metres` of a point, nearest first: [{ lat, lon, type, name, metres }]
+  async function poisNear(lat, lon, metres) {
+    const [gx, gy] = toG(lat, lon), m = metresPerG(lat), out = [];
+    for (const P of await tilesAround(lat, lon)) for (const p of P.pois || []) {
+      const d = Math.hypot(p.x - gx, p.y - gy) * m;
+      if (d <= metres) { const [la, lo] = fromG(p.x, p.y); out.push({ lat: la, lon: lo, type: p.type, name: p.name, metres: d }); }
+    }
+    return out.sort((a, b) => a.metres - b.metres);
   }
 
   // Things to spot beside the road the car is already on, up to `metres` ahead: one where each new kind of place starts.
@@ -284,5 +325,5 @@ const Tiles = (() => {
     return { lat: la, lon: lo2, place: best.place, metres: best.along, trail };   // trail is [lon, lat] pairs from the car to the spot
   }
 
-  return { init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, Z };
+  return { init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, poisNear, setPlaces: p => { places = p; }, Z };
 })();

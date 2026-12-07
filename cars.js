@@ -1,9 +1,18 @@
-// cars.js: the family's car. Five shapes, any paint, or a drawing a grown-up has approved.
+// cars.js: the family's ride. The rides listed in rides.json, any paint, or a drawing a grown-up has approved.
 // A painted car is the neutral grey base picture with the paint laid over the painted panels only (the mask), blended with multiply.
 // Everything is painted on a canvas, so it works the same in every browser and on the map. Nothing leaves the device.
 const Cars = (() => {
   const DIR = 'assets/cars/';
-  const SHAPES = [['sedan', 'Swift', 'Sedan'], ['hatch', 'Pebble', 'Hatchback'], ['suv', 'Roamer', 'SUV'], ['pickup', 'Timber', 'Pickup'], ['van', 'Wander', 'Van']].map(([id, name, kind]) => ({ id, name, kind }));
+  // Filled from rides.json by load(); this short list is only used if that file cannot be read.
+  const SHAPES = [['sedan', 'Swift', 'Sedan'], ['hatch', 'Pebble', 'Hatchback'], ['suv', 'Roamer', 'SUV'], ['pickup', 'Timber', 'Pickup'], ['van', 'Wander', 'Van']].map(([id, name, kind]) => ({ id, name, kind, status: 'ready' }));
+  let loaded = null;
+  function load() {
+    return loaded || (loaded = fetch('rides.json').then(r => r.json()).then(d => {
+      const list = (d.rides || []).filter(r => /^[a-z0-9]+$/.test(r.id || '') && r.name);
+      if (list.length) SHAPES.splice(0, SHAPES.length, ...list.map(r => ({ id: r.id, name: r.name, kind: r.kind || '', status: r.status === 'soon' ? 'soon' : 'ready', mapWidth: +r.mapWidth || 84 })));
+    }).catch(() => {}));
+  }
+  const ready = id => SHAPES.some(s => s.id === id && s.status === 'ready');
   const PAINTS = [['Red', '#C8273B'], ['Blue', '#1F5FD0'], ['White', '#F4F5F7'], ['Silver', '#AEB4C0'], ['Black', '#2A2D36'], ['Green', '#2F6B4A'], ['Sunshine', '#F2B544'], ['Grape', '#7A5CE0']].map(([name, c]) => ({ name, c }));
   const imgs = {};
   const img = src => imgs[src] || (imgs[src] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }));
@@ -12,7 +21,7 @@ const Cars = (() => {
   function ride() {
     let r = {};
     try { r = JSON.parse(localStorage.getItem('tr_ride') || '{}'); } catch (e) {}
-    if (r.shape !== 'draw' && !SHAPES.some(s => s.id === r.shape)) r.shape = 'sedan';
+    if (r.shape !== 'draw' && !ready(r.shape)) r.shape = 'sedan';
     if (!/^#[0-9a-f]{6}$/i.test(r.paint || '')) r.paint = PAINTS[0].c;
     if (r.shape === 'draw' && !drawing()) r.shape = 'sedan';
     return r;
@@ -56,5 +65,5 @@ const Cars = (() => {
       return c;
     } catch (e) { return simple(view, colour); }
   }
-  return { SHAPES, PAINTS, DIR, ride, save, drawing, saveDrawing, paint };
+  return { SHAPES, PAINTS, DIR, load, ride, save, drawing, saveDrawing, paint };
 })();

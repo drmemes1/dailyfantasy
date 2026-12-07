@@ -2,7 +2,7 @@ import json, os, sys, tarfile, urllib.request, wave, io, shutil, subprocess
 subprocess.check_call([sys.executable, "lines.py"])
 D = json.load(open("data.json"))
 os.makedirs("public/audio", exist_ok=True)
-for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json"):
+for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json"):
     shutil.copy(f, "public/" + f)
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car

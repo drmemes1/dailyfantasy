@@ -6,6 +6,7 @@ const Garage = (() => {
   let state = null, padOpen = false, drew = false, stroke = null;
 
   async function show() {
+    await Cars.load();
     state = Cars.ride();
     document.getElementById('garage').style.display = 'block';
     if (!$('shapes').children.length) build();
@@ -15,9 +16,10 @@ const Garage = (() => {
   function build() {
     Cars.SHAPES.forEach(s => {
       const b = document.createElement('button'); b.dataset.id = s.id;
-      b.innerHTML = '<img alt=""><span></span><small></small>'; b.querySelector('span').textContent = s.name; b.querySelector('small').textContent = s.kind;
+      b.innerHTML = '<img alt=""><span></span><small></small>'; b.querySelector('span').textContent = s.name; b.querySelector('small').textContent = s.status === 'soon' ? 'Coming soon' : s.kind;
       const im = b.querySelector('img'); im.src = Cars.DIR + s.id + '-side.png'; im.onerror = () => im.remove();
-      b.onclick = () => { state.shape = s.id; padOpen = false; Cars.save(state); render(); };
+      if (s.status === 'soon') { b.disabled = true; b.classList.add('soon'); b.setAttribute('aria-label', s.name + ', coming soon'); }   // locked until its pictures arrive
+      else b.onclick = () => { state.shape = s.id; padOpen = false; Cars.save(state); render(); };
       $('shapes').appendChild(b);
     });
     const d = document.createElement('button'); d.dataset.id = 'draw';

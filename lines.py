@@ -97,5 +97,12 @@ NEAR = {
 }
 for k, s in NEAR.items():
     L[f"near_{k}"] = s
+# Places with icons (places.json): the fact behind "Hear Juniper tell it", and the line said when the car drives past one.
+PL = json.load(open("places.json", encoding="utf-8"))
+for t in PL["types"]:
+    if not t.get("id", "").replace("_", "").isalpha() or not t.get("fact") or not t.get("spot") or not t.get("icon") or not t.get("match"):
+        raise SystemExit(f"places.json: type {t.get('id')!r} needs id, icon, match, fact and spot")
+    L[f"poi_{t['id']}_fact"] = t["fact"]
+    L[f"poi_{t['id']}_spot"] = t["spot"]
 json.dump({"near": NEAR, "lines": L, "questions": Q, "treasures": treasures, "missions": M, "ask": A, "far": FAR}, open("data.json", "w"))
 print(len(L), "lines", len(Q), "questions", len(M), "missions", len(A), "ask")
