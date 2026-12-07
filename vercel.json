@@ -1,14 +1,6 @@
 {
-  "version": 2,
-  "functions": {
-    "api/*.js": {
-      "runtime": "@vercel/node@3.0.0"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/public/$1"
-    }
-  ]
+  "buildCommand": "bash build.sh",
+  "installCommand": "echo skip",
+  "outputDirectory": "public",
+  "framework": null
 }

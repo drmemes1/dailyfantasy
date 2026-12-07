@@ -1,8 +1,8 @@
-.next/
-node_modules/
+_py/
+_voice/
+_gp.py
+public/
+data.json
+__pycache__/
 .vercel
-.env
-.env.local
-*.log
 .DS_Store
-package-lock.json

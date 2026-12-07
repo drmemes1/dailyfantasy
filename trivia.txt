@@ -1,0 +1,187 @@
+# Treasure Road trivia. Anyone can add questions to this file.
+# Leave one blank line between questions. Each question has four lines:
+#   ages:   little (ages 4 to 6) or big (ages 7 to 10)
+#   ask:    the question Juniper reads aloud
+#   answer: the short answer shown on screen
+#   say:    what Juniper says afterwards, starting with the answer
+# Keep it kind, true and easy to say out loud. Add new questions at the end.
+
+ages: little
+ask: What sound does a cow make?
+answer: Moo!
+say: Moo! Cows moo to talk to each other.
+
+ages: little
+ask: What color is the sky on a sunny day?
+answer: Blue
+say: Blue! The sky is blue on a sunny day.
+
+ages: little
+ask: How many wheels does a car have?
+answer: Four
+say: Four! One, two, three, four wheels.
+
+ages: little
+ask: What do bees make?
+answer: Honey
+say: Honey! Bees make sweet honey from flowers.
+
+ages: little
+ask: Which animal has a long trunk?
+answer: An elephant
+say: An elephant! It uses its trunk like a hand.
+
+ages: little
+ask: What do you wear on your feet?
+answer: Shoes
+say: Shoes! And socks to keep your toes warm.
+
+ages: little
+ask: What shape is a wheel?
+answer: A circle
+say: A circle! Wheels are round so they can roll.
+
+ages: little
+ask: Which is bigger, a mouse or a horse?
+answer: A horse
+say: A horse! A horse is much bigger than a little mouse.
+
+ages: little
+ask: What do birds use to fly?
+answer: Wings
+say: Wings! Birds flap their wings to fly.
+
+ages: little
+ask: How many legs does a dog have?
+answer: Four
+say: Four! Dogs run on four legs.
+
+ages: little
+ask: What does a red traffic light mean?
+answer: Stop
+say: Stop! Red means stop, and green means go.
+
+ages: little
+ask: What animal says quack?
+answer: A duck
+say: A duck! Quack, quack.
+
+ages: little
+ask: What number comes after five?
+answer: Six
+say: Six! Five, then six.
+
+ages: little
+ask: Where do fish live?
+answer: In water
+say: In water! Fish swim in rivers, lakes and the sea.
+
+ages: little
+ask: What twinkles in the sky at night?
+answer: Stars
+say: Stars! They twinkle high up in the night sky.
+
+ages: little
+ask: What yellow fruit do monkeys love?
+answer: A banana
+say: A banana! Monkeys love bananas.
+
+ages: little
+ask: In which season does snow fall?
+answer: Winter
+say: Winter! Snow falls when it is very cold.
+
+ages: little
+ask: What do cows give us to drink?
+answer: Milk
+say: Milk! Cows give us milk.
+
+ages: big
+ask: What is the biggest planet in our solar system?
+answer: Jupiter
+say: Jupiter! It is so big that all the other planets could fit inside it.
+
+ages: big
+ask: How many legs does a spider have?
+answer: Eight
+say: Eight! Insects have six legs, but spiders have eight.
+
+ages: big
+ask: What do you call a baby frog?
+answer: A tadpole
+say: A tadpole! It swims with a tail before it grows legs.
+
+ages: big
+ask: Which animal builds dams in rivers?
+answer: A beaver
+say: A beaver! Beavers cut down trees with their strong teeth.
+
+ages: big
+ask: What is the largest ocean on Earth?
+answer: The Pacific Ocean
+say: The Pacific Ocean! It covers about one third of our planet.
+
+ages: big
+ask: How many states are in the United States?
+answer: Fifty
+say: Fifty! There are fifty states.
+
+ages: big
+ask: What does a caterpillar turn into?
+answer: A butterfly
+say: A butterfly! Some caterpillars turn into moths, too.
+
+ages: big
+ask: How many minutes are in one hour?
+answer: Sixty
+say: Sixty! There are sixty minutes in an hour.
+
+ages: big
+ask: What is the fastest land animal?
+answer: The cheetah
+say: The cheetah! It can run about as fast as a car on the highway.
+
+ages: big
+ask: How many sides does a hexagon have?
+answer: Six
+say: Six! A honeycomb is made of hexagons.
+
+ages: big
+ask: What gives an electric car its power?
+answer: A battery
+say: A battery! It stores electricity, a bit like a giant phone battery.
+
+ages: big
+ask: What is the tallest animal in the world?
+answer: The giraffe
+say: The giraffe! Its long neck helps it reach leaves high in the trees.
+
+ages: big
+ask: Which planet is called the red planet?
+answer: Mars
+say: Mars! Its rusty dust makes it look red.
+
+ages: big
+ask: What do you call a scientist who studies dinosaur fossils?
+answer: A paleontologist
+say: A paleontologist! They dig up bones that are millions of years old.
+
+ages: big
+ask: How many continents are there on Earth?
+answer: Seven
+say: Seven! We are driving on one of them right now.
+
+ages: big
+ask: What is the largest animal that has ever lived?
+answer: The blue whale
+say: The blue whale! It is even bigger than the biggest dinosaurs.
+
+ages: big
+ask: What star is at the center of our solar system?
+answer: The Sun
+say: The Sun! All the planets travel around it.
+
+ages: big
+ask: What do plants need from the sun to make their food?
+answer: Light
+say: Light! Plants turn sunlight into food.

@@ -1,0 +1,7 @@
+# Kindness missions, one per line. Juniper reads one after every third treasure.
+Say something nice to someone in the car.
+Say thank you to the driver for the ride.
+Tell someone in the car what you like about them.
+Name one kind thing you can do for someone today.
+Say something you are thankful for.
+Give someone in the car a compliment.
