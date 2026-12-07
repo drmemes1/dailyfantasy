@@ -1,0 +1,60 @@
+// cars.js: the family's car. Five shapes, any paint, or a drawing a grown-up has approved.
+// A painted car is the neutral grey base picture with the paint laid over the painted panels only (the mask), blended with multiply.
+// Everything is painted on a canvas, so it works the same in every browser and on the map. Nothing leaves the device.
+const Cars = (() => {
+  const DIR = 'assets/cars/';
+  const SHAPES = [['sedan', 'Sedan'], ['hatch', 'Hatchback'], ['suv', 'SUV'], ['pickup', 'Pickup'], ['van', 'Van']].map(([id, name]) => ({ id, name }));
+  const PAINTS = [['Red', '#C8273B'], ['Blue', '#1F5FD0'], ['White', '#F4F5F7'], ['Silver', '#AEB4C0'], ['Black', '#2A2D36'], ['Green', '#2F6B4A'], ['Sunshine', '#F2B544'], ['Grape', '#7A5CE0']].map(([name, c]) => ({ name, c }));
+  const imgs = {};
+  const img = src => imgs[src] || (imgs[src] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }));
+
+  // The choice is kept in this browser only. The drawing is stored only after a grown-up approves it.
+  function ride() {
+    let r = {};
+    try { r = JSON.parse(localStorage.getItem('tr_ride') || '{}'); } catch (e) {}
+    if (r.shape !== 'draw' && !SHAPES.some(s => s.id === r.shape)) r.shape = 'sedan';
+    if (!/^#[0-9a-f]{6}$/i.test(r.paint || '')) r.paint = PAINTS[0].c;
+    if (r.shape === 'draw' && !drawing()) r.shape = 'sedan';
+    return r;
+  }
+  const save = r => { try { localStorage.setItem('tr_ride', JSON.stringify({ shape: r.shape, paint: r.paint })); } catch (e) {} };
+  function drawing() { try { return localStorage.getItem('tr_drawing'); } catch (e) { return null; } }
+  function saveDrawing(url) { try { url ? localStorage.setItem('tr_drawing', url) : localStorage.removeItem('tr_drawing'); return true; } catch (e) { return false; } }
+
+  // A plain painted car for when the pictures are missing.
+  function simple(view, paint) {
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    if (view === 'top') {
+      c.width = 360; c.height = 180;
+      g.fillStyle = paint; g.strokeStyle = 'rgba(31,36,64,.35)'; g.lineWidth = 6;
+      g.beginPath(); g.roundRect(20, 25, 320, 130, 60); g.fill(); g.stroke();
+      g.fillStyle = '#3a4156'; g.beginPath(); g.roundRect(210, 45, 70, 90, 22); g.fill(); g.beginPath(); g.roundRect(70, 50, 50, 80, 18); g.fill();
+    } else {
+      c.width = 560; c.height = 210;
+      g.fillStyle = paint; g.beginPath(); g.roundRect(30, 80, 500, 80, 36); g.fill(); g.beginPath(); g.roundRect(140, 30, 260, 90, 50); g.fill();
+      g.fillStyle = '#9fb6d6'; g.beginPath(); g.roundRect(170, 48, 90, 50, 14); g.fill(); g.beginPath(); g.roundRect(275, 48, 95, 50, 14); g.fill();
+      g.fillStyle = '#2a2d36'; for (const x of [140, 420]) { g.beginPath(); g.arc(x, 162, 40, 0, 7); g.fill(); }
+      g.fillStyle = '#c9ccd6'; for (const x of [140, 420]) { g.beginPath(); g.arc(x, 162, 18, 0, 7); g.fill(); }
+    }
+    return c;
+  }
+
+  // Paint one view ('side' or 'top') of a shape. Resolves to a canvas.
+  async function paint(shape, view, colour) {
+    if (shape === 'draw') {
+      const url = drawing(); if (!url) return simple(view, colour);
+      const i = await img(url), c = document.createElement('canvas');
+      c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); return c;
+    }
+    try {
+      const [base, mask] = await Promise.all([img(DIR + shape + '-' + view + '.png'), img(DIR + shape + '-' + view + '-mask.png')]);
+      const w = base.naturalWidth, h = base.naturalHeight;
+      const tint = document.createElement('canvas'); tint.width = w; tint.height = h;
+      const t = tint.getContext('2d'); t.fillStyle = colour; t.fillRect(0, 0, w, h); t.globalCompositeOperation = 'destination-in'; t.drawImage(mask, 0, 0, w, h);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.drawImage(base, 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(tint, 0, 0);
+      return c;
+    } catch (e) { return simple(view, colour); }
+  }
+  return { SHAPES, PAINTS, DIR, ride, save, drawing, saveDrawing, paint };
+})();

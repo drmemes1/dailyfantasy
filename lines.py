@@ -38,5 +38,23 @@ for p, info in world["places"].items():
     L[f"p_{p}"] = info["say"]
 for i, t in enumerate(treasures):
     L[f"t{i+1}"] = f"You found the {t}!"
-json.dump({"lines": L, "questions": Q, "treasures": treasures, "missions": M}, open("data.json", "w"))
-print(len(L), "lines", len(Q), "questions", len(M), "missions")
+# Ask Groo: fixed answers to the starter questions, tapped only while parked.
+ICONS = {"sky", "bridge", "water", "road", "joke", "river"}
+A = []
+for i, b in enumerate(blocks("ask.txt")):
+    if not b.get("id", "").isalpha() or b.get("icon") not in ICONS or not b.get("ask"):
+        raise SystemExit(f"ask.txt: question {i+1} needs id (letters only), icon ({', '.join(sorted(ICONS))}) and ask")
+    says = [b[k] for k in ("say", "say2", "say3", "say4") if b.get(k)]
+    if b["icon"] != "road" and not says:
+        raise SystemExit(f"ask.txt: question {i+1} needs a say line")
+    for j, t in enumerate(says):
+        L[f"ask_{b['id']}{j+1}"] = t
+    A.append({"id": b["id"], "icon": b["icon"], "ask": b["ask"], "says": says})
+# How far this trip has gone, rounded, as whole sentences so they sound natural.
+FAR = list(range(1, 21)) + list(range(25, 101, 5))
+L["far_0"] = "We have only just started! We have gone less than one mile so far."
+for n in FAR:
+    L[f"far_{n}"] = f"We have driven about {n} mile{'s' if n > 1 else ''} so far. What great explorers!"
+L["far_more"] = "We have driven more than one hundred miles! What a big adventure."
+json.dump({"lines": L, "questions": Q, "treasures": treasures, "missions": M, "ask": A, "far": FAR}, open("data.json", "w"))
+print(len(L), "lines", len(Q), "questions", len(M), "missions", len(A), "ask")

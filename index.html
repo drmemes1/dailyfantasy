@@ -5,84 +5,210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Groo</title>
 <style>
-:root{--sky:#cfe6ee;
-  --chrome:#252a48;--chrome2:#30365a;--chromeInk:#f3f1ff;--chromeMute:#b9b6d9;
-  --card:#ffffffee;--cardInk:#22263b;--cardMute:#5d6180;--line:#dcd8ee;--magic:#8b7cf6;--gold:#f6c453;--good:#3f9a64;--goodBg:#dff1e4}
-@media (prefers-color-scheme:dark){:root{--sky:#16233a;
-  --chrome:#151829;--chrome2:#1f2338;--chromeInk:#e6e4f5;--chromeMute:#9895b8;
-  --card:#1f2335ee;--cardInk:#e8e6f6;--cardMute:#a6a3c4;--line:#34395a;--magic:#9184ea;--gold:#e2b64e;--good:#7fd1a0;--goodBg:#1f3a2c}}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(vendor/fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(vendor/fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(vendor/fonts/nunito-latin-800-normal.woff2) format("woff2")}
+/* Design tokens (see the design handoff). Night follows the system dark mode. */
+:root{--ink:#1F2440;--mute:#5A6078;--soft:#3D4560;--accent:#6C5CE7;--accentInk:#4B3FC4;--accentPale:#EEEAFD;--track:#E6E3F5;
+  --surface:rgba(255,255,255,.94);--card:#fff;--line:rgba(31,36,64,.08);--water:#D8E9F2;--land:#DDE6D3;
+  --amber:#F2B544;--amberInk:#B8741A;--heartInk:#C2456B;--good:#2E8B57;--reward:#FBF1DC;--rewardInk:#4A2E05;--rewardMute:#6B4A12;
+  --scrim:rgba(255,255,255,.3);--screen:#F3F6F7}
+@media (prefers-color-scheme:dark){#game{--ink:#E8ECF5;--mute:#A9B3C7;--soft:#C3CBDB;--accent:#9D8CFF;--accentInk:#B7ABFF;--accentPale:#2A2B4A;--track:#2B3350;
+  --surface:rgba(16,22,36,.92);--card:rgba(16,22,36,.96);--line:rgba(232,236,245,.10);--water:#14233A;--land:#1C3038;
+  --amber:#D9A03A;--amberInk:#D9A03A;--heartInk:#E58AA6;--good:#5FCB93;--reward:#3A2E17;--rewardInk:#FBE3B0;--rewardMute:#E3C68F;--scrim:rgba(8,12,22,.3)}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--chrome);color:var(--chromeInk);font:22px/1.35 ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow:hidden}
+body{font:600 20px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--screen);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.label{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.go{height:64px;padding:0 40px;border-radius:32px;border:0;background:var(--accent);color:#fff;font-size:22px;font-weight:800;white-space:nowrap}
+.quiet{height:52px;padding:0 24px;border-radius:26px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:800}
 
-/* start screen (parked only) */
-#setup{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-h1{font-size:58px;margin:0 0 6px;display:flex;align-items:center;gap:14px}
-#setup p{max-width:40ch;margin:0 0 22px;color:var(--chromeMute)}
-.pick{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-.pick button{font:inherit;font-size:28px;font-weight:700;padding:24px 32px;border-radius:22px;border:2px solid var(--magic);background:var(--chrome2);color:var(--chromeInk);cursor:pointer;min-width:230px}
-.pick small{display:block;font-size:17px;font-weight:400;color:var(--chromeMute)}
-#mapopt{margin-top:26px;max-width:46ch;font-size:17px;color:var(--chromeMute);text-align:left;display:flex;gap:12px;align-items:flex-start}
-#mapopt input{width:26px;height:26px;margin-top:2px;accent-color:var(--magic);flex:none}
-#mapopt b{color:var(--chromeInk)}
+/* ---------- start screen (parked only) ---------- */
+#setup{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+#setup h1{font-size:56px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+#setup p{max-width:44ch;margin:0 0 24px;color:var(--mute);font-weight:700}
+.pick{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.pick button{font-size:26px;font-weight:800;padding:22px 30px;border-radius:26px;border:3px solid #fff;background:#fff;min-width:230px}
+.pick button:hover,.pick button:focus-visible{border-color:var(--accent);outline:0}
+.pick small{display:block;font-size:17px;font-weight:700;color:var(--mute)}
+#mapopt{margin-top:26px;max-width:52ch;font-size:16px;color:var(--mute);text-align:left;display:flex;gap:12px;align-items:flex-start;font-weight:600}
+#mapopt input{width:26px;height:26px;margin-top:1px;accent-color:var(--accent);flex:none}
+#mapopt b{color:var(--ink)}
 
-/* game */
-#game{height:100%;display:none;flex-direction:column}
-#top{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--chrome)}
-#top .title{font-size:28px;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.pill{display:flex;align-items:center;gap:10px;padding:7px 18px 7px 8px;border-radius:999px;background:var(--chrome2);border:1px solid #ffffff22;font-size:18px;white-space:nowrap}
-.pill.plain{padding-left:16px}
-#jpill{flex:0 1 auto;min-width:0;overflow:hidden}
-#jtext{overflow:hidden;text-overflow:ellipsis}
-.dot{width:10px;height:10px;border-radius:50%;background:#6c6a85;flex:none}
-.dot.on{background:#5fd08a}
-#top .grow{flex:1}
-#stage{position:relative;flex:1;min-height:0;overflow:hidden}
-#map{position:absolute;inset:0;width:100%;height:100%;display:none;background:var(--sky)}
-#stage{background:radial-gradient(ellipse at 50% 40%,var(--chrome2),var(--chrome))}
-#note{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(620px,86%);text-align:center;color:var(--chromeInk)}
+/* ---------- Pick your ride (parked only) ---------- */
+#garage{height:100%;overflow:auto;display:none}
+.gscreen{max-width:1280px;margin:0 auto;padding:40px 64px;display:flex;flex-direction:column;gap:22px;min-height:100%}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ghead h1{margin:0;font-size:40px;line-height:1.15;font-weight:800}
+.sub{font-size:18px;font-weight:700;color:var(--mute)}
+.hero{position:relative;aspect-ratio:1152/330;min-height:220px;border-radius:32px;overflow:hidden;background:#D9E8F0;container-type:inline-size}
+.sun{position:absolute;left:53%;top:12%;width:7.3cqw;aspect-ratio:1;border-radius:50%;background:#FBE7B0}
+.hill1{position:absolute;left:-7%;bottom:18%;width:54%;height:52%;border-radius:50%;background:#C8DCC6}
+.hill2{position:absolute;right:-10%;bottom:15%;width:66%;height:60%;border-radius:50%;background:#BCD3BB}
+.road{position:absolute;left:0;right:0;bottom:0;height:25%;background:#3A4156}
+.lane{position:absolute;left:0;right:0;bottom:4%;height:4px;background:repeating-linear-gradient(90deg,#E9ECF2 0 44px,transparent 44px 88px)}
+.hero .chip{position:absolute;left:28px;top:24px;padding:8px 18px;border-radius:20px;background:#fff;font-size:20px;font-weight:800}
+#sideCar{position:absolute;left:24%;bottom:9%;width:48.6%;max-height:76%;object-fit:contain}
+#sideCar.drawn{left:30%;width:40%;bottom:12%;background:#fff;border-radius:20px;padding:8px}
+.shadow{position:absolute;left:26%;width:44.6%;bottom:8%;height:4%;border-radius:50%;background:rgba(10,12,24,.45)}
+.maptile{position:absolute;right:2%;top:7%;width:16.3%;aspect-ratio:188/166;border-radius:24px;overflow:hidden;background:#CFE3EA;border:4px solid #fff}
+.maptile .strip{position:absolute;left:-22%;top:35%;width:140%;height:27%;background:#F7F1E1;border-top:4px solid #E0D6BA;border-bottom:4px solid #E0D6BA;transform:rotate(-38deg)}
+.maptile canvas{position:absolute;left:14%;top:26%;width:72%;transform:rotate(-38deg)}
+.maptile canvas.drawn{transform:none;left:20%;width:60%;top:16%}
+.maptile span{position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:12px;background:#fff;font-size:13px;font-weight:800}
+/* drawing pad */
+#pad{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);width:min(560px,60%);display:none;flex-direction:column;gap:10px;align-items:center}
+#pad canvas{width:100%;aspect-ratio:560/260;background:#fff;border-radius:22px;border:3px dashed var(--mute);touch-action:none}
+#pad .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#pad .tools button,#pad .tools label{height:52px;padding:0 22px;border-radius:26px;border:0;background:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer}
+#pad .tools .use{background:var(--accent);color:#fff}
+#pad input{display:none}
+.shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:10px}
+.shapes button{height:116px;border-radius:22px;background:#fff;border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;font-weight:800;padding:4px}
+.shapes button[aria-pressed=true],.paints button[aria-pressed=true]{border-color:var(--accent)}
+.shapes img{display:block;width:100%;max-width:128px}
+.shapes .ico{width:40px;height:40px;color:var(--accent)}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.paints{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.paints button{width:52px;height:52px;border-radius:50%;padding:0;background:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center}
+.paints i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(31,36,64,.2)}
+.note{font-size:15px;font-weight:700;color:var(--mute)}
+/* grown-up check */
+#gate{position:fixed;inset:0;background:rgba(31,36,64,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+#gate .box{background:#fff;border-radius:32px;padding:32px 36px;max-width:560px;width:100%;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+#gate h2{margin:0;font-size:28px;font-weight:800}
+#gate img{max-width:100%;max-height:200px;border-radius:16px;border:1px solid var(--line)}
+#gate .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#hold{position:relative;overflow:hidden}
+#hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.3)}
+
+/* ---------- the game ---------- */
+#game{height:100%;display:none;position:relative;overflow:hidden;background:var(--water);color:var(--ink)}
+#map{position:absolute;inset:0;display:none;background:var(--water)}
+#note{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 200px;background:var(--land)}
 #note svg{width:120px;height:120px}
 #notetitle{font-size:30px;font-weight:800;margin:8px 0 6px}
-#notetext{font-size:20px;color:var(--chromeMute)}
-#car{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:58px;pointer-events:none;display:none;filter:drop-shadow(0 4px 6px #0005)}
-#chips{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:12px;pointer-events:none}
-.chip{background:var(--card);color:var(--cardInk);border-radius:18px;padding:8px 18px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px #0002}
-.chip .lab{font-size:15px;color:var(--cardMute);line-height:1.1}
-.chip .num{font-size:26px;font-weight:800;line-height:1.1}
-.chip svg{width:38px;height:38px;flex:none}
-#nextchip{margin-left:auto;min-width:330px}
-#nextchip .wrap{flex:1}
-#bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
-#fill{height:100%;width:0;background:var(--magic);transition:width 1s linear}
-#left{font-size:20px;font-weight:700;white-space:nowrap}
-#card{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(980px,94%);background:var(--card);color:var(--cardInk);border-radius:28px;padding:18px 28px 18px 18px;display:flex;gap:22px;align-items:center;box-shadow:0 6px 24px #0003;opacity:0;transition:opacity .6s}
+#notetext{font-size:20px;color:var(--mute);max-width:40ch}
+#scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .8s;pointer-events:none}
+#game.asking #scrim{opacity:1}
+#car{position:absolute;left:50%;top:58%;width:84px;transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none;display:none;filter:drop-shadow(0 3px 4px rgba(10,12,24,.35));transition:transform 1s linear}
+#car.drawn{width:64px;border-radius:10px;background:#fff;padding:3px}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:30px;height:60px;display:flex;align-items:center}
+#status{position:absolute;top:24px;left:24px;max-width:calc(100% - 340px);gap:14px;padding:0 22px 0 10px}
+#status .av{width:40px;height:40px;flex:none;border-radius:50%;background:var(--accentPale);display:flex;align-items:center;justify-content:center}
+#status .av svg{width:34px;height:34px}
+#status .dot{display:none;width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;margin-left:12px}
+#status .t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+#status small{font-size:13px;font-weight:700;color:var(--mute)}
+#jtext{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game.asking #status .av,#game.asking #status small{display:none}
+#game.asking #status .dot{display:block}
+#counts{position:absolute;top:24px;right:24px;gap:22px;padding:0 24px;font-size:22px;font-weight:800}
+#counts span{display:flex;align-items:center;gap:8px}
+#next{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);width:min(520px,calc(100% - 48px));padding:18px 26px;border-radius:26px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:opacity .6s}
+#game.asking #next,#game.asking #lines{opacity:0}
+#lines{transition:opacity .6s}
+#next .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+#next .t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+#next small{font-size:13px;font-weight:700;color:var(--mute)}
+#nextname{font-size:22px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#left{font-size:22px;font-weight:800;color:var(--accentInk);white-space:nowrap}
+#bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+#fill{height:100%;width:0;border-radius:4px;background:var(--accent);transition:width 1s linear}
+#lines{position:absolute;left:24px;bottom:32px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--soft);text-shadow:0 0 6px var(--water)}
+#lines span{display:flex;align-items:center;gap:8px}
+#lines i{width:8px;height:8px;border-radius:4px;background:#9AA1B5}
+#lines i.on{background:var(--good)}
+#askbtn{position:absolute;right:24px;bottom:40px;height:60px;padding:0 24px 0 16px;gap:10px;font-size:18px;font-weight:800;display:none}
+#askbtn .ico{color:var(--accent);width:28px;height:28px}
+#game.parked #askbtn{display:flex}
+#game.asking #askbtn,#game.askopen #askbtn{display:none}
+/* the question card */
+#card{position:absolute;left:96px;right:96px;bottom:48px;padding:36px 44px;border-radius:32px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:36px;opacity:0;transition:opacity .6s;pointer-events:none}
 #card.on{opacity:1}
-#card .av{width:110px;height:110px;flex:none;border-radius:50%;background:#e9e4ff;border:3px solid var(--magic);display:flex;align-items:center;justify-content:center}
-#card .txt{flex:1;min-width:0;border-left:2px solid var(--line);padding-left:22px}
-#where{font-size:16px;font-weight:700;color:var(--magic);text-transform:uppercase;letter-spacing:.06em;min-height:20px}
-#q{font-size:36px;font-weight:800;line-height:1.15;text-wrap:balance}
-#arow{display:flex;gap:18px;align-items:center;margin-top:10px;min-height:52px}
-#ans{display:none;align-items:center;gap:10px;font-size:30px;font-weight:800;background:var(--goodBg);color:var(--cardInk);border-radius:16px;padding:6px 18px;white-space:nowrap}
-#ans.on{display:flex}
-#st{font-size:21px;color:var(--cardMute)}
-.attr,.maplibregl-ctrl-attrib{font-size:11px!important;opacity:.55;background:transparent!important}
-.attr{position:absolute;right:8px;bottom:4px;color:var(--cardMute)}
-.attr a,.maplibregl-ctrl-attrib a{color:inherit!important}
-.pin{display:flex;flex-direction:column;align-items:center;position:relative}
-.pin-glow{position:absolute;top:2px;width:70px;height:70px;border-radius:50%;background:radial-gradient(#ffe9a8cc,#ffe9a800 70%)}
-.pin svg{position:relative}
-.pin-name{order:-1;margin-bottom:6px;background:var(--card);color:var(--cardInk);font-size:17px;font-weight:700;padding:4px 12px;border-radius:10px;box-shadow:0 2px 8px #0003;white-space:nowrap}
-@media (max-width:900px){#top .title span{display:none}#chips{flex-wrap:wrap}#nextchip{min-width:0;flex:1 1 100%}.chip .num{font-size:22px}#q{font-size:28px}#card .av{width:76px;height:76px}}
+#card .av{flex:none;width:112px;height:112px;border-radius:50%;border:4px solid var(--accent);display:flex;align-items:center;justify-content:center;transition:border-color .6s}
+#card .av svg{width:88px;height:88px}
+#card.answered .av{border-color:var(--good)}
+#card .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+#where{font-size:16px;font-weight:800;color:var(--accentInk);text-transform:uppercase;letter-spacing:.08em}
+#q{font-size:42px;font-weight:800;line-height:1.15;text-wrap:balance}
+#st{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;color:var(--mute);min-height:40px}
+#wave{display:none;align-items:center;gap:5px;height:40px}
+#wave i{width:6px;height:12px;border-radius:3px;background:var(--accent);transition:height .2s}
+#card.listening #wave{display:flex}
+#ansrow{display:none;align-items:center;gap:14px}
+#ansrow svg{width:40px;height:40px;flex:none}
+#anstext{font-size:48px;line-height:1.1;font-weight:800}
+#fact{display:none;margin:0;font-size:22px;line-height:1.35;color:var(--soft)}
+#card.answered #where,#card.answered #st{display:none}
+#card.answered #q{font-size:20px;font-weight:700;color:var(--mute)}
+#card.answered #ansrow{display:flex}
+#card.answered #fact{display:block}
+#reward{flex:none;width:200px;padding:20px;border-radius:24px;background:var(--reward);display:none;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#reward .r{width:56px;height:56px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;color:#4A2E05}
+#reward .r .ico{width:28px;height:28px;stroke-width:2.2}
+#reward small{font-size:14px;font-weight:700;color:var(--rewardMute)}
+#reward b{font-size:22px;line-height:1.15;font-weight:800;color:var(--rewardInk)}
+#card.rewarded #reward{display:flex}
+/* Ask Groo */
+#ask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(960px,calc(100% - 48px));max-height:calc(100% - 48px);overflow:auto;padding:28px 32px;border-radius:32px;background:var(--card);border:1px solid var(--line);display:none;flex-direction:column;gap:18px}
+#game.askopen #ask{display:flex}
+#ask .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#ask h2{margin:0;font-size:32px;font-weight:800;display:flex;align-items:center;gap:12px}
+#ask h2 svg{width:48px;height:48px}
+#askclose{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
+#askgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#askgrid button{min-height:96px;border-radius:24px;border:3px solid var(--line);background:var(--accentPale);display:flex;align-items:center;gap:14px;padding:12px 18px;font-size:21px;font-weight:800;text-align:left;line-height:1.2}
+#askgrid button[aria-pressed=true]{border-color:var(--accent)}
+#askgrid .ico{width:36px;height:36px;color:var(--accentInk)}
+#askans{min-height:96px;border-radius:24px;background:var(--reward);color:var(--rewardInk);padding:18px 24px;font-size:22px;line-height:1.4;font-weight:700}
+#askans:empty{display:none}
+#ask .note{color:var(--mute)}
+/* map pieces */
+.maplibregl-ctrl-bottom-right{bottom:6px!important;right:12px!important}
+.maplibregl-ctrl-attrib{font:600 11px Nunito,system-ui,sans-serif!important;background:transparent!important;color:var(--soft)!important;padding:0!important;margin:0!important}
+.maplibregl-ctrl-attrib a{color:inherit!important;text-decoration:none}
+.attr{position:absolute;right:16px;bottom:8px;font-size:11px;font-weight:600;color:var(--soft)}
+.pin{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pin-name{order:-1;padding:6px 14px;border-radius:16px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:800;white-space:nowrap}
+.pin-dot{width:52px;height:52px;border-radius:50%;background:var(--amber);border:4px solid #fff;display:flex;align-items:center;justify-content:center}
+.pin-dot svg{width:24px;height:24px;fill:none;stroke:#4A2E05;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* smaller screens: phones and tablets */
+@media (max-width:1000px){
+  .gscreen{padding:24px}.ghead h1{font-size:32px}.shapes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #card{left:16px;right:16px;bottom:16px;padding:20px 22px;gap:18px;flex-wrap:wrap}#card .av{width:76px;height:76px}#card .av svg{width:60px;height:60px}
+  #q{font-size:30px}#anstext{font-size:36px}#fact{font-size:19px}#reward{width:100%;flex-direction:row;padding:12px 16px}
+  #lines{bottom:150px}#askbtn{bottom:150px}#askgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  #status{left:12px;top:12px;max-width:calc(100% - 210px)}#counts{right:12px;top:12px;gap:12px;padding:0 14px;font-size:18px}
+  .ghead{flex-wrap:wrap}.ghead .go{width:100%}.hero{aspect-ratio:4/3}.hero .chip{left:16px;top:16px;font-size:17px}
+  #sideCar{left:8%;width:84%}.shadow{left:12%;width:76%}#sideCar.drawn{left:15%;width:70%}.maptile{width:34%;right:3%;top:5%}.sun{display:none}
+  #pad{width:88%}#jtext{font-size:16px}
+  #card .txt{flex-basis:100%}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}#setup h1{font-size:44px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Juniper, the fox trail guide -->
-  <symbol id="fox" viewBox="0 0 100 100"><path d="M18 14 L36 34 L22 46Z M82 14 L64 34 L78 46Z" fill="#e07a35"/><path d="M23 22 L32 33 L25 38Z M77 22 L68 33 L75 38Z" fill="#5a2f1d"/><ellipse cx="50" cy="56" rx="34" ry="30" fill="#ee8a43"/><path d="M50 86 C30 86 20 72 22 60 C32 66 42 64 50 72 C58 64 68 66 78 60 C80 72 70 86 50 86Z" fill="#fff6ea"/><ellipse cx="37" cy="52" rx="5" ry="6" fill="#2b2233"/><ellipse cx="63" cy="52" rx="5" ry="6" fill="#2b2233"/><circle cx="39" cy="50" r="1.8" fill="#fff"/><circle cx="65" cy="50" r="1.8" fill="#fff"/><ellipse cx="50" cy="68" rx="6" ry="4.5" fill="#2b2233"/><path d="M44 75 Q50 79 56 75" stroke="#2b2233" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
-  <symbol id="chest" viewBox="0 0 40 40"><rect x="5" y="17" width="30" height="18" rx="4" fill="#b9792f"/><path d="M5 20 a15 11 0 0 1 30 0z" fill="#d79a45"/><rect x="5" y="18" width="30" height="3" fill="#8a5a22"/><rect x="17" y="19" width="6" height="8" rx="1.5" fill="#f4dc8a"/></symbol>
-  <symbol id="star" viewBox="0 0 40 40"><path d="M20 4 L24.7 14.6 L36 15.6 L27.4 23 L30 34.2 L20 28.2 L10 34.2 L12.6 23 L4 15.6 L15.3 14.6Z" fill="#f6c453" stroke="#d9a32b" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="heart" viewBox="0 0 40 40"><path d="M20 34 C8 25 4 19 4 13 A8 8 0 0 1 20 10 A8 8 0 0 1 36 13 C36 19 32 25 20 34Z" fill="#f08aa0" stroke="#d9667f" stroke-width="2"/></symbol>
-  <symbol id="spark" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16Z" fill="#f6c453"/></symbol>
+  <symbol id="fox" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#EEEAFD"/><path d="M10 12l8 6h12l8-6-2 16-12 12-12-12z" fill="#E8833A"/><path d="M14 27l10 13 10-13-10 4z" fill="#FFFFFF"/><circle cx="19" cy="24" r="1.8" fill="#1F2440"/><circle cx="29" cy="24" r="1.8" fill="#1F2440"/><circle cx="24" cy="33" r="2" fill="#1F2440"/></symbol>
+  <symbol id="spark" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16Z" fill="#F2B544"/></symbol>
+  <!-- outline icons, 24 x 24 -->
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3 11a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8H3z"/><path d="M3 12h18M12 11v4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.5 1.9c-.4.1-.5.4-.5.8M12 13.5v.01"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L15.5 4.5a2.1 2.1 0 0 1 3 3L8 18z"/><path d="M13.5 6.5l3 3"/></symbol>
+  <symbol id="i-sky" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M8 19h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 19z"/></symbol>
+  <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 9h20M4 9v10M20 9v10M4 17a8 8 0 0 1 16 0"/><path d="M8 9v4M12 9v3M16 9v4"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18"/><path d="M8 13c0-2.5 2-4 4.5-4H15l2-2v4c0 1.5-1.5 2-3 2z"/><circle cx="14.5" cy="10" r=".3"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></symbol>
+  <symbol id="i-joke" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9.5v.01M15 9.5v.01"/></symbol>
+  <symbol id="i-river" viewBox="0 0 24 24"><path d="M5 3c4 3-2 6 2 9s-2 6 2 9M13 3c4 3-2 6 2 9s-2 6 2 9"/></symbol>
 </svg>
 
 <div id="setup">
@@ -97,40 +223,80 @@ h1{font-size:58px;margin:0 0 6px;display:flex;align-items:center;gap:14px}
   <p id="sofar" style="margin-top:20px"></p>
 </div>
 
-<div id="game">
-  <div id="top">
-    <div class="title"><svg width="30" height="30"><use href="#spark"/></svg><span>Groo</span></div>
-    <div class="pill" id="jpill"><svg width="40" height="40"><use href="#fox"/></svg><span id="jtext">Juniper is getting ready</span></div>
-    <div class="grow"></div>
-    <div class="pill plain"><span class="dot" id="micdot"></span><span id="mictext">Mic off</span></div>
-    <div class="pill plain"><span class="dot" id="gpsdot"></span><span id="gpstext">Finding the car</span></div>
-  </div>
-  <div id="stage">
-    <!-- shown when the map cannot be: waiting for location, map turned off, or a screen without 3D -->
-    <div id="note"><svg><use href="#fox"/></svg><div id="notetitle">Finding the car…</div><div id="notetext">Treasures still come as you drive.</div></div>
-    <div id="map"></div>
-    <!-- the family car, seen from above, always pointing up the screen -->
-    <svg id="car" viewBox="0 0 60 100" aria-hidden="true"><ellipse cx="30" cy="52" rx="34" ry="46" fill="#8b7cf633"/><rect x="10" y="10" width="40" height="80" rx="16" fill="#f7f5ff" stroke="#8b7cf6" stroke-width="3"/><rect x="15" y="26" width="30" height="16" rx="5" fill="#9fb6d6"/><rect x="15" y="64" width="30" height="12" rx="5" fill="#9fb6d6"/><rect x="17" y="46" width="26" height="14" rx="4" fill="#e9e6f7"/><circle cx="18" cy="14" r="3" fill="#ffe9a8"/><circle cx="42" cy="14" r="3" fill="#ffe9a8"/></svg>
-    <div id="chips">
-      <div class="chip"><svg><use href="#chest"/></svg><div><div class="lab">Treasures</div><div class="num" id="ntreas">0</div></div></div>
-      <div class="chip"><svg><use href="#star"/></svg><div><div class="lab">Calm stars</div><div class="num" id="ncalm">0</div></div></div>
-      <div class="chip"><svg><use href="#heart"/></svg><div><div class="lab">Kindness hearts</div><div class="num" id="nheart">0</div></div></div>
-      <div class="chip" id="nextchip"><svg><use href="#chest"/></svg><div class="wrap"><div class="lab">Next treasure</div><div id="bar"><div id="fill"></div></div></div><div id="left">&nbsp;</div></div>
+<div id="garage">
+  <div class="gscreen">
+    <div class="ghead"><div><h1>Pick your ride</h1><div class="sub">Match the car you are riding in, or use one you drew.</div></div><button class="go" id="startTrip">Start the trip</button></div>
+    <div class="hero">
+      <div class="sun"></div><div class="hill1"></div><div class="hill2"></div><div class="road"></div><div class="lane"></div>
+      <span class="chip" id="rideName">Sedan</span>
+      <div class="shadow" id="shadow"></div><canvas id="sideCar"></canvas>
+      <div class="maptile" id="maptile"><div class="strip"></div><canvas id="topCar"></canvas><span>On the map</span></div>
+      <div id="pad">
+        <canvas id="padCanvas" width="560" height="260"></canvas>
+        <div class="tools">
+          <button id="padClear">Start again</button>
+          <label>Use a photo<input type="file" id="padPhoto" accept="image/*"></label>
+          <button class="use" id="padDone">Use my drawing</button>
+        </div>
+      </div>
     </div>
-    <div id="card"><div class="av"><svg width="92" height="92"><use href="#fox"/></svg></div><div class="txt"><div id="where"></div><div id="q"></div><div id="arow"><div id="ans"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--good)"/><path d="M8 15.5 l4.5 4.5 l9.5 -10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="anstext"></span></div><div id="st"></div></div></div></div>
+    <div><span class="label">Shape</span><div class="shapes" id="shapes"></div></div>
+    <div class="gfoot"><div class="paints"><span class="label" style="margin-right:8px">Paint</span><span id="paints" style="display:flex;gap:12px;flex-wrap:wrap"></span><b id="paintName" style="font-size:18px;margin-left:8px"></b></div><span class="note">A grown-up says yes before a drawing goes on the big screen.</span></div>
+  </div>
+  <div id="gate"><div class="box">
+    <h2>Grown-up check</h2>
+    <img id="gateImg" alt="The drawing">
+    <div class="note">Is this OK to show on the car screen? It stays on this device.</div>
+    <div class="row"><button class="go" id="hold"><i></i>Hold to say yes</button><button class="quiet" id="gateNo">Not now</button></div>
+  </div></div>
+</div>
+
+<div id="game">
+  <!-- shown when the map cannot be: waiting for location, map turned off, or a screen without 3D -->
+  <div id="note"><svg><use href="#fox"/></svg><div id="notetitle">Finding the car…</div><div id="notetext">Treasures still come as you drive.</div></div>
+  <div id="map"></div>
+  <!-- the family car, seen from above, pointing the way the car is going -->
+  <canvas id="car" aria-hidden="true"></canvas>
+  <div id="scrim"></div>
+  <div class="pill" id="status"><span class="av"><svg><use href="#fox"/></svg></span><span class="dot"></span><span class="t"><small>Juniper</small><span id="jtext">Getting ready</span></span></div>
+  <div class="pill" id="counts">
+    <span><svg class="ico" role="img" aria-label="Treasures" style="color:var(--amberInk)"><use href="#i-chest"/></svg><span id="ntreas">0</span></span>
+    <span><svg class="ico" role="img" aria-label="Calm stars" style="color:var(--amberInk)"><use href="#i-star"/></svg><span id="ncalm">0</span></span>
+    <span><svg class="ico" role="img" aria-label="Kindness hearts" style="color:var(--heartInk)"><use href="#i-heart"/></svg><span id="nheart">0</span></span>
+  </div>
+  <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Somewhere ahead</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
+  <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span><i id="gpsdot"></i><span id="gpstext">Finding the car</span></span></div>
+  <button class="pill" id="askbtn"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
+  <div id="card">
+    <div class="av"><svg><use href="#fox"/></svg></div>
+    <div class="txt">
+      <div id="where"></div><div id="q"></div>
+      <div id="st"><span id="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="sttext"></span></div>
+      <div id="ansrow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="var(--good)"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="anstext"></span></div>
+      <p id="fact"></p>
+    </div>
+    <div id="reward"><span class="r"><svg class="ico"><use id="rewardicon" href="#i-chest"/></svg></span><div><small id="rewardtop">You found the</small><br><b id="rewardname"></b></div></div>
+  </div>
+  <div id="ask">
+    <div class="head"><h2><svg><use href="#fox"/></svg>Ask Groo anything</h2><button id="askclose" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div id="askgrid"></div>
+    <div id="askans"></div>
+    <div class="note">Tap only while parked. These buttons go away when the car moves.</div>
   </div>
 </div>
 <script src="tiles.js"></script>
 <script src="map.js"></script>
+<script src="cars.js"></script>
+<script src="garage.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>Math.random()<.5;
 const SPACING=1,FIRST=.25,MPS=30/3600;
-// Simulated drive for desk testing: ?sim=sample replays routes/sample.json, ?sim=none tests the no-location fallback, &speed=10 runs ten times faster.
+// Simulated drive for desk testing: ?sim=sample replays routes/sample.json, ?sim=park stops after a short drive, ?sim=none tests the no-location fallback, &speed=10 runs ten times faster.
 const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,Math.min(60,+P.get('speed')||1)),T0=Date.now();
 const T=()=>SIM?T0+(Date.now()-T0)*SPEED:Date.now();
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[]},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[]},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
 let found=[],asked=[],calm=0,hearts=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
-let round=false,mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='';
+let round=false,mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='',stillSince=null,askOpen=false,ride=null;
 try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;mapOn=localStorage.getItem('tr_map')!=='off'}catch(e){}
 const save=()=>{try{localStorage.setItem('tr_found',JSON.stringify(found));localStorage.setItem('tr_asked',JSON.stringify(asked));localStorage.setItem('tr_score',JSON.stringify({calm,hearts}))}catch(e){}};
 if(found.length)$('#sofar').textContent='Treasures found so far: '+found.length;
@@ -141,31 +307,39 @@ function remaining(){
   if(spot&&pos)return{rem:miles(pos,{la:spot.lat,lo:spot.lon}),span:Math.max(.05,spot.d0)};
   return{rem:Math.max(0,nextAt-dist),span:Math.max(.01,nextAt-prevAt)};
 }
+const placeName=p=>p&&W&&W.places[p]?W.places[p].name:null;
 function draw(){
   const {rem,span}=remaining();
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
   $('#left').textContent=round?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
+  $('#nextname').textContent=(spot&&placeName(spot.place))||'Somewhere ahead';
   $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;
 }
 const say=t=>{$('#jtext').textContent=t};
 function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95);return wait(900)}
+let playing=null;
 async function clip(id){
   try{if(ctx.state!=='running')await ctx.resume();
     const r=await fetch('audio/'+id+'.'+ext);if(!r.ok)throw 0;
     const b=await ctx.decodeAudioData(await r.arrayBuffer());
-    await new Promise(res=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(out);s.onended=res;s.start()});
+    await new Promise(res=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(out);s.onended=()=>{if(playing===s)playing=null;res()};playing=s;s.start()});
   }catch(e){await wait(2500)}
 }
+const hush=()=>{if(playing){try{playing.stop()}catch(e){}playing=null}};
 function level(){if(!micAn)return 0;micAn.getFloatTimeDomainData(micBuf);let s=0;for(const v of micBuf)s+=v*v;return Math.sqrt(s/micBuf.length)}
 function listen(max){
-  if(!micAn)return wait(7000).then(()=>false);
+  $('#card').classList.add('listening');
+  const bars=[...document.querySelectorAll('#wave i')],shape=[.5,.8,1,.8,.5];
+  const done=v=>{$('#card').classList.remove('listening');bars.forEach(b=>b.style.height='');return v};
+  if(!micAn)return wait(7000).then(()=>done(false));
   let base=0,n=0,hot=0,heard=false,quiet=0;const t0=performance.now();
   return new Promise(res=>{const iv=setInterval(()=>{
     const l=level(),t=performance.now()-t0;
+    bars.forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l*12)*26*shape[i])+'px');   // the bars rise gently when someone talks
     if(t<600){base+=l;n++;return}
     if(l>Math.max(base/n,.004)*2.2){hot++;quiet=0;if(hot>=3)heard=true}
-    else if(heard){quiet+=100;if(quiet>=1300){clearInterval(iv);res(true)}}
-    if(t>max){clearInterval(iv);res(heard)}
+    else if(heard){quiet+=100;if(quiet>=1300){clearInterval(iv);res(done(true))}}
+    if(t>max){clearInterval(iv);res(done(heard))}
   },100)});
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
@@ -176,35 +350,82 @@ function pick(place){
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
   const q=pool[Math.floor(Math.random()*pool.length)];asked.push(q.id);return q;
 }
+// The question card: 'ask' shows the place and the question; 'answer' shows the answer, the fun fact and the reward.
+function card(state,o={}){
+  const c=$('#card');c.classList.toggle('answered',state==='answer');c.classList.remove('rewarded');
+  if(o.where!=null)$('#where').textContent=o.where;
+  if(o.q!=null)$('#q').textContent=o.q;
+  if(o.st!=null)$('#sttext').textContent=o.st;
+  if(o.a!=null){$('#anstext').textContent=o.a;$('#fact').textContent=o.fact||''}
+}
+function reward(icon,top,name){$('#rewardicon').setAttribute('href','#i-'+icon);$('#rewardtop').textContent=top;$('#rewardname').textContent=name;$('#card').classList.add('rewarded')}
+// The fun fact without the answer repeated at the start ("Water! Bridges help..." becomes "Bridges help...").
+const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCase().startsWith(a.toLowerCase())?s.slice(a.length).replace(/^[!.?,]*\s*/,''):s};
 async function treasure(){
-  busy=true;round=true;draw();
+  busy=true;round=true;draw();setParked();
   const place=spot&&spot.place&&W&&W.places[spot.place]?spot.place:null;
   const q=pick(place);
-  $('#where').textContent=place?W.places[place].name:'Treasure ahead';
-  $('#q').textContent=q.q;$('#ans').classList.remove('on');$('#st').textContent='Listen…';$('#card').classList.add('on');
-  say('Juniper is asking a question');
+  card('ask',{where:placeName(place)||'Treasure ahead',q:q.q,st:'Listen…'});
+  $('#card').classList.add('on');$('#game').classList.add('asking');
+  say('Treasure time');
   await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));await clip(q.id+'q');
-  $('#st').textContent='Say your answer out loud';say('Juniper is listening');
+  card('ask',{st:'Listening. Say your answer out loud.'});
   const heard=await listen(11000);
-  $('#st').textContent=heard?'I heard you!':'';say('Juniper is answering');
+  card('ask',{st:heard?'I heard you!':'Here comes the answer'});
   await clip(heard?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
-  $('#anstext').textContent=q.a;$('#ans').classList.add('on');$('#st').textContent=q.s||'';await clip(q.id+'a');
-  const ti=found.length%10;found.push(ti);save();
-  $('#st').textContent='You found the '+D.treasures[ti]+'!';draw();
+  const ti=found.length%10;
+  card('answer',{a:q.a,fact:factOf(q)});await clip(q.id+'a');
+  found.push(ti);save();draw();
+  reward('chest','You found the',D.treasures[ti]||'treasure');
   await clip('t'+(ti+1));if(found.length%5===0)await clip('mile');
-  if(legGps>=.5&&!harsh){calm++;save();draw();$('#st').textContent='Calm driving star for the driver!';await clip('calm')}
+  if(legGps>=.5&&!harsh){calm++;save();draw();reward('star','A calm star for','the driver');await clip('calm')}
   legGps=0;harsh=false;
   if(found.length%3===0&&D.missions&&D.missions.length){
     const mi=(found.length/3-1)%D.missions.length;
-    await wait(1200);$('#where').textContent='Kindness mission';$('#q').textContent=D.missions[mi];$('#ans').classList.remove('on');$('#st').textContent='';
-    say('Juniper has a kindness mission');await clip('k'+(mi+1));say('Juniper is listening');
-    if(await listen(12000)){hearts++;save();draw();$('#st').textContent='Kindness heart earned!';await clip('kind')}
-    else{$('#st').textContent='';await clip('kindlater')}
+    await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi],st:''});
+    await clip('k'+(mi+1));card('ask',{st:'Listening. Say it out loud when you have done it.'});
+    if(await listen(12000)){hearts++;save();draw();card('ask',{st:'That was kind!'});reward('heart','You earned a','Kindness heart');await clip('kind')}
+    else{card('ask',{st:'We can try again later'});await clip('kindlater')}
   }
-  await wait(2500);$('#card').classList.remove('on');say('Juniper is watching for treasure');
+  await wait(2500);$('#card').classList.remove('on');$('#game').classList.remove('asking');say('Watching for treasure');
   lastPlace=place;spot=null;WorldMap.setTreasure(null);
-  prevAt=dist;nextAt=dist+SPACING;lastT=T();busy=false;round=false;draw();
+  prevAt=dist;nextAt=dist+SPACING;lastT=T();busy=false;round=false;draw();setParked();
 }
+
+// ---------- Ask Groo: fixed answers, tapped only while the car is parked ----------
+// Parked means the last location fix was recent, slower than 1 mph, and the car has been still for 3 seconds.
+const parked=()=>!!pos&&T()-lastFixT<30000&&pos.mph<1&&stillSince!=null&&T()-stillSince>=3000;
+function setParked(){
+  const ok=parked()&&!round;
+  $('#game').classList.toggle('parked',ok);
+  if(!ok&&askOpen)closeAsk();
+}
+let jokeTurn=0;
+function buildAsk(){
+  const g=$('#askgrid');g.innerHTML='';
+  for(const a of D.ask||[]){
+    const b=document.createElement('button');b.dataset.id=a.id;
+    b.innerHTML='<svg class="ico"><use href="#i-'+a.icon+'"/></svg><span></span>';b.querySelector('span').textContent=a.ask;
+    b.onclick=()=>answerAsk(a,b);g.appendChild(b);
+  }
+}
+function openAsk(){if(!parked()||round)return;askOpen=true;$('#askans').textContent='';$('#game').classList.add('askopen');say('Ask me anything')}
+function closeAsk(){askOpen=false;hush();$('#game').classList.remove('askopen');document.querySelectorAll('#askgrid button').forEach(b=>b.setAttribute('aria-pressed',false));if(!round)say('Watching for treasure')}
+async function answerAsk(a,btn){
+  if(!parked()){closeAsk();return}
+  hush();document.querySelectorAll('#askgrid button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  let id,text;
+  if(a.icon==='road'){   // how far this trip has gone, rounded to a recorded answer
+    const m=dist,far=D.far||[];
+    if(m<1){id='far_0';text='We have only just started! We have gone less than one mile so far.'}
+    else if(m>far[far.length-1]+2.5){id='far_more';text='We have driven more than one hundred miles! What a big adventure.'}
+    else{const n=far.reduce((b,x)=>Math.abs(x-m)<Math.abs(b-m)?x:b,far[0]);id='far_'+n;text='We have driven about '+n+' mile'+(n>1?'s':'')+' so far. What great explorers!'}
+  }else{const k=a.says.length>1?(jokeTurn++%a.says.length):0;id='ask_'+a.id+(k+1);text=a.says[k]}
+  $('#askans').textContent=text;say('Juniper is answering');
+  await clip(id);if(askOpen)say('Ask me anything');
+}
+$('#askbtn').onclick=openAsk;$('#askclose').onclick=closeAsk;
+
 function fix(p){
   const c=p.coords,t=T();
   if(c.accuracy<=60){
@@ -214,8 +435,9 @@ function fix(p){
     else if(headFrom&&miles(headFrom,here)>.0095){const r=Math.PI/180,y=Math.sin((here.lo-headFrom.lo)*r)*Math.cos(here.la*r),x=Math.cos(headFrom.la*r)*Math.sin(here.la*r)-Math.sin(headFrom.la*r)*Math.cos(here.la*r)*Math.cos((here.lo-headFrom.lo)*r);heading=(Math.atan2(y,x)/r+360)%360}
     if(!headFrom||miles(headFrom,here)>.0095)headFrom=here;
     pos=here;pos.mph=c.speed!=null&&!isNaN(c.speed)?c.speed*2.23694:(pos.mph||0);
-    if(mapOn)WorldMap.follow(here.la,here.lo,heading,pos.mph);
-    seekSpot();
+    if(pos.mph<1){if(stillSince==null)stillSince=t}else stillSince=null;
+    if(mapOn){WorldMap.follow(here.la,here.lo,heading,pos.mph);turnCar()}
+    seekSpot();setParked();
   }
   if(last&&c.accuracy<=60){
     const d=miles(last,{la:c.latitude,lo:c.longitude}),dt=(t-last.t)/3600000;
@@ -228,6 +450,12 @@ function fix(p){
   }else if(c.accuracy<=60)last={la:c.latitude,lo:c.longitude,t};
   lastFixT=t;
 }
+// The car on the map: the chosen car in its paint, seen from above. The pictures face right, so a quarter turn points them up the screen.
+async function paintMapCar(){
+  const c=await Cars.paint(ride.shape,'top',ride.paint),el=$('#car');
+  el.width=c.width;el.height=c.height;el.getContext('2d').drawImage(c,0,0);el.classList.toggle('drawn',ride.shape==='draw');turnCar();
+}
+function turnCar(){const base=ride&&ride.shape==='draw'?0:-90;$('#car').style.transform='translate(-50%,-50%) rotate('+(base+WorldMap.turn(heading))+'deg)'}
 // Look for a real spot on the road ahead for the next treasure. Never blocks the game: if the map is slow, treasures come by distance.
 async function seekSpot(){
   if(!mapOn||spot||spotBusy||round||!pos||heading==null||Date.now()-spotTry<6000||T()-lastFixT>5000)return;
@@ -240,12 +468,12 @@ async function seekSpot(){
   spotBusy=false;
 }
 async function simulate(){
-  // Route file: {"points":[[lat,lon,mph],...]}. mph is optional and applies from that point on (default 30).
+  // Route file: {"points":[[lat,lon,mph],...]}. mph is optional and applies from that point on (default 30). mph 0 parks the car there.
   let pts;try{pts=(await (await fetch('routes/'+encodeURIComponent(SIM)+'.json')).json()).points}catch(e){return}
   if(!pts||pts.length<2)return;
   const R=3958.8,r=Math.PI/180,seg=[];let mph=30;
   for(let i=0;i<pts.length-1;i++){
-    const [a,b]=[pts[i],pts[i+1]];if(a[2])mph=a[2];
+    const [a,b]=[pts[i],pts[i+1]];if(a[2]!=null)mph=a[2];
     const x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;
     seg.push({a,b,len:R*Math.hypot(x,y),mph,hd:(Math.atan2(x,y)/r+360)%360});
   }
@@ -274,24 +502,27 @@ function tick(){
       :['Drawing the map…','Treasures still come as you drive.'];
     $('#notetitle').textContent=t;$('#notetext').textContent=x;
   }
-  if(want!==shown){shown=want;$('#map').style.display=want==='map'?'block':'none';$('#note').style.display=want==='map'?'none':'block';$('#car').style.display=want==='map'?'block':'none';if(want==='map')WorldMap.resize()}
+  if(want!==shown){shown=want;$('#map').style.display=want==='map'?'block':'none';$('#note').style.display=want==='map'?'none':'flex';$('#car').style.display=want==='map'?'block':'none';if(want==='map')WorldMap.resize()}
   let due=dist>=nextAt;
   if(spot&&pos){
     const dd=miles(pos,{la:spot.lat,lo:spot.lon});spotMin=Math.min(spotMin,dd);
     if(dd<.04||(spotMin<.15&&dd>spotMin+.03))due=true;                               // reached it, or just passed it
     else if(dd>spot.d0+.6){spot=null;WorldMap.setTreasure(null)}                    // we turned away: fall back to distance
   }
-  if(!busy&&now-lastT>45000&&(due||now-lastT>300000))treasure();
+  setParked();
+  if(!busy&&!askOpen&&now-lastT>45000&&(due||now-lastT>300000))treasure();
   else{draw();seekSpot()}
 }
-async function start(m){
-  mode=m;mapOn=$('#mapon').checked;try{localStorage.setItem('tr_map',mapOn?'on':'off')}catch(e){}
-  $('#setup').style.display='none';$('#game').style.display='flex';
+async function start(){
+  mapOn=$('#mapon').checked;try{localStorage.setItem('tr_map',mapOn?'on':'off')}catch(e){}
+  ride=Cars.ride();
+  $('#garage').style.display='none';$('#game').style.display='block';
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   const g=ctx.createGain(),cmp=ctx.createDynamicsCompressor();g.gain.value=2.4;g.connect(cmp).connect(ctx.destination);out=g;
-  draw();
+  draw();paintMapCar();
   try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
   try{D=await (await fetch('data.json')).json()}catch(e){}
+  buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
   if(SIM)simulate();
@@ -299,11 +530,13 @@ async function start(m){
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const src=ctx.createMediaStreamSource(st);micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(micAn)}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
-  say('Juniper is saying hello');await chime();await clip('intro');say('Juniper is watching for treasure');
+  say('Saying hello');await chime();await clip('intro');say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
   lastT=T()-20000;busy=false;
 }
-document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>start(b.dataset.m));
+// Start screen, then Pick your ride, then the trip. All of this happens while parked.
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#setup').style.display='none';Garage.show()});
+$('#startTrip').onclick=start;
 </script>
 </body>
 </html>

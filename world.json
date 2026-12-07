@@ -4,18 +4,18 @@
   "palette_about": "Colours for each story thing. 'day' is used in light mode and 'night' when the car is in dark mode. Keep them soft and low-contrast so they never pull the driver's eyes.",
   "palette": {
     "day": {
-      "land": "#e9e6cc", "meadow": "#d5e3b0", "forest": "#9fc58f", "tree": "#6f9e67", "sand": "#efe2bb",
-      "water": "#8ccbd8", "waterEdge": "#6fb3c4", "sparkle": "#c6e9ef",
-      "trail": "#f6ecd2", "trailEdge": "#c9b58c", "royalRoad": "#f4dba0", "royalEdge": "#c6a466",
-      "cottage1": "#f2dcbc", "cottage2": "#e9c7b0", "cottage3": "#d9d6e6", "castle": "#c3bddb",
-      "sky": "#cfe3ef", "magic": "#9b8cf2", "magicGlow": "#d9d2ff", "footsteps": "#b7acf5"
+      "land": "#DDE6D3", "meadow": "#D5E0C8", "forest": "#CCDABF", "tree": "#B4CDA6", "sand": "#EDE6D0",
+      "water": "#D8E9F2", "waterEdge": "#C3DBE6", "sparkle": "#F4F9FC",
+      "trail": "#F7F1E1", "trailEdge": "#E0D6BA", "royalRoad": "#F8ECCB", "royalEdge": "#DCCB9E",
+      "cottage1": "#FFF7E8", "cottage2": "#F5EDDD", "cottage3": "#ECEEF3", "castle": "#E3E0F2",
+      "sky": "#E4EFF4", "magic": "#6C5CE7"
     },
     "night": {
-      "land": "#1e2a30", "meadow": "#22352f", "forest": "#1f3a30", "tree": "#2c5141", "sand": "#2e3330",
-      "water": "#1b3a4f", "waterEdge": "#25506a", "sparkle": "#2f5d78",
-      "trail": "#4a4b4e", "trailEdge": "#2a2c30", "royalRoad": "#5b5545", "royalEdge": "#34322b",
-      "cottage1": "#3d3a37", "cottage2": "#3a3436", "cottage3": "#34374a", "castle": "#3c3955",
-      "sky": "#16233a", "magic": "#8f80e6", "magicGlow": "#3c356f", "footsteps": "#5d559a"
+      "land": "#1C3038", "meadow": "#1E343B", "forest": "#213B3F", "tree": "#284749", "sand": "#263538",
+      "water": "#14233A", "waterEdge": "#1A2C46", "sparkle": "#1F3452",
+      "trail": "#3B4D61", "trailEdge": "#2B3B4C", "royalRoad": "#465A70", "royalEdge": "#2B3B4C",
+      "cottage1": "#2F3F4D", "cottage2": "#2C3A47", "cottage3": "#33405A", "castle": "#3A3F5E",
+      "sky": "#14233A", "magic": "#9D8CFF"
     }
   },
 

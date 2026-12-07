@@ -1,0 +1,40 @@
+# Ask Groo: the questions children can tap while the car is parked.
+# Each answer is written here, read aloud by the narrator voice at build time, and never changes on the road.
+# Each question has:
+#   id:    a short name (letters only)
+#   icon:  sky, bridge, water, road, joke or river (the outline picture on its button)
+#   ask:   the button text
+#   say:   the answer Juniper reads out. Add say2, say3 for answers that take turns (like jokes).
+# The "road" question is special: its answer says how far this trip has gone, so it has no say line.
+# Keep answers true, kind, short and easy to say out loud. A person reads every change before it goes live.
+
+id: sky
+icon: sky
+ask: Why is the sky blue?
+say: Sunlight looks white, but it is made of all the colours of the rainbow. When sunlight bumps into the air, the blue light gets bounced all around the sky, so blue is what we see everywhere we look.
+
+id: bridge
+icon: bridge
+ask: How do bridges stay up?
+say: Bridges are built in clever shapes, like arches, triangles and strong cables. These shapes spread the weight out and push it down into the ground at each end, so the bridge can hold up lots of cars at once.
+
+id: water
+icon: water
+ask: What animals live near water?
+say: Lots of animals love the water! Ducks, frogs, turtles, beavers, otters and herons all live near rivers and lakes. Fish live right inside the water, and many birds come to drink and splash.
+
+id: far
+icon: road
+ask: How far have we gone?
+
+id: joke
+icon: joke
+ask: Tell me a joke.
+say: Why did the car get a blanket? Because it had a cold engine! Hee hee.
+say2: What do you call a sleeping dinosaur? A dino-snore!
+say3: Why do bees have sticky hair? Because they use honeycombs!
+
+id: river
+icon: river
+ask: Where does a river go?
+say: A river starts high up in hills and mountains, from rain and melting snow. It flows downhill, joining other streams as it goes, until it reaches a lake or the big salty sea.

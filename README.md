@@ -17,6 +17,12 @@ Add an optional `place:` line (bridge, river, lake, park, forest or town) to mak
 ## Re-theme the world
 Edit `world.json`: the colours for day and night, which real map things become which story things, and the names and lines Juniper uses for special places. No code changes needed.
 
+## Ask Groo
+While the car is parked, an "Ask Groo" button appears. It opens six starter questions with fixed, pre-recorded answers. Edit them in `ask.txt`. The buttons disappear as soon as the car moves; there is no open voice question yet (that needs a speech service and a kid-safe filter, and is not built).
+
+## Pick your ride
+Before the trip, children pick a car shape and paint, or draw their own car (or choose a photo on this device). A grown-up holds a button for two seconds before a drawing is used. The choice and the drawing stay in this browser. The car pictures are in `assets/cars/`: each shape has a grey base picture and a mask marking the painted panels, and the game paints them on a canvas. Without the pictures it draws a simple car instead. **Before release, confirm the car pictures are original or licensed; some look like real production cars.**
+
 ## Add kindness missions
 Edit `kindness.txt`, one mission per line.
 
@@ -27,10 +33,11 @@ Every addition is read by a person before it goes live. Questions must be true, 
 `bash build.sh` turns the text files into narrator audio and writes the site to `public/`.
 
 ## Test without a car
-- **Simulated drive:** open `index.html?sim=sample&speed=10`. It replays `routes/sample.json` ten times faster through the same code as real GPS. `?sim=brake` includes a hard stop, so no calm star should be given. `?sim=none` tests the no-location fallback. A route is a list of `[lat, lon, mph]` points; mph is optional.
+- **Simulated drive:** open `index.html?sim=sample&speed=10`. It replays `routes/sample.json` ten times faster through the same code as real GPS. `?sim=brake` includes a hard stop, so no calm star should be given. `?sim=park` drives a short way and then stays parked, to try Ask Groo. `?sim=none` tests the no-location fallback. A route is a list of `[lat, lon, mph]` points; mph is optional.
 - **Car browser check:** open `/test.html` in the car. It checks audio, microphone, location timing and speed, speech recognition, WebGL, wake lock and page pauses, and keeps a log you can copy. The log never contains your position.
 
 ## How the map works
 - `tiles.js` downloads and caches vector tiles, decodes them, follows the road the car is on, and chooses treasure spots on it. If the network is slow, treasures simply come by distance instead.
-- `map.js` draws the world as a 3D MapLibre GL map (in `vendor/`, BSD licence). If there is no location yet, the map is turned off, or the screen cannot draw 3D, Juniper shows a short note instead and the game carries on by voice.
+- `map.js` draws the world as a gently tilted MapLibre GL map (in `vendor/`, BSD licence), with the family's car drawn on top. If there is no location yet, the map is turned off, or the screen cannot draw 3D, Juniper shows a short note instead and the game carries on by voice.
 - Map data © OpenStreetMap contributors, tiles from OpenFreeMap © OpenMapTiles.
+- The Nunito font is stored in `vendor/fonts/` (SIL Open Font License), so no font is fetched from another site.

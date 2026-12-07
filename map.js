@@ -1,10 +1,11 @@
 // map.js: draws the storybook world around the car.
-// It is a 3D MapLibre GL map (cottages, forests, enchanted water), heading-up and slow. There is no other drawing:
+// It is a gently tilted MapLibre GL map (cottages, parks, calm water), heading-up and slow. There is no other drawing:
 // if a screen cannot show it, index.html shows a short note from Juniper instead and the game carries on by voice.
 // Nobody touches this map: it has no buttons, and it only moves slowly with the car.
 const WorldMap = (() => {
-  let world, el, tier = null, map = null, chest = null, chestEl = null, trail = [], steps = [];
+  let world, el, tier = null, map = null, chest = null, chestEl = null, trail = [];
   let bear = 0, zoom = 16, why = '';
+  const PITCH = 40;   // a gentle tilt: you can see what is ahead, but shapes stay flat and calm
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const pal = () => world.palette[dark.matches ? 'night' : 'day'];
   const ATTR = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
@@ -35,17 +36,17 @@ const WorldMap = (() => {
 
   // ---------- MapLibre style built from world.json ----------
   function pattern(kind, p) {
-    const s = 32, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d');
-    if (kind === 'trees') {
+    const s = 64, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d');
+    if (kind === 'trees') {   // a few round trees, well spaced
       g.fillStyle = p.forest; g.fillRect(0, 0, s, s); g.fillStyle = p.tree;
-      for (const [x, y, r] of [[8, 9, 5], [24, 23, 6], [23, 6, 3.5], [6, 25, 4]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-    } else {
-      g.fillStyle = p.water; g.fillRect(0, 0, s, s); g.strokeStyle = p.sparkle; g.lineWidth = 1.6; g.lineCap = 'round'; g.beginPath();
-      g.moveTo(4, 10); g.quadraticCurveTo(8, 7, 12, 10); g.moveTo(19, 25); g.quadraticCurveTo(23, 22, 27, 25); g.stroke();
+      for (const [x, y, r] of [[16, 18, 8], [46, 48, 9], [50, 14, 5]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    } else {   // one soft white ripple per tile on calm water
+      g.fillStyle = p.water; g.fillRect(0, 0, s, s); g.strokeStyle = p.sparkle; g.lineWidth = 2.5; g.lineCap = 'round'; g.beginPath();
+      g.moveTo(10, 22); g.quadraticCurveTo(16, 17, 22, 22); g.quadraticCurveTo(28, 27, 34, 22); g.stroke();
     }
     return c;
   }
-  const patternData = (kind, p) => pattern(kind, p).getContext('2d').getImageData(0, 0, 32, 32);
+  const patternData = (kind, p) => pattern(kind, p).getContext('2d').getImageData(0, 0, 64, 64);
   function style() {
     const p = pal(), mode = dark.matches ? 'night' : 'day', layers = [{ id: 'land', type: 'background', paint: { 'background-color': p.land } }];
     world.looks.forEach((L, n) => {
@@ -69,13 +70,12 @@ const WorldMap = (() => {
         layers.push({ ...base, id: 'look' + n, type: 'fill', paint: { 'fill-color': p[L.becomes] || p.meadow } });
       }
     });
-    layers.push({ id: 'steps', type: 'line', source: 'steps', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': p.footsteps, 'line-width': 5, 'line-opacity': 0.7, 'line-dasharray': [0.1, 2] } });
-    layers.push({ id: 'trail-glow', type: 'line', source: 'trail', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': p.magicGlow, 'line-width': 16, 'line-blur': 6, 'line-opacity': 0.8 } });
-    layers.push({ id: 'trail', type: 'line', source: 'trail', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': p.magic, 'line-width': 6 } });
+    // the road ahead to the next treasure, in the accent colour
+    layers.push({ id: 'trail', type: 'line', source: 'trail', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': p.magic, 'line-width': 7 } });
     const line = c => ({ type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c.length > 1 ? c : [] } } });
     return {
       version: 8,
-      sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: ATTR }, trail: line(trail), steps: line(steps) },
+      sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: ATTR }, trail: line(trail) },
       sky: { 'sky-color': p.sky, 'horizon-color': p.sky, 'fog-color': p.sky, 'sky-horizon-blend': 0.8, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 },
       layers
     };
@@ -83,7 +83,7 @@ const WorldMap = (() => {
   function makeGL(lat, lon) {
     try {
       map = new maplibregl.Map({
-        container: el, style: style(), center: [lon, lat], zoom, pitch: 55, bearing: bear, interactive: false, fadeDuration: 0,
+        container: el, style: style(), center: [lon, lat], zoom, pitch: PITCH, bearing: bear, interactive: false, fadeDuration: 0,
         attributionControl: { compact: false }, pixelRatio: Math.min(devicePixelRatio || 1, 1.5), maxPitch: 60
       });
     } catch (e) { return fallback('the map could not start'); }
@@ -97,8 +97,7 @@ const WorldMap = (() => {
   // ---------- the treasure pin ----------
   function pinElement(place) {
     const d = document.createElement('div'); d.className = 'pin';
-    d.innerHTML = '<div class="pin-glow"></div><svg viewBox="0 0 64 74" width="64" height="74"><path d="M32 72 L20 52 A28 28 0 1 1 44 52 Z" fill="#f6c453" stroke="#c98a1e" stroke-width="3"/><circle cx="32" cy="30" r="21" fill="#fff4d6"/><rect x="19" y="27" width="26" height="15" rx="3" fill="#b9792f"/><path d="M19 29 a13 9 0 0 1 26 0 z" fill="#d79a45"/><rect x="29" y="28" width="6" height="7" rx="1.5" fill="#f4dc8a"/></svg>' +
-      (place && world.places[place] ? '<div class="pin-name"></div>' : '');
+    d.innerHTML = '<div class="pin-dot"><svg viewBox="0 0 24 24"><use href="#i-chest"/></svg></div>' + (place && world.places[place] ? '<div class="pin-name"></div>' : '');
     const n = d.querySelector('.pin-name'); if (n) n.textContent = world.places[place].name;
     return d;
   }
@@ -116,8 +115,6 @@ const WorldMap = (() => {
     if (!tier) return;
     if (heading != null) { const d = ((heading - bear + 540) % 360) - 180; if (Math.abs(d) > 3) bear = (bear + Math.max(-20, Math.min(20, d)) + 360) % 360; }
     zoom += ((mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3) - zoom) * 0.15;
-    const last = steps[steps.length - 1];
-    if (!last || Math.hypot((last[0] - lon) * Math.cos(lat * Math.PI / 180), last[1] - lat) > 0.0001) { steps.push([lon, lat]); if (steps.length > 400) steps.shift(); }
     if (trail.length > 1) {   // drop the part of the trail the car has already driven
       let bi = 0, bd = 1 / 0; for (let i = 0; i < Math.min(trail.length - 1, 60); i++) { const d = Math.hypot((trail[i][0] - lon) * Math.cos(lat * Math.PI / 180), trail[i][1] - lat); if (d < bd) { bd = d; bi = i; } }
       trail = [[lon, lat], ...trail.slice(bi + 1)];
@@ -125,10 +122,12 @@ const WorldMap = (() => {
     if (tier === 'gl' && !map && el.clientWidth > 0) makeGL(lat, lon);   // only once the map area is on screen, so it gets the right size
     if (tier === 'gl' && map) {
       const h = el.clientHeight || 600;
-      map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: 55, padding: { top: h * 0.16, bottom: 0, left: 0, right: 0 }, duration: 1000, easing: t => t, essential: true });
-      setLine('steps', steps); setLine('trail', trail);
+      map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: PITCH, padding: { top: h * 0.16, bottom: 0, left: 0, right: 0 }, duration: 1000, easing: t => t, essential: true });
+      setLine('trail', trail);
     }
   }
 
-  return { init, follow, setTreasure, tier: () => tier, why: () => why, resize: () => map && map.resize() };
+  // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
+  const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
+  return { init, follow, setTreasure, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
 })();
