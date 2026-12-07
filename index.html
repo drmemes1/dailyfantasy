@@ -272,7 +272,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <span><svg class="ico" role="img" aria-label="Kindness hearts" style="color:var(--heartInk)"><use href="#i-heart"/></svg><span id="nheart">0</span></span>
     <span><svg class="ico" role="img" aria-label="Things spotted" viewBox="0 0 40 40" style="stroke:none"><use href="#spark"/></svg><span id="nspot">0</span></span>
   </div>
-  <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Somewhere ahead</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
+  <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
   <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span><i id="gpsdot"></i><span id="gpstext">Finding the car</span></span></div>
   <button class="pill" id="askbtn"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
   <div id="card">
@@ -321,7 +321,7 @@ function draw(){
   const {rem,span}=remaining();
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
   $('#left').textContent=round?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
-  $('#nextname').textContent=(spot&&placeName(spot.place))||'Somewhere ahead';
+  $('#nextname').textContent=(spot&&placeName(spot.place))||'Wherever we go';
   $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;$('#nspot').textContent=spotted;
 }
 const say=t=>{$('#jtext').textContent=t};
@@ -375,7 +375,8 @@ function reward(icon,top,name){$('#rewardicon').setAttribute('href','#i-'+icon);
 const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCase().startsWith(a.toLowerCase())?s.slice(a.length).replace(/^[!.?,]*\s*/,''):s};
 async function treasure(){
   busy=true;round=true;draw();setParked();
-  const place=spot&&spot.place&&W&&W.places[spot.place]?spot.place:null;
+  let place=null;
+  if(mapOn&&pos&&T()-lastFixT<15000){try{const k=await Promise.race([Tiles.around(pos.la,pos.lo),wait(1500)]);if(k&&W&&W.places[k]&&k!==lastPlace)place=k}catch(e){}}
   const q=pick(place);
   card('ask',{where:placeName(place)||'Treasure ahead',q:q.q,st:'Listen…'});
   $('#card').classList.add('on');$('#game').classList.add('asking');
@@ -488,7 +489,7 @@ async function seekSpies(){
   spyTry=Date.now();spyBusy=true;
   try{
     for(const s of await Tiles.spotsAhead(pos.la,pos.lo,heading,900)){
-      const near=o=>o.kind===s.kind&&miles(o,{la:s.lat,lo:s.lon})<.2;
+      const near=o=>o.kind===s.kind&&miles(o,{la:s.lat,lo:s.lon})<(o.kind==='bridge'?2:.3);   // a long bridge counts once
       if(spies.length>=4||spies.some(o=>near({kind:o.kind,la:o.lat,lo:o.lon}))||spyDone.some(near))continue;
       const close=spies.find(o=>miles({la:o.lat,lo:o.lon},{la:s.lat,lo:s.lon})<.08);   // one sparkle per place; a bridge beats the water under it
       if(close){if(s.kind!=='bridge')continue;spies.splice(spies.indexOf(close),1)}
@@ -526,17 +527,9 @@ async function spyMoment(kind){
 // A short, soft two-note sparkle, gentler than the treasure chime.
 function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.25,n+d+.02);g.gain.exponentialRampToValueAtTime(.001,n+d+.5);o.connect(g).connect(ctx.destination);o.start(n+d);o.stop(n+d+.55)}return wait(600)}
 
-// Look for a real spot on the road ahead for the next treasure. Never blocks the game: if the map is slow, treasures come by distance.
-async function seekSpot(){
-  if(!mapOn||spot||spotBusy||round||!pos||heading==null||Date.now()-spotTry<6000||T()-lastFixT>5000)return;
-  const left=(nextAt-dist)*1609;if(left<150)return;
-  spotTry=Date.now();spotBusy=true;
-  try{
-    const s=await Tiles.findSpot(pos.la,pos.lo,heading,left,lastPlace);
-    if(s&&!round&&!spot){spot=s;spot.d0=miles(pos,{la:s.lat,lo:s.lon});spotMin=1e9;nextAt=Math.max(dist+.1,dist+s.metres/1609*1.1);WorldMap.setTreasure(s);draw()}
-  }catch(e){}
-  spotBusy=false;
-}
+// Treasures are not pinned to a place on the map: a pin ahead looked like directions when the family was going another way.
+// They come by distance on whatever road the family takes, and the question matches the kind of place the car is at when it arrives.
+function seekSpot(){}
 async function simulate(){
   // Route file: {"points":[[lat,lon,mph],...]}. mph is optional and applies from that point on (default 30). mph 0 parks the car there.
   let pts;try{pts=(await (await fetch('routes/'+encodeURIComponent(SIM)+'.json')).json()).points}catch(e){return}
