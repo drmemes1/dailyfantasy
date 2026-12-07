@@ -7,7 +7,7 @@ for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
         shutil.copytree(d, "public/" + d, dirs_exist_ok=True)
-json.dump({k: D[k] for k in ("questions", "treasures", "missions", "ask", "far")}, open("public/data.json", "w"))
+json.dump({k: D[k] for k in ("questions", "treasures", "missions", "ask", "far", "near")}, open("public/data.json", "w"))
 URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz"
 os.makedirs("_voice", exist_ok=True)
 tgz = os.environ.get("VOICE_TGZ", "_voice/v.tar.gz")

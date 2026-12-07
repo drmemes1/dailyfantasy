@@ -125,7 +125,7 @@ const Tiles = (() => {
   function bbox(rings) { let a = 1 / 0, b = 1 / 0, c = -1 / 0, d = -1 / 0; for (const r of rings) for (const [x, y] of r) { if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; } return [a, b, c, d]; }
   function prepared(t) {
     if (t.prep) return t.prep;
-    const L = t.layers, roadSet = new Set(world.roads), P = { lines: [], grid: new Map(), water: [], waterways: [], parks: [], woods: [], towns: [] };
+    const L = t.layers, roadSet = new Set(world.roads), P = { lines: [], grid: new Map(), water: [], waterways: [], parks: [], woods: [], farms: [], towns: [] };
     for (const f of (L.transportation || { features: [] }).features) {
       if (f.type !== 2 || !roadSet.has(f.props.class) || f.props.brunnel === 'tunnel') continue;
       for (const r of f.geo()) {
@@ -145,6 +145,7 @@ const Tiles = (() => {
     polys('water', () => true, P.water);
     polys('park', () => true, P.parks);
     polys('landcover', p => p.class === 'wood' || p.class === 'forest', P.woods);
+    polys('landcover', p => p.class === 'farmland', P.farms);
     for (const f of ((L.waterway || {}).features || [])) if (f.type === 2) for (const r of f.geo()) P.waterways.push(toWorld(t, r));
     for (const f of ((L.place || {}).features || [])) if (f.type === 1 && ['city', 'town', 'village', 'hamlet', 'suburb'].includes(f.props.class)) for (const r of f.geo()) P.towns.push(toWorld(t, r)[0]);
     return (t.prep = P);
@@ -206,6 +207,57 @@ const Tiles = (() => {
     return { path, tiles, m };
   }
 
+  // What kind of place a point on the road is: bridge, river, lake, forest, park, farm, town, or null for plain road.
+  function kindAt(tiles, x, y, m, br) {
+    if (br) return 'bridge';
+    const water = tiles.map(P => P.water.find(o => nearPoly(o, x, y, 60 / m))).find(Boolean);
+    if (water) return water.cls === 'river' ? 'river' : 'lake';
+    if (tiles.some(P => P.waterways.some(w => nearLine(w, x, y, 40 / m)))) return 'river';
+    if (tiles.some(P => P.woods.some(o => nearPoly(o, x, y, 30 / m)))) return 'forest';
+    if (tiles.some(P => P.parks.some(o => nearPoly(o, x, y, 30 / m)))) return 'park';
+    if (tiles.some(P => P.farms.some(o => nearPoly(o, x, y, 30 / m)))) return 'farm';
+    if (tiles.some(P => P.towns.some(([tx, ty]) => Math.hypot(tx - x, ty - y) * m < 400))) return 'town';
+    return null;
+  }
+
+  // The most interesting kind of place close to a point, for Ask Groo's "What's around us?". Null if the map has nothing nearby.
+  async function around(lat, lon) {
+    const [gx, gy] = toG(lat, lon), m = metresPerG(lat), tx = Math.floor(gx / 4096), ty = Math.floor(gy / 4096), keys = [];
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) keys.push([tx + i, ty + j]);
+    const tiles = (await Promise.allSettled(keys.map(([x, y]) => get(x, y)))).filter(r => r.status === 'fulfilled').map(r => prepared(r.value));
+    const onBridge = tiles.some(P => P.lines.some(l => l.bridge && nearLine(l.pts, gx, gy, 25 / m)));
+    if (onBridge) return 'bridge';
+    const water = tiles.map(P => P.water.find(o => nearPoly(o, gx, gy, 300 / m))).find(Boolean);
+    if (water) return water.cls === 'river' ? 'river' : 'lake';
+    if (tiles.some(P => P.waterways.some(w => nearLine(w, gx, gy, 250 / m)))) return 'river';
+    if (tiles.some(P => P.woods.some(o => nearPoly(o, gx, gy, 200 / m)))) return 'forest';
+    if (tiles.some(P => P.parks.some(o => nearPoly(o, gx, gy, 200 / m)))) return 'park';
+    if (tiles.some(P => P.farms.some(o => nearPoly(o, gx, gy, 200 / m)))) return 'farm';
+    if (tiles.some(P => P.towns.some(([x, y]) => Math.hypot(x - gx, y - gy) * m < 2000))) return 'town';
+    return null;
+  }
+
+  // Things to spot beside the road the car is already on, up to `metres` ahead: one where each new kind of place starts.
+  // They follow whatever road the family chose, so they never ask anyone to go somewhere else.
+  async function spotsAhead(lat, lon, heading, metres) {
+    const ahead = await roadAhead(lat, lon, heading, metres);
+    if (!ahead || ahead.path.length < 2) return [];
+    const { path, tiles, m } = ahead, out = [];
+    let prev = 'start';
+    for (let k = 0; k < path.length - 1; k++) {
+      const [ax, ay, a0, br] = path[k], [bx, by, a1] = path[k + 1], steps = Math.max(1, Math.ceil((a1 - a0) / 40));
+      for (let s = 0; s < steps; s++) {
+        const f = s / steps, x = ax + (bx - ax) * f, y = ay + (by - ay) * f, along = a0 + (a1 - a0) * f;
+        const kind = kindAt(tiles, x, y, m, br);
+        if (kind !== prev && kind && along > 120 && !(prev === 'start' && kind !== 'bridge')) {
+          const [la, lo] = fromG(x, y); out.push({ lat: la, lon: lo, kind, along });
+        }
+        prev = kind;
+      }
+    }
+    return out;
+  }
+
   // Choose a treasure spot on the road ahead, about `target` metres away. Special places win over plain road.
   async function findSpot(lat, lon, heading, target, lastPlace) {
     const ahead = await roadAhead(lat, lon, heading, target + 900);
@@ -219,14 +271,7 @@ const Tiles = (() => {
       for (let s = 0; s < steps; s++) {
         const f = s / steps, x = ax + (bx - ax) * f, y = ay + (by - ay) * f, along = a0 + (a1 - a0) * f;
         if (along < lo || along > hi) continue;
-        let place = null;
-        const water = !br && tiles.map(P => P.water.find(o => nearPoly(o, x, y, 60 / m))).find(Boolean);
-        if (br) place = 'bridge';
-        else if (water) place = water.cls === 'river' ? 'river' : 'lake';
-        else if (tiles.some(P => P.waterways.some(w => nearLine(w, x, y, 40 / m)))) place = 'river';
-        else if (tiles.some(P => P.woods.some(o => nearPoly(o, x, y, 0)))) place = 'forest';
-        else if (tiles.some(P => P.parks.some(o => nearPoly(o, x, y, 0)))) place = 'park';
-        else if (tiles.some(P => P.towns.some(([tx, ty]) => Math.hypot(tx - x, ty - y) * m < 400))) place = 'town';
+        let place = kindAt(tiles, x, y, m, br);
         if (place && world.places && !world.places[place]) place = null;
         const score = (rank[place] || 0) - Math.abs(along - target) / 400 - (place && place === lastPlace ? 2.5 : 0);
         if (!best || score > best.score) best = { score, x, y, along, place };
@@ -239,5 +284,5 @@ const Tiles = (() => {
     return { lat: la, lon: lo2, place: best.place, metres: best.along, trail };   // trail is [lon, lat] pairs from the car to the spot
   }
 
-  return { init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, Z };
+  return { init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, Z };
 })();

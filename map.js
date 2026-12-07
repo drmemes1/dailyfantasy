@@ -102,11 +102,24 @@ const WorldMap = (() => {
     return d;
   }
   function setTreasure(spot) {
-    chest = spot; trail = spot ? spot.trail.slice() : [];
+    chest = spot; trail = [];   // no line to the chest: a line looked like directions
     if (tier === 'gl' && map) {
       if (chestEl) { chestEl.remove(); chestEl = null; }
       if (spot) chestEl = new maplibregl.Marker({ element: pinElement(spot.place), anchor: 'bottom' }).setLngLat([spot.lon, spot.lat]).addTo(map);
       setLine('trail', trail);
+    }
+  }
+
+  // ---------- things to spot beside the road: small calm sparkles, collected by driving past ----------
+  const spotEls = new Map();
+  function setSpots(list) {
+    if (tier !== 'gl' || !map) return;
+    const keep = new Set(list);
+    for (const [s, m] of spotEls) if (!keep.has(s)) { m.remove(); spotEls.delete(s); }
+    for (const s of list) if (!spotEls.has(s)) {
+      const d = document.createElement('div'); d.className = 'spy';
+      d.innerHTML = '<svg viewBox="0 0 40 40"><use href="#spark"/></svg>';
+      spotEls.set(s, new maplibregl.Marker({ element: d, anchor: 'center' }).setLngLat([s.lon, s.lat]).addTo(map));
     }
   }
 
@@ -129,5 +142,5 @@ const WorldMap = (() => {
 
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
-  return { init, follow, setTreasure, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
+  return { init, follow, setTreasure, setSpots, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
 })();

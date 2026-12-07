@@ -17,6 +17,10 @@ Add an optional `place:` line (bridge, river, lake, park, forest or town) to mak
 ## Re-theme the world
 Edit `world.json`: the colours for day and night, which real map things become which story things, and the names and lines Juniper uses for special places. No code changes needed.
 
+## I spy
+
+While driving, small sparkles appear beside the road the car is already on: bridges, rivers, lakes, woods, parks, farms and towns, read from the map on this device. Drive past one and Juniper says what you spotted; it counts in the sparkle number. Nothing to tap, and nothing ever leads off your route: sparkles come from whatever road you choose. The lines Juniper says are in `lines.py` (SPY), recorded at build time.
+
 ## Ask Groo
 While the car is parked, an "Ask Groo" button appears. It opens six starter questions with fixed, pre-recorded answers. Edit them in `ask.txt`. The buttons disappear as soon as the car moves; there is no open voice question yet (that needs a speech service and a kid-safe filter, and is not built).
 

@@ -172,6 +172,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .maplibregl-ctrl-attrib{font:600 11px Nunito,system-ui,sans-serif!important;background:transparent!important;color:var(--soft)!important;padding:0!important;margin:0!important}
 .maplibregl-ctrl-attrib a{color:inherit!important;text-decoration:none}
 .attr{position:absolute;right:16px;bottom:8px;font-size:11px;font-weight:600;color:var(--soft)}
+.spy{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid #F2B544;display:flex;align-items:center;justify-content:center}
+.spy svg{width:20px;height:20px}
 .pin{display:flex;flex-direction:column;align-items:center;gap:8px}
 .pin-name{order:-1;padding:6px 14px;border-radius:16px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:800;white-space:nowrap}
 .pin-dot{width:52px;height:52px;border-radius:50%;background:var(--amber);border:4px solid #fff;display:flex;align-items:center;justify-content:center}
@@ -210,6 +212,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <symbol id="i-water" viewBox="0 0 24 24"><path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18"/><path d="M8 13c0-2.5 2-4 4.5-4H15l2-2v4c0 1.5-1.5 2-3 2z"/><circle cx="14.5" cy="10" r=".3"/></symbol>
   <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></symbol>
   <symbol id="i-joke" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9.5v.01M15 9.5v.01"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><path d="M10.5 14h3M4 12l2.5-7h2.5l1 7M20 12l-2.5-7H15l-1 7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-5M12 3l6 7h-3l4 6H5l4-6H6z"/></symbol>
   <symbol id="i-river" viewBox="0 0 24 24"><path d="M5 3c4 3-2 6 2 9s-2 6 2 9M13 3c4 3-2 6 2 9s-2 6 2 9"/></symbol>
 </svg>
 
@@ -265,6 +270,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <span><svg class="ico" role="img" aria-label="Treasures" style="color:var(--amberInk)"><use href="#i-chest"/></svg><span id="ntreas">0</span></span>
     <span><svg class="ico" role="img" aria-label="Calm stars" style="color:var(--amberInk)"><use href="#i-star"/></svg><span id="ncalm">0</span></span>
     <span><svg class="ico" role="img" aria-label="Kindness hearts" style="color:var(--heartInk)"><use href="#i-heart"/></svg><span id="nheart">0</span></span>
+    <span><svg class="ico" role="img" aria-label="Things spotted" viewBox="0 0 40 40" style="stroke:none"><use href="#spark"/></svg><span id="nspot">0</span></span>
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Somewhere ahead</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
   <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span><i id="gpsdot"></i><span id="gpstext">Finding the car</span></span></div>
@@ -292,16 +298,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="garage.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>Math.random()<.5;
-const SPACING=1,FIRST=.25,MPS=30/3600;
+const SPACING=.6,FIRST=.25,MPS=30/3600;
 // Simulated drive for desk testing: ?sim=sample replays routes/sample.json, ?sim=park stops after a short drive, ?sim=none tests the no-location fallback, &speed=10 runs ten times faster.
 const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,Math.min(60,+P.get('speed')||1)),T0=Date.now();
 const NOSPEED=P.get('nospeed')==='1';   // &nospeed=1: the location gives no speed or heading, like some car browsers
 const T=()=>SIM?T0+(Date.now()-T0)*SPEED:Date.now();
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[]},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
-let found=[],asked=[],calm=0,hearts=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
+let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
 let round=false,mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='',stillSince=null,askOpen=false,ride=null;
-try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;mapOn=localStorage.getItem('tr_map')!=='off'}catch(e){}
-const save=()=>{try{localStorage.setItem('tr_found',JSON.stringify(found));localStorage.setItem('tr_asked',JSON.stringify(asked));localStorage.setItem('tr_score',JSON.stringify({calm,hearts}))}catch(e){}};
+try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;mapOn=localStorage.getItem('tr_map')!=='off'}catch(e){}
+const save=()=>{try{localStorage.setItem('tr_found',JSON.stringify(found));localStorage.setItem('tr_asked',JSON.stringify(asked));localStorage.setItem('tr_score',JSON.stringify({calm,hearts,spots:spotted}))}catch(e){}};
 if(found.length)$('#sofar').textContent='Treasures found so far: '+found.length;
 $('#mapon').checked=mapOn;
 
@@ -316,11 +322,11 @@ function draw(){
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
   $('#left').textContent=round?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
   $('#nextname').textContent=(spot&&placeName(spot.place))||'Somewhere ahead';
-  $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;
+  $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;$('#nspot').textContent=spotted;
 }
 const say=t=>{$('#jtext').textContent=t};
 function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95);return wait(900)}
-let playing=null;
+let playing=null,micSilent=false;
 async function clip(id){
   try{if(ctx.state!=='running')await ctx.resume();
     const r=await fetch('audio/'+id+'.'+ext);if(!r.ok)throw 0;
@@ -334,15 +340,18 @@ function listen(max){
   $('#card').classList.add('listening');
   const bars=[...document.querySelectorAll('#wave i')],shape=[.5,.8,1,.8,.5];
   const done=v=>{$('#card').classList.remove('listening');bars.forEach(b=>b.style.height='');return v};
-  if(!micAn)return wait(7000).then(()=>done(false));
-  let base=0,n=0,hot=0,heard=false,quiet=0;const t0=performance.now();
+  // No microphone on this screen (some car browsers give none): give time to say it, then share the answer kindly.
+  if(!micAn){$('#card').classList.remove('listening');return wait(7000).then(()=>done(false))}
+  // Voice detection: the microphone goes through a voice-band filter, and the road-noise level is tracked as it changes.
+  // Someone is talking when the level stays clearly above the noise for a moment.
+  let floor=0,n=0,hot=0,heard=false,quiet=0,peak=0;const t0=performance.now();
   return new Promise(res=>{const iv=setInterval(()=>{
-    const l=level(),t=performance.now()-t0;
-    bars.forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l*12)*26*shape[i])+'px');   // the bars rise gently when someone talks
-    if(t<600){base+=l;n++;return}
-    if(l>Math.max(base/n,.004)*2.2){hot++;quiet=0;if(hot>=3)heard=true}
-    else if(heard){quiet+=100;if(quiet>=1300){clearInterval(iv);res(done(true))}}
-    if(t>max){clearInterval(iv);res(done(heard))}
+    const l=level(),t=performance.now()-t0;peak=Math.max(peak,l);
+    bars.forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/Math.max(floor*4,.01))*26*shape[i])+'px');   // the bars rise gently when someone talks
+    if(t<500){floor+=l;n++;if(t>=400)floor/=n;return}
+    if(l>Math.max(floor*1.7,.0015)){hot++;quiet=0;if(hot>=2)heard=true}
+    else{hot=0;floor=floor*.95+l*.05;if(heard){quiet+=100;if(quiet>=1200){clearInterval(iv);res(done(true))}}}
+    if(t>max){clearInterval(iv);if(peak===0)micSilent=true;res(done(heard))}
   },100)});
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
@@ -372,9 +381,9 @@ async function treasure(){
   $('#card').classList.add('on');$('#game').classList.add('asking');
   say('Treasure time');
   await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));await clip(q.id+'q');
-  card('ask',{st:'Listening. Say your answer out loud.'});
+  card('ask',{st:micAn&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
   const heard=await listen(11000);
-  card('ask',{st:heard?'I heard you!':'Here comes the answer'});
+  card('ask',{st:heard?'I heard you!':'Let\'s find out!'});
   await clip(heard?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   const ti=found.length%10;
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.id+'a');
@@ -423,6 +432,9 @@ async function answerAsk(a,btn){
     if(m<1){id='far_0';text='We have only just started! We have gone less than one mile so far.'}
     else if(m>far[far.length-1]+2.5){id='far_more';text='We have driven more than one hundred miles! What a big adventure.'}
     else{const n=far.reduce((b,x)=>Math.abs(x-m)<Math.abs(b-m)?x:b,far[0]);id='far_'+n;text='We have driven about '+n+' mile'+(n>1?'s':'')+' so far. What great explorers!'}
+  }else if(a.icon==='look'){   // what kind of place is close by, from the map already on this device
+    let k=null;try{if(pos)k=await Tiles.around(pos.la,pos.lo)}catch(e){}
+    const n=D.near||{};id=k&&n[k]?'near_'+k:'near_none';text=n[k||'none']||'';
   }else{const k=a.says.length>1?(jokeTurn++%a.says.length):0;id='ask_'+a.id+(k+1);text=a.says[k]}
   $('#askans').textContent=text;say('Juniper is answering');
   await clip(id);if(askOpen)say('Ask me anything');
@@ -468,6 +480,52 @@ async function paintMapCar(){
   el.width=c.width;el.height=c.height;el.getContext('2d').drawImage(c,0,0);el.classList.toggle('drawn',ride.shape==='draw');turnCar();
 }
 function turnCar(){const base=ride&&ride.shape==='draw'?0:-90;$('#car').style.transform='translate(-50%,-50%) rotate('+(base+WorldMap.turn(heading))+'deg)'}
+// ---------- I spy: things beside whatever road the family takes, collected just by driving past ----------
+// Voice only. Nothing to tap and nowhere to go: they come from the road the car is already on.
+const KINDS={bridge:'a bridge',river:'a river',lake:'a lake',forest:'the woods',park:'a park',farm:'a farm',town:'a town'},spyTurn={};
+async function seekSpies(){
+  if(!mapOn||spyBusy||round||!pos||heading==null||pos.mph==null||pos.mph<5||spies.length>=3||Date.now()-spyTry<8000||T()-lastFixT>5000)return;
+  spyTry=Date.now();spyBusy=true;
+  try{
+    for(const s of await Tiles.spotsAhead(pos.la,pos.lo,heading,900)){
+      const near=o=>o.kind===s.kind&&miles(o,{la:s.lat,lo:s.lon})<.2;
+      if(spies.length>=4||spies.some(o=>near({kind:o.kind,la:o.lat,lo:o.lon}))||spyDone.some(near))continue;
+      const close=spies.find(o=>miles({la:o.lat,lo:o.lon},{la:s.lat,lo:s.lon})<.08);   // one sparkle per place; a bridge beats the water under it
+      if(close){if(s.kind!=='bridge')continue;spies.splice(spies.indexOf(close),1)}
+      s.d0=miles(pos,{la:s.lat,lo:s.lon});s.min=1e9;spies.push(s);
+    }
+    WorldMap.setSpots(spies);
+  }catch(e){}
+  spyBusy=false;
+}
+let pendingSpy=null;   // passed during a treasure question: told about just afterwards
+function checkSpies(){
+  const free=()=>!busy&&!askOpen&&T()-lastSpyT>20000&&T()-lastT>8000;
+  if(pendingSpy&&T()-pendingSpy.t>90000)pendingSpy=null;
+  if(pendingSpy&&free()){const k=pendingSpy.kind;pendingSpy=null;spyMoment(k);return}
+  if(!pos||!spies.length)return;
+  for(const s of spies.slice()){
+    const dd=miles(pos,{la:s.lat,lo:s.lon});s.min=Math.min(s.min,dd);
+    const passed=dd<.045||(s.min<.1&&dd>s.min+.03),gone=dd>s.d0+.4;
+    if(!passed&&!gone)continue;
+    spies.splice(spies.indexOf(s),1);
+    if(passed){spyDone.push({kind:s.kind,la:s.lat,lo:s.lon});if(spyDone.length>40)spyDone.shift();
+      if(free())spyMoment(s.kind);else pendingSpy={kind:s.kind,t:T()}}
+  }
+  WorldMap.setSpots(spies);
+}
+async function spyMoment(kind){
+  busy=true;lastSpyT=T();
+  const n=(spyTurn[kind]=(spyTurn[kind]||0)%3+1);
+  say('Spotted '+KINDS[kind]+'!');
+  await sparkle();await clip('spy_'+kind+n);
+  spotted++;save();draw();
+  if(spotted%10===0)await clip('spy_ten');
+  say('Watching for treasure');lastSpyT=T();busy=false;
+}
+// A short, soft two-note sparkle, gentler than the treasure chime.
+function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.25,n+d+.02);g.gain.exponentialRampToValueAtTime(.001,n+d+.5);o.connect(g).connect(ctx.destination);o.start(n+d);o.stop(n+d+.55)}return wait(600)}
+
 // Look for a real spot on the road ahead for the next treasure. Never blocks the game: if the map is slow, treasures come by distance.
 async function seekSpot(){
   if(!mapOn||spot||spotBusy||round||!pos||heading==null||Date.now()-spotTry<6000||T()-lastFixT>5000)return;
@@ -504,7 +562,7 @@ function tick(){
   const gps=now-lastFixT<15000;
   if(!gps)dist+=MPS*dt;
   $('#gpstext').textContent=(SIM?'Simulated · ':'')+(gps?'Following the car':'No location: using time');$('#gpsdot').classList.toggle('on',gps);
-  $('#mictext').textContent=micAn?'Mic on':'Mic off';$('#micdot').classList.toggle('on',!!micAn);
+  $('#mictext').textContent=!micAn?'Mic off: Juniper can\'t hear on this screen':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!micAn&&!micSilent);
   // the storybook map when we know where the car is; otherwise a short note from Juniper
   const want=mapOn&&gps&&WorldMap.tier()?'map':'note';
   if(want==='note'){
@@ -522,8 +580,9 @@ function tick(){
     else if(dd>spot.d0+.6){spot=null;WorldMap.setTreasure(null)}                    // we turned away: fall back to distance
   }
   setParked();
-  if(!busy&&!askOpen&&now-lastT>45000&&(due||now-lastT>300000))treasure();
-  else{draw();seekSpot()}
+  checkSpies();
+  if(!busy&&!askOpen&&now-lastT>60000&&(due||now-lastT>180000))treasure();
+  else{draw();seekSpot();seekSpies()}
 }
 async function start(){
   mapOn=$('#mapon').checked;try{localStorage.setItem('tr_map',mapOn?'on':'off')}catch(e){}
@@ -539,7 +598,10 @@ async function start(){
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
   if(SIM)simulate();
   else if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const src=ctx.createMediaStreamSource(st);micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(micAn)}catch(e){}
+  // The microphone only measures loudness, through a voice-band filter so road rumble and wind count less. No audio leaves the device.
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});const src=ctx.createMediaStreamSource(st);
+    const hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=250;lp.type='lowpass';lp.frequency.value=3500;
+    micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(hp).connect(lp).connect(micAn)}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   say('Saying hello');await chime();await clip('intro');say('Watching for treasure');

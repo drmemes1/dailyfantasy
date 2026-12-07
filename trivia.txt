@@ -259,3 +259,322 @@ place: town
 ask: What do you call the person chosen to lead a town or city?
 answer: The mayor
 say: The mayor! The mayor helps take care of the town.
+
+ages: little
+ask: What sound does a sheep make?
+answer: Baa!
+say: Baa! Sheep say baa, and their soft coats are called wool.
+
+ages: little
+ask: What color is a banana when it is ready to eat?
+answer: Yellow
+say: Yellow! A green banana needs a few more days.
+
+ages: little
+ask: How many eyes do you have?
+answer: Two
+say: Two! Two eyes help you see how far away things are.
+
+ages: little
+ask: What do you use to brush your teeth?
+answer: A toothbrush
+say: A toothbrush! Brushing keeps your smile bright.
+
+ages: little
+ask: Which animal says moo?
+answer: A cow
+say: A cow! Moo!
+
+ages: little
+ask: What color are most leaves in summer?
+answer: Green
+say: Green! In autumn many leaves turn red, orange and yellow.
+
+ages: little
+ask: What do we call a baby dog?
+answer: A puppy
+say: A puppy! Puppies love to play and nap.
+
+ages: little
+ask: What do we call a baby cat?
+answer: A kitten
+say: A kitten! Kittens are curious and playful.
+
+ages: little
+ask: How many fingers are on one hand?
+answer: Five
+say: Five! Can you wiggle all five?
+
+ages: little
+ask: What falls from clouds when it rains?
+answer: Water
+say: Water! Raindrops help plants and trees grow.
+
+ages: little
+ask: What animal hops and has long ears?
+answer: A rabbit
+say: A rabbit! Rabbits can hop very fast.
+
+ages: little
+ask: What number comes after two?
+answer: Three
+say: Three! One, two, three.
+
+ages: little
+ask: What do you sleep in at night?
+answer: A bed
+say: A bed! Sleep helps your body grow strong.
+
+ages: little
+ask: Which animal has black and white stripes?
+answer: A zebra
+say: A zebra! Every zebra's stripes are a little different.
+
+ages: little
+ask: What color do you get when you mix blue and yellow?
+answer: Green
+say: Green! Blue and yellow make green.
+
+ages: little
+ask: What does a green traffic light mean?
+answer: Go
+say: Go! Green means it's safe to go.
+
+ages: little
+ask: What animal says oink?
+answer: A pig
+say: A pig! Pigs love to roll in cool mud.
+
+ages: little
+ask: What do bees visit to collect nectar?
+answer: Flowers
+say: Flowers! Bees fly from flower to flower.
+
+ages: little
+ask: What shines in the sky in the daytime?
+answer: The sun
+say: The sun! It gives us light and warmth.
+
+ages: little
+ask: How many legs does a bird have?
+answer: Two
+say: Two! Birds stand and hop on two legs.
+
+ages: little
+ask: What do ducks love to swim in?
+answer: Water
+say: Water! Ducks paddle with their webbed feet.
+place: lake
+
+ages: little
+ask: What do we call a big group of trees?
+answer: A forest
+say: A forest! Forests are home to lots of animals.
+place: forest
+
+ages: little
+ask: What can you play on at the park?
+answer: Swings and slides
+say: Swings and slides! Parks are great places to play.
+place: park
+
+ages: little
+ask: Do boats float on water or sink?
+answer: Float
+say: Float! Boats are made to float on top of the water.
+place: river
+
+ages: little
+ask: What do we drive over to cross a river?
+answer: A bridge
+say: A bridge! Bridges help cars cross over water.
+place: bridge
+
+ages: little
+ask: Where do people buy food in town?
+answer: A shop
+say: A shop! Some people call it a store or a supermarket.
+place: town
+
+ages: little
+ask: What animal lives in a pond and says ribbit?
+answer: A frog
+say: A frog! Frogs can jump really far.
+place: lake
+
+ages: little
+ask: What do squirrels like to eat?
+answer: Nuts
+say: Nuts! Squirrels love acorns.
+place: forest
+
+ages: little
+ask: What animal wags its tail when it is happy?
+answer: A dog
+say: A dog! A wagging tail often means a happy dog.
+
+ages: little
+ask: What color is a fire truck?
+answer: Red
+say: Red! Many fire trucks are bright red so everyone can see them.
+
+ages: big
+ask: How many days are in a week?
+answer: Seven
+say: Seven! Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.
+
+ages: big
+ask: What is frozen water called?
+answer: Ice
+say: Ice! Water freezes into ice when it gets very cold.
+
+ages: big
+ask: How many months are in a year?
+answer: Twelve
+say: Twelve! From January all the way to December.
+
+ages: big
+ask: What planet do we live on?
+answer: Earth
+say: Earth! It's the only planet we know of with living things.
+
+ages: big
+ask: What is ten plus ten?
+answer: Twenty
+say: Twenty! Ten and ten make twenty.
+
+ages: big
+ask: Which bird is a symbol of the United States?
+answer: The bald eagle
+say: The bald eagle! It has a white head and very sharp eyes.
+
+ages: big
+ask: What do you call an animal that eats only plants?
+answer: A herbivore
+say: A herbivore! Cows, rabbits and elephants are herbivores.
+
+ages: big
+ask: How many legs does an insect have?
+answer: Six
+say: Six! Ants, bees and beetles all have six legs.
+
+ages: big
+ask: What is the opposite of north?
+answer: South
+say: South! The four directions are north, south, east and west.
+
+ages: big
+ask: Where does the sun rise in the morning?
+answer: The east
+say: The east! And it sets in the west in the evening.
+
+ages: big
+ask: What is the hardest natural thing on Earth?
+answer: Diamond
+say: Diamond! Diamonds are so hard they can cut glass.
+
+ages: big
+ask: What are baby kangaroos called?
+answer: Joeys
+say: Joeys! A joey rides in its mother's pouch.
+
+ages: big
+ask: What is five times five?
+answer: Twenty five
+say: Twenty five! Five fives make twenty five.
+
+ages: big
+ask: Which planet has big rings around it?
+answer: Saturn
+say: Saturn! Its rings are made of ice and rock.
+
+ages: big
+ask: What do you call water falling from the sky as tiny ice balls?
+answer: Hail
+say: Hail! Hailstones form high up in stormy clouds.
+
+ages: big
+ask: How many players are on a soccer team on the field?
+answer: Eleven
+say: Eleven! Ten players and one goalkeeper.
+
+ages: big
+ask: What is the longest river in the United States?
+answer: The Missouri River
+say: The Missouri River! It is even a little longer than the Mississippi.
+place: river
+
+ages: big
+ask: What do we call a very large lake of salt water?
+answer: A sea
+say: A sea! Seas are big and salty, like the ocean.
+place: lake
+
+ages: big
+ask: Which tree makes acorns?
+answer: An oak tree
+say: An oak tree! Tiny acorns can grow into giant oaks.
+place: forest
+
+ages: big
+ask: What do beavers build to live in?
+answer: A lodge
+say: A lodge! Beavers build lodges from sticks and mud.
+place: river
+
+ages: big
+ask: What holds up a suspension bridge?
+answer: Cables
+say: Cables! Strong steel cables hang from tall towers.
+place: bridge
+
+ages: big
+ask: What do you call a place in town where you can borrow books?
+answer: A library
+say: A library! You can borrow books for free.
+place: town
+
+ages: big
+ask: Which bird can turn its head almost all the way around?
+answer: An owl
+say: An owl! Owls turn their heads to look around.
+place: forest
+
+ages: big
+ask: What do you call the line where the sky seems to meet the land?
+answer: The horizon
+say: The horizon! It always seems far away.
+place: park
+
+ages: big
+ask: What do fish use to breathe under water?
+answer: Gills
+say: Gills! Gills take air out of the water.
+place: lake
+
+ages: big
+ask: What do you call a bridge with curved stone shapes underneath?
+answer: An arch bridge
+say: An arch bridge! The arch pushes the weight down into the ground.
+place: bridge
+
+ages: big
+ask: What makes a rainbow appear?
+answer: Sunlight and rain
+say: Sunlight and rain! Sunlight shining through raindrops splits into colours.
+
+ages: big
+ask: What is the closest star to Earth?
+answer: The sun
+say: The sun! It's a star, and the closest one to us.
+
+ages: big
+ask: How many hours are in one day?
+answer: Twenty four
+say: Twenty four! That's one full turn of the Earth.
+
+ages: big
+ask: What gas do plants take in from the air?
+answer: Carbon dioxide
+say: Carbon dioxide! Plants take it in and give out oxygen.
+place: park

@@ -2,10 +2,11 @@
 # Each answer is written here, read aloud by the narrator voice at build time, and never changes on the road.
 # Each question has:
 #   id:    a short name (letters only)
-#   icon:  sky, bridge, water, road, joke or river (the outline picture on its button)
+#   icon:  sky, bridge, water, road, joke, river, look, moon or tree (the outline picture on its button)
 #   ask:   the button text
 #   say:   the answer Juniper reads out. Add say2, say3 for answers that take turns (like jokes).
 # The "road" question is special: its answer says how far this trip has gone, so it has no say line.
+# The "look" question is special too: its answer says what kind of place is near the car (lines.py), so it has no say line.
 # Keep answers true, kind, short and easy to say out loud. A person reads every change before it goes live.
 
 id: sky
@@ -27,14 +28,34 @@ id: far
 icon: road
 ask: How far have we gone?
 
+id: around
+icon: look
+ask: What's around us?
+
 id: joke
 icon: joke
 ask: Tell me a joke.
 say: Why did the car get a blanket? Because it had a cold engine! Hee hee.
 say2: What do you call a sleeping dinosaur? A dino-snore!
 say3: Why do bees have sticky hair? Because they use honeycombs!
+say4: What did the big flower say to the little flower? Hi, bud!
 
 id: river
 icon: river
 ask: Where does a river go?
 say: A river starts high up in hills and mountains, from rain and melting snow. It flows downhill, joining other streams as it goes, until it reaches a lake or the big salty sea.
+
+id: moon
+icon: moon
+ask: Why can we see the moon in the day?
+say: The moon doesn't make its own light. It shines because sunlight bounces off it. The moon is so bright and so close to us that sometimes we can still see it in the blue sky, even in the daytime.
+
+id: trees
+icon: tree
+ask: How do trees grow so tall?
+say: Trees drink water through their roots and catch sunlight with their leaves. They turn sunlight, air and water into food, and every year they add a new ring of wood inside their trunk, growing taller and wider.
+
+id: belt
+icon: road
+ask: Why do we wear seat belts?
+say: Seat belts are like a big, strong hug from the car. If the car has to stop quickly, the seat belt holds us gently in our seat and keeps us safe. Click, and we're ready to go!
