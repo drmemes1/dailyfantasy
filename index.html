@@ -144,7 +144,7 @@ function remaining(){
 function draw(){
   const {rem,span}=remaining();
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
-  $('#left').textContent=busy?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
+  $('#left').textContent=round?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
   $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;
 }
 const say=t=>{$('#jtext').textContent=t};
@@ -298,9 +298,10 @@ async function start(m){
   else if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const src=ctx.createMediaStreamSource(st);micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(micAn)}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+  lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   say('Juniper is saying hello');await chime();await clip('intro');say('Juniper is watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
-  lastT=T()-20000;lastTick=T();busy=false;setInterval(tick,1000);
+  lastT=T()-20000;busy=false;
 }
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>start(b.dataset.m));
 </script>

@@ -88,6 +88,7 @@ const WorldMap = (() => {
       });
     } catch (e) { return fallback('the map could not start'); }
     map.on('webglcontextlost', () => fallback('the map stopped'));
+    if (window.ResizeObserver) new ResizeObserver(() => map && map.resize()).observe(el);   // keep the map sized to the screen, e.g. when a phone turns
     map.on('styleimagemissing', e => { const [kind, mode] = e.id.split('-'); if (kind === 'trees' || kind === 'waves') map.addImage(e.id, patternData(kind, world.palette[mode] || pal())); });
     dark.addEventListener('change', () => map.setStyle(style()));
   }
@@ -121,8 +122,8 @@ const WorldMap = (() => {
       let bi = 0, bd = 1 / 0; for (let i = 0; i < Math.min(trail.length - 1, 60); i++) { const d = Math.hypot((trail[i][0] - lon) * Math.cos(lat * Math.PI / 180), trail[i][1] - lat); if (d < bd) { bd = d; bi = i; } }
       trail = [[lon, lat], ...trail.slice(bi + 1)];
     }
-    if (tier === 'gl' && !map) makeGL(lat, lon);
-    if (tier === 'gl') {
+    if (tier === 'gl' && !map && el.clientWidth > 0) makeGL(lat, lon);   // only once the map area is on screen, so it gets the right size
+    if (tier === 'gl' && map) {
       const h = el.clientHeight || 600;
       map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: 55, padding: { top: h * 0.16, bottom: 0, left: 0, right: 0 }, duration: 1000, easing: t => t, essential: true });
       setLine('steps', steps); setLine('trail', trail);
