@@ -277,7 +277,8 @@ function tick(){
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
   const gps=now-lastFixT<15000;
   if(!gps)dist+=MPS*dt;
-  $('#gpstext').textContent=(SIM?'Simulated · ':'')+(gps?'Following the car':'No location: using time');$('#gpsdot').classList.toggle('on',gps);
+  const mt=mapOn&&gps&&WorldMap.tier()?(WorldMap.tier()==='gl'?' · 3D map':' · 2D map'+(WorldMap.why()?' ('+WorldMap.why()+')':'')):'';
+  $('#gpstext').textContent=(SIM?'Simulated · ':'')+(gps?'Following the car':'No location: using time')+mt;$('#gpsdot').classList.toggle('on',gps);
   $('#mictext').textContent=micAn?'Mic on':'Mic off';$('#micdot').classList.toggle('on',!!micAn);
   // which picture to show: the storybook map when we know where the car is, otherwise the side-view road
   const want=mapOn&&gps&&WorldMap.tier()?'map':'side';
