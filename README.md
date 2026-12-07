@@ -38,8 +38,11 @@ Before the trip, children pick a car shape and paint, or draw their own car (or 
 ## Add kindness missions
 Edit `kindness.txt`, one mission per line.
 
+## Rules
+The product vision and development rules are in [RULES.md](RULES.md) (version 2.0). They replace every earlier brief where they conflict.
+
 ## Rules for contributions
-Every addition is read by a person before it goes live. Questions must be true, kind, free of brands and scary topics, and easy to say out loud.
+Every addition is read by a person before it goes live. Questions must be true, kind, free of brands and scary topics, and easy to say out loud. Templates for AI-generated content are reviewed the same way (RULES.md, section 10).
 
 ## Build
 `bash build.sh` turns the text files into narrator audio and writes the site to `public/`.
