@@ -158,7 +158,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ask .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 #ask h2{margin:0;font-size:32px;font-weight:800;display:flex;align-items:center;gap:12px}
 #ask h2 svg{width:48px;height:48px}
-#askclose{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
+#askclose{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
 #askgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #askgrid button{min-height:96px;border-radius:24px;border:3px solid var(--line);background:var(--accentPale);display:flex;align-items:center;gap:14px;padding:12px 18px;font-size:21px;font-weight:800;text-align:left;line-height:1.2}
 #askgrid button[aria-pressed=true]{border-color:var(--accent)}
@@ -182,12 +182,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   #q{font-size:30px}#anstext{font-size:36px}#fact{font-size:19px}#reward{width:100%;flex-direction:row;padding:12px 16px}
   #lines{bottom:150px}#askbtn{bottom:150px}#askgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-height:500px){.gscreen{padding:16px 24px;gap:12px}.hero{aspect-ratio:auto;height:170px;min-height:0}.shapes button{height:84px}.shapes img{max-width:90px}.ghead h1{font-size:28px}}
 @media (max-width:640px){
   #status{left:12px;top:12px;max-width:calc(100% - 210px)}#counts{right:12px;top:12px;gap:12px;padding:0 14px;font-size:18px}
   .ghead{flex-wrap:wrap}.ghead .go{width:100%}.hero{aspect-ratio:4/3}.hero .chip{left:16px;top:16px;font-size:17px}
   #sideCar{left:8%;width:84%}.shadow{left:12%;width:76%}#sideCar.drawn{left:15%;width:70%}.maptile{width:34%;right:3%;top:5%}.sun{display:none}
   #pad{width:88%}#jtext{font-size:16px}
-  #card .txt{flex-basis:100%}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}#setup h1{font-size:44px}
+  #card .txt{flex-basis:100%}#askbtn{bottom:208px;right:12px}#lines{left:12px}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}#setup h1{font-size:44px}
 }
 </style>
 </head>
@@ -293,6 +294,7 @@ const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),r
 const SPACING=1,FIRST=.25,MPS=30/3600;
 // Simulated drive for desk testing: ?sim=sample replays routes/sample.json, ?sim=park stops after a short drive, ?sim=none tests the no-location fallback, &speed=10 runs ten times faster.
 const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,Math.min(60,+P.get('speed')||1)),T0=Date.now();
+const NOSPEED=P.get('nospeed')==='1';   // &nospeed=1: the location gives no speed or heading, like some car browsers
 const T=()=>SIM?T0+(Date.now()-T0)*SPEED:Date.now();
 let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[]},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
 let found=[],asked=[],calm=0,hearts=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
@@ -394,7 +396,7 @@ async function treasure(){
 
 // ---------- Ask Groo: fixed answers, tapped only while the car is parked ----------
 // Parked means the last location fix was recent, slower than 1 mph, and the car has been still for 3 seconds.
-const parked=()=>!!pos&&T()-lastFixT<30000&&pos.mph<1&&stillSince!=null&&T()-stillSince>=3000;
+const parked=()=>!!pos&&T()-lastFixT<30000&&pos.mph!=null&&pos.mph<STILL&&stillSince!=null&&T()-stillSince>=3000;
 function setParked(){
   const ok=parked()&&!round;
   $('#game').classList.toggle('parked',ok);
@@ -434,9 +436,9 @@ function fix(p){
     if(c.heading!=null&&!isNaN(c.heading)&&(c.speed||0)>1.5)heading=c.heading;
     else if(headFrom&&miles(headFrom,here)>.0095){const r=Math.PI/180,y=Math.sin((here.lo-headFrom.lo)*r)*Math.cos(here.la*r),x=Math.cos(headFrom.la*r)*Math.sin(here.la*r)-Math.sin(headFrom.la*r)*Math.cos(here.la*r)*Math.cos((here.lo-headFrom.lo)*r);heading=(Math.atan2(y,x)/r+360)%360}
     if(!headFrom||miles(headFrom,here)>.0095)headFrom=here;
-    pos=here;pos.mph=c.speed!=null&&!isNaN(c.speed)?c.speed*2.23694:(pos.mph||0);
-    if(pos.mph<1){if(stillSince==null)stillSince=t}else stillSince=null;
-    if(mapOn){WorldMap.follow(here.la,here.lo,heading,pos.mph);turnCar()}
+    pos=here;pos.mph=speedNow(here,c.speed);
+    if(pos.mph!=null&&pos.mph<STILL){if(stillSince==null)stillSince=t}else stillSince=null;
+    if(mapOn){WorldMap.follow(here.la,here.lo,heading,pos.mph||0);turnCar()}
     seekSpot();setParked();
   }
   if(last&&c.accuracy<=60){
@@ -449,6 +451,15 @@ function fix(p){
     }else if(d/dt>=130){last={la:c.latitude,lo:c.longitude,t};lastSp=null}
   }else if(c.accuracy<=60)last={la:c.latitude,lo:c.longitude,t};
   lastFixT=t;
+}
+// Speed in mph. Uses the speed the location gives; if it gives none, works it out from where the car was 3 to 10 seconds ago.
+// Unknown (null) until there is enough to tell, and unknown never counts as parked.
+const STILL=1.2;let track=[];
+function speedNow(here,sp){
+  track.push(here);while(track.length&&here.t-track[0].t>10000)track.shift();
+  if(sp!=null&&!isNaN(sp)&&sp>=0)return sp*2.23694;
+  const old=track.find(p=>here.t-p.t>=3000);
+  return old?miles(old,here)/((here.t-old.t)/3600000):null;
 }
 // The car on the map: the chosen car in its paint, seen from above. The pictures face right, so a quarter turn points them up the screen.
 async function paintMapCar(){
@@ -484,7 +495,7 @@ async function simulate(){
     while(i<seg.length&&into+move>=seg[i].len){move-=seg[i].len-into;into=0;i++}
     if(i>=seg.length){clearInterval(iv);return}
     into+=move;const s=seg[i],f=into/s.len;
-    fix({coords:{latitude:s.a[0]+(s.b[0]-s.a[0])*f,longitude:s.a[1]+(s.b[1]-s.a[1])*f,accuracy:8,speed:s.mph/2.23694,heading:s.hd}});
+    fix({coords:{latitude:s.a[0]+(s.b[0]-s.a[0])*f,longitude:s.a[1]+(s.b[1]-s.a[1])*f,accuracy:8,speed:NOSPEED?null:s.mph/2.23694,heading:NOSPEED?null:s.hd}});
   },250);
 }
 function tick(){
