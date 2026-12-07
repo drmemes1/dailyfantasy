@@ -1,4 +1,6 @@
 import json
+world = json.load(open("world.json", encoding="utf-8"))
+PLACES = sorted(world["places"])
 from content import blocks, missions
 treasures = ["Golden Acorn", "River Pearl", "Moon Stone", "Star Shell", "Rainbow Feather", "Crystal Leaf", "Sun Coin", "Cloud Gem", "Ruby Berry", "Silver Key"]
 L = {
@@ -19,13 +21,21 @@ for i, b in enumerate(blocks("trivia.txt")):
     tier = {"little": "e", "big": "b"}.get(b.get("ages", "").lower())
     if not tier or not all(b.get(k) for k in ("ask", "answer", "say")):
         raise SystemExit(f"trivia.txt: question {i+1} needs ages (little or big), ask, answer and say")
+    place = b.get("place", "").lower()
+    if place and place not in PLACES:
+        raise SystemExit(f"trivia.txt: question {i+1} has place '{place}'. Use one of: {', '.join(PLACES)}")
     count[tier] += 1
     qid = f"{tier}{count[tier]}"
     L[qid + "q"] = b["ask"]; L[qid + "a"] = b["say"]
-    Q.append({"id": qid, "tier": tier, "q": b["ask"], "a": b["answer"]})
+    q = {"id": qid, "tier": tier, "q": b["ask"], "a": b["answer"], "s": b["say"]}
+    if place:
+        q["place"] = place
+    Q.append(q)
 M = missions()
 for i, m in enumerate(M):
     L[f"k{i+1}"] = "Kindness mission! " + m
+for p, info in world["places"].items():
+    L[f"p_{p}"] = info["say"]
 for i, t in enumerate(treasures):
     L[f"t{i+1}"] = f"You found the {t}!"
 json.dump({"lines": L, "questions": Q, "treasures": treasures, "missions": M}, open("data.json", "w"))

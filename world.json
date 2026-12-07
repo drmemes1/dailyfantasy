@@ -1,0 +1,47 @@
+{
+  "about": "How the real map around the car becomes the storybook world. Change colours, names or the list of looks here to re-theme the game. No code changes needed.",
+
+  "palette_about": "Colours for each story thing. 'day' is used in light mode and 'night' when the car is in dark mode. Keep them soft and low-contrast so they never pull the driver's eyes.",
+  "palette": {
+    "day": {
+      "land": "#e9e6cc", "meadow": "#d5e3b0", "forest": "#9fc58f", "tree": "#6f9e67", "sand": "#efe2bb",
+      "water": "#8ccbd8", "waterEdge": "#6fb3c4", "sparkle": "#c6e9ef",
+      "trail": "#f6ecd2", "trailEdge": "#c9b58c", "royalRoad": "#f4dba0", "royalEdge": "#c6a466",
+      "cottage1": "#f2dcbc", "cottage2": "#e9c7b0", "cottage3": "#d9d6e6", "castle": "#c3bddb",
+      "sky": "#cfe3ef", "magic": "#9b8cf2", "magicGlow": "#d9d2ff", "footsteps": "#b7acf5"
+    },
+    "night": {
+      "land": "#1e2a30", "meadow": "#22352f", "forest": "#1f3a30", "tree": "#2c5141", "sand": "#2e3330",
+      "water": "#1b3a4f", "waterEdge": "#25506a", "sparkle": "#2f5d78",
+      "trail": "#4a4b4e", "trailEdge": "#2a2c30", "royalRoad": "#5b5545", "royalEdge": "#34322b",
+      "cottage1": "#3d3a37", "cottage2": "#3a3436", "cottage3": "#34374a", "castle": "#3c3955",
+      "sky": "#16233a", "magic": "#8f80e6", "magicGlow": "#3c356f", "footsteps": "#5d559a"
+    }
+  },
+
+  "looks_about": "Each look takes real map things from one OpenStreetMap layer (and optionally only some classes) and draws them as a story thing from the palette. Later looks are drawn on top. 'line' means it is drawn as a line; 'width' scales line thickness. Real names are never shown.",
+  "looks": [
+    {"real": "farmland and grass", "layer": "landcover", "classes": ["grass", "farmland", "wetland"], "becomes": "meadow"},
+    {"real": "parks", "layer": "park", "becomes": "forest"},
+    {"real": "woods", "layer": "landcover", "classes": ["wood", "forest"], "becomes": "forest"},
+    {"real": "beaches and sand", "layer": "landcover", "classes": ["sand"], "becomes": "sand"},
+    {"real": "lakes, rivers and sea", "layer": "water", "becomes": "water"},
+    {"real": "streams and rivers", "layer": "waterway", "becomes": "water", "line": true, "width": 0.6},
+    {"real": "streets", "layer": "transportation", "classes": ["minor", "service", "tertiary", "secondary"], "becomes": "trail", "edge": "trailEdge", "line": true, "width": 1},
+    {"real": "big roads and highways", "layer": "transportation", "classes": ["motorway", "trunk", "primary"], "becomes": "royalRoad", "edge": "royalEdge", "line": true, "width": 1.5},
+    {"real": "buildings", "layer": "building", "becomes": "cottage", "tallBecomes": "castle", "tallMeters": 25}
+  ],
+
+  "roads_about": "Road classes a treasure can sit on. Treasures follow the road the car is on.",
+  "roads": ["motorway", "trunk", "primary", "secondary", "tertiary", "minor"],
+
+  "places_about": "Special spots where a treasure can appear. 'name' is shown on the map; 'say' is what Juniper says when the treasure appears (it becomes an audio clip at build time). A question in trivia.txt with a matching 'place:' line is preferred at that spot.",
+  "places": {
+    "bridge": {"name": "Wishing Bridge", "say": "I see a treasure on the Wishing Bridge! Here is your question."},
+    "river": {"name": "Enchanted River", "say": "Treasure by the Enchanted River! Listen carefully."},
+    "lake": {"name": "Moonlight Lake", "say": "A treasure is sparkling by Moonlight Lake! Here is your question."},
+    "park": {"name": "Fairy Meadow", "say": "Treasure in the Fairy Meadow! Listen carefully."},
+    "forest": {"name": "Whispering Woods", "say": "I found a treasure in the Whispering Woods! Here is your question."},
+    "town": {"name": "Cottage Village", "say": "Treasure in Cottage Village! Listen carefully."}
+  }
+}

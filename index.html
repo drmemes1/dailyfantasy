@@ -5,92 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treasure Road</title>
 <style>
-:root{--sky:#cfe6ee;--sun:#f6c453;--far:#9cc3a5;--near:#5f9a6e;--road:#6b6f76;--dash:#e9e4d4;--panel:#fbf7ec;--ink:#22332d;--mute:#5c6d66;--line:#d8d1bd;--accent:#d9622b;--van:#d9622b}
-@media (prefers-color-scheme:dark){:root{--sky:#16233a;--sun:#e8e2c4;--far:#24435a;--near:#1b3344;--road:#2a2e35;--dash:#8b8a7c;--panel:#141c22;--ink:#e9efe9;--mute:#9db0a8;--line:#2c3a42;--accent:#f0a05c;--van:#e0763f}}
+:root{--sky:#cfe6ee;--sun:#f6c453;--far:#9cc3a5;--near:#5f9a6e;--road:#6b6f76;--dash:#e9e4d4;--van:#d9622b;
+  --chrome:#252a48;--chrome2:#30365a;--chromeInk:#f3f1ff;--chromeMute:#b9b6d9;
+  --card:#ffffffee;--cardInk:#22263b;--cardMute:#5d6180;--line:#dcd8ee;--magic:#8b7cf6;--gold:#f6c453;--good:#3f9a64;--goodBg:#dff1e4}
+@media (prefers-color-scheme:dark){:root{--sky:#16233a;--sun:#e8e2c4;--far:#24435a;--near:#1b3344;--road:#2a2e35;--dash:#8b8a7c;--van:#e0763f;
+  --chrome:#151829;--chrome2:#1f2338;--chromeInk:#e6e4f5;--chromeMute:#9895b8;
+  --card:#1f2335ee;--cardInk:#e8e6f6;--cardMute:#a6a3c4;--line:#34395a;--magic:#9184ea;--gold:#e2b64e;--good:#7fd1a0;--goodBg:#1f3a2c}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--panel);color:var(--ink);font:22px/1.4 ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow:hidden}
+body{background:var(--chrome);color:var(--chromeInk);font:22px/1.35 ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow:hidden}
+
+/* start screen (parked only) */
 #setup{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-h1{font-size:54px;margin:0 0 8px;color:var(--accent)}
-#setup p{max-width:34ch;margin:0 0 24px;color:var(--mute)}
-.pick{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.pick button{font:inherit;font-size:28px;font-weight:700;padding:26px 34px;border-radius:20px;border:2px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;min-width:220px}
-.pick small{display:block;font-size:17px;font-weight:400;color:var(--mute)}
+h1{font-size:58px;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+#setup p{max-width:40ch;margin:0 0 22px;color:var(--chromeMute)}
+.pick{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.pick button{font:inherit;font-size:28px;font-weight:700;padding:24px 32px;border-radius:22px;border:2px solid var(--magic);background:var(--chrome2);color:var(--chromeInk);cursor:pointer;min-width:230px}
+.pick small{display:block;font-size:17px;font-weight:400;color:var(--chromeMute)}
+#mapopt{margin-top:26px;max-width:46ch;font-size:17px;color:var(--chromeMute);text-align:left;display:flex;gap:12px;align-items:flex-start}
+#mapopt input{width:26px;height:26px;margin-top:2px;accent-color:var(--magic);flex:none}
+#mapopt b{color:var(--chromeInk)}
+
+/* game */
 #game{height:100%;display:none;flex-direction:column}
-#scene{flex:1;min-height:0;width:100%;display:block}
-#hud{display:flex;gap:28px;align-items:center;padding:16px 28px;border-top:1px solid var(--line)}
-#hud .lab{font-size:15px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-#next{flex:0 0 300px}
-#bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0}
-#fill{height:100%;width:0;background:var(--accent);transition:width 1s linear}
-#shelf{flex:1;min-width:0}
-#gems{display:flex;gap:10px;align-items:center;height:40px;margin-top:4px}
-#gems i{width:30px;height:30px;border-radius:9px;transform:rotate(45deg) scale(.8);display:block}
-#status{font-size:15px;color:var(--mute);text-align:right}
-#card{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);width:min(820px,88vw);background:var(--panel);border:2px solid var(--accent);border-radius:28px;padding:30px 36px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
+#top{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--chrome)}
+#top .title{font-size:28px;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:10px;padding:7px 18px 7px 8px;border-radius:999px;background:var(--chrome2);border:1px solid #ffffff22;font-size:18px;white-space:nowrap}
+.pill.plain{padding-left:16px}
+#jpill{flex:0 1 auto;min-width:0;overflow:hidden}
+#jtext{overflow:hidden;text-overflow:ellipsis}
+.dot{width:10px;height:10px;border-radius:50%;background:#6c6a85;flex:none}
+.dot.on{background:#5fd08a}
+#top .grow{flex:1}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#scene,#map{position:absolute;inset:0;width:100%;height:100%}
+#map{display:none;background:var(--sky)}
+#car{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:58px;pointer-events:none;display:none;filter:drop-shadow(0 4px 6px #0005)}
+#chips{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:12px;pointer-events:none}
+.chip{background:var(--card);color:var(--cardInk);border-radius:18px;padding:8px 18px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px #0002}
+.chip .lab{font-size:15px;color:var(--cardMute);line-height:1.1}
+.chip .num{font-size:26px;font-weight:800;line-height:1.1}
+.chip svg{width:38px;height:38px;flex:none}
+#nextchip{margin-left:auto;min-width:330px}
+#nextchip .wrap{flex:1}
+#bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+#fill{height:100%;width:0;background:var(--magic);transition:width 1s linear}
+#left{font-size:20px;font-weight:700;white-space:nowrap}
+#card{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(980px,94%);background:var(--card);color:var(--cardInk);border-radius:28px;padding:18px 28px 18px 18px;display:flex;gap:22px;align-items:center;box-shadow:0 6px 24px #0003;opacity:0;transition:opacity .6s}
 #card.on{opacity:1}
-#q{font-size:40px;font-weight:700;line-height:1.2;text-wrap:balance}
-#st{font-size:22px;color:var(--mute);margin-top:12px;min-height:30px}
-#ans{font-size:34px;font-weight:700;color:var(--accent);margin-top:6px;min-height:44px}
+#card .av{width:110px;height:110px;flex:none;border-radius:50%;background:#e9e4ff;border:3px solid var(--magic);display:flex;align-items:center;justify-content:center}
+#card .txt{flex:1;min-width:0;border-left:2px solid var(--line);padding-left:22px}
+#where{font-size:16px;font-weight:700;color:var(--magic);text-transform:uppercase;letter-spacing:.06em;min-height:20px}
+#q{font-size:36px;font-weight:800;line-height:1.15;text-wrap:balance}
+#arow{display:flex;gap:18px;align-items:center;margin-top:10px;min-height:52px}
+#ans{display:none;align-items:center;gap:10px;font-size:30px;font-weight:800;background:var(--goodBg);color:var(--cardInk);border-radius:16px;padding:6px 18px;white-space:nowrap}
+#ans.on{display:flex}
+#st{font-size:21px;color:var(--cardMute)}
+.attr,.maplibregl-ctrl-attrib{font-size:11px!important;opacity:.55;background:transparent!important}
+.attr{position:absolute;right:8px;bottom:4px;color:var(--cardMute)}
+.attr a,.maplibregl-ctrl-attrib a{color:inherit!important}
+.pin{display:flex;flex-direction:column;align-items:center;position:relative}
+.pin-glow{position:absolute;top:2px;width:70px;height:70px;border-radius:50%;background:radial-gradient(#ffe9a8cc,#ffe9a800 70%)}
+.pin svg{position:relative}
+.pin-name{order:-1;margin-bottom:6px;background:var(--card);color:var(--cardInk);font-size:17px;font-weight:700;padding:4px 12px;border-radius:10px;box-shadow:0 2px 8px #0003;white-space:nowrap}
+@media (max-width:900px){#top .title span{display:none}#chips{flex-wrap:wrap}#nextchip{min-width:0;flex:1 1 100%}.chip .num{font-size:22px}#q{font-size:28px}#card .av{width:76px;height:76px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Juniper, the fox trail guide -->
+  <symbol id="fox" viewBox="0 0 100 100"><path d="M18 14 L36 34 L22 46Z M82 14 L64 34 L78 46Z" fill="#e07a35"/><path d="M23 22 L32 33 L25 38Z M77 22 L68 33 L75 38Z" fill="#5a2f1d"/><ellipse cx="50" cy="56" rx="34" ry="30" fill="#ee8a43"/><path d="M50 86 C30 86 20 72 22 60 C32 66 42 64 50 72 C58 64 68 66 78 60 C80 72 70 86 50 86Z" fill="#fff6ea"/><ellipse cx="37" cy="52" rx="5" ry="6" fill="#2b2233"/><ellipse cx="63" cy="52" rx="5" ry="6" fill="#2b2233"/><circle cx="39" cy="50" r="1.8" fill="#fff"/><circle cx="65" cy="50" r="1.8" fill="#fff"/><ellipse cx="50" cy="68" rx="6" ry="4.5" fill="#2b2233"/><path d="M44 75 Q50 79 56 75" stroke="#2b2233" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="chest" viewBox="0 0 40 40"><rect x="5" y="17" width="30" height="18" rx="4" fill="#b9792f"/><path d="M5 20 a15 11 0 0 1 30 0z" fill="#d79a45"/><rect x="5" y="18" width="30" height="3" fill="#8a5a22"/><rect x="17" y="19" width="6" height="8" rx="1.5" fill="#f4dc8a"/></symbol>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M20 4 L24.7 14.6 L36 15.6 L27.4 23 L30 34.2 L20 28.2 L10 34.2 L12.6 23 L4 15.6 L15.3 14.6Z" fill="#f6c453" stroke="#d9a32b" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 40 40"><path d="M20 34 C8 25 4 19 4 13 A8 8 0 0 1 20 10 A8 8 0 0 1 36 13 C36 19 32 25 20 34Z" fill="#f08aa0" stroke="#d9667f" stroke-width="2"/></symbol>
+  <symbol id="spark" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16Z" fill="#f6c453"/></symbol>
+</svg>
+
 <div id="setup">
-  <h1>Treasure Road</h1>
+  <h1><svg width="50" height="50"><use href="#spark"/></svg>Treasure Road</h1>
   <p>Pick who is playing while you are parked. After that nobody needs to touch the screen: Juniper asks out loud, and you answer out loud.</p>
   <div class="pick">
     <button data-m="e">Little explorers<small>Ages 4 to 6</small></button>
     <button data-m="m">Whole family<small>A mix of both</small></button>
     <button data-m="b">Big explorers<small>Ages 7 to 10</small></button>
   </div>
-  <p id="sofar" style="margin-top:24px"></p>
+  <label id="mapopt"><input type="checkbox" id="mapon"><span><b>Show the storybook map.</b> The map is drawn from OpenStreetMap pieces fetched from OpenFreeMap, which tells their servers roughly where you are. No names or accounts are sent, and your treasures stay on this device. Untick to play with the simple road scene instead.</span></label>
+  <p id="sofar" style="margin-top:20px"></p>
 </div>
+
 <div id="game">
-  <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <rect width="1200" height="520" fill="var(--sky)"/>
-    <circle cx="960" cy="110" r="52" fill="var(--sun)"/>
-    <path id="far" fill="var(--far)"/>
-    <path id="near" fill="var(--near)"/>
-    <rect y="420" width="1200" height="100" fill="var(--road)"/>
-    <g id="dash" fill="var(--dash)"></g>
-    <g id="chest"><rect x="-26" y="382" width="52" height="38" rx="6" fill="#b9792f"/><rect x="-30" y="370" width="60" height="18" rx="8" fill="#d79a45"/><rect x="-5" y="384" width="10" height="14" rx="2" fill="#f4dc8a"/></g>
-    <g id="van" transform="translate(300 0)"><rect x="-70" y="352" width="140" height="62" rx="18" fill="var(--van)"/><rect x="-52" y="362" width="42" height="24" rx="6" fill="var(--sky)"/><rect x="0" y="362" width="52" height="24" rx="6" fill="var(--sky)"/><circle cx="-38" cy="416" r="15" fill="#22262b"/><circle cx="40" cy="416" r="15" fill="#22262b"/><circle cx="-38" cy="416" r="6" fill="var(--dash)"/><circle cx="40" cy="416" r="6" fill="var(--dash)"/></g>
-  </svg>
-  <div id="hud">
-    <div id="next"><div class="lab">Next treasure</div><div id="bar"><div id="fill"></div></div><div id="left">&nbsp;</div></div>
-    <div id="shelf"><div class="lab" id="count">Treasures</div><div id="gems"></div></div>
-    <div id="status"></div>
+  <div id="top">
+    <div class="title"><svg width="30" height="30"><use href="#spark"/></svg><span>Treasure Road</span></div>
+    <div class="pill" id="jpill"><svg width="40" height="40"><use href="#fox"/></svg><span id="jtext">Juniper is getting ready</span></div>
+    <div class="grow"></div>
+    <div class="pill plain"><span class="dot" id="micdot"></span><span id="mictext">Mic off</span></div>
+    <div class="pill plain"><span class="dot" id="gpsdot"></span><span id="gpstext">Finding the car</span></div>
+  </div>
+  <div id="stage">
+    <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect width="1200" height="520" fill="var(--sky)"/>
+      <circle cx="960" cy="110" r="52" fill="var(--sun)"/>
+      <path id="far" fill="var(--far)"/>
+      <path id="near" fill="var(--near)"/>
+      <rect y="420" width="1200" height="100" fill="var(--road)"/>
+      <g id="dash" fill="var(--dash)"></g>
+      <g id="schest"><rect x="-26" y="382" width="52" height="38" rx="6" fill="#b9792f"/><rect x="-30" y="370" width="60" height="18" rx="8" fill="#d79a45"/><rect x="-5" y="384" width="10" height="14" rx="2" fill="#f4dc8a"/></g>
+      <g id="van" transform="translate(300 0)"><rect x="-70" y="352" width="140" height="62" rx="18" fill="var(--van)"/><rect x="-52" y="362" width="42" height="24" rx="6" fill="var(--sky)"/><rect x="0" y="362" width="52" height="24" rx="6" fill="var(--sky)"/><circle cx="-38" cy="416" r="15" fill="#22262b"/><circle cx="40" cy="416" r="15" fill="#22262b"/><circle cx="-38" cy="416" r="6" fill="var(--dash)"/><circle cx="40" cy="416" r="6" fill="var(--dash)"/></g>
+    </svg>
+    <div id="map"></div>
+    <!-- the family car, seen from above, always pointing up the screen -->
+    <svg id="car" viewBox="0 0 60 100" aria-hidden="true"><ellipse cx="30" cy="52" rx="34" ry="46" fill="#8b7cf633"/><rect x="10" y="10" width="40" height="80" rx="16" fill="#f7f5ff" stroke="#8b7cf6" stroke-width="3"/><rect x="15" y="26" width="30" height="16" rx="5" fill="#9fb6d6"/><rect x="15" y="64" width="30" height="12" rx="5" fill="#9fb6d6"/><rect x="17" y="46" width="26" height="14" rx="4" fill="#e9e6f7"/><circle cx="18" cy="14" r="3" fill="#ffe9a8"/><circle cx="42" cy="14" r="3" fill="#ffe9a8"/></svg>
+    <div id="chips">
+      <div class="chip"><svg><use href="#chest"/></svg><div><div class="lab">Treasures</div><div class="num" id="ntreas">0</div></div></div>
+      <div class="chip"><svg><use href="#star"/></svg><div><div class="lab">Calm stars</div><div class="num" id="ncalm">0</div></div></div>
+      <div class="chip"><svg><use href="#heart"/></svg><div><div class="lab">Kindness hearts</div><div class="num" id="nheart">0</div></div></div>
+      <div class="chip" id="nextchip"><svg><use href="#chest"/></svg><div class="wrap"><div class="lab">Next treasure</div><div id="bar"><div id="fill"></div></div></div><div id="left">&nbsp;</div></div>
+    </div>
+    <div id="card"><div class="av"><svg width="92" height="92"><use href="#fox"/></svg></div><div class="txt"><div id="where"></div><div id="q"></div><div id="arow"><div id="ans"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--good)"/><path d="M8 15.5 l4.5 4.5 l9.5 -10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="anstext"></span></div><div id="st"></div></div></div></div>
   </div>
 </div>
-<div id="card"><div id="q"></div><div id="st"></div><div id="ans"></div></div>
+<script src="tiles.js"></script>
+<script src="map.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>Math.random()<.5;
-const COL=['#e0a526','#7fb8d8','#b9b4e6','#f2b6a0','#c084d8','#6fc3a0','#f0c040','#a9c7e8','#d64f5a','#b8bcc4'];
 const SPACING=1,FIRST=.25,MPS=30/3600;
 // Simulated drive for desk testing: ?sim=sample replays routes/sample.json, ?sim=none tests the no-location fallback, &speed=10 runs ten times faster.
+// ?map=gl, ?map=2d or ?map=side forces one way of drawing the world.
 const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,Math.min(60,+P.get('speed')||1)),T0=Date.now();
 const T=()=>SIM?T0+(Date.now()-T0)*SPEED:Date.now();
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[]},mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[]},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
 let found=[],asked=[],calm=0,hearts=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
-try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0}catch(e){}
+let round=false,mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='';
+try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;mapOn=localStorage.getItem('tr_map')!=='off'}catch(e){}
 const save=()=>{try{localStorage.setItem('tr_found',JSON.stringify(found));localStorage.setItem('tr_asked',JSON.stringify(asked));localStorage.setItem('tr_score',JSON.stringify({calm,hearts}))}catch(e){}};
 if(found.length)$('#sofar').textContent='Treasures found so far: '+found.length;
+$('#mapon').checked=mapOn;
 
+// ---------- side-view scene (used when there is no location, or the map is off) ----------
 function hills(id,base,amp,n,ph){let d='M0 520';for(let x=0;x<=2400;x+=30)d+=' L'+x+' '+(base+amp*Math.sin(x/1200*Math.PI*2*n+ph)).toFixed(1);$(id).setAttribute('d',d+' L2400 520Z')}
 hills('#far',300,46,2,0);hills('#near',372,30,3,1.3);
 let dh='';for(let x=0;x<2400;x+=120)dh+='<rect x="'+x+'" y="466" width="60" height="8" rx="4"/>';$('#dash').innerHTML=dh;
+
+const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dLa=(b.la-a.la)*r,dLo=(b.lo-a.lo)*r,x=Math.sin(dLa/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+function remaining(){
+  if(spot&&pos)return{rem:miles(pos,{la:spot.lat,lo:spot.lon}),span:Math.max(.05,spot.d0)};
+  return{rem:Math.max(0,nextAt-dist),span:Math.max(.01,nextAt-prevAt)};
+}
 function draw(){
-  const px=dist*900;
+  const px=dist*900,{rem,span}=remaining();
   $('#far').setAttribute('transform','translate('+(-(px*.25%1200))+' 0)');
   $('#near').setAttribute('transform','translate('+(-(px*.6%1200))+' 0)');
   $('#dash').setAttribute('transform','translate('+(-(px%1200))+' 0)');
-  const rem=Math.max(0,nextAt-dist),span=Math.max(.01,nextAt-prevAt);
-  $('#chest').setAttribute('transform','translate('+(300+Math.min(1,rem/span)*780)+' 0)');
-  $('#fill').style.width=(100*(1-rem/span))+'%';
-  $('#left').textContent=busy?'Treasure time':rem<.1?'Almost there':rem.toFixed(1)+' miles to go';
-  $('#count').textContent=found.length+(found.length===1?' treasure':' treasures')+' · '+calm+' calm '+(calm===1?'star':'stars')+' · '+hearts+' kind '+(hearts===1?'heart':'hearts');
-  $('#gems').innerHTML=found.slice(-12).map(i=>'<i style="background:'+COL[i]+'"></i>').join('');
+  $('#schest').setAttribute('transform','translate('+(300+Math.min(1,rem/span)*780)+' 0)');
+  $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
+  $('#left').textContent=busy?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
+  $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;
 }
+const say=t=>{$('#jtext').textContent=t};
 function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95);return wait(900)}
 async function clip(id){
   try{if(ctx.state!=='running')await ctx.resume();
@@ -111,21 +182,27 @@ function listen(max){
     if(t>max){clearInterval(iv);res(heard)}
   },100)});
 }
-function pick(){
+// Prefer a question that matches the place the treasure sits at (river, bridge, park...).
+function pick(place){
   const tier=mode==='m'?(flip++%2?'b':'e'):mode;
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
   if(!pool.length){asked=asked.filter(id=>id[0]!==tier);pool=D.questions.filter(q=>q.tier===tier)}
+  const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
   const q=pool[Math.floor(Math.random()*pool.length)];asked.push(q.id);return q;
 }
 async function treasure(){
-  busy=true;draw();const q=pick();
-  $('#q').textContent=q.q;$('#st').textContent='Listen…';$('#ans').textContent='';$('#card').classList.add('on');
-  await chime();await clip(rnd()?'found1':'found2');await clip(q.id+'q');
-  $('#st').textContent='Say your answer out loud';
+  busy=true;round=true;draw();
+  const place=spot&&spot.place&&W&&W.places[spot.place]?spot.place:null;
+  const q=pick(place);
+  $('#where').textContent=place?W.places[place].name:'Treasure ahead';
+  $('#q').textContent=q.q;$('#ans').classList.remove('on');$('#st').textContent='Listen…';$('#card').classList.add('on');
+  say('Juniper is asking a question');
+  await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));await clip(q.id+'q');
+  $('#st').textContent='Say your answer out loud';say('Juniper is listening');
   const heard=await listen(11000);
-  $('#st').textContent=heard?'I heard you!':'';
+  $('#st').textContent=heard?'I heard you!':'';say('Juniper is answering');
   await clip(heard?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
-  $('#ans').textContent=q.a;await clip(q.id+'a');
+  $('#anstext').textContent=q.a;$('#ans').classList.add('on');$('#st').textContent=q.s||'';await clip(q.id+'a');
   const ti=found.length%10;found.push(ti);save();
   $('#st').textContent='You found the '+D.treasures[ti]+'!';draw();
   await clip('t'+(ti+1));if(found.length%5===0)await clip('mile');
@@ -133,20 +210,29 @@ async function treasure(){
   legGps=0;harsh=false;
   if(found.length%3===0&&D.missions&&D.missions.length){
     const mi=(found.length/3-1)%D.missions.length;
-    await wait(1200);$('#q').textContent=D.missions[mi];$('#ans').textContent='';$('#st').textContent='Kindness mission';
-    await clip('k'+(mi+1));
+    await wait(1200);$('#where').textContent='Kindness mission';$('#q').textContent=D.missions[mi];$('#ans').classList.remove('on');$('#st').textContent='';
+    say('Juniper has a kindness mission');await clip('k'+(mi+1));say('Juniper is listening');
     if(await listen(12000)){hearts++;save();draw();$('#st').textContent='Kindness heart earned!';await clip('kind')}
     else{$('#st').textContent='';await clip('kindlater')}
   }
-  await wait(2500);$('#card').classList.remove('on');
-  prevAt=dist;nextAt=dist+SPACING;lastT=T();busy=false;draw();
+  await wait(2500);$('#card').classList.remove('on');say('Juniper is watching for treasure');
+  lastPlace=place;spot=null;WorldMap.setTreasure(null);
+  prevAt=dist;nextAt=dist+SPACING;lastT=T();busy=false;round=false;draw();
 }
 function fix(p){
   const c=p.coords,t=T();
+  if(c.accuracy<=60){
+    const here={la:c.latitude,lo:c.longitude,t};
+    // heading: from the GPS when moving, otherwise from the last 15 metres travelled
+    if(c.heading!=null&&!isNaN(c.heading)&&(c.speed||0)>1.5)heading=c.heading;
+    else if(headFrom&&miles(headFrom,here)>.0095){const r=Math.PI/180,y=Math.sin((here.lo-headFrom.lo)*r)*Math.cos(here.la*r),x=Math.cos(headFrom.la*r)*Math.sin(here.la*r)-Math.sin(headFrom.la*r)*Math.cos(here.la*r)*Math.cos((here.lo-headFrom.lo)*r);heading=(Math.atan2(y,x)/r+360)%360}
+    if(!headFrom||miles(headFrom,here)>.0095)headFrom=here;
+    pos=here;pos.mph=c.speed!=null&&!isNaN(c.speed)?c.speed*2.23694:(pos.mph||0);
+    if(mapOn)WorldMap.follow(here.la,here.lo,heading,pos.mph);
+    seekSpot();
+  }
   if(last&&c.accuracy<=60){
-    const R=3958.8,r=Math.PI/180,dLa=(c.latitude-last.la)*r,dLo=(c.longitude-last.lo)*r,
-      a=Math.sin(dLa/2)**2+Math.cos(last.la*r)*Math.cos(c.latitude*r)*Math.sin(dLo/2)**2,
-      d=2*R*Math.asin(Math.sqrt(a)),dt=(t-last.t)/3600000;
+    const d=miles(last,{la:c.latitude,lo:c.longitude}),dt=(t-last.t)/3600000;
     if(d>.002&&dt>0&&d/dt<130){
       dist+=d;legGps+=d;last={la:c.latitude,lo:c.longitude,t};
       const sp=c.speed!=null&&!isNaN(c.speed)?c.speed*2.23694:d/dt,ds=(t-lastSpT)/1000;
@@ -156,6 +242,17 @@ function fix(p){
   }else if(c.accuracy<=60)last={la:c.latitude,lo:c.longitude,t};
   lastFixT=t;
 }
+// Look for a real spot on the road ahead for the next treasure. Never blocks the game: if the map is slow, treasures come by distance.
+async function seekSpot(){
+  if(!mapOn||spot||spotBusy||round||!pos||heading==null||Date.now()-spotTry<6000||T()-lastFixT>5000)return;
+  const left=(nextAt-dist)*1609;if(left<150)return;
+  spotTry=Date.now();spotBusy=true;
+  try{
+    const s=await Tiles.findSpot(pos.la,pos.lo,heading,left,lastPlace);
+    if(s&&!round&&!spot){spot=s;spot.d0=miles(pos,{la:s.lat,lo:s.lon});spotMin=1e9;nextAt=Math.max(dist+.1,dist+s.metres/1609*1.1);WorldMap.setTreasure(s);draw()}
+  }catch(e){}
+  spotBusy=false;
+}
 async function simulate(){
   // Route file: {"points":[[lat,lon,mph],...]}. mph is optional and applies from that point on (default 30).
   let pts;try{pts=(await (await fetch('routes/'+encodeURIComponent(SIM)+'.json')).json()).points}catch(e){return}
@@ -164,7 +261,7 @@ async function simulate(){
   for(let i=0;i<pts.length-1;i++){
     const [a,b]=[pts[i],pts[i+1]];if(a[2])mph=a[2];
     const x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;
-    seg.push({a,b,len:R*Math.hypot(x,y),mph});
+    seg.push({a,b,len:R*Math.hypot(x,y),mph,hd:(Math.atan2(x,y)/r+360)%360});
   }
   let i=0,into=0,lastEmit=T();
   const iv=setInterval(()=>{
@@ -173,28 +270,43 @@ async function simulate(){
     while(i<seg.length&&into+move>=seg[i].len){move-=seg[i].len-into;into=0;i++}
     if(i>=seg.length){clearInterval(iv);return}
     into+=move;const s=seg[i],f=into/s.len;
-    fix({coords:{latitude:s.a[0]+(s.b[0]-s.a[0])*f,longitude:s.a[1]+(s.b[1]-s.a[1])*f,accuracy:8,speed:s.mph/2.23694}});
+    fix({coords:{latitude:s.a[0]+(s.b[0]-s.a[0])*f,longitude:s.a[1]+(s.b[1]-s.a[1])*f,accuracy:8,speed:s.mph/2.23694,heading:s.hd}});
   },250);
 }
 function tick(){
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
   const gps=now-lastFixT<15000;
   if(!gps)dist+=MPS*dt;
-  $('#status').textContent=(SIM?'Simulated drive · ':'')+(gps?'Following the car':'No location: using time')+' · '+(micAn?'Mic on':'Mic off');
-  if(!busy&&now-lastT>45000&&(dist>=nextAt||now-lastT>300000))treasure();else draw();
+  $('#gpstext').textContent=(SIM?'Simulated · ':'')+(gps?'Following the car':'No location: using time');$('#gpsdot').classList.toggle('on',gps);
+  $('#mictext').textContent=micAn?'Mic on':'Mic off';$('#micdot').classList.toggle('on',!!micAn);
+  // which picture to show: the storybook map when we know where the car is, otherwise the side-view road
+  const want=mapOn&&gps&&WorldMap.tier()?'map':'side';
+  if(want!==shown){shown=want;$('#map').style.display=want==='map'?'block':'none';$('#scene').style.display=want==='map'?'none':'block';$('#car').style.display=want==='map'?'block':'none';if(want==='map')WorldMap.resize()}
+  let due=dist>=nextAt;
+  if(spot&&pos){
+    const dd=miles(pos,{la:spot.lat,lo:spot.lon});spotMin=Math.min(spotMin,dd);
+    if(dd<.04||(spotMin<.15&&dd>spotMin+.03))due=true;                               // reached it, or just passed it
+    else if(dd>spot.d0+.6){spot=null;WorldMap.setTreasure(null)}                    // we turned away: fall back to distance
+  }
+  if(!busy&&now-lastT>45000&&(due||now-lastT>300000))treasure();
+  else{draw();seekSpot()}
 }
 async function start(m){
-  mode=m;$('#setup').style.display='none';$('#game').style.display='flex';
+  mode=m;mapOn=$('#mapon').checked;try{localStorage.setItem('tr_map',mapOn?'on':'off')}catch(e){}
+  $('#setup').style.display='none';$('#game').style.display='flex';
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   const g=ctx.createGain(),cmp=ctx.createDynamicsCompressor();g.gain.value=2.4;g.connect(cmp).connect(ctx.destination);out=g;
   draw();
   try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
   try{D=await (await fetch('data.json')).json()}catch(e){}
+  try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}
+  if(mapOn)WorldMap.init($('#map'),W,P.get('map')).catch(()=>{});
   if(SIM)simulate();
   else if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const src=ctx.createMediaStreamSource(st);micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(micAn)}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
-  await chime();await clip('intro');
+  say('Juniper is saying hello');await chime();await clip('intro');say('Juniper is watching for treasure');
+  if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
   lastT=T()-20000;lastTick=T();busy=false;setInterval(tick,1000);
 }
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>start(b.dataset.m));

@@ -4,6 +4,8 @@
 #   ask:    the question Juniper reads aloud
 #   answer: the short answer shown on screen
 #   say:    what Juniper says afterwards, starting with the answer
+#   place:  optional. bridge, river, lake, park, forest or town. The question is
+#           preferred when a treasure sits at that kind of place (see world.json).
 # Keep it kind, true and easy to say out loud. Add new questions at the end.
 
 ages: little
@@ -185,3 +187,75 @@ ages: big
 ask: What do plants need from the sun to make their food?
 answer: Light
 say: Light! Plants turn sunlight into food.
+
+ages: little
+place: bridge
+ask: A bridge helps us go over something. What does a bridge often go over?
+answer: Water
+say: Water! Bridges help us cross over rivers, and sometimes roads and train tracks too.
+
+ages: little
+place: river
+ask: Do fish live in rivers?
+answer: Yes
+say: Yes! Lots of fish swim in rivers.
+
+ages: little
+place: lake
+ask: What white bird with a long neck likes to swim on lakes?
+answer: A swan
+say: A swan! Swans glide on the water and paddle with their feet.
+
+ages: little
+place: park
+ask: What do squirrels hide in the park to eat later?
+answer: Nuts
+say: Nuts! Squirrels bury acorns and nuts so they have food in winter.
+
+ages: little
+place: forest
+ask: What tall plants grow all over a forest?
+answer: Trees
+say: Trees! A forest is a place with lots and lots of trees.
+
+ages: little
+place: town
+ask: Who brings letters to the houses in town?
+answer: The mail carrier
+say: The mail carrier! They bring letters and packages to every house.
+
+ages: big
+place: bridge
+ask: What do you call a bridge that carries water instead of cars?
+answer: An aqueduct
+say: An aqueduct! The ancient Romans built aqueducts to carry water to their cities.
+
+ages: big
+place: river
+ask: What is the place called where a river flows into the sea?
+answer: The mouth
+say: The mouth! It is where a river ends and meets the sea or a lake.
+
+ages: big
+place: lake
+ask: What do you call land with water all around it?
+answer: An island
+say: An island! Some lakes have little islands in the middle.
+
+ages: big
+place: park
+ask: Trees give off a gas that we need to breathe. What is it?
+answer: Oxygen
+say: Oxygen! Trees and plants make the oxygen we breathe.
+
+ages: big
+place: forest
+ask: Some bears sleep through most of the winter. What is that called?
+answer: Hibernation
+say: Hibernation! Bears save energy by sleeping through the coldest months.
+
+ages: big
+place: town
+ask: What do you call the person chosen to lead a town or city?
+answer: The mayor
+say: The mayor! The mayor helps take care of the town.
