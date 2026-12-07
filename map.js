@@ -182,8 +182,31 @@ const WorldMap = (() => {
   function setSimple(on) { if (simple === on) return; simple = on; if (map) map.setStyle(style()); }
 
   // ---------- follow the car ----------
+  // ---------- explore: only while parked, the map can be dragged and zoomed; it locks and follows the car again on the move ----------
+  let exploring = false, youEl = null;
+  function setExplore(on, car) {
+    if (tier !== 'gl' || !map || exploring === on) return exploring;
+    exploring = on;
+    const hs = [map.dragPan, map.scrollZoom, map.touchZoomRotate, map.doubleClickZoom, map.keyboard];
+    if (on) {
+      hs.forEach(h => h && h.enable()); if (map.touchZoomRotate) map.touchZoomRotate.disableRotation(); map.dragRotate && map.dragRotate.disable();
+      map.setMinZoom(12); map.setMaxZoom(18);
+      if (car) {   // the car stays where it is on the map while the map moves
+        const d = document.createElement('div'); d.className = 'you'; const i = new Image(); i.src = car.src; i.style.width = car.width + 'px'; d.appendChild(i);
+        youEl = new maplibregl.Marker({ element: d, rotationAlignment: 'map', rotation: car.rotation }).setLngLat([car.lon, car.lat]).addTo(map);
+      }
+    } else {
+      hs.forEach(h => h && h.disable());
+      if (youEl) { youEl.remove(); youEl = null; }
+    }
+    el.classList.toggle('exploring', on);
+    return on;
+  }
+  const zoomBy = d => { if (map && exploring) map.easeTo({ zoom: map.getZoom() + d, duration: 400 }); };
+  const centre = () => { if (!map) return null; const c = map.getCenter(); return { lat: c.lat, lon: c.lng, zoom: map.getZoom() }; };
+
   function follow(lat, lon, heading, mph) {
-    if (!tier) return;
+    if (!tier || exploring) return;
     if (heading != null) { const d = ((heading - bear + 540) % 360) - 180; if (Math.abs(d) > 3) bear = (bear + Math.max(-20, Math.min(20, d)) + 360) % 360; }
     zoom += ((mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3) - zoom) * 0.15;
     if (trail.length > 1) {   // drop the part of the trail the car has already driven
@@ -200,5 +223,5 @@ const WorldMap = (() => {
 
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
-  return { init, follow, setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
+  return { init, follow, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
 })();

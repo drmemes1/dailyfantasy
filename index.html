@@ -145,6 +145,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 #askbtn{position:absolute;right:24px;bottom:40px;height:60px;padding:0 24px 0 16px;gap:10px;font-size:18px;font-weight:800;display:none}
 #askbtn .ico{color:var(--accent);width:28px;height:28px}
 #game.parked #askbtn{display:flex}
+#explorebtn{position:absolute;right:24px;bottom:112px;height:60px;padding:0 24px 0 16px;gap:10px;font-size:18px;font-weight:800;display:none}
+#explorebtn .ico{color:var(--accent);width:28px;height:28px}
+#game.parked #explorebtn{display:flex}#game.asking #explorebtn,#game.askopen #explorebtn,#game.poiopen #explorebtn,#game.explore #explorebtn{display:none}
+#exploreui{display:none;position:absolute;right:24px;top:110px;flex-direction:column;gap:12px;align-items:flex-end}
+#game.explore #exploreui{display:flex}
+#exploreui button{width:64px;height:64px;border-radius:50%;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
+#exploreui #backcar{width:auto;border-radius:30px;padding:0 22px;font-size:18px;height:60px;gap:10px}
+#explorehint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);display:none;max-width:calc(100% - 48px);text-align:center;font-size:19px;font-weight:800;padding:14px 22px}
+#game.explore #explorehint{display:block}
+#game.explore #next,#game.explore #askbtn,#game.explore #car{display:none!important}
+.you img{display:block;filter:drop-shadow(0 3px 4px rgba(10,12,24,.35))}
 #game.asking #askbtn,#game.askopen #askbtn{display:none}
 /* the question card */
 #card{position:absolute;left:96px;right:96px;bottom:48px;padding:36px 44px;border-radius:32px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:36px;opacity:0;transition:opacity .6s;pointer-events:none}
@@ -298,6 +309,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
   <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span><i id="gpsdot"></i><span id="gpstext">Finding the car</span></span></div>
+  <button class="pill" id="explorebtn"><svg class="ico"><use href="#i-look"/></svg>Explore the map</button>
+  <div id="exploreui"><button class="pill" id="backcar"><svg class="ico"><use href="#i-road"/></svg>Back to the car</button><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button></div>
+  <div class="pill" id="explorehint">Drag and zoom to find places. Tap an icon to learn about it.</div>
   <button class="pill" id="askbtn"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
   <div id="card">
     <div class="av"><svg><use href="#fox"/></svg></div>
@@ -334,7 +348,7 @@ const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,M
 const NOSPEED=P.get('nospeed')==='1';   // &nospeed=1: the location gives no speed or heading, like some car browsers
 const T=()=>SIM?T0+(Date.now()-T0)*SPEED:Date.now();
 let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
-let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,poiOpen=null,here={kind:null,name:null,town:null},hereTry=0;
+let exploring=false,PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,poiOpen=null,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
 let round=false,mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='',stillSince=null,askOpen=false,ride=null;
 try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;mapOn=localStorage.getItem('tr_map')!=='off';
@@ -464,6 +478,7 @@ function setParked(){
   $('#game').classList.toggle('parked',ok);
   if(!ok&&askOpen)closeAsk();
   if(!ok&&poiOpen)closePoi();
+  if(!ok&&exploring)stopExplore();
 }
 let jokeTurn=0;
 function buildAsk(){
@@ -587,16 +602,19 @@ function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12
 const ptype=id=>PL&&PL.types.find(t=>t.id===id);
 const plabel=p=>p.name||(ptype(p.type)||{}).plain||'';
 async function seekPois(){
-  if(!mapOn||!PL||poiBusy||!pos||Date.now()-poiTry<5000||T()-lastFixT>15000)return;
+  if(!mapOn||!PL||poiBusy||!pos||Date.now()-poiTry<(exploring?800:5000)||(!exploring&&T()-lastFixT>15000))return;
   poiTry=Date.now();poiBusy=true;
   try{
-    const L=PL.limits,fast=(pos.mph||0)>L.highwayMph;
-    const all=(await Tiles.poisNear(pos.la,pos.lo,L.radiusMetres)).filter(p=>{const t=ptype(p.type);return t&&(!fast||t.highway)});
+    const L=PL.limits,fast=!exploring&&(pos.mph||0)>L.highwayMph,c=exploring&&WorldMap.centre();
+    // exploring: places around the middle of the map, more of them, spaced for the zoom
+    const lim=exploring?{max:12,space:L.spacingMetres*Math.pow(2,16-c.zoom)*.6,rad:Math.min(6000,L.radiusMetres*Math.pow(2,16-c.zoom))}:{max:L.maxShown,space:L.spacingMetres,rad:L.radiusMetres};
+    const all=(await Tiles.poisNear(c?c.lat:pos.la,c?c.lon:pos.lo,lim.rad)).filter(p=>{const t=ptype(p.type);return t&&(!fast||t.highway)});
     all.sort((a,b)=>(ptype(b.type).rank-ptype(a.type).rank)||(a.metres-b.metres));
     const pick=[];
     for(const p of all){
-      if(pick.length>=L.maxShown)break;
-      if(pick.some(q=>(p.name&&q.type===p.type&&q.name===p.name)||miles({la:q.lat,lo:q.lon},{la:p.lat,lo:p.lon})*1609<L.spacingMetres))continue;   // spaced out, so the map stays calm
+      if(pick.length>=lim.max)break;
+      if(exploring&&pick.filter(q=>q.type===p.type).length>=3)continue;   // a mix of kinds of place, not all lakes
+      if(pick.some(q=>(p.name&&q.type===p.type&&q.name===p.name)||miles({la:q.lat,lo:q.lon},{la:p.lat,lo:p.lon})*1609<lim.space))continue;   // spaced out, so the map stays calm
       pick.push(pois.find(q=>q.type===p.type&&q.name===p.name&&miles({la:q.lat,lo:q.lon},{la:p.lat,lo:p.lon})<.03)||p);   // same object: no flicker
     }
     pois=pick;WorldMap.setPois(pois,openPoi,ptype);
@@ -633,6 +651,21 @@ function openPoi(p){
 function closePoi(){poiOpen=null;hush();$('#game').classList.remove('poiopen');if(!round)say('Watching for treasure')}
 $('#poiclose').onclick=closePoi;
 $('#poihear').onclick=async()=>{if(!poiOpen||!parked()){closePoi();return}hush();say('Juniper is telling');await clip('poi_'+poiOpen.type+'_fact');if(poiOpen)say('Look what I found')};
+// Explore: only while parked. The map can be dragged and zoomed to find places; moving off locks it and follows the car again.
+function startExplore(){
+  if(!parked()||round||askOpen||!mapOn||WorldMap.tier()!=='gl')return;
+  const c=$('#car'),sh=Cars.SHAPES.find(s=>s.id===ride.shape);
+  exploring=WorldMap.setExplore(true,{src:c.toDataURL(),width:ride.shape==='draw'?64:(sh&&sh.mapWidth||84),lat:pos.la,lon:pos.lo,rotation:(heading||0)+(ride.shape==='draw'?0:-90)});
+  if(!exploring)return;
+  $('#game').classList.add('explore');say('Exploring the map');poiTry=0;seekPois();
+}
+function stopExplore(){
+  if(!exploring)return;exploring=false;WorldMap.setExplore(false);$('#game').classList.remove('explore');
+  if(pos)WorldMap.follow(pos.la,pos.lo,heading,pos.mph||0);poiTry=0;if(!round)say('Watching for treasure');
+}
+$('#explorebtn').onclick=startExplore;$('#backcar').onclick=stopExplore;
+$('#zin').onclick=()=>WorldMap.zoomBy(1);$('#zout').onclick=()=>WorldMap.zoomBy(-1);
+
 // What kind of place the car is at, with its name and the nearest town, refreshed every 10 seconds.
 async function seekHere(){
   if(!mapOn||!pos||Date.now()-hereTry<10000||T()-lastFixT>15000)return;
@@ -697,7 +730,7 @@ function tick(){
   }
   setParked();
   checkSpies();checkPois();
-  if(!busy&&!askOpen&&now-lastT>60000&&(due||now-lastT>180000))treasure();
+  if(!busy&&!askOpen&&!exploring&&!poiOpen&&now-lastT>60000&&(due||now-lastT>180000))treasure();
   else{draw();seekSpies();seekPois();seekHere()}
 }
 async function start(){
@@ -713,6 +746,7 @@ async function start(){
   buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
+  const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(exploring){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   if(SIM)simulate();
   else if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
   // The microphone only measures loudness, through a voice-band filter so road rumble and wind count less. No audio leaves the device.
