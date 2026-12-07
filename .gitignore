@@ -6,3 +6,4 @@ data.json
 __pycache__/
 .vercel
 .DS_Store
+narration.json

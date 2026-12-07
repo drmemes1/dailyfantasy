@@ -336,6 +336,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="note">Tap only while parked. These buttons go away when the car moves.</div>
   </div>
 </div>
+<script src="content.js"></script>
 <script src="tiles.js"></script>
 <script src="map.js"></script>
 <script src="cars.js"></script>
@@ -379,6 +380,17 @@ function remaining(){
   return{rem:Math.max(0,nextAt-dist),span:Math.max(.01,nextAt-prevAt)};
 }
 const placeName=p=>p&&W&&W.places[p]?W.places[p].name:null;
+// Everything Juniper can say or show comes from the content bundle (content.js). D keeps the shapes the game already uses.
+async function loadContent(){
+  await Promise.all([Content.load(),Flags.load()]);
+  const tier=i=>i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g';
+  D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
+  D.treasures=Content.query('treasure').slice().sort((a,b)=>a.data.order-b.data.order).map(i=>({name:i.text,clip:i.voice.found}));
+  D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));
+  D.ask=Content.query('ask').map(i=>({id:i.data.key,icon:i.data.icon,ask:i.text,says:i.data.says}));
+  D.far=Content.config('far')||[];
+  D.near=Object.fromEntries(Content.query('line').filter(i=>i.id.startsWith('near_')).map(i=>[i.id.slice(5),i.text]));
+}
 const PLAIN={bridge:'A bridge',river:'A river',lake:'A lake',forest:'The woods',park:'A park',farm:'Farm land',town:'A town'};
 function draw(){
   const {rem,span}=remaining();
@@ -421,7 +433,7 @@ function listen(max){
 function pick(place){
   const tier=mode==='m'?(flip++%2?'b':'e'):mode;
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
-  if(!pool.length){asked=asked.filter(id=>id[0]!==tier);pool=D.questions.filter(q=>q.tier===tier)}
+  if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
   const q=pool[Math.floor(Math.random()*pool.length)];asked.push(q.id);return q;
 }
@@ -446,22 +458,22 @@ async function treasure(){
   card('ask',{where,q:q.q,st:'Listen…'});$('#where2').textContent=place&&nickOn?placeName(place):'';
   $('#card').classList.add('on');$('#game').classList.add('asking');
   say('Treasure time');
-  await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));await clip(q.id+'q');
+  await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));await clip(q.vq);
   card('ask',{st:micAn&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
   const heard=await listen(11000);
   card('ask',{st:heard?'I heard you!':'Let\'s find out!'});
   await clip(heard?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
-  const ti=found.length%10;
-  card('answer',{a:q.a,fact:factOf(q)});await clip(q.id+'a');
+  const ti=found.length%Math.max(1,D.treasures.length);
+  card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   found.push(ti);save();draw();
-  reward('chest','You found the',D.treasures[ti]||'treasure');
-  await clip('t'+(ti+1));if(found.length%5===0)await clip('mile');
+  reward('chest','You found the',(D.treasures[ti]||{}).name||'treasure');
+  if(D.treasures[ti])await clip(D.treasures[ti].clip);if(found.length%5===0)await clip('mile');
   if(legGps>=.5&&!harsh){calm++;save();draw();reward('star','A calm star for','the driver');await clip('calm')}
   legGps=0;harsh=false;
   if(found.length%3===0&&D.missions&&D.missions.length){
     const mi=(found.length/3-1)%D.missions.length;
-    await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi],st:''});
-    await clip('k'+(mi+1));card('ask',{st:'Listening. Say it out loud when you have done it.'});
+    await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi].text,st:''});
+    await clip(D.missions[mi].clip);card('ask',{st:'Listening. Say it out loud when you have done it.'});
     if(await listen(12000)){hearts++;save();draw();card('ask',{st:'That was kind!'});reward('heart','You earned a','Kindness heart');await clip('kind')}
     else{card('ask',{st:'We can try again later'});await clip('kindlater')}
   }
@@ -741,7 +753,7 @@ async function start(){
   const g=ctx.createGain(),cmp=ctx.createDynamicsCompressor();g.gain.value=2.4;g.connect(cmp).connect(ctx.destination);out=g;
   draw();paintMapCar();
   try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
-  try{D=await (await fetch('data.json')).json()}catch(e){}
+  await loadContent();
   try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}
   buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}

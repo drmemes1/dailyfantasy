@@ -1,578 +1,692 @@
 # Groo trivia. Anyone can add questions to this file.
-# Leave one blank line between questions. Each question has four lines:
+# Leave one blank line between questions. Each question has these lines:
+#   id:     a short unique name, like t-cowmoo. Never change it once published (it names the recording).
 #   ages:   little (ages 4 to 6) or big (ages 7 to 10)
 #   ask:    the question Juniper reads aloud
 #   answer: the short answer shown on screen
 #   say:    what Juniper says afterwards, starting with the answer
+#   topic:  optional. animals, space, nature, science, geography, people, vehicles, numbers, words or everyday
+#   theme:  optional. An expedition: jurassic, space, deepblue, wild, history or engineers
+#   accept: optional. Other answers that count, separated by commas (for voice understanding later)
+#   source: optional. Where the fact can be checked
+#   credit: optional. Who wrote it
 #   place:  optional. bridge, river, lake, park, forest or town. The question is
 #           preferred when a treasure sits at that kind of place (see world.json).
 # Keep it kind, true and easy to say out loud. Add new questions at the end.
 
+id: t-bdb59f23
 ages: little
 ask: What sound does a cow make?
 answer: Moo!
 say: Moo! Cows moo to talk to each other.
 
+id: t-48f3f39b
 ages: little
 ask: What color is the sky on a sunny day?
 answer: Blue
 say: Blue! The sky is blue on a sunny day.
 
+id: t-acb1e73e
 ages: little
 ask: How many wheels does a car have?
 answer: Four
 say: Four! One, two, three, four wheels.
 
+id: t-27ed58af
 ages: little
 ask: What do bees make?
 answer: Honey
 say: Honey! Bees make sweet honey from flowers.
 
+id: t-7fe80f78
 ages: little
 ask: Which animal has a long trunk?
 answer: An elephant
 say: An elephant! It uses its trunk like a hand.
 
+id: t-eaace3f0
 ages: little
 ask: What do you wear on your feet?
 answer: Shoes
 say: Shoes! And socks to keep your toes warm.
 
+id: t-311d55c8
 ages: little
 ask: What shape is a wheel?
 answer: A circle
 say: A circle! Wheels are round so they can roll.
 
+id: t-69878683
 ages: little
 ask: Which is bigger, a mouse or a horse?
 answer: A horse
 say: A horse! A horse is much bigger than a little mouse.
 
+id: t-16b19892
 ages: little
 ask: What do birds use to fly?
 answer: Wings
 say: Wings! Birds flap their wings to fly.
 
+id: t-bb7d5f78
 ages: little
 ask: How many legs does a dog have?
 answer: Four
 say: Four! Dogs run on four legs.
 
+id: t-188b8754
 ages: little
 ask: What does a red traffic light mean?
 answer: Stop
 say: Stop! Red means stop, and green means go.
 
+id: t-3d48155f
 ages: little
 ask: What animal says quack?
 answer: A duck
 say: A duck! Quack, quack.
 
+id: t-798fa6c2
 ages: little
 ask: What number comes after five?
 answer: Six
 say: Six! Five, then six.
 
+id: t-79ce78d3
 ages: little
 ask: Where do fish live?
 answer: In water
 say: In water! Fish swim in rivers, lakes and the sea.
 
+id: t-8fd5c07a
 ages: little
 ask: What twinkles in the sky at night?
 answer: Stars
 say: Stars! They twinkle high up in the night sky.
 
+id: t-5e42ed52
 ages: little
 ask: What yellow fruit do monkeys love?
 answer: A banana
 say: A banana! Monkeys love bananas.
 
+id: t-f52db12f
 ages: little
 ask: In which season does snow fall?
 answer: Winter
 say: Winter! Snow falls when it is very cold.
 
+id: t-1451abb7
 ages: little
 ask: What do cows give us to drink?
 answer: Milk
 say: Milk! Cows give us milk.
 
+id: t-99c34dca
 ages: big
 ask: What is the biggest planet in our solar system?
 answer: Jupiter
 say: Jupiter! It is so big that all the other planets could fit inside it.
 
+id: t-e48de401
 ages: big
 ask: How many legs does a spider have?
 answer: Eight
 say: Eight! Insects have six legs, but spiders have eight.
 
+id: t-44614346
 ages: big
 ask: What do you call a baby frog?
 answer: A tadpole
 say: A tadpole! It swims with a tail before it grows legs.
 
+id: t-d249d3f2
 ages: big
 ask: Which animal builds dams in rivers?
 answer: A beaver
 say: A beaver! Beavers cut down trees with their strong teeth.
 
+id: t-2c8a1562
 ages: big
 ask: What is the largest ocean on Earth?
 answer: The Pacific Ocean
 say: The Pacific Ocean! It covers about one third of our planet.
 
+id: t-118982ea
 ages: big
 ask: How many states are in the United States?
 answer: Fifty
 say: Fifty! There are fifty states.
 
+id: t-266c8bda
 ages: big
 ask: What does a caterpillar turn into?
 answer: A butterfly
 say: A butterfly! Some caterpillars turn into moths, too.
 
+id: t-66423fa6
 ages: big
 ask: How many minutes are in one hour?
 answer: Sixty
 say: Sixty! There are sixty minutes in an hour.
 
+id: t-be5c3a27
 ages: big
 ask: What is the fastest land animal?
 answer: The cheetah
 say: The cheetah! It can run about as fast as a car on the highway.
 
+id: t-81ffba85
 ages: big
 ask: How many sides does a hexagon have?
 answer: Six
 say: Six! A honeycomb is made of hexagons.
 
+id: t-f74a885f
 ages: big
 ask: What gives an electric car its power?
 answer: A battery
 say: A battery! It stores electricity, a bit like a giant phone battery.
 
+id: t-3d0d310a
 ages: big
 ask: What is the tallest animal in the world?
 answer: The giraffe
 say: The giraffe! Its long neck helps it reach leaves high in the trees.
 
+id: t-920ed95e
 ages: big
 ask: Which planet is called the red planet?
 answer: Mars
 say: Mars! Its rusty dust makes it look red.
 
+id: t-0d6bbb13
 ages: big
 ask: What do you call a scientist who studies dinosaur fossils?
 answer: A paleontologist
 say: A paleontologist! They dig up bones that are millions of years old.
 
+id: t-f174db1b
 ages: big
 ask: How many continents are there on Earth?
 answer: Seven
 say: Seven! We are driving on one of them right now.
 
+id: t-bad6dd4d
 ages: big
 ask: What is the largest animal that has ever lived?
 answer: The blue whale
 say: The blue whale! It is even bigger than the biggest dinosaurs.
 
+id: t-8958f729
 ages: big
 ask: What star is at the center of our solar system?
 answer: The Sun
 say: The Sun! All the planets travel around it.
 
+id: t-0f7c119d
 ages: big
 ask: What do plants need from the sun to make their food?
 answer: Light
 say: Light! Plants turn sunlight into food.
 
+id: t-4f622041
 ages: little
 place: bridge
 ask: A bridge helps us go over something. What does a bridge often go over?
 answer: Water
 say: Water! Bridges help us cross over rivers, and sometimes roads and train tracks too.
 
+id: t-98981e0c
 ages: little
 place: river
 ask: Do fish live in rivers?
 answer: Yes
 say: Yes! Lots of fish swim in rivers.
 
+id: t-f70a13c5
 ages: little
 place: lake
 ask: What white bird with a long neck likes to swim on lakes?
 answer: A swan
 say: A swan! Swans glide on the water and paddle with their feet.
 
+id: t-a1546e81
 ages: little
 place: park
 ask: What do squirrels hide in the park to eat later?
 answer: Nuts
 say: Nuts! Squirrels bury acorns and nuts so they have food in winter.
 
+id: t-6bad2b95
 ages: little
 place: forest
 ask: What tall plants grow all over a forest?
 answer: Trees
 say: Trees! A forest is a place with lots and lots of trees.
 
+id: t-f9b55823
 ages: little
 place: town
 ask: Who brings letters to the houses in town?
 answer: The mail carrier
 say: The mail carrier! They bring letters and packages to every house.
 
+id: t-51011764
 ages: big
 place: bridge
 ask: What do you call a bridge that carries water instead of cars?
 answer: An aqueduct
 say: An aqueduct! The ancient Romans built aqueducts to carry water to their cities.
 
+id: t-9c9c87a4
 ages: big
 place: river
 ask: What is the place called where a river flows into the sea?
 answer: The mouth
 say: The mouth! It is where a river ends and meets the sea or a lake.
 
+id: t-83220f22
 ages: big
 place: lake
 ask: What do you call land with water all around it?
 answer: An island
 say: An island! Some lakes have little islands in the middle.
 
+id: t-77103f35
 ages: big
 place: park
 ask: Trees give off a gas that we need to breathe. What is it?
 answer: Oxygen
 say: Oxygen! Trees and plants make the oxygen we breathe.
 
+id: t-d871dcdc
 ages: big
 place: forest
 ask: Some bears sleep through most of the winter. What is that called?
 answer: Hibernation
 say: Hibernation! Bears save energy by sleeping through the coldest months.
 
+id: t-336201f8
 ages: big
 place: town
 ask: What do you call the person chosen to lead a town or city?
 answer: The mayor
 say: The mayor! The mayor helps take care of the town.
 
+id: t-2c44cf39
 ages: little
 ask: What sound does a sheep make?
 answer: Baa!
 say: Baa! Sheep say baa, and their soft coats are called wool.
 
+id: t-88b38d71
 ages: little
 ask: What color is a banana when it is ready to eat?
 answer: Yellow
 say: Yellow! A green banana needs a few more days.
 
+id: t-6bbfb765
 ages: little
 ask: How many eyes do you have?
 answer: Two
 say: Two! Two eyes help you see how far away things are.
 
+id: t-03b5f029
 ages: little
 ask: What do you use to brush your teeth?
 answer: A toothbrush
 say: A toothbrush! Brushing keeps your smile bright.
 
+id: t-3ed7e6c7
 ages: little
 ask: Which animal says moo?
 answer: A cow
 say: A cow! Moo!
 
+id: t-4abfd108
 ages: little
 ask: What color are most leaves in summer?
 answer: Green
 say: Green! In autumn many leaves turn red, orange and yellow.
 
+id: t-d3a6e8fb
 ages: little
 ask: What do we call a baby dog?
 answer: A puppy
 say: A puppy! Puppies love to play and nap.
 
+id: t-385d17e7
 ages: little
 ask: What do we call a baby cat?
 answer: A kitten
 say: A kitten! Kittens are curious and playful.
 
+id: t-07b204e7
 ages: little
 ask: How many fingers are on one hand?
 answer: Five
 say: Five! Can you wiggle all five?
 
+id: t-90d738eb
 ages: little
 ask: What falls from clouds when it rains?
 answer: Water
 say: Water! Raindrops help plants and trees grow.
 
+id: t-1e155f4d
 ages: little
 ask: What animal hops and has long ears?
 answer: A rabbit
 say: A rabbit! Rabbits can hop very fast.
 
+id: t-536ee13b
 ages: little
 ask: What number comes after two?
 answer: Three
 say: Three! One, two, three.
 
+id: t-170fa3f0
 ages: little
 ask: What do you sleep in at night?
 answer: A bed
 say: A bed! Sleep helps your body grow strong.
 
+id: t-6bf0619a
 ages: little
 ask: Which animal has black and white stripes?
 answer: A zebra
 say: A zebra! Every zebra's stripes are a little different.
 
+id: t-cce88d1d
 ages: little
 ask: What color do you get when you mix blue and yellow?
 answer: Green
 say: Green! Blue and yellow make green.
 
+id: t-73a29e98
 ages: little
 ask: What does a green traffic light mean?
 answer: Go
 say: Go! Green means it's safe to go.
 
+id: t-4e3b1e35
 ages: little
 ask: What animal says oink?
 answer: A pig
 say: A pig! Pigs love to roll in cool mud.
 
+id: t-05a64113
 ages: little
 ask: What do bees visit to collect nectar?
 answer: Flowers
 say: Flowers! Bees fly from flower to flower.
 
+id: t-a5a439e5
 ages: little
 ask: What shines in the sky in the daytime?
 answer: The sun
 say: The sun! It gives us light and warmth.
 
+id: t-7e45b60b
 ages: little
 ask: How many legs does a bird have?
 answer: Two
 say: Two! Birds stand and hop on two legs.
 
+id: t-66cbfae1
 ages: little
 ask: What do ducks love to swim in?
 answer: Water
 say: Water! Ducks paddle with their webbed feet.
 place: lake
 
+id: t-ac3557fc
 ages: little
 ask: What do we call a big group of trees?
 answer: A forest
 say: A forest! Forests are home to lots of animals.
 place: forest
 
+id: t-26be2aa8
 ages: little
 ask: What can you play on at the park?
 answer: Swings and slides
 say: Swings and slides! Parks are great places to play.
 place: park
 
+id: t-1cc2b938
 ages: little
 ask: Do boats float on water or sink?
 answer: Float
 say: Float! Boats are made to float on top of the water.
 place: river
 
+id: t-3ed5f748
 ages: little
 ask: What do we drive over to cross a river?
 answer: A bridge
 say: A bridge! Bridges help cars cross over water.
 place: bridge
 
+id: t-c8bde1c7
 ages: little
 ask: Where do people buy food in town?
 answer: A shop
 say: A shop! Some people call it a store or a supermarket.
 place: town
 
+id: t-d16e3b6b
 ages: little
 ask: What animal lives in a pond and says ribbit?
 answer: A frog
 say: A frog! Frogs can jump really far.
 place: lake
 
+id: t-a95116e9
 ages: little
 ask: What do squirrels like to eat?
 answer: Nuts
 say: Nuts! Squirrels love acorns.
 place: forest
 
+id: t-8d603cb1
 ages: little
 ask: What animal wags its tail when it is happy?
 answer: A dog
 say: A dog! A wagging tail often means a happy dog.
 
+id: t-c4ce2387
 ages: little
 ask: What color is a fire truck?
 answer: Red
 say: Red! Many fire trucks are bright red so everyone can see them.
 
+id: t-5192d897
 ages: big
 ask: How many days are in a week?
 answer: Seven
 say: Seven! Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.
 
+id: t-f0417522
 ages: big
 ask: What is frozen water called?
 answer: Ice
 say: Ice! Water freezes into ice when it gets very cold.
 
+id: t-07d6da3f
 ages: big
 ask: How many months are in a year?
 answer: Twelve
 say: Twelve! From January all the way to December.
 
+id: t-a7cdd9b4
 ages: big
 ask: What planet do we live on?
 answer: Earth
 say: Earth! It's the only planet we know of with living things.
 
+id: t-9234c441
 ages: big
 ask: What is ten plus ten?
 answer: Twenty
 say: Twenty! Ten and ten make twenty.
 
+id: t-6f77895f
 ages: big
 ask: Which bird is a symbol of the United States?
 answer: The bald eagle
 say: The bald eagle! It has a white head and very sharp eyes.
 
+id: t-9f670db4
 ages: big
 ask: What do you call an animal that eats only plants?
 answer: A herbivore
 say: A herbivore! Cows, rabbits and elephants are herbivores.
 
+id: t-46bfd05d
 ages: big
 ask: How many legs does an insect have?
 answer: Six
 say: Six! Ants, bees and beetles all have six legs.
 
+id: t-51dbe839
 ages: big
 ask: What is the opposite of north?
 answer: South
 say: South! The four directions are north, south, east and west.
 
+id: t-a5d3223b
 ages: big
 ask: Where does the sun rise in the morning?
 answer: The east
 say: The east! And it sets in the west in the evening.
 
+id: t-7d98c0ca
 ages: big
 ask: What is the hardest natural thing on Earth?
 answer: Diamond
 say: Diamond! Diamonds are so hard they can cut glass.
 
+id: t-601ff2bd
 ages: big
 ask: What are baby kangaroos called?
 answer: Joeys
 say: Joeys! A joey rides in its mother's pouch.
 
+id: t-6f660494
 ages: big
 ask: What is five times five?
 answer: Twenty five
 say: Twenty five! Five fives make twenty five.
 
+id: t-1e580378
 ages: big
 ask: Which planet has big rings around it?
 answer: Saturn
 say: Saturn! Its rings are made of ice and rock.
 
+id: t-88137422
 ages: big
 ask: What do you call water falling from the sky as tiny ice balls?
 answer: Hail
 say: Hail! Hailstones form high up in stormy clouds.
 
+id: t-0ea7d6e3
 ages: big
 ask: How many players are on a soccer team on the field?
 answer: Eleven
 say: Eleven! Ten players and one goalkeeper.
 
+id: t-b9225837
 ages: big
 ask: What is the longest river in the United States?
 answer: The Missouri River
 say: The Missouri River! It is even a little longer than the Mississippi.
 place: river
 
+id: t-dbac3590
 ages: big
 ask: What do we call a very large lake of salt water?
 answer: A sea
 say: A sea! Seas are big and salty, like the ocean.
 place: lake
 
+id: t-ed5d8c85
 ages: big
 ask: Which tree makes acorns?
 answer: An oak tree
 say: An oak tree! Tiny acorns can grow into giant oaks.
 place: forest
 
+id: t-1cdaa73d
 ages: big
 ask: What do beavers build to live in?
 answer: A lodge
 say: A lodge! Beavers build lodges from sticks and mud.
 place: river
 
+id: t-cd99e53e
 ages: big
 ask: What holds up a suspension bridge?
 answer: Cables
 say: Cables! Strong steel cables hang from tall towers.
 place: bridge
 
+id: t-54f0e951
 ages: big
 ask: What do you call a place in town where you can borrow books?
 answer: A library
 say: A library! You can borrow books for free.
 place: town
 
+id: t-9742ff69
 ages: big
 ask: Which bird can turn its head almost all the way around?
 answer: An owl
 say: An owl! Owls turn their heads to look around.
 place: forest
 
+id: t-1ce62098
 ages: big
 ask: What do you call the line where the sky seems to meet the land?
 answer: The horizon
 say: The horizon! It always seems far away.
 place: park
 
+id: t-f147d93c
 ages: big
 ask: What do fish use to breathe under water?
 answer: Gills
 say: Gills! Gills take air out of the water.
 place: lake
 
+id: t-1c4bf3b5
 ages: big
 ask: What do you call a bridge with curved stone shapes underneath?
 answer: An arch bridge
 say: An arch bridge! The arch pushes the weight down into the ground.
 place: bridge
 
+id: t-69ad268e
 ages: big
 ask: What makes a rainbow appear?
 answer: Sunlight and rain
 say: Sunlight and rain! Sunlight shining through raindrops splits into colours.
 
+id: t-e9a6fef2
 ages: big
 ask: What is the closest star to Earth?
 answer: The sun
 say: The sun! It's a star, and the closest one to us.
 
+id: t-a7924cb1
 ages: big
 ask: How many hours are in one day?
 answer: Twenty four
 say: Twenty four! That's one full turn of the Earth.
 
+id: t-d1a754b7
 ages: big
 ask: What gas do plants take in from the air?
 answer: Carbon dioxide

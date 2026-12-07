@@ -1,0 +1,14 @@
+{
+  "about": "Features that are built but not live yet stay off here. Turn one on by setting it to true. For testing, add ?flags=name to the address (or ?flags=-name to turn one off).",
+  "flags": {
+    "rollCall": false,
+    "turnTaking": false,
+    "energy": false,
+    "familyGames": false,
+    "expeditions": false,
+    "collection": false,
+    "economy": false,
+    "namesPack": false,
+    "remoteContent": false
+  }
+}

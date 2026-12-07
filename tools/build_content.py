@@ -1,0 +1,273 @@
+"""Compile Groo's content files into one validated bundle.
+
+Usage (from the repository folder; plain Python, no packages needed):
+    python3 tools/build_content.py            # writes public/content/bundle.json and narration.json
+    python3 tools/build_content.py --check    # validate only
+
+Everything Juniper can say or show becomes one item with the same fields (see docs/CONTENT.md and content/schema.json):
+id, type, ages, topic, theme, place, text, answer, accept, fact, rarity, status, credit, source, lang, version,
+created, updated, voice (the recordings it uses) and data (anything special to its type).
+
+The authoring files stay easy to edit: content/*.txt, content/*.json, world.json (place lines) and places.json (place facts).
+Any bad entry stops the build with a message saying which file and which entry, so nothing broken reaches a child.
+Only items with status "published" go into the bundle.
+"""
+import hashlib, json, os, re, sys, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+SCHEMA = json.load(open(P('content', 'schema.json'), encoding='utf-8'))
+BASELINE = '2026-12-07'          # created/updated date for entries that do not give one
+AGES_WORDS = {'little': ['4-6'], 'big': ['7-10'], 'grown-up': ['grown-up'], 'grownup': ['grown-up'], 'all': ['all'], 'everyone': ['all']}
+CONTACT = re.compile(r'https?://|www\.|\S+@\S+\.\w|\b\d{3}[ .-]?\d{3}[ .-]?\d{4}\b|@\w{3,}', re.I)   # links, emails, phone numbers, handles
+
+
+class Bad(Exception):
+    pass
+
+
+def blocks(path):
+    """Blocks of 'key: value' lines separated by blank lines. Lines starting with # are notes. Yields (line number, dict)."""
+    cur, start = {}, 0
+    for n, ln in enumerate(open(path, encoding='utf-8'), 1):
+        s = ln.strip()
+        if s.startswith('#'):
+            continue
+        if not s:
+            if cur:
+                yield start, cur
+                cur = {}
+            continue
+        if not cur:
+            start = n
+        k, sep, v = s.partition(':')
+        if not sep:
+            raise Bad(f'{os.path.relpath(path, ROOT)} line {n}: expected "name: value", found "{s[:40]}"')
+        cur[k.strip().lower()] = v.strip()
+    if cur:
+        yield start, cur
+
+
+def lines_of(path):
+    return [(n, ln.strip()) for n, ln in enumerate(open(path, encoding='utf-8'), 1) if ln.strip() and not ln.startswith('#')]
+
+
+def slug(s, n=8):
+    return hashlib.sha1(s.encode('utf-8')).hexdigest()[:n]
+
+
+def ages_of(v, where):
+    if not v:
+        return ['all']
+    out = []
+    for w in re.split(r'[,\s]+', v.strip().lower()):
+        if not w:
+            continue
+        out += AGES_WORDS.get(w, [w])
+    return out
+
+
+def item(**kw):
+    """A content item with every common field present."""
+    base = {'id': None, 'type': None, 'ages': ['all'], 'topic': None, 'theme': None, 'place': None, 'text': '', 'answer': None,
+            'accept': [], 'fact': None, 'rarity': None, 'status': 'published', 'credit': None, 'source': None, 'lang': 'en',
+            'version': 1, 'created': BASELINE, 'updated': BASELINE, 'voice': {}, 'data': {}}
+    base.update({k: v for k, v in kw.items() if v is not None})
+    if base['updated'] == BASELINE and base['created'] != BASELINE:
+        base['updated'] = base['created']
+    return base
+
+
+def common(b):
+    """Optional common fields any block may carry."""
+    acc = [a.strip() for a in b.get('accept', '').split(',') if a.strip()]
+    place = {'kind': b['place'].lower()} if b.get('place') else None
+    out = dict(topic=b.get('topic') or None, theme=b.get('theme') or None, place=place, accept=acc, rarity=b.get('rarity') or None,
+               status=b.get('status') or 'published', credit=b.get('credit') or None, source=b.get('source') or None,
+               lang=b.get('lang') or 'en', created=b.get('created') or BASELINE, updated=b.get('updated') or BASELINE)
+    if b.get('version'):
+        out['version'] = int(b['version']) if b['version'].isdigit() else b['version']
+    return out
+
+
+# ---------------------------------------------------------------- readers: each authoring file becomes items
+
+def read_trivia(path, where):
+    for n, b in blocks(path):
+        w = f'{where} line {n}'
+        yield w, item(id=b.get('id'), type='trivia', ages=ages_of(b.get('ages'), w), text=b.get('ask', ''), answer=b.get('answer'),
+                      fact=b.get('say'), voice={'ask': f"{b.get('id')}_q", 'answer': f"{b.get('id')}_a"},
+                      **common(b)), {f"{b.get('id')}_q": b.get('ask', ''), f"{b.get('id')}_a": b.get('say', '')}
+
+
+def read_ask(path, where):
+    for n, b in blocks(path):
+        w = f'{where} line {n}'
+        says = [b[k] for k in ('say', 'say2', 'say3', 'say4', 'say5') if b.get(k)]
+        aid = b.get('id', '')
+        voice = {f'say{j + 1}': f'ask_{aid}{j + 1}' for j in range(len(says))}
+        yield w, item(id='ask-' + aid if aid else None, type='ask', text=b.get('ask', ''), ages=ages_of(b.get('ages'), w), voice=voice,
+                      data={'key': aid, 'icon': b.get('icon'), 'says': says, 'special': b.get('icon') if b.get('icon') in ('road', 'look') else None},
+                      **common(b)), {f'ask_{aid}{j + 1}': t for j, t in enumerate(says)}
+
+
+def read_kindness(path, where):
+    for n, text in lines_of(path):
+        kid = 'k-' + slug(text)
+        yield f'{where} line {n}', item(id=kid, type='kindness', topic='kindness', text=text, voice={'say': kid}), {kid: 'Kindness mission! ' + text}
+
+
+def read_juniper(path, where):
+    for n, b in blocks(path):
+        lid = b.get('id')
+        yield f'{where} line {n}', item(id=lid, type='line', text=b.get('say', ''), ages=ages_of(b.get('ages'), where), voice={'say': lid},
+                                        **common(b)), {lid: b.get('say', '')}
+
+
+def read_treasures(path, where):
+    for i, (n, name) in enumerate(lines_of(path)):
+        tid = 'treasure-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+        yield f'{where} line {n}', item(id=tid, type='treasure', text=name, rarity='common', voice={'found': tid},
+                                        data={'order': i}), {tid: f'You found the {name}!'}
+
+
+def read_world_places(path, where):
+    w = json.load(open(path, encoding='utf-8'))
+    for kind, info in w.get('places', {}).items():
+        lid = f'p_{kind}'
+        yield f'{where} places.{kind}', item(id=lid, type='line', text=info.get('say', ''), place={'kind': kind}, topic='places',
+                                              voice={'say': lid}, data={'nickname': info.get('name')}), {lid: info.get('say', '')}
+
+
+def read_places(path, where):
+    pl = json.load(open(path, encoding='utf-8'))
+    for t in pl.get('types', []):
+        tid = t.get('id', '')
+        voice = {'fact': f'poi_{tid}_fact', 'spot': f'poi_{tid}_spot'}
+        data = {k: v for k, v in t.items() if k not in ('fact', 'spot')}
+        yield f'{where} type {tid}', item(id='place-' + tid.replace('_', '-'), type='place_fact', text=t.get('plain', ''), fact=t.get('fact'),
+                                          topic='places', voice=voice, data=data), {voice['fact']: t.get('fact', ''), voice['spot']: t.get('spot', '')}
+
+
+SOURCES = [
+    ('content/trivia.txt', read_trivia),
+    ('content/ask.txt', read_ask),
+    ('content/kindness.txt', read_kindness),
+    ('content/juniper.txt', read_juniper),
+    ('content/treasures.txt', read_treasures),
+    ('world.json', read_world_places),
+    ('places.json', read_places),
+]
+
+
+# ---------------------------------------------------------------- validation
+
+def check(it, where, problems):
+    S, lim = SCHEMA, SCHEMA['limits']
+    say = lambda msg: problems.append(f'{where} ({it.get("id") or "no id"}): {msg}')
+    if not it['id'] or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{1,48}', it['id']):
+        say('needs an id of lower-case letters, numbers, - or _ (it names the recording)')
+    if it['type'] not in S['types']:
+        say(f'type "{it["type"]}" is not one of {", ".join(S["types"])}')
+    for a in it['ages']:
+        if a not in S['ages']:
+            say(f'age band "{a}" is not one of {", ".join(S["ages"])} (or little / big)')
+    if it['topic'] and it['topic'] not in S['topics']:
+        say(f'topic "{it["topic"]}" is not in content/schema.json')
+    if it['theme'] and it['theme'] not in S['themes']:
+        say(f'theme "{it["theme"]}" is not one of {", ".join(S["themes"])}')
+    if it['place'] and it['place'].get('kind') and it['place']['kind'] not in S['placeKinds']:
+        say(f'place "{it["place"]["kind"]}" is not one of {", ".join(S["placeKinds"])}')
+    if it['rarity'] and it['rarity'] not in S['rarities']:
+        say(f'rarity "{it["rarity"]}" is not one of {", ".join(S["rarities"])}')
+    if it['status'] not in S['statuses']:
+        say(f'status "{it["status"]}" is not one of {", ".join(S["statuses"])}')
+    if not it['text'].strip():
+        say('has no text')
+    if len(it['text']) > lim['text']:
+        say(f'text is longer than {lim["text"]} letters')
+    if it['type'] == 'trivia':
+        if len(it['text']) > lim['question']:
+            say(f'question is longer than {lim["question"]} letters; keep it short enough to say in one breath')
+        if not it['answer']:
+            say('needs an answer')
+        elif len(it['answer']) > lim['answer']:
+            say(f'answer is longer than {lim["answer"]} letters')
+        if not it['fact']:
+            say('needs a say line (the answer and a fun fact)')
+    if it['type'] == 'ask' and not it['voice'] and not it['data'].get('special'):
+        say('needs a say line')
+    if it['type'] == 'place_fact' and not (it['fact'] and it['data'].get('icon') and it['data'].get('match')):
+        say('needs icon, match, fact and spot')
+    for k in ('text', 'answer', 'fact', 'credit'):
+        if it.get(k) and CONTACT.search(str(it[k])):
+            say(f'{k} contains a link, email, phone number or handle; content may not carry contact details')
+    for s in it['data'].get('says', []) if isinstance(it['data'], dict) else []:
+        if CONTACT.search(s):
+            say('a say line contains contact details')
+    for d in ('created', 'updated'):
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(it[d])):
+            say(f'{d} must be a date like 2026-12-07')
+
+
+def compile_all(sources=SOURCES):
+    """Returns (items, narration, problems)."""
+    items, narration, problems, seen_ids, seen_voice = [], {}, [], {}, {}
+    for rel, reader in sources:
+        path = P(rel)
+        if not os.path.exists(path):
+            problems.append(f'{rel}: file is missing')
+            continue
+        try:
+            for where, it, voices in reader(path, rel):
+                check(it, where, problems)
+                if it['id'] in seen_ids:
+                    problems.append(f'{where}: id "{it["id"]}" is already used at {seen_ids[it["id"]]}')
+                seen_ids.setdefault(it['id'], where)
+                for clip, text in voices.items():
+                    if not text or not str(text).strip():
+                        problems.append(f'{where}: recording "{clip}" has no words')
+                    elif clip in seen_voice and narration.get(clip) != text:
+                        problems.append(f'{where}: recording "{clip}" is also used at {seen_voice[clip]}')
+                    seen_voice.setdefault(clip, where)
+                if it['status'] == 'published':
+                    items.append(it)
+                    narration.update(voices)
+        except Bad as e:
+            problems.append(str(e))
+    return items, narration, problems
+
+
+def bundle(items):
+    body = json.dumps(items, sort_keys=True, ensure_ascii=False)
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    far = sorted(int(i['id'][4:]) for i in items if i['type'] == 'line' and re.fullmatch(r'far_\d+', i['id']) and i['id'] != 'far_0')
+    places = json.load(open(P('places.json'), encoding='utf-8'))
+    return {
+        'schema': 1,
+        'version': now[:10] + '-' + slug(body),   # changes whenever the content changes
+        'built': now,
+        'counts': {t: sum(1 for i in items if i['type'] == t) for t in sorted({i['type'] for i in items})},
+        'config': {'far': far, 'placeLimits': places.get('limits', {})},
+        'items': items,
+    }
+
+
+def main():
+    items, narration, problems = compile_all()
+    if problems:
+        print(f'Content check failed: {len(problems)} problem(s)')
+        for p in problems:
+            print('  -', p)
+        sys.exit(1)
+    b = bundle(items)
+    print('Content check passed:', ', '.join(f'{n} {t}' for t, n in b['counts'].items()), '· version', b['version'])
+    if '--check' in sys.argv:
+        return
+    os.makedirs(P('public', 'content'), exist_ok=True)
+    json.dump(b, open(P('public', 'content', 'bundle.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'lines': narration}, open(P('narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+
+
+if __name__ == '__main__':
+    main()

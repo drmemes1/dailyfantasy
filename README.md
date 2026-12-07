@@ -10,7 +10,7 @@ The real drive is the game board. A storybook map follows the car: roads become 
 - Microphone audio never leaves the device. The game only measures loudness to tell when someone has answered.
 
 ## Add questions
-Edit `trivia.txt`. Each question is four lines (`ages`, `ask`, `answer`, `say`) with a blank line between questions. Add new ones at the end.
+Edit `content/trivia.txt`. All content lives in `content/` and is checked by the build; see [docs/CONTENT.md](docs/CONTENT.md). Each question has an `id` line (any new short name, like `t-mynew1`) and then `ages`, `ask`, `answer`, `say`, with a blank line between questions. Add new ones at the end.
 
 Add an optional `place:` line (bridge, river, lake, park, forest or town) to make a question come up when the treasure sits at that kind of place.
 
@@ -25,7 +25,7 @@ Real names come from the map data on the device and are shown on screen only (Ju
 
 ## I spy
 
-While driving, small sparkles appear beside the road the car is already on: bridges, rivers, lakes, woods, parks, farms and towns, read from the map on this device. Drive past one and Juniper says what you spotted; it counts in the sparkle number. Nothing to tap, and nothing ever leads off your route: sparkles come from whatever road you choose. The lines Juniper says are in `lines.py` (SPY), recorded at build time.
+While driving, small sparkles appear beside the road the car is already on: bridges, rivers, lakes, woods, parks, farms and towns, read from the map on this device. Drive past one and Juniper says what you spotted; it counts in the sparkle number. Nothing to tap, and nothing ever leads off your route: sparkles come from whatever road you choose. The lines Juniper says are in `content/juniper.txt` (the spy_ lines), recorded at build time.
 
 ## Ask Groo
 While the car is parked, an "Ask Groo" button appears. It opens six starter questions with fixed, pre-recorded answers. Edit them in `ask.txt`. The buttons disappear as soon as the car moves; there is no open voice question yet (that needs a speech service and a kid-safe filter, and is not built).
@@ -58,3 +58,6 @@ Map labels use the game's own Nunito font, turned into map glyph files by `tools
 - `map.js` draws the world as a gently tilted MapLibre GL map (in `vendor/`, BSD licence), with the family's car drawn on top. If there is no location yet, the map is turned off, or the screen cannot draw 3D, Juniper shows a short note instead and the game carries on by voice.
 - Map data © OpenStreetMap contributors, tiles from OpenFreeMap © OpenMapTiles.
 - The Nunito font is stored in `vendor/fonts/` (SIL Open Font License), so no font is fetched from another site.
+
+## Tests and flags
+Run `./test.sh` for the content and game tests. Features that are built but not live are switched off in `flags.json`; add `?flags=name` to the address to try one.

@@ -1,13 +1,13 @@
 import json, os, sys, tarfile, urllib.request, wave, io, shutil, subprocess
-subprocess.check_call([sys.executable, "lines.py"])
-D = json.load(open("data.json"))
+subprocess.check_call([sys.executable, "tools/build_content.py"])   # validates the content; a bad entry stops the build
+D = json.load(open("narration.json"))
+shutil.rmtree("public/audio", ignore_errors=True)   # no stale recordings from earlier builds
 os.makedirs("public/audio", exist_ok=True)
-for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json"):
+for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json"):
     shutil.copy(f, "public/" + f)
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
         shutil.copytree(d, "public/" + d, dirs_exist_ok=True)
-json.dump({k: D[k] for k in ("questions", "treasures", "missions", "ask", "far", "near")}, open("public/data.json", "w"))
 URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz"
 os.makedirs("_voice", exist_ok=True)
 tgz = os.environ.get("VOICE_TGZ", "_voice/v.tar.gz")

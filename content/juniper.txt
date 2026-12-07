@@ -1,0 +1,241 @@
+# Juniper's own lines: greetings, cheers, I spy calls, what's around us, how far we have gone.
+# Each block has an id (it names the recording; never change it once published) and say (what Juniper says).
+# Optional: topic, ages (4-6, 7-10, grown-up or all). Keep it kind, true and easy to say out loud.
+
+id: intro
+say: Welcome to Groo! I'm Juniper, your trail guide. As we drive, we will find treasures. Every treasure comes with a question. Say your answer out loud. Here we go!
+
+id: found1
+say: Treasure ahead! Here is your question.
+
+id: found2
+say: Ooh, I see a treasure! Listen carefully.
+
+id: heard1
+say: Good thinking! The answer is.
+
+id: heard2
+say: I heard you! Let's see. The answer is.
+
+id: time1
+say: Let's find out! The answer is.
+
+id: time2
+say: Here comes the answer!
+
+id: mile
+say: Wow, five treasures! You are a super explorer.
+
+id: calm
+say: That was a smooth, calm ride. A calm driving star for the driver!
+
+id: kind
+say: That was kind! You earned a kindness heart.
+
+id: kindlater
+say: That's okay. We can try again later.
+
+id: far_0
+say: We have only just started! We have gone less than one mile so far.
+
+id: far_1
+say: We have driven about 1 mile so far. What great explorers!
+
+id: far_2
+say: We have driven about 2 miles so far. What great explorers!
+
+id: far_3
+say: We have driven about 3 miles so far. What great explorers!
+
+id: far_4
+say: We have driven about 4 miles so far. What great explorers!
+
+id: far_5
+say: We have driven about 5 miles so far. What great explorers!
+
+id: far_6
+say: We have driven about 6 miles so far. What great explorers!
+
+id: far_7
+say: We have driven about 7 miles so far. What great explorers!
+
+id: far_8
+say: We have driven about 8 miles so far. What great explorers!
+
+id: far_9
+say: We have driven about 9 miles so far. What great explorers!
+
+id: far_10
+say: We have driven about 10 miles so far. What great explorers!
+
+id: far_11
+say: We have driven about 11 miles so far. What great explorers!
+
+id: far_12
+say: We have driven about 12 miles so far. What great explorers!
+
+id: far_13
+say: We have driven about 13 miles so far. What great explorers!
+
+id: far_14
+say: We have driven about 14 miles so far. What great explorers!
+
+id: far_15
+say: We have driven about 15 miles so far. What great explorers!
+
+id: far_16
+say: We have driven about 16 miles so far. What great explorers!
+
+id: far_17
+say: We have driven about 17 miles so far. What great explorers!
+
+id: far_18
+say: We have driven about 18 miles so far. What great explorers!
+
+id: far_19
+say: We have driven about 19 miles so far. What great explorers!
+
+id: far_20
+say: We have driven about 20 miles so far. What great explorers!
+
+id: far_25
+say: We have driven about 25 miles so far. What great explorers!
+
+id: far_30
+say: We have driven about 30 miles so far. What great explorers!
+
+id: far_35
+say: We have driven about 35 miles so far. What great explorers!
+
+id: far_40
+say: We have driven about 40 miles so far. What great explorers!
+
+id: far_45
+say: We have driven about 45 miles so far. What great explorers!
+
+id: far_50
+say: We have driven about 50 miles so far. What great explorers!
+
+id: far_55
+say: We have driven about 55 miles so far. What great explorers!
+
+id: far_60
+say: We have driven about 60 miles so far. What great explorers!
+
+id: far_65
+say: We have driven about 65 miles so far. What great explorers!
+
+id: far_70
+say: We have driven about 70 miles so far. What great explorers!
+
+id: far_75
+say: We have driven about 75 miles so far. What great explorers!
+
+id: far_80
+say: We have driven about 80 miles so far. What great explorers!
+
+id: far_85
+say: We have driven about 85 miles so far. What great explorers!
+
+id: far_90
+say: We have driven about 90 miles so far. What great explorers!
+
+id: far_95
+say: We have driven about 95 miles so far. What great explorers!
+
+id: far_100
+say: We have driven about 100 miles so far. What great explorers!
+
+id: far_more
+say: We have driven more than one hundred miles! What a big adventure.
+
+id: spy_bridge1
+say: Look out the window! We are going over a bridge. You spotted a bridge!
+
+id: spy_bridge2
+say: Whee, a bridge! Can you see what is underneath us? Bridge spotted!
+
+id: spy_bridge3
+say: We are crossing a bridge! Bridges help us get over rivers and roads. Spotted!
+
+id: spy_river1
+say: I spy a river! Rivers are always moving, flowing down to the sea. River spotted!
+
+id: spy_river2
+say: Can you see some water? There is a river close by. You spotted a river!
+
+id: spy_river3
+say: A river! I wonder if there are fish swimming in it right now. Spotted!
+
+id: spy_lake1
+say: I spy a lake! Lakes are big pools of still water. Lake spotted!
+
+id: spy_lake2
+say: Look, there is a lake near us! Ducks love lakes. You spotted a lake!
+
+id: spy_lake3
+say: Can you see the lake? I wonder who lives in the water. Spotted!
+
+id: spy_forest1
+say: We are passing the woods! Lots and lots of trees. Woods spotted!
+
+id: spy_forest2
+say: I spy trees, trees, and more trees! Owls and squirrels live in the woods. Spotted!
+
+id: spy_forest3
+say: Look at all those trees! Can you see a tall one? You spotted the woods!
+
+id: spy_park1
+say: I spy a park! Parks are for playing and picnics. Park spotted!
+
+id: spy_park2
+say: There is a park near us! What would you play there? You spotted a park!
+
+id: spy_park3
+say: A park! I can almost hear the swings. Spotted!
+
+id: spy_farm1
+say: I spy farm land! Farmers grow food in fields like these. Farm spotted!
+
+id: spy_farm2
+say: We are passing a farm! Maybe there are cows or sheep nearby. Spotted!
+
+id: spy_farm3
+say: Look at the big fields! That's a farm. You spotted a farm!
+
+id: spy_town1
+say: Here comes a town! Lots of people live here. Town spotted!
+
+id: spy_town2
+say: We are driving into a town! Can you see houses and shops? You spotted a town!
+
+id: spy_town3
+say: I spy a town! Every town has its own name. Spotted!
+
+id: spy_ten
+say: Ten more things spotted! You have super sharp eyes.
+
+id: near_bridge
+say: We are on a bridge right now! Bridges carry roads over rivers, valleys and other roads.
+
+id: near_river
+say: There is a river near us! Rivers carry rain water a long, long way, all the way to the sea.
+
+id: near_lake
+say: There is a lake close by! Lakes are home to fish, frogs, ducks and lots of water plants.
+
+id: near_forest
+say: We are near the woods! Woods are full of trees, and animals like squirrels, deer and owls.
+
+id: near_park
+say: There is a park close by! Parks have trees and grass, and lots of room to run and play.
+
+id: near_farm
+say: We are near farm land! Farmers grow food here, like corn and wheat, and some keep cows and sheep.
+
+id: near_town
+say: We are in a town! Towns have homes, shops and schools, and lots of people live and work here.
+
+id: near_none
+say: Hmm, I can't see much on my map right here. Let's look out the window together! What can you see?
+
