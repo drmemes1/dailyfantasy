@@ -2,6 +2,25 @@
 
 This document supersedes all previous project rules and briefs wherever they conflict.
 
+## 0. Rules that never bend (added December 2026 with the family and community brief)
+
+These are stricter than some sections below and win wherever they differ (notably sections 9, 13 and 15).
+
+* Nobody touches the screen while the car is moving. Setup and all browsing happen while parked.
+* Praise only. Nothing rewards speed. Slow, calm visuals.
+* Children never have accounts and never send personal data anywhere. Children's first names and profiles stay in the device's browser.
+* Nothing written by the public reaches a child without review.
+* No contact of any kind between contributors and children.
+* Real place names are shown. Keep the map attribution visible.
+
+What this changes below:
+
+* Section 9: accounts are for adults only (parents, contributors, reviewers, admins). Family member profiles live on the device, not in a parent account. Cross-device progress for children needs a design that sends no child data to a server (for example a family export file) before it is built.
+* Section 11: Juniper cannot say a child's typed name with server text-to-speech, because that would send the name off the device. Names are spoken from recordings bundled with the game, or replaced by the avatar's callsign.
+* Section 15: community features connect adults to the review team only, never to children.
+
+Open point: VISION.md section 10 lists "cloud-synced progress" for family profiles. That conflicts with the rule above and waits for a design that keeps children's data on the device.
+
 ## 1. Product vision
 
 Groo is an open-world, location-based family adventure game that transforms ordinary travel into an interactive experience.
