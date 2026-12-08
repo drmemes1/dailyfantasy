@@ -32,11 +32,20 @@ form textarea{min-height:64px}.row{display:grid;grid-template-columns:repeat(4,1
 .problems{background:#fdecea;color:var(--bad);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:none}
 .flag{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.flag input{width:20px;height:20px}
 .note{color:var(--mute);font-size:13px}
+.chipk{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--pale);color:var(--accent)}
+.off td{opacity:.45}.wt{display:inline-flex;align-items:center;gap:4px}.wt b{min-width:22px;text-align:center}
+.prev{display:flex;gap:18px;align-items:center;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(20,24,50,.15);padding:18px 24px;margin:12px 0;max-width:720px}
+.prev .art{font-size:48px;width:84px;height:84px;border-radius:50%;background:var(--pale);display:grid;place-items:center;flex:none}
+.prev .t{font:600 26px/1.15 system-ui;margin:6px 0 0}.prev .u{color:var(--mute);margin-top:6px}
+.tl{position:relative;height:34px;background:#fafbfe;border:1px solid var(--line);border-radius:8px;margin:6px 0 2px;overflow:hidden}
+.tl i{position:absolute;top:4px;bottom:4px;border-radius:4px;min-width:3px}.tl i.g{outline:2px solid #F2B544}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute)}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.simrow{margin:14px 0}.simrow h3{margin:0;font-size:15px}.simrow p{margin:2px 0;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
 <header><h1>Groo content studio</h1><small id="ver">Runs on this computer only</small>
-<nav><button data-tab="review">Review queue<span class="n" id="nreview">0</span></button><button data-tab="all">All content</button><button data-tab="gaps">Coverage</button><button data-tab="add">Add a question</button><button data-tab="flags">Feature flags</button></nav></header>
+<nav><button data-tab="review">Review queue<span class="n" id="nreview">0</span></button><button data-tab="all">All content</button><button data-tab="gaps">Coverage</button><button data-tab="add">Add a question</button><button data-tab="surprises">Surprises</button><button data-tab="flags">Feature flags</button></nav></header>
 <main>
 <div class="problems" id="problems"></div>
 
@@ -87,6 +96,42 @@ form textarea{min-height:64px}.row{display:grid;grid-template-columns:repeat(4,1
   <p class="note">New and changed questions go through the same check as the build. Juniper's recording is made when the game is next built.</p></div>
 </section>
 
+<section id="t-surprises" hidden>
+  <div class="card"><h2>Surprise beats</h2>
+    <p>The fun between questions (docs/SURPRISES.md). Weight makes a beat come up more or less often; switching one off keeps it in the file but out of the game. Changes go through the same check as the build and are written to content/surprises.json. Commit them with git to publish them; Juniper's new lines are recorded at the next build.</p>
+    <div class="bar"><select id="b-kind"></select><input id="b-q" placeholder="Search the words"><span class="count" id="b-count"></span><button class="s" id="b-add">Add a beat</button></div>
+    <table><thead><tr><th>Kind</th><th>On screen</th><th>Juniper says</th><th>Weight</th><th></th></tr></thead><tbody id="beats"></tbody></table>
+  </div>
+  <div class="card" id="b-edit" hidden><h2 id="b-title">Add a beat</h2>
+    <form id="bform">
+      <input type="hidden" id="b-id">
+      <div class="row"><div><label>Kind</label><select id="bf-kind"></select></div><div><label>Weight (0 to 10)</label><input id="bf-weight" type="number" min="0" max="10" step="0.5" value="1"></div>
+        <div><label>Emoji</label><input id="bf-emoji" maxlength="4"></div><div><label>Status</label><select id="bf-status"><option value="published">On</option><option value="retired">Off</option></select></div></div>
+      <label>On screen (at most 80 letters; {who} is a rider's first name, on screen only)</label><input id="bf-card" maxlength="80" required>
+      <label>Juniper says</label><textarea id="bf-say" maxlength="300" required></textarea>
+      <div data-for="gag world"><div class="row"><div><label>Sound</label><select id="bf-sound"></select></div><div><label>Tame sound (for rude ones)</label><select id="bf-tame"></select></div>
+        <div data-for="gag"><label>Puff</label><select id="bf-puff"><option value="">None</option><option>green</option><option>grey</option><option>white</option></select></div>
+        <div data-for="world"><label>Effect</label><select id="bf-effect"></select></div></div>
+        <label data-for="gag"><input type="checkbox" id="bf-blame" style="width:auto"> Blame a rider ({who})</label></div>
+      <div data-for="shout voice world"><label>Smaller line on screen</label><input id="bf-sub" maxlength="120"></div>
+      <div data-for="shout"><div class="row" style="grid-template-columns:1fr 1fr"><div><label>When somebody made noise</label><input id="bf-yes"></div><div><label>When it was quiet (always kind)</label><input id="bf-no"></div></div></div>
+      <div data-for="dare"><label>Seconds (10 to 90)</label><input id="bf-seconds" type="number" min="10" max="90" value="30"></div>
+      <div data-for="wyr"><label>Juniper's own pick, and why</label><input id="bf-pick"></div>
+      <div data-for="hitchhiker"><div class="row" style="grid-template-columns:1fr 2fr"><div><label>Gift</label><input id="bf-gift"></div><div><label>Goodbye line</label><input id="bf-bye"></div></div></div>
+      <div data-for="box"><label>Gems inside (0 is a joke prize)</label><input id="bf-gems" type="number" min="0" max="10" value="1"></div>
+      <div data-for="chase"><div class="row" style="grid-template-columns:1fr 2fr"><div><label>Caught after (miles travelled)</label><input id="bf-miles" type="number" min="0.1" max="1" step="0.05" value="0.25"></div><div><label>Caught line</label><input id="bf-caught"></div></div></div>
+      <button class="go" type="submit">Save</button> <button class="s" type="button" id="b-close">Close</button>
+      <div class="msg" id="b-msg"></div>
+    </form>
+  </div>
+  <div class="card" id="b-preview" hidden><h2>Preview</h2><div id="b-prevbox"></div><p class="note">Sounds are made by the game itself (surprises.js from the last build). Juniper's recording plays once the game has been built with this line.</p></div>
+  <div class="card"><h2>Simulate a 20-minute trip</h2>
+    <p>The game's own scheduler, with the beats that are on now. Each bar is a beat; the white space between bars is the gap from the end of one beat to the start of the next. A gold outline is the golden surprise.</p>
+    <div class="bar"><label>Seed <input id="sim-seed" type="number" value="1" style="min-width:0;width:90px"></label><button class="s" id="sim-go">Run</button><span class="note" id="sim-note"></span></div>
+    <div class="legend" id="sim-legend"></div><div id="sim"></div>
+  </div>
+</section>
+
 <section id="t-flags" hidden>
   <div class="card"><h2>Feature flags</h2><p>Features that are built but not live. Turning one on here changes flags.json; commit it to make it live for everyone.</p><div id="flaglist"></div></div>
 </section>
@@ -109,7 +154,7 @@ function draw(){
   $('#queue').innerHTML=q.map(i=>{const w=waiting(i)||'Draft';const can=i.type==='trivia'&&w!=='AI review';
     return `<tr><td class="q">${words(i)}<span>${esc(i.fact||'')}</span></td><td>${i.ages.map(a=>AGE[a]).join(', ')}</td><td>${esc(i.origin)}</td><td>${esc(reviewed(i).join(', ')||'nobody yet')}</td><td>${esc(w)}</td>
     <td>${can?`<button class="s ok" data-ok="${esc(i.id)}">Approve and publish</button>`:''}${i.type==='trivia'?`<button class="s" data-edit="${esc(i.id)}">Edit</button><button class="s no" data-no="${esc(i.id)}">Reject</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6">Nothing waiting.</td></tr>';
-  filters();list();gaps();flags();
+  filters();list();gaps();flags();drawBeats();
 }
 function opts(sel,label,vals){const el=$(sel),cur=el.value;el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(AGE[v]||v)}</option>`).join('');el.value=cur}
 function filters(){
@@ -163,6 +208,79 @@ $('#qform').onsubmit=async e=>{e.preventDefault();
   const m=$('#q-msg');
   if(r.problems.length){m.className='msg err';m.innerHTML='Not saved. The check says:<br>'+r.problems.map(esc).join('<br>')}
   else{m.className='msg okm';m.textContent=v('id')?'Saved.':(v('origin')==='community'?'Saved as '+r.id+'. It waits for the AI review, then for a person.':'Saved and published as '+r.id+'.');$('#q-id').value=r.id;await load()}
+};
+// ---------------------------------------------------------------- surprises
+const KCOL={gag:'#6C5CE7',world:'#1F8A70',shout:'#E4572E',dare:'#D9A21B',voice:'#2D9CDB',wyr:'#F28C28',hitchhiker:'#1F5FD0',box:'#8E44AD',chase:'#16A085'};
+const CCOL={gag:'#6C5CE7',shout:'#E4572E',question:'#1f2440',dare:'#D9A21B',reward:'#1F5FD0'};
+const KLABEL={gag:'Gag',world:'World gag',shout:'Shout moment',dare:'Dare',voice:'Silly voice',wyr:'Would you rather',hitchhiker:'Hitchhiker',box:'Mystery box prize',chase:'Chase'};
+const beats=()=>D.items.filter(i=>i.type==='beat');
+const isOn=i=>i.status==='published'&&(i.data.weight??1)>0;
+let S=null;
+function loadLayer(){if(S||window.GrooSurprises)return Promise.resolve(S=window.GrooSurprises);return new Promise(ok=>{const x=document.createElement('script');x.src='/surprises.js';x.onload=()=>ok(S=window.GrooSurprises||null);x.onerror=()=>ok(null);document.head.appendChild(x)})}
+function drawBeats(){
+  if(!D.schema.beatKinds)return;
+  const kinds=Object.keys(D.schema.beatKinds);opts('#b-kind','Every kind',kinds);
+  const k=$('#b-kind').value,w=$('#b-q').value.toLowerCase();
+  const rows=beats().filter(i=>(!k||i.data.kind===k)&&(!w||JSON.stringify([i.text,i.data]).toLowerCase().includes(w)));
+  $('#b-count').textContent=rows.length+' of '+beats().length+' · '+beats().filter(isOn).length+' on';
+  const said=i=>esc(D.lines&&D.lines[i.id]||'');
+  $('#beats').innerHTML=rows.map(i=>`<tr class="${isOn(i)?'':'off'}"><td><span class="chipk" style="color:${KCOL[i.data.kind]};background:${KCOL[i.data.kind]}1c">${esc(KLABEL[i.data.kind]||i.data.kind)}</span></td>
+    <td class="q"><b>${esc(i.data.emoji||'')} ${esc(i.text)}</b>${i.data.sound?`<span>${esc(i.data.sound)}${i.data.tame?' (tame: '+esc(i.data.tame)+')':''}</span>`:''}</td><td class="q"><span>${said(i)}</span></td>
+    <td><span class="wt"><button class="s" data-w="${esc(i.id)}" data-d="-1">−</button><b>${i.data.weight??1}</b><button class="s" data-w="${esc(i.id)}" data-d="1">+</button></span></td>
+    <td><button class="s" data-prev="${esc(i.id)}">Preview</button><button class="s" data-bedit="${esc(i.id)}">Edit</button>${i.status==='published'?`<button class="s no" data-boff="${esc(i.id)}">Switch off</button>`:`<button class="s ok" data-bon="${esc(i.id)}">Switch on</button>`}</td></tr>`).join('')||'<tr><td colspan="5">No beats.</td></tr>';
+  const S0=D.schema;opts('#bf-kind','Choose a kind',kinds);opts('#bf-sound','No sound',S0.sounds||[]);opts('#bf-tame','No tame sound',(S0.sounds||[]).filter(x=>!(S0.rudeSounds||[]).includes(x)));opts('#bf-effect','Choose an effect',S0.effects||[]);
+  $('#sim-legend').innerHTML=Object.entries(CCOL).map(([c,v])=>`<span style="--c:${v}">${c}</span>`).join('');
+}
+function showFields(){const k=$('#bf-kind').value;document.querySelectorAll('#bform [data-for]').forEach(el=>el.hidden=!el.dataset.for.split(' ').includes(k))}
+const BF=['kind','weight','emoji','status','card','say','sound','tame','puff','effect','sub','yes','no','seconds','pick','gift','bye','gems','miles','caught'];
+function editBeat(id){
+  const i=id&&beats().find(x=>x.id===id),L=D.lines||{};$('#b-edit').hidden=false;$('#b-msg').className='msg';
+  $('#b-title').textContent=i?'Edit '+id:'Add a beat';$('#b-id').value=id||'';$('#bform').reset();
+  if(i){const d=i.data,v={...d,card:i.text,say:L[i.id]||'',yes:L[i.id+'_yes']||'',no:L[i.id+'_no']||'',pick:L[i.id+'_pick']||i.fact||'',bye:L[i.id+'_bye']||'',caught:L[i.id+'_caught']||'',status:i.status==='published'?'published':'retired',weight:d.weight??1};
+    for(const k of BF)if(v[k]!=null&&$('#bf-'+k))$('#bf-'+k).value=v[k];$('#bf-blame').checked=!!d.blame}
+  showFields();$('#b-edit').scrollIntoView({behavior:'smooth'});
+}
+async function preview(id){
+  const i=beats().find(x=>x.id===id),d=i.data,L=D.lines||{};$('#b-preview').hidden=false;
+  $('#b-prevbox').innerHTML=`<div class="prev">${d.emoji?`<div class="art">${esc(d.emoji)}</div>`:''}<div><span class="chipk" style="color:${KCOL[d.kind]};background:${KCOL[d.kind]}1c">${esc(KLABEL[d.kind]||d.kind)}</span><p class="t">${esc(i.text.replace(/\{who\}/g,'Mia'))}</p><p class="u">${esc(d.sub||'')}</p></div></div>
+    <p>${d.sound?`<button class="s" id="pv-sound">Play the sound</button>`:''}${d.tame?`<button class="s" id="pv-tame">Play the tame sound</button>`:''}${D.audio?`<button class="s" id="pv-say">Hear Juniper</button>`:''}</p><p class="note">${esc(L[i.id]||'')}</p>`;
+  const L2=await loadLayer(),ctx=()=>(window._ac||(window._ac=new AudioContext()));
+  const snd=n=>()=>L2?L2.playSound(ctx(),n):alert('Build the game first (bash build.sh) to hear the sounds.');
+  if($('#pv-sound'))$('#pv-sound').onclick=snd(d.sound);if($('#pv-tame'))$('#pv-tame').onclick=snd(d.tame);
+  if($('#pv-say'))$('#pv-say').onclick=()=>new Audio('/audio/'+i.id+'.mp3').play().catch(()=>alert('No recording yet: it is made at the next build.'));
+  $('#b-preview').scrollIntoView({behavior:'smooth'});
+}
+async function simulate(){
+  const L2=await loadLayer();if(!L2){$('#sim-note').textContent='Build the game first (bash build.sh): the simulator uses the game\'s own scheduler.';return}
+  let a=(+$('#sim-seed').value||1)>>>0;const rand=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const cats=new Set(['question']);for(const i of beats().filter(isOn)){const c=D.schema.beatKinds[i.data.kind];if(c)cats.add(c)}
+  const MIN=20,W=MIN*60000;
+  $('#sim').innerHTML=['calm','lively','nonstop'].map(e=>{
+    const r=L2.simulate({energy:e,minutes:MIN,rand,available:[...cats]}),share=Object.entries(r.share).filter(([,v])=>v).map(([k,v])=>k+' '+Math.round(v*100)+'%').join(', ');
+    const bars=r.beats.map(b=>`<i class="${b.golden?'g':''}" title="${b.category}${b.golden?' (golden)':''} at ${Math.floor(b.at/60000)}:${String(Math.floor(b.at/1000)%60).padStart(2,'0')}, after a ${Math.round(b.gap/1000)} s gap" style="left:${b.at/W*100}%;width:${(b.end-b.at)/W*100}%;background:${CCOL[b.category]}"></i>`).join('');
+    return `<div class="simrow"><h3>${e==='nonstop'?'Non-stop':e[0].toUpperCase()+e.slice(1)}: ${r.beats.length} beats in ${MIN} minutes</h3><div class="tl">${bars}</div>
+      <p>Longest gap ${Math.round(r.longestGap/1000)} s · average gap ${Math.round(r.averageGap/1000)} s · ${esc(share)}</p></div>`}).join('');
+  $('#sim-note').textContent='Beat lengths are typical: gag 5 s, shout 9 s, question 25 s, dare 15 s, reward 8 s.';
+}
+document.addEventListener('click',async e=>{
+  const t=e.target,set=async b=>{const r=await post('/api/beat-set',b);if(r.problems.length)alert(r.problems.join('\n'));await load()};
+  if(t.dataset.w){const i=beats().find(x=>x.id===t.dataset.w),w=Math.max(0,Math.min(10,(i.data.weight??1)+(+t.dataset.d)));await set({id:i.id,weight:w})}
+  if(t.dataset.boff)await set({id:t.dataset.boff,status:'retired'});
+  if(t.dataset.bon)await set({id:t.dataset.bon,status:'published'});
+  if(t.dataset.bedit)editBeat(t.dataset.bedit);
+  if(t.dataset.prev)preview(t.dataset.prev);
+  if(t.id==='b-add')editBeat(null);
+  if(t.id==='b-close')$('#b-edit').hidden=true;
+  if(t.id==='sim-go')simulate();
+  if(t.dataset.tab==='surprises')simulate();
+});
+$('#b-kind').oninput=drawBeats;$('#b-q').oninput=drawBeats;$('#bf-kind').oninput=showFields;
+$('#bform').onsubmit=async e=>{e.preventDefault();
+  const f={};for(const k of BF){const el=$('#bf-'+k);if(el&&!el.closest('[hidden]'))f[k]=el.value}
+  f.blame=$('#bf-blame').checked&&!$('#bf-blame').closest('[hidden]');if(f.status==='published')delete f.status;
+  const r=await post('/api/beat',{id:$('#b-id').value||null,fields:f}),m=$('#b-msg');
+  if(r.problems.length){m.className='msg err';m.innerHTML='Not saved. The check says:<br>'+r.problems.map(esc).join('<br>')}
+  else{m.className='msg okm';m.textContent='Saved as '+r.id+'.';$('#b-id').value=r.id;await load()}
 };
 tab('review');load();
 </script>

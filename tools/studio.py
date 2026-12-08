@@ -4,6 +4,8 @@
 
 It only listens on this computer (127.0.0.1) and is never part of the public game. It reads the content files, shows
 every item with its status, shows where content is thin, and lets you add or edit trivia questions and review them.
+The Surprises page lists, adds, edits, weights and switches off surprise beats (content/surprises.json), previews them,
+and simulates a 20-minute trip at each energy level with the game's own scheduler (surprises.js, from the last build).
 Every change is run through the same check as the build; a change that fails the check is not saved.
 Changes are written to the files in content/. Commit them with git to publish them.
 """
@@ -98,14 +100,111 @@ def set_status(body):
     return update_trivia(item_id, change)
 
 
+SURPRISES = bc.P('content', 'surprises.json')
+# What the Surprises page may set on a beat. Everything else (id, origin, reviewed) is kept as it is.
+BEAT_FIELDS = ['kind', 'card', 'say', 'sub', 'sound', 'tame', 'puff', 'blame', 'seconds', 'effect', 'emoji', 'yes', 'no', 'pick',
+               'gift', 'bye', 'gems', 'miles', 'caught', 'weight', 'status']
+NUMBERS = {'seconds': int, 'gems': int, 'miles': float, 'weight': float}
+
+
+def write_surprises(f):
+    """One beat per line, so a change shows as one line in git."""
+    beats = ',\n'.join('    ' + json.dumps(b, ensure_ascii=False) for b in f['beats'])
+    rest = ''.join(f',\n  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in f.items() if k not in ('about', 'beats'))
+    text = '{\n  "about": ' + json.dumps(f['about'], ensure_ascii=False) + ',\n  "beats": [\n' + beats + '\n  ]' + rest + '\n}\n'
+    open(SURPRISES, 'w', encoding='utf-8').write(text)
+
+
+def change_surprises(change):
+    """Applies a change to content/surprises.json, runs the content check, and puts the old file back if anything fails."""
+    old = open(SURPRISES, encoding='utf-8').read()
+    f = json.loads(old)
+    problems = change(f) or []
+    if problems:
+        return problems
+    write_surprises(f)
+    _, _, problems = bc.compile_all()
+    if problems:
+        open(SURPRISES, 'w', encoding='utf-8').write(old)
+    return problems
+
+
+def clean_beat(fields):
+    out = {}
+    for k in BEAT_FIELDS:
+        v = fields.get(k)
+        if v is None or v == '':
+            continue
+        if k in NUMBERS:
+            try:
+                v = NUMBERS[k](v)
+            except (TypeError, ValueError):
+                continue
+            if k == 'weight' and v == int(v):
+                v = int(v)
+        elif k == 'blame':
+            v = bool(v) and v != 'false'
+            if not v:
+                continue
+        else:
+            v = str(v).strip()
+        out[k] = v
+    return out
+
+
+def save_beat(body):
+    fields, beat_id = clean_beat(body.get('fields') or {}), body.get('id')
+    def change(f):
+        if beat_id:
+            for b in f['beats']:
+                if b['id'] == beat_id:
+                    keep = {k: v for k, v in b.items() if k not in BEAT_FIELDS}
+                    b.clear(); b['id'] = beat_id
+                    b.update({k: v for k, v in keep.items() if k != 'id'}); b.update(fields)
+                    if b.get('created', bc.BASELINE) != today():
+                        b['updated'] = today()
+                    return []
+            return [f'{beat_id} is not in content/surprises.json']
+        kind = fields.get('kind') or ''
+        new_id = f"{kind}-{hashlib.sha1((fields.get('card', '') + fields.get('say', '')).encode('utf-8')).hexdigest()[:6]}"
+        if any(b['id'] == new_id for b in f['beats']):
+            return [f'{new_id} is already there']
+        f['beats'].append(dict(id=new_id, created=today(), **fields))
+        body['id'] = new_id
+        return []
+    problems = change_surprises(change)
+    return body.get('id'), problems
+
+
+def set_beat(body):
+    """Weight or switch a beat on and off (retired) from the list."""
+    def change(f):
+        for b in f['beats']:
+            if b['id'] == body.get('id'):
+                if 'weight' in body:
+                    w = float(body['weight'])
+                    b['weight'] = int(w) if w == int(w) else w
+                    if b['weight'] == 1:
+                        b.pop('weight')
+                if body.get('status') in bc.SCHEMA['statuses']:
+                    b['status'] = body['status']
+                    if b['status'] == 'published':
+                        b.pop('status')
+                return []
+        return [f"{body.get('id')} is not in content/surprises.json"]
+    return change_surprises(change)
+
+
 def content():
-    items, _, problems = bc.compile_all(everything=True)
+    items, narration, problems = bc.compile_all(everything=True)
     audio = os.path.isdir(bc.P('public', 'audio'))
+    beat_ids = {i['id'] for i in items if i['type'] == 'beat'}
+    lines = {k: v for k, v in narration.items() if k in beat_ids or k.rsplit('_', 1)[0] in beat_ids}   # what Juniper says in each beat
     try:
         flags = json.load(open(FLAGS, encoding='utf-8')).get('flags', {})
     except Exception:
         flags = {}
-    return {'items': items, 'problems': problems, 'schema': bc.SCHEMA, 'flags': flags, 'audio': audio}
+    return {'items': items, 'problems': problems, 'schema': bc.SCHEMA, 'flags': flags, 'audio': audio, 'lines': lines}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -123,6 +222,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, open(bc.P('tools', 'studio.html'), 'rb').read(), 'text/html; charset=utf-8')
         if self.path == '/api/content':
             return self.send(200, content())
+        if self.path == '/surprises.js':   # the game's own surprise layer, from the last build, for previews and the simulator
+            f = bc.P('public', 'surprises.js')
+            if os.path.exists(f):
+                return self.send(200, open(f, 'rb').read(), 'text/javascript')
+            return self.send(404, b'// build the game first: bash build.sh', 'text/javascript')
         m = re.fullmatch(r'/audio/([a-z0-9_-]{1,80})\.(mp3|wav)', self.path)
         if m:
             f = bc.P('public', 'audio', f'{m.group(1)}.{m.group(2)}')
@@ -143,6 +247,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400 if problems else 200, {'id': item_id, 'problems': problems})
         if self.path == '/api/status':
             problems = set_status(body)
+            return self.send(400 if problems else 200, {'problems': problems})
+        if self.path == '/api/beat':
+            beat_id, problems = save_beat(body)
+            return self.send(400 if problems else 200, {'id': beat_id, 'problems': problems})
+        if self.path == '/api/beat-set':
+            problems = set_beat(body)
             return self.send(400 if problems else 200, {'problems': problems})
         if self.path == '/api/flag':
             d = json.load(open(FLAGS, encoding='utf-8'))
