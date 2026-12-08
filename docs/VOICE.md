@@ -52,7 +52,7 @@ The OpenAI, Deepgram and ElevenLabs sites (and one Tesla news site) were not rea
 | **Piper in the browser** | free | **The same voice as Juniper's recordings**; download size to measure |
 | Google Cloud TTS | $0.004 to $0.03 (1 to 4 million characters free a month) | |
 | Deepgram Aura-2 | $0.03 | streaming |
-| OpenAI gpt-4o-mini-tts | about $0.015 a minute* | keeps abuse-monitoring logs 30 days without zero retention |
+| OpenAI gpt-4o-mini-tts | about $0.015 a minute* | **Shuts down 6 January 2027** (OpenAI moves speech to its Realtime API): not offered |
 | ElevenLabs Flash | $0.05 | the most natural and fastest; zero retention only on enterprise plans |
 | Kokoro (in the browser) | free | about 90 MB; a different voice from Juniper's |
 
@@ -114,6 +114,20 @@ Anthropic audits organizations serving minors and can suspend accounts that don'
 **Models.** Live answers: Claude Haiku 5.5 (`MODELS.live`; a child is waiting). Drafting questions, facts and voice lines in the Studio: Claude Sonnet 5.5 (`MODELS.draft`), with batch processing (50% off) because a person reviews every draft anyway.
 
 **Saved answers.** Hints, "tell me more" and wishes don't depend on what the player said, so each reply is saved by question, age and step, in the game for the trip and on the server, and costs nothing the second time. The pregenerated voice library will hold the common ones ahead of time.
+
+## The speech endpoint
+
+`api/tts` (`src/server/tts.ts`) speaks one new sentence: ElevenLabs Flash by default, Google Cloud as the second provider (`GROO_TTS_PROVIDER`). The text passes the same check as Juniper's replies, each sentence is made once and saved, and the game's client (`serverSpeech`) returns null on any failure so a recording plays. Juniper's voice on ElevenLabs is chosen with `GROO_TTS_VOICE`; Piper in the browser (her current recorded voice) is the next to evaluate, on the car.
+
+Server settings (Vercel environment variables, never in the repository):
+
+| Variable | What |
+|---|---|
+| `GROO_AI`, `GROO_STT`, `GROO_TTS` | `on` to switch each paid service on |
+| `ANTHROPIC_API_KEY`, `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
+| `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
+| `ELEVENLABS_API_KEY` or `GOOGLE_TTS_API_KEY`, `GROO_TTS_PROVIDER`, `GROO_TTS_VOICE`, `GROO_TTS_MODEL`, `GROO_TTS_ZERO_RETENTION` | text-to-speech |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks that the caller is a signed-in grown-up |
 
 ## Switching it on
 
