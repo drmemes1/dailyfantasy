@@ -4,6 +4,7 @@ import { can } from './api';
 import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
 import { simulatorPage } from './simulator';
+import { knowledge } from './knowledge';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
 import { verdict } from './readiness';
 import type { Ctx } from './catalog';
@@ -292,32 +293,7 @@ async function publishing(ctx: Ctx) {
   return out;
 }
 
-const AGE_BANDS = ['4-6', '7-10', 'grown-up'];
-
-// Which places and ages have questions. Places come from world.json (what the map can recognise). At a place the
-// game prefers that place's questions; elsewhere every question can come up (index.html, the question pool).
 const worldFile = (): Promise<any> => fetch('/world.json').then(r => r.ok ? r.json() : null).catch(() => null);
-async function coverage(ctx: Ctx) {
-  const [w, qs] = await Promise.all([worldFile(), ctx.api.list('questions', { limit: 5000 })]);
-  const mapKinds: Record<string, { name: string }> = w?.places ?? {};
-  const kinds = [...new Set([...Object.keys(mapKinds), ...qs.flatMap(q => q.place_kinds ?? [])])].sort((a, b) => (a in mapKinds ? 0 : 1) - (b in mapKinds ? 0 : 1) || a.localeCompare(b));
-  const fits = (q: any, band: string) => (q.ages ?? ['all']).includes(band) || (q.ages ?? ['all']).includes('all');
-  const cell = (kind: string | null, band: string) => {
-    const here = qs.filter(q => (kind ? (q.place_kinds ?? []).includes(kind) : !(q.place_kinds ?? []).length) && fits(q, band));
-    const live = here.filter(q => q.status === 'published').length, coming = here.filter(q => ['draft', 'review', 'approved'].includes(q.status)).length;
-    return h('span', { class: live === 0 ? 'gap' : live < 3 ? 'thin' : 'ok' }, String(live), coming ? h('span', { class: 'muted' }, ` +${coming}`) : null);
-  };
-  const rows = [...kinds.map(k => ({ kind: k as string | null })), { kind: null }];
-  const undetectable = kinds.filter(k => !(k in mapKinds));
-  return h('div', {},
-    h('p', { class: 'intro' }, 'Where Groo has something to ask. Each number is published questions for that place and age band (questions for everyone count in every band); +n are on their way. Places describe the road, never players: Groo keeps no location history.'),
-    card('Questions by place and age', table([
-      { label: 'Place', cell: r => r.kind ? h('div', {}, h('code', {}, r.kind), h('div', { class: 'muted' }, mapKinds[r.kind]?.name ?? 'the map can\'t find this yet')) : h('div', {}, 'Anywhere', h('div', { class: 'muted' }, 'questions with no place')) },
-      ...AGE_BANDS.map(b => ({ label: b === 'grown-up' ? 'Grown-ups' : `Ages ${b}`, cell: (r: { kind: string | null }) => cell(r.kind, b) })),
-    ], rows),
-      h('p', { class: 'muted' }, 'Red: nothing to ask there. Amber: fewer than three, so families will hear repeats.')),
-    undetectable.length ? card('Places the map can\'t recognise', h('p', {}, `The map has no way to detect ${undetectable.join(', ')} yet. Questions for those places still play anywhere, but never as the question for that place.`)) : h('span'));
-}
 
 // The places the game can recognise on the road, from world.json: what each is called in the storybook and what
 // Juniper says on arriving. They describe the road, never players.
@@ -334,16 +310,6 @@ async function world(ctx: Ctx) {
       { label: 'Questions', cell: ([k]) => { const n = at(k); return h('a', { href: '#/knowledge/coverage', class: n === 0 ? 'gap' : n < 3 ? 'thin' : 'ok' }, String(n)); } },
     ], places) : empty('Could not read world.json from this deployment.')),
     mentioned.length ? card('Places questions mention but the map can\'t find', h('p', {}, `${mentioned.join(', ')}: those questions still play anywhere, but never as the question for that place.`)) : h('span'));
-}
-
-// Knowledge: every question, and where the gaps are.
-async function knowledge(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
-  const tabs = [{ id: 'questions', label: 'Questions' }, { id: 'coverage', label: 'Coverage' }];
-  const current = tabs.find(t => t.id === tab) ?? tabs[0];
-  const nav = h('nav', { class: 'tabs' }, ...tabs.map(t => h('a', { href: `#/knowledge/${t.id}`, class: t === current ? 'active' : undefined }, t.label)));
-  const body = current.id === 'coverage' ? await coverage(ctx)
-    : await catalogPage(ctx, 'questions', 'What Groo asks on the road. Drafts go to review; publishing makes them part of the next content version.');
-  return h('div', {}, nav, body);
 }
 
 // Arithmetic, not data: how many weeks of play each ride costs for a family that plays this much.

@@ -27,7 +27,7 @@ With no Supabase variables set, `/admin` says it is not connected and offers `?d
 | Overview | Catalog counts by status, families, accounts, gems in the last 7 days, deletion requests, the live content version | `analytics.read` |
 | Collections, Garage, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
 | World | The places the map recognises, their storybook names and Juniper's lines, and question counts per place | `content.read` |
-| Knowledge | Questions (editor with history), and Coverage: published questions by place and age band, with gaps | `content.read` to see, `content.edit` to change |
+| Knowledge | Questions (editor with history); Coverage by place, category or encounter type against difficulty (easy = ages 4-6, medium = 7-10, hard = grown-ups), with gaps; Requests: drafts asked for from a gap, written from the request in the question editor, and closed | `content.read` to see, `content.edit` to change and to ask |
 | Publishing | What this deployment carries, a preview with changes and warnings, publish, history and going back | `content.read`, `content.publish` |
 | Economy | Earning simulator, limits, reward definitions, wallet check, wallet adjustment | `content.read`, `economy.read`, `economy.adjust` |
 | Simulator | Drives the real built game along a route in `routes/` at up to 60× speed (the half-hour `long` route takes about a minute at 30×) and shows its events, Juniper's clips, distance, the game's tallies, and offline behaviour. Riders and chattiness are set in the game's own setup screen in the frame. The frame gets no microphone or location, and this browser's game data is backed up first and put back afterwards | `content.read` |
@@ -51,6 +51,12 @@ Every question, card, vehicle and expedition gets a **Ready** column in its list
 - **Ready, with a note:** it plays, but its recording is missing or out of date, so Juniper falls back to the device voice.
 
 The rules are in `src/admin/readiness.ts`. `tests/fixtures/readiness.json` is checked against both these rules and the build's own merge (`tools/published.py`), so the Studio can't call something ready that the car would drop.
+
+## Draft requests
+
+A request says "we need n easy questions at a coast, about animals". It is a note for writers, kept in `public.draft_requests`, written only through `admin_request_drafts` and `admin_close_draft_request` (both need `content.edit` and are in the audit log). **Write one** opens a new draft with the ages, place and category filled in; the request counts drafts that match it. A request never publishes anything, and the note must never hold a child's name or anything about a family.
+
+No AI provider is connected (that needs the owner's approval, and it is paid). When one is, its drafts will answer these requests as origin `ai` in review; the database already refuses to publish AI content without a review.
 
 ## The first super admin
 

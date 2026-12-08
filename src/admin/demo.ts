@@ -3,10 +3,11 @@
 // content files, so the demo never holds content of its own. The rules it imitates (permissions, review before
 // publishing, reasons for support lookups) mirror the database; the database remains the authority.
 import type {
-  AdminApi, AuditEntry, CatalogTable, ConfigEntry, ConfigVersion, DeletionRequest, Flag, ManifestWarning, Overview, Preview, Publication, Revision,
+  AdminApi, AuditEntry, CatalogTable, ConfigEntry, ConfigVersion, DeletionRequest, DraftAsk, DraftRequest, Flag, ManifestWarning, Overview, Preview, Publication, Revision,
   Role, Row, StaffMember, Status,
 } from './api';
 import { AdminError } from './api';
+import SCHEMA from '../../content/schema.json';
 
 const now = () => new Date().toISOString();
 const ROLES: Role[] = [
@@ -37,6 +38,7 @@ export class DemoAdminApi implements AdminApi {
   private flagList: Flag[] = [];
   private staffList: StaffMember[] = [{ user_id: 'demo-you', email: 'you@demo.groo', roles: ['super_admin'], granted_at: now() }];
   private deletions: DeletionRequest[] = [{ id: 'demo-request-1', user_id: 'demo-parent', status: 'pending', requested_at: now(), processed_at: null }];
+  private requests: DraftRequest[] = [];
   private loaded: Promise<void>;
 
   constructor(private perms: string[] = ['*']) { this.loaded = this.load(); }
@@ -54,6 +56,8 @@ export class DemoAdminApi implements AdminApi {
       description: '', legacy_sprite: r.id, map_width: r.mapWidth ?? 84, price_gems: 0, default_owned: true, rarity: 'common', sort_order: i + 1,
       status: r.status === 'ready' ? 'published' : 'draft', content_version: 1, updated_at: stamp }));
     this.flagList = Object.entries(flags?.flags ?? {}).map(([key, enabled]) => ({ key, description: '', enabled: !!enabled }));
+    // The same categories the database's reference data creates: the content schema's topics.
+    for (const t of SCHEMA.topics as string[]) this.tables.question_categories.push({ id: t, name: t[0].toUpperCase() + t.slice(1), status: 'published', content_version: 1, updated_at: stamp });
     this.tables.reward_definitions.push({ id: 'first_discovery', description: 'Gems for the first discovery of a collectible', amount: 10, client_claimable: false, status: 'published', content_version: 1, updated_at: stamp });
   }
 
@@ -172,6 +176,27 @@ export class DemoAdminApi implements AdminApi {
     return { version, from, counts: old.item_counts };
   }
   async publications() { this.need('content.read'); return [...this.pubs]; }
+
+  async draftRequests() { this.need('content.read'); return this.requests.map(r => ({ ...r })); }
+  async requestDrafts(a: DraftAsk) {
+    this.need('content.edit'); await this.loaded;
+    if (!['easy', 'medium', 'hard'].includes(a.difficulty)) throw new AdminError('difficulty must be easy, medium or hard', '23514');
+    if (!(a.wanted >= 1 && a.wanted <= 20)) throw new AdminError('ask for between 1 and 20', '23514');
+    if (a.note.length > 300) throw new AdminError('the note is too long', '23514');
+    if (a.category_id && !this.tables.question_categories.some(c => c.id === a.category_id)) throw new AdminError(`no category ${a.category_id}`, '23503');
+    const id = `demo-request-${this.requests.length + 1}`;
+    this.requests.unshift({ ...a, kind: a.kind || 'trivia', place_kind: a.place_kind || null, category_id: a.category_id || null, note: a.note.trim(),
+      id, status: 'open', requested_by: 'demo-you', created_at: now(), closed_at: null });
+    this.record('drafts.requested', 'draft_request', id, { kind: a.kind || 'trivia', difficulty: a.difficulty, place: a.place_kind || null, category: a.category_id || null, wanted: a.wanted });
+    return id;
+  }
+  async closeDraftRequest(id: string) {
+    this.need('content.edit');
+    const r = this.requests.find(x => x.id === id && x.status === 'open');
+    if (!r) throw new AdminError(`no open draft request ${id}`, 'P0002');
+    Object.assign(r, { status: 'closed', closed_at: now() });
+    this.record('drafts.closed', 'draft_request', id);
+  }
 
   async config() { this.need('config.read'); return this.cfg.map(c => ({ ...c })); }
   async configHistory(key: string) { this.need('config.read'); return [...(this.cfgVersions[key] ?? [])]; }

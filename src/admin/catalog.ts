@@ -134,6 +134,33 @@ async function options(api: AdminApi, table: CatalogTable): Promise<Record<strin
   return out;
 }
 
+// The editor for one row. Used by the catalog lists and by draft requests (a new question with the gap filled in).
+export async function editItem(ctx: Ctx, table: CatalogTable, row: Row, isNew: boolean,
+                               more: { opts?: Record<string, string[]>; rctx?: Record<string, any>; after?: () => Promise<void> | void } = {}) {
+  const spec = SPECS[table];
+  const editable = can(ctx.perms, 'content.edit');
+  const opts = more.opts ?? await options(ctx.api, table);
+  const kind = isKind(table) ? table : null;
+  const rctx = more.rctx ?? (kind ? await readinessContext(ctx.api, [kind]) : {});
+  const f = form(spec.fields(row, opts), row, isNew);
+  const hist = h('div', { class: 'history' });
+  if (!isNew) void ctx.api.history(table, row.id).then(revs => hist.replaceChildren(
+    h('h3', {}, 'History'),
+    revs.length ? h('ol', {}, ...revs.slice(0, 8).map(r => h('li', {}, `Version ${r.version} · ${r.data.status} · ${when(r.changed_at)}`))) : empty('No saved changes yet.'),
+  )).catch(() => hist.remove());
+  modal(isNew ? `New ${spec.singular}` : `${spec.singular[0].toUpperCase()}${spec.singular.slice(1)}: ${row.id}`, h('div', {}, kind && !isNew ? h('div', { class: 'readiness' }, h('h3', {}, 'Readiness'), problemList(problems(kind, row, rctx))) : null, f.el, hist),
+    editable ? [
+      { label: 'Cancel' },
+      { label: isNew ? 'Create' : 'Save', primary: true, run: async () => {
+        let data: Row;
+        try { const read = f.read(); data = { ...read, id: isNew ? read.id : row.id }; } catch (e: any) { toast(`Check the fields: ${e.message}`, true); return false; }
+        const saved = await attempt(() => ctx.api.save(table, data, isNew), isNew ? 'Created' : 'Saved');
+        if (!saved) return false;
+        await more.after?.();
+      } },
+    ] : [{ label: 'Close' }]);
+}
+
 export async function catalogPage(ctx: Ctx, table: CatalogTable, intro: string): Promise<HTMLElement> {
   const spec = SPECS[table];
   const editable = can(ctx.perms, 'content.edit');
@@ -152,25 +179,7 @@ export async function catalogPage(ctx: Ctx, table: CatalogTable, intro: string):
   };
   const table_ = (rows: Row[]) => grid(columns, rows, r => edit(r, false));
 
-  const edit = (row: Row, isNew: boolean) => {
-    const f = form(spec.fields(row, opts), row, isNew);
-    const hist = h('div', { class: 'history' });
-    if (!isNew) void ctx.api.history(table, row.id).then(revs => hist.replaceChildren(
-      h('h3', {}, 'History'),
-      revs.length ? h('ol', {}, ...revs.slice(0, 8).map(r => h('li', {}, `Version ${r.version} · ${r.data.status} · ${when(r.changed_at)}`))) : empty('No saved changes yet.'),
-    )).catch(() => hist.remove());
-    modal(isNew ? `New ${spec.singular}` : `${spec.singular[0].toUpperCase()}${spec.singular.slice(1)}: ${row.id}`, h('div', {}, kind && !isNew ? h('div', { class: 'readiness' }, h('h3', {}, 'Readiness'), problemList(problems(kind, row, rctx))) : null, f.el, hist),
-      editable ? [
-        { label: 'Cancel' },
-        { label: isNew ? 'Create' : 'Save', primary: true, run: async () => {
-          let data: Row;
-          try { const read = f.read(); data = { ...read, id: isNew ? read.id : row.id }; } catch (e: any) { toast(`Check the fields: ${e.message}`, true); return false; }
-          const saved = await attempt(() => ctx.api.save(table, data, isNew), isNew ? 'Created' : 'Saved');
-          if (!saved) return false;
-          await refresh();
-        } },
-      ] : [{ label: 'Close' }]);
-  };
+  const edit = (row: Row, isNew: boolean) => editItem(ctx, table, row, isNew, { opts, rctx, after: refresh });
 
   const filters = h('div', { class: 'toolbar' },
     h('input', { type: 'search', placeholder: `Search ${spec.title.toLowerCase()}`, 'aria-label': 'Search',

@@ -211,9 +211,62 @@ module.exports = [
     c.ok(/Wishing Bridge/.test(world) && /Seashell Shore/.test(world), 'the world page lists the places the map recognises');
     c.ok(/can't find/.test(world) && /mountain/.test(world), 'it names places questions mention that the map cannot find');
     await p.goto(U + 'admin?demo#/knowledge/coverage');
-    await p.waitForSelector('text=Questions by place and age');
+    await p.waitForSelector('text=Questions by place and difficulty');
     const cov = await p.textContent('main');
-    c.ok(/Anywhere/.test(cov) && /no way to detect mountain yet/.test(cov), 'coverage counts places by age and flags undetectable places');
+    c.ok(/Anywhere/.test(cov) && /no way to detect mountain yet/.test(cov), 'coverage counts places by difficulty and flags undetectable places');
+    c.ok((await p.$$eval('.card thead th', ths => ths.map(t => t.textContent))).join('|') === 'Place|Easy|Medium|Hard', 'the columns are easy, medium and hard');
+    const coast = await p.$$eval('tbody tr', rows => rows.map(r => [...r.cells].map(td => td.textContent.trim())).find(c => c[0].startsWith('coast')));
+    c.ok(coast && /^2/.test(coast[1]) && /^3/.test(coast[2]) && /^0/.test(coast[3]), 'coast has 2 easy, 3 medium and no hard questions: ' + coast);
+
+    // Draft requests: ask from a gap, write a draft from the request, close it.
+    c.ok(!(await p.$('button[aria-label="Ask for medium drafts: farm"]')), 'no Ask button where there are enough questions');
+    await p.click('button[aria-label="Ask for easy drafts: coast"]');
+    await p.waitForSelector('.modal >> text=Ask for drafts');
+    c.ok(await p.inputValue('.modal select[name=place]') === 'coast' && await p.inputValue('.modal select[name=difficulty]') === 'easy' && await p.inputValue('#r-wanted') === '1',
+      'the request starts with the gap filled in, asking for enough to reach three');
+    await p.fill('#r-wanted', '2');
+    await p.fill('#r-note', 'Tide pools and shells');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('text=2 asked');
+    c.ok(!(await p.$('button[aria-label="Ask for easy drafts: coast"]')), 'the gap now shows what was asked for instead of an Ask button');
+
+    await p.goto(U + 'admin?demo#/knowledge/coverage/category');
+    await p.waitForSelector('text=Questions by category and difficulty');
+    const bycat = await p.textContent('main');
+    c.ok(/No category/.test(bycat) && /animals/.test(bycat) && /dinosaurs/.test(bycat), 'coverage by category lists the categories and the questions without one');
+    await p.goto(U + 'admin?demo#/knowledge/coverage/encounter');
+    await p.waitForSelector('text=Encounters by type and difficulty');
+    const enc = await p.$$eval('tbody tr', rows => rows.map(r => r.cells[0].textContent));
+    c.ok(enc.some(t => t.startsWith('trivia')) && enc.some(t => t.startsWith('place_fact')) && enc.some(t => /^riddle.*planned/.test(t)) && !enc.some(t => /^(line|callsign)/.test(t)),
+      'coverage by encounter type lists what the build carries, marks planned types, and leaves out Juniper\'s own lines');
+
+    await p.goto(U + 'admin?demo#/knowledge/requests');
+    await p.waitForSelector('text=Open requests');
+    let reqs = await p.textContent('main');
+    c.ok(/Easy questions at a coast/.test(reqs) && /Tide pools and shells/.test(reqs) && /0 of 2/.test(reqs) && /No AI provider is connected/.test(reqs),
+      'the request is listed with nothing drafted yet, and the page says nothing is drafted automatically');
+    await p.click('text=Write one');
+    await p.waitForSelector('.modal >> text=New question');
+    c.ok(await p.inputValue('.modal [name=ages]') === '4-6' && await p.inputValue('.modal [name=place_kinds]') === 'coast' && await p.inputValue('.modal [name=status]') === 'draft',
+      'writing from a request starts a draft with the ages and place filled in');
+    await p.fill('.modal [name=id]', 't-coast-shells');
+    await p.fill('.modal [name=prompt]', 'What lives inside a seashell at the beach?');
+    await p.fill('.modal [name=answer]', 'A snail');
+    await p.fill('.modal [name=explanation]', 'Great thinking! Sea snails build their shells as they grow.');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('text=1 of 2');
+    c.ok(true, 'the request counts the new draft');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.click('.row-actions button:has-text("Close")');
+    await p.waitForSelector('.modal >> text=Close this request?');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('text=Closed lately');
+    reqs = await p.textContent('main');
+    c.ok(/No open requests/.test(reqs), 'closing moves the request to Closed lately');
+    await p.goto(U + 'admin?demo#/knowledge/questions');
+    await p.fill('input[type=search]', 'seashell at the beach');
+    await p.waitForTimeout(200);
+    c.ok(/draft/.test(await p.textContent('tbody')) && !/published/.test(await p.textContent('tbody')), 'the draft stays a draft: a request publishes nothing');
 
     // Economy: the simulator does the sum with the daily cap.
     await p.goto(U + 'admin?demo#/economy');
@@ -231,6 +284,12 @@ module.exports = [
     const nav = await p.textContent('.side-nav');
     c.ok(nav.includes('Overview') && nav.includes('Knowledge') && !nav.includes('Families'), 'the sidebar shows only permitted sections');
     c.ok(!(await p.$('text=New question')), 'no editing without content.edit');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/knowledge/coverage');
+    await p.waitForSelector('text=Questions by place and difficulty');
+    c.ok(!(await p.$('button.ask')), 'no Ask buttons without content.edit');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/knowledge/requests');
+    await p.waitForSelector('text=Open requests');
+    c.ok(!(await p.$('text=New request')), 'no new requests without content.edit');
     await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/settings/staff');
     await p.waitForSelector('.tabs');
     c.ok(!(await p.textContent('.tabs')).includes('Staff'), 'no staff tab without admin.roles.read');

@@ -26,6 +26,13 @@ export interface Preview {
   warnings: ManifestWarning[];
   changes: { added: number; removed: number; changed: number; entries: Array<{ section: string; id: string; change: 'added' | 'removed' | 'changed' }> };
 }
+export type Difficulty = 'easy' | 'medium' | 'hard';
+export interface DraftRequest {
+  id: string; kind: string; difficulty: Difficulty; place_kind: string | null; category_id: string | null; wanted: number; note: string;
+  status: 'open' | 'closed'; requested_by: string | null; created_at: string; closed_at: string | null;
+}
+export type DraftAsk = Pick<DraftRequest, 'kind' | 'difficulty' | 'place_kind' | 'category_id' | 'wanted' | 'note'>;
+
 export interface ConfigEntry {
   key: string; value_type: string; default_value: unknown; min_value: number | null; max_value: number | null;
   description: string; is_public: boolean; is_locked: boolean; value: unknown; version: number | null;
@@ -49,6 +56,9 @@ export interface AdminApi {
   publications(): Promise<Publication[]>;
   preview(): Promise<Preview>;
   republish(version: string, note: string): Promise<{ version: string; from: string; counts: Record<string, number> }>;
+  draftRequests(): Promise<DraftRequest[]>;
+  requestDrafts(ask: DraftAsk): Promise<string>;
+  closeDraftRequest(id: string): Promise<void>;
   config(): Promise<ConfigEntry[]>;
   configHistory(key: string): Promise<ConfigVersion[]>;
   setConfig(key: string, value: unknown, note: string): Promise<void>;
@@ -119,6 +129,15 @@ export class LiveAdminApi implements AdminApi {
 
   async preview() { return check(await this.sb.rpc('admin_preview_manifest')) as Preview; }
   async republish(version: string, note: string) { return check(await this.sb.rpc('admin_republish', { p_version: version, p_note: note })) as any; }
+
+  async draftRequests() {
+    return check(await this.sb.from('draft_requests').select('*').order('created_at', { ascending: false }).limit(200)) as DraftRequest[];
+  }
+  async requestDrafts(a: DraftAsk) {
+    return check(await this.sb.rpc('admin_request_drafts', { p_kind: a.kind, p_difficulty: a.difficulty, p_place_kind: a.place_kind ?? '',
+      p_category: a.category_id ?? '', p_wanted: a.wanted, p_note: a.note })) as string;
+  }
+  async closeDraftRequest(id: string) { check(await this.sb.rpc('admin_close_draft_request', { p_id: id })); }
 
   async publications() {
     return check(await this.sb.from('content_publications').select('version, published_at, item_counts, warnings, note')
