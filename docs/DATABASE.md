@@ -28,9 +28,9 @@ The migration filenames carry the version each was recorded under on the develop
 | `…122629_admin_dashboard.sql` | The dashboard's read functions: overview totals, staff list, grant by email, family lookup, deletion queue |
 | `…123947_publishing.sql` | Publishing preview (changes and warnings) and going back to an earlier version |
 | `…145324_draft_requests.sql` | `draft_requests`: drafts asked for from a coverage gap, written only through `admin_request_drafts` and `admin_close_draft_request` |
-| `…160000_f7_shared_profiles.sql` | Adds the `shared` profile kind (its own migration: a new enum value can't be used in the same transaction) |
-| `…160100_f7_accounts.sql` | F7: profiles without names, a shared profile per family, `profile_progress` and `sync_push` / `sync_pull`, `family_settings`, device pairing (`pair_*`, `device_call`), one access check for parents and linked cars |
-| `…170000_voice_lines.sql` | `voice_lines`: per-item hints, "tell me more", closing lines and reactions for Juniper (F8), as catalog content: drafts, review, publishing, history; AI lines need a human review |
+| `…152834_f7_shared_profiles.sql` | Adds the `shared` profile kind (its own migration: a new enum value can't be used in the same transaction) |
+| `…153009_f7_accounts.sql` | F7: profiles without names, a shared profile per family, `profile_progress` and `sync_push` / `sync_pull`, `family_settings`, device pairing (`pair_*`, `device_call`), one access check for parents and linked cars |
+| `…153011_voice_lines.sql` | `voice_lines`: per-item hints, "tell me more", closing lines and reactions for Juniper (F8), as catalog content: drafts, review, publishing, history; AI lines need a human review |
 
 `supabase/seed.sql` holds the 194 published trivia questions. It is generated from `content/` by `npm run seed:export` and never edited by hand; `./test.sh` fails if it is out of date. Rows that already exist are left alone, so dashboard edits survive a re-run.
 
