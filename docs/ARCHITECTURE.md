@@ -129,11 +129,15 @@ Every reward carries a `rewardKey` (for example `session:<id>:encounter:<n>`), u
 It owns position, motion, the surroundings and spawning.
 
 ```ts
-interface LocationProvider { readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle'; start(onFix: (f: RawFix) => void): void; stop(): void }
+interface LocationProvider { readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle'; start(onFix: (f: RawFix) => void, onTrouble?: (t: LocationTrouble) => void): void; stop(): void }
+type LocationTrouble = 'denied' | 'unsupported' | 'insecure' | 'unavailable' | 'timeout' | 'no-route'   // why a provider gives no fixes
 type RawFix = { lat: number; lon: number; accuracy: number; speed: number | null; heading: number | null; at: number }   // as the provider gives it
 type Fix = { lat: number; lon: number; heading: number | null; mph: number | null; accuracy: number; at: number }     // after motion: speed and heading worked out when missing
 interface Motion { update(raw: RawFix): { usable; fix; moved; hardStop }; parked(now): boolean }   // pure logic, unit tested
 interface World { start(); stop(); push(raw: RawFix); tick(); fix(): Fix | null; parked(): boolean; motion(): 'parked' | 'moving' | 'unknown' }  // unknown always counts as moving
+interface World { /* ... */ status(): LocationStatus }   // built in surprise stage a: what the grown-ups' line and the map pickups read
+type LocationStatus = { source: 'live' | 'simulated' | 'denied' | 'unavailable' | 'waiting' | 'lost';   // live/simulated: a fix in the last 15 s
+  usable: boolean; accuracyM: number | null; ageS: number | null; reason: string }                       // reason: one plain sentence for grown-ups
 interface Surroundings { here(lat: number, lon: number): Promise<Place> }   // today: tiles.js (fromTiles); places of interest move behind it later
 interface Spawner { cellFor(f: Fix): CellId; candidates(cell: CellId, ctx: SpawnContext): Spawn[] }  // procedural, section 6
 ```
@@ -147,6 +151,8 @@ Providers:
 Place kinds: bridge, coast, lake, river, forest, park, farm, town. Mountains are not detected: OpenFreeMap's zoom-14 tiles carry no mountain peaks (checked at Mount Tamalpais and Mount Diablo). Mountain questions are general, so they are asked anywhere.
 
 The gameplay code never knows which provider is running.
+
+**Location status (surprise stage a).** `world.status()` says whether the position is real right now. `usable` is true only for a fix less than 15 seconds old (`live` from the device, `simulated` from a route file). Otherwise the game keeps playing on the timer (treasures by time, as before), the map stays hidden, and anything that needs a real position (spotting, places, and later map treasures and mystery boxes) waits; `reason` says why in one sentence. A refused permission is remembered for the trip (`denied`), so the line never pretends it is still looking. The driving screen shows it in the status line: "Location: live · ±8 m · 2 s ago".
 
 ### B. Encounter engine (`src/engine/encounters`)
 

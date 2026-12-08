@@ -304,7 +304,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
     <span><svg class="ico" role="img" aria-label="Things spotted" viewBox="0 0 40 40" style="stroke:none"><use href="#spark"/></svg><span id="nspot">0</span></span>
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
-  <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span><i id="gpsdot"></i><span id="gpstext">Finding the car</span></span></div>
+  <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span id="gpsline"><i id="gpsdot"></i><span id="gpstext">Location: waiting</span></span></div>
   <button class="pill" id="explorebtn"><svg class="ico"><use href="#i-look"/></svg>Explore the map</button>
   <div id="exploreui"><button class="pill" id="backcar"><svg class="ico"><use href="#i-road"/></svg>Back to the car</button><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button></div>
   <div class="pill" id="explorehint">Drag and zoom to find places. Tap an icon to learn about it.</div>
@@ -483,7 +483,7 @@ const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCas
 async function treasure(enc){
   draw();setParked();
   let place=null,d=null;
-  if(mapOn&&pos&&T()-lastFixT<15000){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
+  if(mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
   const who=Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
   const q=pick(place,who&&who.tier);
   // the real name of where the treasure is, or a plain description; the storybook nickname is an optional small line
@@ -577,6 +577,16 @@ $('#askbtn').onclick=openAsk;$('#askclose').onclick=closeAsk;
 
 // The world engine (src/engine/world) works out position, speed, heading, parking, distance and hard stops from each location fix.
 // The page keeps a copy of what its screens and features use.
+// Map pickups (spotting, places, and later map treasures) need a real position: a recent, accurate fix. Without one
+// they wait, and the game plays on the timer. The grown-ups' line on the driving screen says which, and why.
+const real=()=>E.world.status().usable;
+function locLine(l){
+  const bits=['Location: '+l.source];
+  if(l.accuracyM!=null&&(l.source==='live'||l.source==='simulated'))bits.push('±'+l.accuracyM+' m');
+  if(l.ageS!=null)bits.push(l.ageS+' s ago');
+  if(!l.usable)bits.push('playing on time');
+  return bits.join(' · ');
+}
 E.bus.on('LOCATION_UPDATED',e=>{
   lastFixT=e.at;
   if(!e.usable)return;
@@ -597,7 +607,7 @@ function turnCar(){const base=ride&&ride.shape==='draw'?0:-90;$('#car').style.tr
 // Voice only. Nothing to tap and nowhere to go: they come from the road the car is already on.
 const KINDS={bridge:'a bridge',river:'a river',lake:'a lake',forest:'the woods',park:'a park',farm:'a farm',town:'a town'},spyTurn={};
 async function seekSpies(){
-  if(!mapOn||spyBusy||S.round()||!pos||heading==null||pos.mph==null||pos.mph<5||spies.length>=3||Date.now()-spyTry<8000||T()-lastFixT>5000)return;
+  if(!real()||!mapOn||spyBusy||S.round()||!pos||heading==null||pos.mph==null||pos.mph<5||spies.length>=3||Date.now()-spyTry<8000||T()-lastFixT>5000)return;
   spyTry=Date.now();spyBusy=true;
   try{
     for(const s of await Tiles.spotsAhead(pos.la,pos.lo,heading,900)){
@@ -615,7 +625,7 @@ async function seekSpies(){
 let pendingSpy=null;   // passed during a treasure question: told about just afterwards
 function checkSpies(){
   if(pendingSpy&&T()-pendingSpy.t>90000)pendingSpy=null;
-  if(!pos||!spies.length)return;
+  if(!real()||!pos||!spies.length)return;
   for(const s of spies.slice()){
     const dd=miles(pos,{la:s.lat,lo:s.lon});s.min=Math.min(s.min,dd);
     const passed=dd<.045||(s.min<.1&&dd>s.min+.03),gone=dd>s.d0+.4;
@@ -642,7 +652,7 @@ function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12
 const ptype=id=>PL&&PL.types.find(t=>t.id===id);
 const plabel=p=>p.name||(ptype(p.type)||{}).plain||'';
 async function seekPois(){
-  if(!mapOn||!PL||poiBusy||!pos||Date.now()-poiTry<(S.exploring()?800:5000)||(!S.exploring()&&T()-lastFixT>15000))return;
+  if(!mapOn||!PL||poiBusy||!pos||Date.now()-poiTry<(S.exploring()?800:5000)||(!S.exploring()&&!real()))return;
   poiTry=Date.now();poiBusy=true;
   try{
     const L=PL.limits,fast=!S.exploring()&&(pos.mph||0)>L.highwayMph,c=S.exploring()&&WorldMap.centre();
@@ -662,7 +672,7 @@ async function seekPois(){
   poiBusy=false;
 }
 function checkPois(){
-  if(!pos||!PL)return;
+  if(!real()||!pos||!PL)return;
   for(const p of pois){
     const key=p.type+'|'+(p.name||p.lat.toFixed(3)+','+p.lon.toFixed(3));
     if(discovered.has(key)||miles(pos,{la:p.lat,lo:p.lon})*1609>PL.limits.discoverMetres)continue;
@@ -707,7 +717,7 @@ $('#zin').onclick=()=>WorldMap.zoomBy(1);$('#zout').onclick=()=>WorldMap.zoomBy(
 
 // What kind of place the car is at, with its name and the nearest town, refreshed every 10 seconds.
 async function seekHere(){
-  if(!mapOn||!pos||Date.now()-hereTry<10000||T()-lastFixT>15000)return;
+  if(!real()||!mapOn||!pos||Date.now()-hereTry<10000)return;
   hereTry=Date.now();try{here=await Around.here(pos.la,pos.lo);draw()}catch(e){}
 }
 // Hook for the voice feature (later): "what is that?" answers with the nearest icon, preferring ones ahead of the car.
@@ -729,15 +739,15 @@ function seekSpot(){}
 function tick(){
   E.world.tick();
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
-  const gps=now-lastFixT<15000;
+  const loc=E.world.status(),gps=loc.usable;   // a recent, accurate fix (live or simulated); otherwise the game plays on time
   if(!gps)dist+=MPS*dt;
-  $('#gpstext').textContent=(SIM?'Simulated · ':'')+(gps?'Following the car':'No location: using time');$('#gpsdot').classList.toggle('on',gps);
+  $('#gpstext').textContent=locLine(loc);$('#gpsdot').classList.toggle('on',gps);$('#gpsline').title=loc.reason;
   $('#mictext').textContent=!mic?'Mic off: Juniper can\'t hear on this screen':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!mic&&!micSilent);
   // the storybook map when we know where the car is; otherwise a short note from Juniper
   const want=mapOn&&gps&&WorldMap.tier()?'map':'note';
   if(want==='note'){
     const [t,x]=!mapOn?['The map is off','Treasures still come as you drive. Turn the map on from the start screen.']
-      :!gps?['Finding the car…','Allow location for this site so the map can follow the car. Treasures still come as you drive.']
+      :!gps?[loc.source==='denied'?'Location is blocked':'Finding the car…',loc.reason+' Treasures still come as you drive.']
       :WorldMap.why()?['No map on this screen','The map could not be shown here ('+WorldMap.why()+'). Treasures still come as you drive.']
       :['Drawing the map…','Treasures still come as you drive.'];
     $('#notetitle').textContent=t;$('#notetext').textContent=x;

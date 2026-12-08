@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { createBus, type GameEvent } from '../../src/engine/events';
 import { createMotion, STILL_MPH } from '../../src/engine/world/motion';
 import { createWorld } from '../../src/engine/world';
-import { routeSimulator, type LocationProvider } from '../../src/engine/world/providers';
+import { routeSimulator, troubleFromCode, type LocationProvider } from '../../src/engine/world/providers';
 import { bearing, miles } from '../../src/engine/world/geo';
 
 const MPH = 1 / 2.23694;                       // m/s per mph
@@ -107,6 +107,62 @@ describe('world', () => {
   });
 });
 
+describe('location status (the grown-ups\' line)', () => {
+  const setup = (kind: 'gps' | 'simulator') => {
+    let now = 0;
+    const p: any = { kind, start(on: any, trouble: any) { p.send = on; p.trouble = trouble; }, stop() {} };
+    const w = createWorld(createBus(), { speed: 1, now: () => now }, p);
+    w.start();
+    const fix = (accuracy = 8) => p.send({ lat: 37.8, lon: -122.47, accuracy, speed: 10, heading: 0, at: now });
+    return { w, p, fix, at: (ms: number) => { now = ms; } };
+  };
+
+  test('waiting before the first fix, then live with accuracy and age', () => {
+    const t = setup('gps');
+    expect(t.w.status()).toMatchObject({ source: 'waiting', usable: false, accuracyM: null, ageS: null });
+    t.at(1000); t.fix(12.4); t.at(3000);
+    expect(t.w.status()).toMatchObject({ source: 'live', usable: true, accuracyM: 12, ageS: 2 });
+  });
+  test('a route file is simulated, never live', () => {
+    const t = setup('simulator');
+    t.fix();
+    expect(t.w.status()).toMatchObject({ source: 'simulated', usable: true });
+  });
+  test('no fix for 15 s: lost, not usable, and the game plays on the timer', () => {
+    const t = setup('gps');
+    t.fix(); t.at(16000);
+    expect(t.w.status()).toMatchObject({ source: 'lost', usable: false, ageS: 16 });
+  });
+  test('a rough fix is live but not usable for map pickups', () => {
+    const t = setup('gps');
+    t.fix(900);
+    const s = t.w.status();
+    expect(s).toMatchObject({ source: 'live', usable: false, accuracyM: 900 });
+    expect(s.reason).toMatch(/900 m/);
+  });
+  test('a refused permission says denied, with the reason, and stays denied for the trip', () => {
+    const t = setup('gps');
+    t.p.trouble(troubleFromCode(1));
+    expect(t.w.status()).toMatchObject({ source: 'denied', usable: false });
+    expect(t.w.status().reason).toMatch(/blocked/);
+    t.p.trouble(troubleFromCode(3));   // a later timeout doesn't hide the refusal
+    expect(t.w.status().source).toBe('denied');
+  });
+  test('no location in the browser, or a timeout before any fix', () => {
+    const t = setup('gps');
+    t.p.trouble('unsupported');
+    expect(t.w.status()).toMatchObject({ source: 'unavailable', usable: false });
+    const u = setup('gps');
+    u.p.trouble(troubleFromCode(3));
+    expect(u.w.status().source).toBe('waiting');
+    u.fix();
+    expect(u.w.status().source).toBe('live');   // a fix clears a passing problem
+  });
+  test('the browser error codes', () => {
+    expect([1, 2, 3].map(troubleFromCode)).toEqual(['denied', 'unavailable', 'timeout']);
+  });
+});
+
 describe('route simulator', () => {
   test('follows the route at its speed in game time, and stops at the end', async () => {
     vi.useFakeTimers();
@@ -127,7 +183,9 @@ describe('route simulator', () => {
   test('no route, no location (the no-location fallback)', async () => {
     const sim = routeSimulator('none', { speed: 1, now: () => 0 }, { load: async () => null });
     const got: any[] = [];
-    await sim.start(f => got.push(f));
+    const why: string[] = [];
+    await sim.start(f => got.push(f), t => why.push(t));
     expect(got).toHaveLength(0);
+    expect(why).toEqual(['no-route']);   // and it says why
   });
 });
