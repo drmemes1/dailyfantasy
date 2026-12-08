@@ -444,7 +444,9 @@ function listen(max,age){
   return mic.window({waitMs:max,record:false,age,onLevel:showLevel}).then(h=>{if(h.silentMic)micSilent=true;return done(h.spoke)});
 }
 // Who is listening, for the privacy gate: unknown counts as a child (guest mode, or roll call off).
-function audience(who){const rs=(who&&who.who)||(Flags.on('rollCall')?Family.eligible():[]);return{bands:rs.map(r=>r.band),known:rs.length>0}}
+// Who is listening: whoever this turn is for, else everyone riding today (Home's "Who's riding today?"). Nobody set up
+// counts as unknown, and unknown counts as a child, so no clip leaves the car.
+function audience(who){const rs=(who&&who.who)||Family.eligible();return{bands:rs.map(r=>r.band),known:rs.length>0}}
 const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
 let hearAge;
 // One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
@@ -505,7 +507,9 @@ async function treasure(enc){
   let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
   // Words the device could not settle ("the thing that swims and is really really big"): Juniper judges by meaning.
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
-  card('ask',{st:said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!'});
+  // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
+  const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
+  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!')+why});
   await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   const ti=found.length%Math.max(1,D.treasures.length);
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
