@@ -2,7 +2,7 @@
 // chooses: openai or deepgram), with the expected answers as a hint. The clip is passed straight to the provider and
 // never stored here; the reply holds only the text. Deepgram is always called with mip_opt_out=true (no training).
 import OpenAI, { toFile } from 'openai';
-import { guard, json, metric, type Env } from './guard';
+import { guard, json, metric, type Env } from './guard.js';
 
 export type Transcribe = (audio: ArrayBuffer, mime: string, hint: string) => Promise<{ text: string; alternatives: string[] }>;
 
