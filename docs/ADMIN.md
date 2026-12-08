@@ -87,7 +87,7 @@ Every one of these writes to `admin_audit_logs`, which nobody can edit or delete
 - **Ready to publish:** what a publish would add, change and remove, and warnings. A question with no answer or nothing for Juniper to say after it, or a kind the game can't play yet, is left out of the build; warnings never block publishing.
 - **History** with **Go back to this**. Going back changes the live version only: the dashboard keeps later edits, so the next publish brings them back unless you change them first.
 
-The **World** page counts published questions by place and age band, and names places that questions mention but the map can't detect (coast and mountain today): those questions still play, just never as the question for that place. The **Economy** page has a simulator: drives a week, discoveries a drive, gems a discovery and the daily cap give gems a week and how many weeks each priced ride takes. It's arithmetic, and it changes nothing.
+The **World** page counts published questions by place and age band, and names places that questions mention but the map can't detect (mountain today: the map tiles carry no peaks): those questions still play, just never as the question for that place. The **Economy** page has a simulator: drives a week, discoveries a drive, gems a discovery and the daily cap give gems a week and how many weeks each priced ride takes. It's arithmetic, and it changes nothing.
 
 ## Not built yet
 

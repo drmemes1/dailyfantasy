@@ -147,7 +147,7 @@ module.exports = [
     await p.waitForSelector('tbody tr');
     const world = await p.textContent('main');
     c.ok(/Wishing Bridge/.test(world) && /Anywhere/.test(world), 'the world page lists the map\'s places and general questions');
-    c.ok(/no way to detect coast, mountain/.test(world), 'it says which question places the map cannot detect');
+    c.ok(/no way to detect mountain yet/.test(world) && /Seashell Shore/.test(world), 'it says which question places the map cannot detect');
 
     // Economy: the simulator does the sum with the daily cap.
     await p.goto(U + 'admin?demo#/economy');
