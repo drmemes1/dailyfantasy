@@ -8,7 +8,11 @@ const beats = p => p.evaluate(() => (window.GrooSurprises ? GrooSurprises.timeli
 
 module.exports = [
   ['surprises: gags come between questions, on a card with nothing to tap', async (b, U, c) => {
-    const p = await open(b, U, Q); await startTrip(p);
+    const p = await open(b, U, Q);
+    // Only gags among the beats, so two come up quickly; questions still come from the page (the game is unchanged).
+    await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
+    await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => i.data.kind === 'gag') : q(t, f); });
+    await startTrip(p);
     await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.timeline().filter(x => x.category === 'gag').length >= 2, null, { timeout: 180000 });
     c.ok(await fetched(p), 'surprises.js was fetched because the flag is on');
     await p.waitForSelector('#beat.on', { timeout: 30000 });
