@@ -13,9 +13,9 @@ module.exports = [
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() !== 'none', null, { timeout: 20000 }).catch(() => {});
     await p.waitForSelector('#play', { timeout: 20000 });
     // The front page fetches screens.js as soon as it draws, so check index.html's own source, not the live page.
-    c.ok(!/<script[^>]+src="[^"]*(screens|ai|surprises)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js, ai.js or surprises.js: they are fetched when needed');
+    c.ok(!/<script[^>]+src="[^"]*(screens|ai|surprises|tesla)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js, ai.js, surprises.js or tesla.js: they are fetched when needed');
     // Loaded on demand, so not counted.
-    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^surprises\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
+    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^tesla\.js$|^surprises\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
     // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Part A added the front page's glue
     // (front.js, about 6 KB). The surprise layer added its hook (about 2 KB: the beat content rules, the loader and the
@@ -23,8 +23,10 @@ module.exports = [
     // fetched only with its flag on and not counted here. Cloud speech (serverSpeech in the engine, about 1.2 KB) is
     // part of every trip that listens. The front page's parked guard (RULES section 0: "Park to set up" until the car is
     // still, its own location watch, about 1.6 KB) is part of every visit.
+    // The family Tesla's hooks (loading tesla.js with its flag on, the cover's gear unlock and the arrival moments, about
+    // 0.8 KB); the layer itself is tesla.js, fetched only with teslaLink on and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 184000, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(bytes <= 185000, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -57,6 +59,29 @@ module.exports = [
     const q = await open(b, U, '', { permissions: [] });
     await q.waitForSelector('#fvname', { state: 'attached', timeout: 20000 }); await q.waitForTimeout(8000);
     c.ok(await q.evaluate(() => !document.querySelector('#parkwait').hidden), 'with location refused it stays covered');
+    await q.close();
+  }],
+
+  ['front page with the family Tesla (teslaLink): a tap asks the car once, and only Park opens it', async (b, U, c) => {
+    // No location at all, so only the car can say it is parked. The server is stood in for; the car is "linked".
+    const run = async (gear) => {
+      const p = await open(b, U, '?flags=teslaLink', { permissions: [] });
+      let asks = 0;
+      await p.route('**/api/tesla/car', r => { asks++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ state: 'online', gear, mph: 0, heading: 0, route: null }) }); });
+      await p.evaluate(() => { window.GrooCloud = { link: () => ({ token: 'a'.repeat(64) }) }; });
+      await p.waitForSelector('#parkwait', { state: 'visible', timeout: 20000 });
+      await p.click('#parkwait'); await p.waitForTimeout(1500);
+      const opened = await p.evaluate(() => document.querySelector('#parkwait').hidden);
+      await p.close();
+      return { open: opened, asks };
+    };
+    const P = await run('P'), D = await run('D');
+    c.ok(P.open && P.asks === 1, `in Park, one tap opens the page with one read (${JSON.stringify(P)})`);
+    c.ok(!D.open && D.asks === 1, `in Drive it stays covered (${JSON.stringify(D)})`);
+    const q = await open(b, U, '', { permissions: [] }), got = [];
+    q.on('request', r => got.push(r.url()));
+    await q.waitForSelector('#parkwait', { state: 'visible', timeout: 20000 }); await q.click('#parkwait'); await q.waitForTimeout(1000);
+    c.ok(!got.some(u => /tesla/.test(u)), 'without the flag, tesla.js is never fetched and the car is never asked');
     await q.close();
   }],
 

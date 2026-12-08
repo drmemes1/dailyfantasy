@@ -290,7 +290,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 
 <div id="garage"></div>
 <!-- Covers the front page and the garage until the car is parked (front.js). Nothing under it can be tapped. -->
-<div id="parkwait" hidden><div class="pw"><h2>Park to set up</h2><p>Juniper will wait.</p><p class="pwsmall">She checks that the car is still, using its location.</p></div></div>   <!-- src/screens/Garage.tsx, drawn by garage.js when parked -->
+<div id="parkwait" hidden><div class="pw"><h2>Park to set up</h2><p>Juniper will wait.</p><p class="pwsmall">She checks that the car is still, using its location.</p><p id="pwtesla" class="pwsmall" hidden></p></div></div>   <!-- src/screens/Garage.tsx, drawn by garage.js when parked -->
 
 <div id="game">
   <!-- shown when the map cannot be: waiting for location, map turned off, or a screen without 3D -->
@@ -796,6 +796,8 @@ async function start(){
   if(Flags.on('economy')&&!E.earning)E.earning=GrooEngine.earnGems(E.bus,E.wallet);
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
+  // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
+  if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     items:()=>Content.query('beat'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
     silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),

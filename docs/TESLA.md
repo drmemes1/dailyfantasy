@@ -59,3 +59,17 @@ How the game should spend it (the client enforces this): the gear only when a se
 5. When the game uses it (the voice chat wires `teslaCar` into the front page and the world engine), drive with `?flags=teslaLink`.
 
 If Groo moves off `car-groo.vercel.app`, update the origin, the redirect and the public key's location in Tesla's dashboard, set `TESLA_SITE`, and register the new domain.
+
+## In the game
+
+`tesla.js` (from `src/tesla/`) is fetched only with `teslaLink` on, and only a car the family linked to Groo can read
+(`Device <secret>`); without a link the reader asks nothing.
+
+- **Park to set up:** the front page is covered until the location says the car has been still (RULES section 0). With
+  the Tesla linked, tapping the cover asks the car once: `P` opens the page for a minute, and real movement covers it
+  again at once. Anything else, or no answer (asleep, over budget, not linked), keeps the location rule.
+- **Arrival moments:** while driving, the route is read at most every 3 minutes. Only the minutes left are used:
+  "halfway there" (trips of 20 minutes or more), "about ten minutes to go" (18 or more) and "almost there" (8 or
+  more), each once per destination. They are the `arrival` encounter (lines `arrive_half`, `arrive_ten`,
+  `arrive_almost` in `content/family.txt`). The destination's name and position are never said, kept or sent on.
+  Saying the name ("halfway to Grandma's!") waits for the owner's decision.

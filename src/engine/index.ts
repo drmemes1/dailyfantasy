@@ -23,11 +23,11 @@ export { createCollection, cardsFrom, isNight, UNCOMMON_AFTER } from './collecti
 export type { Card, Collection, Where, Find, Category } from './collections';
 export { createWallet, earnGems, GEMS } from './economy';
 export { checkBundle } from '../content/schema';
-export { loadScreens, loadAi, loadSurprises } from './lazy';
+export { loadScreens, loadAi, loadSurprises, loadTesla } from './lazy';
 export { LEVELS, MIX, levelOf, nextDifficulty } from './questions/mix';
 export { createVoice, createGate, scriptedSpeech, serverSpeech, understand, matchAnswer, openMicrophone } from './voice';
 export type { BrowserMic, Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
-export type { GrooScreens, GrooAi, GrooSurprises } from './lazy';
+export type { GrooScreens, GrooAi, GrooSurprises, GrooTesla } from './lazy';
 export type { Wallet, Tx, Reason } from './economy';
 
 /** The one store for everything kept on this device (GrooEngine.saved). Other scripts use it as soon as engine.js has loaded. */
@@ -58,5 +58,5 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
 export function parkedWatch() {
   const clock = createClock(1), world = createWorld(createBus(), clock, browserGPS(clock, { pollMs: 1000 }));
   world.start();
-  return { parked: () => world.parked(), stop: () => world.stop() };
+  return { parked: () => world.parked(), moving: () => { world.tick(); return world.motion() === 'moving'; }, stop: () => world.stop() };
 }
