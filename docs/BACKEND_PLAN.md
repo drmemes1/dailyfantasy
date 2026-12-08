@@ -8,7 +8,7 @@ This plan covers the Supabase backend and GROO ADMIN brief of December 8, 2026. 
 |---|---|---|
 | Architecture | A static game: `index.html` plus plain scripts, Vite since F1, TypeScript allowed under `src/` (still empty) | New backend code goes in `src/backend/` and `supabase/`; the car screen doesn't change |
 | Authentication | None | Built from scratch. Adults only (RULES 0) |
-| Supabase | None: no client, no project, no migrations | Everything here is new. **No project has been created** (that needs the owner's approval) |
+| Supabase | None: no client, no project, no migrations | Everything here is new. The owner has since created the development project `dnqjezjodmebenlpjryb`; all migrations are applied there |
 | Saved data | About 15 `localStorage` keys (`tr_*`, `groo_*`), no IndexedDB except the diagnostics probe. Content and the names pack are cached in Cache Storage | Guest progress is small. Moving `tr_*` into IndexedDB is step F3, kept separate |
 | Content | 194 trivia, 146 lines, 24 callsigns, 11 place facts, 10 treasures, 10 ask, 6 kindness, 5 games in `content/*.txt` and `*.json`, compiled and validated by `tools/build_content.py` into a versioned bundle | The bundle format (`schema: 1`, `items[]`) is what the game reads. Published database content uses **the same format**, so the game needs no new reader |
 | Vehicles | 8 rides in `rides.json` (sedan, hatch, suv, pickup, van, atv, jetski, plane), with side/top sprites and paint masks in `assets/cars/` | Seeded into the `vehicles` table; all free and owned by default, as today |
@@ -27,7 +27,7 @@ This plan covers the Supabase backend and GROO ADMIN brief of December 8, 2026. 
 | Child profiles and progress in the cloud | RULES 0: child data stays on the device until the owner decides **D2** | The schema supports cloud child profiles, but the database **refuses** any child profile while the setting `privacy.child_cloud_sync` is off (it is off). It can only be turned on by a migration, never from the dashboard, and then only with an active parental consent record. Adult profiles sync now |
 | Catalog in database tables, edited in the dashboard | **D7**: catalogs in content files | Revised as **D10** (below): the database becomes the authoring source for the dashboard; the game still never queries tables. Publishing writes one versioned manifest in today's bundle format |
 | AI generation with providers | **D6**: no AI at runtime; paid API needs approval | Provider interface plus a mock now; a real provider waits for the approval of a paid key |
-| Create Supabase, staging, production | Infrastructure needs approval | Migrations are tested on a local Postgres here; the owner creates the projects (steps in `DEPLOYMENT.md`) |
+| Create Supabase, staging, production | Infrastructure needs approval | Migrations are tested on a local Postgres first, then applied to the development project the owner created. Staging and production are the owner's to create (steps in `DEPLOYMENT.md`) |
 | Voice processing, location features | D4, no location history | Consent purposes exist in the schema; no audio or location table is created |
 
 ## 3. Phases

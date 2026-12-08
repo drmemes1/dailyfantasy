@@ -1,0 +1,83 @@
+# Database
+
+Groo's backend is one Supabase project per environment (Postgres, Auth, Storage). Its whole shape lives in `supabase/migrations/`, applied in filename order. Nothing is ever changed by hand in the dashboard: a change is a new migration, proved on the local test database first.
+
+The design and the reasons for it are in [ARCHITECTURE.md](ARCHITECTURE.md) section 5 and [BACKEND_PLAN.md](BACKEND_PLAN.md). This page is the map.
+
+## Environments
+
+| Environment | Supabase project | State |
+|---|---|---|
+| Development | `dnqjezjodmebenlpjryb` | All migrations applied, 194 questions seeded. No players |
+| Staging | not created | Owner's decision (see [DEPLOYMENT.md](DEPLOYMENT.md)) |
+| Production | not created | Owner's decision |
+
+The migration filenames carry the version each was recorded under on the development project, so `supabase db push` sees them as applied.
+
+## Migrations
+
+| File | What it adds |
+|---|---|
+| `…023456_foundation.sql` | `private` schema and helpers; versioned game configuration (`game_config_keys`, `game_config_versions`); admin roles, permissions and assignments; `admin_audit_logs`; `feature_flags` |
+| `…023657_identity.sql` | `user_profiles` (made by a trigger on sign-up), `families`, `family_memberships`, `player_profiles`, `player_preferences`, `consent_records`, `account_deletion_requests` |
+| `…023823_catalog.sql` | `asset_library`, categories, `expeditions`, `collectibles`, `vehicles`, `vehicle_accessories`, `questions`, `content_revisions`, and the review and publishing rules |
+| `…024003_economy.sql` | `currency_types`, `reward_definitions`, `player_wallets`, `wallet_transactions` (the ledger), `processed_operations`, ownership tables, and the economy functions |
+| `…024308_storage_publishing_privacy.sql` | Storage buckets and policies, `content_publications` (the published manifests), data export, the support summary |
+| `…024339_reference_data.sql` | Roles, permissions, configuration keys, flags, the currency, rewards, categories, expeditions, the 8 rides |
+| `…030328_foreign_key_indexes.sql` | An index for every foreign key |
+
+`supabase/seed.sql` holds the 194 published trivia questions. It is generated from `content/` by `npm run seed:export` and never edited by hand; `./test.sh` fails if it is out of date. Rows that already exist are left alone, so dashboard edits survive a re-run.
+
+## Rules every table follows
+
+- **Row Level Security is on for every table in `public`.** A test fails if one is added without it.
+- **Browsers never write money, ownership or progress directly.** Those tables have no insert or update policy; only the functions below write them.
+- **Every trusted function is `SECURITY DEFINER` with `search_path = ''`** and names every object with its schema. A test enforces this.
+- **History is append-only.** `admin_audit_logs`, `wallet_transactions`, `content_revisions`, `game_config_versions` and `content_publications` refuse updates and deletes, even from staff.
+- **Every foreign key has an index.** A test enforces this too.
+- **Published catalog rows are never deleted**, only archived.
+
+## The functions the app calls
+
+Browsers reach the database only through the Supabase API with the publishable key; every write below checks who is calling.
+
+| Function | Who | What |
+|---|---|---|
+| `current_content_manifest()` | anyone | The latest published content, in the game's bundle format |
+| `get_public_config()` | anyone | Configuration marked public |
+| `create_family(name)` | signed-in adult | A family with the caller as owner (at most 10) |
+| `record_consent`, `revoke_consent` | family manager | Consent records per purpose and notice version |
+| `discover_collectible(profile, collectible, key)` | family member | First discovery or duplicate, with its reward |
+| `claim_reward(profile, reward, ref, key)` | family member | Only rewards marked claimable |
+| `purchase_item(profile, type, id, key)` | family member | Vehicle or accessory for gems; never charges twice |
+| `import_guest_progress(profile, payload, key)` | family member | A guest's device progress, gems capped |
+| `export_my_data()` | signed-in adult | Everything held about the caller |
+| `request_account_deletion()`, `cancel_account_deletion()` | signed-in adult | Deletion request |
+| `my_admin_permissions()` | staff | The caller's permissions |
+| `admin_*` | staff with the permission and a second factor | See [ADMIN.md](ADMIN.md) |
+| `bootstrap_super_admin(email)` | service role only | The first super admin; refused once one exists |
+
+### Idempotency
+
+Every economy function takes a key (8 to 200 characters) made on the device when the action happens. The first call does the work and stores its result in `processed_operations`; a repeat with the same key returns the stored result and changes nothing. The same key used for a different operation is refused. Each call locks the profile's wallet row first, so two calls for one profile never interleave.
+
+### The economy
+
+- The balance is the sum of the profile's ledger entries. `player_wallets` caches it and `admin_reconcile_wallets()` checks the cache against the ledger.
+- Gameplay earnings are capped per profile per UTC day (`economy.daily_earn_cap`, 300). Rewards never depend on speed or distance (RULES 0).
+- Gems can't be bought with money. There is no real-money table, and adding one needs the owner's separate approval.
+
+## Running the tests
+
+```bash
+npm run test:db
+```
+
+This starts a throwaway Postgres in a temporary folder, applies `tests/db/supabase-shim.sql` (a small stand-in for Supabase's `auth` and `storage` schemas and its roles), every migration and the seed, then runs `tests/db/*.test.ts` as the real roles (`anon`, `authenticated` with chosen claims, `service_role`). It needs the PostgreSQL 16+ server binaries: on Ubuntu `sudo apt install postgresql`, on macOS `brew install postgresql@16`, or set `PG_BIN` to their folder. `./test.sh` runs it when Postgres is present; CI requires it.
+
+## Making a change
+
+1. Write a new migration file named `supabase/migrations/<UTC timestamp>_<what>.sql`. Never edit one that has been applied anywhere.
+2. Add or change tests in `tests/db/`, and run `npm run test:db`.
+3. Apply it to development (Supabase CLI `supabase db push`, or the SQL editor), then run Supabase's security and performance advisors.
+4. Staging, then production, only after the owner approves.

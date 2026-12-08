@@ -22,7 +22,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22', cache: npm }
       - run: npm ci
+      # The runner image ships the PostgreSQL server binaries; the database tests must run, not be skipped.
       - run: ./test.sh
+        env: { GROO_DB_TESTS: required }
 
   browser:
     name: Build, browser tests and simulated drives
