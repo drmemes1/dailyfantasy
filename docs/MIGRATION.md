@@ -46,7 +46,7 @@ The Tesla FPS reading and the in-car check happen at F0 (diagnostics) and again 
 7. Remove the localStorage mirror and `fromLocal` from `src/engine/saved` one release after F3.
 8. F4a: collection engine with the 30 draft cards (done: 29 published, the mountain peak card held in review).
 9. F4b: gems ledger, garage purchases (done; rides only, accessories later).
-10. Cache recordings between Vercel builds (or commit the generated audio to a separate store) so builds stay fast as content grows.
+10. Cache recordings between Vercel builds (or commit the generated audio to a separate store) so builds stay fast as content grows. *(In progress: the voice and recordings now live in `.cache/`, the folder Vercel restores between builds; the build prints how many clips it recorded. Whether Vercel restores it is being checked by build times.)*
 11. A Zod content schema that replaces `content/schema.json`, used by the game, the studio and the build (done: `src/content/schema.ts`; `content/schema.json` is generated from it).
 
 **Later (waiting on decisions or approvals):**

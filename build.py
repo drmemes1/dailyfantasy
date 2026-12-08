@@ -12,37 +12,42 @@ for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
         shutil.copytree(d, f"{S}/{d}", dirs_exist_ok=True)
 URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz"
-os.makedirs("_voice", exist_ok=True)
-tgz = os.environ.get("VOICE_TGZ", "_voice/v.tar.gz")
+# Juniper's voice and the recordings already made live in .cache/, which Vercel keeps between builds of a project
+# (and GitHub Actions caches), so a build downloads the voice once and only records lines whose words changed.
+VOICE, CACHE = ".cache/voice", ".cache/audio"
+os.makedirs(VOICE, exist_ok=True)
+tgz = os.environ.get("VOICE_TGZ", VOICE + "/v.tar.gz")
 if not os.path.exists(tgz):
     urllib.request.urlretrieve(URL, tgz)
 with tarfile.open(tgz) as t:
     for m in t.getmembers():
         if m.isfile() and os.path.basename(m.name).startswith("en-us-lessac-medium.onnx"):
             m.name = os.path.basename(m.name)
-            t.extract(m, "_voice")
+            t.extract(m, VOICE)
 from piper import PiperVoice
 try:
     from piper import SynthesisConfig
     cfg = SynthesisConfig(length_scale=1.12)
 except Exception:
     cfg = None
-voice = PiperVoice.load("_voice/en-us-lessac-medium.onnx")
+voice = PiperVoice.load(VOICE + "/en-us-lessac-medium.onnx")
 try:
     import lameenc
 except Exception as e:
     lameenc = None
     print("no mp3 encoder:", e)
 import base64, hashlib
-CACHE = "_audio_cache"   # recordings already made, by their words, so a rebuild only records what changed
 os.makedirs(CACHE, exist_ok=True)
+made = {"recorded": 0, "cached": 0}
 
 
 def record(text, rate=64):
     """Juniper saying the text, as mp3 bytes (or wav without the encoder)."""
     key = os.path.join(CACHE, hashlib.sha1(f"{text}|{rate}|1.12|{bool(lameenc)}".encode()).hexdigest())
     if os.path.exists(key):
+        made["cached"] += 1
         return open(key, "rb").read()
+    made["recorded"] += 1
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
         if cfg is not None:
@@ -73,3 +78,4 @@ os.makedirs(f"{S}/names", exist_ok=True)
 pack = {k: base64.b64encode(record(name + "!", 32)).decode() for k, name in D.get("names", {}).items()}
 json.dump({"schema": 1, "ext": ext, "names": pack}, open(f"{S}/names/pack.json", "w"), separators=(",", ":"))
 print("names pack:", len(pack), "names,", os.path.getsize(f"{S}/names/pack.json") // 1024, "KB")
+print(f"recordings: {made['recorded']} new, {made['cached']} from the cache in {CACHE}")
