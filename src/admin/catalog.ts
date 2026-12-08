@@ -1,6 +1,7 @@
 // The catalog pages (Questions, Garage, Collections, Expeditions, rewards): a list with filters and an editor.
 // Which fields each table has is described here as data; the rules about them (allowed values, review before
 // publishing, who may publish or change prices) are enforced by the database and shown when it refuses.
+import { DIFFICULTIES, fits } from './difficulty';
 import { can, STATUSES } from './api';
 import type { AdminApi, CatalogTable, Row, Status } from './api';
 import { attempt, empty, form, h, modal, pill, table as grid, toast, when } from './ui';
@@ -19,6 +20,9 @@ const review: Field[] = [
   { name: 'reviewed', label: 'Reviews', type: 'list', help: 'Like "ai 2026-12-08, human 2026-12-09"' },
 ];
 
+/** The game's level for a question's age bands: easy, medium or hard (Part A). */
+const levelOf = (ages?: string[] | null) => DIFFICULTIES.filter(d => fits(ages, d.id) && !(ages ?? ['all']).includes('all')).map(d => d.label).join(', ') || 'Any';
+
 export const SPECS: Record<CatalogTable, { title: string; singular: string; fields: (row: Row, opts: Record<string, string[]>) => Field[]; columns: Array<{ label: string; cell: (r: Row) => any; class?: string }>; blank: () => Row }> = {
   questions: {
     title: 'Questions', singular: 'question',
@@ -30,15 +34,15 @@ export const SPECS: Record<CatalogTable, { title: string; singular: string; fiel
       { name: 'answer', label: 'Answer', type: 'text' },
       { name: 'accepted_answers', label: 'Other accepted answers', type: 'list' },
       { name: 'explanation', label: 'What Groo says after', type: 'textarea', help: 'Praise first: there are no wrong answers in the car' },
-      { name: 'ages', label: 'Ages', type: 'list', help: AGES },
-      { name: 'difficulty', label: 'Difficulty (1 to 5)', type: 'number', min: 1, max: 5 },
+      { name: 'ages', label: 'Level', type: 'list', help: 'The game asks by level: 4-6 is easy, 7-10 is medium, grown-up is hard' },
+      { name: 'difficulty', label: 'Fine difficulty (1 to 5)', type: 'number', min: 1, max: 5 },
       { name: 'category_id', label: 'Category', type: 'select', options: ['', ...(o.question_categories ?? [])] },
       { name: 'place_kinds', label: 'Places it fits', type: 'list', help: 'bridge, lake, farm, town, forest… Empty means anywhere' },
       ...review, status(row),
     ],
     columns: [
       { label: 'Question', cell: r => h('div', {}, h('div', { class: 'strong' }, r.prompt), h('div', { class: 'muted' }, r.answer ?? '')) },
-      { label: 'Ages', cell: r => (r.ages ?? []).join(', ') },
+      { label: 'Level', cell: r => levelOf(r.ages) },
       { label: 'Category', cell: r => r.category_id ?? '—' },
       { label: 'Origin', cell: r => r.origin },
       { label: 'Status', cell: r => pill(r.status) },
