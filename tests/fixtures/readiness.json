@@ -1,0 +1,360 @@
+{
+ "about": "Question rows and whether the game build would play them. Run by tests/test_published.py (the build) and tests/unit/readiness.test.ts (the Studio), so their rules stay the same.",
+ "cases": [
+  {
+   "name": "good",
+   "row": {
+    "id": "t-good",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": true
+  },
+  {
+   "name": "no-explanation",
+   "row": {
+    "id": "t-no-explanation",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "long-question",
+   "row": {
+    "id": "t-long-question",
+    "kind": "trivia",
+    "prompt": "Why very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "long-answer",
+   "row": {
+    "id": "t-long-answer",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "link",
+   "row": {
+    "id": "t-link",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "See https://example.com for more",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "phone",
+   "row": {
+    "id": "t-phone",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Call 555 123 4567 to learn more",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "teen-ages",
+   "row": {
+    "id": "t-teen-ages",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "11-13"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "unknown-category",
+   "row": {
+    "id": "t-unknown-category",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "cooking",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "unknown-place",
+   "row": {
+    "id": "t-unknown-place",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [
+     "airport"
+    ],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "known-place",
+   "row": {
+    "id": "t-known-place",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [
+     "bridge"
+    ],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": true
+  },
+  {
+   "name": "ai-unreviewed",
+   "row": {
+    "id": "t-ai-unreviewed",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "ai",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "ai-reviewed",
+   "row": {
+    "id": "t-ai-reviewed",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "ai",
+    "reviewed": [
+     "ai 2026-12-08"
+    ],
+    "sources": []
+   },
+   "playable": true
+  },
+  {
+   "name": "community-ai-only",
+   "row": {
+    "id": "t-community-ai-only",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "community",
+    "reviewed": [
+     "ai 2026-12-08"
+    ],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "community-both",
+   "row": {
+    "id": "t-community-both",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "community",
+    "reviewed": [
+     "ai 2026-12-08",
+     "human 2026-12-09"
+    ],
+    "sources": []
+   },
+   "playable": true
+  },
+  {
+   "name": "bad-review",
+   "row": {
+    "id": "t-bad-review",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [
+     "ai yesterday"
+    ],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "riddle",
+   "row": {
+    "id": "t-riddle",
+    "kind": "riddle",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "no-answer",
+   "row": {
+    "id": "t-no-answer",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": null,
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": "animals",
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": false
+  },
+  {
+   "name": "no-category",
+   "row": {
+    "id": "t-no-category",
+    "kind": "trivia",
+    "prompt": "What sound does a cow make?",
+    "answer": "Moo",
+    "explanation": "Moo! Cows moo to say hello.",
+    "ages": [
+     "4-6"
+    ],
+    "category_id": null,
+    "place_kinds": [],
+    "origin": "team",
+    "reviewed": [],
+    "sources": []
+   },
+   "playable": true
+  }
+ ]
+}

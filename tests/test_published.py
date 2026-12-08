@@ -122,3 +122,17 @@ class Load(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SharedRules(unittest.TestCase):
+    """The build and the Studio's readiness page decide the same way (tests/fixtures/readiness.json)."""
+    def test_cases(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cases = json.load(open(os.path.join(root, 'tests', 'fixtures', 'readiness.json')))['cases']
+        for case in cases:
+            r = case['row']
+            q = {'id': r['id'], 'kind': r['kind'], 'ages': r['ages'], 'topic': r['category_id'], 'theme': None,
+                 'place': {'kind': r['place_kinds'][0]} if r['place_kinds'] else None, 'text': r['prompt'], 'answer': r['answer'],
+                 'accept': [], 'fact': r['explanation'], 'origin': r['origin'], 'reviewed': r['reviewed'], 'source': None, 'version': 1}
+            items, _, info = pb.merge([], {}, {'version': 'v', 'built': '2026-12-08T00:00:00Z', 'items': [q]}, bc, log=silent)
+            self.assertEqual(info['questions'] == 1, case['playable'], case['name'])

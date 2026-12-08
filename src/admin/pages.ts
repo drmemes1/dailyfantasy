@@ -4,6 +4,8 @@ import { can } from './api';
 import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
 import { simulatorPage } from './simulator';
+import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
+import { verdict } from './readiness';
 import type { Ctx } from './catalog';
 import { attempt, card, empty, h, modal, pill, stat, succeeded, table, toast, when } from './ui';
 
@@ -214,6 +216,32 @@ function changeList(entries: Preview['changes']['entries']) {
     : h('div', {}, shown, h('details', {}, h('summary', {}, `Show all ${entries.length}`), h('ul', { class: 'plain changes' }, ...entries.slice(12).map(li))));
 }
 
+// Everything not archived, by kind: how much is ready, and what the rest still needs.
+async function readinessCard(ctx: Ctx) {
+  const rctx = await readinessContext(ctx.api, KINDS);
+  const names = { questions: 'Questions', collectibles: 'Collectibles', vehicles: 'Rides', expeditions: 'Expeditions' } as const;
+  const sections = await Promise.all(KINDS.map(async kind => {
+    const rows = ((await attempt(() => ctx.api.list(kind, { limit: 5000 }))) ?? []).filter(r => r.status !== 'archived');
+    const checked = rows.map(r => ({ r, list: problems(kind, r, rctx) }));
+    const count = (v: string) => checked.filter(x => verdict(x.list) === v).length;
+    const todo = checked.filter(x => ['blocks', 'missing'].includes(verdict(x.list)));
+    return { kind, rows, checked, todo, ready: count('ready') + count('note'), missing: count('missing'), blocks: count('blocks') };
+  }));
+  return card('Readiness',
+    h('p', { class: 'muted' }, 'Everything not archived, checked with the same rules as the game build. Blocked: the build would leave it out or publishing would refuse it. Unfinished: artwork, narration or details still to add.'),
+    table([
+      { label: 'Kind', cell: s => names[s.kind] },
+      { label: 'Ready', cell: s => h('span', { class: 'ok' }, String(s.ready)) },
+      { label: 'Unfinished', cell: s => h('span', { class: s.missing ? 'thin' : 'ok' }, String(s.missing)) },
+      { label: 'Blocked', cell: s => h('span', { class: s.blocks ? 'gap' : 'ok' }, String(s.blocks)) },
+    ], sections),
+    ...sections.filter(s => s.todo.length).map(s => h('details', { class: 'todo' }, h('summary', {}, `${names[s.kind]}: ${s.todo.length} to finish`),
+      h('ul', { class: 'plain todo-list' }, ...s.todo.slice(0, 200).map(x => h('li', {}, readyPill(x.list), ' ', h('code', {}, x.r.id), ' ', h('span', { class: 'muted' }, x.r.name ?? x.r.prompt ?? ''), problemList(x.list.filter(p => p.level !== 'note'))))),
+      s.todo.length > 200 ? h('p', { class: 'muted' }, `and ${s.todo.length - 200} more`) : null)));
+}
+
+const historyCard = (el: HTMLElement) => { el.classList.add('pub-history'); return el; };
+
 async function publishing(ctx: Ctx) {
   const publish = can(ctx.perms, 'content.publish');
   const [pubs, preview, here] = await Promise.all([attempt(() => ctx.api.publications()), attempt(() => ctx.api.preview()), deployed()]);
@@ -233,6 +261,7 @@ async function publishing(ctx: Ctx) {
         ? h('p', {}, h('code', {}, live.version), ` published ${when(live.published_at)}: `, Object.entries(live.item_counts).map(([k, v]) => `${v} ${k}`).join(', '), '.')
         : empty('Nothing published yet. The game uses the content files.'))));
 
+  out.append(await readinessCard(ctx));
   if (preview) {
     const c = preview.changes;
     const nothing = c.added + c.removed + c.changed === 0;
@@ -249,7 +278,7 @@ async function publishing(ctx: Ctx) {
       } }, 'Publish now')) : h('p', { class: 'muted' }, 'You can see what would change; publishing needs the content.publish permission.')));
   }
 
-  out.append(card('History', pubs?.length ? table([
+  out.append(historyCard(card('History', pubs?.length ? table([
     { label: 'Version', cell: p => h('code', {}, p.version) }, { label: 'When', cell: p => when(p.published_at) },
     { label: 'Contents', cell: p => Object.entries(p.item_counts).map(([k, v]) => `${v} ${k}`).join(', ') },
     { label: 'Warnings', cell: p => String(p.warnings.length) }, { label: 'Note', cell: p => p.note },
@@ -259,7 +288,7 @@ async function publishing(ctx: Ctx) {
           if (!await attempt(() => ctx.api.republish(p.version, ''), `Back to ${p.version}`)) return false;
           void render();
         } }]) }, 'Go back to this') : p === live ? pill('live') : '' },
-  ], pubs) : empty('Nothing published yet.')));
+  ], pubs) : empty('Nothing published yet.'))));
   return out;
 }
 

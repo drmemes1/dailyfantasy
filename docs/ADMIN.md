@@ -42,6 +42,16 @@ With no Supabase variables set, `/admin` says it is not connected and offers `?d
 - **Routes** are files in `routes/`, listed in `routes/index.json`. `long.json` is made from `sample.json` by `python3 tools/make_routes.py`; run it after adding or changing a route (a test checks it). Choosing any place on a map needs a routing service, which is a new external service and needs the owner's approval.
 - **Not yet:** expedition choice, and riders and chattiness set from the Studio. Both need a small studio hook in the game, which waits until the game's saved-data step (F3) has landed, so the two sessions don't edit the same code.
 
+## Readiness
+
+Every question, card, vehicle and expedition gets a **Ready** column in its list and a Readiness box in its editor. Publishing shows the totals.
+
+- **Blocked:** the build would drop it or refuse it (no answer, nothing for Juniper to say afterwards, contact details, an unknown place or category, missing reviews).
+- **Unfinished:** it plays, but something is missing (no category, no source for the fact).
+- **Ready, with a note:** it plays, but its recording is missing or out of date, so Juniper falls back to the device voice.
+
+The rules are in `src/admin/readiness.ts`. `tests/fixtures/readiness.json` is checked against both these rules and the build's own merge (`tools/published.py`), so the Studio can't call something ready that the car would drop.
+
 ## The first super admin
 
 Run this once per environment:

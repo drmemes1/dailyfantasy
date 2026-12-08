@@ -5,6 +5,7 @@ import { can, STATUSES } from './api';
 import type { AdminApi, CatalogTable, Row, Status } from './api';
 import { attempt, empty, form, h, modal, pill, table as grid, toast, when } from './ui';
 import type { Field } from './ui';
+import { isKind, problemList, problems, readinessContext, readyPill } from './ready-ui';
 
 export interface Ctx { api: AdminApi; perms: string[] }
 
@@ -140,13 +141,16 @@ export async function catalogPage(ctx: Ctx, table: CatalogTable, intro: string):
   const list = h('div', {});
   const count = h('span', { class: 'muted' });
   const opts = await options(ctx.api, table);
+  const kind = isKind(table) ? table : null;
+  const rctx = kind ? await readinessContext(ctx.api, [kind]) : {};
+  const columns = kind ? [...spec.columns.slice(0, -1), { label: 'Ready', cell: (r: Row) => readyPill(problems(kind, r, rctx)) }, ...spec.columns.slice(-1)] : spec.columns;
 
   const refresh = async () => {
     const rows = await attempt(() => ctx.api.list(table, state)) ?? [];
     count.textContent = `${rows.length} shown`;
     list.replaceChildren(rows.length ? table_(rows) : empty(state.search || state.status ? 'Nothing matches.' : `No ${spec.singular}s yet.`));
   };
-  const table_ = (rows: Row[]) => grid(spec.columns, rows, r => edit(r, false));
+  const table_ = (rows: Row[]) => grid(columns, rows, r => edit(r, false));
 
   const edit = (row: Row, isNew: boolean) => {
     const f = form(spec.fields(row, opts), row, isNew);
@@ -155,7 +159,7 @@ export async function catalogPage(ctx: Ctx, table: CatalogTable, intro: string):
       h('h3', {}, 'History'),
       revs.length ? h('ol', {}, ...revs.slice(0, 8).map(r => h('li', {}, `Version ${r.version} · ${r.data.status} · ${when(r.changed_at)}`))) : empty('No saved changes yet.'),
     )).catch(() => hist.remove());
-    modal(isNew ? `New ${spec.singular}` : `${spec.singular[0].toUpperCase()}${spec.singular.slice(1)}: ${row.id}`, h('div', {}, f.el, hist),
+    modal(isNew ? `New ${spec.singular}` : `${spec.singular[0].toUpperCase()}${spec.singular.slice(1)}: ${row.id}`, h('div', {}, kind && !isNew ? h('div', { class: 'readiness' }, h('h3', {}, 'Readiness'), problemList(problems(kind, row, rctx))) : null, f.el, hist),
       editable ? [
         { label: 'Cancel' },
         { label: isNew ? 'Create' : 'Save', primary: true, run: async () => {

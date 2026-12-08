@@ -110,6 +110,15 @@
     .pill.s-draft { color: var(--accent-text); background: var(--accent-soft); }
     .pill.s-archived, .pill.s-cancelled { opacity: .7; }
     .pill.s-removed { color: var(--bad); background: var(--bad-soft); }
+    .pill.r-ready, .pill.r-note { color: var(--good); background: var(--good-soft); }
+    .pill.r-missing { color: var(--warn); background: var(--warn-soft); }
+    .pill.r-blocks { color: var(--bad); background: var(--bad-soft); }
+    ul.problems { list-style: none; margin: 4px 0 8px; padding: 0; font-size: 14px; } ul.problems li { margin: 3px 0; }
+    ul.problems .lvl { display: inline-block; min-width: 62px; font-size: 12px; font-weight: 800; }
+    ul.problems .p-blocks .lvl { color: var(--bad); } ul.problems .p-missing .lvl { color: var(--warn); } ul.problems .p-note .lvl { color: var(--info); }
+    .readiness { background: var(--panel-2); border-radius: var(--radius-s); padding: 2px 14px 6px; margin: 8px 0 4px; } .readiness h3 { margin-top: 10px; }
+    .ready-ok { color: var(--good); font-weight: 700; }
+    ul.todo-list { list-style: none; padding: 0; } ul.todo-list > li { padding: 8px 0; border-top: 1px solid var(--line); }
     .gap { color: var(--bad); font-weight: 800; } .thin { color: var(--warn); font-weight: 800; } .ok { color: var(--text); font-weight: 700; }
     p.warn { color: var(--warn); font-weight: 700; }
     .warnings h3 { color: var(--warn); }

@@ -138,6 +138,16 @@ module.exports = [
     await p.fill('input[type=search]', 'sleep while it flies');
     await p.waitForTimeout(200);
     c.ok((await p.textContent('tbody')).includes('published'), 'with an AI review it is published');
+    c.ok(/Blocked/.test(await p.textContent('tbody')), 'its Ready column says Blocked: Juniper has nothing to say after it');
+    await p.click('tbody tr');
+    const ready = await p.textContent('.modal .readiness');
+    c.ok(/nothing for Juniper to say/.test(ready) && /not recorded yet/.test(ready), 'the editor lists what is missing, including the recording');
+    await p.click('.modal footer button');
+    await p.fill('input[type=search]', 'cow make');
+    await p.waitForTimeout(200);
+    await p.click('tbody tr');
+    c.ok(/^Readiness\s*Missing\s*no category$/.test((await p.textContent('.modal .readiness')).trim()), 'a recorded question from the game is only missing its category: ' + (await p.textContent('.modal .readiness')));
+    await p.click('.modal footer button');
 
     // Configuration: range checked, note required, history kept, rollback works; locked keys can't change.
     await p.goto(U + 'admin?demo#/settings/config');
@@ -168,10 +178,12 @@ module.exports = [
     c.ok(/Would publish 195 questions/.test(pub), 'the preview counts what would be published');
     c.ok(/t-demo-1/.test(pub) && /nothing for Juniper to say/.test(pub), 'the preview warns about a question Juniper has nothing to say after');
     c.ok(/content files/.test(pub), 'it says this deployment carries the content files');
+    const qrow = await p.$$eval('.card tbody tr', rows => rows.map(r => [...r.cells].map(td => td.textContent.trim())).find(c => c[0] === 'Questions'));
+    c.ok(qrow && qrow[3] === '1' && Number(qrow[1]) + Number(qrow[2]) === 194, 'Publishing shows readiness: one question blocked, the rest ready or unfinished: ' + qrow);
     await p.fill('input[aria-label="What changed"]', 'first publish');
     await p.click('text=Publish now');
     await p.waitForSelector('text=Nothing has changed since the live version');
-    c.ok((await p.textContent('tbody')).includes('195 questions'), 'publishing counts the published questions');
+    c.ok((await p.textContent('.pub-history tbody')).includes('195 questions'), 'publishing counts the published questions');
     c.ok(/not in this deployment yet/.test(await p.textContent('main')), 'it says the new version needs a deploy to reach the car');
     await p.goto(U + 'admin?demo#/knowledge');
     await p.fill('input[type=search]', 'sleep while it flies');
@@ -184,11 +196,11 @@ module.exports = [
     await p.waitForSelector('text=Ready to publish');
     c.ok(/0 added, 0 changed, 1 removed/.test(await p.textContent('main')), 'the preview shows the archived question as removed');
     await p.click('text=Publish now');
-    await p.waitForFunction(() => document.querySelectorAll('tbody tr').length === 2);
+    await p.waitForFunction(() => document.querySelectorAll('.pub-history tbody tr').length === 2);
     await p.click('text=Go back to this');
     await p.click('.modal footer button.primary');
-    await p.waitForFunction(() => document.querySelectorAll('tbody tr').length === 3);
-    pub = await p.textContent('tbody');
+    await p.waitForFunction(() => document.querySelectorAll('.pub-history tbody tr').length === 3);
+    pub = await p.textContent('.pub-history tbody');
     c.ok(/back to demo-1/.test(pub) && /195 questions/.test(pub), 'going back publishes the earlier version again as a new one');
     c.ok(/1 removed/.test(await p.textContent('main')), 'after going back, the preview still shows the later edit waiting');
 
