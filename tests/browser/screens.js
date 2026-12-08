@@ -409,4 +409,21 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['collection studio: the game cards drawn as the game draws them, a live preview, no JSON', async (b, U, c) => {
+    const p = await open(b, U, 'admin?demo#/collections');
+    await p.waitForSelector('.cardgrid .cardx');
+    const n = await p.$$eval('.cardgrid .cardx.got', x => x.length);
+    c.ok(n >= 25, 'the card grid shows the game cards: ' + n);
+    await p.click('.cardgrid button >> nth=0');
+    await p.waitForSelector('.cardprev');
+    c.ok(await p.$$eval('.modal textarea, .modal input', xs => !xs.some(x => /^\s*[\[{]/.test(x.value))), 'nothing in the editor is JSON');
+    await p.fill('[name="name"]', 'Bright robin');
+    await p.fill('[name="hint"]', 'Lives in gardens');
+    await p.waitForTimeout(150);
+    const prev = await p.$$eval('.cardprev .cardx', xs => xs.map(x => x.textContent));
+    c.ok(prev[0].includes('Bright robin') && prev[1].includes('Lives in gardens'), 'the preview redraws as you type: ' + prev.join(' / '));
+    c.ok(await p.$eval('.cardprev .cardx:not(.got)', e => getComputedStyle(e).filter.includes('grayscale')), 'a card not found yet is grey, as in the game');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];

@@ -22,14 +22,19 @@ describe('questions', () => {
 
 describe('collectibles, rides and expeditions', () => {
   it('lists missing artwork, narration and facts, and blocks an unpublished category', () => {
-    const p = collectibleProblems({ id: 'fox', category_id: 'animals', fact: '', description: '', habitats: [], origin: 'team', reviewed: [] }, { publishedCategories: new Set() });
+    const p = collectibleProblems({ id: 'fox', category_id: 'animals', fact: '', hint: 'Drive to the woods', habitats: ['moon'], origin: 'team', reviewed: [] }, { publishedCategories: new Set() });
     const what = p.map(x => x.what);
-    expect(what).toEqual(expect.arrayContaining(['no artwork', 'no narration', 'no fact for Juniper to share', 'category animals is not published']));
+    expect(what).toEqual(expect.arrayContaining(['no icon', 'no fact for Juniper to share', 'no question for a repeat find', 'no answer',
+      'category animals is not published', 'a hint says where a card lives, never where to drive', 'place "moon" is unknown']));
+    expect(what.some(w => w.startsWith('the card book has no animals page'))).toBe(true);
     expect(verdict(p)).toBe('blocks');
   });
-  it('a finished collectible is ready', () => {
-    expect(verdict(collectibleProblems({ id: 'fox', category_id: 'animals', fact: 'Foxes use their tails as blankets.', description: 'A red fox.',
-      habitats: ['forest'], art_asset_id: 'a', audio_asset_id: 'b', origin: 'team', reviewed: [] }, { publishedCategories: new Set(['animals']) }))).toBe('ready');
+  it('a finished card is ready apart from notes', () => {
+    const fox = { id: 'c-fox', category_id: 'wildlife', icon: '🦊', fact: 'Foxes use their tails as blankets.', question: 'What does a fox use as a blanket?',
+      answer: 'Its tail', hint: 'Lives in woods and towns', habitats: ['forest'], origin: 'team', reviewed: [] };
+    expect(verdict(collectibleProblems(fox, { publishedCategories: new Set(['wildlife']) }))).toBe('note');
+    expect(verdict(collectibleProblems({ ...fox, art_asset_id: 'a' }, { publishedCategories: new Set(['wildlife']) }))).toBe('ready');
+    expect(collectibleProblems({ ...fox, unlock_conditions: { speed: 1 } }).map(p => p.what)).toContain('unlock "speed" is unknown');
   });
   it('rides need pictures; paint masks and prices are reported', () => {
     expect(verdict(vehicleProblems({ id: 'x', description: 'A ride' }))).toBe('blocks');

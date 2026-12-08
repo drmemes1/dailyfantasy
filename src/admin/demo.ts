@@ -55,6 +55,16 @@ export class DemoAdminApi implements AdminApi {
     (rides?.rides ?? []).forEach((r: any, i: number) => this.tables.vehicles.push({ id: r.id, name: r.name, category: String(r.kind ?? 'other').toLowerCase(),
       description: '', legacy_sprite: r.id, map_width: r.mapWidth ?? 84, price_gems: 0, default_owned: true, rarity: 'common', sort_order: i + 1,
       status: r.status === 'ready' ? 'published' : 'draft', content_version: 1, updated_at: stamp }));
+    // The game's cards (B4), as the seed puts them in the database.
+    for (const it of (bundle?.items ?? []).filter((i: any) => i.type === 'collectible')) {
+      const d = it.data ?? {};
+      this.tables.collectibles.push({ id: it.id, name: it.text, category_id: d.category, rarity: it.rarity ?? 'common', icon: d.icon ?? '', fact: it.fact ?? '',
+        question: d.question ?? '', answer: it.answer ?? '', hint: d.hint ?? '', habitats: d.places ?? [], often: d.often ?? [], unlock_conditions: d.unlock ?? {},
+        sound: d.sound ?? null, duplicate_reward: 5, origin: it.origin ?? 'team', reviewed: it.reviewed ?? [], status: it.status === 'published' ? 'published' : 'draft',
+        content_version: 1, updated_at: stamp });
+    }
+    for (const [i, c] of (SCHEMA.categories as string[]).entries())
+      this.tables.collectible_categories.push({ id: c, name: c[0].toUpperCase() + c.slice(1), sort_order: i, status: 'published', content_version: 1, updated_at: stamp });
     this.flagList = Object.entries(flags?.flags ?? {}).map(([key, enabled]) => ({ key, description: '', enabled: !!enabled }));
     // The same categories the database's reference data creates: the content schema's topics.
     for (const t of SCHEMA.topics as string[]) this.tables.question_categories.push({ id: t, name: t[0].toUpperCase() + t.slice(1), status: 'published', content_version: 1, updated_at: stamp });

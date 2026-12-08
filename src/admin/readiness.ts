@@ -65,16 +65,31 @@ export function questionProblems(q: Row, ctx: Context = {}): Problem[] {
   return out;
 }
 
+// A card is what the game's card book draws (content/collectibles.json, or the published cards): the build leaves out
+// a card without a fact, question, answer, hint or icon, in a category the book doesn't have, or with a hint that
+// says where to drive (tools/build_content.py check()). Drawn art and a description are for later.
+export const CARD_CATEGORIES = schema.categories as string[];
+export const CARD_PLACES = [...(schema.placeKinds as string[]), ...(schema.landmarkKinds as string[])];
+const UNLOCKS = new Set<string>(schema.unlocks as string[]);
 export function collectibleProblems(c: Row, ctx: Context = {}): Problem[] {
   const out: Problem[] = [];
-  if (!c.art_asset_id) out.push(missing('no artwork'));
-  if (!text(c.fact)) out.push(missing('no fact for Juniper to share'));
-  if (!text(c.description)) out.push(missing('no description'));
-  if (!c.audio_asset_id) out.push(missing('no narration'));
+  const need = [['icon', 'no icon'], ['fact', 'no fact for Juniper to share'], ['question', 'no question for a repeat find'],
+    ['answer', 'no answer'], ['hint', 'no hint for the grey card']] as const;
+  for (const [k, what] of need) if (!text(c[k])) out.push(blocks(what));
+  if (c.category_id && !CARD_CATEGORIES.includes(c.category_id)) out.push(blocks(`the card book has no ${c.category_id} page (it has ${CARD_CATEGORIES.join(', ')})`));
   if (ctx.publishedCategories && c.category_id && !ctx.publishedCategories.has(c.category_id)) out.push(blocks(`category ${c.category_id} is not published`));
-  for (const [k, v] of [['fact', text(c.fact)], ['description', text(c.description)]] as const) if (v && CONTACT.test(v)) out.push(blocks(`${k} contains contact details`));
+  if (/\b(drive|go) to\b/i.test(text(c.hint))) out.push(blocks('a hint says where a card lives, never where to drive'));
+  if (text(c.answer).length > LIMITS.answer) out.push(blocks(`the answer is longer than ${LIMITS.answer} characters`));
+  for (const p of [...(c.habitats ?? []), ...(c.often ?? [])]) if (!CARD_PLACES.includes(p)) out.push(blocks(`place "${p}" is unknown`));
+  for (const k of Object.keys(c.unlock_conditions ?? {})) if (!UNLOCKS.has(k)) out.push(blocks(`unlock "${k}" is unknown`));
+  for (const k of ['name', 'fact', 'question', 'answer', 'hint', 'description'] as const) {
+    const v = text(c[k]);
+    if (v && CONTACT.test(v)) out.push(blocks(`${k} contains contact details`));
+  }
   out.push(...reviews(c));
-  if (!(c.habitats ?? []).length) out.push(note('no habitats: it can turn up anywhere'));
+  if (c.rarity === 'rare' && !Object.keys(c.unlock_conditions ?? {}).length) out.push(note('rare with no unlock: it turns up like a common card'));
+  if (!c.art_asset_id) out.push(note('shows its icon until drawn art is added'));
+  if (!(c.habitats ?? []).length && !Object.keys(c.unlock_conditions ?? {}).length) out.push(note('no places: it can turn up anywhere'));
   return out;
 }
 

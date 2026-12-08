@@ -158,6 +158,20 @@
     .form label small { font-size: 12px; font-weight: 500; opacity: .85; }
     .form label.check { flex-direction: row; gap: 8px; align-items: center; }
     .form input:not([type=checkbox]), .form select { width: 100%; }
+    .form .label { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 10px; display: flex; flex-direction: column; }
+    .form .label small { font-size: 12px; font-weight: 500; opacity: .85; }
+    .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .form .checks .chk { flex-direction: row; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 500; color: var(--text); }
+    /* The game's card (index.html .cardx rules, with --mute as the Studio's --muted). Keep them the same: tests/unit/collection-studio.test.ts */
+    .cardx{border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:.55;filter:grayscale(1)}
+    .cardx.got{opacity:1;filter:none}.cardx .ic{font-size:40px;line-height:1.1}.cardx b{font-size:16px}.cardx small{font-size:13px;color:var(--muted)}
+    .modal .preview { position: sticky; top: 0; z-index: 1; background: var(--panel); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .cardprev { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 4px; text-align: center; }
+    .cardprev > div { display: flex; flex-direction: column; gap: 6px; }
+    .cardgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .cardgrid button { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 6px; align-items: center; background: var(--panel); border-radius: 20px; padding: 6px; }
+    .cardgrid button:hover, .cardgrid button:focus-visible { box-shadow: var(--shadow); outline: 2px solid var(--line); }
+    td.icon { font-size: 28px; width: 48px; }
     .history ol { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
 
     .toast { position: fixed; right: 20px; bottom: 20px; background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 16px; z-index: 20; max-width: 460px; font-weight: 700; box-shadow: 0 10px 30px rgba(31, 36, 64, .25); }
