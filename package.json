@@ -3,8 +3,9 @@
   "private": true,
   "description": "Groo: a voice-led family car game for the Tesla browser, phones and tablets",
   "scripts": {
-    "dev": "vite",
-    "build:web": "vite build",
+    "dev": "npm run build:engine && vite",
+    "build:engine": "vite build --config vite.engine.config.mjs",
+    "build:web": "npm run build:engine && vite build",
     "test": "vitest run",
     "test:browser": "node tests/browser/run.js",
     "typecheck": "tsc --noEmit",

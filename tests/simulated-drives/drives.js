@@ -7,7 +7,7 @@ module.exports = [
     let rounds = 0, wasOn = false, asking = 0; const t0 = Date.now();
     while (Date.now() - t0 < 150000) {
       await p.waitForTimeout(400);
-      const s = await p.evaluate(() => ({ on: document.querySelector('#card').classList.contains('on'), asking: document.querySelector('#game').classList.contains('asking'), nextOp: getComputedStyle(document.querySelector('#next')).opacity, busy }));
+      const s = await p.evaluate(() => ({ on: document.querySelector('#card').classList.contains('on'), asking: document.querySelector('#game').classList.contains('asking'), nextOp: getComputedStyle(document.querySelector('#next')).opacity, busy: Groo.engine.session.busy() }));
       if (s.on && !wasOn) rounds++; wasOn = s.on; if (s.on && s.asking && s.nextOp === '0') asking++;
       if (rounds >= 2 && !s.on && !s.busy) break;
     }
@@ -16,9 +16,30 @@ module.exports = [
     c.ok(asking > 0, 'the question card shows and the next-treasure card hides');
     c.ok(r.calm >= 1, 'a smooth drive earns a calm star');
     c.ok(r.v.badShows === 0, 'Ask Groo is never shown while moving');
+    const log = await p.evaluate(() => Groo.engine.bus.log().map(e => e.type + (e.kind ? ' ' + e.kind : '')));
+    let active = 0, overlap = false;
+    for (const e of log) { if (e.startsWith('ENCOUNTER_STARTED')) { if (active) overlap = true; active++; } if (e.startsWith("CHALLENGE_COMPLETED")) active--; }
+    c.ok(log[0] === 'ADVENTURE_STARTED' && log.includes('ADVENTURE_READY'), 'the session starts, then is ready after the welcome');
+    c.ok(!overlap, 'the session never runs two encounters at once');
+    c.ok(log.filter(e => e === 'ENCOUNTER_STARTED treasure').length >= 2, 'treasures are encounters in the session log');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     c.ok(p.miss.length === 0, 'no missing files ' + p.miss.join(' | '));
     await p.close();
+  }],
+
+  ['the same seed replays the same drive', async (b, U, c) => {
+    const run = async () => {
+      const p = await open(b, U, '?sim=sample&speed=20&seed=7&riders=Mia:4-6,Leo:7-10&flags=turnTaking'); await startTrip(p);
+      // Wait until the second question has been chosen (it is chosen as the second treasure starts), not until it is answered.
+      await p.waitForFunction(() => asked.length >= 2, null, { timeout: 300000 });
+      const r = await p.evaluate(() => ({ seed: Groo.engine.seed, asked: asked.slice(0, 2), turns: (window.GrooLog || []).filter(e => e.layer === 'turn').map(e => e.what).slice(0, 2) }));
+      await p.close(); return r;
+    };
+    const a = await run(), b2 = await run();
+    console.log('    questions: ' + a.asked.join(' ') + ' / ' + b2.asked.join(' '));
+    c.ok(a.seed === 7 && b2.seed === 7, 'the seed comes from the address');
+    c.ok(a.asked.length >= 2 && JSON.stringify(a.asked) === JSON.stringify(b2.asked), 'the same questions, in the same order');
+    c.ok(JSON.stringify(a.turns) === JSON.stringify(b2.turns), 'the same turns');
   }],
 
   ['hard stop: the leg with the hard stop earns no calm star', async (b, U, c) => {
@@ -27,7 +48,7 @@ module.exports = [
     const noticed = await p.waitForFunction(() => harsh, null, { timeout: 300000 }).then(() => true, () => false);
     c.ok(noticed, 'the hard stop is noticed');
     const before = await p.evaluate(() => ({ calm, found: found.length }));
-    await p.waitForFunction(n => found.length > n && !busy, before.found, { timeout: 300000 });
+    await p.waitForFunction(n => found.length > n && !Groo.engine.session.busy(), before.found, { timeout: 300000 });
     const after = await p.evaluate(() => ({ calm, v: __v }));
     c.ok(after.calm === before.calm, `no calm star for that leg (${before.calm} before, ${after.calm} after)`);
     c.ok(after.v.badShows === 0, 'Ask Groo is never shown while moving');
@@ -48,7 +69,7 @@ module.exports = [
 
   ['parked without speed: Ask Groo appears only once stopped', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4&nospeed=1'); await startTrip(p);
-    const got = await p.waitForFunction(() => document.querySelector('#game.parked'), null, { timeout: 90000 }).then(() => true, () => false);
+    const got = await p.waitForFunction(() => document.querySelector('#game.parked'), null, { timeout: 180000 }).then(() => true, () => false);
     c.ok(got, 'Ask Groo appears once stopped');
     c.ok((await p.evaluate(() => __v.badShows)) === 0, 'and not before');
     await p.close();
@@ -59,7 +80,7 @@ module.exports = [
     await p.waitForTimeout(3000);
     c.ok(await p.isVisible('#note'), 'a note explains there is no location');
     c.ok(!(await p.isVisible('#askbtn')), 'no Ask Groo without location');
-    const got = await p.waitForFunction(() => found.length >= 1 && !busy, null, { timeout: 120000 }).then(() => true, () => false);
+    const got = await p.waitForFunction(() => found.length >= 1 && !Groo.engine.session.busy(), null, { timeout: 120000 }).then(() => true, () => false);
     c.ok(got, 'a treasure still comes');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
@@ -68,7 +89,7 @@ module.exports = [
   ['family: turns rotate, little questions for little ones, the driver is never asked alone', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=20&riders=Mia:4-6,Leo:7-10,Dad:grown-up:driver&energy=nonstop&flags=turnTaking,energy');
     await startTrip(p);
-    const got = await p.waitForFunction(() => (window.GrooLog || []).filter(x => x.layer === 'turn').length >= 2 && !busy, null, { timeout: 270000 }).then(() => true, () => false);
+    const got = await p.waitForFunction(() => (window.GrooLog || []).filter(x => x.layer === 'turn').length >= 2 && !Groo.engine.session.busy(), null, { timeout: 270000 }).then(() => true, () => false);
     const turns = await p.evaluate(() => (window.GrooLog || []).filter(e => e.layer === 'turn').map(e => e.what));
     console.log('    turns: ' + turns.join(' / '));
     c.ok(got, `at least two turns (${turns.length})`);

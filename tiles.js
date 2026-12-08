@@ -142,7 +142,7 @@ const Tiles = (() => {
       }
     }
     const polys = (layer, test, out) => { for (const f of ((L[layer] || {}).features || [])) if (f.type === 3 && test(f.props)) { const rings = f.geo().map(r => toWorld(t, r)); out.push({ rings, box: bbox(rings), cls: f.props.class }); } };
-    polys('water', () => true, P.water);
+    polys('water', p => p.class !== 'swimming_pool' && !p.intermittent, P.water);   // a pool or a pond that is dry half the year is not a lake
     polys('park', () => true, P.parks);
     polys('landcover', p => p.class === 'wood' || p.class === 'forest', P.woods);
     polys('landcover', p => p.class === 'farmland', P.farms);
@@ -232,7 +232,7 @@ const Tiles = (() => {
   // What kind of place a point on the road is: bridge, river, lake, forest, park, farm, town, or null for plain road.
   function kindAt(tiles, x, y, m, br) {
     if (br) return 'bridge';
-    const water = tiles.map(P => P.water.find(o => nearPoly(o, x, y, 60 / m))).find(Boolean);
+    const water = tiles.map(P => P.water.find(o => o.cls !== 'ocean' && nearPoly(o, x, y, 60 / m))).find(Boolean);
     if (water) return water.cls === 'river' ? 'river' : 'lake';
     if (tiles.some(P => P.waterways.some(w => nearLine(w, x, y, 40 / m)))) return 'river';
     if (tiles.some(P => P.woods.some(o => nearPoly(o, x, y, 30 / m)))) return 'forest';
@@ -248,7 +248,8 @@ const Tiles = (() => {
     return (await Promise.allSettled(keys.map(([x, y]) => get(x, y)))).filter(r => r.status === 'fulfilled').map(r => prepared(r.value));
   }
   // The most interesting kind of place close to a point, with its real name when the map has one, and the nearest town.
-  // { kind: 'bridge' | 'river' | 'lake' | 'forest' | 'park' | 'farm' | 'town' | null, name, town }
+  // { kind: 'bridge' | 'coast' | 'lake' | 'river' | 'forest' | 'park' | 'farm' | 'town' | null, name, town }
+  // Mountains are not detected: OpenFreeMap's zoom-14 tiles carry no mountain peaks.
   async function describe(lat, lon) {
     const [gx, gy] = toG(lat, lon), m = metresPerG(lat), tiles = await tilesAround(lat, lon);
     const dist = (x, y) => Math.hypot(x - gx, y - gy) * m;
@@ -256,7 +257,9 @@ const Tiles = (() => {
     let town = null, td = 6000; for (const P of tiles) for (const [x, y, n] of P.towns) if (n && dist(x, y) < td) { td = dist(x, y); town = n; }
     const out = (kind, name) => ({ kind, name: name || null, town });
     if (tiles.some(P => P.lines.some(l => l.bridge && nearLine(l.pts, gx, gy, 25 / m)))) return out('bridge', nearestPoi('bridge', 1500));
-    const water = tiles.map(P => P.water.find(o => nearPoly(o, gx, gy, 300 / m))).find(Boolean);
+    const sea = tiles.map(P => P.water.find(o => o.cls === 'ocean' && nearPoly(o, gx, gy, 400 / m))).find(Boolean);
+    if (sea) return out('coast', null);
+    const water = tiles.map(P => P.water.find(o => o.cls !== 'ocean' && nearPoly(o, gx, gy, 300 / m))).find(Boolean);
     const river = tiles.map(P => P.waterways.find(w => nearLine(w, gx, gy, 250 / m))).find(Boolean);
     if (water && water.cls !== 'river') return out('lake', nearestPoi('lake', 2000));
     if (water || river) return out('river', river && river.name);

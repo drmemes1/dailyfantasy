@@ -236,6 +236,9 @@ say: We are near farm land! Farmers grow food here, like corn and wheat, and som
 id: near_town
 say: We are in a town! Towns have homes, shops and schools, and lots of people live and work here.
 
+id: near_coast
+say: We are near the sea! The sea is salty, and its waves bring in shells, seaweed and smooth pebbles.
+
 id: near_none
 say: Hmm, I can't see much on my map right here. Let's look out the window together! What can you see?
 

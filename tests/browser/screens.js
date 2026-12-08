@@ -4,15 +4,15 @@ const { open, startTrip } = require('./lib');
 module.exports = [
   ['Ask Groo while parked', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
-    await p.waitForFunction(() => document.querySelector('#game.parked') && !busy, null, { timeout: 120000 });
+    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
     await p.click('#askbtn');
     c.ok(await p.isVisible('#ask'), 'the panel opens');
     const texts = {};
     for (const id of ['sky', 'bridge', 'water', 'far', 'joke']) { await p.click(`#askgrid button[data-id="${id}"]`); await p.waitForTimeout(600); texts[id] = await p.textContent('#askans'); }
     c.ok(Object.values(texts).every(t => t.length > 20), 'each button shows an answer');
     await p.evaluate(() => { nextAt = 0; lastT = 0; }); await p.waitForTimeout(2500);
-    c.ok(!(await p.evaluate(() => round)), 'no treasure starts while Ask Groo is open');
-    await p.evaluate(() => { const s = pos; for (let i = 1; i <= 3; i++) fix({ coords: { latitude: s.la + i * 0.0001, longitude: s.lo, accuracy: 8, speed: 10, heading: 0 } }); });
+    c.ok(!(await p.evaluate(() => Groo.engine.session.round())), 'no treasure starts while Ask Groo is open');
+    await p.evaluate(() => { const s = pos, w = Groo.engine.world; for (let i = 1; i <= 3; i++) w.push({ lat: s.la + i * 0.0001, lon: s.lo, accuracy: 8, speed: 10, heading: 0, at: Groo.engine.clock.now() }); });
     await p.waitForTimeout(300);
     c.ok(!(await p.isVisible('#ask')) && !(await p.isVisible('#askbtn')), 'moving off closes Ask Groo and hides the button');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
@@ -30,7 +30,7 @@ module.exports = [
   ['phone layouts: nothing overlaps, buttons are big enough', async (b, U, c) => {
     for (const [name, width, height] of [['phone', 390, 844], ['phone sideways', 844, 390]]) {
       const p = await open(b, U, '?sim=park&speed=4', { viewport: { width, height } }); await startTrip(p);
-      await p.waitForFunction(() => document.querySelector('#game.parked') && !busy, null, { timeout: 120000 });
+      await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
       await p.waitForTimeout(600);
       const o = await p.evaluate(() => {
         const r = id => document.querySelector(id).getBoundingClientRect();

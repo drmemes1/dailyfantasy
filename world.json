@@ -60,6 +60,7 @@
     "park": {"name": "Fairy Meadow", "say": "Treasure in the Fairy Meadow! Listen carefully."},
     "forest": {"name": "Whispering Woods", "say": "I found a treasure in the Whispering Woods! Here is your question."},
     "town": {"name": "Cottage Village", "say": "Treasure in Cottage Village! Listen carefully."},
-    "farm": {"name": "Clover Fields", "say": "A treasure is hiding in Clover Fields, by the farm! Here is your question."}
+    "farm": {"name": "Clover Fields", "say": "A treasure is hiding in Clover Fields, by the farm! Here is your question."},
+    "coast": {"name": "Seashell Shore", "say": "A treasure is washing up on Seashell Shore, by the sea! Here is your question."}
   }
 }
