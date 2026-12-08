@@ -159,6 +159,20 @@ interface EncounterKindModule {               // one module per kind; adding a k
 interface EncounterEngine { register(m: EncounterKindModule): void; next(ctx: EncounterContext, rng: Rng): Candidate | null }
 ```
 
+**Built in F2c** (`src/engine/encounters`), the first version of this contract:
+
+```ts
+interface EncounterModule<C> {
+  kind: EncounterKind; priority: number;      // lower goes first: passing things (spy 10, discovery 20), then treasure 30, family game 40, little line 50
+  check(now): C | falsy;                      // ready? must not change anything
+  take?(c: C): void;                          // picked: take it out of its queue
+  run(c: C, encounter: { id, kind }): Promise<Outcome | void>;   // never starts or ends the encounter, never awards rewards
+}
+interface EncounterEngine { register(m): void; step(now): EncounterKind | null; trigger(kind, c): Promise<boolean> }
+```
+
+`step` runs once a second and starts at most one encounter, only when the session is free. `trigger` runs one on demand (a family game button, a place fact asked for, the quiet-time notice) and waits only for nothing else to be talking. The modules for treasure, I spy, discoveries and place facts are in `index.html`; family games, little lines and the quiet-time notice are in `together.js`. They still use the page's helpers (clip, card, listen); the richer context above (place, audience, owned collectibles) arrives as those helpers move into engines.
+
 - **Choosing:** it weights candidates by place fit, expedition, rarity and what hasn't been seen lately. It enforces the three layers and the quiet periods (today's `Pace`), and it needs no AI call.
 - **Results:** `EncounterResult` lists the rewards the session should grant. Only the session engine emits reward events.
 

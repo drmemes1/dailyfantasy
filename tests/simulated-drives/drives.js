@@ -86,6 +86,19 @@ module.exports = [
     await p.close();
   }],
 
+  ['family games and little lines run as encounters', async (b, U, c) => {
+    const p = await open(b, U, '?sim=sample&speed=20&energy=nonstop&riders=Mia:4-6,Leo:7-10&flags=familyGames,energy,turnTaking');
+    await startTrip(p);
+    const kinds = () => p.evaluate(() => Groo.engine.bus.log().filter(e => e.type === 'CHALLENGE_COMPLETED').map(e => e.kind));
+    const got = await p.waitForFunction(() => { const d = k => Groo.engine.bus.log().some(e => e.type === 'CHALLENGE_COMPLETED' && e.kind === k); return d('family_game') && d('ambient'); }, null, { timeout: 360000 }).then(() => true, () => false);
+    const k = await kinds();
+    console.log('    finished: ' + k.join(', '));
+    c.ok(k.includes('family_game'), 'a family game started and finished');
+    c.ok(k.includes('ambient'), 'a little line was said');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+
   ['family: turns rotate, little questions for little ones, the driver is never asked alone', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=20&riders=Mia:4-6,Leo:7-10,Dad:grown-up:driver&energy=nonstop&flags=turnTaking,energy');
     await startTrip(p);

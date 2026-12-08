@@ -29,6 +29,7 @@ Merging to main; making the repository public; launching publicly; anything that
 - Keep the app deployable after every commit. Unfinished features go behind a flag in `flags.json`.
 - Game rules live in engines and content, never in screens. Engines talk through the event bus.
 - Content is data: never hardcode a question, collectible or vehicle in code.
+- A new kind of encounter is one module registered with the encounter engine (`E.encounters.register`). Never start one from the game loop or set the session yourself.
 - Randomness goes through the seeded generator (from step F2a), so a drive can be replayed.
 - Every reward has a reward key, so it can never be counted twice.
 
