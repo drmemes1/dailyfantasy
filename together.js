@@ -3,14 +3,16 @@
 //
 // Everything here stays on this device. Riders' names and moment cards live in this browser's storage. No voice is recorded:
 // the microphone only tells Juniper that somebody has spoken. Each part is switched on by a flag in flags.json.
-// It uses the game's own helpers from index.html (clip, listen, say, card, reward, chime, busy and friends).
+// It uses the game's own helpers from index.html (clip, listen, say, card, reward, chime and friends)
+// and the engines: S (the session, which decides what may talk) and E (game time and seeded randomness).
 const Together = (() => {
   const EMOJI = { fox: '🦊', bear: '🐻', owl: '🦉', turtle: '🐢', rabbit: '🐰', dolphin: '🐬', lion: '🦁', panda: '🐼', frog: '🐸', unicorn: '🦄', octopus: '🐙', dino: '🦕' };
   const BAND_NAMES = { '4-6': '4 to 6', '7-10': '7 to 10', 'grown-up': 'Grown-up' };
   const MOMENTS = 'groo_moments', USED = 'groo_used';
   let turns = null, pace = null, pack = null, log = [], t0 = 0, gameTurn = 0, logOn = false;
   const on = f => Flags.on(f);
-  const pickOne = a => a[Math.floor(Math.random() * a.length)];
+  const RL = E.rng.fork('family');
+  const pickOne = a => RL.pick(a);
   const store = () => { try { return localStorage; } catch (e) { return null; } };
   const used = (() => { try { return new Set(JSON.parse(store().getItem(USED) || '[]')); } catch (e) { return new Set(); } })();
   const markUsed = id => { used.add(id); try { store().setItem(USED, JSON.stringify([...used].slice(-300))); } catch (e) {} };
@@ -70,8 +72,8 @@ const Together = (() => {
     if (SIM && P.get('energy')) Family.setEnergy(P.get('energy'));
     if (P.get('log') === '1') logOn = true;
     turns = on('turnTaking') ? makeTurns(Family) : null;
-    if (on('energy') || on('familyGames')) pace = Pace.make({ energy: on('energy') ? Family.energy() : 'lively', now: T() });
-    note('start', `energy ${pace ? pace.energy() : 'off'} · ${Family.riders().map(r => r.name + (r.driver ? ' (driver)' : '')).join(', ') || 'no riders'}`);
+    if (on('energy') || on('familyGames')) pace = Pace.make({ energy: on('energy') ? Family.energy() : 'lively', now: T(), rand: E.rng.fork('pace').next });
+    note('start', `seed ${E.seed} · energy ${pace ? pace.energy() : 'off'} · ${Family.riders().map(r => r.name + (r.driver ? ' (driver)' : '')).join(', ') || 'no riders'}`);
     buildFamilyPanel();
     return loadPack();
   }
@@ -101,7 +103,7 @@ const Together = (() => {
   async function announce(t) {
     say(t.label);
     note('turn', t.label + ' · ' + { e: 'little', b: 'big', g: 'grown-up' }[t.tier] + ' question');
-    if (t.kind === 'one') { await sayName(t.who[0]); await clip(spoken(t.who[0]) ? 'to_you' + (1 + Math.floor(Math.random() * 3)) : 'to_you2'); }
+    if (t.kind === 'one') { await sayName(t.who[0]); await clip(spoken(t.who[0]) ? 'to_you' + (1 + RL.int(3)) : 'to_you2'); }
     else await clip('to_' + t.kind);
   }
 
@@ -119,7 +121,7 @@ const Together = (() => {
   }
   const spotted = () => { if (pace) pace.fired('ambient', T()); };   // an I spy moment counts as Juniper's little line
   function tick(now) {
-    if (!pace || busy || askOpen || exploring || poiOpen || round) return false;
+    if (!pace || !S.free()) return false;
     if (on('familyGames') && pace.game(now)) { play(); return true; }
     if (on('energy') && pace.ambient(now)) { ambient(); return true; }
     return false;
@@ -130,17 +132,19 @@ const Together = (() => {
     let pool = all.filter(i => !used.has(i.id));
     if (!pool.length) { all.forEach(i => used.delete(i.id)); pool = all; }
     const it = pickOne(pool);
-    busy = true; pace.fired('ambient', T()); markUsed(it.id); note('ambient', it.id);
+    const enc = S.startEncounter('ambient'); if (!enc) return;
+    pace.fired('ambient', T()); markUsed(it.id); note('ambient', it.id);
     say(it.text.length > 60 ? 'Juniper says…' : it.text);
     await clip(it.voice.say);
-    say('Watching for treasure'); busy = false;
+    say('Watching for treasure'); S.endEncounter(enc);
   }
   function setQuiet(v, speak = true) {
-    if (!pace) pace = Pace.make({ energy: Family.energy(), now: T() });
+    if (!pace) pace = Pace.make({ energy: Family.energy(), now: T(), rand: E.rng.fork('pace').next });
     if (pace.quiet() === !!v) return;
     pace.setQuiet(v); note('quiet', v ? 'on' : 'off');
     const b = $('#famquiet'); if (b) { b.setAttribute('aria-pressed', !!v); b.querySelector('span').textContent = v ? 'Quiet time is on' : 'Quiet time'; }
-    if (speak && !busy) { busy = true; say(v ? 'Quiet time' : 'Watching for treasure'); clip(v ? 'quiet_on' : 'quiet_off').then(() => { busy = false; }); }
+    const enc = speak && S.startEncounter('notice');
+    if (enc) { say(v ? 'Quiet time' : 'Watching for treasure'); clip(v ? 'quiet_on' : 'quiet_off').then(() => S.endEncounter(enc)); }
   }
 
   // ---------------------------------------------------------------- family games
@@ -160,16 +164,17 @@ const Together = (() => {
     if (line) await clip(line);
     show(g, q, micAn && !micSilent ? 'Listening…' : 'Say it out loud!');
     const heard = await listen(g.data.listen);
-    if (heard) { show(g, q, 'Lovely!'); await clip('praise' + (1 + Math.floor(Math.random() * 6))); }
+    if (heard) { show(g, q, 'Lovely!'); await clip('praise' + (1 + RL.int(6))); }
     note('game turn', (r ? r.name : 'someone') + (heard ? ' spoke' : ' (quiet)'));
     return heard;
   }
   async function play(kind) {
     const all = games();
-    if (busy || !all.length) return false;
+    if (S.busy() || !all.length) return false;
     const g = kind ? all.find(x => x.data.kind === kind || x.id === kind) : all[gameTurn++ % all.length];
     if (!g) return false;
-    busy = true; if (pace) pace.fired('game', T());
+    const enc = S.startEncounter('family_game'); if (!enc) return false;
+    if (pace) pace.fired('game', T());
     note('game', g.data.kind);
     $('#card').classList.add('on'); $('#game').classList.add('asking');
     show(g, g.text, ''); say('Family game');
@@ -213,7 +218,7 @@ const Together = (() => {
     await wait(1500);
     $('#card').classList.remove('on'); $('#game').classList.remove('asking'); say('Watching for treasure');
     if (pace) pace.fired('game', T());
-    busy = false; return true;
+    S.endEncounter(enc); return true;
   }
 
   // ---------------------------------------------------------------- family moment cards: date, question and who played. Never what was said.

@@ -385,17 +385,21 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 <script src="map.js"></script>
 <script src="cars.js"></script>
 <script src="garage.js"></script>
+<script src="engine.js"></script>
 <script>
-const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>Math.random()<.5;
+const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>R.lines.chance(.5);
 const SPACING=.6,FIRST=.25,MPS=30/3600;
 // Simulated drive for desk testing: ?sim=sample replays routes/sample.json, ?sim=park stops after a short drive, ?sim=none tests the no-location fallback, &speed=10 runs ten times faster.
-const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,Math.min(60,+P.get('speed')||1)),T0=Date.now();
+const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,Math.min(60,+P.get('speed')||1));
+// The engines (src/engine, built into engine.js): game time, seeded randomness (?seed= replays a drive), and the session,
+// which decides what may talk: one thing at a time, and nothing new while a parked-only panel is open.
+const E=GrooEngine.start(P),S=E.session,R={lines:E.rng.fork('lines'),questions:E.rng.fork('questions')};
 const NOSPEED=P.get('nospeed')==='1';   // &nospeed=1: the location gives no speed or heading, like some car browsers
-const T=()=>SIM?T0+(Date.now()-T0)*SPEED:Date.now();
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,busy=true,micAn,micBuf,lastT=0,lastTick=0,flip=0;
-let exploring=false,PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,poiOpen=null,here={kind:null,name:null,town:null},hereTry=0;
+const T=E.clock.now;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,micAn,micBuf,lastT=0,lastTick=0,flip=0;
+let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
-let round=false,mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='',stillSince=null,askOpen=false,ride=null;
+let mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='',stillSince=null,ride=null;
 try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;mapOn=localStorage.getItem('tr_map')!=='off';
   disc=JSON.parse(localStorage.getItem('tr_disc')||'{}');nickOn=localStorage.getItem('tr_nick')!=='off';
   journalOn=localStorage.getItem('tr_journal_on')==='on';journal=journalOn?JSON.parse(localStorage.getItem('tr_journal')||'[]'):[]}catch(e){}
@@ -439,7 +443,7 @@ const PLAIN={bridge:'A bridge',river:'A river',lake:'A lake',forest:'The woods',
 function draw(){
   const {rem,span}=remaining();
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
-  $('#left').textContent=round?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
+  $('#left').textContent=S.round()?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
   $('#nextname').textContent=here.town?'Near '+here.town:'Wherever we go';
   $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;$('#nspot').textContent=spotted;
 }
@@ -480,7 +484,7 @@ function pick(place,want){
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
   if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
-  const q=pool[Math.floor(Math.random()*pool.length)];asked.push(q.id);return q;
+  const q=pool[R.questions.int(pool.length)];asked.push(q.id);return q;
 }
 // The question card: 'ask' shows the place and the question; 'answer' shows the answer, the fun fact and the reward.
 function card(state,o={}){
@@ -494,7 +498,7 @@ function reward(icon,top,name){$('#rewardicon').setAttribute('href','#i-'+icon);
 // The fun fact without the answer repeated at the start ("Water! Bridges help..." becomes "Bridges help...").
 const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCase().startsWith(a.toLowerCase())?s.slice(a.length).replace(/^[!.?,]*\s*/,''):s};
 async function treasure(){
-  busy=true;round=true;draw();setParked();
+  const enc=S.startEncounter('treasure');if(!enc)return;draw();setParked();
   let place=null,d=null;
   if(mapOn&&pos&&T()-lastFixT<15000){try{d=await Promise.race([Tiles.describe(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
   const who=Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
@@ -527,7 +531,7 @@ async function treasure(){
   }
   await wait(2500);$('#card').classList.remove('on');$('#game').classList.remove('asking');say('Watching for treasure');
   lastPlace=place;spot=null;WorldMap.setTreasure(null);
-  prevAt=dist;nextAt=dist+SPACING;lastT=T();busy=false;round=false;draw();setParked();
+  prevAt=dist;nextAt=dist+SPACING;lastT=T();S.endEncounter(enc,heard?'answered':'quiet');draw();setParked();
   Together.fired('encounter','treasure'+(who?' · '+who.label:''));
 }
 
@@ -535,11 +539,11 @@ async function treasure(){
 // Parked means the last location fix was recent, slower than 1 mph, and the car has been still for 3 seconds.
 const parked=()=>!!pos&&T()-lastFixT<30000&&pos.mph!=null&&pos.mph<STILL&&stillSince!=null&&T()-stillSince>=3000;
 function setParked(){
-  const ok=parked()&&!round;
+  const ok=parked()&&!S.round();
   $('#game').classList.toggle('parked',ok);
-  if(!ok&&askOpen)closeAsk();
-  if(!ok&&poiOpen)closePoi();
-  if(!ok&&exploring)stopExplore();
+  if(!ok&&S.panel()==='ask')closeAsk();
+  if(!ok&&S.panel()==='poi')closePoi();
+  if(!ok&&S.exploring())stopExplore();
 }
 let jokeTurn=0;
 function buildAsk(){
@@ -550,8 +554,8 @@ function buildAsk(){
     b.onclick=()=>answerAsk(a,b);g.appendChild(b);
   }
 }
-function openAsk(){if(!parked()||round)return;askOpen=true;$('#askans').textContent='';$('#game').classList.add('askopen');say('Ask me anything')}
-function closeAsk(){askOpen=false;hush();$('#game').classList.remove('askopen');document.querySelectorAll('#askgrid button').forEach(b=>b.setAttribute('aria-pressed',false));if(!round)say('Watching for treasure')}
+function openAsk(){if(!parked()||S.round())return;S.openPanel('ask');$('#askans').textContent='';$('#game').classList.add('askopen');say('Ask me anything')}
+function closeAsk(){if(S.panel()==='ask')S.closePanel();hush();$('#game').classList.remove('askopen');document.querySelectorAll('#askgrid button').forEach(b=>b.setAttribute('aria-pressed',false));if(!S.round())say('Watching for treasure')}
 async function answerAsk(a,btn){
   if(!parked()){closeAsk();return}
   hush();document.querySelectorAll('#askgrid button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
@@ -565,10 +569,10 @@ async function answerAsk(a,btn){
     let d=null;try{if(pos)d=await Tiles.describe(pos.la,pos.lo)}catch(e){}
     const k=d&&d.kind,n=D.near||{};id=k&&n[k]?'near_'+k:'near_none';text=n[k||'none']||'';
     const nm=d&&(d.name||(k==='town'?null:d.town&&'Near '+d.town));
-    if(nm){$('#askans').innerHTML='<b></b><span></span>';$('#askans b').textContent=nm;$('#askans span').textContent=text;say('Juniper is answering');await clip(id);if(askOpen)say('Ask me anything');return}
+    if(nm){$('#askans').innerHTML='<b></b><span></span>';$('#askans b').textContent=nm;$('#askans span').textContent=text;say('Juniper is answering');await clip(id);if(S.panel()==='ask')say('Ask me anything');return}
   }else{const k=a.says.length>1?(jokeTurn++%a.says.length):0;id='ask_'+a.id+(k+1);text=a.says[k]}
   $('#askans').textContent=text;say('Juniper is answering');
-  await clip(id);if(askOpen)say('Ask me anything');
+  await clip(id);if(S.panel()==='ask')say('Ask me anything');
 }
 $('#askbtn').onclick=openAsk;$('#askclose').onclick=closeAsk;
 
@@ -616,7 +620,7 @@ function turnCar(){const base=ride&&ride.shape==='draw'?0:-90;$('#car').style.tr
 // Voice only. Nothing to tap and nowhere to go: they come from the road the car is already on.
 const KINDS={bridge:'a bridge',river:'a river',lake:'a lake',forest:'the woods',park:'a park',farm:'a farm',town:'a town'},spyTurn={};
 async function seekSpies(){
-  if(!mapOn||spyBusy||round||!pos||heading==null||pos.mph==null||pos.mph<5||spies.length>=3||Date.now()-spyTry<8000||T()-lastFixT>5000)return;
+  if(!mapOn||spyBusy||S.round()||!pos||heading==null||pos.mph==null||pos.mph<5||spies.length>=3||Date.now()-spyTry<8000||T()-lastFixT>5000)return;
   spyTry=Date.now();spyBusy=true;
   try{
     for(const s of await Tiles.spotsAhead(pos.la,pos.lo,heading,900)){
@@ -633,7 +637,7 @@ async function seekSpies(){
 }
 let pendingSpy=null;   // passed during a treasure question: told about just afterwards
 function checkSpies(){
-  const free=()=>!busy&&!askOpen&&T()-lastSpyT>20000&&T()-lastT>8000;
+  const free=()=>!S.busy()&&S.panel()!=='ask'&&T()-lastSpyT>20000&&T()-lastT>8000;
   if(pendingSpy&&T()-pendingSpy.t>90000)pendingSpy=null;
   if(pendingSpy&&free()){const k=pendingSpy.kind;pendingSpy=null;spyMoment(k);return}
   if(!pos||!spies.length)return;
@@ -648,13 +652,13 @@ function checkSpies(){
   WorldMap.setSpots(spies);
 }
 async function spyMoment(kind){
-  busy=true;lastSpyT=T();Together.spotted();
+  const enc=S.startEncounter('spy');if(!enc)return;lastSpyT=T();Together.spotted();
   const n=(spyTurn[kind]=(spyTurn[kind]||0)%3+1);
   say('Spotted '+(here.kind===kind&&here.name?here.name:KINDS[kind])+'!');
   await sparkle();await clip('spy_'+kind+n);
   spotted++;save();draw();
   if(spotted%10===0)await clip('spy_ten');
-  say('Watching for treasure');lastSpyT=T();busy=false;
+  say('Watching for treasure');lastSpyT=T();S.endEncounter(enc);
 }
 // A short, soft two-note sparkle, gentler than the treasure chime.
 function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.25,n+d+.02);g.gain.exponentialRampToValueAtTime(.001,n+d+.5);o.connect(g).connect(ctx.destination);o.start(n+d);o.stop(n+d+.55)}return wait(600)}
@@ -663,18 +667,18 @@ function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12
 const ptype=id=>PL&&PL.types.find(t=>t.id===id);
 const plabel=p=>p.name||(ptype(p.type)||{}).plain||'';
 async function seekPois(){
-  if(!mapOn||!PL||poiBusy||!pos||Date.now()-poiTry<(exploring?800:5000)||(!exploring&&T()-lastFixT>15000))return;
+  if(!mapOn||!PL||poiBusy||!pos||Date.now()-poiTry<(S.exploring()?800:5000)||(!S.exploring()&&T()-lastFixT>15000))return;
   poiTry=Date.now();poiBusy=true;
   try{
-    const L=PL.limits,fast=!exploring&&(pos.mph||0)>L.highwayMph,c=exploring&&WorldMap.centre();
+    const L=PL.limits,fast=!S.exploring()&&(pos.mph||0)>L.highwayMph,c=S.exploring()&&WorldMap.centre();
     // exploring: places around the middle of the map, more of them, spaced for the zoom
-    const lim=exploring?{max:12,space:L.spacingMetres*Math.pow(2,16-c.zoom)*.6,rad:Math.min(6000,L.radiusMetres*Math.pow(2,16-c.zoom))}:{max:L.maxShown,space:L.spacingMetres,rad:L.radiusMetres};
+    const lim=S.exploring()?{max:12,space:L.spacingMetres*Math.pow(2,16-c.zoom)*.6,rad:Math.min(6000,L.radiusMetres*Math.pow(2,16-c.zoom))}:{max:L.maxShown,space:L.spacingMetres,rad:L.radiusMetres};
     const all=(await Tiles.poisNear(c?c.lat:pos.la,c?c.lon:pos.lo,lim.rad)).filter(p=>{const t=ptype(p.type);return t&&(!fast||t.highway)});
     all.sort((a,b)=>(ptype(b.type).rank-ptype(a.type).rank)||(a.metres-b.metres));
     const pick=[];
     for(const p of all){
       if(pick.length>=lim.max)break;
-      if(exploring&&pick.filter(q=>q.type===p.type).length>=3)continue;   // a mix of kinds of place, not all lakes
+      if(S.exploring()&&pick.filter(q=>q.type===p.type).length>=3)continue;   // a mix of kinds of place, not all lakes
       if(pick.some(q=>(p.name&&q.type===p.type&&q.name===p.name)||miles({la:q.lat,lo:q.lon},{la:p.lat,lo:p.lon})*1609<lim.space))continue;   // spaced out, so the map stays calm
       pick.push(pois.find(q=>q.type===p.type&&q.name===p.name&&miles({la:q.lat,lo:q.lon},{la:p.lat,lo:p.lon})<.03)||p);   // same object: no flicker
     }
@@ -690,39 +694,39 @@ function checkPois(){
     discovered.add(key);discQueue.push(Object.assign({t:T()},p));if(discQueue.length>2)discQueue.shift();
   }
   discQueue=discQueue.filter(p=>T()-p.t<90000);
-  if(discQueue.length&&!busy&&!askOpen&&!poiOpen&&T()-lastSpyT>15000&&T()-lastT>8000)discover(discQueue.shift());
+  if(discQueue.length&&!S.busy()&&!S.panel()&&T()-lastSpyT>15000&&T()-lastT>8000)discover(discQueue.shift());
 }
 async function discover(p){
-  busy=true;lastSpyT=T();Together.spotted();
+  const enc=S.startEncounter('discovery');if(!enc)return;lastSpyT=T();Together.spotted();
   say('Discovered '+plabel(p)+'!');
   await sparkle();await clip('poi_'+p.type+'_spot');
   spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
   if(journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
-  say('Watching for treasure');lastSpyT=T();busy=false;
+  say('Watching for treasure');lastSpyT=T();S.endEncounter(enc);
 }
 function openPoi(p){
-  if(!parked()||round||askOpen)return;
+  if(!parked()||S.round()||S.panel()==='ask')return;
   const t=ptype(p.type);if(!t)return;
-  poiOpen=p;hush();
+  S.openPanel('poi',p);hush();
   $('#poiicon').setAttribute('d',t.icon);$('#poiname').textContent=plabel(p);
   $('#poikind').textContent=p.name?t.plain:'';
   $('#poinick').textContent=nickOn&&W&&W.places[p.type]?W.places[p.type].name:'';
   $('#poifact').textContent=t.fact;$('#game').classList.add('poiopen');say('Look what I found');
 }
-function closePoi(){poiOpen=null;hush();$('#game').classList.remove('poiopen');if(!round)say('Watching for treasure')}
+function closePoi(){if(S.panel()==='poi')S.closePanel();hush();$('#game').classList.remove('poiopen');if(!S.round())say('Watching for treasure')}
 $('#poiclose').onclick=closePoi;
-$('#poihear').onclick=async()=>{if(!poiOpen||!parked()){closePoi();return}hush();say('Juniper is telling');await clip('poi_'+poiOpen.type+'_fact');if(poiOpen)say('Look what I found')};
+$('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling');await clip('poi_'+p.type+'_fact');if(S.panel()==='poi')say('Look what I found')};
 // Explore: only while parked. The map can be dragged and zoomed to find places; moving off locks it and follows the car again.
 function startExplore(){
-  if(!parked()||round||askOpen||!mapOn||WorldMap.tier()!=='gl')return;
+  if(!parked()||S.round()||S.panel()==='ask'||!mapOn||WorldMap.tier()!=='gl')return;
   const c=$('#car'),sh=Cars.SHAPES.find(s=>s.id===ride.shape);
-  exploring=WorldMap.setExplore(true,{src:c.toDataURL(),width:ride.shape==='draw'?64:(sh&&sh.mapWidth||84),lat:pos.la,lon:pos.lo,rotation:(heading||0)+(ride.shape==='draw'?0:-90)});
-  if(!exploring)return;
+  S.setExploring(WorldMap.setExplore(true,{src:c.toDataURL(),width:ride.shape==='draw'?64:(sh&&sh.mapWidth||84),lat:pos.la,lon:pos.lo,rotation:(heading||0)+(ride.shape==='draw'?0:-90)}));
+  if(!S.exploring())return;
   $('#game').classList.add('explore');say('Exploring the map');poiTry=0;seekPois();
 }
 function stopExplore(){
-  if(!exploring)return;exploring=false;WorldMap.setExplore(false);$('#game').classList.remove('explore');
-  if(pos)WorldMap.follow(pos.la,pos.lo,heading,pos.mph||0);poiTry=0;if(!round)say('Watching for treasure');
+  if(!S.exploring())return;S.setExploring(false);WorldMap.setExplore(false);$('#game').classList.remove('explore');
+  if(pos)WorldMap.follow(pos.la,pos.lo,heading,pos.mph||0);poiTry=0;if(!S.round())say('Watching for treasure');
 }
 $('#explorebtn').onclick=startExplore;$('#backcar').onclick=stopExplore;
 $('#zin').onclick=()=>WorldMap.zoomBy(1);$('#zout').onclick=()=>WorldMap.zoomBy(-1);
@@ -741,7 +745,8 @@ window.Groo={
       return d*(Math.abs(((b-heading+540)%360)-180)<70?1:2.5)};
     return pois.slice().sort((a,b)=>score(a)-score(b))[0];
   },
-  async tellAbout(p){if(!p||busy)return false;busy=true;say(plabel(p));await clip('poi_'+p.type+'_fact');say('Watching for treasure');busy=false;return true}
+  async tellAbout(p){const enc=p&&S.startEncounter('place_info');if(!enc)return false;say(plabel(p));await clip('poi_'+p.type+'_fact');say('Watching for treasure');S.endEncounter(enc);return true},
+  engine:E   // the running engines, for the voice feature later and for tests
 };
 
 // Treasures are not pinned to a place on the map: a pin ahead looked like directions when the family was going another way.
@@ -791,11 +796,12 @@ function tick(){
   }
   setParked();
   checkSpies();checkPois();
-  const free=!busy&&!askOpen&&!exploring&&!poiOpen;
+  const free=S.free();
   if(free&&Together.encounterOk(now,due,now-lastT>60000&&(due||now-lastT>180000)))treasure();
   else{if(free)Together.tick(now);draw();seekSpies();seekPois();seekHere()}
 }
 async function start(){
+  S.begin('car',E.seed);
   mapOn=$('#mapon').checked;try{localStorage.setItem('tr_map',mapOn?'on':'off')}catch(e){}
   await Cars.load();ride=Cars.ride();
   $('#garage').style.display='none';$('#game').style.display='block';
@@ -809,7 +815,7 @@ async function start(){
   buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
-  const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(exploring){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
+  const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   if(SIM)simulate();
   else if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
   // The microphone only measures loudness, through a voice-band filter so road rumble and wind count less. No audio leaves the device.
@@ -820,7 +826,7 @@ async function start(){
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   say('Saying hello');await chime();await clip('intro');await Together.rollCall();say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
-  lastT=T()-20000;busy=false;
+  lastT=T()-20000;S.ready();
 }
 // Start screen, then Pick your ride, then the trip. All of this happens while parked.
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#setup').style.display='none';Garage.show()});

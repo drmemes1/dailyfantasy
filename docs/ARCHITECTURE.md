@@ -91,9 +91,14 @@ The interfaces below are the contracts. Code grows behind them; changing one is 
 ### Shared: events, randomness and time
 
 ```ts
-// src/engine/events.ts: every event is a validated, typed object
+// src/engine/events.ts: every event is a typed object (validated with Zod once events cross a boundary: saved, synced or sent)
+// Built in F2a: ADVENTURE_STARTED, ADVENTURE_READY, ENCOUNTER_STARTED, CHALLENGE_COMPLETED, PANEL_CHANGED, EXPLORE_CHANGED, ADVENTURE_ENDED.
+// The others arrive with the engines that emit them.
 type GameEvent =
-  | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; at: number }
+  | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; seed: number; at: number }
+  | { type: 'ADVENTURE_READY'; sessionId: string; at: number }          // the welcome is over; encounters may start
+  | { type: 'PANEL_CHANGED'; panel: 'ask' | 'poi' | null; at: number }  // a parked-only panel opened or closed
+  | { type: 'EXPLORE_CHANGED'; exploring: boolean; at: number }
   | { type: 'LOCATION_UPDATED'; fix: Fix }
   | { type: 'MOTION_CHANGED'; state: 'parked' | 'moving' | 'unknown' }
   | { type: 'BIOME_CHANGED'; biome: Biome; placeName?: string }
@@ -107,9 +112,10 @@ type GameEvent =
   | { type: 'QUIET_CHANGED'; quiet: boolean }
   | { type: 'ADVENTURE_ENDED'; sessionId: string; at: number };
 
-interface EventBus { emit(e: GameEvent): void; on<T extends GameEvent['type']>(t: T, fn: (e: Extract<GameEvent, { type: T }>) => void): () => void; }
-interface Clock { now(): number }                          // real, or sped up for simulated drives
-interface Rng { next(): number; fork(label: string): Rng } // seeded; the same seed gives the same drive
+interface EventBus { emit(e: GameEvent): void; on<T extends GameEvent['type']>(t: T, fn: (e: Extract<GameEvent, { type: T }>) => void): () => void; onAny(fn): () => void; log(): readonly GameEvent[] }
+interface Clock { now(): number; speed: number }           // real, or sped up for simulated drives
+interface Rng { seed: number; next(): number; int(n: number): number; pick<T>(a: T[]): T; chance(p: number): boolean; fork(label: string): Rng }
+// seeded (?seed=…); fork(label) gives each feature its own stream, so one feature drawing more never changes another's choices
 ```
 
 Every reward carries a `rewardKey` (for example `session:<id>:encounter:<n>`), used as an idempotency key. The same reward can never be counted twice: not locally, not on retry, and not on the server.
@@ -160,7 +166,21 @@ idle → starting → exploring ⇄ encounter(intro → asking → listening →
                      ↘ paused (quiet time, app hidden, Tesla minimised) ↗
 ```
 
-It owns the audio channel, the single game loop and the checkpoint. It saves a checkpoint after each step, so a closed browser resumes where it left off. It replaces `busy`, `round`, `askOpen`, `exploring` and `poiOpen`.
+It owns the audio channel, the single game loop and the checkpoint. It saves a checkpoint after each step, so a closed browser resumes where it left off.
+
+Built in F2a (`src/engine/session.ts`): the phases `idle → starting → watching ⇄ encounter → ended`, with parked-only panels and explore mode beside the phase. It replaced `busy`, `round`, `askOpen`, `exploring` and `poiOpen`:
+
+```ts
+interface Session {
+  busy(): boolean; round(): boolean; panel(): 'ask' | 'poi' | null; exploring(): boolean; free(): boolean;
+  begin(mode, seed): void; ready(): void;
+  startEncounter(kind): string | null;   // null if something else is on; the id is the base for reward keys
+  endEncounter(id, outcome?): void;
+  openPanel(panel, data?): void; closePanel(): void; setExploring(on): void; end(): void;
+}
+```
+
+The sub-steps of an encounter (intro, asking, listening…), pausing and the checkpoint come with the encounter engine (F2c) and saved data (F3).
 
 ### D. Collection engine (`src/engine/collections`)
 
