@@ -448,11 +448,11 @@ async function clip(id){
 // Juniper's AI answers (src/engine/ai, behind the voiceAi flag): hints, answers the device could not settle, "tell me
 // more". Riders' names are removed before anything is sent. Once a trip, before her first made-up sentence, Juniper says
 // she is a computer helper (Anthropic's rule for products used by children). No voice for it: the words stay on screen.
-let ai=null,tts=null,aiHello=false;
+let ai=null,Ai=null,tts=null,aiHello=false;
 async function aiTurn(r){
   if(!ai)return null;
   const names=typeof Family!=='undefined'?Family.riders().map(x=>x.name||''):[];
-  r={...r,heard:GrooEngine.withoutNames(r.heard||'',names)};
+  r={...r,heard:Ai.withoutNames(r.heard||'',names)};
   try{return ai.safeTurn?await ai.safeTurn(r):await ai.turn(r)}catch(e){return null}
 }
 async function juniper(text){
@@ -824,7 +824,8 @@ async function start(){
   const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
   // and Juniper plays her recordings.
-  ai=aiMode==='mock'?GrooEngine.mockConversation():GrooEngine.serverConversation({token:()=>null});
+  // The AI layer is its own script (ai.js), fetched only when AI answers are on.
+  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:()=>null})}).catch(()=>{});
   tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
