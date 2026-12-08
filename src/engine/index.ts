@@ -7,6 +7,7 @@ import { createSession } from './session';
 import { createEncounters } from './encounters';
 import { browserGPS, createWorld, fromTiles, routeSimulator } from './world';
 import { createSaved } from './saved';
+import { loadCloud } from './cloud-loader';
 
 export { createBus, createClock, createRng, seedFrom, createSession, createEncounters, createWorld, browserGPS, routeSimulator, fromTiles };
 export type { GameEvent, EventBus, EncounterKind, Mode, Panel } from './events';
@@ -30,6 +31,10 @@ export type { Wallet, Tx, Reason } from './economy';
 
 /** The one store for everything kept on this device (GrooEngine.saved). Other scripts use it as soon as engine.js has loaded. */
 export const saved = createSaved();
+
+// F7: cloud sync and car pairing, only when their flags are on (src/engine/cloud-loader.ts).
+export { flagsFrom } from './cloud-loader';
+if (typeof document !== 'undefined' && typeof fetch === 'function') void loadCloud().catch(() => false);
 
 /** Everything one adventure needs, made from the address: ?sim (a route in routes/), ?speed, ?nospeed and ?seed. */
 export function start(params: URLSearchParams = new URLSearchParams(location.search)) {

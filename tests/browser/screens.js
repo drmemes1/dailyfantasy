@@ -136,4 +136,245 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['studio simulator: drives the real game, watches it, and puts this browser\'s game data back', async (b, U, c) => {
+    const p = await open(b, U, 'admin?demo#/simulator');
+    await p.waitForSelector('select[aria-label=Route]');
+    // Game data a family already has on this browser must survive a simulated drive.
+    await p.evaluate(() => { localStorage.setItem('tr_found', '["keep-me"]'); localStorage.removeItem('tr_asked'); });
+    c.ok((await p.$$eval('select[aria-label=Route] option', o => o.map(x => x.value))).includes('long'), 'the half-hour route is offered');
+    c.ok(/about 64 seconds/.test(await p.textContent('main')), 'a 30-minute drive takes about a minute at 30x');
+    await p.selectOption('select[aria-label=Speed]', '60');
+    await p.click('text=Load the game');
+    const game = await (await p.waitForSelector('iframe.sim-frame')).contentFrame();
+    await game.waitForSelector('button[data-m="m"]');
+    c.ok(new URL(game.url()).searchParams.get('sim') === 'long' && new URL(game.url()).searchParams.get('speed') === '60', 'the frame runs the real game on the chosen route and speed');
+    await game.click('button[data-m="m"]');
+    await game.waitForSelector('#startTrip', { timeout: 20000 });   // the garage is drawn (React) once it opens
+    await game.click('#startTrip');   // a real tap inside the game, as a family would
+    await p.waitForFunction(() => /Adventure started/.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 30000 });
+    c.ok(true, 'the timeline shows the engine\'s events');
+    await p.waitForFunction(() => /Juniper: /.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 60000 }).catch(() => {});
+    c.ok(/Juniper: /.test(await p.textContent('.timeline')), 'Juniper\'s clips are listed');
+    await p.waitForFunction(() => /[1-9][0-9.]* mi/.test(document.querySelector('.sim-summary')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
+    c.ok(/[1-9][0-9.]* mi/.test(await p.textContent('.sim-summary')), 'distance builds up faster than real time: ' + (await p.textContent('.sim-summary')).slice(0, 80));
+    const deliberate = e => /Permissions policy violation: (microphone|geolocation)/.test(e);   // the frame is denied both on purpose
+    const online = p.errs.filter(e => !deliberate(e));
+    c.ok(online.length === 0, 'no script errors while online ' + online.join(' | '));
+    const crashes = []; p.on('pageerror', e => crashes.push(e.message));
+    await p.check('input[aria-label=Offline]');
+    await p.waitForFunction(() => /Network off/.test(document.querySelector('.timeline')?.textContent || ''));
+    c.ok(true, 'the network can be switched off mid-drive');
+    c.ok(await game.evaluate(() => !document.querySelector('script[src*="admin"]') && !performance.getEntriesByType('resource').some(r => /\/assets\/admin-/.test(r.name))), 'the game frame loads nothing from the Studio bundle');
+    c.ok(await game.evaluate(() => localStorage.getItem('tr_asked') !== null || localStorage.getItem('tr_found') !== null), 'the game saved progress while it ran');
+    await p.click('text=Stop and put my data back');
+    c.ok(await p.evaluate(() => localStorage.getItem('tr_found') === '["keep-me"]' && localStorage.getItem('tr_asked') === null && !localStorage.getItem('groo-studio-sim-backup')), 'stopping puts this browser\'s game data back exactly');
+    c.ok(!(await p.$('iframe.sim-frame')), 'the game frame is gone');
+    c.ok(p.errs.some(deliberate), 'the simulated game is refused the microphone');
+    // Offline, the map logs the tiles it couldn't load; that is expected. Nothing may crash.
+    c.ok(crashes.length === 0, 'nothing crashes offline or on stopping ' + crashes.join(' | '));
+    await p.close();
+  }],
+
+  ['admin dashboard: sign-in gate, demo editing, review rules, permissions', async (b, U, c) => {
+    // This build has no backend configured, so /admin says so and offers the demo.
+    let p = await open(b, U, 'admin');
+    await p.waitForSelector('.gate h1');
+    c.ok((await p.textContent('.gate h1')) === 'Not connected', 'without a backend, /admin says it is not connected');
+    await p.close();
+
+    p = await open(b, U, 'admin?demo#/questions');
+    await p.waitForSelector('tbody tr');
+    c.ok((await p.textContent('.env')) === 'Demo' && await p.isVisible('.demo-note'), 'demo is labelled as demo');
+    c.ok((await p.$$('tbody tr')).length >= 194, 'questions come from the game content');
+    c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Knowledge', 'an old #/questions address opens Knowledge');
+    c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
+    const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
+    c.ok(order.join(',') === 'Overview,World,Collections,Garage,Knowledge,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 246, 247)', 'light by default (off-white)');
+    c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
+    c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
+    await p.click('.side-foot button.theme');
+    c.ok(await p.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'dark mode is a choice');
+    await p.reload(); await p.waitForSelector('tbody tr');
+    c.ok(await p.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'and it is remembered');
+    await p.click('.side-foot button.theme');
+    await p.fill('input[type=search]', 'cow');
+    await p.waitForTimeout(200);
+    c.ok((await p.$$('tbody tr')).every(Boolean) && (await p.textContent('tbody')).toLowerCase().includes('cow'), 'search filters the list');
+
+    // A new AI-written question can't be published without an AI review; with one it can.
+    await p.click('text=New question');
+    await p.fill('#f-id', 't-demo-1');
+    await p.fill('#f-prompt', 'Which bird can sleep while it flies?');
+    await p.fill('#f-answer', 'A swift');
+    await p.selectOption('#f-origin', 'ai');
+    await p.selectOption('#f-status', 'published');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.toast.bad');
+    c.ok(/review rules/.test(await p.textContent('.toast.bad')), 'publishing unreviewed AI content is refused');
+    c.ok(await p.isVisible('.modal'), 'the editor stays open after a refusal');
+    await p.fill('#f-reviewed', 'ai 2026-12-08');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.fill('input[type=search]', 'sleep while it flies');
+    await p.waitForTimeout(200);
+    c.ok((await p.textContent('tbody')).includes('published'), 'with an AI review it is published');
+    c.ok(/Blocked/.test(await p.textContent('tbody')), 'its Ready column says Blocked: Juniper has nothing to say after it');
+    await p.click('tbody tr');
+    const ready = await p.textContent('.modal .readiness');
+    c.ok(/nothing for Juniper to say/.test(ready) && /not recorded yet/.test(ready), 'the editor lists what is missing, including the recording');
+    await p.click('.modal footer button');
+    await p.fill('input[type=search]', 'cow make');
+    await p.waitForTimeout(200);
+    await p.click('tbody tr');
+    c.ok(/^Readiness\s*Missing\s*no category$/.test((await p.textContent('.modal .readiness')).trim()), 'a recorded question from the game is only missing its category: ' + (await p.textContent('.modal .readiness')));
+    await p.click('.modal footer button');
+
+    // Configuration: range checked, note required, history kept, rollback works; locked keys can't change.
+    await p.goto(U + 'admin?demo#/settings/config');
+    await p.click('text=economy.daily_earn_cap');
+    await p.fill('.modal input[aria-label="New value"]', '999999');
+    await p.fill('.modal input[aria-label=Note]', 'testing the range');
+    await p.evaluate(() => document.querySelectorAll('.toast').forEach(t => t.remove()));
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.toast.bad');
+    c.ok(/from 0 to 5000/.test(await p.textContent('.toast.bad')), 'out-of-range value is refused');
+    await p.fill('.modal input[aria-label="New value"]', '250');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.waitForFunction(() => document.querySelector('tbody')?.textContent.includes('250'));
+    c.ok((await p.textContent('tbody')).includes('v1'), 'a valid value is saved as version 1');
+    await p.click('text=privacy.child_cloud_sync');
+    c.ok(/Locked/.test(await p.textContent('.modal')) && !(await p.$('.modal input[aria-label="New value"]')), 'the D2 switch is locked in the dashboard');
+    await p.click('.modal footer button');
+    await p.goto(U + 'admin?demo#/settings/audit');
+    await p.waitForSelector('tbody tr');
+    const log = await p.textContent('tbody');
+    c.ok(log.includes('config.set'), 'configuration changes appear in the audit log');
+
+    // Publishing: a preview with warnings, a publish, and going back to an earlier version.
+    await p.goto(U + 'admin?demo#/publishing');
+    await p.waitForSelector('text=Ready to publish');
+    let pub = await p.textContent('main');
+    c.ok(/Would publish 195 questions/.test(pub), 'the preview counts what would be published');
+    c.ok(/t-demo-1/.test(pub) && /nothing for Juniper to say/.test(pub), 'the preview warns about a question Juniper has nothing to say after');
+    c.ok(/content files/.test(pub), 'it says this deployment carries the content files');
+    const qrow = await p.$$eval('.card tbody tr', rows => rows.map(r => [...r.cells].map(td => td.textContent.trim())).find(c => c[0] === 'Questions'));
+    c.ok(qrow && qrow[3] === '1' && Number(qrow[1]) + Number(qrow[2]) === 194, 'Publishing shows readiness: one question blocked, the rest ready or unfinished: ' + qrow);
+    await p.fill('input[aria-label="What changed"]', 'first publish');
+    await p.click('text=Publish now');
+    await p.waitForSelector('text=Nothing has changed since the live version');
+    c.ok((await p.textContent('.pub-history tbody')).includes('195 questions'), 'publishing counts the published questions');
+    c.ok(/not in this deployment yet/.test(await p.textContent('main')), 'it says the new version needs a deploy to reach the car');
+    await p.goto(U + 'admin?demo#/knowledge');
+    await p.fill('input[type=search]', 'sleep while it flies');
+    await p.waitForTimeout(200);
+    await p.click('tbody tr');
+    await p.selectOption('#f-status', 'archived');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.goto(U + 'admin?demo#/publishing');
+    await p.waitForSelector('text=Ready to publish');
+    c.ok(/0 added, 0 changed, 1 removed/.test(await p.textContent('main')), 'the preview shows the archived question as removed');
+    await p.click('text=Publish now');
+    await p.waitForFunction(() => document.querySelectorAll('.pub-history tbody tr').length === 2);
+    await p.click('text=Go back to this');
+    await p.click('.modal footer button.primary');
+    await p.waitForFunction(() => document.querySelectorAll('.pub-history tbody tr').length === 3);
+    pub = await p.textContent('.pub-history tbody');
+    c.ok(/back to demo-1/.test(pub) && /195 questions/.test(pub), 'going back publishes the earlier version again as a new one');
+    c.ok(/1 removed/.test(await p.textContent('main')), 'after going back, the preview still shows the later edit waiting');
+
+    // World: places by age band, with the places the map can't detect called out.
+    await p.goto(U + 'admin?demo#/world');
+    await p.waitForSelector('tbody tr');
+    const world = await p.textContent('main');
+    c.ok(/Wishing Bridge/.test(world) && /Seashell Shore/.test(world), 'the world page lists the places the map recognises');
+    c.ok(/can't find/.test(world) && /mountain/.test(world), 'it names places questions mention that the map cannot find');
+    await p.goto(U + 'admin?demo#/knowledge/coverage');
+    await p.waitForSelector('text=Questions by place and difficulty');
+    const cov = await p.textContent('main');
+    c.ok(/Anywhere/.test(cov) && /no way to detect mountain yet/.test(cov), 'coverage counts places by difficulty and flags undetectable places');
+    c.ok((await p.$$eval('.card thead th', ths => ths.map(t => t.textContent))).join('|') === 'Place|Easy|Medium|Hard', 'the columns are easy, medium and hard');
+    const coast = await p.$$eval('tbody tr', rows => rows.map(r => [...r.cells].map(td => td.textContent.trim())).find(c => c[0].startsWith('coast')));
+    c.ok(coast && /^2/.test(coast[1]) && /^3/.test(coast[2]) && /^0/.test(coast[3]), 'coast has 2 easy, 3 medium and no hard questions: ' + coast);
+
+    // Draft requests: ask from a gap, write a draft from the request, close it.
+    c.ok(!(await p.$('button[aria-label="Ask for medium drafts: farm"]')), 'no Ask button where there are enough questions');
+    await p.click('button[aria-label="Ask for easy drafts: coast"]');
+    await p.waitForSelector('.modal >> text=Ask for drafts');
+    c.ok(await p.inputValue('.modal select[name=place]') === 'coast' && await p.inputValue('.modal select[name=difficulty]') === 'easy' && await p.inputValue('#r-wanted') === '1',
+      'the request starts with the gap filled in, asking for enough to reach three');
+    await p.fill('#r-wanted', '2');
+    await p.fill('#r-note', 'Tide pools and shells');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('text=2 asked');
+    c.ok(!(await p.$('button[aria-label="Ask for easy drafts: coast"]')), 'the gap now shows what was asked for instead of an Ask button');
+
+    await p.goto(U + 'admin?demo#/knowledge/coverage/category');
+    await p.waitForSelector('text=Questions by category and difficulty');
+    const bycat = await p.textContent('main');
+    c.ok(/No category/.test(bycat) && /animals/.test(bycat) && /dinosaurs/.test(bycat), 'coverage by category lists the categories and the questions without one');
+    await p.goto(U + 'admin?demo#/knowledge/coverage/encounter');
+    await p.waitForSelector('text=Encounters by type and difficulty');
+    const enc = await p.$$eval('tbody tr', rows => rows.map(r => r.cells[0].textContent));
+    c.ok(enc.some(t => t.startsWith('trivia')) && enc.some(t => t.startsWith('place_fact')) && enc.some(t => /^riddle.*planned/.test(t)) && !enc.some(t => /^(line|callsign)/.test(t)),
+      'coverage by encounter type lists what the build carries, marks planned types, and leaves out Juniper\'s own lines');
+
+    await p.goto(U + 'admin?demo#/knowledge/requests');
+    await p.waitForSelector('text=Open requests');
+    let reqs = await p.textContent('main');
+    c.ok(/Easy questions at a coast/.test(reqs) && /Tide pools and shells/.test(reqs) && /0 of 2/.test(reqs) && /No AI provider is connected/.test(reqs),
+      'the request is listed with nothing drafted yet, and the page says nothing is drafted automatically');
+    await p.click('text=Write one');
+    await p.waitForSelector('.modal >> text=New question');
+    c.ok(await p.inputValue('.modal [name=ages]') === '4-6' && await p.inputValue('.modal [name=place_kinds]') === 'coast' && await p.inputValue('.modal [name=status]') === 'draft',
+      'writing from a request starts a draft with the ages and place filled in');
+    await p.fill('.modal [name=id]', 't-coast-shells');
+    await p.fill('.modal [name=prompt]', 'What lives inside a seashell at the beach?');
+    await p.fill('.modal [name=answer]', 'A snail');
+    await p.fill('.modal [name=explanation]', 'Great thinking! Sea snails build their shells as they grow.');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('text=1 of 2');
+    c.ok(true, 'the request counts the new draft');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.click('.row-actions button:has-text("Close")');
+    await p.waitForSelector('.modal >> text=Close this request?');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('text=Closed lately');
+    reqs = await p.textContent('main');
+    c.ok(/No open requests/.test(reqs), 'closing moves the request to Closed lately');
+    await p.goto(U + 'admin?demo#/knowledge/questions');
+    await p.fill('input[type=search]', 'seashell at the beach');
+    await p.waitForTimeout(200);
+    c.ok(/draft/.test(await p.textContent('tbody')) && !/published/.test(await p.textContent('tbody')), 'the draft stays a draft: a request publishes nothing');
+
+    // Economy: the simulator does the sum with the daily cap.
+    await p.goto(U + 'admin?demo#/economy');
+    await p.waitForSelector('text=How long rides take to earn');
+    c.ok(/90 gems a week/.test(await p.textContent('main')), 'three drives of three 10-gem discoveries make 90 gems a week');
+    await p.fill('input[aria-label="Daily cap"]', '20');
+    c.ok(/60 gems a week/.test(await p.textContent('main')) && /daily cap is holding/.test(await p.textContent('main')), 'the daily cap limits a week');
+    c.ok(![...p.hosts].some(h => /supabase/.test(h)), 'the demo contacts no backend');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+
+    // An analyst sees the overview and read-only content, not support, staff or editing.
+    p = await open(b, U, 'admin?demo=analytics.read,content.read,config.read#/knowledge');
+    await p.waitForSelector('tbody tr');
+    const nav = await p.textContent('.side-nav');
+    c.ok(nav.includes('Overview') && nav.includes('Knowledge') && !nav.includes('Families'), 'the sidebar shows only permitted sections');
+    c.ok(!(await p.$('text=New question')), 'no editing without content.edit');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/knowledge/coverage');
+    await p.waitForSelector('text=Questions by place and difficulty');
+    c.ok(!(await p.$('button.ask')), 'no Ask buttons without content.edit');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/knowledge/requests');
+    await p.waitForSelector('text=Open requests');
+    c.ok(!(await p.$('text=New request')), 'no new requests without content.edit');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/settings/staff');
+    await p.waitForSelector('.tabs');
+    c.ok(!(await p.textContent('.tabs')).includes('Staff'), 'no staff tab without admin.roles.read');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];

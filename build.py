@@ -1,12 +1,13 @@
 import json, os, sys, tarfile, urllib.request, wave, io, shutil, subprocess
 subprocess.check_call([sys.executable, "tools/build_content.py"])   # validates the content; a bad entry stops the build
+# (it also writes .stage/flags.json, with the database flags when GROO_CONTENT_SOURCE=published: tools/published.py)
 D = json.load(open("narration.json"))
 # Everything that is copied as it is (scripts, data, recordings) goes into .stage/. Vite then builds the pages
 # (index.html, diagnostics.html, test.html) into public/ and copies .stage/ alongside them.
 S = ".stage"
 shutil.rmtree(S + "/audio", ignore_errors=True)   # no stale recordings from earlier builds
 os.makedirs(S + "/audio", exist_ok=True)
-for f in ("tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json", "family.js", "together.js", "book.js"):
+for f in ("tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "family.js", "together.js", "book.js"):
     shutil.copy(f, f"{S}/{f}")
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car

@@ -14,6 +14,9 @@ Only items with status "published" go into the bundle.
 """
 import hashlib, json, os, re, sys, datetime
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import published  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 STAGE = '.stage'   # files copied into the site as they are; Vite builds the pages around them (see build.py)
@@ -390,6 +393,29 @@ def bundle(items):
     }
 
 
+def use_published(items, narration, flags):
+    """GROO_CONTENT_SOURCE=published: the live publication's questions and the database's flags (tools/published.py)."""
+    print('Reading the published content from the database')
+    try:
+        manifest, flag_rows = published.load()
+    except published.Unavailable as e:
+        if published.required():
+            print('Published content is required (GROO_REQUIRE_PUBLISHED) but', e)
+            sys.exit(1)
+        print('  ! using the content files instead:', e)
+        return items, narration, {'source': 'files', 'fallback': str(e)}, flags
+    new_items, new_narration, info = published.merge(items, narration, manifest, sys.modules[__name__])
+    if info['questions'] == 0:
+        if published.required():
+            print('Published content is required (GROO_REQUIRE_PUBLISHED) but no published question passed the check')
+            sys.exit(1)
+        print('  ! no published question passed the check: using the content files instead')
+        return items, narration, {'source': 'files', 'fallback': 'no published question passed the check'}, flags
+    print(f"  publication {info['version']}: {info['questions']} questions, {info['skipped']} left out")
+    flags = dict(flags, flags=published.merge_flags(flags.get('flags', {}), flag_rows))
+    return new_items, new_narration, info, flags
+
+
 def main():
     items, narration, problems = compile_all()
     names, name_problems = read_names()
@@ -399,11 +425,17 @@ def main():
         for p in problems:
             print('  -', p)
         sys.exit(1)
+    flags = json.load(open(P('flags.json'), encoding='utf-8'))
+    publication = {'source': 'files'}
+    if published.enabled() and '--check' not in sys.argv:
+        items, narration, publication, flags = use_published(items, narration, flags)
     b = bundle(items)
+    b['publication'] = publication
     print('Content check passed:', ', '.join(f'{n} {t}' for t, n in b['counts'].items()), '· version', b['version'])
     if '--check' in sys.argv:
         return
     os.makedirs(P(STAGE, 'content'), exist_ok=True)
+    json.dump(flags, open(P(STAGE, 'flags.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     json.dump(b, open(P(STAGE, 'content', 'bundle.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'lines': narration, 'names': names}, open(P('narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 

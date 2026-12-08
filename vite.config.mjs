@@ -1,6 +1,7 @@
 // Vite builds the pages (index.html, diagnostics.html, test.html) into public/, the folder Vercel serves.
 // Scripts, data and Juniper's recordings are put in .stage/ by build.py and copied in as they are.
 // Step F1 of docs/MIGRATION.md: the game is unchanged; engines written in TypeScript under src/ arrive from F2.
+// account.html and admin.html (step F7) are separate pages; the Supabase client loads only there.
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
@@ -15,6 +16,8 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         diagnostics: resolve(import.meta.dirname, 'diagnostics.html'),
         test: resolve(import.meta.dirname, 'test.html'),
+        account: resolve(import.meta.dirname, 'account.html'),
+        admin: resolve(import.meta.dirname, 'admin.html'),
       },
     },
   },
