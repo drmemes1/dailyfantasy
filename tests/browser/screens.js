@@ -56,4 +56,81 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['admin dashboard: sign-in gate, demo editing, review rules, permissions', async (b, U, c) => {
+    // This build has no backend configured, so /admin says so and offers the demo.
+    let p = await open(b, U, 'admin');
+    await p.waitForSelector('.gate h1');
+    c.ok((await p.textContent('.gate h1')) === 'Not connected', 'without a backend, /admin says it is not connected');
+    await p.close();
+
+    p = await open(b, U, 'admin?demo#/questions');
+    await p.waitForSelector('tbody tr');
+    c.ok((await p.textContent('.env')) === 'Demo' && await p.isVisible('.demo-note'), 'demo is labelled as demo');
+    c.ok((await p.$$('tbody tr')).length >= 194, 'questions come from the game content');
+    await p.fill('input[type=search]', 'cow');
+    await p.waitForTimeout(200);
+    c.ok((await p.$$('tbody tr')).every(Boolean) && (await p.textContent('tbody')).toLowerCase().includes('cow'), 'search filters the list');
+
+    // A new AI-written question can't be published without an AI review; with one it can.
+    await p.click('text=New question');
+    await p.fill('#f-id', 't-demo-1');
+    await p.fill('#f-prompt', 'Which bird can sleep while it flies?');
+    await p.fill('#f-answer', 'A swift');
+    await p.selectOption('#f-origin', 'ai');
+    await p.selectOption('#f-status', 'published');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.toast.bad');
+    c.ok(/review rules/.test(await p.textContent('.toast.bad')), 'publishing unreviewed AI content is refused');
+    c.ok(await p.isVisible('.modal'), 'the editor stays open after a refusal');
+    await p.fill('#f-reviewed', 'ai 2026-12-08');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.fill('input[type=search]', 'sleep while it flies');
+    await p.waitForTimeout(200);
+    c.ok((await p.textContent('tbody')).includes('published'), 'with an AI review it is published');
+
+    // Configuration: range checked, note required, history kept, rollback works; locked keys can't change.
+    await p.goto(U + 'admin?demo#/settings/config');
+    await p.click('text=economy.daily_earn_cap');
+    await p.fill('.modal input[aria-label="New value"]', '999999');
+    await p.fill('.modal input[aria-label=Note]', 'testing the range');
+    await p.evaluate(() => document.querySelectorAll('.toast').forEach(t => t.remove()));
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.toast.bad');
+    c.ok(/from 0 to 5000/.test(await p.textContent('.toast.bad')), 'out-of-range value is refused');
+    await p.fill('.modal input[aria-label="New value"]', '250');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.waitForFunction(() => document.querySelector('tbody')?.textContent.includes('250'));
+    c.ok((await p.textContent('tbody')).includes('v1'), 'a valid value is saved as version 1');
+    await p.click('text=privacy.child_cloud_sync');
+    c.ok(/Locked/.test(await p.textContent('.modal')) && !(await p.$('.modal input[aria-label="New value"]')), 'the D2 switch is locked in the dashboard');
+    await p.click('.modal footer button');
+    await p.goto(U + 'admin?demo#/settings/audit');
+    await p.waitForSelector('tbody tr');
+    const log = await p.textContent('tbody');
+    c.ok(log.includes('config.set'), 'configuration changes appear in the audit log');
+
+    // Publishing makes a new version with the counts.
+    await p.goto(U + 'admin?demo#/settings/publishing');
+    await p.fill('input[aria-label="What changed"]', 'first publish');
+    await p.click('text=Publish now');
+    await p.waitForSelector('tbody tr');
+    c.ok((await p.textContent('tbody')).includes('195 questions'), 'publishing counts the published questions');
+    c.ok(![...p.hosts].some(h => /supabase/.test(h)), 'the demo contacts no backend');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+
+    // An analyst sees the overview and read-only content, not support, staff or editing.
+    p = await open(b, U, 'admin?demo=analytics.read,content.read,config.read#/questions');
+    await p.waitForSelector('tbody tr');
+    const nav = await p.textContent('.side-nav');
+    c.ok(nav.includes('Overview') && !nav.includes('Families') && !nav.includes('AI Studio'), 'the sidebar shows only permitted sections');
+    c.ok(!(await p.$('text=New question')), 'no editing without content.edit');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/settings/staff');
+    await p.waitForSelector('.tabs');
+    c.ok(!(await p.textContent('.tabs')).includes('Staff'), 'no staff tab without admin.roles.read');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];

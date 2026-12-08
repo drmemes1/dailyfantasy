@@ -45,7 +45,7 @@ Each phase is a set of commits on the working branch, deployable at every commit
 - Ledger (append-only), wallets, discoveries with duplicate rewards, purchases, admin adjustments, reconciliation, guest import: the database functions are built in Phase 1 because the security tests depend on them.
 - Remaining: missions and expeditions tables (with F6), wiring the local engines (F4a, F4b) to the outbox, the account page.
 
-### Phase 3: admin foundation
+### Phase 3: admin foundation (built December 8, 2026)
 - `/admin` page (lazy-loaded, never part of the car screen), the design in the owner's reference screenshot (dark, lime accent, sidebar).
 - Admin sign-in with a second factor (the database requires `aal2` for every admin permission), roles screen, overview with real metrics only, collection, garage and question studios, asset library with upload validation.
 - Vercel functions in `api/admin/` only for actions that need the service key (inviting admins, bulk import).

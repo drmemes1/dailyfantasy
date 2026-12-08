@@ -12,7 +12,8 @@ function serve() {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p === '/') p = '/index.html';
-    if (p === '/diagnostics') p = '/diagnostics.html';   // the same rewrite as vercel.json
+    if (p === '/diagnostics') p = '/diagnostics.html';   // the same rewrites as vercel.json
+    if (p === '/admin') p = '/admin.html';
     const f = path.join(PUBLIC, path.normalize(p));
     if (!f.startsWith(PUBLIC) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });

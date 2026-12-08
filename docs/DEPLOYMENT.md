@@ -22,6 +22,7 @@ See `.env.example`. For local work copy it to `.env.local`, which git ignores.
 |---|---|---|
 | `VITE_SUPABASE_URL` | Vercel (all environments), `.env.local` | `https://<project>.supabase.co` |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | same | The publishable key (Project Settings, API Keys). Safe in a page because Row Level Security protects the data |
+| `VITE_GROO_ENV` | Vercel, per environment | `Development`, `Staging` or `Production`: the badge on `/admin` |
 | `VITE_AUTH_PROVIDERS` | optional | `google,apple` to show those buttons; empty means email code only |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel only, server functions only, when the first one exists | The secret key. Never a `VITE_` name |
 
@@ -50,6 +51,7 @@ Vite reads these at build time, so redeploy after changing them.
 
 - The car screen loads with no Supabase requests (the library is only in `/account`'s chunk).
 - `/account` sends a code and signs in.
+- `/admin` asks for the code, then the authenticator, then shows the sections your role allows.
 - `select public.current_content_manifest();` returns the latest manifest, or null before the first publish.
 
 ## Rolling back

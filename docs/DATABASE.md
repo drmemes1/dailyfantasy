@@ -25,6 +25,7 @@ The migration filenames carry the version each was recorded under on the develop
 | `…024308_storage_publishing_privacy.sql` | Storage buckets and policies, `content_publications` (the published manifests), data export, the support summary |
 | `…024339_reference_data.sql` | Roles, permissions, configuration keys, flags, the currency, rewards, categories, expeditions, the 8 rides |
 | `…030328_foreign_key_indexes.sql` | An index for every foreign key |
+| `…122629_admin_dashboard.sql` | The dashboard's read functions: overview totals, staff list, grant by email, family lookup, deletion queue |
 
 `supabase/seed.sql` holds the 194 published trivia questions. It is generated from `content/` by `npm run seed:export` and never edited by hand; `./test.sh` fails if it is out of date. Rows that already exist are left alone, so dashboard edits survive a re-run.
 

@@ -46,9 +46,16 @@ The database decides, never the page. Hiding a button is only convenience.
 
 ## How it is checked
 
-- `npm run test:db`: 59 tests against every migration, run as the real roles. They cover RLS on every table, the fixed `search_path`, the anonymous surface, cross-family isolation, the D2 gate, admin MFA, the last-super-admin rule, idempotent replay, caps, insufficient funds, append-only history and storage paths. They run in CI on every push.
+- `npm run test:db`: 64 tests against every migration, run as the real roles. They cover RLS on every table, the fixed `search_path`, the anonymous surface, cross-family isolation, the D2 gate, admin MFA, the last-super-admin rule, idempotent replay, caps, insufficient funds, append-only history and storage paths. They run in CI on every push.
+- `node tests/browser/run.js admin`: the dashboard in demo mode. It checks the review rules, locked settings, the audit log, and that the sidebar follows permissions.
 - A mutation check during development (opening a profile policy, removing the daily cap) made the expected tests fail.
 - After every migration on a real project: Supabase's security and performance advisors. On December 8, 2026 the development project had no security errors. The only warnings are for the functions that are callable on purpose, each of which checks its caller.
+
+## The admin page
+
+- `/admin` is its own page with `noindex`, `X-Frame-Options: DENY`, no referrer and no caching (vercel.json).
+- Getting in takes an email code, then an authenticator code, then a role. The database checks all three on every request.
+- Support lookups by email need a written reason and are logged.
 
 ## Reporting a problem
 

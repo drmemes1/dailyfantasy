@@ -27,10 +27,10 @@ export function oauthProviders(env: Record<string, string | undefined> = import.
   return (env.VITE_AUTH_PROVIDERS ?? '').split(',').map(s => s.trim()).filter((p): p is 'google' | 'apple' => p === 'google' || p === 'apple');
 }
 
-export async function sendSignInCode(email: string): Promise<{ ok: boolean; error?: string }> {
+export async function sendSignInCode(email: string, returnPath = '/account'): Promise<{ ok: boolean; error?: string }> {
   const sb = await getClient();
   if (!sb) return { ok: false, error: 'not_configured' };
-  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/account' } });
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + returnPath } });
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
