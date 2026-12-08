@@ -68,7 +68,7 @@ const Book = (() => {
       '</div></section>').join('');
   }
   function open() {
-    if (!on() || !parked() || S.round() || S.busy()) return;
+    if (!on() || !parked() || S.round()) return;   // the same rule as Ask Groo, which it opens from
     if (S.panel() === 'ask') closeAsk();
     S.openPanel('book'); render($('#bookcards')); $('#game').classList.add('bookopen'); say('Your card book');
   }
