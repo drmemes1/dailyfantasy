@@ -12,6 +12,7 @@
     "remoteContent": false,
     "voice": false,
     "voiceCloud": false,
-    "childVoiceCloud": false
+    "childVoiceCloud": false,
+    "voiceAi": false
   }
 }

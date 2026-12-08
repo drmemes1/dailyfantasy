@@ -94,10 +94,32 @@ Answers matched on the device cost nothing, so real use should be lower than thi
 - **Delay.** About 1 to 2 seconds per turn is expected; answers matched on the device skip the AI entirely.
 - **Children's accuracy** in a noisy car is unpublished for every vendor: our own bake-off decides.
 
+## Anthropic's rules for products used by children
+
+Read on 8 December 2026: "Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors" (support.claude.com, article 9307344) and "Child safety guidance for developers" (article 15591275). Recheck both before launch.
+
+| Rule | Must or should | How Groo meets it |
+|---|---|---|
+| Tell users they are talking to an AI, not a person | **must** | Juniper says `v_ai_hello` once a trip, before her first AI answer. Parents read `AI_NOTICE` (`src/engine/ai`) before switching AI answers on |
+| Follow the Usage Policy, including all child-safety rules | **must** | Bounded prompt, both filters, no images, no uploads, no contact between users |
+| Comply with children's privacy laws (COPPA) and say so publicly | should (our responsibility) | Legal review before launch; children's audio and AI answers stay behind flags until then |
+| Age checks: only intended users | should | Only signed-in grown-ups can reach the AI endpoints (`guard`); children have no accounts |
+| Content moderation and filtering | should | What was heard is checked before it is sent (`checkHeard`: contact details, off-limits words, attempts to instruct the AI); every reply is checked before Juniper says it (`checkReply`) |
+| Monitoring and reporting | should | Metrics on every turn (dropped replies and why, never content); "report this answer" (`/api/report`) keeps Juniper's words for a person to review; logs for transparency reporting |
+| Child-safety system prompt from Anthropic | should, where offered | Not published; ask Anthropic for it when the key is set up and add it to `SYSTEM_PROMPT` |
+| Report apparent CSAM to NCMEC (US law) | **must** if it ever occurs | Groo takes no images or uploads and has no contact between users; reports name the process if anything is found |
+
+Anthropic audits organizations serving minors and can suspend accounts that don't have these safeguards.
+
+**Models.** Live answers: Claude Haiku 5.5 (`MODELS.live`; a child is waiting). Drafting questions, facts and voice lines in the Studio: Claude Sonnet 5.5 (`MODELS.draft`), with batch processing (50% off) because a person reviews every draft anyway.
+
+**Saved answers.** Hints, "tell me more" and wishes don't depend on what the player said, so each reply is saved by question, age and step, in the game for the trip and on the server, and costs nothing the second time. The pregenerated voice library will hold the common ones ahead of time.
+
 ## Switching it on
 
 | Flag | What it does | When |
 |---|---|---|
 | `voice` | Listening windows, on-device understanding, voice commands | after in-car testing |
 | `voiceCloud` | Clips from grown-ups may go to the speech provider | after the owner approves the providers and costs |
+| `voiceAi` | Juniper's AI answers (hints, tell me more, wishes, judging unclear answers); off until a parent switches it on after reading the AI notice | after keys, the owner's approval and in-car testing |
 | `childVoiceCloud` | Clips may go out while a child is listening (also needs recorded consent) | after the privacy review, zero-retention agreements and verifiable parental consent |

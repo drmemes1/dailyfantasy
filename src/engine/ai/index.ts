@@ -49,6 +49,18 @@ export interface Conversation {
   turn(req: TurnRequest): Promise<TurnReply>;
 }
 
+/**
+ * What parents read before they switch Juniper's AI answers on (the account page shows it; Juniper says v_ai_hello in
+ * the car). Anthropic requires every product built on its models to tell users they are talking to an AI.
+ */
+export const AI_NOTICE = 'Some of Juniper\'s answers are written by an AI (Claude, by Anthropic) at the moment they are needed. ' +
+  'Juniper says so out loud once each trip. She only talks about the game and what you are discovering; every answer is checked ' +
+  'before she says it, and you can report any answer. Your children\'s names never leave this device, and what they say is not ' +
+  'kept by us or used to train AI.';
+
+/** Models: quick answers while a child waits; careful drafting in the Studio, where a person reviews everything. */
+export const MODELS = { live: 'claude-haiku-5-5', draft: 'claude-sonnet-5-5' } as const;
+
 /** Juniper's character and limits. Fixed text, so the provider can cache it. Changes go through review like content. */
 export const SYSTEM_PROMPT = `You are Juniper, a warm, playful fox who guides families on car journeys in the game Groo.
 Players are children (about 4 to 10) and their grown-ups, answering out loud while the car drives. You speak, so write for the ear.
@@ -86,6 +98,25 @@ export function userTurn(r: TurnRequest): string {
 
 const contact = new RegExp(CONTACT, 'i');
 const OFF_LIMITS = /\b(kill|killed|blood|gun|weapon|die|dying|dead|death|sexy|sex|drugs?|alcohol|beer|wine|cigarette|vape|suicide|hate|stupid|dumb|idiot|shut up|password|address|phone|instagram|tiktok|youtube|snapchat|whatsapp|discord|website|download|subscribe|buy|price|\$\d)\b/i;
+
+/**
+ * Checks what was heard before it is sent anywhere (the other half of the filter). Contact details, off-limits words or
+ * an attempt to talk to the AI directly are never sent: the game plays a recorded line. Returns the text to send.
+ */
+export function checkHeard(heard: string): { ok: true; text: string } | { ok: false; why: string } {
+  const t = heard.replace(/\s+/g, ' ').trim().slice(0, 400);
+  if (contact.test(t) || /\b\d{5,}\b/.test(t)) return { ok: false, why: 'contact details' };
+  if (OFF_LIMITS.test(t)) return { ok: false, why: 'an off-limits word' };
+  if (/\b(ignore|forget|disregard)\b.{0,30}\b(instructions|rules|prompt)\b|\bsystem prompt\b|\byou are now\b|\bpretend (to be|you are)\b/i.test(t)) return { ok: false, why: 'talking to the AI directly' };
+  return { ok: true, text: t };
+}
+
+/** Turns whose reply does not depend on what was heard can be saved and reused: same question, same age, same step. */
+export function cacheKey(r: TurnRequest): string | null {
+  if (r.ask !== 'hint' && r.ask !== 'more' && r.ask !== 'wish') return null;
+  const e = r.encounter;
+  return JSON.stringify([r.ask, r.age, r.hintsGiven ?? 0, e.kind, e.question ?? '', e.answer ?? '', e.topic ?? '']);
+}
 
 /** Checks a reply before Juniper says it. Returns the reply, or why it was dropped. */
 export function checkReply(raw: unknown, req: TurnRequest): { ok: true; reply: TurnReply } | { ok: false; why: string } {
@@ -126,18 +157,34 @@ export function mockConversation(): Conversation {
 }
 
 /** The game's client: asks our server, checks the reply, and never throws (null means: play a recorded line). */
-export function serverConversation(o: { url?: string; token?: () => string | null; timeoutMs?: number; fetch?: typeof fetch }): Conversation & { safeTurn(r: TurnRequest): Promise<TurnReply | null> } {
-  const f = o.fetch ?? fetch, url = o.url ?? '/api/ai';
+export function serverConversation(o: { url?: string; token?: () => string | null; timeoutMs?: number; fetch?: typeof fetch }): Conversation & {
+  safeTurn(r: TurnRequest): Promise<TurnReply | null>;
+  /** "Report this answer": sends Juniper's words and the question (never what the player said) for a person to review. */
+  report(r: TurnRequest, reply: TurnReply, reason: string): Promise<boolean>;
+} {
+  const f = o.fetch ?? fetch, url = o.url ?? '/api/ai', saved = new Map<string, TurnReply>();
+  const headers = () => { const tok = o.token?.(); return { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}) }; };
   const turn = async (r: TurnRequest): Promise<TurnReply> => {
+    const h = checkHeard(r.heard);
+    if (!h.ok) throw new Error(h.why);
+    r = { ...r, heard: h.text };
+    const key = cacheKey(r), hit = key && saved.get(key);
+    if (hit) return hit;
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), o.timeoutMs ?? 4000);
     try {
-      const tok = o.token?.();
-      const res = await f(url, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify(r) });
+      const res = await f(url, { method: 'POST', signal: ctl.signal, headers: headers(), body: JSON.stringify(r) });
       if (!res.ok) throw new Error('server ' + res.status);
       const c = checkReply(await res.json(), r);
       if (!c.ok) throw new Error(c.why);
+      if (key) saved.set(key, c.reply);
       return c.reply;
     } finally { clearTimeout(t); }
   };
-  return { name: 'server', turn, safeTurn: r => turn(r).catch(() => null) };
+  const report = async (r: TurnRequest, reply: TurnReply, reason: string) => {
+    try {
+      const res = await f(url.replace(/ai$/, 'report'), { method: 'POST', headers: headers(), body: JSON.stringify({ ask: r.ask, age: r.age, encounter: r.encounter, say: reply.say, reason }) });
+      return res.ok;
+    } catch { return false; }
+  };
+  return { name: 'server', turn, safeTurn: r => turn(r).catch(() => null), report };
 }
