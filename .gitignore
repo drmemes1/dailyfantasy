@@ -9,3 +9,6 @@ narration.json
 .cache/
 node_modules/
 .stage/
+.env
+.env.*
+!.env.example

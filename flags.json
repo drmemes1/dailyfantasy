@@ -10,6 +10,10 @@
     "economy": false,
     "namesPack": false,
     "remoteContent": false,
+    "accounts": false,
+    "cloudSync": false,
+    "childCloudSync": false,
+    "devicePairing": false,
     "voice": false,
     "voiceCloud": false,
     "childVoiceCloud": false

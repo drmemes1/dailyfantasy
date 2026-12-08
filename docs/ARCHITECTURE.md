@@ -341,26 +341,63 @@ tools/                    content build and validation, studio, audio generation
 
 Today's `content/*.txt` and `content/*.json` authoring formats stay. The content build compiles them into the bundle, so writers keep easy files.
 
-## 5. Data and database (Phase 3, after the owner's go-ahead and the legal review)
+## 5. Data and database (step F7; see [BACKEND_PLAN.md](BACKEND_PLAN.md), [DATABASE.md](DATABASE.md), [SECURITY.md](SECURITY.md))
 
-**Content catalogs are not database tables.** Collectibles, vehicles, accessories, missions and expeditions stay in versioned, reviewed content files (decision D7). The database stores only ownership and progress, which point to content by id plus `content_version`.
+Supabase provides Postgres, Auth and Storage. The schema lives in versioned migrations under `supabase/migrations/` and is tested on a local Postgres in `tests/db/`. One Supabase project exists (development); staging and production wait for the owner.
 
-| Table | Purpose | Notes |
-|---|---|---|
-| `families` | A family group | |
-| `family_members` | Adult accounts in a family (`auth.users`) | Adults only |
-| `player_profiles` | Game profiles | **Depends on D2.** Under today's rules this table holds no child data: child profiles stay on the device |
-| `player_collectibles` | Discoveries per profile | Depends on D2 for child profiles |
-| `player_vehicles`, `player_accessories` | Ownership | |
-| `wallet_transactions` | The gem ledger, append only | `unique(profile_id, reward_key)` |
-| `player_missions` | Mission progress | |
-| `game_sessions` | Start, end, mode, device count | **No location history**, ever, by default |
-| `reward_events` | Reward records for deduplication and audit | `unique(reward_key)` |
-| `consent_records` | Parental consent and permissions | Who, what, when, version of the notice |
+**D2 is decided: option B.** Families can sign in and sync, behind flags that are all off by default (`accounts`, `cloudSync`, `childCloudSync`, `devicePairing` in `flags.json`). It is built now and switched on later, not at public launch. Testing uses synthetic profiles and adult testers only.
 
-- **Row Level Security everywhere:** a row is readable and writable only by adults in its family.
-- **Server-only writes:** rewards and purchases go through one database function per action, called by a Vercel function, applied in a single transaction with the idempotency key. The browser never writes balances.
-- **Keys:** only in environment variables, never a service key in the browser.
+### What is stored, and what is not
+
+| Kept in the cloud | Stays on the device |
+|---|---|
+| Parent accounts (email, for signing in) | Every name: riders' first names, nicknames, callsigns |
+| Families, memberships (owner, guardian, member) | Age bands (they choose the questions on the device) |
+| Player profiles: a random id, `adult`, `child` or `shared`, an avatar id, the chosen ride | Drawings, the travel journal, family moments (they hold names or places) |
+| The shared family collection (one `shared` profile per family) and each child's own | Map and display settings for this screen |
+| Gems: the ledger, with the game's reward keys as idempotency keys | Anything about where the car is or was |
+| Collections, rides and accessories owned, avatars, missions, achievements, question progress | Audio (D4) |
+| Parental consent records, privacy settings, paired devices, deletion requests | |
+
+Never asked for, anywhere: a child's email, full name or birth date. No precise location history: places are never stored with a time.
+
+### Tables (F7 adds the ones in bold)
+
+- `families`, `family_memberships`, `user_profiles`: as before. Accounts are adults only.
+- `player_profiles`: the **nickname and age band columns are removed**; a profile is a random id, a kind, an avatar and a ride. **A `shared` profile** is made with every family and holds the family book and the family wallet (the device's profile `family`).
+- **`profile_progress`** (profile, name, value, version): the saved values that sync, from an allow-list: `collection`, `found`, `asked`, `disc`, `score`, `ride`, `used`, `avatar`, `missions`, `achievements`. Values are size-limited JSON. A write names the version it started from; if the server has moved on, the write is refused and the device merges (below).
+- **`family_settings`** (privacy settings, one row per family): sync on or off, pairing allowed, and children's cloud sync. Off is the default for children; it also needs the locked database setting `privacy.child_cloud_sync` and a parental consent record.
+- **`paired_devices`** and **`pairing_codes`**: a car linked to a family. Only a hash of the device's secret is stored.
+- Wallets, the ledger, ownership, consent and deletion requests: as before.
+
+### Who can do what (Row Level Security on every table)
+
+- A family's rows are visible only to the adults in it. Another family's rows are invisible, and writes to them are refused; `tests/db/` tries both for every table.
+- Nothing family-owned is written directly from the browser except renaming a family and choosing an avatar or ride. Gems, ownership, progress, pairing and settings go through database functions that check the caller, run in one transaction, and are idempotent.
+- **Children's profiles are refused by the database** unless all three hold: the locked setting `privacy.child_cloud_sync` (off until the privacy review and verifiable parental consent are in place, and changed only by a migration), the family's own setting, and an unrevoked `child_cloud_sync` consent record. Revoking that consent deletes the family's child profiles from the cloud.
+- Staff have no access to family tables. Support reads go through audited functions that never return names.
+
+### Device pairing (the car never signs in)
+
+1. The car, parked, calls `pair_start()` and shows a six-character code and a QR code for `/account#pair=CODE`. The code expires after 10 minutes. The car keeps a random device secret; the database keeps only its SHA-256 hash.
+2. A parent, signed in on a phone, approves the code for one family with `pair_approve(code, family)`. Wrong codes are counted, and an account that keeps guessing is stopped for an hour.
+3. The car learns it is linked with `pair_status(secret)`. From then on it calls `device_call(secret, operation, arguments)`, which checks the secret and acts for that family only, with the same functions and checks a signed-in parent uses.
+4. A parent unlinks a car from the account page (`pair_unlink(device)`), or the car unlinks itself. An unlinked car falls back to guest play with what it has saved.
+
+### Sync (offline first)
+
+- The game keeps reading and writing `GrooEngine.saved` exactly as today. Sync is a storage provider behind it (`src/backend/`): it watches writes to the allow-listed names, queues them in the outbox, and sends them when there is a connection. The game never waits for it.
+- Gems and cards keep their reward keys. The server ledger uses the same key as its idempotency key, so a reward replayed by the outbox, a second device or a guest import counts once.
+- Conflicts: the server keeps a version per value. Card books and question lists merge as sets (union); counts take the larger value; the chosen ride and avatar take the latest write. Gems are never merged: the server ledger is the balance.
+- **Built (F7b):** `src/backend/cloud/` (merge rules, the provider, the car's link), built into `cloud.js`, which `engine.js` adds to the page only when `cloudSync` or `devicePairing` is on. The saved store gained two hooks for it, `onChange` and `receive`; the game calls neither. Gems through the server ledger come next: the local ledger's reward keys become the outbox's idempotency keys.
+- **Built (F7c):** the car's "Link this car" panel on the start screen (`src/backend/cloud/pair.ts`, behind `devicePairing`): shown only while parked, closed the moment the car moves. It shows a six-character code and a QR code of `/account#pair=CODE`, asks every 3 seconds whether a parent approved it, then keeps the secret and starts sync. A linked car can unlink itself (two presses). The account page (behind `accounts`): link a car by code (filled in from the QR, kept through sign-in, removed from the address bar), per-family privacy settings, linked cars with unlink, consents with withdraw, export and deletion. Children's switch is shown disabled until `privacy.child_cloud_sync` is opened, and then records consent before turning on.
+- **Guest mode is unchanged.** A car's first sync after linking sends everything it has, and the merge rules only add (union of cards and finds, the higher score), so a guest's progress joins the family without anything being lost or asked. Gems join when they move to the server ledger (next step), through `import_guest_progress` with the existing gem cap.
+
+### Privacy controls
+
+Export (`export_my_data`), account deletion (requested by the parent, processed with the audit log), consent records and revoking them, privacy settings, and unlinking devices are all on the account page from the first release.
+
+- **Keys:** only the publishable (anon) key reaches the browser, and RLS is what makes it safe. The service role key lives only in server environment variables, and nothing in the browser or the car needs it.
 
 ## 6. Procedural world
 
@@ -414,6 +451,7 @@ Each decision is either made here (with the reason), or waits for the owner.
 | D4 | **Speech and AI conversation.** Options were loudness only, on-device recognition, or consented server recognition. | **Made (December 2026): full voice interaction.** Speech-to-text, answer matching by meaning, hints, follow-ups, voice commands and choices, family challenges, natural text-to-speech, and bounded, age-appropriate AI conversation. Provider-agnostic interfaces; providers chosen on Tesla compatibility, children's speech, cabin noise, latency, privacy and cost, and shown to the owner with costs before any key is turned on. Short listening windows with a visible indicator; only the needed clip is sent; minimal retention, no training, no voiceprints. Children's voices go to a provider only after the privacy review and consent; development uses adult testers and synthetic audio. Recordings and loudness stay as the fallback offline. Step F8. |
 | D5 | **Map tiles as cells before H3.** The game already works in zoom-14 tiles. They are stable, free and need no extra library. H3 is added only if hexagon cells give a measured benefit. | Made |
 | D6 | **AI content through an offline studio first.** It's written and AI-reviewed in Claude Code sessions, with no API key and no AI at runtime. An API adapter (Claude or OpenAI) comes later, behind the same review rules, once the owner approves a paid service (RULES 17). | Made (owner's choice) |
-| D7 | **Catalogs in content files, not database tables.** One reviewed, versioned source that works offline and is validated in the build. The database stores only ownership. | Made |
+| D7 | **Catalogs in content files, not database tables.** One reviewed, versioned source that works offline and is validated in the build. The database stores only ownership. | Replaced by D10 (owner's backend brief, December 2026) |
 | D8 | **Keep the Python audio step.** Piper is a Python tool; recording stays a build step. Content validation moves to TypeScript and Zod, so the game, the tools and the server share one schema. | Made |
 | D9 | **Two map renderers stay separate.** `tiles.js` decodes map data for game logic (what kind of place this is), and MapLibre draws the map. This keeps game logic working when no map can be drawn. | Made |
+| D10 | **The database is the authoring source; the game reads a published manifest.** The owner wants to add content from a dashboard without code. Catalog tables (`collectibles`, `vehicles`, `questions`, ...) hold drafts, reviews and history. Publishing writes one versioned manifest in the existing bundle format (`schema: 1`, `items[]`) to `content_publications`; the game never queries tables. *Revised in Phase 4:* the game only speaks recorded lines, so published content reaches it **through the build**, not at runtime. With `GROO_CONTENT_SOURCE=published` the build reads `current_content_manifest()` and the feature flags with the publishable key (`tools/published.py`), checks every question with the same rules as the content files, leaves out any with problems (with a warning), and Juniper records the rest. If the database can't be read the build uses the content files, unless `GROO_REQUIRE_PUBLISHED=1`. The bundle records which publication it carries. The car never calls the database; `remoteContent` stays off. The content files in `content/` stay the source for the built-in bundle and seed the database. Review rules (AI review for `origin: ai`, AI and human review for `origin: community`) are enforced by the database when an item is published. | Made |

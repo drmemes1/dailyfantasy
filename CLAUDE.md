@@ -48,6 +48,14 @@ npm ci
 ```
 
 ```bash
+npm run test:db
+```
+
+```bash
+npm run seed:export
+```
+
+```bash
 bash build.sh
 ```
 
@@ -59,4 +67,4 @@ node tests/browser/run.js
 python3 tools/studio.py
 ```
 
-`npm ci` installs Vite, TypeScript, Vitest and Playwright. `./test.sh` runs the content tests (Python), the logic tests (Vitest, in `tests/unit/`) and the type check. `node tests/browser/run.js` runs the browser tests and simulated drives against `public/` (build first; add a word to run only matching tests). GitHub Actions runs both on every push. `build.sh` needs `python3.12` for the voice step. It runs the tests, puts the content, scripts and recordings in `.stage/` (Python), then Vite builds the pages into `public/`. New engine code goes in `src/` as TypeScript. Serve the build with `cd public && python3 -m http.server 8123` and try a simulated drive with `?sim=sample`. The studio runs on this computer only, at http://localhost:8700.
+`npm ci` installs Vite, TypeScript, Vitest and Playwright. `./test.sh` runs the content tests (Python), the logic tests (Vitest, in `tests/unit/`), the type check, the seed check and the database tests. `npm run test:db` runs only the database tests: every migration in `supabase/migrations/` on a throwaway local Postgres (needs the PostgreSQL 16+ server binaries; see `docs/DATABASE.md`). `npm run seed:export` regenerates `supabase/seed.sql` from `content/`. The backend is in `supabase/` and `src/backend/`; read `docs/DATABASE.md` and `docs/SECURITY.md` before changing it, and never put a secret key in a `VITE_` variable. `node tests/browser/run.js` runs the browser tests and simulated drives against `public/` (build first; add a word to run only matching tests). GitHub Actions runs both on every push. `build.sh` needs `python3.12` for the voice step. It runs the tests, puts the content, scripts and recordings in `.stage/` (Python), then Vite builds the pages into `public/`. New engine code goes in `src/` as TypeScript. Serve the build with `cd public && python3 -m http.server 8123` and try a simulated drive with `?sim=sample`. The studio runs on this computer only, at http://localhost:8700.
