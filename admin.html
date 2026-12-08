@@ -116,7 +116,20 @@
     ul.changes { columns: 2; column-gap: 24px; } ul.changes li { break-inside: avoid; margin: 3px 0; }
     details summary { cursor: pointer; color: var(--accent-text); font-weight: 700; margin: 6px 0; }
     .toolbar.sim label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .toolbar.sim input { width: 120px; }
+    .toolbar.sim input:not([type=checkbox]) { width: 120px; }
+    .toolbar.sim label.check { flex-direction: row; align-items: center; gap: 8px; align-self: flex-end; min-height: 42px; color: var(--text); }
+    .sim-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+    .sim-stage { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); min-height: 200px; }
+    .sim-frame { width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: 16px; background: #000; display: block; }
+    .sim-tip { margin: 0 0 10px; font-weight: 700; color: var(--accent-text); }
+    .sim-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sim-summary .stat { padding: 12px 14px; } .sim-summary .stat-value { font-size: 22px; }
+    ol.timeline { list-style: none; margin: 8px 0 0; padding: 0; max-height: 520px; overflow-y: auto; font-size: 14px; }
+    ol.timeline li { display: flex; gap: 10px; padding: 5px 2px; border-top: 1px solid var(--line); }
+    ol.timeline .when { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 44px; }
+    ol.timeline .t-clip span:last-child { color: var(--accent-text); } ol.timeline .t-network span:last-child { color: var(--warn); }
+    ol.timeline .t-note span:last-child { color: var(--muted); font-style: italic; }
+    @media (max-width: 1100px) { .sim-grid { grid-template-columns: 1fr; } }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; padding: 2px 4px 2px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); }
     .chip-x { background: none; border: 0; color: inherit; min-height: 0; padding: 0 6px; font-size: 15px; }

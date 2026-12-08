@@ -1,0 +1,33 @@
+{
+ "about": "Every route in routes/, for the Studio simulator. Made by tools/make_routes.py.",
+ "routes": [
+  {
+   "name": "brake",
+   "about": "Sample route for desk testing, traced from OpenStreetMap roads: north across the Golden Gate Bridge from the toll plaza. Not anyone's real trip. points are [lat, lon, mph]; mph is optional and applies from that point on. This one brakes hard in the middle, so the leg it happens in earns no calm star.",
+   "miles": 2.0,
+   "minutes": 3.0,
+   "parks": false
+  },
+  {
+   "name": "long",
+   "about": "The sample route driven there and back 12 times (about 30 minutes), for timing long drives in the Studio simulator and the simulated-drive tests. Made by tools/make_routes.py from routes/sample.json. Not anyone's real trip.",
+   "miles": 23.9,
+   "minutes": 31.9,
+   "parks": false
+  },
+  {
+   "name": "park",
+   "about": "A short drive that stops and stays parked, to try Ask Groo. mph 0 parks the car.",
+   "miles": 0.1,
+   "minutes": 0.1,
+   "parks": true
+  },
+  {
+   "name": "sample",
+   "about": "Sample route for desk testing, traced from OpenStreetMap roads: north across the Golden Gate Bridge from the toll plaza. Not anyone's real trip. points are [lat, lon, mph]; mph is optional and applies from that point on.",
+   "miles": 2.0,
+   "minutes": 2.7,
+   "parks": false
+  }
+ ]
+}

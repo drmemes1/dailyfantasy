@@ -30,8 +30,17 @@ With no Supabase variables set, `/admin` says it is not connected and offers `?d
 | Knowledge | Questions (editor with history), and Coverage: published questions by place and age band, with gaps | `content.read` to see, `content.edit` to change |
 | Publishing | What this deployment carries, a preview with changes and warnings, publish, history and going back | `content.read`, `content.publish` |
 | Economy | Earning simulator, limits, reward definitions, wallet check, wallet adjustment | `content.read`, `economy.read`, `economy.adjust` |
+| Simulator | Drives the real built game along a route in `routes/` at up to 60× speed (the half-hour `long` route takes about a minute at 30×) and shows its events, Juniper's clips, distance, the game's tallies, and offline behaviour. Riders and chattiness are set in the game's own setup screen in the frame. The frame gets no microphone or location, and this browser's game data is backed up first and put back afterwards | `content.read` |
 | Families | Find a parent's families by email (with a reason), family summary, deletion requests | `families.read`, `privacy.manage` |
 | Settings | Configuration with history and rollback, feature flags, staff and roles, audit log | per tab |
+
+## The simulator, in more detail
+
+- **No second engine.** The frame loads the deployed game with `?sim=<route>&speed=<n>&seed=<n>`; the Studio only watches it: the engine's event bus (`E.bus`, as the browser tests do), the narration files it fetches, and its on-screen tallies. Events from engines added later (cards, gems) appear by name without Studio changes.
+- **Speed.** The game's clock runs up to 60×, but Juniper speaks in real time, so at high speeds the car outruns her and fewer encounters fit than on a real drive. Judge pacing at 10×.
+- **Offline** blocks the game's own requests from that moment (place detection, recordings, content). The drawn map may keep tiles it already has.
+- **Routes** are files in `routes/`, listed in `routes/index.json`. `long.json` is made from `sample.json` by `python3 tools/make_routes.py`; run it after adding or changing a route (a test checks it). Choosing any place on a map needs a routing service, which is a new external service and needs the owner's approval.
+- **Not yet:** expedition choice, and riders and chattiness set from the Studio. Both need a small studio hook in the game, which waits until the game's saved-data step (F3) has landed, so the two sessions don't edit the same code.
 
 ## The first super admin
 

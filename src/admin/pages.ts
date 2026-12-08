@@ -3,6 +3,7 @@
 import { can } from './api';
 import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
+import { simulatorPage } from './simulator';
 import type { Ctx } from './catalog';
 import { attempt, card, empty, h, modal, pill, stat, succeeded, table, toast, when } from './ui';
 
@@ -349,6 +350,7 @@ export const PAGES: Page[] = [
   { id: 'knowledge', label: 'Knowledge', icon: '?', allowed: p => can(p, 'content.read'), render: c => knowledge(c) },
   { id: 'expeditions', label: 'Expeditions', icon: '⚑', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'expeditions', 'Themed journeys. They stay drafts until the expedition feature is switched on.') },
   { id: 'economy', label: 'Economy', icon: '◇', allowed: p => can(p, 'economy.read') || can(p, 'content.read'), render: economy },
+  { id: 'simulator', label: 'Simulator', icon: '▶', allowed: p => can(p, 'content.read'), render: simulatorPage },
   { id: 'families', label: 'Families', icon: '♥', allowed: p => can(p, 'families.read') || can(p, 'privacy.manage'), render: families },
   { id: 'publishing', label: 'Publishing', icon: '↑', allowed: p => can(p, 'content.read'), render: publishing },
   { id: 'settings', label: 'Settings', icon: '⚙', allowed: () => true, render: c => settings(c) },

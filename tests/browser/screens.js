@@ -56,6 +56,40 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['studio simulator: drives the real game, watches it, and puts this browser\'s game data back', async (b, U, c) => {
+    const p = await open(b, U, 'admin?demo#/simulator');
+    await p.waitForSelector('select[aria-label=Route]');
+    // Game data a family already has on this browser must survive a simulated drive.
+    await p.evaluate(() => { localStorage.setItem('tr_found', '["keep-me"]'); localStorage.removeItem('tr_asked'); });
+    c.ok((await p.$$eval('select[aria-label=Route] option', o => o.map(x => x.value))).includes('long'), 'the half-hour route is offered');
+    c.ok(/about 64 seconds/.test(await p.textContent('main')), 'a 30-minute drive takes about a minute at 30x');
+    await p.selectOption('select[aria-label=Speed]', '60');
+    await p.click('text=Load the game');
+    const game = await (await p.waitForSelector('iframe.sim-frame')).contentFrame();
+    await game.waitForSelector('#startTrip', { state: 'attached' });
+    c.ok(new URL(game.url()).searchParams.get('sim') === 'long' && new URL(game.url()).searchParams.get('speed') === '60', 'the frame runs the real game on the chosen route and speed');
+    await game.click('button[data-m="m"]');
+    await game.click('#startTrip');   // a real tap inside the game, as a family would
+    await p.waitForFunction(() => /Adventure started/.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 30000 });
+    c.ok(true, 'the timeline shows the engine\'s events');
+    await p.waitForFunction(() => /Juniper: /.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 60000 }).catch(() => {});
+    c.ok(/Juniper: /.test(await p.textContent('.timeline')), 'Juniper\'s clips are listed');
+    await p.waitForFunction(() => /[1-9][0-9.]* mi/.test(document.querySelector('.sim-summary')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
+    c.ok(/[1-9][0-9.]* mi/.test(await p.textContent('.sim-summary')), 'distance builds up faster than real time: ' + (await p.textContent('.sim-summary')).slice(0, 80));
+    await p.check('input[aria-label=Offline]');
+    await p.waitForFunction(() => /Network off/.test(document.querySelector('.timeline')?.textContent || ''));
+    c.ok(true, 'the network can be switched off mid-drive');
+    c.ok(await game.evaluate(() => !document.querySelector('script[src*="admin"]') && !performance.getEntriesByType('resource').some(r => /\/assets\/admin-/.test(r.name))), 'the game frame loads nothing from the Studio bundle');
+    c.ok(await game.evaluate(() => localStorage.getItem('tr_asked') !== null || localStorage.getItem('tr_found') !== null), 'the game saved progress while it ran');
+    await p.click('text=Stop and put my data back');
+    c.ok(await p.evaluate(() => localStorage.getItem('tr_found') === '["keep-me"]' && localStorage.getItem('tr_asked') === null && !localStorage.getItem('groo-studio-sim-backup')), 'stopping puts this browser\'s game data back exactly');
+    c.ok(!(await p.$('iframe.sim-frame')), 'the game frame is gone');
+    const errs = p.errs.filter(e => !/Permissions policy violation: (microphone|geolocation)/.test(e));   // the frame is denied both on purpose
+    c.ok(p.errs.length > errs.length, 'the simulated game is refused the microphone');
+    c.ok(errs.length === 0, 'no script errors ' + errs.join(' | '));
+    await p.close();
+  }],
+
   ['admin dashboard: sign-in gate, demo editing, review rules, permissions', async (b, U, c) => {
     // This build has no backend configured, so /admin says so and offers the demo.
     let p = await open(b, U, 'admin');
@@ -70,7 +104,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Knowledge', 'an old #/questions address opens Knowledge');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,World,Collections,Garage,Knowledge,Expeditions,Economy,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,World,Collections,Garage,Knowledge,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 246, 247)', 'light by default (off-white)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
