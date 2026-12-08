@@ -88,7 +88,11 @@ async function secondFactor(hasFactor: boolean) {
     factorId = data?.totp.find(f => f.status === 'verified')?.id ?? '';
     parts.push(h('p', { class: 'muted' }, 'Enter the six-digit code from your authenticator app.'));
   } else {
-    const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Groo admin ${new Date().toISOString().slice(0, 10)}` });
+    // A setup that was started and never finished (a reload, a QR shown to someone else) is removed first, so every
+    // visit shows a fresh key and the names never clash.
+    const { data: existing } = await sb.auth.mfa.listFactors();
+    for (const f of existing?.all ?? []) if (f.factor_type === 'totp' && f.status === 'unverified') await sb.auth.mfa.unenroll({ factorId: f.id });
+    const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Groo admin ${new Date().toISOString().slice(0, 16).replace('T', ' ')}` });
     if (error || !data) return screen('Second factor', h('p', { class: 'msg' }, `Couldn't start: ${error?.message ?? 'unknown error'}. Is TOTP turned on in Supabase Auth?`));
     factorId = data.id;
     parts.push(h('p', { class: 'muted' }, 'Admin pages need a second factor. Scan this with an authenticator app (1Password, Google Authenticator, Authy…), then enter the code it shows.'),
