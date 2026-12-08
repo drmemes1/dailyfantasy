@@ -1,7 +1,7 @@
 """Compile Groo's content files into one validated bundle.
 
 Usage (from the repository folder; plain Python, no packages needed):
-    python3 tools/build_content.py            # writes public/content/bundle.json and narration.json
+    python3 tools/build_content.py            # writes .stage/content/bundle.json and narration.json
     python3 tools/build_content.py --check    # validate only
 
 Everything Juniper can say or show becomes one item with the same fields (see docs/CONTENT.md and content/schema.json):
@@ -16,6 +16,7 @@ import hashlib, json, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
+STAGE = '.stage'   # files copied into the site as they are; Vite builds the pages around them (see build.py)
 SCHEMA = json.load(open(P('content', 'schema.json'), encoding='utf-8'))
 BASELINE = '2026-12-07'          # created/updated date for entries that do not give one
 AGES_WORDS = {'little': ['4-6'], 'big': ['7-10'], 'grown-up': ['grown-up'], 'grownup': ['grown-up'], 'all': ['all'], 'everyone': ['all']}
@@ -359,8 +360,8 @@ def main():
     print('Content check passed:', ', '.join(f'{n} {t}' for t, n in b['counts'].items()), '· version', b['version'])
     if '--check' in sys.argv:
         return
-    os.makedirs(P('public', 'content'), exist_ok=True)
-    json.dump(b, open(P('public', 'content', 'bundle.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    os.makedirs(P(STAGE, 'content'), exist_ok=True)
+    json.dump(b, open(P(STAGE, 'content', 'bundle.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'lines': narration, 'names': names}, open(P('narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 

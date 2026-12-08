@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
       - run: ./test.sh
 
   browser:
@@ -33,7 +34,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
       # Juniper's voice and the recordings already made, so a build only records lines that changed.
       - uses: actions/cache@v4
         with:
@@ -43,5 +45,5 @@ jobs:
           key: voice-${{ hashFiles('content/**', 'world.json', 'places.json') }}
           restore-keys: voice-
       - run: bash build.sh
-      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium
       - run: node tests/browser/run.js

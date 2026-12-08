@@ -9,3 +9,4 @@ __pycache__/
 narration.json
 _audio_cache/
 node_modules/
+.stage/

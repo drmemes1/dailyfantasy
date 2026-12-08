@@ -1,6 +1,6 @@
 {
   "buildCommand": "bash build.sh",
-  "installCommand": "echo skip",
+  "installCommand": "npm ci",
   "outputDirectory": "public",
   "framework": null,
   "rewrites": [

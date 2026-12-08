@@ -1,6 +1,6 @@
-// Tests for the game's content provider and feature flags (content.js). Run: node --test tests/
-const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), vm = require('vm'), path = require('path');
-const SRC = fs.readFileSync(path.join(__dirname, '..', 'content.js'), 'utf8');
+// Tests for the game's content provider and feature flags (content.js). Run: npx vitest run
+const assert = require('node:assert'), fs = require('fs'), vm = require('vm'), path = require('path');
+const SRC = fs.readFileSync(path.join(__dirname, '..', '..', 'content.js'), 'utf8');
 
 function world({ bundle = null, bundleFails = false, cached = null, flags = {}, search = '' } = {}) {
   const store = new Map(); if (cached) store.set('bundle', JSON.stringify(cached));

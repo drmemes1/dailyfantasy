@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Runs every test: content validation (Python) and the game's logic (Node).
+# Runs the fast tests: content validation (Python), the game's logic (Vitest) and the type check.
+# The browser tests and simulated drives need a build first: bash build.sh, then node tests/browser/run.js
 set -e
 cd "$(dirname "$0")"
+[ -d node_modules ] || npm ci
 python3 -m unittest discover -s tests -q
-node --test tests/*.test.js
+npx --no-install vitest run
+npx --no-install tsc --noEmit

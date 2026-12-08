@@ -1,9 +1,13 @@
 set -e
+# The whole build, as Vercel runs it: tests, content and recordings (Python, into .stage/), then the pages (Vite, into public/).
 PY=$(command -v python3.12 || command -v python3)
 $PY --version
 $PY -m pip --version || { curl -sSL https://bootstrap.pypa.io/get-pip.py -o _gp.py && $PY _gp.py --user; }
 $PY -m pip install -q --target _py piper-tts lameenc
+[ -d node_modules ] || npm ci
 $PY -m unittest discover -s tests -q
+npx --no-install vitest run
 PYTHONPATH=_py $PY build.py
+npx --no-install vite build
 ls public public/audio | head -20
 du -sh public

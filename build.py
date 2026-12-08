@@ -1,13 +1,16 @@
 import json, os, sys, tarfile, urllib.request, wave, io, shutil, subprocess
 subprocess.check_call([sys.executable, "tools/build_content.py"])   # validates the content; a bad entry stops the build
 D = json.load(open("narration.json"))
-shutil.rmtree("public/audio", ignore_errors=True)   # no stale recordings from earlier builds
-os.makedirs("public/audio", exist_ok=True)
-for f in ("index.html", "test.html", "diagnostics.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json", "family.js", "together.js"):
-    shutil.copy(f, "public/" + f)
+# Everything that is copied as it is (scripts, data, recordings) goes into .stage/. Vite then builds the pages
+# (index.html, diagnostics.html, test.html) into public/ and copies .stage/ alongside them.
+S = ".stage"
+shutil.rmtree(S + "/audio", ignore_errors=True)   # no stale recordings from earlier builds
+os.makedirs(S + "/audio", exist_ok=True)
+for f in ("tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json", "family.js", "together.js"):
+    shutil.copy(f, f"{S}/{f}")
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
-        shutil.copytree(d, "public/" + d, dirs_exist_ok=True)
+        shutil.copytree(d, f"{S}/{d}", dirs_exist_ok=True)
 URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz"
 os.makedirs("_voice", exist_ok=True)
 tgz = os.environ.get("VOICE_TGZ", "_voice/v.tar.gz")
@@ -59,14 +62,14 @@ def record(text, rate=64):
 ext = "mp3" if lameenc else "wav"
 n = 0
 for k, text in D["lines"].items():
-    open(f"public/audio/{k}.{ext}", "wb").write(record(text))
+    open(f"{S}/audio/{k}.{ext}", "wb").write(record(text))
     n += 1
-json.dump({"ext": ext}, open("public/audio/format.json", "w"))
+json.dump({"ext": ext}, open(f"{S}/audio/format.json", "w"))
 print("built", n, "clips")
 
 # The names pack: every name on Juniper's list in one file. A family that turns it on downloads the whole list,
 # so the name they typed is looked up on their own device and never sent anywhere.
-os.makedirs("public/names", exist_ok=True)
+os.makedirs(f"{S}/names", exist_ok=True)
 pack = {k: base64.b64encode(record(name + "!", 32)).decode() for k, name in D.get("names", {}).items()}
-json.dump({"schema": 1, "ext": ext, "names": pack}, open("public/names/pack.json", "w"), separators=(",", ":"))
-print("names pack:", len(pack), "names,", os.path.getsize("public/names/pack.json") // 1024, "KB")
+json.dump({"schema": 1, "ext": ext, "names": pack}, open(f"{S}/names/pack.json", "w"), separators=(",", ":"))
+print("names pack:", len(pack), "names,", os.path.getsize(f"{S}/names/pack.json") // 1024, "KB")

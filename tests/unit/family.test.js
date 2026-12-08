@@ -1,5 +1,4 @@
-// Tests for family.js: profiles, turn-taking and pacing. Run with: node --test tests/*.test.js
-const test = require('node:test');
+// Tests for family.js: profiles, turn-taking and pacing. Run with: npx vitest run
 const assert = require('node:assert');
 const fs = require('fs');
 const vm = require('vm');
@@ -10,7 +9,7 @@ function fresh() {
   const ctx = { localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, Date, Math, JSON, String, Set, Map, console };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'family.js'), 'utf8') + '\n;globalThis.Family=Family;globalThis.makeTurns=makeTurns;globalThis.Pace=Pace;', ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', '..', 'family.js'), 'utf8') + '\n;globalThis.Family=Family;globalThis.makeTurns=makeTurns;globalThis.Pace=Pace;', ctx);
   ctx.store = store;
   return ctx;
 }
