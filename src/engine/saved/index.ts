@@ -33,6 +33,10 @@ export interface Saved {
   backend(): string;
   /** Resolves when every write so far has reached IndexedDB (for tests). */
   flush(): Promise<void>;
+  /** For a storage provider such as cloud sync (F7): told the name after every set() or remove() on this device. */
+  onChange(fn: (name: SavedName) => void): () => void;
+  /** For a storage provider: puts in a value that came from elsewhere, checked like set(), without calling onChange. */
+  receive<K extends SavedName>(name: K, value: SavedValue<K>): boolean;
 }
 
 function readLocal(local: Storage | null, name: SavedName): unknown {
@@ -118,25 +122,36 @@ export function createSaved(opts: { idb?: IDBFactory | null; local?: Storage | n
     }
   })();
 
+  const listeners = new Set<(name: SavedName) => void>();
+  const changed = (name: SavedName) => { for (const fn of listeners) { try { fn(name); } catch (e) { console.warn('Groo saved-data listener failed', e); } } };
+  const put = (name: SavedName, value: unknown) => {
+    const x = check(name, value);
+    if (x === undefined) { console.warn('Groo did not save', name, 'because it does not fit its schema'); return false; }
+    (cache as Record<string, unknown>)[name] = x;
+    if (!db) { (pending as Record<string, unknown>)[name] = x; removed.delete(name); }
+    write(name, x);
+    return mirror(name, x) || !!db || !local;
+  };
+
   return {
     get(name) {
       const v = cache[name];
       return copy(v === undefined ? SAVED[name].empty : v) as never;   // a copy: change it, then set() it
     },
     set(name, value) {
-      const x = check(name, value);
-      if (x === undefined) { console.warn('Groo did not save', name, 'because it does not fit its schema'); return false; }
-      (cache as Record<string, unknown>)[name] = x;
-      if (!db) { (pending as Record<string, unknown>)[name] = x; removed.delete(name); }
-      write(name, x);
-      return mirror(name, x) || !!db || !local;
+      const ok = put(name, value);
+      if (ok) changed(name);
+      return ok;
     },
     remove(name) {
       delete cache[name];
       if (!db) { delete pending[name]; removed.add(name); }
       write(name, undefined);
       mirror(name, undefined);
+      changed(name);
     },
+    onChange(fn) { listeners.add(fn); return () => { listeners.delete(fn); }; },
+    receive: (name, value) => put(name, value),
     ready,
     backend: () => kind,
     flush: async () => { await ready; await queue; },

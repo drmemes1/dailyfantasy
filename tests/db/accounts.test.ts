@@ -207,3 +207,53 @@ describe('device pairing', () => {
     await denied(rpc(c, a.parent, 'pair_approve', { p_code: good.code, p_family: a.familyId }), '54000');   // 10 wrong codes this hour
   });
 });
+
+describe('cloud sync end to end (the device code against the database)', () => {
+  it('brings two linked cars of one family to the same book, through device_call only', async () => {
+    const { createSaved } = await import('../../src/engine/saved');
+    const { CloudSync } = await import('../../src/backend/cloud/provider');
+    const a = await newFamily(c, 'a');
+    const mem = () => { let m: any = null; return { load: () => m ?? { versions: {}, dirty: ['collection', 'found', 'asked', 'disc', 'score', 'ride', 'used'] }, save: (x: any) => { m = JSON.parse(JSON.stringify(x)); } }; };
+    const carCall = (token: string) => async (op: string, args: Record<string, unknown>) => {
+      try { return { kind: 'ok' as const, data: await rpc(c, anon, 'device_call', { p_token: token, p_op: op, p_args: args }) }; }
+      catch (e: any) { return { kind: e.code === '42501' ? 'auth' as const : 'error' as const, error: e.message }; }
+    };
+    const one = await pairedCar(a), two = await pairedCar(a);
+    const car1 = createSaved({ idb: null, local: null }), car2 = createSaved({ idb: null, local: null });
+    car1.set('collection', { owned: { owl: { first: '2026-12-01', finds: 1 } }, keys: ['card:owl:1'] });
+    car1.set('family', { riders: [{ name: 'Kit', age: '4-6' }] });   // names stay on the car
+    car2.set('collection', { owned: { fox: { first: '2026-12-02', finds: 2 } }, keys: ['card:fox:1'] });
+    const s1 = new CloudSync(car1, carCall(one.token), mem()), s2 = new CloudSync(car2, carCall(two.token), mem());
+    expect((await s1.sync()).state).toBe('idle');
+    expect((await s2.sync()).state).toBe('idle');
+    expect((await s1.sync()).state).toBe('idle');
+    expect(Object.keys(car1.get('collection').owned).sort()).toEqual(['fox', 'owl']);
+    expect(Object.keys(car2.get('collection').owned).sort()).toEqual(['fox', 'owl']);
+    const stored = JSON.stringify(await sudo(c, 'select * from public.profile_progress where profile_id = $1', [await shared(a.familyId)]));
+    expect(stored).toContain('owl');
+    expect(stored).not.toContain('Kit');
+    // Unlinked: the car stops and keeps its own copy.
+    await rpc(c, a.parent, 'pair_unlink', { p_device: one.device });
+    car1.set('found', [5]);
+    expect((await s1.sync()).state).toBe('stopped');
+    expect(car1.get('found')).toEqual([5]);
+  });
+});
+
+describe('voice lines (catalog content for the voice chat)', () => {
+  it('are drafts until reviewed and published; AI lines need a human review; the public sees only published ones', async () => {
+    const { newStaff } = await import('./helpers');
+    const cm = await newStaff(c, 'content_manager');
+    const designer = await newStaff(c, 'game_designer');
+    await rows(c, designer, "insert into public.voice_lines (id, item_type, item_id, kind, ages, text, origin) values ('vl-owl-hint', 'question', 't-bdb59f23', 'hint', '4-6', 'It says it on a farm!', 'ai')");
+    await denied(rows(c, designer, "update public.voice_lines set status = 'published' where id = 'vl-owl-hint'"));             // publishing needs content.publish
+    await denied(rows(c, cm, "update public.voice_lines set status = 'published', reviewed = '{ai 2026-12-08}' where id = 'vl-owl-hint'"), '23514');
+    await rows(c, cm, "update public.voice_lines set status = 'published', reviewed = '{ai 2026-12-08,human 2026-12-08}' where id = 'vl-owl-hint'");
+    expect(await rows(c, anon, 'select id from public.voice_lines')).toEqual([{ id: 'vl-owl-hint' }]);
+    await rows(c, designer, "insert into public.voice_lines (id, item_type, item_id, kind, text) values ('vl-draft', 'question', 't-bdb59f23', 'more', 'Draft')");
+    expect((await rows(c, anon, 'select id from public.voice_lines')).length).toBe(1);
+    await denied(rows(c, await newUser(c), "insert into public.voice_lines (id, item_type, item_id, kind, text) values ('vl-x', 'question', 'q', 'hint', 'x')"));
+    await rows(c, cm, "delete from public.voice_lines where id = 'vl-draft'");   // no delete policy: nothing happens
+    expect((await sudo(c, "select count(*)::int as n from public.voice_lines where id = 'vl-draft'"))[0].n).toBe(1);
+  });
+});

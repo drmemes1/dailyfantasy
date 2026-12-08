@@ -377,6 +377,7 @@ Never asked for, anywhere: a child's email, full name or birth date. No precise 
 - The game keeps reading and writing `GrooEngine.saved` exactly as today. Sync is a storage provider behind it (`src/backend/`): it watches writes to the allow-listed names, queues them in the outbox, and sends them when there is a connection. The game never waits for it.
 - Gems and cards keep their reward keys. The server ledger uses the same key as its idempotency key, so a reward replayed by the outbox, a second device or a guest import counts once.
 - Conflicts: the server keeps a version per value. Card books and question lists merge as sets (union); counts take the larger value; the chosen ride and avatar take the latest write. Gems are never merged: the server ledger is the balance.
+- **Built (F7b):** `src/backend/cloud/` (merge rules, the provider, the car's link), built into `cloud.js`, which `engine.js` adds to the page only when `cloudSync` or `devicePairing` is on. The saved store gained two hooks for it, `onChange` and `receive`; the game calls neither. Gems through the server ledger come next: the local ledger's reward keys become the outbox's idempotency keys.
 - **Guest mode is unchanged.** Signing in, or pairing a car, offers to move this device's progress into the family once (`import_guest_progress`, with the existing gem cap).
 
 ### Privacy controls
