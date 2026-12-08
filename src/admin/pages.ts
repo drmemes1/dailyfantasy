@@ -31,7 +31,7 @@ async function overview(ctx: Ctx) {
         p ? h('p', {}, 'Version ', h('code', {}, p.version), ` published ${when(p.published_at)}: `,
               Object.entries(p.item_counts).map(([k, v]) => `${v} ${k}`).join(', '), '.')
           : empty('Nothing published from the dashboard yet. The game uses the content built into it.'),
-        can(ctx.perms, 'content.publish') ? h('a', { class: 'button quiet', href: '#/settings/publishing' }, 'Publish changes') : null),
+        can(ctx.perms, 'content.publish') ? h('a', { class: 'button quiet', href: '#/publishing' }, 'Publish changes') : null),
       card('Waiting for review', review.length
         ? h('ul', { class: 'plain' }, ...review.map(r => h('li', {}, r.prompt)))
         : empty('Nothing is waiting for review.'))));
@@ -143,7 +143,6 @@ async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
   const tabs = [
     { id: 'config', label: 'Configuration', ok: can(ctx.perms, 'config.read') },
     { id: 'flags', label: 'Feature flags', ok: true },
-    { id: 'publishing', label: 'Publishing', ok: can(ctx.perms, 'content.read') },
     { id: 'staff', label: 'Staff and roles', ok: can(ctx.perms, 'admin.roles.read') },
     { id: 'audit', label: 'Audit log', ok: can(ctx.perms, 'audit.read') },
   ].filter(t => t.ok);
@@ -162,7 +161,6 @@ async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
         ], flags));
       break;
     }
-    case 'publishing': body = await publishing(ctx); break;
     case 'staff': {
       const [staff, roles] = await Promise.all([ctx.api.staff(), ctx.api.roles()]);
       const manage = can(ctx.perms, 'admin.roles.manage');
@@ -268,8 +266,9 @@ const AGE_BANDS = ['4-6', '7-10', 'grown-up'];
 
 // Which places and ages have questions. Places come from world.json (what the map can recognise). At a place the
 // game prefers that place's questions; elsewhere every question can come up (index.html, the question pool).
-async function world(ctx: Ctx) {
-  const [w, qs] = await Promise.all([fetch('/world.json').then(r => r.ok ? r.json() : null).catch(() => null), ctx.api.list('questions', { limit: 5000 })]);
+const worldFile = (): Promise<any> => fetch('/world.json').then(r => r.ok ? r.json() : null).catch(() => null);
+async function coverage(ctx: Ctx) {
+  const [w, qs] = await Promise.all([worldFile(), ctx.api.list('questions', { limit: 5000 })]);
   const mapKinds: Record<string, { name: string }> = w?.places ?? {};
   const kinds = [...new Set([...Object.keys(mapKinds), ...qs.flatMap(q => q.place_kinds ?? [])])].sort((a, b) => (a in mapKinds ? 0 : 1) - (b in mapKinds ? 0 : 1) || a.localeCompare(b));
   const fits = (q: any, band: string) => (q.ages ?? ['all']).includes(band) || (q.ages ?? ['all']).includes('all');
@@ -288,6 +287,33 @@ async function world(ctx: Ctx) {
     ], rows),
       h('p', { class: 'muted' }, 'Red: nothing to ask there. Amber: fewer than three, so families will hear repeats.')),
     undetectable.length ? card('Places the map can\'t recognise', h('p', {}, `The map has no way to detect ${undetectable.join(', ')} yet. Questions for those places still play anywhere, but never as the question for that place.`)) : h('span'));
+}
+
+// The places the game can recognise on the road, from world.json: what each is called in the storybook and what
+// Juniper says on arriving. They describe the road, never players.
+async function world(ctx: Ctx) {
+  const [w, qs] = await Promise.all([worldFile(), ctx.api.list('questions', { status: 'published', limit: 5000 })]);
+  const places = Object.entries((w?.places ?? {}) as Record<string, { name: string; say: string }>);
+  const at = (kind: string) => qs.filter(q => (q.place_kinds ?? []).includes(kind)).length;
+  const mentioned = [...new Set(qs.flatMap(q => q.place_kinds ?? []))].filter(k => !(w?.places ?? {})[k]).sort();
+  return h('div', {},
+    h('p', { class: 'intro' }, 'The kinds of place Groo recognises from the map on this device. Places describe the road, never players: Groo keeps no location history.'),
+    card('Places on the road', places.length ? table([
+      { label: 'Place', cell: ([k, p]) => h('div', {}, h('div', { class: 'strong' }, p.name), h('code', {}, k)) },
+      { label: 'Juniper says', cell: ([, p]) => h('span', { class: 'muted' }, p.say) },
+      { label: 'Questions', cell: ([k]) => { const n = at(k); return h('a', { href: '#/knowledge/coverage', class: n === 0 ? 'gap' : n < 3 ? 'thin' : 'ok' }, String(n)); } },
+    ], places) : empty('Could not read world.json from this deployment.')),
+    mentioned.length ? card('Places questions mention but the map can\'t find', h('p', {}, `${mentioned.join(', ')}: those questions still play anywhere, but never as the question for that place.`)) : h('span'));
+}
+
+// Knowledge: every question, and where the gaps are.
+async function knowledge(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
+  const tabs = [{ id: 'questions', label: 'Questions' }, { id: 'coverage', label: 'Coverage' }];
+  const current = tabs.find(t => t.id === tab) ?? tabs[0];
+  const nav = h('nav', { class: 'tabs' }, ...tabs.map(t => h('a', { href: `#/knowledge/${t.id}`, class: t === current ? 'active' : undefined }, t.label)));
+  const body = current.id === 'coverage' ? await coverage(ctx)
+    : await catalogPage(ctx, 'questions', 'What Groo asks on the road. Drafts go to review; publishing makes them part of the next content version.');
+  return h('div', {}, nav, body);
 }
 
 // Arithmetic, not data: how many weeks of play each ride costs for a family that plays this much.
@@ -314,20 +340,22 @@ function simulator(ctx: Ctx, rewards: any[], vehicles: any[], cap: number) {
     h('div', { class: 'toolbar sim' }, l1, l2, l3, l4), result);
 }
 
-const later = (text: string) => async () => h('div', {}, card('Coming later', h('p', {}, text)));
-
+// The Studio's sections, in the owner's order. A section appears only once it does something real.
 export const PAGES: Page[] = [
   { id: 'overview', label: 'Overview', icon: '◎', allowed: p => can(p, 'analytics.read'), render: overview },
   { id: 'world', label: 'World', icon: '◍', allowed: p => can(p, 'content.read'), render: world },
   { id: 'collections', label: 'Collections', icon: '◆', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'collectibles', 'Things families discover on the road. Finding one again gives a few gems; nothing depends on speed or distance.') },
   { id: 'garage', label: 'Garage', icon: '▣', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'vehicles', 'The rides children pick. Pictures live in assets/cars/ until the asset library arrives.') },
-  { id: 'questions', label: 'Questions', icon: '?', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'questions', 'What Groo asks on the road. Drafts go to review; publishing makes them part of the next content version.') },
+  { id: 'knowledge', label: 'Knowledge', icon: '?', allowed: p => can(p, 'content.read'), render: c => knowledge(c) },
   { id: 'expeditions', label: 'Expeditions', icon: '⚑', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'expeditions', 'Themed journeys. They stay drafts until the expedition feature is switched on.') },
   { id: 'economy', label: 'Economy', icon: '◇', allowed: p => can(p, 'economy.read') || can(p, 'content.read'), render: economy },
   { id: 'families', label: 'Families', icon: '♥', allowed: p => can(p, 'families.read') || can(p, 'privacy.manage'), render: families },
-  { id: 'ai', label: 'AI Studio', icon: '✦', allowed: p => can(p, 'content.edit'), render: later('Drafting questions and facts with AI waits for the owner to approve a paid provider. Everything it writes will arrive as a draft for review: AI content needs an AI review, community content needs an AI and a human review.') },
+  { id: 'publishing', label: 'Publishing', icon: '↑', allowed: p => can(p, 'content.read'), render: publishing },
   { id: 'settings', label: 'Settings', icon: '⚙', allowed: () => true, render: c => settings(c) },
 ];
+
+// Old addresses from before the Studio, so bookmarks still land somewhere sensible.
+export const ALIASES: Record<string, string> = { questions: 'knowledge', ai: 'knowledge' };
 
 let render: () => Promise<void> = async () => {};
 export function setRender(fn: () => Promise<void>) { render = fn; }

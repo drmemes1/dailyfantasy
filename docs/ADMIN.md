@@ -1,4 +1,6 @@
-# GROO ADMIN
+# Groo Studio (/admin)
+
+Where staff create, balance, test and publish the game. It was called GROO ADMIN before December 8, 2026. Light by default in Groo's colours (off-white, deep navy, purple, a little gold; Fredoka and Figtree, bundled with the Studio, never fetched from a font service); dark mode is the moon button, remembered on that computer. The Studio is its own bundle: nothing in it loads on the game page.
 
 The staff dashboard, at `/admin`. Built in Phase 3 (`admin.html`, `src/admin/`). It follows the owner's reference design: dark, lime accent, sidebar with Overview, World, Collections, Garage, Questions, Expeditions, Economy, Families, AI Studio and Settings, and an environment badge.
 
@@ -23,12 +25,13 @@ With no Supabase variables set, `/admin` says it is not connected and offers `?d
 | Section | What it does | Needs |
 |---|---|---|
 | Overview | Catalog counts by status, families, accounts, gems in the last 7 days, deletion requests, the live content version | `analytics.read` |
-| Collections, Garage, Questions, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
-| World | Published questions by place and age band; places the map can't detect | `content.read` |
+| Collections, Garage, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
+| World | The places the map recognises, their storybook names and Juniper's lines, and question counts per place | `content.read` |
+| Knowledge | Questions (editor with history), and Coverage: published questions by place and age band, with gaps | `content.read` to see, `content.edit` to change |
+| Publishing | What this deployment carries, a preview with changes and warnings, publish, history and going back | `content.read`, `content.publish` |
 | Economy | Earning simulator, limits, reward definitions, wallet check, wallet adjustment | `content.read`, `economy.read`, `economy.adjust` |
 | Families | Find a parent's families by email (with a reason), family summary, deletion requests | `families.read`, `privacy.manage` |
-| Settings | Configuration with history and rollback, feature flags, publishing (preview, publish, go back), staff and roles, audit log | per tab |
-| AI Studio | Placeholder: waits for the owner to approve a paid AI provider | — |
+| Settings | Configuration with history and rollback, feature flags, staff and roles, audit log | per tab |
 
 ## The first super admin
 

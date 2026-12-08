@@ -67,6 +67,18 @@ module.exports = [
     await p.waitForSelector('tbody tr');
     c.ok((await p.textContent('.env')) === 'Demo' && await p.isVisible('.demo-note'), 'demo is labelled as demo');
     c.ok((await p.$$('tbody tr')).length >= 194, 'questions come from the game content');
+    c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Knowledge', 'an old #/questions address opens Knowledge');
+    c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
+    const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
+    c.ok(order.join(',') === 'Overview,World,Collections,Garage,Knowledge,Expeditions,Economy,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 246, 247)', 'light by default (off-white)');
+    c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
+    c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
+    await p.click('.side-foot button.theme');
+    c.ok(await p.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'dark mode is a choice');
+    await p.reload(); await p.waitForSelector('tbody tr');
+    c.ok(await p.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'and it is remembered');
+    await p.click('.side-foot button.theme');
     await p.fill('input[type=search]', 'cow');
     await p.waitForTimeout(200);
     c.ok((await p.$$('tbody tr')).every(Boolean) && (await p.textContent('tbody')).toLowerCase().includes('cow'), 'search filters the list');
@@ -112,7 +124,7 @@ module.exports = [
     c.ok(log.includes('config.set'), 'configuration changes appear in the audit log');
 
     // Publishing: a preview with warnings, a publish, and going back to an earlier version.
-    await p.goto(U + 'admin?demo#/settings/publishing');
+    await p.goto(U + 'admin?demo#/publishing');
     await p.waitForSelector('text=Ready to publish');
     let pub = await p.textContent('main');
     c.ok(/Would publish 195 questions/.test(pub), 'the preview counts what would be published');
@@ -123,14 +135,14 @@ module.exports = [
     await p.waitForSelector('text=Nothing has changed since the live version');
     c.ok((await p.textContent('tbody')).includes('195 questions'), 'publishing counts the published questions');
     c.ok(/not in this deployment yet/.test(await p.textContent('main')), 'it says the new version needs a deploy to reach the car');
-    await p.goto(U + 'admin?demo#/questions');
+    await p.goto(U + 'admin?demo#/knowledge');
     await p.fill('input[type=search]', 'sleep while it flies');
     await p.waitForTimeout(200);
     await p.click('tbody tr');
     await p.selectOption('#f-status', 'archived');
     await p.click('.modal footer button.primary');
     await p.waitForSelector('.modal', { state: 'detached' });
-    await p.goto(U + 'admin?demo#/settings/publishing');
+    await p.goto(U + 'admin?demo#/publishing');
     await p.waitForSelector('text=Ready to publish');
     c.ok(/0 added, 0 changed, 1 removed/.test(await p.textContent('main')), 'the preview shows the archived question as removed');
     await p.click('text=Publish now');
@@ -146,8 +158,12 @@ module.exports = [
     await p.goto(U + 'admin?demo#/world');
     await p.waitForSelector('tbody tr');
     const world = await p.textContent('main');
-    c.ok(/Wishing Bridge/.test(world) && /Anywhere/.test(world), 'the world page lists the map\'s places and general questions');
-    c.ok(/no way to detect mountain yet/.test(world) && /Seashell Shore/.test(world), 'it says which question places the map cannot detect');
+    c.ok(/Wishing Bridge/.test(world) && /Seashell Shore/.test(world), 'the world page lists the places the map recognises');
+    c.ok(/can't find/.test(world) && /mountain/.test(world), 'it names places questions mention that the map cannot find');
+    await p.goto(U + 'admin?demo#/knowledge/coverage');
+    await p.waitForSelector('text=Questions by place and age');
+    const cov = await p.textContent('main');
+    c.ok(/Anywhere/.test(cov) && /no way to detect mountain yet/.test(cov), 'coverage counts places by age and flags undetectable places');
 
     // Economy: the simulator does the sum with the daily cap.
     await p.goto(U + 'admin?demo#/economy');
@@ -160,10 +176,10 @@ module.exports = [
     await p.close();
 
     // An analyst sees the overview and read-only content, not support, staff or editing.
-    p = await open(b, U, 'admin?demo=analytics.read,content.read,config.read#/questions');
+    p = await open(b, U, 'admin?demo=analytics.read,content.read,config.read#/knowledge');
     await p.waitForSelector('tbody tr');
     const nav = await p.textContent('.side-nav');
-    c.ok(nav.includes('Overview') && !nav.includes('Families') && !nav.includes('AI Studio'), 'the sidebar shows only permitted sections');
+    c.ok(nav.includes('Overview') && nav.includes('Knowledge') && !nav.includes('Families'), 'the sidebar shows only permitted sections');
     c.ok(!(await p.$('text=New question')), 'no editing without content.edit');
     await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/settings/staff');
     await p.waitForSelector('.tabs');

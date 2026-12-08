@@ -1,15 +1,22 @@
-// GROO ADMIN (/admin): the staff dashboard. It is a separate page from the game and loads the Supabase client only
+// Groo Studio (/admin): where staff create, balance, test and publish the game. It is a separate page from the game and loads the Supabase client only
 // here. Getting in takes three steps, each checked by the database, not this page:
 //   1. sign in with an emailed code,
 //   2. a second factor (an authenticator app), because every admin permission needs an aal2 session,
 //   3. at least one admin role.
 // With no backend configured, ?demo opens the same dashboard on in-memory demo data.
+// Fonts are bundled with the Studio (latin only), never fetched from a font service, and never part of the game page.
+import '@fontsource/fredoka/latin-500.css';
+import '@fontsource/fredoka/latin-600.css';
+import '@fontsource/fredoka/latin-700.css';
+import '@fontsource/figtree/latin-500.css';
+import '@fontsource/figtree/latin-700.css';
+import '@fontsource/figtree/latin-800.css';
 import { backendConfig } from '../backend/config';
 import { getClient, sendSignInCode, signOut, verifySignInCode } from '../backend/client';
 import { LiveAdminApi } from './api';
 import type { AdminApi } from './api';
 import { DemoAdminApi } from './demo';
-import { PAGES, setRender } from './pages';
+import { ALIASES, PAGES, setRender } from './pages';
 import { h, toast } from './ui';
 
 const root = document.getElementById('app')!;
@@ -17,7 +24,7 @@ const ENV = (import.meta.env.VITE_GROO_ENV as string | undefined)?.trim() || 'De
 
 function screen(title: string, ...body: Array<Node | string | null>) {
   root.replaceChildren(h('div', { class: 'gate' }, h('div', { class: 'gate-card' },
-    h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'groo'), h('span', { class: 'brand-sub' }, 'ADMIN')),
+    h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'groo'), h('span', { class: 'brand-sub' }, 'STUDIO')),
     h('h1', {}, title), ...body)));
 }
 
@@ -98,6 +105,18 @@ async function secondFactor(hasFactor: boolean) {
   code.focus();
 }
 
+// Light by default; dark is a choice remembered on this computer (admin.html applies it before the first paint).
+function themeButton() {
+  const label = () => document.documentElement.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+  const b = h('button', { class: 'quiet small theme', 'aria-label': label(), title: label(), onclick: () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('groo-studio-theme', dark ? 'dark' : 'light'); } catch { /* private mode: just this visit */ }
+    b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', label()); b.title = label();
+  } }, document.documentElement.dataset.theme === 'dark' ? '☀' : '☾');
+  return b;
+}
+
 function shell(api: AdminApi, email: string, env: string) {
   let perms: string[] = [];
   const nav = h('nav', { class: 'side-nav', 'aria-label': 'Sections' });
@@ -105,7 +124,8 @@ function shell(api: AdminApi, email: string, env: string) {
   const main = h('main', { class: 'content', id: 'content' });
 
   const render = async () => {
-    const [id, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
+    const [raw, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
+    const id = ALIASES[raw] ?? raw;
     const allowed = PAGES.filter(p => p.allowed(perms));
     const page = allowed.find(p => p.id === id) ?? allowed[0];
     nav.replaceChildren(...allowed.map(p => h('a', { href: `#/${p.id}`, class: p === page ? 'active' : undefined, 'aria-current': p === page ? 'page' : undefined },
@@ -123,9 +143,9 @@ function shell(api: AdminApi, email: string, env: string) {
 
   root.replaceChildren(h('div', { class: 'app' },
     h('aside', { class: 'side' },
-      h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'groo'), h('span', { class: 'brand-sub' }, 'ADMIN')),
+      h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'groo'), h('span', { class: 'brand-sub' }, 'STUDIO')),
       nav,
-      h('div', { class: 'side-foot' }, h('span', { class: `env env-${env.toLowerCase()}` }, env))),
+      h('div', { class: 'side-foot' }, h('span', { class: `env env-${env.toLowerCase()}` }, env), themeButton())),
     h('div', { class: 'main' },
       h('header', { class: 'top' }, title,
         api.mode === 'demo' ? h('span', { class: 'demo-note' }, 'Demo data: nothing is saved') : null,
