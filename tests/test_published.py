@@ -1,0 +1,124 @@
+"""Tests for bringing published content into the build (tools/published.py). No network: the database is faked."""
+import base64, json, os, sys, unittest
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
+import build_content as bc
+import published as pb
+
+
+def q(id, **kw):
+    base = {'id': id, 'type': 'trivia', 'kind': 'trivia', 'ages': ['4-6'], 'topic': 'animals', 'theme': None, 'place': None,
+            'text': 'What sound does a cow make?', 'answer': 'Moo', 'accept': [], 'fact': 'Moo! Cows moo to say hello.',
+            'choices': None, 'difficulty': None, 'collectible': None, 'status': 'published', 'origin': 'team', 'reviewed': [],
+            'source': None, 'lang': 'en', 'version': 3, 'voice': None, 'data': {}}
+    base.update(kw)
+    return base
+
+
+MANIFEST = {'schema': 1, 'source': 'groo-db', 'version': '2026-12-08-120000-abc123', 'built': '2026-12-08T12:00:00Z',
+            'items': [q('t-db-cow'), q('t-db-owl', text='What do owls say?', fact=''), q('t-db-poll', kind='poll'),
+                      q('t-db-link', fact='See https://example.com'), q('t-db-ai', origin='ai')]}
+silent = lambda *a: None
+
+
+class Merge(unittest.TestCase):
+    def setUp(self):
+        self.items, self.narration, problems = bc.compile_all()
+        self.assertEqual(problems, [])
+
+    def test_replaces_file_trivia_with_published_trivia_and_voices_it(self):
+        items, narration, info = pb.merge(self.items, self.narration, MANIFEST, bc, log=silent)
+        trivia = [i for i in items if i['type'] == 'trivia']
+        self.assertEqual([i['id'] for i in trivia], ['t-db-cow'])
+        cow = trivia[0]
+        self.assertEqual(cow['voice'], {'ask': 't-db-cow_q', 'answer': 't-db-cow_a'})
+        self.assertEqual(narration['t-db-cow_q'], 'What sound does a cow make?')
+        self.assertEqual(narration['t-db-cow_a'], 'Moo! Cows moo to say hello.')
+        self.assertEqual(cow['updated'], '2026-12-08')
+        # Every other kind still comes from the files, with its recordings.
+        others = [i for i in self.items if i['type'] != 'trivia']
+        self.assertEqual(len(items) - 1, len(others))
+        file_trivia = next(i for i in self.items if i['type'] == 'trivia')
+        self.assertNotIn(file_trivia['voice']['ask'], narration)
+        for i in others:
+            for clip in (i.get('voice') or {}).values():
+                if isinstance(clip, str) and clip in self.narration:
+                    self.assertIn(clip, narration)
+        self.assertEqual(info, {'source': 'database', 'version': MANIFEST['version'], 'built': MANIFEST['built'], 'questions': 1, 'skipped': 4})
+
+    def test_leaves_out_questions_with_problems_and_says_why(self):
+        said = []
+        pb.merge(self.items, self.narration, MANIFEST, bc, log=said.append)
+        text = '\n'.join(said)
+        self.assertIn('t-db-owl', text)          # nothing for Juniper to say
+        self.assertIn('only plays trivia', text)  # a poll
+        self.assertIn('contact details', text)    # a link
+        self.assertIn('AI review', text)          # AI-written without the AI review
+
+    def test_the_published_items_pass_the_same_check_as_files(self):
+        items, _, _ = pb.merge(self.items, self.narration, MANIFEST, bc, log=silent)
+        problems = []
+        for i in items:
+            bc.check(i, 'test', problems)
+        self.assertEqual(problems, [])
+
+    def test_a_republished_version_says_where_it_came_from(self):
+        _, _, info = pb.merge(self.items, self.narration, dict(MANIFEST, republished_from='old-1'), bc, log=silent)
+        self.assertEqual(info['republished_from'], 'old-1')
+
+
+class Flags(unittest.TestCase):
+    def test_database_flags_override_known_flags_only(self):
+        said = []
+        out = pb.merge_flags({'collection': False, 'economy': True, 'energy': False},
+                             [{'key': 'collection', 'enabled': True, 'rollout_percent': 100},
+                              {'key': 'economy', 'enabled': False, 'rollout_percent': 100},
+                              {'key': 'energy', 'enabled': True, 'rollout_percent': 30},
+                              {'key': 'mystery', 'enabled': True, 'rollout_percent': 100}], log=said.append)
+        self.assertEqual(out, {'collection': True, 'economy': False, 'energy': False})
+        self.assertTrue(any('mystery' in s for s in said))
+        self.assertTrue(any('30%' in s for s in said))
+
+
+def jwt(role):
+    enc = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip('=')
+    return enc({'alg': 'HS256'}) + '.' + enc({'role': role}) + '.sig'
+
+
+class Keys(unittest.TestCase):
+    def test_refuses_secret_keys(self):
+        self.assertTrue(pb.is_secret_key('sb_secret_abc'))
+        self.assertTrue(pb.is_secret_key(jwt('service_role')))
+        self.assertFalse(pb.is_secret_key('sb_publishable_abc'))
+        self.assertFalse(pb.is_secret_key(jwt('anon')))
+        env = {'VITE_SUPABASE_URL': 'https://x.supabase.co', 'VITE_SUPABASE_PUBLISHABLE_KEY': 'sb_secret_abc'}
+        with self.assertRaises(pb.Unavailable):
+            pb.http_fetch(env)
+
+    def test_needs_the_address_and_key(self):
+        with self.assertRaises(pb.Unavailable):
+            pb.http_fetch({})
+
+
+class Load(unittest.TestCase):
+    def test_reads_the_manifest_and_flags(self):
+        calls = []
+        def fetch(method, path, body):
+            calls.append((method, path))
+            return MANIFEST if 'rpc' in path else [{'key': 'collection', 'enabled': True, 'rollout_percent': 100}]
+        m, f = pb.load(fetch=fetch)
+        self.assertEqual(m['version'], MANIFEST['version'])
+        self.assertEqual(calls, [('POST', '/rest/v1/rpc/current_content_manifest'), ('GET', '/rest/v1/feature_flags?select=key,enabled,rollout_percent')])
+
+    def test_nothing_published_is_unavailable(self):
+        with self.assertRaises(pb.Unavailable):
+            pb.load(fetch=lambda *a: None)
+
+    def test_switches(self):
+        self.assertTrue(pb.enabled({'GROO_CONTENT_SOURCE': 'published'}))
+        self.assertFalse(pb.enabled({}))
+        self.assertTrue(pb.required({'GROO_REQUIRE_PUBLISHED': '1'}))
+        self.assertFalse(pb.required({}))
+
+
+if __name__ == '__main__':
+    unittest.main()
