@@ -13,6 +13,9 @@ import type { EventBus } from '../events';
 import { understand, type Expect, type Understanding } from './understand';
 
 export * from './understand';
+export { createEndpoint, PAUSE_MS } from './endpoint';
+export { openMicrophone } from './browser';
+export type { BrowserMic } from './browser';
 
 /** One clip from one listening window. */
 export type Clip = { audio: Blob; mime: string; ms: number };
@@ -27,7 +30,7 @@ export interface SpeechToText {
 }
 
 /** What a listening window heard on the device: whether anyone spoke, and the clip if it was recorded. */
-export type Heard = { spoke: boolean; clip: Clip | null };
+export type Heard = { spoke: boolean; clip: Clip | null; silentMic?: boolean };
 /** Opens the microphone for one window. The browser one is in the game script; tests use a fake. */
 export type Microphone = (o: { maxMs: number; record: boolean }) => Promise<Heard>;
 
@@ -51,7 +54,7 @@ export function createGate(o: { flag: (name: string) => boolean; consent: () => 
   };
 }
 
-export type Result = Understanding & { spoke: boolean; transcript: Transcript | null; why: string };
+export type Result = Understanding & { spoke: boolean; transcript: Transcript | null; why: string; silentMic?: boolean };
 
 export type Voice = {
   /** One listening window: open, hear, close, understand. Never throws: failures fall back to loudness. */
@@ -69,14 +72,14 @@ export function createVoice(o: { bus: EventBus; mic: Microphone; stt: SpeechToTe
       let heard: Heard;
       try { heard = await o.mic({ maxMs, record: gate.ok }); } catch { heard = { spoke: false, clip: null }; }
       o.bus.emit({ type: 'VOICE_LISTENING', open: false, encounterId: encounterId ?? null, at: o.now() });
-      const plain = (why: string): Result => ({ kind: 'unclear', spoke: heard.spoke, transcript: null, why });
+      const plain = (why: string): Result => ({ kind: 'unclear', spoke: heard.spoke, transcript: null, why, silentMic: heard.silentMic });
       if (!heard.spoke || !heard.clip || !stt || !gate.ok) return plain(heard.spoke ? gate.why : 'nobody spoke');
       let t: Transcript;
       try { t = await within(stt.transcribe(heard.clip, { expected: expect ? [expect.answer, ...(expect.accept || [])] : undefined, lang: o.lang ?? 'en' }), timeout); }
       catch { return plain('speech-to-text failed'); }
       const u = understand([t.text, ...t.alternatives], expect);
       o.bus.emit({ type: 'VOICE_UNDERSTOOD', kind: u.kind, detail: u.kind === 'command' ? u.command : u.kind === 'topic' ? u.topic : u.kind === 'answer' ? u.verdict : '', provider: t.provider, encounterId: encounterId ?? null, at: o.now() });
-      return { ...u, spoke: true, transcript: t, why: 'understood' };
+      return { ...u, spoke: true, transcript: t, why: 'understood', silentMic: false };
     },
   };
 }

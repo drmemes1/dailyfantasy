@@ -11,6 +11,8 @@ microphone window ─▶ privacy gate ─▶ speech-to-text ─▶ understand (o
 ```
 
 - **Listening windows.** The microphone opens only when the game asks (an answer, a choice, a command window), for a few seconds, with an indicator on screen (`VOICE_LISTENING`). Only that clip may be sent. Nothing listens in between; cabin conversation is never streamed.
+- **Adaptive listening** (`createEndpoint`, `src/engine/voice/endpoint.ts`). The window learns the car's noise in its first half second, follows it as the road changes, and waits through pauses before deciding an answer is finished: 2 seconds for ages 4 to 6, 1.6 for 7 to 10, 1.2 for grown-ups. While someone keeps talking it stays open (up to 20 seconds), so long and hesitant answers are kept whole. The same code serves loudness-only play, so there is one listening path, not two.
+- **The microphone** (`openMicrophone`, `src/engine/voice/browser.ts`) opens once after the tap that starts the trip, and is read only inside windows. A clip is recorded only when the gate allows it, and only for that window.
 - **The privacy gate** (`createGate`, `src/engine/voice`) runs for every window:
   - `voice` and `voiceCloud` flags off: nothing leaves the device.
   - A child listening, or nobody known (guest mode): audio stays on the device unless `childVoiceCloud` is on **and** a parent's consent is recorded. Unknown listeners count as children.
@@ -24,7 +26,8 @@ microphone window ─▶ privacy gate ─▶ speech-to-text ─▶ understand (o
 - **Speaking.** Recorded clips stay for everything known in advance. New sentences are spoken by a text-to-speech provider; a child's nickname is never sent to it (section 11 of `RULES.md`).
 - **Fallback.** When the network or a provider fails (2.5 seconds at most), the window still reports that someone spoke, and the game plays on with its recordings.
 - **Events** carry what kind of thing was understood (`VOICE_UNDERSTOOD`: command, topic, answer, unclear), never the words.
-- **Simulated drives** use `scriptedSpeech` (`?say=…`), which sends nothing anywhere.
+- **In the game today** (behind the `voice` flag): the treasure question understands answers ("You got it!" when right, "So close!" when nearly, still praise when not), "say it again" repeats the question, and "I don't know" or "skip" goes gently to the answer. With `voiceAi` on as well: "Can I have a hint?" gets one clue without the answer and another try; words the device can't settle are judged by meaning; after the answer, "tell me more" gets one more true fact. Juniper says she is a computer helper once a trip before her first AI sentence (`v_ai_hello`). Riders' names are removed before anything is sent (`withoutNames`). Gems and topic wishes are understood and wait for their pre-written lines. `?ai=mock` answers from the content itself, for simulated drives.
+- **Simulated drives** use `scriptedSpeech` (`?say=…`), which sends nothing anywhere. `tests/simulated-drives/voice.js` checks answers, commands, the indicator, the gate and that voice off changes nothing.
 
 ## Providers (researched 8 December 2026)
 
@@ -49,7 +52,7 @@ The OpenAI, Deepgram and ElevenLabs sites (and one Tesla news site) were not rea
 | **Piper in the browser** | free | **The same voice as Juniper's recordings**; download size to measure |
 | Google Cloud TTS | $0.004 to $0.03 (1 to 4 million characters free a month) | |
 | Deepgram Aura-2 | $0.03 | streaming |
-| OpenAI gpt-4o-mini-tts | about $0.015 a minute* | keeps abuse-monitoring logs 30 days without zero retention |
+| OpenAI gpt-4o-mini-tts | about $0.015 a minute* | **Shuts down 6 January 2027** (OpenAI moves speech to its Realtime API): not offered |
 | ElevenLabs Flash | $0.05 | the most natural and fastest; zero retention only on enterprise plans |
 | Kokoro (in the browser) | free | about 90 MB; a different voice from Juniper's |
 
@@ -80,7 +83,7 @@ Answers matched on the device cost nothing, so real use should be lower than thi
 
 1. **Speech-to-text: OpenAI gpt-4o-mini-transcribe**, one short clip at a time through our server, with the expected answers as a hint. Cheapest, and the best published evidence on children's speech. **Deepgram Nova-3** (with `mip_opt_out=true` on every request) as the second provider behind the same interface.
 2. **Conversation: Claude Haiku 5.5**, with a fixed system prompt that keeps it inside the game, structured replies, and the content checks on every reply.
-3. **Text-to-speech: Piper in the browser**, so new sentences sound like the Juniper families already hear; a cloud voice (ElevenLabs or Google) only if Piper is too slow on the car's computer.
+3. **Text-to-speech: Piper in the browser**, so new sentences sound like the Juniper families already hear. No cloud voice (the owner's decision, 8 December 2026).
 4. **Before choosing for good: a bake-off** on consented adult recordings and synthetic child-like speech mixed with real cabin noise, scoring accuracy and delay for OpenAI, Deepgram and ElevenLabs.
 5. **Before children's voices go anywhere:** zero-retention agreements with the chosen vendors (OpenAI requires one for under-13 data), the privacy review, and verifiable parental consent.
 
@@ -91,10 +94,48 @@ Answers matched on the device cost nothing, so real use should be lower than thi
 - **Delay.** About 1 to 2 seconds per turn is expected; answers matched on the device skip the AI entirely.
 - **Children's accuracy** in a noisy car is unpublished for every vendor: our own bake-off decides.
 
+## Anthropic's rules for products used by children
+
+Read on 8 December 2026: "Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors" (support.claude.com, article 9307344) and "Child safety guidance for developers" (article 15591275). Recheck both before launch.
+
+| Rule | Must or should | How Groo meets it |
+|---|---|---|
+| Tell users they are talking to an AI, not a person | **must** | Juniper says `v_ai_hello` once a trip, before her first AI answer. Parents read `AI_NOTICE` (`src/engine/ai`) before switching AI answers on |
+| Follow the Usage Policy, including all child-safety rules | **must** | Bounded prompt, both filters, no images, no uploads, no contact between users |
+| Comply with children's privacy laws (COPPA) and say so publicly | should (our responsibility) | Legal review before launch; children's audio and AI answers stay behind flags until then |
+| Age checks: only intended users | should | Only signed-in grown-ups can reach the AI endpoints (`guard`); children have no accounts |
+| Content moderation and filtering | should | What was heard is checked before it is sent (`checkHeard`: contact details, off-limits words, attempts to instruct the AI); every reply is checked before Juniper says it (`checkReply`) |
+| Monitoring and reporting | should | Metrics on every turn (dropped replies and why, never content); "report this answer" (`/api/report`) keeps Juniper's words for a person to review; logs for transparency reporting |
+| Child-safety system prompt from Anthropic | should, where offered | Not published; ask Anthropic for it when the key is set up and add it to `SYSTEM_PROMPT` |
+| Report apparent CSAM to NCMEC (US law) | **must** if it ever occurs | Groo takes no images or uploads and has no contact between users; reports name the process if anything is found |
+
+Anthropic audits organizations serving minors and can suspend accounts that don't have these safeguards.
+
+**Models.** Live answers: Claude Haiku 5.5 (`MODELS.live`; a child is waiting). Drafting questions, facts and voice lines in the Studio: Claude Sonnet 5.5 (`MODELS.draft`), with batch processing (50% off) because a person reviews every draft anyway.
+
+**Saved answers.** Hints, "tell me more" and wishes don't depend on what the player said, so each reply is saved by question, age and step, in the game for the trip and on the server, and costs nothing the second time. The pregenerated voice library will hold the common ones ahead of time.
+
+## Speaking
+
+The owner chose (8 December 2026) to use only Anthropic's API for AI, with no cloud voice (no ElevenLabs, Google or OpenAI speech). Anthropic's API has no audio in or out, so:
+
+- **Juniper's voice:** her recordings for everything known in advance (Piper, made at build time), and **Piper in the browser** for new sentences, the same voice, on the device. Until Piper in the browser is measured on the car, new sentences are shown on screen. The interface (`TextToSpeech` in `src/engine/ai`) stays, so a provider can be added later without touching the game.
+- **Listening:** on-device understanding first (free). The speech-to-text server (`api/stt`, OpenAI or Deepgram) stays built but dormant: it costs nothing and sends nothing until a key and `GROO_STT=on` are set.
+
+Server settings (Vercel environment variables, never in the repository):
+
+| Variable | What |
+|---|---|
+| `GROO_AI`, `GROO_STT` | `on` to switch each paid service on |
+| `GROO_VERCEL` (the Anthropic key; `ANTHROPIC_API_KEY` also works), `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
+| `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks that the caller is a signed-in grown-up |
+
 ## Switching it on
 
 | Flag | What it does | When |
 |---|---|---|
 | `voice` | Listening windows, on-device understanding, voice commands | after in-car testing |
 | `voiceCloud` | Clips from grown-ups may go to the speech provider | after the owner approves the providers and costs |
+| `voiceAi` | Juniper's AI answers (hints, tell me more, wishes, judging unclear answers); off until a parent switches it on after reading the AI notice | after keys, the owner's approval and in-car testing |
 | `childVoiceCloud` | Clips may go out while a child is listening (also needs recorded consent) | after the privacy review, zero-retention agreements and verifiable parental consent |

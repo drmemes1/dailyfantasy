@@ -158,7 +158,7 @@ const Together = (() => {
     show(g, q, r ? r.name + "'s turn" : 'Your turn');
     if (r && !quietName) { say(r.name + "'s turn"); await sayName(r); }
     if (line) await clip(line);
-    show(g, q, micAn && !micSilent ? 'Listening…' : 'Say it out loud!');
+    show(g, q, mic && !micSilent ? 'Listening…' : 'Say it out loud!');
     const heard = await listen(g.data.listen);
     if (heard) { show(g, q, 'Lovely!'); await clip('praise' + (1 + RL.int(6))); }
     note('game turn', (r ? r.name : 'someone') + (heard ? ' spoke' : ' (quiet)'));

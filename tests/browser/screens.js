@@ -14,8 +14,10 @@ module.exports = [
     await p.waitForTimeout(1500);
     const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     c.ok(count(s) === 0, 'the start screen with nothing to show does not load the parked screens');
-    // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Lower this as screens move out.
-    c.ok(bytes <= 164672, `the start-up scripts did not grow (${bytes} bytes)`);
+    // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
+    // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Juniper's AI layer is its own
+    // script, fetched only with AI answers on. Raise this only for trip code, never for parked screens; lower it as screens move out.
+    c.ok(bytes <= 170000, `the start-up scripts did not grow (${bytes} bytes)`);
     await startTrip(p);
     c.ok(count(await scripts(p)) === 1, 'the garage fetched them');
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
