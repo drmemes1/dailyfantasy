@@ -89,7 +89,7 @@ Results are recorded with the date, car model and software version in `docs/TESL
 
 ## Deployments
 
-Vercel deploys `main` only. Working branches (`claude/...`) are not deployed (`git.deploymentEnabled` in `vercel.json`), so the free plan's daily deployment limit isn't spent on every push; GitHub Actions still runs every test on every push. Owner's decision, December 2026: stay on the free plan while testing; Pro once Groo is tested with other families, needs preview links per branch, or becomes commercial (the free plan is for non-commercial use).
+One Vercel project, `dailyfantasy-q689` (car-groo.vercel.app), deploys `main` to production and working branches as previews (the other chat tests previews against the development database). The two duplicate projects were disconnected in December 2026, after three projects building every push spent the free plan's daily deployment limit. Owner's decision: stay on the free plan while testing; move to Pro if one project hits the limit again, once Groo is tested with other families, or when it becomes commercial (the free plan is for non-commercial use).
 
 ## Rollback
 
