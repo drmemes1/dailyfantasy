@@ -50,3 +50,13 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
   const encounters = createEncounters(session);
   return { bus, clock, rng, seed, session, world, encounters, sim, saved };
 }
+
+/**
+ * Is the car parked, before the trip starts? The front page (front.js) has its own location watch, on its own bus, so
+ * nothing it sees reaches the trip (distance, hard braking, places). The same rule as the game: unknown counts as moving.
+ */
+export function parkedWatch() {
+  const clock = createClock(1), world = createWorld(createBus(), clock, browserGPS(clock, { pollMs: 1000 }));
+  world.start();
+  return { parked: () => world.parked(), stop: () => world.stop() };
+}

@@ -1,5 +1,5 @@
 // Browser checks of the screens: Ask Groo while parked, the map switched off, phone layouts and the diagnostics page.
-const { open, startTrip, home, garage } = require('./lib');
+const { open, startTrip, home, garage, parked, HERE } = require('./lib');
 
 module.exports = [
   // Step F5 (decision D1): the parked screens are React, in screens.js. index.html never lists it; GrooEngine.loadScreens()
@@ -31,9 +31,33 @@ module.exports = [
     await p.close();
   }],
 
+  ['front page: covered while the car moves or its speed is unknown, usable only once parked (RULES section 0)', async (b, U, c) => {
+    const p = await open(b, U, '');
+    await p.waitForSelector('#fvname', { state: 'attached', timeout: 20000 });
+    const covered = () => p.evaluate(() => !document.querySelector('#parkwait').hidden && document.querySelector('#setup').inert);
+    c.ok(await covered(), 'before Juniper knows the speed, the first visit is covered and takes no input');
+    // Drive north at about 25 mph for 8 seconds.
+    let lat = HERE.latitude;
+    for (let i = 0; i < 16; i++) { lat += 0.00005; await p.context().setGeolocation({ ...HERE, latitude: lat }); await p.waitForTimeout(500); if (i === 10) c.ok(await covered(), 'while driving it stays covered'); }
+    c.ok(await covered(), 'still covered at the end of the drive');
+    c.ok(!(await p.click('#fvname', { timeout: 1000, trial: true }).then(() => true, () => false)), 'the name box cannot be tapped while moving');
+    // Stop: once still for a few seconds, the page opens.
+    await parked(p);
+    c.ok(!(await covered()), 'parked: the cover goes away');
+    await p.fill('#fvname', 'Mia');
+    c.ok((await p.inputValue('#fvname')) === 'Mia', 'and the first visit can be filled in');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+    // Location refused: Juniper can never tell it is parked, so the page stays covered.
+    const q = await open(b, U, '', { permissions: [] });
+    await q.waitForSelector('#fvname', { state: 'attached', timeout: 20000 }); await q.waitForTimeout(8000);
+    c.ok(await q.evaluate(() => !document.querySelector('#parkwait').hidden), 'with location refused it stays covered');
+    await q.close();
+  }],
+
   ['front page: the first visit, then Home with who is riding today', async (b, U, c) => {
     const p = await open(b, U, '');
-    await p.waitForSelector('#fvname', { timeout: 20000 });
+    await p.waitForSelector('#fvname', { timeout: 20000 }); await parked(p);
     c.ok(!(await p.isVisible('#play')), 'a first visit starts with "Add your first explorer"');
     c.ok(await p.isDisabled('#fvnext'), 'a name is needed first');
     await p.fill('#fvname', 'Mia'); await p.click('#firstvisit [aria-label="owl"]'); await p.click('#fvnext');
@@ -56,7 +80,7 @@ module.exports = [
     c.ok(JSON.stringify(await p.evaluate(() => Family.eligible().map(r => r.name))) === '["Mia"]', 'only today\'s riders can be asked');
     await p.click('#chatty button[data-v="calm"]');
     c.ok((await p.evaluate(() => Family.energy())) === 'calm', 'how chatty Juniper is, kept');
-    await p.reload(); await p.waitForSelector('#play', { timeout: 20000 });
+    await p.reload(); await p.waitForSelector('#play', { timeout: 20000 }); await parked(p);
     c.ok((await p.getAttribute('#riding .fr-tile:has-text("Leo")', 'aria-pressed')) === 'false', 'today\'s riders are remembered for next time');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();

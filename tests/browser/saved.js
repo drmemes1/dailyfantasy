@@ -1,5 +1,6 @@
 // Upgrading a browser with data from before F3 (the snapshot in tests/fixtures): nothing is lost, and it all reaches IndexedDB.
 const snapshot = require('../fixtures/saved-before-f3.json');
+const { parked, HERE } = require('./lib');
 
 const idbDump = () => new Promise((ok, no) => {
   const r = indexedDB.open('groo');
@@ -12,7 +13,7 @@ const idbDump = () => new Promise((ok, no) => {
 
 module.exports = [
   ['saved data: upgrading keeps the family, rides, moments and progress', async (b, U, c) => {
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, geolocation: HERE, permissions: ['geolocation'] });
     const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message));
     // Leave the old data in localStorage the way the version before F3 did, before the game has ever opened.
@@ -23,7 +24,7 @@ module.exports = [
       await p.goto(U + '?flags=rollCall,familyGames');
       await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
       // Home, then Grown-ups (Part A): what each shows comes from the saved data.
-      await p.waitForSelector('#play', { timeout: 20000 });
+      await p.waitForSelector('#play', { timeout: 20000 }); await parked(p);
       const home = await p.evaluate(() => ({
         treasures: document.querySelector('#homecounts [aria-label="Treasures found"]').parentElement.textContent,
         crew: [...document.querySelectorAll('#riding .fr-tile b')].map(b => b.textContent),

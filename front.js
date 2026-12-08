@@ -98,12 +98,29 @@ const Front = (() => {
     if (link && spot && link.parentElement !== spot) spot.appendChild(link);
   }
 
+  // RULES section 0: nobody touches the screen while the car is moving, and unknown speed counts as moving. Until the car
+  // has been still for a few seconds (GrooEngine.parkedWatch, its own location watch), the front page and the garage are
+  // covered by "Park to set up" and nothing under it takes a tap or a key. No location (refused, or no fix) stays covered.
+  // Simulated drives (?sim=) are desk tests: their route starts with the trip, so before it there is no location at all.
+  let watch = null, lockTimer = null;
+  function lock(on) {
+    const w = $('#parkwait'); if (w) w.hidden = !on;
+    for (const id of ['#setup', '#garage']) { const el = $(id); if (el) el.inert = on; }
+  }
+  function guardParked() {
+    if (P.get('sim') || watch) return;
+    watch = GrooEngine.parkedWatch();
+    const check = () => { if (started) { stopGuard(); return; } lock(!watch.parked()); };
+    check(); lockTimer = setInterval(check, 500);
+  }
+  function stopGuard() { clearInterval(lockTimer); if (watch) watch.stop(); watch = null; lock(false); }
+
   function draw() { if (!ready) return; if (view === 'grown') { drawGrown(); } else { show('home'); drawHome(); } }
   // Called once riders, flags and content are loaded (together.js), so the first visit is never shown by mistake.
-  function init() { ready = true; draw(); }
+  function init() { ready = true; guardParked(); draw(); }
 
   // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
-  function play() { started = true; $('#setup').style.display = 'none'; onStart(); }
+  function play() { if (watch && !watch.parked()) return; started = true; stopGuard(); $('#setup').style.display = 'none'; onStart(); }
 
   return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play };
 })();

@@ -31,9 +31,15 @@ function checker() {
   return c;
 }
 
+const HERE = { latitude: 37.8063, longitude: -122.4743, accuracy: 10 };
+// The front page is covered until the car has been still for a few seconds (RULES section 0).
+const parked = p => p.waitForSelector('#parkwait', { state: 'hidden', timeout: 30000 });
+
 // A page that records script errors, failed requests and the hosts it contacted.
 async function open(browser, base, query = '', opts = {}) {
-  const p = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...opts });
+  // Without a simulated route the game uses the device's location: give it a still one, as a parked phone has.
+  const still = /[?&]sim=/.test(query) ? {} : { geolocation: HERE, permissions: ['geolocation'] };
+  const p = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...still, ...opts });
   p.errs = []; p.miss = []; p.hosts = new Set();
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push(m.text()); });
@@ -52,6 +58,7 @@ const WATCH = `window.__v={badShows:0,shows:0,maxRealMph:0};let __lp=null;setInt
 // The front page (Part A): Home, after the first visit if this browser has never been welcomed (simulated drives skip it).
 async function home(p, { name = 'Sam' } = {}) {
   await p.waitForSelector('#play, #fvname', { timeout: 30000 });
+  await parked(p);
   if (await p.isVisible('#fvname')) { await p.fill('#fvname', name); await p.click('#fvnext'); await p.click('#fvdone'); }
   await p.waitForSelector('#play', { timeout: 20000 });
 }
@@ -66,4 +73,4 @@ async function startTrip(p, { level, map = true } = {}) {
 // Home, then the garage.
 async function garage(p) { await home(p); await p.click('#opengarage'); }
 
-module.exports = { serve, ARGS, checker, open, startTrip, home, garage, PUBLIC };
+module.exports = { serve, ARGS, checker, open, startTrip, home, garage, parked, HERE, PUBLIC };
