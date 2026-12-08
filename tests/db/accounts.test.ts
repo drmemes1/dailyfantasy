@@ -180,6 +180,18 @@ describe('device pairing', () => {
     await denied(rpc(c, anon, 'sync_pull', { p_family: a.familyId }));
   });
 
+  it('tells a linked car its own family and device (for the AI server), and nothing to anyone else', async () => {
+    const a = await newFamily(c, 'a');
+    const car = await pairedCar(a);
+    expect(await rpc(c, anon, 'device_call', { p_token: car.token, p_op: 'whoami', p_args: {} })).toEqual({ family: a.familyId, device: car.device });
+    // Works even while the family has syncing off: it says who the car is, and grants nothing else.
+    await rpc(c, a.parent, 'set_family_settings', { p_family: a.familyId, p_sync: false, p_pairing: null, p_children: null });
+    expect((await rpc(c, anon, 'device_call', { p_token: car.token, p_op: 'whoami', p_args: {} })).device).toBe(car.device);
+    await denied(rpc(c, anon, 'device_call', { p_token: 'x'.repeat(64), p_op: 'whoami', p_args: {} }));
+    await rpc(c, a.parent, 'pair_unlink', { p_device: car.device });
+    await denied(rpc(c, anon, 'device_call', { p_token: car.token, p_op: 'whoami', p_args: {} }));
+  });
+
   it('can be unlinked by a parent or by the car itself', async () => {
     const a = await newFamily(c, 'a');
     const one = await pairedCar(a), two = await pairedCar(a);

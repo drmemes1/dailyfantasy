@@ -20,6 +20,8 @@ export type GarageProps = {
   /** Keeps an approved drawing. False if it could not be kept. */
   onDrawing: (url: string) => boolean;
   onStart: () => void;
+  /** Back to Home, when the garage was opened from there. */
+  onBack?: (() => void) | null;
 };
 
 const EARN = 'Cards and kindness earn gems.';
@@ -145,7 +147,8 @@ export function Garage(p: GarageProps) {
           <div className="sub">Match the car you are riding in, or use one you drew.</div>
           {p.gems !== null && <div className="sub" id="gems"><b id="gemCount">{p.gems}</b> Groo Gems · <span id="gemNote">{note}</span></div>}
         </div>
-        <button className="go" id="startTrip" onClick={p.onStart}>Start the trip</button>
+        <div style={{ display: 'flex', gap: 12 }}>{p.onBack && <button className="soft" id="garageBack" onClick={p.onBack}>Back</button>}
+          <button className="go" id="startTrip" onClick={p.onStart}>Start the trip</button></div>
       </div>
       <div className="hero">
         <div className="sun"></div><div className="hill1"></div><div className="hill2"></div><div className="road"></div><div className="lane"></div>

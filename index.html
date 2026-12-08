@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Groo</title>
 <style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(vendor/fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(vendor/fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(vendor/fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(vendor/fonts/figtree-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(vendor/fonts/nunito-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(vendor/fonts/nunito-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(vendor/fonts/nunito-latin-800-normal.woff2) format("woff2")}
@@ -26,12 +30,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .quiet{height:52px;padding:0 24px;border-radius:26px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:800}
 
 /* ---------- start screen (parked only) ---------- */
-#setup{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
-#setup h1{font-size:56px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:14px}
-#setup p{max-width:44ch;margin:0 0 24px;color:var(--mute);font-weight:700}
-#setup{justify-content:flex-start}#setup>:first-child{margin-top:auto}#setup>:last-child{margin-bottom:auto}
-#crew,#moments{width:min(760px,100%);margin:0 0 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
-#crew h2,#moments h2{margin:0;font-size:28px;font-weight:800}#setup p.small{font-size:15px;margin:0}
 #crewlist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#crewlist .empty{color:var(--mute);font-weight:700}
 .rider{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:22px;border:2px solid #fff;background:#fff;text-align:left;font:inherit}
 .rider .av{font-size:30px;width:46px;height:46px;border-radius:50%;background:var(--accentPale);display:grid;place-items:center}.rider b{display:block;font-size:19px}.rider small{color:var(--mute);font-weight:700}
@@ -214,7 +212,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #game.bookopen #book{display:flex}#game.bookopen #askbtn{display:none}
 #book .head{display:flex;align-items:center;justify-content:space-between;gap:16px}#book h2{margin:0;font-size:32px;font-weight:800}
 #bookclose{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
-#setupbook{width:min(760px,100%);margin:0 0 22px;display:flex;flex-direction:column;align-items:center;gap:12px}#setupbook h2{margin:0;font-size:28px;font-weight:800}
+#setupbook{position:fixed;inset:0;z-index:7;background:rgba(31,36,64,.35);align-items:center;justify-content:center;padding:20px}#setupbook .box{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:26px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:14px}#setupbook h2{margin:0;font-size:28px;font-weight:800}
 .bookcards h3{margin:6px 0 10px;font-size:22px}.bookcards h3 small{font-size:15px;color:var(--mute);font-weight:700;margin-left:8px}
 .bookcards .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .cardx{border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:.55;filter:grayscale(1)}
@@ -256,7 +254,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   .ghead{flex-wrap:wrap}.ghead .go{width:100%}.hero{aspect-ratio:4/3}.hero .chip{left:16px;top:16px;font-size:17px}
   #sideCar{left:8%;width:84%}.shadow{left:12%;width:76%}#sideCar.drawn{left:15%;width:70%}.maptile{width:34%;right:3%;top:5%}.sun{display:none}
   #pad{width:88%}#jtext{font-size:16px}
-  #card .txt{flex-basis:100%}#askbtn{bottom:208px;right:12px}#lines{left:12px}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}#setup h1{font-size:44px}
+  #card .txt{flex-basis:100%}#askbtn{bottom:208px;right:12px}#lines{left:12px}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}
 }
 </style>
 </head>
@@ -283,29 +281,10 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <symbol id="i-river" viewBox="0 0 24 24"><path d="M5 3c4 3-2 6 2 9s-2 6 2 9M13 3c4 3-2 6 2 9s-2 6 2 9"/></symbol>
 </svg>
 
-<div id="setup">
-  <h1><svg width="50" height="50"><use href="#spark"/></svg>Groo</h1>
-  <p>Pick who is playing while you are parked. After that nobody needs to touch the screen: Juniper asks out loud, and you answer out loud.</p>
-  <div id="crew" style="display:none">
-    <h2>Who's riding?</h2>
-    <div id="crewbox"></div>
-    <p class="small">Names stay in this browser and are never sent anywhere. Juniper calls each person by their callsign.</p>
-    <label class="opt" id="namesopt" style="display:none"><input type="checkbox" id="nameson"><span><b>Juniper says first names.</b> Downloads Juniper's list of about 500 recorded first names in one go, so the name you typed is looked up on this device and never sent. Names not on the list use the callsign.</span></label>
-  </div>
-  <div class="opt" id="energyopt" style="display:none"><span><b>How chatty is Juniper?</b> Calm talks least, Non-stop most.</span><div class="chips"><button data-e="calm">Calm</button><button data-e="lively">Lively</button><button data-e="nonstop">Non-stop</button></div></div>
-  <div class="pick">
-    <button data-m="e">Little explorers<small>Ages 4 to 6</small></button>
-    <button data-m="m">Whole family<small>A mix of both</small></button>
-    <button data-m="b">Big explorers<small>Ages 7 to 10</small></button>
-  </div>
-  <label id="mapopt"><input type="checkbox" id="mapon"><span><b>Show the storybook map.</b> The map is drawn from OpenStreetMap pieces fetched from OpenFreeMap, which tells their servers roughly where you are. No names or accounts are sent, and your treasures stay on this device. Untick to play without the map.</span></label>
-  <label id="nickopt" class="opt"><input type="checkbox" id="nickon"><span><b>Storybook names.</b> Show a storybook nickname, like Wishing Bridge, as a small line under each real place name.</span></label>
-  <div id="journalopt" class="opt"><span><b>Travel journal, for grown-ups.</b> <span id="jstate">Off.</span> When on, the names of places your family discovers are kept on this device only, with the date. Never where you were or your route.</span><button id="jhold"><i></i><span>Hold to turn on</span></button><button id="jclear">Clear</button></div>
-  <div id="journal"></div>
-  <label class="opt" id="styleopt"><span><b>Map detail.</b> Automatic uses the simpler map if this screen draws it slowly.</span><select id="mapstyle"><option value="auto">Automatic</option><option value="full">Full</option><option value="simple">Simple</option></select></label>
-  <p id="sofar" style="margin-top:20px"></p>
-  <div id="moments" style="display:none"><h2>Family moments</h2><div id="momentlist"></div><p class="small">Only the date, the question and who played are kept, on this device. Nothing anyone said is recorded. <button id="momentclear" class="soft">Clear</button></p></div>
-  <div id="setupbook" style="display:none"><h2>Card book</h2><div id="setupcards" class="bookcards"></div></div>
+<!-- The front page (src/screens/Front.tsx, drawn by front.js while parked): Home before every trip, Grown-ups behind its
+     button, and the first visit. "Link this car" (devicePairing flag) waits in #pairhost and is shown inside Grown-ups. -->
+<div id="setup"><div id="home"></div><div id="grown" style="display:none"></div><div id="pairhost" hidden></div>
+  <div id="setupbook" style="display:none"><div class="box"><h2>Card book</h2><div id="setupcards" class="bookcards"></div><button id="setupbookclose" class="soft">Close</button></div></div>
 </div>
 
 <div id="garage"></div>   <!-- src/screens/Garage.tsx, drawn by garage.js when parked -->
@@ -380,7 +359,10 @@ const Around=GrooEngine.fromTiles(Tiles);   // what kind of place the car is at 
 const T=E.clock.now;
 // Groo Gems (economy flag): an append-only ledger in the economy engine. Gems are earned only for cards and kindness.
 E.wallet=GrooEngine.createWallet({bus:E.bus,saved:E.saved,now:T});
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0,flip=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0,lastDiff=null;
+// Questions carry a difficulty (easy, medium, hard), kept as the tiers e, b and g; the family's setting is easier, mixed or harder.
+const DT={easy:'e',medium:'b',hard:'g'},TD={e:'easy',b:'medium',g:'hard'};
+const level=()=>GrooEngine.levelOf(E.saved.get('level'));
 let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
 let mapOn=true,pos=null,heading=null,spot=null,lastPlace=null,shown='',ride=null;
@@ -389,24 +371,11 @@ function loadSaved(){
   found=E.saved.get('found');asked=E.saved.get('asked');const sc=E.saved.get('score');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;
   mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');nickOn=E.saved.get('nick')!=='off';
   journalOn=E.saved.get('journalOn')==='on';journal=journalOn?E.saved.get('journal'):[];
-  $('#sofar').textContent=found.length?'Treasures found so far: '+found.length:'';
-  $('#mapon').checked=mapOn;$('#nickon').checked=nickOn;$('#mapstyle').value=E.saved.get('mapstyle')||'auto';
-  showJournal();
+  if(typeof Front!=='undefined')Front.draw();
 }
 const save=()=>{E.saved.set('disc',disc);E.saved.set('found',found);E.saved.set('asked',asked);E.saved.set('score',{calm,hearts,spots:spotted})};
-$('#mapstyle').onchange=e=>E.saved.set('mapstyle',e.target.value);
-$('#nickon').onchange=e=>{nickOn=e.target.checked;E.saved.set('nick',nickOn?'on':'off')};
-// Travel journal: off unless a grown-up holds the button for two seconds. Only place names and dates are kept, on this device.
-function showJournal(){
-  $('#jstate').textContent=journalOn?'On.':'Off.';$('#jhold span').textContent=journalOn?'Turn off':'Hold to turn on';$('#jclear').style.display=journalOn&&journal.length?'':'none';
-  $('#journal').textContent=journalOn&&journal.length?'Journal: '+journal.slice(-30).reverse().map(j=>j.name+' ('+j.date+')').join(', '):'';
-}
-function saveJournal(){if(journalOn){E.saved.set('journalOn','on');E.saved.set('journal',journal.slice(-500))}else{E.saved.remove('journalOn');E.saved.remove('journal')}showJournal()}
-{let ht=null;const b=$('#jhold'),bar=b.querySelector('i'),stop=()=>{clearTimeout(ht);ht=null;bar.style.transition='none';bar.style.width='0'};
- b.onpointerdown=e=>{e.preventDefault();if(journalOn){journalOn=false;journal=[];saveJournal();return}
-   stop();requestAnimationFrame(()=>{bar.style.transition='width 2s linear';bar.style.width='100%'});ht=setTimeout(()=>{stop();journalOn=true;saveJournal()},2000)};
- b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{if(ht)stop()};b.oncontextmenu=e=>e.preventDefault();
- $('#jclear').onclick=()=>{journal=[];saveJournal()}}
+// Travel journal: off unless a grown-up holds the button for two seconds (Grown-ups). Only place names and dates are kept, on this device.
+function saveJournal(){if(journalOn){E.saved.set('journalOn','on');E.saved.set('journal',journal.slice(-500))}else{E.saved.remove('journalOn');E.saved.remove('journal')}Front.drawGrown()}
 loadSaved();E.saved.ready.then(loadSaved);   // at once from the old keys, then again from IndexedDB
 
 const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dLa=(b.la-a.la)*r,dLo=(b.lo-a.lo)*r,x=Math.sin(dLa/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -418,7 +387,7 @@ const placeName=p=>p&&W&&W.places[p]?W.places[p].name:null;
 // Everything Juniper can say or show comes from the content bundle (content.js). D keeps the shapes the game already uses.
 async function loadContent(){
   await Promise.all([Content.load(),Flags.load()]);
-  const tier=i=>i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g';
+  const tier=i=>DT[i.difficulty]||(i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g');   // older cached content has only ages
   D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
   D.treasures=Content.query('treasure').slice().sort((a,b)=>a.data.order-b.data.order).map(i=>({name:i.text,clip:i.voice.found}));
   D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));
@@ -491,8 +460,10 @@ async function hear(max,expect,who,encId,again){
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
 function pick(place,want){
-  let tier=want||(mode==='m'?(flip++%2?'b':'e'):mode);
-  if(!D.questions.some(q=>q.tier===tier))tier='b';   // no grown-up questions yet: grown-ups get the big ones
+  // A grown-ups' turn gets a hard one; everyone else gets Juniper's mix, leaning easy, never two hard ones in a row.
+  const has=t=>D.questions.some(q=>q.tier===t);
+  let tier=want==='g'&&has('g')?'g':DT[GrooEngine.nextDifficulty(R.questions,level(),{easy:has('e'),medium:has('b'),hard:has('g')},lastDiff)];
+  lastDiff=TD[tier];
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
   if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
@@ -797,9 +768,8 @@ E.bus.on('CHALLENGE_COMPLETED',()=>{draw();setParked()});
 async function start(){
   S.begin('car',E.seed);
   await E.saved.ready;
-  mapOn=$('#mapon').checked;E.saved.set('map',mapOn?'on':'off');
   await Cars.load();ride=Cars.ride();
-  $('#garage').style.display='none';$('#game').style.display='block';
+  $('#setup').style.display='none';$('#garage').style.display='none';$('#game').style.display='block';
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   const g=ctx.createGain(),cmp=ctx.createDynamicsCompressor();g.gain.value=2.4;g.connect(cmp).connect(ctx.destination);out=g;
   draw();paintMapCar();
@@ -814,7 +784,7 @@ async function start(){
   const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   E.world.start();   // the route simulator with ?sim=…, otherwise the device's location
   // The microphone opens once, after the tap that started the trip; it is read only inside listening windows.
-  mic=await GrooEngine.openMicrophone(ctx);
+  mic=E.saved.get('mic')==='off'?null:await GrooEngine.openMicrophone(ctx);   // Grown-ups can turn the microphone off
   const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
@@ -825,7 +795,7 @@ async function start(){
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
   // and Juniper plays her recordings.
   // The AI layer is its own script (ai.js), fetched only when AI answers are on.
-  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:()=>null})}).catch(()=>{});
+  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null}})}).catch(()=>{});
   tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
@@ -835,10 +805,10 @@ async function start(){
   lastT=T()-20000;S.ready();
 }
 // Start screen, then Pick your ride, then the trip. All of this happens while parked.
-document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#setup').style.display='none';Garage.show()});
-Garage.startWith(start);
+// The front page (front.js), then the trip. All of this happens while parked.
 </script>
 <script src="together.js"></script>
+<script src="front.js"></script>
 <script src="book.js"></script>
 </body>
 </html>

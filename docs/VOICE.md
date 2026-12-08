@@ -103,7 +103,7 @@ Read on 8 December 2026: "Responsible Use of Anthropic's Models: Guidelines for 
 | Tell users they are talking to an AI, not a person | **must** | Juniper says `v_ai_hello` once a trip, before her first AI answer. Parents read `AI_NOTICE` (`src/engine/ai`) before switching AI answers on |
 | Follow the Usage Policy, including all child-safety rules | **must** | Bounded prompt, both filters, no images, no uploads, no contact between users |
 | Comply with children's privacy laws (COPPA) and say so publicly | should (our responsibility) | Legal review before launch; children's audio and AI answers stay behind flags until then |
-| Age checks: only intended users | should | Only signed-in grown-ups can reach the AI endpoints (`guard`); children have no accounts |
+| Age checks: only intended users | should | Only a signed-in grown-up, or a car a grown-up linked to the family, can reach the AI endpoints (`guard`); children have no accounts. An unlinked car with nobody signed in gets no AI answers |
 | Content moderation and filtering | should | What was heard is checked before it is sent (`checkHeard`: contact details, off-limits words, attempts to instruct the AI); every reply is checked before Juniper says it (`checkReply`) |
 | Monitoring and reporting | should | Metrics on every turn (dropped replies and why, never content); "report this answer" (`/api/report`) keeps Juniper's words for a person to review; logs for transparency reporting |
 | Child-safety system prompt from Anthropic | should, where offered | Not published; ask Anthropic for it when the key is set up and add it to `SYSTEM_PROMPT` |
@@ -129,7 +129,7 @@ Server settings (Vercel environment variables, never in the repository):
 | `GROO_AI`, `GROO_STT` | `on` to switch each paid service on |
 | `GROO_VERCEL` (the Anthropic key; `ANTHROPIC_API_KEY` also works), `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
 | `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks that the caller is a signed-in grown-up |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks the caller: a grown-up's session (`Bearer`, at `/auth/v1/user`) or a linked car's secret (`Device`, with `device_call` op `whoami`, migration `20261208190000_device_whoami.sql`) |
 
 ## Switching it on
 

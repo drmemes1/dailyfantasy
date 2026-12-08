@@ -1,6 +1,6 @@
 // Collectible cards (F4a, behind the collection flag): a drive finds cards from treasure chests, the same seed finds the same
 // cards, and the card book is parked-only.
-const { open, startTrip } = require('../browser/lib');
+const { open, startTrip, garage } = require('../browser/lib');
 
 const finds = () => Groo.engine.bus.log().filter(e => e.type === 'COLLECTIBLE_DISCOVERED')
   .map(e => ({ id: e.collectibleId, key: e.rewardKey, duplicate: e.duplicate }));
@@ -45,8 +45,11 @@ module.exports = [
     await p.waitForTimeout(300);
     c.ok(!(await p.isVisible('#book')), 'moving off closes the book');
     await p.reload();
-    await p.waitForFunction(() => document.querySelector('#setupbook') && getComputedStyle(document.querySelector('#setupbook')).display !== 'none', null, { timeout: 20000 }).catch(() => {});
-    c.ok(await p.isVisible('#setupbook'), 'after a reload the book is on the start screen, with the cow still in it');
+    await p.waitForSelector('#opencollection', { timeout: 20000 });
+    c.ok((await p.textContent('#opencollection small')) === '1 card found', 'after a reload Home counts the card');
+    await p.click('#opencollection');
+    await p.waitForSelector('#setupcards .cardx.got', { timeout: 10000 });
+    c.ok((await p.textContent('#setupcards .cardx.got b')) === 'Cow', 'and Collection opens the book, with the cow still in it');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
@@ -55,7 +58,7 @@ module.exports = [
     const p = await open(b, U, '?flags=economy');
     await p.waitForFunction(() => typeof Flags !== 'undefined' && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
     await p.evaluate(() => Groo.engine.wallet.apply({ rewardKey: 'test:1', amount: 30, reason: 'discovery', ref: 'c-cow' }));
-    await p.click('button[data-m="m"]');
+    await garage(p);
     await p.waitForSelector('#shapes button[data-id="plane"]');
     const tile = id => p.evaluate(i => { const b = document.querySelector(`#shapes button[data-id="${i}"]`); return { locked: b.classList.contains('locked'), small: b.querySelector('small').textContent, pressed: b.getAttribute('aria-pressed') }; }, id);
     c.ok((await tile('plane')).small === '40 gems' && (await tile('sedan')).small === 'Sedan', 'priced rides show their price; free ones do not');

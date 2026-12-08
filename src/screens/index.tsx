@@ -7,7 +7,7 @@ import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { CardBook, type BookProps } from './CardBook';
 import { Moments, type MomentsProps } from './Moments';
-import { Crew, type CrewProps } from './Crew';
+import { Home, GrownUps, FirstVisit, type HomeProps, type GrownUpsProps, type FirstVisitProps } from './Front';
 import { Garage, type GarageProps } from './Garage';
 
 const roots = new WeakMap<Element, Root>();
@@ -20,6 +20,8 @@ function show(el: Element, node: ReactNode) {
 
 export const book = (el: Element, p: BookProps) => show(el, <CardBook {...p} />);
 export const moments = (el: Element, p: MomentsProps) => show(el, <Moments {...p} />);
-export const crew = (el: Element, p: CrewProps) => show(el, <Crew {...p} />);
+export const home = (el: Element, p: HomeProps) => show(el, <Home {...p} />);
+export const grownUps = (el: Element, p: GrownUpsProps) => show(el, <GrownUps {...p} />);
+export const firstVisit = (el: Element, p: FirstVisitProps) => show(el, <FirstVisit {...p} />);
 export const garage = (el: Element, p: GarageProps) => show(el, <Garage {...p} />);
-export type { BookProps, MomentsProps, CrewProps, GarageProps };
+export type { BookProps, MomentsProps, HomeProps, GrownUpsProps, FirstVisitProps, GarageProps };

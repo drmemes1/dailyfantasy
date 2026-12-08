@@ -15,12 +15,15 @@ const Family = (() => {
     return {
       id: /^[a-z0-9]{1,12}$/.test(r.id || '') ? r.id : 'r' + Date.now().toString(36).slice(-5) + (n++) + (i || 0),
       name: name || 'Explorer',
-      band: BANDS.includes(r.band) ? r.band : '7-10',
+      // Part A: a rider is an Explorer (kept as '4-6': the longest listening pause, the most forgiving matching, and always a
+      // child for the privacy gate) or a Grown-up. Riders saved as '7-10' before then become explorers.
+      band: r.band === 'grown-up' ? 'grown-up' : '4-6',
       avatar: AVATARS.includes(r.avatar) ? r.avatar : AVATARS[(i || 0) % AVATARS.length],
       callsign: /^cs-[a-z0-9-]{1,40}$/.test(r.callsign || '') ? r.callsign : null,
       ride: /^[a-z0-9]{1,20}$/.test(r.ride || '') ? r.ride : null,
       driver: !!r.driver,
       joins: !!r.driver && !!r.joins,
+      away: !!r.away,   // not riding today (Home's "Who's riding today?"); remembered for the next trip
     };
   }
   function load() {
@@ -56,7 +59,7 @@ const Family = (() => {
   }
   function useTemporary(list) { temporary = true; riders = list.slice(0, 8); oneDriver(); }
 
-  const eligible = () => riders.filter(r => !r.driver || r.joins);   // everyone Juniper may ask
+  const eligible = () => riders.filter(r => !r.away && (!r.driver || r.joins));   // everyone riding today whom Juniper may ask
   const kids = () => eligible().filter(r => r.band !== 'grown-up');
   const grownups = () => eligible().filter(r => r.band === 'grown-up');
   return {

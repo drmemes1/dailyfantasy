@@ -1,9 +1,9 @@
 // Browser checks of the screens: Ask Groo while parked, the map switched off, phone layouts and the diagnostics page.
-const { open, startTrip } = require('./lib');
+const { open, startTrip, home, garage } = require('./lib');
 
 module.exports = [
-  // Step F5 (decision D1): the parked screens are React, in screens.js. index.html never lists it; it is fetched the first
-  // time a parked screen is drawn (the garage, before every trip), once, and the car view's own scripts do not grow.
+  // Step F5 (decision D1): the parked screens are React, in screens.js. index.html never lists it; GrooEngine.loadScreens()
+  // fetches it when the front page is drawn (parked, before the trip), once, and the car view's own scripts do not grow.
   ['parked screens: not in the start-up scripts, fetched once when a parked screen is drawn', async (b, U, c) => {
     const scripts = p => p.evaluate(() => ({
       files: performance.getEntriesByType('resource').filter(e => e.initiatorType === 'script').map(e => [e.name.split('/').pop(), e.decodedBodySize]),
@@ -11,15 +11,17 @@ module.exports = [
     const count = s => s.files.filter(([f]) => f === 'screens.js').length;
     const p = await open(b, U, '?sim=park&speed=4&flags=collection');
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() !== 'none', null, { timeout: 20000 }).catch(() => {});
-    await p.waitForTimeout(1500);
-    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
-    c.ok(count(s) === 0, 'the start screen with nothing to show does not load the parked screens');
+    await p.waitForSelector('#play', { timeout: 20000 });
+    // The front page fetches screens.js as soon as it draws, so check index.html's own source, not the live page.
+    c.ok(!/<script[^>]+src="[^"]*(screens|ai)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js or ai.js: they are fetched when needed');
+    // Loaded on demand, so not counted.
+    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
-    // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Juniper's AI layer is its own
-    // script, fetched only with AI answers on. Raise this only for trip code, never for parked screens; lower it as screens move out.
-    c.ok(bytes <= 170000, `the start-up scripts did not grow (${bytes} bytes)`);
+    // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Part A added the front page's glue
+    // (front.js, about 6 KB). Raise this only for code every trip needs, never for React; lower it as screens move out.
+    c.ok(bytes <= 177000, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
-    c.ok(count(await scripts(p)) === 1, 'the garage fetched them');
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
     await p.evaluate(() => Book.collection().discover('c-cow', 'test:1'));
     await p.click('#askbtn'); await p.click('#bookbtn');
@@ -29,33 +31,63 @@ module.exports = [
     await p.close();
   }],
 
-  ['roll call: add, change and remove riders on the start screen (React)', async (b, U, c) => {
-    const p = await open(b, U, '?flags=rollCall');
-    await p.waitForSelector('#crewadd', { timeout: 20000 });
-    c.ok((await p.textContent('#crewlist')).includes('Nobody yet'), 'an empty car says so');
-    await p.click('#crewadd'); await p.fill('#cfname', 'Mia'); await p.click('#crewform [aria-label="owl"]'); await p.click('#crewform .chips button:has-text("4 to 6")');
-    await p.click('#cfsave');
-    await p.click('#crewadd'); await p.fill('#cfname', 'Dad'); await p.click('#crewform .chips button:has-text("Grown-up")');
-    c.ok(!(await p.isVisible('#cfjoins')), 'plays along shows only for the driver');
-    await p.check('#cfdriver'); await p.check('#cfjoins'); await p.click('#cfsave');
-    let rs = await p.evaluate(() => Family.riders().map(r => [r.name, r.band, r.avatar, r.driver, r.joins]));
-    c.ok(JSON.stringify(rs) === JSON.stringify([['Mia', '4-6', 'owl', false, false], ['Dad', 'grown-up', rs[1] && rs[1][2], true, true]]), `riders are saved as chosen (${JSON.stringify(rs)})`);
-    c.ok((await p.$$eval('#crewlist .rider b', x => x.map(b => b.textContent))).join() === 'Mia,Dad', 'the list shows both');
-    c.ok((await p.textContent('#crewlist .rider:nth-child(2) small')).startsWith('Driver · plays along'), 'the driver is marked');
-    await p.click('#crewlist .rider:has-text("Mia")'); c.ok((await p.inputValue('#cfname')) === 'Mia', 'tapping a rider opens their details');
-    await p.fill('#cfname', 'Mia Rose'); await p.click('#cfsave');
-    await p.click('#crewlist .rider:has-text("Dad")'); await p.click('#cfremove');
-    rs = await p.evaluate(() => Family.riders().map(r => r.name));
-    c.ok(rs.join() === 'Mia Rose' && !(await p.isVisible('#crewform')), `changes and removals are kept (${rs})`);
-    await p.reload(); await p.waitForSelector('#crewlist .rider', { timeout: 20000 });
-    c.ok((await p.textContent('#crewlist')).includes('Mia Rose'), 'and still there after a reload');
+  ['front page: the first visit, then Home with who is riding today', async (b, U, c) => {
+    const p = await open(b, U, '');
+    await p.waitForSelector('#fvname', { timeout: 20000 });
+    c.ok(!(await p.isVisible('#play')), 'a first visit starts with "Add your first explorer"');
+    c.ok(await p.isDisabled('#fvnext'), 'a name is needed first');
+    await p.fill('#fvname', 'Mia'); await p.click('#firstvisit [aria-label="owl"]'); await p.click('#fvnext');
+    await p.click('#firstvisit .fr-rides button[data-id="suv"]'); await p.click('#fvdone');
+    await p.waitForSelector('#play');
+    c.ok((await p.textContent('#hello')) === 'Hi Mia! Ready to see what we find today?', 'Juniper greets the explorer by name');
+    c.ok(JSON.stringify(await p.evaluate(() => Family.riders().map(r => [r.name, r.band, r.avatar]))) === '[["Mia","4-6","owl"]]', 'the first explorer is kept, as an explorer');
+    c.ok((await p.evaluate(() => Cars.ride().shape)) === 'suv', 'and the ride they picked');
+    // Add the driver from Home.
+    await p.click('#addexplorer'); await p.fill('#rfname', 'Dad'); await p.click('#riderform button:has-text("Grown-up")');
+    c.ok(!(await p.isVisible('#rfjoins')), 'plays along shows only for the driver');
+    await p.check('#rfdriver'); await p.click('#rfsave');
+    c.ok((await p.$$eval('#riding .fr-tile small', x => x.map(s => s.textContent))).join() === 'Explorer,Driving', 'tiles say Explorer and Driving');
+    c.ok((await p.textContent('#hello')).startsWith('Hi Mia!'), 'the driver is not greeted as a player');
+    // Leo stays home today.
+    await p.click('#addexplorer'); await p.fill('#rfname', 'Leo'); await p.click('#rfsave');
+    c.ok((await p.textContent('#hello')).startsWith('Hi Mia and Leo!'), 'a new explorer is greeted');
+    await p.click('#riding .fr-tile:has-text("Leo")');
+    c.ok((await p.getAttribute('#riding .fr-tile:has-text("Leo")', 'aria-pressed')) === 'false' && (await p.textContent('#hello')).startsWith('Hi Mia!'), 'tapping a tile: not riding today');
+    c.ok(JSON.stringify(await p.evaluate(() => Family.eligible().map(r => r.name))) === '["Mia"]', 'only today\'s riders can be asked');
+    await p.click('#chatty button[data-v="calm"]');
+    c.ok((await p.evaluate(() => Family.energy())) === 'calm', 'how chatty Juniper is, kept');
+    await p.reload(); await p.waitForSelector('#play', { timeout: 20000 });
+    c.ok((await p.getAttribute('#riding .fr-tile:has-text("Leo")', 'aria-pressed')) === 'false', 'today\'s riders are remembered for next time');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+
+  ['front page: Grown-ups keeps every setting and the privacy wording', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&flags=familyGames,rollCall,namesPack');
+    await home(p); await p.click('#grownups');
+    await p.waitForSelector('#gudone');
+    c.ok(!(await p.isVisible('#play')), 'Grown-ups replaces Home');
+    const text = await p.textContent('#grown');
+    for (const w of ['OpenFreeMap, which tells their servers roughly where you are', 'Never where you were or your route', 'Nothing anyone said is recorded', 'never sent', 'Nothing about your children is sent anywhere'])
+      c.ok(text.includes(w), 'the privacy wording is kept: "' + w + '"');
+    await p.click('#mapon'); await p.click('#nickon'); await p.click('button[data-v="simple"]'); await p.click('button[data-v="harder"]'); await p.click('#micon'); await p.click('#nameson');
+    const s = await p.evaluate(() => ({ map: Groo.engine.saved.get('map'), nick: Groo.engine.saved.get('nick'), style: Groo.engine.saved.get('mapstyle'), level: Groo.engine.saved.get('level'), mic: Groo.engine.saved.get('mic'), names: Family.namesOn() }));
+    c.ok(JSON.stringify(s) === JSON.stringify({ map: 'off', nick: 'off', style: 'simple', level: 'harder', mic: 'off', names: true }), `each setting is kept (${JSON.stringify(s)})`);
+    // The travel journal needs a two-second hold.
+    const hold = await p.locator('#jhold').boundingBox();
+    await p.mouse.move(hold.x + 20, hold.y + 20); await p.mouse.down(); await p.waitForTimeout(700); await p.mouse.up();
+    c.ok((await p.textContent('#jstate')) === 'Off.', 'a short press does not turn the journal on');
+    await p.mouse.down(); await p.waitForTimeout(2300); await p.mouse.up();
+    c.ok((await p.textContent('#jstate')) === 'On.' && (await p.evaluate(() => Groo.engine.saved.get('journalOn'))) === 'on', 'a two-second hold does');
+    await p.click('#gudone');
+    c.ok(await p.isVisible('#play'), 'Done goes back to Home');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
 
   ['garage (React): paint, shape, and a drawing kept only after a grown-up holds yes', async (b, U, c) => {
     const p = await open(b, U, '');
-    await p.click('button[data-m="m"]');
+    await garage(p);
     await p.waitForSelector('#shapes button[data-id="suv"]', { timeout: 20000 });
     await p.click('#paints button[aria-label="Blue"]'); await p.click('#shapes button[data-id="suv"]');
     c.ok((await p.textContent('#rideName')) === 'Roamer · SUV' && (await p.textContent('#paintName')) === 'Blue', 'the chosen shape and paint show');
@@ -148,11 +180,9 @@ module.exports = [
     await p.selectOption('select[aria-label=Speed]', '60');
     await p.click('text=Load the game');
     const game = await (await p.waitForSelector('iframe.sim-frame')).contentFrame();
-    await game.waitForSelector('button[data-m="m"]');
+    await game.waitForSelector('#play', { timeout: 30000 });
     c.ok(new URL(game.url()).searchParams.get('sim') === 'long' && new URL(game.url()).searchParams.get('speed') === '60', 'the frame runs the real game on the chosen route and speed');
-    await game.click('button[data-m="m"]');
-    await game.waitForSelector('#startTrip', { timeout: 20000 });   // the garage is drawn (React) once it opens
-    await game.click('#startTrip');   // a real tap inside the game, as a family would
+    await game.click('#play');   // a real tap inside the game, as a family would
     await p.waitForFunction(() => /Adventure started/.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 30000 });
     c.ok(true, 'the timeline shows the engine\'s events');
     await p.waitForFunction(() => /Juniper: /.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 60000 }).catch(() => {});
