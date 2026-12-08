@@ -20,17 +20,17 @@ module.exports = [
     c.ok(true, 'live: ' + await line(p));
     await p.close();
   }],
-  ['location line: a blocked location says denied and why, and the game plays on time', async (b, U, c) => {
+  ['a blocked location: the front page stays covered and says why (unknown speed counts as moving)', async (b, U, c) => {
+    // RULES section 0: with location blocked Juniper can never tell the car is parked, so setup stays covered and says
+    // what to fix. (A trip on the timer without location is still covered by the no-route test below.)
     const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
     await ctx.clearPermissions();   // nothing granted: the browser refuses the page's request
     const p = await ctx.newPage();
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(U);
-    await startTrip(p);
-    await until(p, /^Location: denied · playing on time$/);
-    c.ok(true, 'denied: ' + await line(p));
-    c.ok(/blocked/i.test(await p.getAttribute('#gpsline', 'title')), 'the reason is there for grown-ups');
-    c.ok(await p.isVisible('#note') && /blocked/i.test(await p.textContent('#note')), 'the map gives way to a note that says location is blocked');
+    await p.waitForFunction(() => /blocked/i.test(document.querySelector('#pwwhy')?.textContent || ''), null, { timeout: 20000 });
+    c.ok(await p.isVisible('#parkwait'), 'the front page stays covered');
+    c.ok(true, 'and says: ' + await p.textContent('#pwwhy'));
     c.ok(errs.length === 0, 'no script errors ' + errs.join(' | '));
     await ctx.close();
   }],

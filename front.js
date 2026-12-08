@@ -117,7 +117,12 @@ const Front = (() => {
     for (const id of ['#setup', '#garage']) { const el = $(id); if (el) el.inert = on; }
   }
   const unlocked = () => watch.parked() || (Date.now() < gearUntil && !watch.moving());
-  const check = () => { if (started) { stopGuard(); return; } lock(!unlocked()); };
+  const check = () => {
+    if (started) { stopGuard(); return; }
+    lock(!unlocked());
+    const st = watch.status(), why = $('#pwwhy');   // why it can't lift: location blocked, missing or still on its way
+    if (why) why.textContent = st.source === 'denied' || st.source === 'unavailable' ? st.reason : '';
+  };
   function guardParked() {
     if (P.get('sim') || watch) return;
     watch = GrooEngine.parkedWatch();

@@ -58,5 +58,5 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
 export function parkedWatch() {
   const clock = createClock(1), world = createWorld(createBus(), clock, browserGPS(clock, { pollMs: 1000 }));
   world.start();
-  return { parked: () => world.parked(), moving: () => { world.tick(); return world.motion() === 'moving'; }, stop: () => world.stop() };
+  return { parked: () => world.parked(), status: () => world.status(), moving: () => { world.tick(); return world.motion() === 'moving'; }, stop: () => world.stop() };
 }
