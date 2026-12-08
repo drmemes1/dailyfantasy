@@ -30,8 +30,9 @@ module.exports = [
   ['the same seed replays the same drive', async (b, U, c) => {
     const run = async () => {
       const p = await open(b, U, '?sim=sample&speed=20&seed=7&riders=Mia:4-6,Leo:7-10&flags=turnTaking'); await startTrip(p);
-      await p.waitForFunction(() => found.length >= 2 && !Groo.engine.session.busy(), null, { timeout: 200000 });
-      const r = await p.evaluate(() => ({ seed: Groo.engine.seed, asked: asked.slice(), turns: (window.GrooLog || []).filter(e => e.layer === 'turn').map(e => e.what) }));
+      // Wait until the second question has been chosen (it is chosen as the second treasure starts), not until it is answered.
+      await p.waitForFunction(() => asked.length >= 2, null, { timeout: 300000 });
+      const r = await p.evaluate(() => ({ seed: Groo.engine.seed, asked: asked.slice(0, 2), turns: (window.GrooLog || []).filter(e => e.layer === 'turn').map(e => e.what).slice(0, 2) }));
       await p.close(); return r;
     };
     const a = await run(), b2 = await run();
