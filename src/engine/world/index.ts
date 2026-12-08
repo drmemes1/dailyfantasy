@@ -22,12 +22,12 @@ export interface LocationStatus {
 export const LIVE_MS = 15000;
 
 const TROUBLE: Record<LocationTrouble, { source: LocationStatus['source']; reason: string }> = {
-  denied: { source: 'denied', reason: 'Location is blocked for this site. Allow it in the browser settings; until then Groo plays on time.' },
+  denied: { source: 'denied', reason: 'Location is blocked for this site: allow it in the browser settings.' },
   insecure: { source: 'unavailable', reason: 'Location needs a secure (https) address.' },
-  unsupported: { source: 'unavailable', reason: 'This browser does not offer location, so Groo plays on time.' },
-  unavailable: { source: 'unavailable', reason: 'The device cannot find its position right now. Groo plays on time until it can.' },
+  unsupported: { source: 'unavailable', reason: 'This browser has no location.' },
+  unavailable: { source: 'unavailable', reason: 'The device can\'t find its position right now.' },
   timeout: { source: 'waiting', reason: 'Still waiting for the first position.' },
-  'no-route': { source: 'unavailable', reason: 'This simulated drive has no route, so Groo plays on time.' },
+  'no-route': { source: 'unavailable', reason: 'This simulated drive has no route.' },
 };
 
 export interface World {
@@ -83,11 +83,11 @@ export function createWorld(bus: EventBus, clock: Clock, provider: LocationProvi
       if (fresh) {
         const sim = provider.kind === 'simulator', rough = lastRaw!.accuracy > USABLE_M;
         return { source: sim ? 'simulated' : 'live', usable: !rough, accuracyM, ageS,
-          reason: rough ? `The position is rough (within ${accuracyM} m), so map pickups wait for a better one.`
+          reason: rough ? `The position is rough (${accuracyM} m), so map pickups wait.`
             : sim ? 'A simulated drive from a route file.' : 'Following the car.' };
       }
       if (trouble && (trouble === 'denied' || !everFix || trouble !== 'timeout')) return { ...TROUBLE[trouble], usable: false, accuracyM, ageS };
-      if (everFix) return { source: 'lost', usable: false, accuracyM, ageS, reason: 'No new position for a while (a tunnel or a weak signal). Groo plays on time until it comes back.' };
+      if (everFix) return { source: 'lost', usable: false, accuracyM, ageS, reason: 'No new position for a while (a tunnel or weak signal).' };
       return { source: 'waiting', usable: false, accuracyM, ageS, reason: 'Waiting for the first position.' };
     },
   };
