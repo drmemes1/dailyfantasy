@@ -19,10 +19,10 @@ module.exports = [
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
     // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Part A added the front page's glue
     // (front.js, about 6 KB). The surprise layer added its hook (about 2 KB: the beat content rules, the loader and the
-    // Silly sounds setting, then the rules for each kind of beat, about 3 KB in all); the layer itself is surprises.js,
+    // Silly sounds setting, then the rules for each kind of beat and the map treasures' hooks, about 3.5 KB in all); the layer itself is surprises.js,
     // fetched only with its flag on and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 180500, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(bytes <= 180800, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });

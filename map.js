@@ -222,7 +222,6 @@ const WorldMap = (() => {
 
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
-  // A marker the surprise layer places (map treasures). Centred on its spot; the caller removes it.
   const marker = (el, lat, lon) => map ? new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([lon, lat]).addTo(map) : null;
   return { init, follow, marker, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
 })();
