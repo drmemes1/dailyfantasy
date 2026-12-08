@@ -157,13 +157,14 @@ export function mockConversation(): Conversation {
 }
 
 /** The game's client: asks our server, checks the reply, and never throws (null means: play a recorded line). */
+/** token gives the whole Authorization value: "Device <car's link secret>" or "Bearer <grown-up's session>"; null sends none. */
 export function serverConversation(o: { url?: string; token?: () => string | null; timeoutMs?: number; fetch?: typeof fetch }): Conversation & {
   safeTurn(r: TurnRequest): Promise<TurnReply | null>;
   /** "Report this answer": sends Juniper's words and the question (never what the player said) for a person to review. */
   report(r: TurnRequest, reply: TurnReply, reason: string): Promise<boolean>;
 } {
   const f = o.fetch ?? fetch, url = o.url ?? '/api/ai', saved = new Map<string, TurnReply>();
-  const headers = () => { const tok = o.token?.(); return { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}) }; };
+  const headers = () => { const tok = o.token?.(); return { 'content-type': 'application/json', ...(tok ? { authorization: tok } : {}) }; };
   const turn = async (r: TurnRequest): Promise<TurnReply> => {
     const h = checkHeard(r.heard);
     if (!h.ok) throw new Error(h.why);

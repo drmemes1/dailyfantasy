@@ -795,7 +795,7 @@ async function start(){
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
   // and Juniper plays her recordings.
   // The AI layer is its own script (ai.js), fetched only when AI answers are on.
-  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:()=>null})}).catch(()=>{});
+  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null}})}).catch(()=>{});
   tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}

@@ -58,6 +58,37 @@ describe('POST /api/ai', () => {
   test('a provider failure is a 502, not a crash', async () => expect((await handleAi(post(q), env, { ask: async () => { throw new Error('x'); }, fetch: signedIn })).status).toBe(502));
 });
 
+describe('a linked car signs in with its own link ("Device <secret>")', () => {
+  const ask = async () => ({ say: 'Yes! It is the blue whale!', verdict: 'right', end: true });
+  const secret = 'a'.repeat(64);
+  test('Supabase says which car it is: the turn is answered, and only the secret and the whoami op were sent', async () => {
+    const seen: { url: string; body: any; auth: string | null }[] = [];
+    const car: typeof fetch = async (u, i) => {
+      seen.push({ url: String(u), body: JSON.parse(String(i!.body)), auth: new Headers(i!.headers).get('authorization') });
+      return new Response(JSON.stringify({ family: 'f1', device: 'd1' }), { status: 200 });
+    };
+    const r = await handleAi(post(q, { authorization: 'Device ' + secret }), env, { ask, fetch: car });
+    expect(r.status).toBe(200);
+    expect(seen).toEqual([{ url: 'https://x.supabase.co/rest/v1/rpc/device_call', body: { p_token: secret, p_op: 'whoami', p_args: {} }, auth: null }]);
+  });
+  test('an unlinked or revoked car is refused', async () => {
+    const r = await handleAi(post(q, { authorization: 'Device ' + secret }), env, { ask, fetch: async () => new Response('{"code":"42501"}', { status: 400 }) });
+    expect(r.status).toBe(401);
+  });
+  test('a malformed secret is refused without asking Supabase', async () => {
+    let asked = false;
+    const r = await handleAi(post(q, { authorization: 'Device not a secret!' }), env, { ask, fetch: async () => { asked = true; return new Response('{}'); } });
+    expect(r.status).toBe(401); expect(asked).toBe(false);
+  });
+  test('the game sends the header exactly as given, and none when the car is not linked', async () => {
+    const got: (string | null)[] = [];
+    const f: typeof fetch = async (_u, i) => { got.push(new Headers(i!.headers).get('authorization')); return new Response(JSON.stringify({ say: 'Yes!', verdict: 'right', end: true })); };
+    await serverConversation({ fetch: f, token: () => 'Device ' + secret }).safeTurn(q);
+    await serverConversation({ fetch: f, token: () => null }).safeTurn({ ...q, ask: 'more' });
+    expect(got).toEqual(['Device ' + secret, null]);
+  });
+});
+
 describe('POST /api/stt', () => {
   const audio = (type = 'audio/webm', n = 2000) => new Request('https://g/api/stt', { method: 'POST', headers: { 'content-type': type, authorization: 'Bearer t', 'x-groo-hint': 'blue whale' }, body: new Uint8Array(n) });
   const transcribe = async (_a: ArrayBuffer, _m: string, hint: string) => ({ text: hint.includes('blue whale') ? 'a blue whale' : '?', alternatives: [] });

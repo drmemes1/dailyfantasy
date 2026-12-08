@@ -12,7 +12,8 @@ module.exports = [
     const p = await open(b, U, '?sim=park&speed=4&flags=collection');
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() !== 'none', null, { timeout: 20000 }).catch(() => {});
     await p.waitForSelector('#play', { timeout: 20000 });
-    c.ok(!(await p.evaluate(() => [...document.scripts].some(s => /screens\.js|ai\.js/.test(s.src)))), 'index.html never lists screens.js or ai.js: they are fetched when needed');
+    // The front page fetches screens.js as soon as it draws, so check index.html's own source, not the live page.
+    c.ok(!/<script[^>]+src="[^"]*(screens|ai)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js or ai.js: they are fetched when needed');
     // Loaded on demand, so not counted.
     const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
