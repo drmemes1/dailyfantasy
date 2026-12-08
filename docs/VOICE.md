@@ -83,7 +83,7 @@ Answers matched on the device cost nothing, so real use should be lower than thi
 
 1. **Speech-to-text: OpenAI gpt-4o-mini-transcribe**, one short clip at a time through our server, with the expected answers as a hint. Cheapest, and the best published evidence on children's speech. **Deepgram Nova-3** (with `mip_opt_out=true` on every request) as the second provider behind the same interface.
 2. **Conversation: Claude Haiku 5.5**, with a fixed system prompt that keeps it inside the game, structured replies, and the content checks on every reply.
-3. **Text-to-speech: Piper in the browser**, so new sentences sound like the Juniper families already hear; a cloud voice (ElevenLabs or Google) only if Piper is too slow on the car's computer.
+3. **Text-to-speech: Piper in the browser**, so new sentences sound like the Juniper families already hear. No cloud voice (the owner's decision, 8 December 2026).
 4. **Before choosing for good: a bake-off** on consented adult recordings and synthetic child-like speech mixed with real cabin noise, scoring accuracy and delay for OpenAI, Deepgram and ElevenLabs.
 5. **Before children's voices go anywhere:** zero-retention agreements with the chosen vendors (OpenAI requires one for under-13 data), the privacy review, and verifiable parental consent.
 
@@ -115,18 +115,20 @@ Anthropic audits organizations serving minors and can suspend accounts that don'
 
 **Saved answers.** Hints, "tell me more" and wishes don't depend on what the player said, so each reply is saved by question, age and step, in the game for the trip and on the server, and costs nothing the second time. The pregenerated voice library will hold the common ones ahead of time.
 
-## The speech endpoint
+## Speaking
 
-`api/tts` (`src/server/tts.ts`) speaks one new sentence: ElevenLabs Flash by default, Google Cloud as the second provider (`GROO_TTS_PROVIDER`). The text passes the same check as Juniper's replies, each sentence is made once and saved, and the game's client (`serverSpeech`) returns null on any failure so a recording plays. Juniper's voice on ElevenLabs is chosen with `GROO_TTS_VOICE`; Piper in the browser (her current recorded voice) is the next to evaluate, on the car.
+The owner chose (8 December 2026) to use only Anthropic's API for AI, with no cloud voice (no ElevenLabs, Google or OpenAI speech). Anthropic's API has no audio in or out, so:
+
+- **Juniper's voice:** her recordings for everything known in advance (Piper, made at build time), and **Piper in the browser** for new sentences, the same voice, on the device. Until Piper in the browser is measured on the car, new sentences are shown on screen. The interface (`TextToSpeech` in `src/engine/ai`) stays, so a provider can be added later without touching the game.
+- **Listening:** on-device understanding first (free). The speech-to-text server (`api/stt`, OpenAI or Deepgram) stays built but dormant: it costs nothing and sends nothing until a key and `GROO_STT=on` are set.
 
 Server settings (Vercel environment variables, never in the repository):
 
 | Variable | What |
 |---|---|
-| `GROO_AI`, `GROO_STT`, `GROO_TTS` | `on` to switch each paid service on |
+| `GROO_AI`, `GROO_STT` | `on` to switch each paid service on |
 | `ANTHROPIC_API_KEY`, `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
 | `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
-| `ELEVENLABS_API_KEY` or `GOOGLE_TTS_API_KEY`, `GROO_TTS_PROVIDER`, `GROO_TTS_VOICE`, `GROO_TTS_MODEL`, `GROO_TTS_ZERO_RETENTION` | text-to-speech |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks that the caller is a signed-in grown-up |
 
 ## Switching it on

@@ -1,5 +1,5 @@
 // What every paid endpoint checks first (step F8). The keys live only in Vercel's environment variables.
-// - A kill switch per service (GROO_AI, GROO_STT, GROO_TTS = "on"), so nothing paid runs until the owner turns it on.
+// - A kill switch per service (GROO_AI, GROO_STT = "on"), so nothing paid runs until the owner turns it on.
 // - A signed-in grown-up: the caller's Supabase session is checked with Supabase, so a public URL can't spend the
 //   owner's money. During development only adult testers sign in (RULES.md section 0).
 // - Small bodies only.

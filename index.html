@@ -822,10 +822,10 @@ async function start(){
     stt:said?GrooEngine.scriptedSpeech(said.split('|')):null,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
   const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
-  // The servers need a signed-in grown-up (api/ai, api/tts); until accounts reach the game they answer "sign in first"
+  // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
   // and Juniper plays her recordings.
   ai=aiMode==='mock'?GrooEngine.mockConversation():GrooEngine.serverConversation({token:()=>null});
-  tts=aiMode==='mock'?null:GrooEngine.serverSpeech({token:()=>null});
+  tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello

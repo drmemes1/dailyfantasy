@@ -189,31 +189,16 @@ export function serverConversation(o: { url?: string; token?: () => string | nul
   return { name: 'server', turn, safeTurn: r => turn(r).catch(() => null), report };
 }
 
-/** Speaks a new sentence. Recordings cover everything known in advance; this is for sentences made up on the drive. */
+/**
+ * Speaks a new sentence. Recordings cover everything known in advance; this is for sentences made up on the drive.
+ * The plan is Piper in the browser (Juniper's own recorded voice, on the device). No cloud voice is used.
+ */
 export interface TextToSpeech {
   readonly name: string;
   /** True for voices that run on the device (Piper in the browser): nothing is sent anywhere. */
   readonly onDevice: boolean;
   /** The audio, or null when it could not be made in time (the game then plays a recorded line). */
   speak(text: string): Promise<Blob | null>;
-}
-
-/** Our server's voice (api/tts). Never throws. Each sentence is fetched once per trip. */
-export function serverSpeech(o: { url?: string; token?: () => string | null; timeoutMs?: number; fetch?: typeof fetch }): TextToSpeech {
-  const f = o.fetch ?? fetch, saved = new Map<string, Blob>();
-  return {
-    name: 'server', onDevice: false,
-    async speak(text) {
-      const hit = saved.get(text); if (hit) return hit;
-      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), o.timeoutMs ?? 4000);
-      try {
-        const tok = o.token?.();
-        const r = await f(o.url ?? '/api/tts', { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ text }) });
-        if (!r.ok || !(r.headers.get('content-type') || '').startsWith('audio/')) return null;
-        const b = await r.blob(); saved.set(text, b); return b;
-      } catch { return null; } finally { clearTimeout(t); }
-    },
-  };
 }
 
 /** Removes riders' names from what was heard before it goes anywhere ("Mia says a whale" becomes "friend says a whale"). */
