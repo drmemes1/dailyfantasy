@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Groo</title>
 <style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(vendor/fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(vendor/fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(vendor/fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(vendor/fonts/figtree-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(vendor/fonts/nunito-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(vendor/fonts/nunito-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(vendor/fonts/nunito-latin-800-normal.woff2) format("woff2")}
@@ -26,12 +30,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .quiet{height:52px;padding:0 24px;border-radius:26px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:800}
 
 /* ---------- start screen (parked only) ---------- */
-#setup{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
-#setup h1{font-size:56px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:14px}
-#setup p{max-width:44ch;margin:0 0 24px;color:var(--mute);font-weight:700}
-#setup{justify-content:flex-start}#setup>:first-child{margin-top:auto}#setup>:last-child{margin-bottom:auto}
-#crew,#moments{width:min(760px,100%);margin:0 0 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
-#crew h2,#moments h2{margin:0;font-size:28px;font-weight:800}#setup p.small{font-size:15px;margin:0}
 #crewlist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#crewlist .empty{color:var(--mute);font-weight:700}
 .rider{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:22px;border:2px solid #fff;background:#fff;text-align:left;font:inherit}
 .rider .av{font-size:30px;width:46px;height:46px;border-radius:50%;background:var(--accentPale);display:grid;place-items:center}.rider b{display:block;font-size:19px}.rider small{color:var(--mute);font-weight:700}
@@ -214,7 +212,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #game.bookopen #book{display:flex}#game.bookopen #askbtn{display:none}
 #book .head{display:flex;align-items:center;justify-content:space-between;gap:16px}#book h2{margin:0;font-size:32px;font-weight:800}
 #bookclose{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
-#setupbook{width:min(760px,100%);margin:0 0 22px;display:flex;flex-direction:column;align-items:center;gap:12px}#setupbook h2{margin:0;font-size:28px;font-weight:800}
+#setupbook{position:fixed;inset:0;z-index:7;background:rgba(31,36,64,.35);align-items:center;justify-content:center;padding:20px}#setupbook .box{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:26px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:14px}#setupbook h2{margin:0;font-size:28px;font-weight:800}
 .bookcards h3{margin:6px 0 10px;font-size:22px}.bookcards h3 small{font-size:15px;color:var(--mute);font-weight:700;margin-left:8px}
 .bookcards .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .cardx{border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:.55;filter:grayscale(1)}
@@ -256,7 +254,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   .ghead{flex-wrap:wrap}.ghead .go{width:100%}.hero{aspect-ratio:4/3}.hero .chip{left:16px;top:16px;font-size:17px}
   #sideCar{left:8%;width:84%}.shadow{left:12%;width:76%}#sideCar.drawn{left:15%;width:70%}.maptile{width:34%;right:3%;top:5%}.sun{display:none}
   #pad{width:88%}#jtext{font-size:16px}
-  #card .txt{flex-basis:100%}#askbtn{bottom:208px;right:12px}#lines{left:12px}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}#setup h1{font-size:44px}
+  #card .txt{flex-basis:100%}#askbtn{bottom:208px;right:12px}#lines{left:12px}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}
 }
 </style>
 </head>
@@ -283,29 +281,10 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <symbol id="i-river" viewBox="0 0 24 24"><path d="M5 3c4 3-2 6 2 9s-2 6 2 9M13 3c4 3-2 6 2 9s-2 6 2 9"/></symbol>
 </svg>
 
-<div id="setup">
-  <h1><svg width="50" height="50"><use href="#spark"/></svg>Groo</h1>
-  <p>Pick who is playing while you are parked. After that nobody needs to touch the screen: Juniper asks out loud, and you answer out loud.</p>
-  <div id="crew" style="display:none">
-    <h2>Who's riding?</h2>
-    <div id="crewbox"></div>
-    <p class="small">Names stay in this browser and are never sent anywhere. Juniper calls each person by their callsign.</p>
-    <label class="opt" id="namesopt" style="display:none"><input type="checkbox" id="nameson"><span><b>Juniper says first names.</b> Downloads Juniper's list of about 500 recorded first names in one go, so the name you typed is looked up on this device and never sent. Names not on the list use the callsign.</span></label>
-  </div>
-  <div class="opt" id="energyopt" style="display:none"><span><b>How chatty is Juniper?</b> Calm talks least, Non-stop most.</span><div class="chips"><button data-e="calm">Calm</button><button data-e="lively">Lively</button><button data-e="nonstop">Non-stop</button></div></div>
-  <div class="pick">
-    <button data-m="e">Little explorers<small>Ages 4 to 6</small></button>
-    <button data-m="m">Whole family<small>A mix of both</small></button>
-    <button data-m="b">Big explorers<small>Ages 7 to 10</small></button>
-  </div>
-  <label id="mapopt"><input type="checkbox" id="mapon"><span><b>Show the storybook map.</b> The map is drawn from OpenStreetMap pieces fetched from OpenFreeMap, which tells their servers roughly where you are. No names or accounts are sent, and your treasures stay on this device. Untick to play without the map.</span></label>
-  <label id="nickopt" class="opt"><input type="checkbox" id="nickon"><span><b>Storybook names.</b> Show a storybook nickname, like Wishing Bridge, as a small line under each real place name.</span></label>
-  <div id="journalopt" class="opt"><span><b>Travel journal, for grown-ups.</b> <span id="jstate">Off.</span> When on, the names of places your family discovers are kept on this device only, with the date. Never where you were or your route.</span><button id="jhold"><i></i><span>Hold to turn on</span></button><button id="jclear">Clear</button></div>
-  <div id="journal"></div>
-  <label class="opt" id="styleopt"><span><b>Map detail.</b> Automatic uses the simpler map if this screen draws it slowly.</span><select id="mapstyle"><option value="auto">Automatic</option><option value="full">Full</option><option value="simple">Simple</option></select></label>
-  <p id="sofar" style="margin-top:20px"></p>
-  <div id="moments" style="display:none"><h2>Family moments</h2><div id="momentlist"></div><p class="small">Only the date, the question and who played are kept, on this device. Nothing anyone said is recorded. <button id="momentclear" class="soft">Clear</button></p></div>
-  <div id="setupbook" style="display:none"><h2>Card book</h2><div id="setupcards" class="bookcards"></div></div>
+<!-- The front page (src/screens/Front.tsx, drawn by front.js while parked): Home before every trip, Grown-ups behind its
+     button, and the first visit. "Link this car" (devicePairing flag) waits in #pairhost and is shown inside Grown-ups. -->
+<div id="setup"><div id="home"></div><div id="grown" style="display:none"></div><div id="pairhost" hidden></div>
+  <div id="setupbook" style="display:none"><div class="box"><h2>Card book</h2><div id="setupcards" class="bookcards"></div><button id="setupbookclose" class="soft">Close</button></div></div>
 </div>
 
 <div id="garage"></div>   <!-- src/screens/Garage.tsx, drawn by garage.js when parked -->
@@ -380,7 +359,10 @@ const Around=GrooEngine.fromTiles(Tiles);   // what kind of place the car is at 
 const T=E.clock.now;
 // Groo Gems (economy flag): an append-only ledger in the economy engine. Gems are earned only for cards and kindness.
 E.wallet=GrooEngine.createWallet({bus:E.bus,saved:E.saved,now:T});
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,micAn,micBuf,lastT=0,lastTick=0,flip=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0,lastDiff=null;
+// Questions carry a difficulty (easy, medium, hard), kept as the tiers e, b and g; the family's setting is easier, mixed or harder.
+const DT={easy:'e',medium:'b',hard:'g'},TD={e:'easy',b:'medium',g:'hard'};
+const level=()=>GrooEngine.levelOf(E.saved.get('level'));
 let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
 let mapOn=true,pos=null,heading=null,spot=null,lastPlace=null,shown='',ride=null;
@@ -389,24 +371,11 @@ function loadSaved(){
   found=E.saved.get('found');asked=E.saved.get('asked');const sc=E.saved.get('score');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;
   mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');nickOn=E.saved.get('nick')!=='off';
   journalOn=E.saved.get('journalOn')==='on';journal=journalOn?E.saved.get('journal'):[];
-  $('#sofar').textContent=found.length?'Treasures found so far: '+found.length:'';
-  $('#mapon').checked=mapOn;$('#nickon').checked=nickOn;$('#mapstyle').value=E.saved.get('mapstyle')||'auto';
-  showJournal();
+  if(typeof Front!=='undefined')Front.draw();
 }
 const save=()=>{E.saved.set('disc',disc);E.saved.set('found',found);E.saved.set('asked',asked);E.saved.set('score',{calm,hearts,spots:spotted})};
-$('#mapstyle').onchange=e=>E.saved.set('mapstyle',e.target.value);
-$('#nickon').onchange=e=>{nickOn=e.target.checked;E.saved.set('nick',nickOn?'on':'off')};
-// Travel journal: off unless a grown-up holds the button for two seconds. Only place names and dates are kept, on this device.
-function showJournal(){
-  $('#jstate').textContent=journalOn?'On.':'Off.';$('#jhold span').textContent=journalOn?'Turn off':'Hold to turn on';$('#jclear').style.display=journalOn&&journal.length?'':'none';
-  $('#journal').textContent=journalOn&&journal.length?'Journal: '+journal.slice(-30).reverse().map(j=>j.name+' ('+j.date+')').join(', '):'';
-}
-function saveJournal(){if(journalOn){E.saved.set('journalOn','on');E.saved.set('journal',journal.slice(-500))}else{E.saved.remove('journalOn');E.saved.remove('journal')}showJournal()}
-{let ht=null;const b=$('#jhold'),bar=b.querySelector('i'),stop=()=>{clearTimeout(ht);ht=null;bar.style.transition='none';bar.style.width='0'};
- b.onpointerdown=e=>{e.preventDefault();if(journalOn){journalOn=false;journal=[];saveJournal();return}
-   stop();requestAnimationFrame(()=>{bar.style.transition='width 2s linear';bar.style.width='100%'});ht=setTimeout(()=>{stop();journalOn=true;saveJournal()},2000)};
- b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{if(ht)stop()};b.oncontextmenu=e=>e.preventDefault();
- $('#jclear').onclick=()=>{journal=[];saveJournal()}}
+// Travel journal: off unless a grown-up holds the button for two seconds (Grown-ups). Only place names and dates are kept, on this device.
+function saveJournal(){if(journalOn){E.saved.set('journalOn','on');E.saved.set('journal',journal.slice(-500))}else{E.saved.remove('journalOn');E.saved.remove('journal')}Front.drawGrown()}
 loadSaved();E.saved.ready.then(loadSaved);   // at once from the old keys, then again from IndexedDB
 
 const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dLa=(b.la-a.la)*r,dLo=(b.lo-a.lo)*r,x=Math.sin(dLa/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -418,8 +387,8 @@ const placeName=p=>p&&W&&W.places[p]?W.places[p].name:null;
 // Everything Juniper can say or show comes from the content bundle (content.js). D keeps the shapes the game already uses.
 async function loadContent(){
   await Promise.all([Content.load(),Flags.load()]);
-  const tier=i=>i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g';
-  D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
+  const tier=i=>DT[i.difficulty]||(i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g');   // older cached content has only ages
+  D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
   D.treasures=Content.query('treasure').slice().sort((a,b)=>a.data.order-b.data.order).map(i=>({name:i.text,clip:i.voice.found}));
   D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));
   D.ask=Content.query('ask').map(i=>({id:i.data.key,icon:i.data.icon,ask:i.text,says:i.data.says}));
@@ -437,37 +406,64 @@ function draw(){
 const say=t=>{$('#jtext').textContent=t};
 function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95);return wait(900)}
 let playing=null,micSilent=false;
+async function playBuf(ab){
+  if(ctx.state!=='running')await ctx.resume();
+  const b=await ctx.decodeAudioData(ab);
+  await new Promise(res=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(out);s.onended=()=>{if(playing===s)playing=null;res()};playing=s;s.start()});
+}
 async function clip(id){
-  try{if(ctx.state!=='running')await ctx.resume();
-    const r=await fetch('audio/'+id+'.'+ext);if(!r.ok)throw 0;
-    const b=await ctx.decodeAudioData(await r.arrayBuffer());
-    await new Promise(res=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(out);s.onended=()=>{if(playing===s)playing=null;res()};playing=s;s.start()});
-  }catch(e){await wait(2500)}
+  try{const r=await fetch('audio/'+id+'.'+ext);if(!r.ok)throw 0;await playBuf(await r.arrayBuffer())}catch(e){await wait(2500)}
+}
+// Juniper's AI answers (src/engine/ai, behind the voiceAi flag): hints, answers the device could not settle, "tell me
+// more". Riders' names are removed before anything is sent. Once a trip, before her first made-up sentence, Juniper says
+// she is a computer helper (Anthropic's rule for products used by children). No voice for it: the words stay on screen.
+let ai=null,Ai=null,tts=null,aiHello=false;
+async function aiTurn(r){
+  if(!ai)return null;
+  const names=typeof Family!=='undefined'?Family.riders().map(x=>x.name||''):[];
+  r={...r,heard:Ai.withoutNames(r.heard||'',names)};
+  try{return ai.safeTurn?await ai.safeTurn(r):await ai.turn(r)}catch(e){return null}
+}
+async function juniper(text){
+  if(!aiHello){aiHello=true;await clip('v_ai_hello')}
+  say(text);$('#sttext').textContent=text;
+  let b=null;try{b=tts&&await tts.speak(text)}catch(e){}
+  if(b){try{await playBuf(await b.arrayBuffer());return}catch(e){}}
+  await wait(Math.min(7000,1800+text.length*60));   // no voice: time to read it out
 }
 const hush=()=>{if(playing){try{playing.stop()}catch(e){}playing=null}};
-function level(){if(!micAn)return 0;micAn.getFloatTimeDomainData(micBuf);let s=0;for(const v of micBuf)s+=v*v;return Math.sqrt(s/micBuf.length)}
-function listen(max){
+// Listening windows (src/engine/voice): the microphone is read only inside a window, and the window waits through
+// pauses (longer for young children) and stays open while someone keeps talking. Loudness only, unless voice is on.
+const bars=()=>[...document.querySelectorAll('#wave i')],SHAPE=[.5,.8,1,.8,.5];
+const showLevel=l=>bars().forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/.02)*26*SHAPE[i])+'px');   // the bars rise gently when someone talks
+function listen(max,age){
   $('#card').classList.add('listening');
-  const bars=[...document.querySelectorAll('#wave i')],shape=[.5,.8,1,.8,.5];
-  const done=v=>{$('#card').classList.remove('listening');bars.forEach(b=>b.style.height='');return v};
+  const done=v=>{$('#card').classList.remove('listening');bars().forEach(b=>b.style.height='');return v};
   // No microphone on this screen (some car browsers give none): give time to say it, then share the answer kindly.
-  if(!micAn){$('#card').classList.remove('listening');return wait(7000).then(()=>done(false))}
-  // Voice detection: the microphone goes through a voice-band filter, and the road-noise level is tracked as it changes.
-  // Someone is talking when the level stays clearly above the noise for a moment.
-  let floor=0,n=0,hot=0,heard=false,quiet=0,peak=0;const t0=performance.now();
-  return new Promise(res=>{const iv=setInterval(()=>{
-    const l=level(),t=performance.now()-t0;peak=Math.max(peak,l);
-    bars.forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/Math.max(floor*4,.01))*26*shape[i])+'px');   // the bars rise gently when someone talks
-    if(t<500){floor+=l;n++;if(t>=400)floor/=n;return}
-    if(l>Math.max(floor*1.7,.0015)){hot++;quiet=0;if(hot>=2)heard=true}
-    else{hot=0;floor=floor*.95+l*.05;if(heard){quiet+=100;if(quiet>=1200){clearInterval(iv);res(done(true))}}}
-    if(t>max){clearInterval(iv);if(peak===0)micSilent=true;res(done(heard))}
-  },100)});
+  if(!mic){$('#card').classList.remove('listening');return wait(7000).then(()=>done(false))}
+  return mic.window({waitMs:max,record:false,age,onLevel:showLevel}).then(h=>{if(h.silentMic)micSilent=true;return done(h.spoke)});
+}
+// Who is listening, for the privacy gate: unknown counts as a child (guest mode, or roll call off).
+function audience(who){const rs=(who&&who.who)||(Flags.on('rollCall')?Family.eligible():[]);return{bands:rs.map(r=>r.band),known:rs.length>0}}
+const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
+let hearAge;
+// One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
+async function hear(max,expect,who,encId,again){
+  if(!(voice&&Flags.on('voice')))return{kind:'unclear',spoke:await listen(max)};
+  const a=audience(who);hearAge=youngest(a);
+  for(let n=0;;n++){
+    const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
+    if(r.silentMic)micSilent=true;
+    if(r.kind==='command'&&r.command==='repeat'&&again&&n<2){card('ask',{st:'Here it is again'});await clip('v_again');await clip(again);continue}
+    return r;
+  }
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
 function pick(place,want){
-  let tier=want||(mode==='m'?(flip++%2?'b':'e'):mode);
-  if(!D.questions.some(q=>q.tier===tier))tier='b';   // no grown-up questions yet: grown-ups get the big ones
+  // A grown-ups' turn gets a hard one; everyone else gets Juniper's mix, leaning easy, never two hard ones in a row.
+  const has=t=>D.questions.some(q=>q.tier===t);
+  let tier=want==='g'&&has('g')?'g':DT[GrooEngine.nextDifficulty(R.questions,level(),{easy:has('e'),medium:has('b'),hard:has('g')},lastDiff)];
+  lastDiff=TD[tier];
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
   if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
@@ -498,12 +494,24 @@ async function treasure(enc){
   await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));
   if(who){await Together.announce(who);card('ask',{st:who.label})}
   await clip(q.vq);
-  card('ask',{st:micAn&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
-  const heard=await listen(11000);
-  card('ask',{st:heard?'I heard you!':'Let\'s find out!'});
-  await clip(heard?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
+  card('ask',{st:mic&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
+  const expect={answer:q.a,accept:q.accept};
+  let r=await hear(11000,expect,who,enc&&enc.id,q.vq);
+  const aiOn=Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
+    encounter:{kind:'treasure',question:q.q,answer:q.a,accept:q.accept,fact:factOf(q)}});
+  // "Can I have a hint?": one clue without the answer, then one more try.
+  if(aiOn&&r.kind==='command'&&r.command==='hint'){const h=await turn('hint','',0);if(h){await juniper(h.say);card('ask',{st:'Listening. Say your answer out loud.'});r=await hear(11000,expect,who,enc&&enc.id,q.vq)}}
+  // Praise only: right gets "You got it!", nearly gets "So close!", anything else is still a good guess.
+  let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
+  // Words the device could not settle ("the thing that swims and is really really big"): Juniper judges by meaning.
+  if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
+  card('ask',{st:said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!'});
+  await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   const ti=found.length%Math.max(1,D.treasures.length);
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
+  // "Tell me more": a short window after the answer, only with AI answers on.
+  if(aiOn){$('#sttext').textContent='Say "tell me more" to hear more';const m=await hear(5000,undefined,who,enc&&enc.id);
+    if(m.kind==='command'&&m.command==='more'){const t=await turn('more','');if(t)await juniper(t.say)}}
   found.push(ti);save();draw();
   reward('chest','You found the',(D.treasures[ti]||{}).name||'treasure');
   if(D.treasures[ti])await clip(D.treasures[ti].clip);if(found.length%5===0)await clip('mile');
@@ -522,7 +530,7 @@ async function treasure(enc){
   lastPlace=place;spot=null;WorldMap.setTreasure(null);
   prevAt=dist;nextAt=dist+SPACING;lastT=T();
   Together.fired('encounter','treasure'+(who?' · '+who.label:''));
-  return heard?'answered':'quiet';
+  return r.spoke?'answered':'quiet';
 }
 
 // ---------- Ask Groo: fixed answers, tapped only while the car is parked ----------
@@ -724,7 +732,7 @@ function tick(){
   const gps=now-lastFixT<15000;
   if(!gps)dist+=MPS*dt;
   $('#gpstext').textContent=(SIM?'Simulated · ':'')+(gps?'Following the car':'No location: using time');$('#gpsdot').classList.toggle('on',gps);
-  $('#mictext').textContent=!micAn?'Mic off: Juniper can\'t hear on this screen':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!micAn&&!micSilent);
+  $('#mictext').textContent=!mic?'Mic off: Juniper can\'t hear on this screen':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!mic&&!micSilent);
   // the storybook map when we know where the car is; otherwise a short note from Juniper
   const want=mapOn&&gps&&WorldMap.tier()?'map':'note';
   if(want==='note'){
@@ -760,9 +768,8 @@ E.bus.on('CHALLENGE_COMPLETED',()=>{draw();setParked()});
 async function start(){
   S.begin('car',E.seed);
   await E.saved.ready;
-  mapOn=$('#mapon').checked;E.saved.set('map',mapOn?'on':'off');
   await Cars.load();ride=Cars.ride();
-  $('#garage').style.display='none';$('#game').style.display='block';
+  $('#setup').style.display='none';$('#garage').style.display='none';$('#game').style.display='block';
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   const g=ctx.createGain(),cmp=ctx.createDynamicsCompressor();g.gain.value=2.4;g.connect(cmp).connect(ctx.destination);out=g;
   draw();paintMapCar();
@@ -776,10 +783,21 @@ async function start(){
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
   const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   E.world.start();   // the route simulator with ?sim=…, otherwise the device's location
-  // The microphone only measures loudness, through a voice-band filter so road rumble and wind count less. No audio leaves the device.
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});const src=ctx.createMediaStreamSource(st);
-    const hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=250;lp.type='lowpass';lp.frequency.value=3500;
-    micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(hp).connect(lp).connect(micAn)}catch(e){}
+  // The microphone opens once, after the tap that started the trip; it is read only inside listening windows.
+  mic=E.saved.get('mic')==='off'?null:await GrooEngine.openMicrophone(ctx);   // Grown-ups can turn the microphone off
+  const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
+  voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
+    mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
+      :mic?mic.asMicrophone(()=>hearAge,showLevel):async({maxMs})=>{await wait(Math.min(maxMs,7000));return{spoke:false,clip:null}},
+    stt:said?GrooEngine.scriptedSpeech(said.split('|')):null,
+    gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
+  const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
+  // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
+  // and Juniper plays her recordings.
+  // The AI layer is its own script (ai.js), fetched only when AI answers are on.
+  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null}})}).catch(()=>{});
+  tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
+  E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   say('Saying hello');await chime();await clip('intro');await Together.rollCall();say('Watching for treasure');
@@ -787,10 +805,10 @@ async function start(){
   lastT=T()-20000;S.ready();
 }
 // Start screen, then Pick your ride, then the trip. All of this happens while parked.
-document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#setup').style.display='none';Garage.show()});
-Garage.startWith(start);
+// The front page (front.js), then the trip. All of this happens while parked.
 </script>
 <script src="together.js"></script>
+<script src="front.js"></script>
 <script src="book.js"></script>
 </body>
 </html>

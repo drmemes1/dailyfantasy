@@ -8,9 +8,11 @@ It is never part of the car screen and is loaded only on its own page.
 
 ## Getting in
 
-1. Sign in with an emailed code (the same as `/account`, but it returns to `/admin`).
-2. Second factor. The first time, the page shows a QR code for an authenticator app (1Password, Google Authenticator, Authy). After that, it asks for the six-digit code. This needs TOTP switched on in Supabase Auth.
-3. At least one admin role. Without one, the page says so and shows nothing else.
+1. Sign in with your email and password. The first time (or if you forget it), choose "Email me a code instead"; after the code, the page offers to set a password (at least 10 characters). "Password" in the top bar changes it later.
+2. The account's email must be on the admin allow-list (`private.admin_allowed_emails`). The owner decided (December 2026) that only the owner's own email is on it for now; another email is added only when the owner says so, with one insert in the Supabase SQL editor: `insert into private.admin_allowed_emails (email, note) values ('name@example.com', 'why');`. The list is not in the repository and the API cannot read it. An account taken off the list loses every admin permission at once, even with a role.
+3. At least one admin role, given only to allowed accounts. Without one, the page says so and shows nothing else.
+
+An authenticator code is not required while the locked setting `admin.require_mfa` is off (the owner's choice, with password sign-in and the allow-list). Turning it back on is one new version of that setting in a migration; the sign-in code for it is still in place.
 
 The sidebar shows only the sections your permissions allow. The database still checks every request, so a hidden button is a convenience, not the protection.
 
@@ -25,7 +27,8 @@ With no Supabase variables set, `/admin` says it is not connected and offers `?d
 | Section | What it does | Needs |
 |---|---|---|
 | Overview | Catalog counts by status, families, accounts, gems in the last 7 days, deletion requests, the live content version | `analytics.read` |
-| Collections, Garage, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
+| Collections | The card book's cards as a picture grid (or a table), drawn with the game's own card style. The editor has no JSON: the card book page, rarity, unlock (night, every common card, or a number found), places ticked from a list, the fact, the repeat-find question and answer, the grey card's hint, and a live preview of the found and not-found card that redraws as you type. A new card starts with no gems for a repeat find, so editors without `economy.manage` can create one | `content.read` to see, `content.edit` to change |
+| Garage, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
 | World | The places the map recognises, their storybook names and Juniper's lines, and question counts per place | `content.read` |
 | Knowledge | Questions (editor with history); Coverage by place, category or encounter type against difficulty (easy = ages 4-6, medium = 7-10, hard = grown-ups), with gaps; Requests: drafts asked for from a gap, written from the request in the question editor, and closed | `content.read` to see, `content.edit` to change and to ask |
 | Publishing | What this deployment carries, a preview with changes and warnings, publish, history and going back | `content.read`, `content.publish` |
@@ -62,8 +65,8 @@ No AI provider is connected (that needs the owner's approval, and it is paid). W
 
 Run this once per environment:
 
-1. Sign in once at `/account` with the email that will be the super admin. That creates the account.
-2. Open `/admin` and set up the second factor when it asks. Every admin permission needs a session with `aal2`.
+1. Put the email on the allow-list (see "Getting in").
+2. Sign in once at `/admin` with an emailed code. That creates the account.
 3. In the Supabase SQL editor for that project (it runs with the service role), run:
 
    ```sql
@@ -112,7 +115,7 @@ Every one of these writes to `admin_audit_logs`, which nobody can edit or delete
 `draft` → `review` → `approved` → `published` → `archived`. Each change keeps a revision. Content with `origin: community` can be published only after both an AI and a human review. The game never reads the tables. Publishing writes a manifest; the next build reads it, checks each question, records Juniper's lines and ships it (decision D10, revised; see [DEPLOYMENT.md](DEPLOYMENT.md)). The Publishing tab shows:
 
 - **This deployment carries:** the publication (or content files) baked into the build you're looking at, and a warning when the database is ahead.
-- **Ready to publish:** what a publish would add, change and remove, and warnings. A question with no answer or nothing for Juniper to say after it, or a kind the game can't play yet, is left out of the build; warnings never block publishing.
+- **Ready to publish:** what a publish would add, change and remove, and warnings. A question with no answer or nothing for Juniper to say after it, or a kind the game can't play yet, is left out of the build; so is a card without an icon, fact, question, answer or hint. Warnings never block publishing. Published cards replace the cards in `content/collectibles.json` at the next build, but only if at least one passes the checks, so the card book is never emptied by mistake.
 - **History** with **Go back to this**. Going back changes the live version only: the dashboard keeps later edits, so the next publish brings them back unless you change them first.
 
 The **World** page counts published questions by place and age band, and names places that questions mention but the map can't detect (mountain today: the map tiles carry no peaks): those questions still play, just never as the question for that place. The **Economy** page has a simulator: drives a week, discoveries a drive, gems a discovery and the daily cap give gems a week and how many weeks each priced ride takes. It's arithmetic, and it changes nothing.

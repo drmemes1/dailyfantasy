@@ -21,6 +21,16 @@
     "grown-up",
     "all"
   ],
+  "difficulties": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "difficultyAges": {
+    "easy": "4-6",
+    "medium": "7-10",
+    "hard": "grown-up"
+  },
   "topics": [
     "animals",
     "space",

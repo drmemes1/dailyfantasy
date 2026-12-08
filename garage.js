@@ -3,7 +3,7 @@
 // Groo Gems (economy flag): a ride with a price is bought once, with a second tap to be sure. The ride the family already
 // uses is never taken away. Gems are only ever earned for cards and kindness.
 const Garage = (() => {
-  let onStart = () => {};
+  let onStart = () => {}, onBack = null;
   const gemsOn = () => Flags.on('economy');
   const owns = (s, ride) => !gemsOn() || !s.price || s.id === ride.shape || E.wallet.bought().includes('ride:' + s.id);
   const buy = id => {
@@ -22,11 +22,12 @@ const Garage = (() => {
       onBuy: id => { const ok = buy(id); draw(); return ok; },
       onDrawing: url => !!Cars.saveDrawing(url),
       onStart: () => onStart(),
+      onBack: onBack && (() => { document.getElementById('garage').style.display = 'none'; onBack(); }),
     });
   }
   async function show() {
     document.getElementById('garage').style.display = 'block';
     await draw();
   }
-  return { show, startWith: f => { onStart = f; } };
+  return { show, startWith: f => { onStart = f; }, backTo: f => { onBack = f; } };
 })();

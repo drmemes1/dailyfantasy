@@ -99,7 +99,7 @@ module.exports = [
     await p.close();
   }],
 
-  ['family: turns rotate, little questions for little ones, the driver is never asked alone', async (b, U, c) => {
+  ['family: turns rotate, explorers get Juniper\'s mix, the driver is never asked alone', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=20&riders=Mia:4-6,Leo:7-10,Dad:grown-up:driver&energy=nonstop&flags=turnTaking,energy');
     await startTrip(p);
     const got = await p.waitForFunction(() => (window.GrooLog || []).filter(x => x.layer === 'turn').length >= 2 && !Groo.engine.session.busy(), null, { timeout: 270000 }).then(() => true, () => false);
@@ -109,7 +109,8 @@ module.exports = [
     c.ok(turns.length < 2 || turns[0].split(/\W/)[0] !== turns[1].split(/\W/)[0], 'the second turn goes to someone else');
     c.ok(!turns.some(t => /^Dad\b/.test(t)), 'the driver is never asked alone');
     c.ok(turns.some(t => /^Mia\b/.test(t)) && turns.some(t => /^Leo\b/.test(t)), 'both children get a turn');
-    c.ok(!turns.some(t => /^Mia\b.*(big|grown-up)/.test(t)), 'the four-year-old only gets little questions');
+    c.ok(!turns.some(t => /^(Mia|Leo)\b.*grown-up/.test(t)), 'explorers never get a grown-ups\' question');
+    c.ok(await p.evaluate(() => Family.riders().find(r => r.name === 'Leo').band === '4-6'), 'a rider given as 7-10 is an explorer now');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],

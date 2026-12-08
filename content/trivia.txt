@@ -1,7 +1,7 @@
 # Groo trivia. Anyone can add questions to this file.
 # Leave one blank line between questions. Each question has these lines:
 #   id:     a short unique name, like t-cowmoo. Never change it once published (it names the recording).
-#   ages:   little (ages 4 to 6), big (ages 7 to 10) or grown-up
+#   difficulty: easy, medium or hard. Juniper mixes them, leaning easy (grown-ups choose easier, mixed or harder)
 #   ask:    the question Juniper reads aloud
 #   answer: the short answer shown on screen
 #   say:    what Juniper says afterwards, starting with the answer
@@ -19,679 +19,679 @@
 # Keep it kind, true and easy to say out loud. Add new questions at the end.
 
 id: t-bdb59f23
-ages: little
+difficulty: easy
 ask: What sound does a cow make?
 answer: Moo!
 say: Moo! Cows moo to talk to each other.
 
 id: t-48f3f39b
-ages: little
+difficulty: easy
 ask: What color is the sky on a sunny day?
 answer: Blue
 say: Blue! The sky is blue on a sunny day.
 
 id: t-acb1e73e
-ages: little
+difficulty: easy
 ask: How many wheels does a car have?
 answer: Four
 say: Four! One, two, three, four wheels.
 
 id: t-27ed58af
-ages: little
+difficulty: easy
 ask: What do bees make?
 answer: Honey
 say: Honey! Bees make sweet honey from flowers.
 
 id: t-7fe80f78
-ages: little
+difficulty: easy
 ask: Which animal has a long trunk?
 answer: An elephant
 say: An elephant! It uses its trunk like a hand.
 
 id: t-eaace3f0
-ages: little
+difficulty: easy
 ask: What do you wear on your feet?
 answer: Shoes
 say: Shoes! And socks to keep your toes warm.
 
 id: t-311d55c8
-ages: little
+difficulty: easy
 ask: What shape is a wheel?
 answer: A circle
 say: A circle! Wheels are round so they can roll.
 
 id: t-69878683
-ages: little
+difficulty: easy
 ask: Which is bigger, a mouse or a horse?
 answer: A horse
 say: A horse! A horse is much bigger than a little mouse.
 
 id: t-16b19892
-ages: little
+difficulty: easy
 ask: What do birds use to fly?
 answer: Wings
 say: Wings! Birds flap their wings to fly.
 
 id: t-bb7d5f78
-ages: little
+difficulty: easy
 ask: How many legs does a dog have?
 answer: Four
 say: Four! Dogs run on four legs.
 
 id: t-188b8754
-ages: little
+difficulty: easy
 ask: What does a red traffic light mean?
 answer: Stop
 say: Stop! Red means stop, and green means go.
 
 id: t-3d48155f
-ages: little
+difficulty: easy
 ask: What animal says quack?
 answer: A duck
 say: A duck! Quack, quack.
 
 id: t-798fa6c2
-ages: little
+difficulty: easy
 ask: What number comes after five?
 answer: Six
 say: Six! Five, then six.
 
 id: t-79ce78d3
-ages: little
+difficulty: easy
 ask: Where do fish live?
 answer: In water
 say: In water! Fish swim in rivers, lakes and the sea.
 
 id: t-8fd5c07a
-ages: little
+difficulty: easy
 ask: What twinkles in the sky at night?
 answer: Stars
 say: Stars! They twinkle high up in the night sky.
 
 id: t-5e42ed52
-ages: little
+difficulty: easy
 ask: What yellow fruit do monkeys love?
 answer: A banana
 say: A banana! Monkeys love bananas.
 
 id: t-f52db12f
-ages: little
+difficulty: easy
 ask: In which season does snow fall?
 answer: Winter
 say: Winter! Snow falls when it is very cold.
 
 id: t-1451abb7
-ages: little
+difficulty: easy
 ask: What do cows give us to drink?
 answer: Milk
 say: Milk! Cows give us milk.
 
 id: t-99c34dca
-ages: big
+difficulty: medium
 ask: What is the biggest planet in our solar system?
 answer: Jupiter
 say: Jupiter! It is so big that all the other planets could fit inside it.
 
 id: t-e48de401
-ages: big
+difficulty: medium
 ask: How many legs does a spider have?
 answer: Eight
 say: Eight! Insects have six legs, but spiders have eight.
 
 id: t-44614346
-ages: big
+difficulty: medium
 ask: What do you call a baby frog?
 answer: A tadpole
 say: A tadpole! It swims with a tail before it grows legs.
 
 id: t-d249d3f2
-ages: big
+difficulty: medium
 ask: Which animal builds dams in rivers?
 answer: A beaver
 say: A beaver! Beavers cut down trees with their strong teeth.
 
 id: t-2c8a1562
-ages: big
+difficulty: medium
 ask: What is the largest ocean on Earth?
 answer: The Pacific Ocean
 say: The Pacific Ocean! It covers about one third of our planet.
 
 id: t-118982ea
-ages: big
+difficulty: medium
 ask: How many states are in the United States?
 answer: Fifty
 say: Fifty! There are fifty states.
 
 id: t-266c8bda
-ages: big
+difficulty: medium
 ask: What does a caterpillar turn into?
 answer: A butterfly
 say: A butterfly! Some caterpillars turn into moths, too.
 
 id: t-66423fa6
-ages: big
+difficulty: medium
 ask: How many minutes are in one hour?
 answer: Sixty
 say: Sixty! There are sixty minutes in an hour.
 
 id: t-be5c3a27
-ages: big
+difficulty: medium
 ask: What is the fastest land animal?
 answer: The cheetah
 say: The cheetah! It can run about as fast as a car on the highway.
 
 id: t-81ffba85
-ages: big
+difficulty: medium
 ask: How many sides does a hexagon have?
 answer: Six
 say: Six! A honeycomb is made of hexagons.
 
 id: t-f74a885f
-ages: big
+difficulty: medium
 ask: What gives an electric car its power?
 answer: A battery
 say: A battery! It stores electricity, a bit like a giant phone battery.
 
 id: t-3d0d310a
-ages: big
+difficulty: medium
 ask: What is the tallest animal in the world?
 answer: The giraffe
 say: The giraffe! Its long neck helps it reach leaves high in the trees.
 
 id: t-920ed95e
-ages: big
+difficulty: medium
 ask: Which planet is called the red planet?
 answer: Mars
 say: Mars! Its rusty dust makes it look red.
 
 id: t-0d6bbb13
-ages: big
+difficulty: medium
 ask: What do you call a scientist who studies dinosaur fossils?
 answer: A paleontologist
 say: A paleontologist! They dig up bones that are millions of years old.
 
 id: t-f174db1b
-ages: big
+difficulty: medium
 ask: How many continents are there on Earth?
 answer: Seven
 say: Seven! We are driving on one of them right now.
 
 id: t-bad6dd4d
-ages: big
+difficulty: medium
 ask: What is the largest animal that has ever lived?
 answer: The blue whale
 say: The blue whale! It is even bigger than the biggest dinosaurs.
 
 id: t-8958f729
-ages: big
+difficulty: medium
 ask: What star is at the center of our solar system?
 answer: The Sun
 say: The Sun! All the planets travel around it.
 
 id: t-0f7c119d
-ages: big
+difficulty: medium
 ask: What do plants need from the sun to make their food?
 answer: Light
 say: Light! Plants turn sunlight into food.
 
 id: t-4f622041
-ages: little
+difficulty: easy
 place: bridge
 ask: A bridge helps us go over something. What does a bridge often go over?
 answer: Water
 say: Water! Bridges help us cross over rivers, and sometimes roads and train tracks too.
 
 id: t-98981e0c
-ages: little
+difficulty: easy
 place: river
 ask: Do fish live in rivers?
 answer: Yes
 say: Yes! Lots of fish swim in rivers.
 
 id: t-f70a13c5
-ages: little
+difficulty: easy
 place: lake
 ask: What white bird with a long neck likes to swim on lakes?
 answer: A swan
 say: A swan! Swans glide on the water and paddle with their feet.
 
 id: t-a1546e81
-ages: little
+difficulty: easy
 place: park
 ask: What do squirrels hide in the park to eat later?
 answer: Nuts
 say: Nuts! Squirrels bury acorns and nuts so they have food in winter.
 
 id: t-6bad2b95
-ages: little
+difficulty: easy
 place: forest
 ask: What tall plants grow all over a forest?
 answer: Trees
 say: Trees! A forest is a place with lots and lots of trees.
 
 id: t-f9b55823
-ages: little
+difficulty: easy
 place: town
 ask: Who brings letters to the houses in town?
 answer: The mail carrier
 say: The mail carrier! They bring letters and packages to every house.
 
 id: t-51011764
-ages: big
+difficulty: medium
 place: bridge
 ask: What do you call a bridge that carries water instead of cars?
 answer: An aqueduct
 say: An aqueduct! The ancient Romans built aqueducts to carry water to their cities.
 
 id: t-9c9c87a4
-ages: big
+difficulty: medium
 place: river
 ask: What is the place called where a river flows into the sea?
 answer: The mouth
 say: The mouth! It is where a river ends and meets the sea or a lake.
 
 id: t-83220f22
-ages: big
+difficulty: medium
 place: lake
 ask: What do you call land with water all around it?
 answer: An island
 say: An island! Some lakes have little islands in the middle.
 
 id: t-77103f35
-ages: big
+difficulty: medium
 place: park
 ask: Trees give off a gas that we need to breathe. What is it?
 answer: Oxygen
 say: Oxygen! Trees and plants make the oxygen we breathe.
 
 id: t-d871dcdc
-ages: big
+difficulty: medium
 place: forest
 ask: Some bears sleep through most of the winter. What is that called?
 answer: Hibernation
 say: Hibernation! Bears save energy by sleeping through the coldest months.
 
 id: t-336201f8
-ages: big
+difficulty: medium
 place: town
 ask: What do you call the person chosen to lead a town or city?
 answer: The mayor
 say: The mayor! The mayor helps take care of the town.
 
 id: t-2c44cf39
-ages: little
+difficulty: easy
 ask: What sound does a sheep make?
 answer: Baa!
 say: Baa! Sheep say baa, and their soft coats are called wool.
 
 id: t-88b38d71
-ages: little
+difficulty: easy
 ask: What color is a banana when it is ready to eat?
 answer: Yellow
 say: Yellow! A green banana needs a few more days.
 
 id: t-6bbfb765
-ages: little
+difficulty: easy
 ask: How many eyes do you have?
 answer: Two
 say: Two! Two eyes help you see how far away things are.
 
 id: t-03b5f029
-ages: little
+difficulty: easy
 ask: What do you use to brush your teeth?
 answer: A toothbrush
 say: A toothbrush! Brushing keeps your smile bright.
 
 id: t-3ed7e6c7
-ages: little
+difficulty: easy
 ask: Which animal says moo?
 answer: A cow
 say: A cow! Moo!
 
 id: t-4abfd108
-ages: little
+difficulty: easy
 ask: What color are most leaves in summer?
 answer: Green
 say: Green! In autumn many leaves turn red, orange and yellow.
 
 id: t-d3a6e8fb
-ages: little
+difficulty: easy
 ask: What do we call a baby dog?
 answer: A puppy
 say: A puppy! Puppies love to play and nap.
 
 id: t-385d17e7
-ages: little
+difficulty: easy
 ask: What do we call a baby cat?
 answer: A kitten
 say: A kitten! Kittens are curious and playful.
 
 id: t-07b204e7
-ages: little
+difficulty: easy
 ask: How many fingers are on one hand?
 answer: Five
 say: Five! Can you wiggle all five?
 
 id: t-90d738eb
-ages: little
+difficulty: easy
 ask: What falls from clouds when it rains?
 answer: Water
 say: Water! Raindrops help plants and trees grow.
 
 id: t-1e155f4d
-ages: little
+difficulty: easy
 ask: What animal hops and has long ears?
 answer: A rabbit
 say: A rabbit! Rabbits can hop very fast.
 
 id: t-536ee13b
-ages: little
+difficulty: easy
 ask: What number comes after two?
 answer: Three
 say: Three! One, two, three.
 
 id: t-170fa3f0
-ages: little
+difficulty: easy
 ask: What do you sleep in at night?
 answer: A bed
 say: A bed! Sleep helps your body grow strong.
 
 id: t-6bf0619a
-ages: little
+difficulty: easy
 ask: Which animal has black and white stripes?
 answer: A zebra
 say: A zebra! Every zebra's stripes are a little different.
 
 id: t-cce88d1d
-ages: little
+difficulty: easy
 ask: What color do you get when you mix blue and yellow?
 answer: Green
 say: Green! Blue and yellow make green.
 
 id: t-73a29e98
-ages: little
+difficulty: easy
 ask: What does a green traffic light mean?
 answer: Go
 say: Go! Green means it's safe to go.
 
 id: t-4e3b1e35
-ages: little
+difficulty: easy
 ask: What animal says oink?
 answer: A pig
 say: A pig! Pigs love to roll in cool mud.
 
 id: t-05a64113
-ages: little
+difficulty: easy
 ask: What do bees visit to collect nectar?
 answer: Flowers
 say: Flowers! Bees fly from flower to flower.
 
 id: t-a5a439e5
-ages: little
+difficulty: easy
 ask: What shines in the sky in the daytime?
 answer: The sun
 say: The sun! It gives us light and warmth.
 
 id: t-7e45b60b
-ages: little
+difficulty: easy
 ask: How many legs does a bird have?
 answer: Two
 say: Two! Birds stand and hop on two legs.
 
 id: t-66cbfae1
-ages: little
+difficulty: easy
 ask: What do ducks love to swim in?
 answer: Water
 say: Water! Ducks paddle with their webbed feet.
 place: lake
 
 id: t-ac3557fc
-ages: little
+difficulty: easy
 ask: What do we call a big group of trees?
 answer: A forest
 say: A forest! Forests are home to lots of animals.
 place: forest
 
 id: t-26be2aa8
-ages: little
+difficulty: easy
 ask: What can you play on at the park?
 answer: Swings and slides
 say: Swings and slides! Parks are great places to play.
 place: park
 
 id: t-1cc2b938
-ages: little
+difficulty: easy
 ask: Do boats float on water or sink?
 answer: Float
 say: Float! Boats are made to float on top of the water.
 place: river
 
 id: t-3ed5f748
-ages: little
+difficulty: easy
 ask: What do we drive over to cross a river?
 answer: A bridge
 say: A bridge! Bridges help cars cross over water.
 place: bridge
 
 id: t-c8bde1c7
-ages: little
+difficulty: easy
 ask: Where do people buy food in town?
 answer: A shop
 say: A shop! Some people call it a store or a supermarket.
 place: town
 
 id: t-d16e3b6b
-ages: little
+difficulty: easy
 ask: What animal lives in a pond and says ribbit?
 answer: A frog
 say: A frog! Frogs can jump really far.
 place: lake
 
 id: t-a95116e9
-ages: little
+difficulty: easy
 ask: What do squirrels like to eat?
 answer: Nuts
 say: Nuts! Squirrels love acorns.
 place: forest
 
 id: t-8d603cb1
-ages: little
+difficulty: easy
 ask: What animal wags its tail when it is happy?
 answer: A dog
 say: A dog! A wagging tail often means a happy dog.
 
 id: t-c4ce2387
-ages: little
+difficulty: easy
 ask: What color is a fire truck?
 answer: Red
 say: Red! Many fire trucks are bright red so everyone can see them.
 
 id: t-5192d897
-ages: big
+difficulty: medium
 ask: How many days are in a week?
 answer: Seven
 say: Seven! Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.
 
 id: t-f0417522
-ages: big
+difficulty: medium
 ask: What is frozen water called?
 answer: Ice
 say: Ice! Water freezes into ice when it gets very cold.
 
 id: t-07d6da3f
-ages: big
+difficulty: medium
 ask: How many months are in a year?
 answer: Twelve
 say: Twelve! From January all the way to December.
 
 id: t-a7cdd9b4
-ages: big
+difficulty: medium
 ask: What planet do we live on?
 answer: Earth
 say: Earth! It's the only planet we know of with living things.
 
 id: t-9234c441
-ages: big
+difficulty: medium
 ask: What is ten plus ten?
 answer: Twenty
 say: Twenty! Ten and ten make twenty.
 
 id: t-6f77895f
-ages: big
+difficulty: medium
 ask: Which bird is a symbol of the United States?
 answer: The bald eagle
 say: The bald eagle! It has a white head and very sharp eyes.
 
 id: t-9f670db4
-ages: big
+difficulty: medium
 ask: What do you call an animal that eats only plants?
 answer: A herbivore
 say: A herbivore! Cows, rabbits and elephants are herbivores.
 
 id: t-46bfd05d
-ages: big
+difficulty: medium
 ask: How many legs does an insect have?
 answer: Six
 say: Six! Ants, bees and beetles all have six legs.
 
 id: t-51dbe839
-ages: big
+difficulty: medium
 ask: What is the opposite of north?
 answer: South
 say: South! The four directions are north, south, east and west.
 
 id: t-a5d3223b
-ages: big
+difficulty: medium
 ask: Where does the sun rise in the morning?
 answer: The east
 say: The east! And it sets in the west in the evening.
 
 id: t-7d98c0ca
-ages: big
+difficulty: medium
 ask: What is the hardest natural thing on Earth?
 answer: Diamond
 say: Diamond! Diamonds are so hard they can cut glass.
 
 id: t-601ff2bd
-ages: big
+difficulty: medium
 ask: What are baby kangaroos called?
 answer: Joeys
 say: Joeys! A joey rides in its mother's pouch.
 
 id: t-6f660494
-ages: big
+difficulty: medium
 ask: What is five times five?
 answer: Twenty five
 say: Twenty five! Five fives make twenty five.
 
 id: t-1e580378
-ages: big
+difficulty: medium
 ask: Which planet has big rings around it?
 answer: Saturn
 say: Saturn! Its rings are made of ice and rock.
 
 id: t-88137422
-ages: big
+difficulty: medium
 ask: What do you call water falling from the sky as tiny ice balls?
 answer: Hail
 say: Hail! Hailstones form high up in stormy clouds.
 
 id: t-0ea7d6e3
-ages: big
+difficulty: medium
 ask: How many players are on a soccer team on the field?
 answer: Eleven
 say: Eleven! Ten players and one goalkeeper.
 
 id: t-b9225837
-ages: big
+difficulty: medium
 ask: What is the longest river in the United States?
 answer: The Missouri River
 say: The Missouri River! It is even a little longer than the Mississippi.
 place: river
 
 id: t-dbac3590
-ages: big
+difficulty: medium
 ask: What do we call a very large lake of salt water?
 answer: A sea
 say: A sea! Seas are big and salty, like the ocean.
 place: lake
 
 id: t-ed5d8c85
-ages: big
+difficulty: medium
 ask: Which tree makes acorns?
 answer: An oak tree
 say: An oak tree! Tiny acorns can grow into giant oaks.
 place: forest
 
 id: t-1cdaa73d
-ages: big
+difficulty: medium
 ask: What do beavers build to live in?
 answer: A lodge
 say: A lodge! Beavers build lodges from sticks and mud.
 place: river
 
 id: t-cd99e53e
-ages: big
+difficulty: medium
 ask: What holds up a suspension bridge?
 answer: Cables
 say: Cables! Strong steel cables hang from tall towers.
 place: bridge
 
 id: t-54f0e951
-ages: big
+difficulty: medium
 ask: What do you call a place in town where you can borrow books?
 answer: A library
 say: A library! You can borrow books for free.
 place: town
 
 id: t-9742ff69
-ages: big
+difficulty: medium
 ask: Which bird can turn its head almost all the way around?
 answer: An owl
 say: An owl! Owls turn their heads to look around.
 place: forest
 
 id: t-1ce62098
-ages: big
+difficulty: medium
 ask: What do you call the line where the sky seems to meet the land?
 answer: The horizon
 say: The horizon! It always seems far away.
 place: park
 
 id: t-f147d93c
-ages: big
+difficulty: medium
 ask: What do fish use to breathe under water?
 answer: Gills
 say: Gills! Gills take air out of the water.
 place: lake
 
 id: t-1c4bf3b5
-ages: big
+difficulty: medium
 ask: What do you call a bridge with curved stone shapes underneath?
 answer: An arch bridge
 say: An arch bridge! The arch pushes the weight down into the ground.
 place: bridge
 
 id: t-69ad268e
-ages: big
+difficulty: medium
 ask: What makes a rainbow appear?
 answer: Sunlight and rain
 say: Sunlight and rain! Sunlight shining through raindrops splits into colours.
 
 id: t-e9a6fef2
-ages: big
+difficulty: medium
 ask: What is the closest star to Earth?
 answer: The sun
 say: The sun! It's a star, and the closest one to us.
 
 id: t-a7924cb1
-ages: big
+difficulty: medium
 ask: How many hours are in one day?
 answer: Twenty four
 say: Twenty four! That's one full turn of the Earth.
 
 id: t-d1a754b7
-ages: big
+difficulty: medium
 ask: What gas do plants take in from the air?
 answer: Carbon dioxide
 say: Carbon dioxide! Plants take it in and give out oxygen.
@@ -701,7 +701,7 @@ place: park
 # ---- Batch 2026-12-08: written by AI, checked by the AI reviewer (26 fixed, 2 rejected) before publishing.
 
 id: t-90bb1c95
-ages: grown-up
+difficulty: hard
 ask: What is the capital city of Australia?
 answer: Canberra
 say: Canberra! It was built as a new capital so Sydney and Melbourne would not have to compete.
@@ -712,7 +712,7 @@ status: published
 created: 2026-12-08
 
 id: t-699bfd6f
-ages: grown-up
+difficulty: hard
 ask: How many bones are in an adult human body?
 answer: Two hundred six
 say: Two hundred and six! Babies are born with more, and some join together as they grow.
@@ -724,7 +724,7 @@ status: published
 created: 2026-12-08
 
 id: t-cb59bdab
-ages: grown-up
+difficulty: hard
 ask: In what year did people first walk on the moon?
 answer: 1969
 say: Nineteen sixty nine! Neil Armstrong and Buzz Aldrin walked on the moon that summer.
@@ -737,7 +737,7 @@ status: published
 created: 2026-12-08
 
 id: t-655af48c
-ages: grown-up
+difficulty: hard
 ask: Which planet is the hottest in our solar system?
 answer: Venus
 say: Venus! Its very thick air traps heat like a blanket, so it is even hotter than Mercury, which is closer to the sun.
@@ -749,7 +749,7 @@ status: published
 created: 2026-12-08
 
 id: t-7f79f34f
-ages: grown-up
+difficulty: hard
 ask: Who painted the Mona Lisa?
 answer: Leonardo da Vinci
 say: Leonardo da Vinci! He was a painter, an inventor and a scientist too.
@@ -762,7 +762,7 @@ status: published
 created: 2026-12-08
 
 id: t-7fe76816
-ages: grown-up
+difficulty: hard
 ask: What is the chemical symbol for gold?
 answer: Au
 say: The letters A and U! They come from aurum, the old Latin word for gold.
@@ -774,7 +774,7 @@ status: published
 created: 2026-12-08
 
 id: t-b94421b2
-ages: grown-up
+difficulty: hard
 ask: What is the tallest mountain in the world above sea level?
 answer: Mount Everest
 say: Mount Everest! It is in the Himalayas, on the border of Nepal and China.
@@ -787,7 +787,7 @@ status: published
 created: 2026-12-08
 
 id: t-48f6e8a9
-ages: grown-up
+difficulty: hard
 ask: About how long does sunlight take to reach Earth?
 answer: About eight minutes
 say: About eight minutes! The light we see left the sun eight minutes ago.
@@ -800,7 +800,7 @@ status: published
 created: 2026-12-08
 
 id: t-3e9a9bec
-ages: grown-up
+difficulty: hard
 ask: Counting cold deserts too, what is the largest desert in the world?
 answer: Antarctica
 say: Antarctica! A desert is a place with very little rain or snow. The Sahara is the biggest hot desert.
@@ -811,7 +811,7 @@ status: published
 created: 2026-12-08
 
 id: t-41ebfc60
-ages: grown-up
+difficulty: hard
 ask: What is the largest organ of the human body?
 answer: The skin
 say: The skin! It covers and protects your whole body.
@@ -823,7 +823,7 @@ status: published
 created: 2026-12-08
 
 id: t-350f77e8
-ages: grown-up
+difficulty: hard
 ask: What does a seismograph measure?
 answer: Earthquakes
 say: Earthquakes! It records how much the ground shakes.
@@ -836,7 +836,7 @@ status: published
 created: 2026-12-08
 
 id: t-fcf783cc
-ages: grown-up
+difficulty: hard
 ask: Which metal is a liquid at room temperature?
 answer: Mercury
 say: Mercury! It is the only metal that is liquid at room temperature.
@@ -847,7 +847,7 @@ status: published
 created: 2026-12-08
 
 id: t-897a903a
-ages: grown-up
+difficulty: hard
 ask: How many keys does a standard piano have?
 answer: Eighty eight
 say: Eighty eight! Fifty two white keys and thirty six black keys.
@@ -859,7 +859,7 @@ status: published
 created: 2026-12-08
 
 id: t-b556be76
-ages: grown-up
+difficulty: hard
 ask: At what temperature does water freeze, in degrees Fahrenheit?
 answer: Thirty two
 say: Thirty two degrees! That is zero on the Celsius scale.
@@ -871,7 +871,7 @@ status: published
 created: 2026-12-08
 
 id: t-b102425b
-ages: grown-up
+difficulty: hard
 ask: What is the longest bone in the human body?
 answer: The thigh bone
 say: The thigh bone! It is called the femur, and it is the strongest bone too.
@@ -883,7 +883,7 @@ status: published
 created: 2026-12-08
 
 id: t-5dae5396
-ages: grown-up
+difficulty: hard
 ask: Who wrote the play Romeo and Juliet?
 answer: William Shakespeare
 say: William Shakespeare! He wrote it more than four hundred years ago.
@@ -896,7 +896,7 @@ status: published
 created: 2026-12-08
 
 id: t-1575b5b0
-ages: grown-up
+difficulty: hard
 ask: Which gas makes up most of the air we breathe?
 answer: Nitrogen
 say: Nitrogen! About seventy eight percent of the air is nitrogen.
@@ -907,7 +907,7 @@ status: published
 created: 2026-12-08
 
 id: t-65933e76
-ages: grown-up
+difficulty: hard
 ask: Which famous bridge in San Francisco is painted orange?
 answer: The Golden Gate Bridge
 say: The Golden Gate Bridge! Its color is called International Orange, and it helps the bridge stand out in the fog.
@@ -921,7 +921,7 @@ status: published
 created: 2026-12-08
 
 id: t-9aaba750
-ages: grown-up
+difficulty: hard
 ask: In which country are the Great Pyramids of Giza?
 answer: Egypt
 say: Egypt! The pyramids are more than four thousand years old.
@@ -933,7 +933,7 @@ status: published
 created: 2026-12-08
 
 id: t-5a78de07
-ages: big
+difficulty: medium
 ask: What is a baby goat called?
 answer: A kid
 say: A kid! Just like a child. Baby goats love to jump and play.
@@ -946,7 +946,7 @@ status: published
 created: 2026-12-08
 
 id: t-59a472c2
-ages: grown-up
+difficulty: hard
 ask: Which ocean lies between the United States and Europe?
 answer: The Atlantic
 say: The Atlantic Ocean! It is the second biggest ocean on Earth.
@@ -958,7 +958,7 @@ status: published
 created: 2026-12-08
 
 id: t-5568bb91
-ages: grown-up
+difficulty: hard
 ask: What is the main ingredient in guacamole?
 answer: Avocado
 say: Avocado! It is often mashed up with lime, onion and a little salt.
@@ -970,7 +970,7 @@ status: published
 created: 2026-12-08
 
 id: t-fa30f7a9
-ages: grown-up
+difficulty: hard
 ask: How many strings does a standard guitar have?
 answer: Six
 say: Six! Some guitars have twelve, but most have six.
@@ -982,7 +982,7 @@ status: published
 created: 2026-12-08
 
 id: t-c9893409
-ages: little
+difficulty: easy
 ask: What do we call a baby sheep?
 answer: A lamb
 say: A lamb! Lambs stay close to their mothers in the field.
@@ -995,7 +995,7 @@ status: published
 created: 2026-12-08
 
 id: t-7749ac19
-ages: little
+difficulty: easy
 ask: What do hens lay?
 answer: Eggs
 say: Eggs! A hen can lay almost one egg every day.
@@ -1008,7 +1008,7 @@ status: published
 created: 2026-12-08
 
 id: t-91b4a8cd
-ages: little
+difficulty: easy
 ask: What do cows munch on most of the day?
 answer: Grass
 say: Grass! Cows spend many hours a day eating and chewing.
@@ -1021,7 +1021,7 @@ status: published
 created: 2026-12-08
 
 id: t-71c4261b
-ages: little
+difficulty: easy
 ask: What is a baby horse called?
 answer: A foal
 say: A foal! A foal can stand up soon after it is born.
@@ -1034,7 +1034,7 @@ status: published
 created: 2026-12-08
 
 id: t-024783b4
-ages: little
+difficulty: easy
 ask: What big machine pulls a plow on a farm?
 answer: A tractor
 say: A tractor! Its big wheels help it drive through muddy fields.
@@ -1048,7 +1048,7 @@ status: published
 created: 2026-12-08
 
 id: t-5ff7882c
-ages: big
+difficulty: medium
 ask: A cow's stomach has how many parts?
 answer: Four
 say: Four! Each part helps the cow break down the grass it eats.
@@ -1061,7 +1061,7 @@ status: published
 created: 2026-12-08
 
 id: t-5882b4c8
-ages: big
+difficulty: medium
 ask: What do we call a field where grapes grow?
 answer: A vineyard
 say: A vineyard! Grapes grow on vines in long rows.
@@ -1074,7 +1074,7 @@ status: published
 created: 2026-12-08
 
 id: t-82b7f80e
-ages: big
+difficulty: medium
 ask: What is a group of cows called?
 answer: A herd
 say: A herd! Cows like to stay together.
@@ -1087,7 +1087,7 @@ status: published
 created: 2026-12-08
 
 id: t-f599bd6d
-ages: big
+difficulty: medium
 ask: Which corn snack bursts open into white fluffy pieces when you heat it?
 answer: Popcorn
 say: Popcorn! Each kernel has a tiny drop of water inside that turns to steam and goes pop!
@@ -1100,7 +1100,7 @@ status: published
 created: 2026-12-08
 
 id: t-6ce2fd52
-ages: little
+difficulty: easy
 ask: Which beach animal has a shell and walks sideways?
 answer: A crab
 say: A crab! Crabs scuttle sideways across the sand.
@@ -1114,7 +1114,7 @@ status: published
 created: 2026-12-08
 
 id: t-7d218b40
-ages: little
+difficulty: easy
 ask: Is ocean water salty or sweet?
 answer: Salty
 say: Salty! That is why we can't drink seawater.
@@ -1128,7 +1128,7 @@ status: published
 created: 2026-12-08
 
 id: t-9a166f34
-ages: big
+difficulty: medium
 ask: What makes the ocean tides go in and out?
 answer: The moon
 say: The moon! Its pull tugs on the oceans, with a little help from the sun, making the tides rise and fall.
@@ -1142,7 +1142,7 @@ status: published
 created: 2026-12-08
 
 id: t-b63f8111
-ages: big
+difficulty: medium
 ask: What do we call a tall tower with a bright light that helps ships?
 answer: A lighthouse
 say: A lighthouse! Its light helps ships find their way at night.
@@ -1156,7 +1156,7 @@ status: published
 created: 2026-12-08
 
 id: t-1c19e84f
-ages: big
+difficulty: medium
 ask: What do we call a big group of fish swimming together?
 answer: A school
 say: A school! Swimming together helps fish stay safe.
@@ -1170,7 +1170,7 @@ status: published
 created: 2026-12-08
 
 id: t-633cd56d
-ages: little
+difficulty: easy
 ask: What white stuff covers tall mountains in winter?
 answer: Snow
 say: Snow! Mountain tops are cold, so the snow can stay a long time.
@@ -1183,7 +1183,7 @@ status: published
 created: 2026-12-08
 
 id: t-aa187936
-ages: big
+difficulty: medium
 ask: What do we call a mountain that can erupt with hot lava?
 answer: A volcano
 say: A volcano! Lava is melted rock from deep inside the Earth.
@@ -1195,7 +1195,7 @@ status: published
 created: 2026-12-08
 
 id: t-afe9cb52
-ages: big
+difficulty: medium
 ask: Is it usually warmer or colder at the top of a mountain?
 answer: Colder
 say: Colder! The air gets thinner and cooler the higher you go.
@@ -1208,7 +1208,7 @@ status: published
 created: 2026-12-08
 
 id: t-6852fa20
-ages: big
+difficulty: medium
 ask: What do we call a huge river of ice that slowly moves down a mountain?
 answer: A glacier
 say: A glacier! Glaciers move so slowly you can't see them move.
@@ -1221,7 +1221,7 @@ status: published
 created: 2026-12-08
 
 id: t-6a4041f9
-ages: little
+difficulty: easy
 ask: Which mountain animal has special hooves for climbing steep rocks?
 answer: A mountain goat
 say: A mountain goat! Their special hooves help them climb steep rocks.
@@ -1235,7 +1235,7 @@ status: published
 created: 2026-12-08
 
 id: t-a4f0f684
-ages: little
+difficulty: easy
 ask: What do trains ride on when they cross a bridge?
 answer: Tracks
 say: Tracks! The rails keep the train right where it should be.
@@ -1249,7 +1249,7 @@ status: published
 created: 2026-12-08
 
 id: t-c2c8f41c
-ages: big
+difficulty: medium
 ask: What were many old bridges built from, long before steel?
 answer: Stone
 say: Stone! Some stone bridges are more than two thousand years old.
@@ -1263,7 +1263,7 @@ status: published
 created: 2026-12-08
 
 id: t-cd02b948
-ages: big
+difficulty: medium
 ask: Which kind of bridge can lift up to let tall boats pass under?
 answer: A drawbridge
 say: A drawbridge! Castles had them too, over the moat.
@@ -1277,7 +1277,7 @@ status: published
 created: 2026-12-08
 
 id: t-8d38cc2f
-ages: big
+difficulty: medium
 ask: What do we call the place where a river begins?
 answer: The source
 say: The source! Many rivers start as a small spring or melting snow up in the hills.
@@ -1290,7 +1290,7 @@ status: published
 created: 2026-12-08
 
 id: t-9412345f
-ages: big
+difficulty: medium
 ask: Which long river flows through Egypt?
 answer: The Nile
 say: The Nile! It is one of the longest rivers in the world.
@@ -1304,7 +1304,7 @@ status: published
 created: 2026-12-08
 
 id: t-30799437
-ages: big
+difficulty: medium
 ask: What do we call the five big lakes near the border of the United States and Canada?
 answer: The Great Lakes
 say: The Great Lakes! Together they hold a huge share of the world's fresh lake water.
@@ -1317,7 +1317,7 @@ status: published
 created: 2026-12-08
 
 id: t-e167bd5b
-ages: little
+difficulty: easy
 ask: Which bird with long legs stands very still in shallow water to catch fish?
 answer: A heron
 say: A heron! Herons wait so patiently for a fish to swim by.
@@ -1331,7 +1331,7 @@ status: published
 created: 2026-12-08
 
 id: t-49548312
-ages: little
+difficulty: easy
 ask: What do lily pads float on?
 answer: Water
 say: Water! Frogs like to sit on lily pads in ponds and lakes.
@@ -1344,7 +1344,7 @@ status: published
 created: 2026-12-08
 
 id: t-7815d379
-ages: big
+difficulty: medium
 ask: What do we call trees that keep their green leaves all year?
 answer: Evergreens
 say: Evergreens! Pine trees and fir trees are evergreens.
@@ -1357,7 +1357,7 @@ status: published
 created: 2026-12-08
 
 id: t-6c535c23
-ages: big
+difficulty: medium
 ask: How can you tell how old a tree is?
 answer: Count its rings
 say: Count its rings! In most places, a tree grows one new ring each year.
@@ -1370,7 +1370,7 @@ status: published
 created: 2026-12-08
 
 id: t-b4cd13d6
-ages: little
+difficulty: easy
 ask: Which bird taps on trees with its beak to find bugs?
 answer: A woodpecker
 say: A woodpecker! Tap tap tap!
@@ -1384,7 +1384,7 @@ status: published
 created: 2026-12-08
 
 id: t-fbc4115e
-ages: little
+difficulty: easy
 ask: What do we call the people whose job is to put out fires?
 answer: Firefighters
 say: Firefighters! They help keep everyone in town safe.
@@ -1397,7 +1397,7 @@ status: published
 created: 2026-12-08
 
 id: t-70398fb5
-ages: little
+difficulty: easy
 ask: What do people put in a mailbox to send to a friend?
 answer: A letter
 say: A letter! The mail carrier takes it all the way to your friend.
@@ -1410,7 +1410,7 @@ status: published
 created: 2026-12-08
 
 id: t-21fbbc84
-ages: little
+difficulty: easy
 ask: Which big building in town do doctors and nurses work in?
 answer: A hospital
 say: A hospital! Doctors and nurses work there day and night.
@@ -1423,7 +1423,7 @@ status: published
 created: 2026-12-08
 
 id: t-7a9babd9
-ages: little
+difficulty: easy
 ask: What playground ride goes up and down with a friend on each end?
 answer: A seesaw
 say: A seesaw! Up you go, and down you come!
@@ -1436,7 +1436,7 @@ status: published
 created: 2026-12-08
 
 id: t-8fade6e1
-ages: big
+difficulty: medium
 ask: Which helpful insect carries pollen from flower to flower?
 answer: A bee
 say: A bee! Bees help flowers make seeds and fruit.
@@ -1450,7 +1450,7 @@ status: published
 created: 2026-12-08
 
 id: t-7de05e9e
-ages: little
+difficulty: easy
 ask: Which dinosaur had three horns on its face?
 answer: Triceratops
 say: Triceratops! Its name means three horned face.
@@ -1463,7 +1463,7 @@ status: published
 created: 2026-12-08
 
 id: t-294a5293
-ages: little
+difficulty: easy
 ask: Did baby dinosaurs hatch from eggs?
 answer: Yes
 say: Yes! Dinosaurs laid eggs, and some even sat on their nests like birds do.
@@ -1476,7 +1476,7 @@ status: published
 created: 2026-12-08
 
 id: t-2e7a75e8
-ages: big
+difficulty: medium
 ask: Which dinosaur had big bony plates along its back?
 answer: Stegosaurus
 say: Stegosaurus! It also had spikes on its tail.
@@ -1489,7 +1489,7 @@ status: published
 created: 2026-12-08
 
 id: t-4f74954e
-ages: big
+difficulty: medium
 ask: Which reptiles flew in the sky in the time of the dinosaurs?
 answer: Pterosaurs
 say: Pterosaurs! They flew, but they were not dinosaurs. They were their flying cousins.
@@ -1502,7 +1502,7 @@ status: published
 created: 2026-12-08
 
 id: t-867d6743
-ages: big
+difficulty: medium
 ask: Which animals alive today came from dinosaurs?
 answer: Birds
 say: Birds! Scientists say birds came from dinosaurs, so a chicken has dinosaur cousins.
@@ -1515,7 +1515,7 @@ status: published
 created: 2026-12-08
 
 id: t-ba4ab925
-ages: big
+difficulty: medium
 ask: What do we call the rocky remains of plants and animals from long ago?
 answer: Fossils
 say: Fossils! They help us learn about animals that lived millions of years ago.
@@ -1528,7 +1528,7 @@ status: published
 created: 2026-12-08
 
 id: t-850da884
-ages: little
+difficulty: easy
 ask: What do astronauts wear to go outside in space?
 answer: A space suit
 say: A space suit! It gives them air to breathe and keeps them safe.
@@ -1541,7 +1541,7 @@ status: published
 created: 2026-12-08
 
 id: t-f86f00ca
-ages: little
+difficulty: easy
 ask: What shines in the night sky and changes shape over the month?
 answer: The moon
 say: The moon! Sometimes it looks round and full, and sometimes it is just a thin smile.
@@ -1554,7 +1554,7 @@ status: published
 created: 2026-12-08
 
 id: t-4e52d50f
-ages: big
+difficulty: medium
 ask: What is the name of our galaxy?
 answer: The Milky Way
 say: The Milky Way! It has billions of stars, and our sun is one of them.
@@ -1567,7 +1567,7 @@ status: published
 created: 2026-12-08
 
 id: t-642bd7d5
-ages: big
+difficulty: medium
 ask: Which planet is closest to the sun?
 answer: Mercury
 say: Mercury! It is also the smallest planet.
@@ -1579,7 +1579,7 @@ status: published
 created: 2026-12-08
 
 id: t-0081c41e
-ages: big
+difficulty: medium
 ask: What do we call a space rock that makes a streak of light in the sky?
 answer: A meteor
 say: A meteor! People sometimes call it a shooting star.
@@ -1592,7 +1592,7 @@ status: published
 created: 2026-12-08
 
 id: t-7f280689
-ages: little
+difficulty: easy
 ask: Which sea animal has eight arms?
 answer: An octopus
 say: An octopus! It can change color to hide.
@@ -1605,7 +1605,7 @@ status: published
 created: 2026-12-08
 
 id: t-beb284f9
-ages: big
+difficulty: medium
 ask: What do we call a baby whale?
 answer: A calf
 say: A calf! Baby cows and baby elephants are called calves too.
@@ -1618,7 +1618,7 @@ status: published
 created: 2026-12-08
 
 id: t-b6b00539
-ages: big
+difficulty: medium
 ask: Which wobbly sea animal has no bones and no brain?
 answer: A jellyfish
 say: A jellyfish! Jellyfish have been around even longer than dinosaurs.
@@ -1631,7 +1631,7 @@ status: published
 created: 2026-12-08
 
 id: t-6eb548fe
-ages: big
+difficulty: medium
 ask: Reefs in warm seas are built by tiny animals. What are they called?
 answer: Coral polyps
 say: Coral polyps! Millions of them together build a whole reef.
@@ -1644,7 +1644,7 @@ status: published
 created: 2026-12-08
 
 id: t-e01777be
-ages: little
+difficulty: easy
 ask: Which big ocean animal breathes air through a blowhole?
 answer: A whale
 say: A whale! It comes up to the surface to breathe.
@@ -1657,7 +1657,7 @@ status: published
 created: 2026-12-08
 
 id: t-449ed85f
-ages: little
+difficulty: easy
 ask: Which big cat has a fluffy mane around its head?
 answer: A lion
 say: A lion! Lions live together in groups called prides.
@@ -1670,7 +1670,7 @@ status: published
 created: 2026-12-08
 
 id: t-82c78ff8
-ages: big
+difficulty: medium
 ask: What do we call animals that sleep in the day and are awake at night?
 answer: Nocturnal
 say: Nocturnal! Owls and bats are nocturnal.
@@ -1683,7 +1683,7 @@ status: published
 created: 2026-12-08
 
 id: t-f313852d
-ages: little
+difficulty: easy
 ask: Which black and white bear loves to eat bamboo?
 answer: A panda
 say: A panda! Pandas spend about half of every day eating bamboo.
@@ -1696,7 +1696,7 @@ status: published
 created: 2026-12-08
 
 id: t-9197630f
-ages: big
+difficulty: medium
 ask: Which animal carries its baby in a pouch?
 answer: A kangaroo
 say: A kangaroo! Koalas carry their babies in pouches too.
@@ -1709,7 +1709,7 @@ status: published
 created: 2026-12-08
 
 id: t-b38fa4b5
-ages: big
+difficulty: medium
 ask: What did ancient Egyptians write on, made from a river plant?
 answer: Papyrus
 say: Papyrus! It is where our word paper comes from.
@@ -1722,7 +1722,7 @@ status: published
 created: 2026-12-08
 
 id: t-5c2aa8ef
-ages: big
+difficulty: medium
 ask: Which ancient people built the Colosseum?
 answer: The Romans
 say: The Romans! The Colosseum in Rome is almost two thousand years old.
@@ -1735,7 +1735,7 @@ status: published
 created: 2026-12-08
 
 id: t-2acc8c29
-ages: big
+difficulty: medium
 ask: In which country is the Great Wall?
 answer: China
 say: China! The Great Wall stretches for thousands of miles.
@@ -1747,7 +1747,7 @@ status: published
 created: 2026-12-08
 
 id: t-e7f79755
-ages: big
+difficulty: medium
 ask: What were the metal suits that knights wore called?
 answer: Armor
 say: Armor! It protected knights like a shell.
@@ -1760,7 +1760,7 @@ status: published
 created: 2026-12-08
 
 id: t-70297f0f
-ages: big
+difficulty: medium
 ask: Which simple machine uses a long bar to help lift heavy things?
 answer: A lever
 say: A lever! A seesaw is a kind of lever.
@@ -1773,7 +1773,7 @@ status: published
 created: 2026-12-08
 
 id: t-a7a9b4c2
-ages: little
+difficulty: easy
 ask: What round parts help a car roll along the road?
 answer: Wheels
 say: Wheels! Round things roll so smoothly.
@@ -1786,7 +1786,7 @@ status: published
 created: 2026-12-08
 
 id: t-e82c6ef5
-ages: big
+difficulty: medium
 ask: What kind of metal does a magnet pull on?
 answer: Iron
 say: Iron! Magnets stick to the fridge because it has iron or steel in it.
@@ -1799,7 +1799,7 @@ status: published
 created: 2026-12-08
 
 id: t-28d76a6e
-ages: big
+difficulty: medium
 ask: What machine with giant blades turns wind into electricity?
 answer: A wind turbine
 say: A wind turbine! As the blades spin, they make electricity.

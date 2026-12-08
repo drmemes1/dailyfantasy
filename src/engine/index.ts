@@ -23,10 +23,11 @@ export { createCollection, cardsFrom, isNight, UNCOMMON_AFTER } from './collecti
 export type { Card, Collection, Where, Find, Category } from './collections';
 export { createWallet, earnGems, GEMS } from './economy';
 export { checkBundle } from '../content/schema';
-export { loadScreens } from './screens';
-export { createVoice, createGate, scriptedSpeech, understand, matchAnswer } from './voice';
-export type { Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
-export type { GrooScreens } from './screens';
+export { loadScreens, loadAi } from './lazy';
+export { LEVELS, MIX, levelOf, nextDifficulty } from './questions/mix';
+export { createVoice, createGate, scriptedSpeech, understand, matchAnswer, openMicrophone } from './voice';
+export type { BrowserMic, Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
+export type { GrooScreens, GrooAi } from './lazy';
 export type { Wallet, Tx, Reason } from './economy';
 
 /** The one store for everything kept on this device (GrooEngine.saved). Other scripts use it as soon as engine.js has loaded. */

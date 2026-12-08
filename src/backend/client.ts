@@ -41,6 +41,14 @@ export async function verifySignInCode(email: string, code: string): Promise<{ o
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
+/** Studio staff sign in with a password once they have set one. Parents use emailed codes. */
+export async function signInWithPassword(email: string, password: string): Promise<{ ok: boolean; error?: string }> {
+  const sb = await getClient();
+  if (!sb) return { ok: false, error: 'not_configured' };
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
 export async function signInWithProvider(provider: 'google' | 'apple'): Promise<void> {
   const sb = await getClient();
   await sb?.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + '/account' } });

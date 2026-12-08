@@ -87,6 +87,10 @@ Parked first, then on a short drive with a passenger operating the screen. Nobod
 
 Results are recorded with the date, car model and software version in `docs/TESLA_COMPATIBILITY.md`.
 
+## Deployments
+
+One Vercel project, `dailyfantasy-q689` (car-groo.vercel.app), deploys `main` to production and working branches as previews (the other chat tests previews against the development database). The two duplicate projects were disconnected in December 2026, after three projects building every push spent the free plan's daily deployment limit. Owner's decision: stay on the free plan while testing; move to Pro if one project hits the limit again, once Groo is tested with other families, or when it becomes commercial (the free plan is for non-commercial use).
+
 ## Rollback
 
 - Every step is one merge to main, so reverting it is one revert commit; Vercel's previous deployment can be promoted at once.

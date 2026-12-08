@@ -31,6 +31,17 @@ export const THEMES = {
   engineers: 'Little Engineers: how things work',
 } as const;
 export const AGES = ['4-6', '7-10', 'grown-up', 'all'] as const;
+/** How hard a question is. The content build requires it on every trivia item; bundles made before it existed are
+ *  still accepted here, and the game reads their age band instead (difficultyOf). */
+export function difficultyOf(it: { difficulty?: string | null; ages?: readonly string[] }): (typeof DIFFICULTIES)[number] | null {
+  if (it.difficulty && (DIFFICULTIES as readonly string[]).includes(it.difficulty)) return it.difficulty as (typeof DIFFICULTIES)[number];
+  const a = it.ages ?? [];
+  return a.includes('4-6') ? 'easy' : a.includes('7-10') ? 'medium' : a.includes('grown-up') ? 'hard' : null;
+}
+/** How hard a question is. Questions are written with a difficulty, not an age (Part A). The age bands stay underneath
+ *  for the database and older bundles: easy is 4-6, medium is 7-10, hard is grown-up. */
+export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export const DIFFICULTY_AGES = { easy: '4-6', medium: '7-10', hard: 'grown-up' } as const;
 export const TOPICS = ['animals', 'space', 'nature', 'science', 'geography', 'people', 'vehicles', 'numbers', 'words', 'everyday', 'history',
   'engineering', 'ocean', 'dinosaurs', 'weather', 'kindness', 'places', 'fun'] as const;
 export const PLACE_KINDS = ['bridge', 'river', 'lake', 'forest', 'park', 'town', 'farm', 'coast', 'mountain'] as const;
@@ -53,6 +64,7 @@ const Base = z.object({
   id: z.string().check(z.regex(/^[a-z0-9][a-z0-9_-]{1,48}$/)),
   type: z.enum(keys(TYPES)),
   ages: z.array(z.enum(AGES)).check(z.minLength(1)),
+  difficulty: z.optional(z.nullable(z.enum(DIFFICULTIES))),
   topic: z.nullable(z.enum(TOPICS)),
   theme: z.nullable(z.enum(keys(THEMES))),
   place: z.nullable(z.looseObject({ kind: z.optional(z.enum(PLACE_KINDS)) })),
@@ -143,7 +155,7 @@ export function checkBundle(b: unknown): { ok: boolean; items: Item[]; dropped: 
 export function schemaJson() {
   return {
     about: 'Generated from src/content/schema.ts by `node tools/content_schema.mts write`: edit that file, not this one. The words the content model allows. tools/build_content.py checks every item against these and fails the build on anything else; the build then checks the bundle with the Zod schema too.',
-    types: TYPES, ages: AGES, topics: TOPICS, themes: THEMES, placeKinds: PLACE_KINDS, landmarkKinds: LANDMARK_KINDS,
+    types: TYPES, ages: AGES, difficulties: DIFFICULTIES, difficultyAges: DIFFICULTY_AGES, topics: TOPICS, themes: THEMES, placeKinds: PLACE_KINDS, landmarkKinds: LANDMARK_KINDS,
     rarities: RARITIES, statuses: STATUSES, origins: ORIGINS, gameKinds: GAME_KINDS, categories: CATEGORIES, unlocks: UNLOCKS,
     limits: LIMITS, contactPattern: CONTACT,
   };

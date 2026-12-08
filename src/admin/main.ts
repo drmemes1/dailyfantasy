@@ -1,8 +1,9 @@
 // Groo Studio (/admin): where staff create, balance, test and publish the game. It is a separate page from the game and loads the Supabase client only
-// here. Getting in takes three steps, each checked by the database, not this page:
-//   1. sign in with an emailed code,
-//   2. a second factor (an authenticator app), because every admin permission needs an aal2 session,
+// here. Getting in is checked by the database, not this page:
+//   1. sign in with a password (or an emailed code, the first time and if the password is forgotten),
+//   2. the account's email must be on the admin allow-list (private.admin_allowed_emails, kept by the owner),
 //   3. at least one admin role.
+// An authenticator code is asked for only while admin.require_mfa is on (the owner turned it off for password sign-in).
 // With no backend configured, ?demo opens the same dashboard on in-memory demo data.
 // Fonts are bundled with the Studio (latin only), never fetched from a font service, and never part of the game page.
 import '@fontsource/fredoka/latin-500.css';
@@ -12,7 +13,7 @@ import '@fontsource/figtree/latin-500.css';
 import '@fontsource/figtree/latin-700.css';
 import '@fontsource/figtree/latin-800.css';
 import { backendConfig } from '../backend/config';
-import { getClient, sendSignInCode, signOut, verifySignInCode } from '../backend/client';
+import { getClient, sendSignInCode, signInWithPassword, signOut, verifySignInCode } from '../backend/client';
 import { LiveAdminApi } from './api';
 import type { AdminApi } from './api';
 import { DemoAdminApi } from './demo';
@@ -20,6 +21,7 @@ import { ALIASES, PAGES, setRender } from './pages';
 import { h, toast } from './ui';
 
 const root = document.getElementById('app')!;
+const SET_PASSWORD = 'groo-studio-set-password';
 const ENV = (import.meta.env.VITE_GROO_ENV as string | undefined)?.trim() || 'Development';
 
 function screen(title: string, ...body: Array<Node | string | null>) {
@@ -45,36 +47,74 @@ async function start() {
   const { data } = await sb.auth.getSession();
   if (!data.session) return signIn();
 
+  const email = data.session.user.email ?? '';
+  const out = h('button', { class: 'quiet', onclick: () => void signOut() }, 'Sign out');
+  const { data: access, error } = await sb.rpc('admin_access');
+  if (error) return screen('Studio is unavailable', h('p', { class: 'msg' }, error.message), out);
+  if (!access?.allowed) {
+    return screen('Not a Studio account', h('p', { class: 'muted' }, `${email} can't open Groo Studio. Only the accounts the owner has approved can.`), out);
+  }
   const aal = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (aal.data?.currentLevel !== 'aal2') return secondFactor(aal.data?.nextLevel === 'aal2');
+  if ((access.mfa_required || aal.data?.nextLevel === 'aal2') && aal.data?.currentLevel !== 'aal2') return secondFactor(aal.data?.nextLevel === 'aal2');
+  if (sessionStorage.getItem(SET_PASSWORD)) return setPassword(true);
 
   const api = new LiveAdminApi(sb);
-  const me = await api.me().catch(() => ({ email: data.session!.user.email ?? '', permissions: [] as string[] }));
+  const me = await api.me().catch(() => ({ email, permissions: [] as string[] }));
   if (!me.permissions.length) {
-    return screen('No admin role',
-      h('p', { class: 'muted' }, `${me.email} is signed in with a second factor but has no admin role. A super admin can grant one in Settings, Staff and roles.`),
-      h('button', { class: 'quiet', onclick: () => void signOut() }, 'Sign out'));
+    return screen('No admin role yet',
+      h('p', { class: 'muted' }, `${me.email} is approved for Studio but has no role yet. The first one is given once, from the Supabase SQL editor: `,
+        h('code', {}, 'select public.bootstrap_super_admin(\'your email\');'), '. After that, roles are given in Settings, Staff and roles.'),
+      out);
   }
   return shell(api, me.email, ENV);
 }
 
 function signIn() {
-  const email = h('input', { id: 'email', type: 'email', autocomplete: 'email', required: true });
+  const email = h('input', { id: 'email', type: 'email', autocomplete: 'username', required: true });
+  const password = h('input', { id: 'password', type: 'password', autocomplete: 'current-password', required: true });
   const code = h('input', { id: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', required: true });
   const msg = h('p', { class: 'msg', role: 'status' });
+  const withPassword = h('form', { onsubmit: async (e: Event) => {
+    e.preventDefault();
+    msg.textContent = 'Signing in…';
+    const r = await signInWithPassword(email.value.trim(), password.value);
+    if (r.ok) { msg.textContent = ''; void start(); } else msg.textContent = `That didn't work: ${r.error}. No password yet, or forgot it? Use an emailed code.`;
+  } }, h('label', { for: 'email' }, 'Email'), email, h('label', { for: 'password' }, 'Password'), password, h('button', { class: 'primary' }, 'Sign in'));
   const step2 = h('form', { hidden: true, onsubmit: async (e: Event) => {
     e.preventDefault();
     const r = await verifySignInCode(email.value.trim(), code.value);
-    if (r.ok) void start(); else msg.textContent = `That code didn't work: ${r.error}`;
+    if (r.ok) { sessionStorage.setItem(SET_PASSWORD, '1'); void start(); } else msg.textContent = `That code didn't work: ${r.error}`;
   } }, h('label', { for: 'code' }, 'Code from the email'), code, h('button', { class: 'primary' }, 'Continue'));
-  const step1 = h('form', { onsubmit: async (e: Event) => {
-    e.preventDefault();
+  const byCode = h('button', { type: 'button', class: 'quiet', onclick: async () => {
+    if (!email.reportValidity()) return;
     msg.textContent = 'Sending…';
     const r = await sendSignInCode(email.value.trim(), '/admin');
     if (!r.ok) { msg.textContent = `Couldn't send the code: ${r.error}`; return; }
-    step1.hidden = true; step2.hidden = false; msg.textContent = 'Check your email for the six-digit code.'; code.focus();
-  } }, h('label', { for: 'email' }, 'Staff email'), email, h('button', { class: 'primary' }, 'Email me a code'));
-  screen('Sign in', h('p', { class: 'muted' }, 'For Groo staff. You will also need your authenticator app.'), step1, step2, msg);
+    withPassword.hidden = true; byCode.hidden = true; step2.hidden = false;
+    msg.textContent = 'Check your email for the six-digit code. You can set a password next.'; code.focus();
+  } }, 'Email me a code instead');
+  screen('Sign in', h('p', { class: 'muted' }, 'For the people building Groo.'), withPassword, step2, byCode, msg);
+}
+
+/** Sets (or changes) the signed-in account's password. After a code sign-in it is offered once, and can be skipped. */
+function setPassword(first: boolean) {
+  const pw = h('input', { id: 'pw', type: 'password', autocomplete: 'new-password', minlength: 10, required: true });
+  const again = h('input', { id: 'pw2', type: 'password', autocomplete: 'new-password', minlength: 10, required: true });
+  const msg = h('p', { class: 'msg', role: 'status' });
+  const done = () => { sessionStorage.removeItem(SET_PASSWORD); void start(); };
+  screen(first ? 'Set a password' : 'Change your password',
+    h('p', { class: 'muted' }, 'At least 10 characters. Next time, sign in with your email and this password.'),
+    h('form', { onsubmit: async (e: Event) => {
+      e.preventDefault();
+      if (pw.value !== again.value) { msg.textContent = 'The two passwords are different.'; return; }
+      msg.textContent = 'Saving…';
+      const sb = (await getClient())!;
+      const { error } = await sb.auth.updateUser({ password: pw.value });
+      if (error) { msg.textContent = `Couldn't save it: ${error.message}`; return; }
+      done();
+    } }, h('label', { for: 'pw' }, 'New password'), pw, h('label', { for: 'pw2' }, 'Type it again'), again, h('button', { class: 'primary' }, 'Save password')),
+    msg, h('button', { class: 'quiet', onclick: done }, first ? 'Skip for now' : 'Cancel'));
+  pw.focus();
 }
 
 async function secondFactor(hasFactor: boolean) {
@@ -88,7 +128,11 @@ async function secondFactor(hasFactor: boolean) {
     factorId = data?.totp.find(f => f.status === 'verified')?.id ?? '';
     parts.push(h('p', { class: 'muted' }, 'Enter the six-digit code from your authenticator app.'));
   } else {
-    const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Groo admin ${new Date().toISOString().slice(0, 10)}` });
+    // A setup that was started and never finished (a reload, a QR shown to someone else) is removed first, so every
+    // visit shows a fresh key and the names never clash.
+    const { data: existing } = await sb.auth.mfa.listFactors();
+    for (const f of existing?.all ?? []) if (f.factor_type === 'totp' && f.status === 'unverified') await sb.auth.mfa.unenroll({ factorId: f.id });
+    const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Groo admin ${new Date().toISOString().slice(0, 16).replace('T', ' ')}` });
     if (error || !data) return screen('Second factor', h('p', { class: 'msg' }, `Couldn't start: ${error?.message ?? 'unknown error'}. Is TOTP turned on in Supabase Auth?`));
     factorId = data.id;
     parts.push(h('p', { class: 'muted' }, 'Admin pages need a second factor. Scan this with an authenticator app (1Password, Google Authenticator, Authy…), then enter the code it shows.'),
@@ -150,6 +194,7 @@ function shell(api: AdminApi, email: string, env: string) {
       h('header', { class: 'top' }, title,
         api.mode === 'demo' ? h('span', { class: 'demo-note' }, 'Demo data: nothing is saved') : null,
         h('div', { class: 'who' }, h('span', { class: 'muted' }, email),
+          api.mode === 'live' ? h('button', { class: 'quiet small', onclick: () => setPassword(false) }, 'Password') : null,
           api.mode === 'live' ? h('button', { class: 'quiet small', onclick: () => void signOut() }, 'Sign out') : null)),
       main)));
 

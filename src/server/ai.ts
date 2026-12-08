@@ -1,0 +1,85 @@
+// POST /api/ai: one bounded turn of Juniper's conversation (src/engine/ai). Anthropic by default (Claude Haiku 5.5),
+// chosen by GROO_AI_MODEL. The key is the Vercel variable GROO_VERCEL (ANTHROPIC_API_KEY also works); the reply is parsed against the schema by the SDK and checked again before it is returned.
+import Anthropic from '@anthropic-ai/sdk';
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
+import * as z from 'zod';
+import { MODELS, RequestSchema, SYSTEM_PROMPT, cacheKey, checkHeard, checkReply, userTurn, type TurnRequest, type TurnReply } from '../engine/ai';
+import { guard, json, metric, type Env } from './guard';
+
+const Reply = z.object({ say: z.string(), verdict: z.enum(['right', 'close', 'wrong', 'none']), end: z.boolean() });
+
+/** The provider call, injectable for tests. */
+export type AskModel = (req: TurnRequest, model: string) => Promise<unknown>;
+
+export function anthropicModel(client: Anthropic): AskModel {
+  return async (req, model) => {
+    const r = await client.messages.parse({
+      model, max_tokens: 400,
+      output_config: { effort: 'low', format: zodOutputFormat(Reply) },
+      system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
+      messages: [{ role: 'user', content: userTurn(req) }],
+    });
+    if (r.stop_reason === 'refusal') throw new Error('refused');
+    return r.parsed_output;
+  };
+}
+
+/**
+ * Replies that don't depend on what was heard (hints, "tell me more", wishes), saved while this server instance lives,
+ * so a common question costs nothing the second time. Holds content only, never who asked.
+ */
+export function replyCache(max = 500) {
+  const m = new Map<string, TurnReply>();
+  return {
+    get(k: string) { const v = m.get(k); if (v) { m.delete(k); m.set(k, v); } return v; },
+    set(k: string, v: TurnReply) { m.set(k, v); if (m.size > max) m.delete(m.keys().next().value as string); },
+    get size() { return m.size; },
+  };
+}
+const shared = replyCache();
+
+export async function handleAi(req: Request, env: Env, deps: { ask?: AskModel; fetch?: typeof fetch; cache?: ReturnType<typeof replyCache> } = {}): Promise<Response> {
+  const g = await guard(req, env, 'AI', { maxBytes: 8192, fetch: deps.fetch });
+  if (!g.ok) return json(g.status, { error: g.error });
+  let body: TurnRequest;
+  try { const p = RequestSchema.safeParse(await req.json()); if (!p.success) return json(400, { error: 'bad request' }); body = p.data as TurnRequest; }
+  catch { return json(400, { error: 'bad request' }); }
+  const heard = checkHeard(body.heard);
+  if (!heard.ok) { metric({ service: 'ai', provider: 'filter', ok: false, ms: 0, why: heard.why }); return json(422, { error: 'not sent', why: heard.why }); }
+  body = { ...body, heard: heard.text };
+  const cache = deps.cache ?? shared, key = cacheKey(body), hit = key ? cache.get(key) : undefined;
+  if (hit) { metric({ service: 'ai', provider: 'cache', ok: true, ms: 0 }); return json(200, hit); }
+  const model = env.GROO_AI_MODEL || MODELS.live, t0 = Date.now();
+  const ask = deps.ask ?? anthropicModel(new Anthropic({ apiKey: env.GROO_VERCEL || env.ANTHROPIC_API_KEY }));
+  try {
+    const out = await ask(body, model);
+    const c = checkReply(out, body);
+    metric({ service: 'ai', provider: model, ok: c.ok, ms: Date.now() - t0, why: c.ok ? undefined : c.why });
+    if (c.ok && key) cache.set(key, c.reply);
+    return c.ok ? json(200, c.reply satisfies TurnReply) : json(422, { error: 'reply dropped', why: c.why });
+  } catch {
+    metric({ service: 'ai', provider: model, ok: false, ms: Date.now() - t0, why: 'provider failed' });
+    return json(502, { error: 'provider failed' });
+  }
+}
+
+const Report = z.object({
+  ask: z.enum(['judge', 'hint', 'more', 'wish', 'chat']), age: z.string().max(10),
+  encounter: z.object({ kind: z.string().max(40), question: z.string().max(300).optional(), answer: z.string().max(80).optional() }).passthrough(),
+  say: z.string().max(400), reason: z.string().max(200),
+});
+
+/**
+ * POST /api/report: a grown-up reports one of Juniper's AI answers. Kept for a person to review (and for transparency
+ * reporting): Juniper's words, the question and the reason. Never what the player said, never a name. Until the
+ * reports table exists it is one line in the server log.
+ */
+export async function handleReport(req: Request, env: Env, deps: { fetch?: typeof fetch } = {}): Promise<Response> {
+  const g = await guard(req, env, 'AI', { maxBytes: 4096, fetch: deps.fetch });
+  if (!g.ok) return json(g.status, { error: g.error });
+  let r: z.infer<typeof Report>;
+  try { const p = Report.safeParse(await req.json()); if (!p.success) return json(400, { error: 'bad request' }); r = p.data; }
+  catch { return json(400, { error: 'bad request' }); }
+  console.log(JSON.stringify({ groo_report: 1, at: new Date().toISOString(), ask: r.ask, age: r.age, kind: r.encounter.kind, question: r.encounter.question, say: r.say, reason: r.reason }));
+  return json(200, { ok: true });
+}
