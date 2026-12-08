@@ -294,9 +294,9 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   </div>
   <div class="opt" id="energyopt" style="display:none"><span><b>How chatty is Juniper?</b> Calm talks least, Non-stop most.</span><div class="chips"><button data-e="calm">Calm</button><button data-e="lively">Lively</button><button data-e="nonstop">Non-stop</button></div></div>
   <div class="pick">
-    <button data-m="easier">Easier questions<small>Mostly easy ones</small></button>
-    <button data-m="mixed">A mix<small>Easy, medium and some hard</small></button>
-    <button data-m="harder">Harder questions<small>More medium and hard</small></button>
+    <button data-m="e">Little explorers<small>Ages 4 to 6</small></button>
+    <button data-m="m">Whole family<small>A mix of both</small></button>
+    <button data-m="b">Big explorers<small>Ages 7 to 10</small></button>
   </div>
   <label id="mapopt"><input type="checkbox" id="mapon"><span><b>Show the storybook map.</b> The map is drawn from OpenStreetMap pieces fetched from OpenFreeMap, which tells their servers roughly where you are. No names or accounts are sent, and your treasures stay on this device. Untick to play without the map.</span></label>
   <label id="nickopt" class="opt"><input type="checkbox" id="nickon"><span><b>Storybook names.</b> Show a storybook nickname, like Wishing Bridge, as a small line under each real place name.</span></label>
@@ -380,14 +380,14 @@ const Around=GrooEngine.fromTiles(Tiles);   // what kind of place the car is at 
 const T=E.clock.now;
 // Groo Gems (economy flag): an append-only ledger in the economy engine. Gems are earned only for cards and kindness.
 E.wallet=GrooEngine.createWallet({bus:E.bus,saved:E.saved,now:T});
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,level='mixed',dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0,flip=0;
 let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
 let mapOn=true,pos=null,heading=null,spot=null,lastPlace=null,shown='',ride=null;
 // Everything kept on this device goes through the saved-data store (E.saved, docs/ARCHITECTURE.md). It is read once IndexedDB is open.
 function loadSaved(){
   found=E.saved.get('found');asked=E.saved.get('asked');const sc=E.saved.get('score');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;
-  level=GrooEngine.levelOf(E.saved.get('level'));mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');nickOn=E.saved.get('nick')!=='off';
+  mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');nickOn=E.saved.get('nick')!=='off';
   journalOn=E.saved.get('journalOn')==='on';journal=journalOn?E.saved.get('journal'):[];
   $('#sofar').textContent=found.length?'Treasures found so far: '+found.length:'';
   $('#mapon').checked=mapOn;$('#nickon').checked=nickOn;$('#mapstyle').value=E.saved.get('mapstyle')||'auto';
@@ -418,7 +418,7 @@ const placeName=p=>p&&W&&W.places[p]?W.places[p].name:null;
 // Everything Juniper can say or show comes from the content bundle (content.js). D keeps the shapes the game already uses.
 async function loadContent(){
   await Promise.all([Content.load(),Flags.load()]);
-  const tier=i=>({easy:'e',medium:'b',hard:'g'})[i.difficulty||(i.ages.includes('4-6')?'easy':i.ages.includes('7-10')?'medium':'hard')];   // questions carry a difficulty (Part A)
+  const tier=i=>i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g';
   D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
   D.treasures=Content.query('treasure').slice().sort((a,b)=>a.data.order-b.data.order).map(i=>({name:i.text,clip:i.voice.found}));
   D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));
@@ -490,14 +490,9 @@ async function hear(max,expect,who,encId,again){
   }
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
-// The difficulty comes from the mix (GrooEngine.nextDifficulty: leaning easy, moved by the Questions setting);
-// a grown-ups' turn gets a hard one. There are no age groups.
-const TIER={easy:'e',medium:'b',hard:'g'},DIFF={e:'easy',b:'medium',g:'hard'};
-let lastDiff=null;
 function pick(place,want){
-  const have={easy:false,medium:false,hard:false};for(const q of D.questions)have[DIFF[q.tier]]=true;
-  let tier=want==='g'&&have.hard?'g':TIER[GrooEngine.nextDifficulty(R.questions,level,have,lastDiff)];
-  lastDiff=DIFF[tier];
+  let tier=want||(mode==='m'?(flip++%2?'b':'e'):mode);
+  if(!D.questions.some(q=>q.tier===tier))tier='b';   // no grown-up questions yet: grown-ups get the big ones
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
   if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
@@ -840,7 +835,7 @@ async function start(){
   lastT=T()-20000;S.ready();
 }
 // Start screen, then Pick your ride, then the trip. All of this happens while parked.
-document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{level=GrooEngine.levelOf(b.dataset.m);E.saved.set('level',level);$('#setup').style.display='none';Garage.show()});
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#setup').style.display='none';Garage.show()});
 Garage.startWith(start);
 </script>
 <script src="together.js"></script>

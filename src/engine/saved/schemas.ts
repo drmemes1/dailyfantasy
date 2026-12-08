@@ -30,8 +30,6 @@ export const SAVED = {
     schema: z.object({ shape: z.optional(z.string()), paint: z.optional(z.string()) }),
     empty: {} as { shape?: string; paint?: string },
   },
-  // How hard Juniper's questions lean (Part A): easier, mixed or harder. New, with no old value to migrate.
-  level: { old: 'groo_level', json: false, schema: z.enum(['easier', 'mixed', 'harder']), empty: null as 'easier' | 'mixed' | 'harder' | null },
   drawing: { old: 'tr_drawing', json: false, schema: text, empty: null as string | null },
   family: {
     old: 'groo_family', json: true,

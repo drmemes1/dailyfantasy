@@ -55,7 +55,7 @@ module.exports = [
     const p = await open(b, U, '?flags=economy');
     await p.waitForFunction(() => typeof Flags !== 'undefined' && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
     await p.evaluate(() => Groo.engine.wallet.apply({ rewardKey: 'test:1', amount: 30, reason: 'discovery', ref: 'c-cow' }));
-    await p.click('button[data-m="mixed"]');
+    await p.click('button[data-m="m"]');
     await p.waitForSelector('#shapes button[data-id="plane"]');
     const tile = id => p.evaluate(i => { const b = document.querySelector(`#shapes button[data-id="${i}"]`); return { locked: b.classList.contains('locked'), small: b.querySelector('small').textContent, pressed: b.getAttribute('aria-pressed') }; }, id);
     c.ok((await tile('plane')).small === '40 gems' && (await tile('sedan')).small === 'Sedan', 'priced rides show their price; free ones do not');
