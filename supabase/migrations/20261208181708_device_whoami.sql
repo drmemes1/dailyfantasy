@@ -1,7 +1,7 @@
--- device_call 'whoami': a linked car proves who it is, so Juniper's AI server (src/server/guard.ts) can accept the car's
--- own secret ("Device <secret>") instead of a parent's sign-in. Returns only the two ids, never names. The car's
--- secret is checked by device_for_token as for every other operation; an unlinked or revoked car is refused.
--- Unchanged otherwise: create or replace keeps the existing grants (anon may call it, with a valid secret only).
+-- A linked car may use Juniper's AI (api/ai, api/report). The server's guard asks the database who a car is with
+-- device_call(secret, 'whoami'): the family and device ids, never a name. An unlinked or revoked car is refused
+-- (42501, hint not_linked), so only cars a parent linked can spend the AI budget. Everything else is unchanged.
+-- Everything a paired car does goes through here, with its secret, to the same functions a parent uses.
 create or replace function public.device_call(p_token text, p_op text, p_args jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare d public.paired_devices; a jsonb := coalesce(p_args, '{}'::jsonb);

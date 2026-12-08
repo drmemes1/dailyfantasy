@@ -129,7 +129,7 @@ Server settings (Vercel environment variables, never in the repository):
 | `GROO_AI`, `GROO_STT` | `on` to switch each paid service on |
 | `GROO_VERCEL` (the Anthropic key; `ANTHROPIC_API_KEY` also works), `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
 | `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks the caller: a grown-up's session (`Bearer`, at `/auth/v1/user`) or a linked car's secret (`Device`, with `device_call` op `whoami`, migration `20261208190000_device_whoami.sql`) |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks the caller: a grown-up's session (`Bearer`, at `/auth/v1/user`) or a linked car's secret (`Device`, with `device_call` op `whoami`, migration `20261208181708_device_whoami.sql`) |
 
 ## Switching it on
 
