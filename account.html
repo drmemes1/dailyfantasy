@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Groo · Parent account</title>
+  <style>
+    :root { --bg: #0f141b; --panel: #1a222c; --line: #2a3441; --text: #e8edf2; --muted: #9aa7b4; --accent: #b8e986; --accent-ink: #18210f; --bad: #ff9b8a; }
+    @media (prefers-color-scheme: light) { :root { --bg: #f4f6f8; --panel: #fff; --line: #dde3ea; --text: #17202a; --muted: #5b6875; --accent: #5f9e1f; --accent-ink: #fff; --bad: #b3261e; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 b { color: var(--accent); }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    p.muted, .muted { color: var(--muted); }
+    section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 16px 0; }
+    label { display: block; font-size: 15px; color: var(--muted); margin: 12px 0 4px; }
+    input, select { width: 100%; font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; margin-top: 14px; min-height: 48px; }
+    button.quiet { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    ul { list-style: none; padding: 0; margin: 0; } li { padding: 10px 0; border-top: 1px solid var(--line); } li:first-child { border-top: 0; }
+    .msg { margin-top: 12px; } .msg.bad { color: var(--bad); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <h1><b>groo.</b> Parent account</h1>
+  <p class="muted">For grown-ups, while parked. Children never need an account: their profiles stay on this device.</p>
+
+  <section id="off" hidden>
+    <h2>Accounts aren't switched on</h2>
+    <p class="muted">This copy of Groo has no backend configured. The game works fully without one.</p>
+  </section>
+
+  <section id="signin" hidden>
+    <h2>Sign in</h2>
+    <p class="muted">We email you a six-digit code. Type it here; no pop-ups or other sites needed.</p>
+    <form id="email-form">
+      <label for="email">Your email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <button>Email me a code</button>
+    </form>
+    <form id="code-form" hidden>
+      <label for="code">Code from the email</label>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" required>
+      <button>Sign in</button>
+      <button type="button" class="quiet" id="restart">Use another email</button>
+    </form>
+    <div id="providers"></div>
+    <p class="msg" id="signin-msg" role="status"></p>
+  </section>
+
+  <section id="home" hidden>
+    <h2>Your families</h2>
+    <ul id="families"></ul>
+    <form id="family-form">
+      <label for="family-name">New family name</label>
+      <input id="family-name" maxlength="60" required>
+      <button>Create family</button>
+    </form>
+    <p class="msg" id="home-msg" role="status"></p>
+  </section>
+
+  <section id="data" hidden>
+    <h2>Your data</h2>
+    <p class="muted">Download everything Groo keeps about your account, or ask us to delete it.</p>
+    <button class="quiet" id="export">Download my data</button>
+    <button class="quiet" id="delete">Ask to delete my account</button>
+    <button class="quiet" id="signout">Sign out</button>
+    <p class="msg" id="data-msg" role="status"></p>
+  </section>
+</main>
+<script type="module" src="/src/account/main.ts"></script>
+</body>
+</html>

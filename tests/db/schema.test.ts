@@ -35,6 +35,16 @@ describe('schema', () => {
     }
   });
 
+  it('indexes every foreign key in public, so cascading deletes never scan a whole table', async () => {
+    const bare = await sudo(c, `select c.conname from pg_constraint c join pg_namespace n on n.oid = c.connamespace
+                                where c.contype = 'f' and n.nspname = 'public'
+                                  and not exists (select 1 from pg_index i where i.indrelid = c.conrelid
+                                    and (i.indkey::int2[])[0:array_length(c.conkey, 1) - 1] @> c.conkey
+                                    and c.conkey @> (i.indkey::int2[])[0:array_length(c.conkey, 1) - 1])
+                                order by 1`);
+    expect(bare.map(r => r.conname)).toEqual([]);
+  });
+
   it('loads the reference data and the seeded questions', async () => {
     const [r] = await sudo(c, `select (select count(*) from public.vehicles where status = 'published' and legacy_sprite is not null)::int as vehicles,
                                       (select count(*) from public.questions where status = 'published' and id like 't-%')::int as questions,

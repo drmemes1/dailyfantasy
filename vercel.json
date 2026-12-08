@@ -7,6 +7,10 @@
     {
       "source": "/diagnostics",
       "destination": "/diagnostics.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html"
     }
   ]
 }
