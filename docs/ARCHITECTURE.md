@@ -129,11 +129,15 @@ Every reward carries a `rewardKey` (for example `session:<id>:encounter:<n>`), u
 It owns position, motion, the surroundings and spawning.
 
 ```ts
-interface LocationProvider { readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle'; start(onFix: (f: RawFix) => void): void; stop(): void }
+interface LocationProvider { readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle'; start(onFix: (f: RawFix) => void, onTrouble?: (t: LocationTrouble) => void): void; stop(): void }
+type LocationTrouble = 'denied' | 'unsupported' | 'insecure' | 'unavailable' | 'timeout' | 'no-route'   // why a provider gives no fixes
 type RawFix = { lat: number; lon: number; accuracy: number; speed: number | null; heading: number | null; at: number }   // as the provider gives it
 type Fix = { lat: number; lon: number; heading: number | null; mph: number | null; accuracy: number; at: number }     // after motion: speed and heading worked out when missing
 interface Motion { update(raw: RawFix): { usable; fix; moved; hardStop }; parked(now): boolean }   // pure logic, unit tested
 interface World { start(); stop(); push(raw: RawFix); tick(); fix(): Fix | null; parked(): boolean; motion(): 'parked' | 'moving' | 'unknown' }  // unknown always counts as moving
+interface World { /* ... */ status(): LocationStatus }   // built in surprise stage a: what the grown-ups' line and the map pickups read
+type LocationStatus = { source: 'live' | 'simulated' | 'denied' | 'unavailable' | 'waiting' | 'lost';   // live/simulated: a fix in the last 15 s
+  usable: boolean; accuracyM: number | null; ageS: number | null; reason: string }                       // reason: one plain sentence for grown-ups
 interface Surroundings { here(lat: number, lon: number): Promise<Place> }   // today: tiles.js (fromTiles); places of interest move behind it later
 interface Spawner { cellFor(f: Fix): CellId; candidates(cell: CellId, ctx: SpawnContext): Spawn[] }  // procedural, section 6
 ```
@@ -147,6 +151,8 @@ Providers:
 Place kinds: bridge, coast, lake, river, forest, park, farm, town. Mountains are not detected: OpenFreeMap's zoom-14 tiles carry no mountain peaks (checked at Mount Tamalpais and Mount Diablo). Mountain questions are general, so they are asked anywhere.
 
 The gameplay code never knows which provider is running.
+
+**Location status (surprise stage a).** `world.status()` says whether the position is real right now. `usable` is true only for a fix less than 15 seconds old (`live` from the device, `simulated` from a route file). Otherwise the game keeps playing on the timer (treasures by time, as before), the map stays hidden, and anything that needs a real position (spotting, places, and later map treasures and mystery boxes) waits; `reason` says why in one sentence. A refused permission is remembered for the trip (`denied`), so the line never pretends it is still looking. The driving screen shows it in the status line: "Location: live · ±8 m · 2 s ago".
 
 ### B. Encounter engine (`src/engine/encounters`)
 
@@ -166,7 +172,7 @@ interface EncounterEngine { register(m: EncounterKindModule): void; next(ctx: En
 
 ```ts
 interface EncounterModule<C> {
-  kind: EncounterKind; priority: number;      // lower goes first: passing things (spy 10, discovery 20), then treasure 30, family game 40, little line 50
+  kind: EncounterKind; priority: number;      // lower goes first: passing things (spy 10, discovery 20), then treasure 30, surprise beat 35, family game 40, little line 50
   check(now): C | falsy;                      // ready? must not change anything
   take?(c: C): void;                          // picked: take it out of its queue
   run(c: C, encounter: { id, kind }): Promise<Outcome | void>;   // never starts or ends the encounter, never awards rewards
@@ -175,6 +181,14 @@ interface EncounterEngine { register(m): void; step(now): EncounterKind | null; 
 ```
 
 `step` runs once a second and starts at most one encounter, only when the session is free. `trigger` runs one on demand (a family game button, a place fact asked for, the quiet-time notice) and waits only for nothing else to be talking. The modules for treasure, I spy, discoveries and place facts are in `index.html`; family games, little lines and the quiet-time notice are in `together.js`. They still use the page's helpers (clip, card, listen); the richer context above (place, audience, owned collectibles) arrives as those helpers move into engines.
+
+**Surprise beats (surprise stage b).** One more encounter kind, `beat` (priority 35), registered by the surprise layer (`src/surprises`, built into `surprises.js` and fetched by `GrooEngine.loadSurprises()` only with the `surprises` flag on, like `ai.js`). The beat scheduler (`src/engine/beats/scheduler.ts`, pure and unit tested) decides when the next beat comes and which category: gaps are measured from the end of one beat to the start of the next (Calm 40 to 60 s, Lively 15 to 25 s, Non-stop 8 to 15 s); a question keeps 20 % of beats and the fun categories (gag 35, shout 25, dare 10, reward 10) share the rest over what has content; never the same category twice in a row when there is a choice; one golden beat a trip after five minutes; sharp turns, hard stops and pulling away hold the next beat for 5 to 8 seconds. A second kind, `surprise` (priority 34), runs the follow-ups: a hitchhiker leaving, a mystery box or chase reached, a streak, a map treasure found or noticed; it counts as a beat for the gap. When the slot is a question, the page's `treasure` module asks it (`GrooSurprises.question(now)` replaces `Together.encounterOk`), and Together's little lines stand down. Every encounter that ends restarts the gap. See docs/SURPRISES.md.
+
+```ts
+interface BeatScheduler { due(now): Slot | null; started(category | null, now): void; ended(now): void; hold(until): void;
+  setAvailable(cats): void; setEnergy(e): void; nextAt(): number }   // Slot = { category, golden, at }
+// GrooSurprises (surprises.js): start(host), question(now), timeline(), scheduler(), active(), simulate(...), playSound(ctx, name)
+```
 
 - **Choosing:** it weights candidates by place fit, expedition, rarity and what hasn't been seen lately. It enforces the three layers and the quiet periods (today's `Pace`), and it needs no AI call.
 - **Results:** `EncounterResult` lists the rewards the session should grant. Only the session engine emits reward events.

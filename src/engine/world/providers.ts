@@ -5,10 +5,18 @@
 import type { Clock } from '../clock';
 import type { RawFix } from './motion';
 
+/** Why a provider gives no fixes. The world engine turns it into the grown-ups' status line. */
+export type LocationTrouble = 'denied' | 'unsupported' | 'insecure' | 'unavailable' | 'timeout' | 'no-route';
+
 export interface LocationProvider {
   readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle';
-  start(onFix: (f: RawFix) => void): void;
+  start(onFix: (f: RawFix) => void, onTrouble?: (t: LocationTrouble) => void): void;
   stop(): void;
+}
+
+/** The browser's error codes (GeolocationPositionError): 1 permission denied, 2 position unavailable, 3 timeout. */
+export function troubleFromCode(code: number): LocationTrouble {
+  return code === 1 ? 'denied' : code === 3 ? 'timeout' : 'unavailable';
 }
 
 // A still device may report its position once and then go quiet, and an old fix says nothing about now, so it would never
@@ -18,15 +26,16 @@ export function browserGPS(clock: Clock, o: { pollMs?: number } = {}): LocationP
   let id: number | null = null, again: ReturnType<typeof setInterval> | null = null;
   return {
     kind: 'gps',
-    start(onFix) {
-      if (!('geolocation' in navigator) || again) return;
+    start(onFix, onTrouble = () => {}) {
+      if (!('geolocation' in navigator)) return onTrouble(typeof isSecureContext !== 'undefined' && !isSecureContext ? 'insecure' : 'unsupported');
+      if (again) return;
       const got = (p: GeolocationPosition) => {
         const c = p.coords;
         onFix({ lat: c.latitude, lon: c.longitude, accuracy: c.accuracy, speed: c.speed, heading: c.heading, at: clock.now() });
       };
       const watch = () => {
         if (id != null) navigator.geolocation.clearWatch(id);
-        id = navigator.geolocation.watchPosition(got, () => {}, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+        id = navigator.geolocation.watchPosition(got, e => onTrouble(troubleFromCode(e.code)), { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
       };
       watch(); again = setInterval(watch, o.pollMs ?? 2000);
     },
@@ -47,9 +56,10 @@ export function routeSimulator(name: string, clock: Clock, opts: { noSpeed?: boo
   });
   return {
     kind: 'simulator',
-    async start(onFix) {
+    async start(onFix, onTrouble = () => {}) {
       const pts = await load(name);
-      if (!pts || pts.length < 2 || stopped) return;   // no route (for example ?sim=none): no location at all
+      if (stopped) return;
+      if (!pts || pts.length < 2) return onTrouble('no-route');   // no route (for example ?sim=none): no location at all
       const R = 3958.8, r = Math.PI / 180, seg: { a: Point; b: Point; len: number; mph: number; hd: number }[] = [];
       let mph = 30;
       for (let i = 0; i < pts.length - 1; i++) {

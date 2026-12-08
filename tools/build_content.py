@@ -218,6 +218,28 @@ def read_collectibles(path, where):
                       voice={'found': f'{cid}_found', 'ask': f'{cid}_q', 'answer': f'{cid}_a'}, data=data, **common(meta)), voices
 
 
+BEAT_KINDS = dict(SCHEMA.get('beatKinds', {}))
+SOUNDS = tuple(SCHEMA.get('sounds', []))
+RUDE_SOUNDS = tuple(SCHEMA.get('rudeSounds', []))
+EFFECTS = tuple(SCHEMA.get('effects', []))
+DARE_BANNED = re.compile(SCHEMA.get('dareBanned', '(?!)'), re.I)
+
+
+def read_surprises(path, where):
+    """Surprise beats (docs/SURPRISES.md). The card text is shown on screen; say is what Juniper says (recorded)."""
+    f = json.load(open(path, encoding='utf-8'))
+    for b in f.get('beats', []):
+        bid = b.get('id') or ''
+        data = {k: b[k] for k in ('kind', 'sound', 'tame', 'puff', 'blame', 'weight', 'sub', 'seconds', 'effect', 'emoji', 'gift', 'gems', 'miles') if k in b}
+        meta = {k: str(b[k]) for k in ('status', 'origin', 'reviewed', 'credit', 'created', 'updated') if b.get(k)}
+        # say is the beat itself; yes and no answer a shout (noise, or quiet); pick is Juniper's own would-you-rather choice
+        # bye: a hitchhiker leaving; caught: a chase caught
+        lines = {'say': bid, 'yes': f'{bid}_yes', 'no': f'{bid}_no', 'pick': f'{bid}_pick', 'bye': f'{bid}_bye', 'caught': f'{bid}_caught'}
+        voice = {k: v for k, v in lines.items() if b.get(k)}
+        yield f'{where} beat {bid or "?"}', item(id=bid or None, type='beat', text=b.get('card', ''), ages=b.get('ages') or ['all'],
+                                                  fact=b.get('pick'), voice=voice, data=data, **common(meta)), {v: b[k] for k, v in voice.items()}
+
+
 def read_names(path=None):
     """Juniper's names list for the names pack: {key: name}. The key is the name in lower case without accents."""
     path = path or P('content', 'names.txt')
@@ -247,6 +269,7 @@ SOURCES = [
     ('content/callsigns.txt', read_callsigns),
     ('content/games.json', read_games),
     ('content/collectibles.json', read_collectibles),
+    ('content/surprises.json', read_surprises),
     ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
@@ -348,6 +371,42 @@ def check(it, where, problems):
         for k in ('question', 'hint', 'sound'):
             if d.get(k) and CONTACT.search(d[k]):
                 say(f'{k} contains contact details')
+    if it['type'] == 'beat':
+        d = it['data']
+        if d.get('kind') not in BEAT_KINDS:
+            say(f'beat kind "{d.get("kind")}" is not one of {", ".join(BEAT_KINDS)}')
+        if not it['voice']:
+            say('needs a say line')
+        if len(it['text']) > 80:
+            say('card text is longer than 80 letters; keep it short enough to read at a glance')
+        w = d.get('weight')
+        if w is not None and not (isinstance(w, (int, float)) and not isinstance(w, bool) and 0 <= w <= 10):
+            say('weight must be a number from 0 to 10')
+        if d.get('kind') in ('gag', 'world'):
+            if d.get('sound') not in SOUNDS:
+                say(f'sound "{d.get("sound")}" is not one of {", ".join(SOUNDS)}')
+            if d.get('sound') in RUDE_SOUNDS and (d.get('tame') not in SOUNDS or d.get('tame') in RUDE_SOUNDS):
+                say('a rude sound needs a tame sound (tame) for when Silly sounds is off')
+        if d.get('kind') == 'world' and d.get('effect') not in EFFECTS:
+            say(f'effect "{d.get("effect")}" is not one of {", ".join(EFFECTS)}')
+        if d.get('kind') in ('dare', 'voice') and DARE_BANNED.search(it['text'] + ' ' + str(d.get('sub') or '')):
+            say('a dare may never involve seat belts, the driver, windows, doors, the screen or anyone outside the car')
+        if d.get('kind') == 'shout' and not ('yes' in it['voice'] and 'no' in it['voice']):
+            say('a shout moment needs yes (somebody made noise) and no (it was quiet: say something kind)')
+        if d.get('kind') == 'wyr' and 'pick' not in it['voice']:
+            say("a would-you-rather needs Juniper's own pick")
+        if d.get('seconds') is not None and not (isinstance(d['seconds'], int) and 10 <= d['seconds'] <= 90):
+            say('seconds must be a whole number from 10 to 90')
+        if d.get('kind') == 'hitchhiker' and not ('bye' in it['voice'] and d.get('emoji')):
+            say('a hitchhiker needs an emoji and a goodbye line (bye)')
+        if d.get('kind') == 'chase' and not ('caught' in it['voice'] and isinstance(d.get('miles'), (int, float)) and 0.1 <= d['miles'] <= 1):
+            say('a chase needs miles (0.1 to 1, measured by distance, never speed) and a caught line')
+        if d.get('kind') == 'box' and not (isinstance(d.get('gems'), int) and not isinstance(d.get('gems'), bool) and 0 <= d['gems'] <= 10):
+            say('a mystery box prize needs gems from 0 to 10 (0 is a joke prize)')
+        if d.get('puff') not in (None, 'green', 'grey', 'white'):
+            say('puff must be green, grey or white')
+        if d.get('kind') == 'prize' and not d.get('emoji'):
+            say('a map-treasure prize needs an emoji')
     # Who wrote it, and who has checked it. AI-written items need the AI reviewer's pass before they are published.
     # Items from outside the team (community) also need a person's review: nothing written by the public reaches a child without it.
     if it['origin'] not in ORIGINS:
@@ -393,7 +452,33 @@ def compile_all(sources=SOURCES, everything=False):
                     items.append(dict(it, file=rel))
         except Bad as e:
             problems.append(str(e))
+    problems += treasure_config()[1]
     return items, narration, problems
+
+
+# Map treasures sit only at real public places. These kinds are never used: nobody is sent to a school, a fire station or an airport.
+TREASURE_NEVER = {'school', 'fire_station', 'airport'}
+
+
+def treasure_config():
+    """The "treasures" settings in content/surprises.json (the studio edits them), checked. Returns (config, problems)."""
+    c = json.load(open(P('content', 'surprises.json'), encoding='utf-8')).get('treasures') or {}
+    kinds = {t['id'] for t in json.load(open(P('places.json'), encoding='utf-8'))['types']}
+    bad = []
+    pl = c.get('places', [])
+    if not pl or any(p not in kinds or p in TREASURE_NEVER for p in pl):
+        bad.append('treasures.places must list public place kinds from places.json (never ' + ', '.join(sorted(TREASURE_NEVER)) + ')')
+    n = c.get('count', [6, 10])
+    if not (isinstance(n, list) and len(n) == 2 and all(isinstance(x, int) for x in n) and 1 <= n[0] <= n[1] <= 12):
+        bad.append('treasures.count must be [fewest, most], from 1 to 12')
+    if not (0.25 <= c.get('radiusMiles', 2) <= 3 and 0.1 <= c.get('nearbyMiles', 0.5) <= c.get('radiusMiles', 2)):
+        bad.append('treasures.radiusMiles must be 0.25 to 3, and nearbyMiles 0.1 up to radiusMiles')
+    if not (20 <= c.get('collectMetres', 50) <= 100):
+        bad.append('treasures.collectMetres must be 20 to 100')
+    g = c.get('gems', {})
+    if any(not isinstance(g.get(r, 0), int) or not 0 <= g.get(r, 0) <= 20 for r in ('common', 'rare', 'golden')):
+        bad.append('treasures.gems must be whole numbers from 0 to 20')
+    return c, ['content/surprises.json: ' + b for b in bad]
 
 
 def bundle(items):
@@ -406,7 +491,7 @@ def bundle(items):
         'version': now[:10] + '-' + slug(body),   # changes whenever the content changes
         'built': now,
         'counts': {t: sum(1 for i in items if i['type'] == t) for t in sorted({i['type'] for i in items})},
-        'config': {'far': far, 'placeLimits': places.get('limits', {})},
+        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0]},
         'items': items,
     }
 

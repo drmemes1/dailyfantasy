@@ -2,10 +2,33 @@
 // works out motion, and tells the rest of the game through the bus (LOCATION_UPDATED, MOTION_CHANGED).
 import type { Clock } from '../clock';
 import type { EventBus } from '../events';
-import { createMotion, type Fix, type RawFix } from './motion';
-import type { LocationProvider } from './providers';
+import { createMotion, USABLE_M, type Fix, type RawFix } from './motion';
+import type { LocationProvider, LocationTrouble } from './providers';
 
 export type MotionState = 'parked' | 'moving' | 'unknown';
+
+/** Whether the position is real right now, for the grown-ups' line and for anything that needs a real place on the map. */
+export interface LocationStatus {
+  source: 'live' | 'simulated' | 'denied' | 'unavailable' | 'waiting' | 'lost';
+  /** A fix less than LIVE_MS old. Only then may map pickups appear; otherwise the game plays on the timer. */
+  usable: boolean;
+  accuracyM: number | null;
+  ageS: number | null;
+  /** One plain sentence for grown-ups. */
+  reason: string;
+}
+
+/** A fix older than this no longer counts as knowing where the car is (the game falls back to the timer). */
+export const LIVE_MS = 15000;
+
+const TROUBLE: Record<LocationTrouble, { source: LocationStatus['source']; reason: string }> = {
+  denied: { source: 'denied', reason: 'Location is blocked for this site: allow it in the browser settings.' },
+  insecure: { source: 'unavailable', reason: 'Location needs a secure (https) address.' },
+  unsupported: { source: 'unavailable', reason: 'This browser has no location.' },
+  unavailable: { source: 'unavailable', reason: 'The device can\'t find its position right now.' },
+  timeout: { source: 'waiting', reason: 'Still waiting for the first position.' },
+  'no-route': { source: 'unavailable', reason: 'This simulated drive has no route.' },
+};
 
 export interface World {
   start(): void;
@@ -18,12 +41,14 @@ export interface World {
   parked(): boolean;
   motion(): MotionState;
   lastFixAt(): number;
+  status(): LocationStatus;
   readonly provider: LocationProvider['kind'];
 }
 
 export function createWorld(bus: EventBus, clock: Clock, provider: LocationProvider): World {
   const m = createMotion();
   let state: MotionState = 'unknown';
+  let trouble: LocationTrouble | null = null, everFix = false, lastRaw: { accuracy: number; at: number } | null = null;
   const stateNow = (): MotionState => {
     const f = m.fix(), now = clock.now();
     if (m.parked(now)) return 'parked';
@@ -36,9 +61,11 @@ export function createWorld(bus: EventBus, clock: Clock, provider: LocationProvi
   };
   const w: World = {
     provider: provider.kind,
-    start() { provider.start(raw => w.push(raw)); },
+    start() { provider.start(raw => w.push(raw), t => { if (trouble !== 'denied') trouble = t; }); },   // a refusal stands for the trip
     stop() { provider.stop(); },
     push(raw) {
+      everFix = true; lastRaw = { accuracy: raw.accuracy, at: raw.at };
+      if (trouble !== 'denied') trouble = null;
       const step = m.update(raw);
       bus.emit({ type: 'LOCATION_UPDATED', usable: step.usable, fix: step.fix, moved: step.moved, hardStop: step.hardStop, at: raw.at });
       check();
@@ -48,11 +75,26 @@ export function createWorld(bus: EventBus, clock: Clock, provider: LocationProvi
     parked: () => m.parked(clock.now()),
     motion: () => state,
     lastFixAt: m.lastFixAt,
+    status() {
+      const now = clock.now();
+      const ageS = lastRaw ? Math.max(0, Math.round((now - lastRaw.at) / 1000)) : null;
+      const accuracyM = lastRaw ? Math.round(lastRaw.accuracy) : null;
+      const fresh = !!lastRaw && now - lastRaw.at < LIVE_MS;
+      if (fresh) {
+        const sim = provider.kind === 'simulator', rough = lastRaw!.accuracy > USABLE_M;
+        return { source: sim ? 'simulated' : 'live', usable: !rough, accuracyM, ageS,
+          reason: rough ? `The position is rough (${accuracyM} m), so map pickups wait.`
+            : sim ? 'A simulated drive from a route file.' : 'Following the car.' };
+      }
+      if (trouble && (trouble === 'denied' || !everFix || trouble !== 'timeout')) return { ...TROUBLE[trouble], usable: false, accuracyM, ageS };
+      if (everFix) return { source: 'lost', usable: false, accuracyM, ageS, reason: 'No new position for a while (a tunnel or weak signal).' };
+      return { source: 'waiting', usable: false, accuracyM, ageS, reason: 'Waiting for the first position.' };
+    },
   };
   return w;
 }
 
 export { createMotion, type Fix, type RawFix } from './motion';
-export { browserGPS, routeSimulator, type LocationProvider } from './providers';
+export { browserGPS, routeSimulator, troubleFromCode, type LocationProvider, type LocationTrouble } from './providers';
 export { fromTiles, type Place, type PlaceKind, type Landmark, type Surroundings } from './surroundings';
 export { miles, bearing } from './geo';

@@ -13,7 +13,9 @@ export interface Step { usable: boolean; fix: Fix | null; moved: number; hardSto
 export const STILL_MPH = 1.2;          // slower than this counts as stopped
 export const PARKED_AFTER_MS = 3000;   // still for this long counts as parked
 export const FIX_FRESH_MS = 30000;     // an older fix says nothing about now
-const USABLE_M = 60, HEADING_MILES = 0.0095, JUMP_MPH = 130, MPS_TO_MPH = 2.23694;
+/** A fix less accurate than this is not used for distance, motion or anything placed on the map. */
+export const USABLE_M = 60;
+const HEADING_MILES = 0.0095, JUMP_MPH = 130, MPS_TO_MPH = 2.23694;
 
 export interface Motion {
   update(raw: RawFix): Step;

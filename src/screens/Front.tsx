@@ -41,6 +41,9 @@ export type GrownUpsProps = RiderChoices & {
   names: boolean | null;
   onNames: (v: boolean) => void;
   mic: boolean; onMic: (v: boolean) => void;
+  /** Silly sounds (surprises flag), or null when the surprise layer is off. */
+  silly: boolean | null; onSilly: (v: boolean) => void;
+  treasures: string | null; onTreasures: (v: string) => void;
   map: boolean; onMap: (v: boolean) => void;
   nick: boolean; onNick: (v: boolean) => void;
   detail: string; onDetail: (v: string) => void;
@@ -295,6 +298,10 @@ export function GrownUps(p: GrownUpsProps) {
           <Switch id="nameson" on={p.names} set={p.onNames} label="Say first names" /></div>}
         <div className="fr-row"><span className="t"><b>Microphone</b><small>Lets Juniper hear when someone answers. It listens only while a question waits for an answer, with the sound bars showing.</small></span>
           <Switch id="micon" on={p.mic} set={p.onMic} label="Microphone" /></div>
+        {p.silly != null && <div className="fr-row"><span className="t"><b>Silly sounds</b><small>Toots and burps between questions. Turn off for boings and squeaks instead. Every sound fades in and stays quieter than Juniper.</small></span>
+          <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Silly sounds" /></div>}
+        {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and gems at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>
+          <Seg label="Map treasures" value={p.treasures} set={p.onTreasures} list={[{ id: 'off', text: 'Off' }, { id: 'nearby', text: 'Nearby only' }, { id: 'everywhere', text: 'Everywhere' }]} /></div>}
         <div className="fr-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}><span className="t"><b>Questions</b><small>Juniper mixes easy, medium and hard questions, leaning easy.</small></span>
           <Seg label="Questions" value={p.level} set={p.onLevel} list={[{ id: 'easier', text: 'Easier' }, { id: 'mixed', text: 'Mixed' }, { id: 'harder', text: 'Harder' }]} /></div>
       </div>

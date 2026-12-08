@@ -71,6 +71,13 @@ export const SAVED = {
     })),
     empty: [] as { id: string; rewardKey: string; profileId: string; amount: number; reason: 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }[],
   },
+  // The surprise layer's grown-ups settings: Silly sounds (off swaps rude sounds for tame ones) and Map treasures
+  // (off, nearby only, everywhere). Both optional, so older saved values still read; unset means the default.
+  surprises: {
+    old: 'groo_surprises', json: true,
+    schema: z.object({ silly: z.optional(onOff), treasures: z.optional(z.enum(['off', 'nearby', 'everywhere'])) }),
+    empty: {} as { silly?: 'on' | 'off'; treasures?: 'off' | 'nearby' | 'everywhere' },
+  },
 } as const;
 
 export type SavedName = keyof typeof SAVED;

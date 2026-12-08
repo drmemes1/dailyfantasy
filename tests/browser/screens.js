@@ -13,13 +13,18 @@ module.exports = [
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() !== 'none', null, { timeout: 20000 }).catch(() => {});
     await p.waitForSelector('#play', { timeout: 20000 });
     // The front page fetches screens.js as soon as it draws, so check index.html's own source, not the live page.
-    c.ok(!/<script[^>]+src="[^"]*(screens|ai)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js or ai.js: they are fetched when needed');
+    c.ok(!/<script[^>]+src="[^"]*(screens|ai|surprises)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js, ai.js or surprises.js: they are fetched when needed');
     // Loaded on demand, so not counted.
-    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
+    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^surprises\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
     // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Part A added the front page's glue
-    // (front.js, about 6 KB). Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 177000, `the start-up scripts did not grow (${bytes} bytes)`);
+    // (front.js, about 6 KB). The surprise layer added its hook (about 2 KB: the beat content rules, the loader and the
+    // Silly sounds setting, then the rules for each kind of beat and the map treasures' hooks, about 3.5 KB in all); the layer itself is surprises.js,
+    // fetched only with its flag on and not counted here. Cloud speech (serverSpeech in the engine, about 1.2 KB) is
+    // part of every trip that listens. The front page's parked guard (RULES section 0: "Park to set up" until the car is
+    // still, its own location watch, about 1.6 KB) is part of every visit.
+    // Raise this only for code every trip needs, never for React; lower it as screens move out.
+    c.ok(bytes <= 184000, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });

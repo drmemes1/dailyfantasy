@@ -267,3 +267,62 @@ say: Here is the question again.
 # Said once a trip, before the first answer Juniper makes up herself rather than reads from her script.
 id: v_ai_hello
 say: Just so you know, I'm a computer helper, not a real person. Some of my answers are made up by a computer, so if anything sounds odd, tell a grown-up!
+
+id: golden1
+say: A golden surprise! Those only happen once a trip. Everybody cheer!
+
+# The surprise layer (docs/SURPRISES.md): shared lines for dares and silly voices.
+id: dare_done1
+say: And stop! Dare complete. You are all brilliant.
+
+id: dare_done2
+say: Time's up! That was the best dare ever.
+
+id: dare_done3
+say: And stop! You can all be normal again. If you want to.
+
+id: voice_yes1
+say: Ha ha! That was perfect. Do it again later!
+
+id: voice_yes2
+say: Bravo! I am giving that a standing ovation.
+
+id: voice_yes3
+say: Oh, that was so silly. I love it!
+
+id: voice_no1
+say: I bet that sounded amazing. My ears are just a little sleepy.
+
+id: wyr_mine
+say: Here's mine!
+
+id: box_ahead
+say: Ooh, a mystery box on the road ahead! It opens when we reach it.
+
+id: box_open
+say: We reached the mystery box! Let's open it. Three, two, one.
+
+id: streak1
+say: Three in a row! Everybody joined in, so the car is glowing. Here are some bonus gems!
+
+id: streak2
+say: Another streak! You are the most joined-in car on the road.
+
+# Map treasures: Juniper remarks once when a rare one comes into view. She never says where to go.
+id: shiny_park
+say: Ooh, something shiny over by the park.
+
+id: shiny_playground
+say: Ooh, something shiny near a playground.
+
+id: shiny_library
+say: Ooh, something shiny by a library.
+
+id: shiny_museum
+say: Ooh, something shiny near a museum.
+
+id: shiny_any
+say: Ooh, I can see something shiny on the map.
+
+id: maptreasure
+say: A map treasure! Let's see what it is.
