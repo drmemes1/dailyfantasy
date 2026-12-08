@@ -52,8 +52,8 @@ export const STATUSES = ['draft', 'review', 'published', 'retired'] as const;
 export const ORIGINS = ['team', 'ai', 'community'] as const;
 export const GAME_KINDS = ['ask_each', 'share_moment', 'story_chain', 'would_you_rather', 'memory_chain'] as const;
 export const CATEGORIES = ['wildlife', 'fossil', 'landmark'] as const;
-export { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.ts';
-import { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.ts';
+export { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.js';
+import { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.js';
 export const UNLOCKS = ['night', 'allCommon', 'found'] as const;
 export const LIMITS = { text: 300, question: 160, answer: 40 } as const;
 /** Links, email addresses, phone numbers and handles. Content never carries contact details. Used with the i flag. */

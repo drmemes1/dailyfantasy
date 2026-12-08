@@ -3,7 +3,12 @@
 //   node tools/content_schema.mts check BUNDLE     check a compiled bundle with the Zod schema; exits 1 on any problem
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkBundle, schemaJson } from '../src/content/schema.ts';
+import { register } from 'node:module';
+
+// src/ imports end in .js (the Vercel functions need that); run straight from source, a .js import means the .ts file.
+register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, next) {
+  try { return await next(s, c); } catch (e) { if (s.startsWith('.') && s.endsWith('.js')) return next(s.slice(0, -3) + '.ts', c); throw e; } }`));
+const { checkBundle, schemaJson } = await import('../src/content/schema.ts');
 
 const root = path.join(import.meta.dirname, '..');
 const [cmd, file] = process.argv.slice(2);
