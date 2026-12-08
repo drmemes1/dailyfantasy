@@ -4,9 +4,9 @@
 import type { Fix } from './world/motion';
 
 export type Mode = 'car' | 'passenger' | 'explore';
-export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice';
+export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible';
 export type Outcome = 'answered' | 'quiet' | 'skipped' | 'done';
-export type Panel = 'ask' | 'poi';
+export type Panel = 'ask' | 'poi' | 'book';
 
 export type GameEvent =
   | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; seed: number; at: number }
@@ -17,6 +17,9 @@ export type GameEvent =
   | { type: 'CHALLENGE_COMPLETED'; encounterId: string; kind: EncounterKind; outcome: Outcome; at: number }
   | { type: 'PANEL_CHANGED'; panel: Panel | null; at: number }
   | { type: 'EXPLORE_CHANGED'; exploring: boolean; at: number }
+  | { type: 'COLLECTIBLE_DISCOVERED'; collectibleId: string; profileIds: string[]; rewardKey: string; duplicate: boolean; at: number }
+  | { type: 'KINDNESS_DONE'; rewardKey: string; at: number }
+  | { type: 'GEMS_CHANGED'; rewardKey: string; amount: number; reason: string; balance: number; at: number }
   | { type: 'ADVENTURE_ENDED'; sessionId: string; at: number };
 
 export type EventType = GameEvent['type'];

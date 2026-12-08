@@ -13,7 +13,7 @@
     "mystery":    "A mysterious object or ongoing mystery clue (planned).",
     "discovery":  "An unexpected discovery that needs no answer (planned).",
     "game":       "A family game: how turns work, an intro, prompts with age bands, and an optional reward.",
-    "collectible":"A collectible card (planned)."
+    "collectible":"A collectible card: content/collectibles.json, used by the collection engine."
   },
   "ages": ["4-6", "7-10", "grown-up", "all"],
   "topics": ["animals", "space", "nature", "science", "geography", "people", "vehicles", "numbers", "words", "everyday", "history", "engineering", "ocean", "dinosaurs", "weather", "kindness", "places", "fun"],
@@ -26,6 +26,7 @@
     "engineers": "Little Engineers: how things work"
   },
   "placeKinds": ["bridge", "river", "lake", "forest", "park", "town", "farm", "coast", "mountain"],
+  "landmarkKinds": ["railway", "viewpoint", "tunnel", "castle"],
   "rarities": ["common", "uncommon", "rare", "legendary"],
   "statuses": ["draft", "review", "published", "retired"],
   "limits": {"text": 300, "question": 160, "answer": 40}

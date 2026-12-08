@@ -94,6 +94,7 @@ The interfaces below are the contracts. Code grows behind them; changing one is 
 // src/engine/events.ts: every event is a typed object (validated with Zod once events cross a boundary: saved, synced or sent)
 // Built in F2a: ADVENTURE_STARTED, ADVENTURE_READY, ENCOUNTER_STARTED, CHALLENGE_COMPLETED, PANEL_CHANGED, EXPLORE_CHANGED, ADVENTURE_ENDED.
 // Built in F2b: LOCATION_UPDATED, MOTION_CHANGED.
+// Built in F4a: COLLECTIBLE_DISCOVERED (with `duplicate` and `at` added). Built in F4b: KINDNESS_DONE, GEMS_CHANGED.
 // The others arrive with the engines that emit them.
 type GameEvent =
   | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; seed: number; at: number }
@@ -105,7 +106,9 @@ type GameEvent =
   | { type: 'BIOME_CHANGED'; biome: Biome; placeName?: string }
   | { type: 'ENCOUNTER_STARTED'; encounterId: string; kind: EncounterKind; for: Audience }
   | { type: 'CHALLENGE_COMPLETED'; encounterId: string; outcome: 'answered' | 'quiet' | 'skipped' }
-  | { type: 'COLLECTIBLE_DISCOVERED'; collectibleId: string; profileIds: string[]; rewardKey: string }
+  | { type: 'COLLECTIBLE_DISCOVERED'; collectibleId: string; profileIds: string[]; rewardKey: string; duplicate: boolean; at: number }
+  | { type: 'KINDNESS_DONE'; rewardKey: string; at: number }
+  | { type: 'GEMS_CHANGED'; rewardKey: string; amount: number; reason: string; balance: number; at: number }
   | { type: 'GEMS_AWARDED'; amount: number; reason: string; rewardKey: string }
   | { type: 'MISSION_PROGRESS'; missionId: string; progress: number }
   | { type: 'MISSION_COMPLETED'; missionId: string; rewardKey: string }
@@ -214,6 +217,21 @@ Collectibles are content:
 
 The engine records what each profile owns, handles duplicates (gems instead of a second copy) and exposes sets for missions ("all 8 planets"). Adding 100 collectibles is a content task. The validator checks that the art exists, references resolve and the fact passed review.
 
+**Built in F4a** (`src/engine/collections`, `book.js`, cards in `content/collectibles.json`), behind the `collection` flag:
+
+```ts
+collection.eligible(where)                      // where = { places: ['farm', 'railway'], night: false }
+collection.choose(where)                        // seeded (rng.fork('collection')): new cards 3x as likely, a card's `often` places 2x
+collection.discover(cardId, rewardKey, profileIds)   // null if the key was already counted; emits COLLECTIBLE_DISCOVERED
+collection.owned(), collection.progress()
+```
+
+- **Rarity is earned, never random odds.** Common cards turn up at one of their places (none means anywhere). Uncommon cards also need 3 cards of the same category (`UNCOMMON_AFTER`). Rare cards need their unlock: `night`, `allCommon` (every common card of the category) or `found: n`.
+- **Where cards turn up.** The area's place kind from `describe`, plus landmarks within reach from `Tiles.landmarks`: railways (150 m), road tunnels (40 m), castles (800 m, not ruins) and lookout points (400 m). Checked on real tiles at Vista Point, Twin Peaks, Hearst Castle, Castello di Amorosa, Caltrain and two San Francisco tunnels. Mountain peaks and cliffs are not in our tiles: the mountain card stays in review, and the sea cliff card turns up at the coast.
+- **When.** Every treasure chest holds a card: the `collectible` encounter module runs at the next free moment after a treasure. A new card is told with its fact; a duplicate keeps one copy, counts the find, and asks the card's question. Reward key: `card:<encounter id>`, so a find is never counted twice, even after a reload.
+- **The book.** One book per device for the family (`saved.collection`); per-child books wait for D2. The book opens from Ask Groo and on the start screen, only while parked, and closes when the car moves. Grey cards show a hint about where they live, never where to drive.
+- **Art.** Placeholder emoji until the card pictures are drawn.
+
 ### E. Economy engine (`src/engine/economy`)
 
 There is one spendable currency, **Groo Gems**. Gemstone cards are collectibles, not money.
@@ -226,6 +244,14 @@ interface Wallet { balance(profileId: string): number; apply(tx: Tx): Result; hi
 - The balance is always the sum of the ledger, never a stored number that a screen can edit.
 - Locally the ledger is in IndexedDB. Once cloud sync exists, the server function applies each transaction atomically, with `rewardKey` unique per profile, and the browser only reflects it.
 - Gems are never earned for speed or distance driven fast: only discovery, kindness, curiosity and calm.
+
+**Built in F4b** (`src/engine/economy`), behind the `economy` flag:
+
+- `wallet.apply({ rewardKey, amount, reason, ref, profileId })` appends one transaction, or refuses it: a reward key already used (`already`), a balance that would go below zero (`not_enough`), or an earning that subtracts, a purchase that adds, zero or a fraction (`bad`). It emits `GEMS_CHANGED`.
+- The ledger is `saved.gems`, never trimmed; the balance is always its sum. A tampered ledger fails its schema and is dropped as a whole.
+- Earning rules (`earnGems`): 5 gems for a new card, 2 for a card found again, 3 for a kindness mission (`KINDNESS_DONE`, reward key `kind:<encounter id>`). Gem reward keys are `gems:<the find's reward key>`. Nothing about driving earns gems, and a unit test checks that.
+- Garage: a ride can have a `price` in `rides.json` (the ATV 15, the jet ski 25, the plane 40). With the flag on, a priced ride is bought once (`buy:ride:<id>`), with a second tap to confirm. The ride the family has chosen is never taken away, and with the flag off every ride is free, as before.
+- One wallet for the family on this device (profile `family`); per-child wallets wait for D2. Accessories wait for the garage engine.
 
 ### F. Garage engine (`src/engine/garage`)
 

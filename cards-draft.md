@@ -1,6 +1,8 @@
 # Groo cards: draft for review
 
-30 cards: 15 Wildlife, 8 Fossils, 7 Landmarks. Nothing here is in the game yet.
+> **Now in the game as content:** `content/collectibles.json` (step F4a, behind the `collection` flag), with the AI reviewer's fixes of 2026-12-08. Edit the cards there; this draft is kept for the record.
+
+30 cards: 15 Wildlife, 8 Fossils, 7 Landmarks.
 For each card: rarity, where it appears, the fact Juniper tells, and the question used on a repeat find.
 Strike out or rewrite anything you don't like; I'll make the data file match.
 

@@ -18,6 +18,10 @@ export type { World, Fix, RawFix, LocationProvider, Place, Surroundings } from '
 export { miles } from './world';
 export { createSaved, VERSION as SAVED_VERSION } from './saved';
 export type { Saved, SavedName } from './saved';
+export { createCollection, cardsFrom, isNight, UNCOMMON_AFTER } from './collections';
+export type { Card, Collection, Where, Find, Category } from './collections';
+export { createWallet, earnGems, GEMS } from './economy';
+export type { Wallet, Tx, Reason } from './economy';
 
 /** The one store for everything kept on this device (GrooEngine.saved). Other scripts use it as soon as engine.js has loaded. */
 export const saved = createSaved();

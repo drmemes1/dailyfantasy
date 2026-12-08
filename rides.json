@@ -1,13 +1,13 @@
 {
-  "about": "The rides children can pick in the garage. A new ride is one entry here plus four pictures in assets/cars/: <id>-side.png, <id>-top.png, <id>-side-mask.png and <id>-top-mask.png (transparent PNG, facing right, about 560 px wide for the side and 360 px for the top; the masks are opaque where paint goes). Set status to \"soon\" to show a locked Coming soon tile until the pictures arrive. mapWidth is how wide the ride looks on the map, in pixels (84 if left out).",
+  "about": "The rides children can pick in the garage. A new ride is one entry here plus four pictures in assets/cars/: <id>-side.png, <id>-top.png, <id>-side-mask.png and <id>-top-mask.png (transparent PNG, facing right, about 560 px wide for the side and 360 px for the top; the masks are opaque where paint goes). Set status to \"soon\" to show a locked Coming soon tile until the pictures arrive. mapWidth is how wide the ride looks on the map, in pixels (84 if left out). A price (in Groo Gems) only counts when the economy flag is on: the ride is then bought once in the garage. Without a price, a ride is free.",
   "rides": [
     {"id": "sedan",  "name": "Swift",  "kind": "Sedan",     "status": "ready"},
     {"id": "hatch",  "name": "Pebble", "kind": "Hatchback", "status": "ready"},
     {"id": "suv",    "name": "Roamer", "kind": "SUV",       "status": "ready"},
     {"id": "pickup", "name": "Timber", "kind": "Pickup",    "status": "ready"},
     {"id": "van",    "name": "Wander", "kind": "Van",       "status": "ready"},
-    {"id": "atv",    "name": "Bumble", "kind": "ATV",       "status": "ready", "mapWidth": 62},
-    {"id": "jetski", "name": "Splash", "kind": "Jet ski",   "status": "ready", "mapWidth": 74},
-    {"id": "plane",  "name": "Breeze", "kind": "Plane",     "status": "ready", "mapWidth": 64}
+    {"id": "atv",    "name": "Bumble", "kind": "ATV",       "status": "ready", "mapWidth": 62, "price": 15},
+    {"id": "jetski", "name": "Splash", "kind": "Jet ski",   "status": "ready", "mapWidth": 74, "price": 25},
+    {"id": "plane",  "name": "Breeze", "kind": "Plane",     "status": "ready", "mapWidth": 64, "price": 40}
   ]
 }

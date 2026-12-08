@@ -47,6 +47,25 @@ export const SAVED = {
     empty: [] as { date: string; title: string; prompt: string; who: string[] }[],
   },
   used: { old: 'groo_used', json: true, schema: z.array(z.string()), empty: [] as string[] },
+  // The family's card book (F4a): when each card was first found and how many times, and the reward keys already counted.
+  // New in F3's version 1 with no old key, so it needs no migration.
+  collection: {
+    old: 'groo_collection', json: true,
+    schema: z.object({
+      owned: z.record(z.string(), z.object({ first: z.string(), finds: z.number() })),
+      keys: z.array(z.string()).check(z.maxLength(1000)),
+    }),
+    empty: { owned: {}, keys: [] } as { owned: Record<string, { first: string; finds: number }>; keys: string[] },
+  },
+  // The gem ledger (F4b): append-only, never trimmed, so the balance is always the sum of it.
+  gems: {
+    old: 'groo_gems', json: true,
+    schema: z.array(z.object({
+      id: z.string(), rewardKey: z.string(), profileId: z.string(), amount: z.number().check(z.int()),
+      reason: z.enum(['discovery', 'duplicate', 'mission', 'kindness', 'purchase']), ref: z.string(), at: z.number(),
+    })),
+    empty: [] as { id: string; rewardKey: string; profileId: string; amount: number; reason: 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }[],
+  },
 } as const;
 
 export type SavedName = keyof typeof SAVED;

@@ -9,7 +9,7 @@ const Cars = (() => {
   function load() {
     return loaded || (loaded = fetch('rides.json').then(r => r.json()).then(d => {
       const list = (d.rides || []).filter(r => /^[a-z0-9]+$/.test(r.id || '') && r.name);
-      if (list.length) SHAPES.splice(0, SHAPES.length, ...list.map(r => ({ id: r.id, name: r.name, kind: r.kind || '', status: r.status === 'soon' ? 'soon' : 'ready', mapWidth: +r.mapWidth || 84 })));
+      if (list.length) SHAPES.splice(0, SHAPES.length, ...list.map(r => ({ id: r.id, name: r.name, kind: r.kind || '', status: r.status === 'soon' ? 'soon' : 'ready', mapWidth: +r.mapWidth || 84, price: Math.max(0, parseInt(r.price, 10) || 0) })));
     }).catch(() => {}));
   }
   const ready = id => SHAPES.some(s => s.id === id && s.status === 'ready');

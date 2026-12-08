@@ -148,6 +148,18 @@ const Tiles = (() => {
     polys('landcover', p => p.class === 'farmland', P.farms);
     for (const f of ((L.waterway || {}).features || [])) if (f.type === 2) for (const r of f.geo()) { const w = toWorld(t, r); w.name = nameOf(f.props); P.waterways.push(w); }
     for (const f of ((L.place || {}).features || [])) if (f.type === 1 && ['city', 'town', 'village', 'hamlet', 'suburb'].includes(f.props.class)) for (const r of f.geo()) { const p = toWorld(t, r)[0]; p.push(nameOf(f.props), f.props.class); P.towns.push(p); }
+    // Landmarks for collectible cards: railway lines, road tunnels, castles and lookout points.
+    P.rails = []; P.tunnels = []; P.marks = [];
+    for (const f of (L.transportation || { features: [] }).features) {
+      if (f.type !== 2) continue;
+      if (f.props.class === 'rail' && f.props.brunnel !== 'tunnel') for (const r of f.geo()) P.rails.push(toWorld(t, r));
+      else if (f.props.brunnel === 'tunnel' && roadSet.has(f.props.class)) for (const r of f.geo()) P.tunnels.push(toWorld(t, r));
+    }
+    for (const f of (L.poi || { features: [] }).features) {
+      const c = f.props.class, sc = f.props.subclass;
+      const kind = (c === 'castle' || sc === 'castle') && sc !== 'ruins' ? 'castle' : sc === 'viewpoint' || c === 'viewpoint' ? 'viewpoint' : null;
+      if (kind && f.type === 1) for (const r of f.geo()) { const [x, y] = toWorld(t, r)[0]; P.marks.push({ kind, x, y }); }
+    }
     for (const o of P.parks) o.name = o.name || null;
     (((L.park || {}).features) || []).filter(f => f.type === 3).forEach((f, i) => { if (P.parks[i]) P.parks[i].name = nameOf(f.props); });
     // places with icons (places.json): one point each, with its real name when the map has one
@@ -270,6 +282,15 @@ const Tiles = (() => {
     if (town && td < 2000) return out('town', town);
     return out(null, null);
   }
+  // Landmarks close to a point, for collectible cards: some of 'railway', 'tunnel', 'castle', 'viewpoint'.
+  const LANDMARK_METRES = { railway: 150, tunnel: 40, castle: 800, viewpoint: 400 };
+  async function landmarks(lat, lon) {
+    const [gx, gy] = toG(lat, lon), m = metresPerG(lat), tiles = await tilesAround(lat, lon), out = new Set();
+    if (tiles.some(P => P.rails.some(l => nearLine(l, gx, gy, LANDMARK_METRES.railway / m)))) out.add('railway');
+    if (tiles.some(P => P.tunnels.some(l => nearLine(l, gx, gy, LANDMARK_METRES.tunnel / m)))) out.add('tunnel');
+    for (const P of tiles) for (const k of P.marks) if (Math.hypot(k.x - gx, k.y - gy) * m < LANDMARK_METRES[k.kind]) out.add(k.kind);
+    return [...out];
+  }
   const around = async (lat, lon) => (await describe(lat, lon)).kind;
   // Places with icons within `metres` of a point, nearest first: [{ lat, lon, type, name, metres }]
   async function poisNear(lat, lon, metres) {
@@ -328,5 +349,5 @@ const Tiles = (() => {
     return { lat: la, lon: lo2, place: best.place, metres: best.along, trail };   // trail is [lon, lat] pairs from the car to the spot
   }
 
-  return { init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, poisNear, setPlaces: p => { places = p; }, Z };
+  return { init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, landmarks, poisNear, setPlaces: p => { places = p; }, Z };
 })();
