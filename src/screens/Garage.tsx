@@ -1,0 +1,180 @@
+// "Pick your ride": shown only before the trip, while parked. Choose a shape and paint, or draw a car.
+// A drawing (or a photo) is kept only after a grown-up holds the yes button for two seconds, and stays in this browser.
+// What a ride costs and whether the family owns it come from garage.js (the economy engine's wallet); painting comes
+// from cars.js. This screen draws the choices and hands each one back.
+import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent } from 'react';
+
+export type GarageShape = { id: string; name: string; kind: string; soon: boolean; price: number; img: string; locked: boolean };
+export type Ride = { shape: string; paint: string };
+export type GarageProps = {
+  shapes: GarageShape[];
+  paints: { name: string; c: string }[];
+  ride: Ride;
+  hasDrawing: boolean;
+  /** The family's gems, or null when the economy is switched off. */
+  gems: number | null;
+  paint: (shape: string, view: 'side' | 'top', colour: string) => Promise<HTMLCanvasElement>;
+  onRide: (r: Ride) => void;
+  /** Buys a ride. False when there are not enough gems. */
+  onBuy: (id: string) => boolean;
+  /** Keeps an approved drawing. False if it could not be kept. */
+  onDrawing: (url: string) => boolean;
+  onStart: () => void;
+};
+
+const EARN = 'Cards and kindness earn gems.';
+const W = 560, H = 260;
+
+function copy(to: HTMLCanvasElement | null, from: HTMLCanvasElement) {
+  if (!to) return;
+  to.width = from.width; to.height = from.height; to.getContext('2d')!.drawImage(from, 0, 0);
+}
+
+/** The drawing cut to what was drawn, at most 360 pixels wide, so it is small enough to keep. */
+function trimmed(c: HTMLCanvasElement) {
+  const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+  let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+    const i = (y * c.width + x) * 4;
+    if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < x0) { x0 = 0; y0 = 0; x1 = c.width - 1; y1 = c.height - 1; }
+  x0 = Math.max(0, x0 - 8); y0 = Math.max(0, y0 - 8); x1 = Math.min(c.width - 1, x1 + 8); y1 = Math.min(c.height - 1, y1 + 8);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, k = Math.min(1, 360 / w), o = document.createElement('canvas');
+  o.width = Math.round(w * k); o.height = Math.round(h * k); o.getContext('2d')!.drawImage(c, x0, y0, w, h, 0, 0, o.width, o.height);
+  return o.toDataURL('image/png');
+}
+
+/** The drawing pad: draw with a finger in the chosen paint, or fit a photo from this device inside it. */
+function Pad({ colour, onDone }: { colour: string; onDone: (url: string) => void }) {
+  const ref = useRef<HTMLCanvasElement>(null), drew = useRef(false), stroke = useRef<[number, number] | null>(null);
+  const g = () => ref.current!.getContext('2d')!;
+  const clear = () => { const x = g(); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); drew.current = false; };
+  useEffect(clear, []);
+  const at = (e: PointerEvent): [number, number] => {
+    const c = ref.current!, r = c.getBoundingClientRect();
+    return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];
+  };
+  const down = (e: PointerEvent) => {
+    ref.current!.setPointerCapture(e.pointerId); const p = stroke.current = at(e), x = g();
+    x.fillStyle = colour; x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fill(); drew.current = true;
+  };
+  const move = (e: PointerEvent) => {
+    const s = stroke.current; if (!s) return;
+    const p = at(e), x = g();
+    x.strokeStyle = colour; x.lineWidth = 10; x.lineCap = x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(s[0], s[1]); x.lineTo(p[0], p[1]); x.stroke(); stroke.current = p;
+  };
+  const up = () => { stroke.current = null; };
+  const photo = (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => {
+      clear(); const k = Math.min(W / im.width, H / im.height), w = im.width * k, h = im.height * k;
+      g().drawImage(im, (W - w) / 2, (H - h) / 2, w, h); drew.current = true; URL.revokeObjectURL(url);
+    };
+    im.src = url;
+  };
+  return <div id="pad" style={{ display: 'flex' }}>
+    <canvas id="padCanvas" ref={ref} width={W} height={H} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
+    <div className="tools">
+      <button id="padClear" onClick={clear}>Start again</button>
+      <label>Use a photo<input type="file" id="padPhoto" accept="image/*" onChange={photo} /></label>
+      <button className="use" id="padDone" onClick={() => { if (drew.current) onDone(trimmed(ref.current!)); }}>Use my drawing</button>
+    </div>
+  </div>;
+}
+
+/** The grown-up check: hold the button for two seconds to say yes. */
+function Gate({ url, onYes, onNo }: { url: string; onYes: () => void; onNo: () => void }) {
+  const bar = useRef<HTMLElement>(null), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stop = () => {
+    if (timer.current) clearTimeout(timer.current); timer.current = null;
+    if (bar.current) { bar.current.style.transition = 'none'; bar.current.style.width = '0'; }
+  };
+  useEffect(() => stop, []);
+  const hold = (e: PointerEvent) => {
+    e.preventDefault(); stop();
+    requestAnimationFrame(() => { if (bar.current) { bar.current.style.transition = 'width 2s linear'; bar.current.style.width = '100%'; } });
+    timer.current = setTimeout(() => { stop(); onYes(); }, 2000);
+  };
+  return <div id="gate" style={{ display: 'flex' }}><div className="box">
+    <h2>Grown-up check</h2>
+    <img id="gateImg" alt="The drawing" src={url} />
+    <div className="note">Is this OK to show on the car screen? It stays on this device.</div>
+    <div className="row">
+      <button className="go" id="hold" onPointerDown={hold} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop} onContextMenu={e => e.preventDefault()}><i ref={bar} />Hold to say yes</button>
+      <button className="quiet" id="gateNo" onClick={() => { stop(); onNo(); }}>Not now</button>
+    </div>
+  </div></div>;
+}
+
+export function Garage(p: GarageProps) {
+  const [padOpen, setPad] = useState(false), [asked, setAsked] = useState<string | null>(null), [note, setNote] = useState(EARN);
+  const [pending, setPending] = useState<string | null>(null), [drawn, setDrawn] = useState(0), [padKey, setPadKey] = useState(0);
+  const side = useRef<HTMLCanvasElement>(null), top = useRef<HTMLCanvasElement>(null);
+  const { shape, paint } = p.ride, isDraw = padOpen || shape === 'draw', current = p.shapes.find(s => s.id === shape);
+
+  useEffect(() => {   // paint the car whenever the choice changes; a newer choice wins over a slower one
+    if (padOpen) return;
+    let live = true;
+    Promise.all([p.paint(shape, 'side', paint), p.paint(shape, 'top', paint)]).then(([s, t]) => { if (live) { copy(side.current, s); copy(top.current, t); } });
+    return () => { live = false; };
+  }, [shape, paint, padOpen, drawn]);
+
+  const choose = (s: GarageShape) => {
+    if (s.locked) {
+      if (asked !== s.id) { setAsked(s.id); setNote(`Tap ${s.name} again to buy it for ${s.price} gems.`); return; }
+      setAsked(null);
+      if (!p.onBuy(s.id)) { setNote('Not enough gems yet. ' + EARN); return; }
+      setNote(EARN);
+    }
+    setPad(false); p.onRide({ shape: s.id, paint });
+  };
+  const drawButton = () => {
+    if (p.hasDrawing && !(shape === 'draw' && !padOpen)) { setPad(false); p.onRide({ shape: 'draw', paint }); }
+    else { setPad(true); setPadKey(k => k + 1); }   // tap again to draw a new one
+  };
+  const hidden = { visibility: padOpen ? 'hidden' : 'visible' } as const;
+
+  return <>
+    <div className="gscreen">
+      <div className="ghead">
+        <div>
+          <h1>Pick your ride</h1>
+          <div className="sub">Match the car you are riding in, or use one you drew.</div>
+          {p.gems !== null && <div className="sub" id="gems"><b id="gemCount">{p.gems}</b> Groo Gems · <span id="gemNote">{note}</span></div>}
+        </div>
+        <button className="go" id="startTrip" onClick={p.onStart}>Start the trip</button>
+      </div>
+      <div className="hero">
+        <div className="sun"></div><div className="hill1"></div><div className="hill2"></div><div className="road"></div><div className="lane"></div>
+        <span className="chip" id="rideName">{isDraw ? 'My drawing' : current ? current.name + ' · ' + current.kind : ''}</span>
+        <div className="shadow" id="shadow" style={{ ...hidden, display: shape === 'draw' ? 'none' : 'block' }}></div>
+        <canvas id="sideCar" ref={side} className={shape === 'draw' ? 'drawn' : ''} style={hidden}></canvas>
+        <div className="maptile" id="maptile" style={hidden}><div className="strip"></div><canvas id="topCar" ref={top} className={shape === 'draw' ? 'drawn' : ''}></canvas><span>On the map</span></div>
+        {padOpen && <Pad key={padKey} colour={paint} onDone={setPending} />}
+      </div>
+      <div><span className="label">Shape</span><div className="shapes" id="shapes">
+        {p.shapes.map(s => s.soon
+          ? <button key={s.id} data-id={s.id} className="soon" disabled aria-label={s.name + ', coming soon'} aria-pressed={false}>
+              <img alt="" src={s.img} onError={e => { e.currentTarget.style.display = 'none'; }} /><span>{s.name}</span><small>Coming soon</small></button>
+          : <button key={s.id} data-id={s.id} className={s.locked ? 'locked' : ''} aria-pressed={!padOpen && s.id === shape} onClick={() => choose(s)}>
+              <img alt="" src={s.img} onError={e => { e.currentTarget.style.display = 'none'; }} /><span>{s.name}</span><small>{s.locked ? s.price + ' gems' : s.kind}</small></button>)}
+        <button data-id="draw" aria-pressed={padOpen || shape === 'draw'} onClick={drawButton}><svg className="ico"><use href="#i-pencil" /></svg>My drawing</button>
+      </div></div>
+      <div className="gfoot">
+        <div className="paints"><span className="label" style={{ marginRight: 8 }}>Paint</span>
+          <span id="paints" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            {p.paints.map(x => <button key={x.c} data-c={x.c} aria-label={x.name} aria-pressed={x.c === paint} onClick={() => p.onRide({ shape, paint: x.c })}><i style={{ background: x.c }}></i></button>)}
+          </span>
+          <b id="paintName" style={{ fontSize: 18, marginLeft: 8 }}>{(p.paints.find(x => x.c === paint) || { name: '' }).name}</b>
+        </div>
+        <span className="note">A grown-up says yes before a drawing goes on the big screen.</span>
+      </div>
+    </div>
+    {pending && <Gate url={pending}
+      onYes={() => { if (p.onDrawing(pending)) p.onRide({ shape: 'draw', paint }); setPending(null); setPad(false); setDrawn(n => n + 1); }}
+      onNo={() => setPending(null)} />}
+  </>;
+}

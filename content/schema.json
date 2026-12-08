@@ -1,33 +1,109 @@
 {
-  "about": "The words the content model allows. tools/build_content.py checks every item against these and fails the build on anything else. Add a topic or theme here first, then use it in the content files.",
+  "about": "Generated from src/content/schema.ts by `node tools/content_schema.mts write`: edit that file, not this one. The words the content model allows. tools/build_content.py checks every item against these and fails the build on anything else; the build then checks the bundle with the Zod schema too.",
   "types": {
-    "trivia":     "A question Juniper asks, with a short answer and a fun fact.",
-    "ask":        "An answer Juniper gives when a child taps a question in Ask Groo (parked only).",
-    "kindness":   "A kindness mission.",
-    "line":       "One of Juniper's own lines: greetings, cheers, I spy calls and similar.",
-    "treasure":   "A treasure name, said as 'You found the ...!'.",
-    "callsign":   "A callsign a rider can pick at roll call. Juniper says it instead of the child's name.",
+    "trivia": "A question Juniper asks, with a short answer and a fun fact.",
+    "ask": "An answer Juniper gives when a child taps a question in Ask Groo (parked only).",
+    "kindness": "A kindness mission.",
+    "line": "One of Juniper's own lines: greetings, cheers, I spy calls and similar.",
+    "treasure": "A treasure name, said as 'You found the ...!'.",
+    "callsign": "A callsign a rider can pick at roll call. Juniper says it instead of the child's name.",
     "place_fact": "The fact and spotted line for a kind of place shown as a map icon.",
-    "riddle":     "A riddle with an answer (planned).",
-    "sound":      "A mystery sound with an answer (planned).",
-    "mystery":    "A mysterious object or ongoing mystery clue (planned).",
-    "discovery":  "An unexpected discovery that needs no answer (planned).",
-    "game":       "A family game: how turns work, an intro, prompts with age bands, and an optional reward.",
-    "collectible":"A collectible card: content/collectibles.json, used by the collection engine."
+    "riddle": "A riddle with an answer (planned).",
+    "sound": "A mystery sound with an answer (planned).",
+    "mystery": "A mysterious object or ongoing mystery clue (planned).",
+    "discovery": "An unexpected discovery that needs no answer (planned).",
+    "game": "A family game: how turns work, an intro, prompts with age bands, and an optional reward.",
+    "collectible": "A collectible card: content/collectibles.json, used by the collection engine."
   },
-  "ages": ["4-6", "7-10", "grown-up", "all"],
-  "topics": ["animals", "space", "nature", "science", "geography", "people", "vehicles", "numbers", "words", "everyday", "history", "engineering", "ocean", "dinosaurs", "weather", "kindness", "places", "fun"],
+  "ages": [
+    "4-6",
+    "7-10",
+    "grown-up",
+    "all"
+  ],
+  "topics": [
+    "animals",
+    "space",
+    "nature",
+    "science",
+    "geography",
+    "people",
+    "vehicles",
+    "numbers",
+    "words",
+    "everyday",
+    "history",
+    "engineering",
+    "ocean",
+    "dinosaurs",
+    "weather",
+    "kindness",
+    "places",
+    "fun"
+  ],
   "themes": {
-    "jurassic":  "Jurassic Expedition: dinosaurs and fossils",
-    "space":     "Space Explorer: planets and galaxies",
-    "deepblue":  "Deep Blue: ocean life",
-    "wild":      "Wild Kingdom: animals and nature",
-    "history":   "Lost Civilizations: history and artifacts",
+    "jurassic": "Jurassic Expedition: dinosaurs and fossils",
+    "space": "Space Explorer: planets and galaxies",
+    "deepblue": "Deep Blue: ocean life",
+    "wild": "Wild Kingdom: animals and nature",
+    "history": "Lost Civilizations: history and artifacts",
     "engineers": "Little Engineers: how things work"
   },
-  "placeKinds": ["bridge", "river", "lake", "forest", "park", "town", "farm", "coast", "mountain"],
-  "landmarkKinds": ["railway", "viewpoint", "tunnel", "castle"],
-  "rarities": ["common", "uncommon", "rare", "legendary"],
-  "statuses": ["draft", "review", "published", "retired"],
-  "limits": {"text": 300, "question": 160, "answer": 40}
+  "placeKinds": [
+    "bridge",
+    "river",
+    "lake",
+    "forest",
+    "park",
+    "town",
+    "farm",
+    "coast",
+    "mountain"
+  ],
+  "landmarkKinds": [
+    "railway",
+    "viewpoint",
+    "tunnel",
+    "castle"
+  ],
+  "rarities": [
+    "common",
+    "uncommon",
+    "rare",
+    "legendary"
+  ],
+  "statuses": [
+    "draft",
+    "review",
+    "published",
+    "retired"
+  ],
+  "origins": [
+    "team",
+    "ai",
+    "community"
+  ],
+  "gameKinds": [
+    "ask_each",
+    "share_moment",
+    "story_chain",
+    "would_you_rather",
+    "memory_chain"
+  ],
+  "categories": [
+    "wildlife",
+    "fossil",
+    "landmark"
+  ],
+  "unlocks": [
+    "night",
+    "allCommon",
+    "found"
+  ],
+  "limits": {
+    "text": 300,
+    "question": 160,
+    "answer": 40
+  },
+  "contactPattern": "https?://|www\\.|\\S+@\\S+\\.\\w|\\b\\d{3}[ .-]?\\d{3}[ .-]?\\d{4}\\b|@\\w{3,}"
 }

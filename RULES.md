@@ -8,18 +8,22 @@ These are stricter than some sections below and win wherever they differ (notabl
 
 * Nobody touches the screen while the car is moving. Setup and all browsing happen while parked.
 * Praise only. Nothing rewards speed. Slow, calm visuals.
-* Children never have accounts and never send personal data anywhere. Children's first names and profiles stay in the device's browser.
+* Children never have accounts of their own. Only a parent signs in; children are player profiles under the parent's family account, with random (pseudonymous) ids. A child's email, full name or date of birth is never asked for. Nicknames and age bands stay on the device.
+* A child's progress (collections, gems, rides, avatars, missions, achievements) syncs to the cloud only after verifiable parental consent, and only once the privacy review is done. Until then children's cloud sync stays switched off; development uses synthetic profiles and adult testers. Guest mode, with nothing sent anywhere, always stays available. (Decision D2, December 2026.)
+* Parents can export everything and delete the account and all its data. No precise location history is kept.
+* The microphone listens only in short windows the game opens, with a clear indicator on screen. Cabin conversation is never streamed or uploaded continuously. Only the short clip needed for one gameplay moment may go to an approved speech service, which must keep as little as possible, never train on it and never build voiceprints. Sending children's voices to a speech service stays switched off until the privacy review and parental consent are in place; development uses adult testers and synthetic audio. (Decision D4, December 2026.)
+* Juniper's AI conversation stays inside the game: gameplay and age-appropriate learning only, never an open chatbot. Its answers are checked before a child hears them, and a child's nickname never goes to an AI or voice service.
 * Nothing written by the public reaches a child without review.
 * No contact of any kind between contributors and children.
 * Real place names are shown. Keep the map attribution visible.
 
 What this changes below:
 
-* Section 9: accounts are for adults only (parents, contributors, reviewers, admins). Family member profiles live on the device, not in a parent account. Cross-device progress for children needs a design that sends no child data to a server (for example a family export file) before it is built.
+* Section 9: accounts are for adults only (parents, contributors, reviewers, admins). Children are profiles inside a parent's family account, synced only as above.
 * Section 11: Juniper cannot say a child's typed name with server text-to-speech, because that would send the name off the device. Names are spoken from recordings bundled with the game, or replaced by the avatar's callsign.
 * Section 15: community features connect adults to the review team only, never to children.
 
-Open point: VISION.md section 10 lists "cloud-synced progress" for family profiles. That conflicts with the rule above and waits for a design that keeps children's data on the device.
+VISION.md section 10's "cloud-synced progress" is allowed under decision D2, with the safeguards above.
 
 ## 1. Product vision
 

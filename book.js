@@ -57,20 +57,16 @@ const Book = (() => {
     },
   });
 
-  // ---------------------------------------------------------------- the card book: owned cards in colour, the rest grey with a hint
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  function render(box) {
-    const c = collection(), owned = c.owned(), prog = c.progress();
-    box.innerHTML = Object.keys(NAMES).filter(k => prog[k]).map(k => `<section><h3>${NAMES[k]} <small>${prog[k].owned} of ${prog[k].total}</small></h3><div class="cards">` +
-      c.cards().filter(x => x.category === k).map(x => owned[x.id]
-        ? `<div class="cardx got"><span class="ic">${esc(x.icon)}</span><b>${esc(x.name)}</b><small>${owned[x.id].finds > 1 ? 'Found ' + owned[x.id].finds + ' times' : 'Found ' + esc(owned[x.id].first)}</small></div>`
-        : `<div class="cardx"><span class="ic">?</span><b>${x.rarity === 'common' ? 'Not found yet' : esc(x.rarity[0].toUpperCase() + x.rarity.slice(1))}</b><small>${esc(x.hint)}</small></div>`).join('') +
-      '</div></section>').join('');
+  // ---------------------------------------------------------------- the card book (src/screens/CardBook.tsx, loaded only when parked)
+  async function render(box) {
+    const c = collection(), ui = await GrooEngine.loadScreens();
+    ui.book(box, { names: NAMES, cards: c.cards(), owned: c.owned(), progress: c.progress() });
   }
   function open() {
     if (!on() || !parked() || S.round()) return;   // the same rule as Ask Groo, which it opens from
     if (S.panel() === 'ask') closeAsk();
-    S.openPanel('book'); render($('#bookcards')); $('#game').classList.add('bookopen'); say('Your card book');
+    S.openPanel('book'); $('#game').classList.add('bookopen'); say('Your card book');
+    render($('#bookcards')).catch(() => {});
   }
   function close() { if (S.panel() === 'book') S.closePanel(); $('#game').classList.remove('bookopen'); if (!S.round()) say('Watching for treasure'); }
 
@@ -80,7 +76,7 @@ const Book = (() => {
     $('#bookbtn').style.display = '';
     $('#bookbtn').onclick = open; $('#bookclose').onclick = close;
     // On the start screen (parked by definition), once something has been found.
-    if (Object.keys(collection().owned()).length) { $('#setupbook').style.display = ''; render($('#setupcards')); }
+    if (Object.keys(collection().owned()).length) { $('#setupbook').style.display = ''; render($('#setupcards')).catch(() => {}); }
   }
   init();
   return { open, close, collection };

@@ -9,7 +9,7 @@ Everything Juniper can say or show is one kind of thing: a **content item**. Tri
 | `id` | Short unique name, like `t-4abfd108`. Never change it once published: it names the recording. |
 | `type` | `trivia`, `ask`, `kindness`, `line`, `treasure`, `place_fact`, `callsign`, `game`; planned: `riddle`, `sound`, `mystery`, `discovery`, `collectible` |
 | `ages` | Age bands it suits: `4-6`, `7-10`, `grown-up`, or `all` |
-| `topic` | One of the topics in `content/schema.json` |
+| `topic` | One of the topics in `src/content/schema.ts` |
 | `theme` | Expedition: `jurassic`, `space`, `deepblue`, `wild`, `history`, `engineers` |
 | `place` | `{ "kind": "bridge" }` for a kind of place, or later an exact place `{ "lat", "lon", "radius", "name" }` |
 | `text` | What is shown or asked |
@@ -41,6 +41,8 @@ The authoring files stay easy to edit. `tools/build_content.py` compiles them in
 | `content/names.txt` | not in the bundle: the names pack (`public/names/pack.json`) |
 | `world.json` (places) | `line` (what Juniper says at a treasure spot) |
 | `places.json` | `place_fact` |
+
+**One schema.** What an item may hold is defined once, with Zod, in `src/content/schema.ts`: the word lists (types, ages, topics, themes, places, rarities…), the limits, and the rules for each type and for review. `content/schema.json` is generated from it (`node tools/content_schema.mts write`) for the Python build and the studio, and a unit test fails if it is out of date. The build checks the compiled bundle with the Zod schema as well (`node tools/content_schema.mts check`), and the game checks every bundle it loads, dropping any item that fails. To add a topic, theme or kind of place, add it to `src/content/schema.ts` and regenerate.
 
 The build fails, saying which file and entry, if anything is wrong: a missing id or answer, an unknown age band, topic, theme or place, an answer too long to show, a duplicate id or recording, or a link, email address, phone number or handle anywhere in the text (content never carries contact details).
 

@@ -13,6 +13,9 @@
     "accounts": false,
     "cloudSync": false,
     "childCloudSync": false,
-    "devicePairing": false
+    "devicePairing": false,
+    "voice": false,
+    "voiceCloud": false,
+    "childVoiceCloud": false
   }
 }

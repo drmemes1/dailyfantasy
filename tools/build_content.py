@@ -23,7 +23,7 @@ STAGE = '.stage'   # files copied into the site as they are; Vite builds the pag
 SCHEMA = json.load(open(P('content', 'schema.json'), encoding='utf-8'))
 BASELINE = '2026-12-07'          # created/updated date for entries that do not give one
 AGES_WORDS = {'little': ['4-6'], 'big': ['7-10'], 'grown-up': ['grown-up'], 'grownup': ['grown-up'], 'all': ['all'], 'everyone': ['all']}
-CONTACT = re.compile(r'https?://|www\.|\S+@\S+\.\w|\b\d{3}[ .-]?\d{3}[ .-]?\d{4}\b|@\w{3,}', re.I)   # links, emails, phone numbers, handles
+CONTACT = re.compile(SCHEMA['contactPattern'], re.I)   # links, emails, phone numbers, handles (from src/content/schema.ts)
 
 
 class Bad(Exception):
@@ -160,8 +160,8 @@ def read_callsigns(path, where):
         yield f'{where} line {n}', item(id=cid, type='callsign', text=name, voice={'say': cid}), {cid: name + '!'}
 
 
-ORIGINS = ('team', 'ai', 'community')
-GAME_KINDS = ('ask_each', 'share_moment', 'story_chain', 'would_you_rather', 'memory_chain')
+ORIGINS = tuple(SCHEMA['origins'])
+GAME_KINDS = tuple(SCHEMA['gameKinds'])
 
 
 def read_games(path, where):
@@ -185,8 +185,8 @@ def read_games(path, where):
                       voice={'intro': f'{gid}_intro'}, data=data, **common({k: str(v) for k, v in game.items() if k in ('status', 'credit', 'created', 'updated')})), voices
 
 
-CATEGORIES = ('wildlife', 'fossil', 'landmark')
-UNLOCKS = ('night', 'allCommon', 'found')
+CATEGORIES = tuple(SCHEMA['categories'])
+UNLOCKS = tuple(SCHEMA['unlocks'])
 
 
 def read_collectibles(path, where):

@@ -37,6 +37,7 @@ module.exports = [
     c.ok(await p.isVisible('#bookbtn'), 'Ask Groo has a card book button');
     await p.click('#bookbtn');
     c.ok(await p.isVisible('#book') && !(await p.isVisible('#ask')), 'the book opens in place of Ask Groo');
+    await p.waitForSelector('#bookcards .cardx', { timeout: 10000 });   // drawn by the parked screens, fetched on first use
     const shown = await p.evaluate(() => ({ got: [...document.querySelectorAll('#bookcards .cardx.got b')].map(x => x.textContent), grey: document.querySelectorAll('#bookcards .cardx:not(.got)').length, cow: document.querySelector('#bookcards .cardx.got small').textContent }));
     c.ok(shown.got.join() === 'Cow' && shown.grey === 28, `owned cards in colour, the rest grey (${shown.got}, ${shown.grey} grey)`);
     c.ok(shown.cow === 'Found 2 times', 'a reward key counted once: found 2 times, not 3');

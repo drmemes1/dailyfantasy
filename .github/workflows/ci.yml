@@ -42,8 +42,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
-            _voice
-            _audio_cache
+            .cache/voice
+            .cache/audio
           key: voice-${{ hashFiles('content/**', 'world.json', 'places.json') }}
           restore-keys: voice-
       - run: bash build.sh

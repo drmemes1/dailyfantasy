@@ -15,7 +15,15 @@ const Content = (() => {
     // Later: { name: 'published', fetch: () => fetch(PUBLISHED_URL + '/latest.json').then(...) }, switched on by the remoteContent flag.
   ];
 
-  const valid = b => !!b && b.schema === 1 && Array.isArray(b.items) && typeof b.version === 'string';
+  // Every bundle is checked with the content schema (src/content/schema.ts); an item that fails is dropped, never shown.
+  function valid(b) {
+    if (!(b && b.schema === 1 && Array.isArray(b.items) && typeof b.version === 'string')) return false;
+    const r = GrooEngine.checkBundle(b);
+    if (r.dropped.length) console.warn('Groo dropped content that failed the schema:', r.dropped);
+    if (!r.ok) return false;
+    b.items = r.items;
+    return true;
+  }
   const newer = (a, b) => !b || (a && String(a.built || a.version) > String(b.built || b.version));
 
   async function fromCache() {

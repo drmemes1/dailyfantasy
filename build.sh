@@ -8,8 +8,10 @@ $PY -m pip install -q --target _py piper-tts lameenc
 $PY -m unittest discover -s tests -q
 npx --no-install vitest run
 PYTHONPATH=_py $PY build.py
+node tools/content_schema.mts check .stage/content/bundle.json   # the same Zod schema the game uses
 npx --no-install vite build --config vite.engine.config.mjs
 npx --no-install vite build --config vite.cloud.config.mjs
+npx --no-install vite build --config vite.screens.config.mjs   # the parked screens (React), loaded only when one is needed
 npx --no-install vite build
 ls public public/audio | head -20
 du -sh public

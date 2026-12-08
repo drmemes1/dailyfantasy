@@ -1,5 +1,4 @@
 _py/
-_voice/
 _gp.py
 public/
 data.json
@@ -7,7 +6,7 @@ __pycache__/
 .vercel
 .DS_Store
 narration.json
-_audio_cache/
+.cache/
 node_modules/
 .stage/
 .env
