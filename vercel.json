@@ -3,6 +3,11 @@
   "installCommand": "npm ci",
   "outputDirectory": "public",
   "framework": null,
+  "git": {
+    "deploymentEnabled": {
+      "claude/**": false
+    }
+  },
   "rewrites": [
     {
       "source": "/diagnostics",

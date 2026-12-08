@@ -87,6 +87,10 @@ Parked first, then on a short drive with a passenger operating the screen. Nobod
 
 Results are recorded with the date, car model and software version in `docs/TESLA_COMPATIBILITY.md`.
 
+## Deployments
+
+Vercel deploys `main` only. Working branches (`claude/...`) are not deployed (`git.deploymentEnabled` in `vercel.json`), so the free plan's daily deployment limit isn't spent on every push; GitHub Actions still runs every test on every push. Owner's decision, December 2026: stay on the free plan while testing; Pro once Groo is tested with other families, needs preview links per branch, or becomes commercial (the free plan is for non-commercial use).
+
 ## Rollback
 
 - Every step is one merge to main, so reverting it is one revert commit; Vercel's previous deployment can be promoted at once.
