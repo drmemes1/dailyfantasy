@@ -1,7 +1,7 @@
 // The dashboard pages other than the catalog editors. Each page asks the database for what it shows; numbers are
 // real counts or nothing at all, never placeholders that look like data.
 import { can } from './api';
-import type { ConfigEntry } from './api';
+import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
 import type { Ctx } from './catalog';
 import { attempt, card, empty, h, modal, pill, stat, succeeded, table, toast, when } from './ui';
@@ -41,6 +41,11 @@ async function economy(ctx: Ctx) {
   const rewards = await catalogPage(ctx, 'reward_definitions', 'Gems are earned by playing together and spent on rides. They are never sold for money, and nothing rewards speed.');
   const cfg = (await attempt(() => ctx.api.config()) ?? []).filter(c => c.key.startsWith('economy.'));
   const out = h('div', {}, card('Limits', cfg.length ? configTable(ctx, cfg) : empty('You can\'t see the economy settings.')), card('Rewards', rewards));
+  if (can(ctx.perms, 'content.read')) {
+    const [rw, vs] = await Promise.all([attempt(() => ctx.api.list('reward_definitions', { status: 'published' })), attempt(() => ctx.api.list('vehicles', { status: 'published' }))]);
+    const cap = Number(cfg.find(c => c.key === 'economy.daily_earn_cap')?.value ?? 300);
+    out.insertBefore(simulator(ctx, rw ?? [], vs ?? [], cap), out.firstChild);
+  }
   if (can(ctx.perms, 'economy.read')) {
     const result = h('div', {});
     out.append(card('Check wallets',
@@ -157,22 +162,7 @@ async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
         ], flags));
       break;
     }
-    case 'publishing': {
-      const pubs = await attempt(() => ctx.api.publications()) ?? [];
-      const note = h('input', { placeholder: 'What changed', 'aria-label': 'What changed' });
-      body = h('div', {},
-        h('p', { class: 'intro' }, 'Publishing writes one new version of everything marked published, in the format the game already reads. Earlier versions stay, so going back is publishing again.'),
-        can(ctx.perms, 'content.publish') ? h('div', { class: 'toolbar' }, note, h('button', { class: 'primary', onclick: async () => {
-          const r = await attempt(() => ctx.api.publish(note.value));
-          if (r) { toast(`Published ${r.version}${r.warnings.length ? ` with ${r.warnings.length} warnings` : ''}`); location.hash = '#/settings/publishing'; void render(); }
-        } }, 'Publish now')) : null,
-        pubs.length ? table([
-          { label: 'Version', cell: p => h('code', {}, p.version) }, { label: 'When', cell: p => when(p.published_at) },
-          { label: 'Contents', cell: p => Object.entries(p.item_counts).map(([k, v]) => `${v} ${k}`).join(', ') },
-          { label: 'Warnings', cell: p => String(p.warnings.length) }, { label: 'Note', cell: p => p.note },
-        ], pubs) : empty('Nothing published yet.'));
-      break;
-    }
+    case 'publishing': body = await publishing(ctx); break;
     case 'staff': {
       const [staff, roles] = await Promise.all([ctx.api.staff(), ctx.api.roles()]);
       const manage = can(ctx.perms, 'admin.roles.manage');
@@ -207,11 +197,128 @@ async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
   return h('div', {}, nav, body);
 }
 
+// What this deployment of the game carries: the build records it in content/bundle.json (tools/published.py).
+async function deployed(): Promise<{ source: string; version?: string; fallback?: string; questions?: number; bundle?: string } | null> {
+  try {
+    const r = await fetch('/content/bundle.json', { cache: 'no-store' });
+    if (!r.ok) return null;
+    const b = await r.json();
+    return { ...(b.publication ?? { source: 'files' }), bundle: b.version };
+  } catch { return null; }
+}
+
+// Every change, the first few in view and the rest a click away (the database sends at most 500).
+function changeList(entries: Preview['changes']['entries']) {
+  const li = (e: Preview['changes']['entries'][number]) => h('li', {}, pill(e.change), ` ${e.section} `, h('code', {}, e.id));
+  const shown = h('ul', { class: 'plain changes' }, ...entries.slice(0, 12).map(li));
+  return entries.length <= 12 ? shown
+    : h('div', {}, shown, h('details', {}, h('summary', {}, `Show all ${entries.length}`), h('ul', { class: 'plain changes' }, ...entries.slice(12).map(li))));
+}
+
+async function publishing(ctx: Ctx) {
+  const publish = can(ctx.perms, 'content.publish');
+  const [pubs, preview, here] = await Promise.all([attempt(() => ctx.api.publications()), attempt(() => ctx.api.preview()), deployed()]);
+  const live = pubs?.[0];
+  const carries = !here ? empty('Could not read what this deployment carries.')
+    : here.source === 'database'
+      ? h('p', {}, 'Published version ', h('code', {}, here.version ?? '?'), `: ${here.questions ?? 0} questions from the database.`)
+      : h('p', {}, 'The questions in the content files (bundle ', h('code', {}, here.bundle ?? '?'), ').',
+          here.fallback ? h('span', { class: 'muted' }, ` The build tried the database but ${here.fallback}.`) : '');
+  const behind = live && here && (here.source !== 'database' || here.version !== live.version);
+  const out = h('div', {},
+    h('p', { class: 'intro' }, 'Publishing writes one new version of everything marked published. The game picks it up at its next build: the build checks every question again and Juniper records it, so the car never reads the database. Earlier versions stay, so going back is publishing one of them again.'),
+    h('div', { class: 'grid2' },
+      card('This deployment carries', carries,
+        behind ? h('p', { class: 'warn' }, 'Version ', h('code', {}, live!.version), ' is live in the database but not in this deployment yet. Deploy again to put it in the car.') : null),
+      card('Live in the database', live
+        ? h('p', {}, h('code', {}, live.version), ` published ${when(live.published_at)}: `, Object.entries(live.item_counts).map(([k, v]) => `${v} ${k}`).join(', '), '.')
+        : empty('Nothing published yet. The game uses the content files.'))));
+
+  if (preview) {
+    const c = preview.changes;
+    const nothing = c.added + c.removed + c.changed === 0;
+    const note = h('input', { placeholder: 'What changed', 'aria-label': 'What changed' });
+    out.append(card('Ready to publish',
+      h('p', {}, nothing ? 'Nothing has changed since the live version.' : `${c.added} added, ${c.changed} changed, ${c.removed} removed since ${preview.live_version ?? 'nothing was published'}.`,
+        ' Would publish ', Object.entries(preview.counts).map(([k, v]) => `${v} ${k}`).join(', '), '.'),
+      preview.live_version && c.entries.length ? changeList(c.entries) : null,
+      preview.warnings.length ? h('div', { class: 'warnings' }, h('h3', {}, `${preview.warnings.length} to fix (they don't stop publishing)`),
+        h('ul', { class: 'plain' }, ...preview.warnings.slice(0, 40).map(w => h('li', {}, `${w.entity} `, h('code', {}, w.id), `: ${w.problem}`)))) : null,
+      publish ? h('div', { class: 'toolbar' }, note, h('button', { class: 'primary', disabled: nothing && !!live, onclick: async () => {
+        const r = await attempt(() => ctx.api.publish(note.value));
+        if (r) { toast(`Published ${r.version}${r.warnings.length ? ` with ${r.warnings.length} warnings` : ''}`); void render(); }
+      } }, 'Publish now')) : h('p', { class: 'muted' }, 'You can see what would change; publishing needs the content.publish permission.')));
+  }
+
+  out.append(card('History', pubs?.length ? table([
+    { label: 'Version', cell: p => h('code', {}, p.version) }, { label: 'When', cell: p => when(p.published_at) },
+    { label: 'Contents', cell: p => Object.entries(p.item_counts).map(([k, v]) => `${v} ${k}`).join(', ') },
+    { label: 'Warnings', cell: p => String(p.warnings.length) }, { label: 'Note', cell: p => p.note },
+    { label: '', cell: p => publish && p !== live ? h('button', { class: 'quiet small', onclick: () => modal(`Go back to ${p.version}?`,
+        h('p', {}, 'This publishes that version\'s content again, as a new version. Nothing is deleted. The dashboard keeps your later edits, so the next publish brings them back unless you change them first.'),
+        [{ label: 'Cancel' }, { label: 'Go back', primary: true, run: async () => {
+          if (!await attempt(() => ctx.api.republish(p.version, ''), `Back to ${p.version}`)) return false;
+          void render();
+        } }]) }, 'Go back to this') : p === live ? pill('live') : '' },
+  ], pubs) : empty('Nothing published yet.')));
+  return out;
+}
+
+const AGE_BANDS = ['4-6', '7-10', 'grown-up'];
+
+// Which places and ages have questions. Places come from world.json (what the map can recognise). At a place the
+// game prefers that place's questions; elsewhere every question can come up (index.html, the question pool).
+async function world(ctx: Ctx) {
+  const [w, qs] = await Promise.all([fetch('/world.json').then(r => r.ok ? r.json() : null).catch(() => null), ctx.api.list('questions', { limit: 5000 })]);
+  const mapKinds: Record<string, { name: string }> = w?.places ?? {};
+  const kinds = [...new Set([...Object.keys(mapKinds), ...qs.flatMap(q => q.place_kinds ?? [])])].sort((a, b) => (a in mapKinds ? 0 : 1) - (b in mapKinds ? 0 : 1) || a.localeCompare(b));
+  const fits = (q: any, band: string) => (q.ages ?? ['all']).includes(band) || (q.ages ?? ['all']).includes('all');
+  const cell = (kind: string | null, band: string) => {
+    const here = qs.filter(q => (kind ? (q.place_kinds ?? []).includes(kind) : !(q.place_kinds ?? []).length) && fits(q, band));
+    const live = here.filter(q => q.status === 'published').length, coming = here.filter(q => ['draft', 'review', 'approved'].includes(q.status)).length;
+    return h('span', { class: live === 0 ? 'gap' : live < 3 ? 'thin' : 'ok' }, String(live), coming ? h('span', { class: 'muted' }, ` +${coming}`) : null);
+  };
+  const rows = [...kinds.map(k => ({ kind: k as string | null })), { kind: null }];
+  const undetectable = kinds.filter(k => !(k in mapKinds));
+  return h('div', {},
+    h('p', { class: 'intro' }, 'Where Groo has something to ask. Each number is published questions for that place and age band (questions for everyone count in every band); +n are on their way. Places describe the road, never players: Groo keeps no location history.'),
+    card('Questions by place and age', table([
+      { label: 'Place', cell: r => r.kind ? h('div', {}, h('code', {}, r.kind), h('div', { class: 'muted' }, mapKinds[r.kind]?.name ?? 'the map can\'t find this yet')) : h('div', {}, 'Anywhere', h('div', { class: 'muted' }, 'questions with no place')) },
+      ...AGE_BANDS.map(b => ({ label: b === 'grown-up' ? 'Grown-ups' : `Ages ${b}`, cell: (r: { kind: string | null }) => cell(r.kind, b) })),
+    ], rows),
+      h('p', { class: 'muted' }, 'Red: nothing to ask there. Amber: fewer than three, so families will hear repeats.')),
+    undetectable.length ? card('Places the map can\'t recognise', h('p', {}, `The map has no way to detect ${undetectable.join(', ')} yet. Questions for those places still play anywhere, but never as the question for that place.`)) : h('span'));
+}
+
+// Arithmetic, not data: how many weeks of play each ride costs for a family that plays this much.
+function simulator(ctx: Ctx, rewards: any[], vehicles: any[], cap: number) {
+  const perFind = rewards.find(r => r.id === 'first_discovery')?.amount ?? 10;
+  const num = (label: string, value: number) => { const el = h('input', { type: 'number', min: '0', value: String(value), 'aria-label': label }); return [h('label', {}, label, el), el] as const; };
+  const [l1, drives] = num('Drives a week', 3), [l2, finds] = num('Discoveries a drive', 3), [l3, gems] = num('Gems a discovery', perFind), [l4, capEl] = num('Daily cap', cap);
+  const result = h('div', {});
+  const priced = vehicles.filter(v => (v.price_gems ?? 0) > 0).sort((a, b) => a.price_gems - b.price_gems);
+  const update = () => {
+    const d = Math.max(0, Number(drives.value)), perDrive = Math.max(0, Number(finds.value)) * Math.max(0, Number(gems.value)), c = Math.max(0, Number(capEl.value));
+    const week = d <= 7 ? d * Math.min(perDrive, c) : 7 * Math.min((d / 7) * perDrive, c);
+    const weeks = (price: number) => week > 0 ? price / week : Infinity;
+    result.replaceChildren(h('p', {}, h('strong', {}, `${Math.round(week)} gems a week.`), week < d * perDrive ? h('span', { class: 'muted' }, ' The daily cap is holding this family back.') : ''),
+      priced.length ? table([
+        { label: 'Ride', cell: v => v.name }, { label: 'Price', cell: v => `${v.price_gems} gems` },
+        { label: 'Time to earn', cell: v => { const w = weeks(v.price_gems); return h('span', { class: w > 12 ? 'gap' : w > 4 ? 'thin' : 'ok' }, w === Infinity ? 'never' : w < 1 ? 'under a week' : `${w.toFixed(1)} weeks`); } },
+      ], priced) : empty('No ride has a price yet: every ride is free.'));
+  };
+  for (const el of [drives, finds, gems, capEl]) el.addEventListener('input', update);
+  update();
+  return card('How long rides take to earn',
+    h('p', { class: 'muted' }, 'A sum, not a measurement: try a family that drives less to see what they would feel. Nothing here changes the game.'),
+    h('div', { class: 'toolbar sim' }, l1, l2, l3, l4), result);
+}
+
 const later = (text: string) => async () => h('div', {}, card('Coming later', h('p', {}, text)));
 
 export const PAGES: Page[] = [
   { id: 'overview', label: 'Overview', icon: '◎', allowed: p => can(p, 'analytics.read'), render: overview },
-  { id: 'world', label: 'World', icon: '◍', allowed: p => can(p, 'content.read'), render: later('Regions and environment rules (forests, water, cities, airports) arrive in Phase 4. They describe places, never players: Groo stores no location history.') },
+  { id: 'world', label: 'World', icon: '◍', allowed: p => can(p, 'content.read'), render: world },
   { id: 'collections', label: 'Collections', icon: '◆', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'collectibles', 'Things families discover on the road. Finding one again gives a few gems; nothing depends on speed or distance.') },
   { id: 'garage', label: 'Garage', icon: '▣', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'vehicles', 'The rides children pick. Pictures live in assets/cars/ until the asset library arrives.') },
   { id: 'questions', label: 'Questions', icon: '?', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'questions', 'What Groo asks on the road. Drafts go to review; publishing makes them part of the next content version.') },

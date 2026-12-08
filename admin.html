@@ -90,6 +90,16 @@
     .pill.s-review, .pill.s-pending { color: var(--warn); border-color: rgba(242, 201, 78, .4); }
     .pill.s-approved { color: var(--info); border-color: rgba(127, 200, 242, .4); }
     .pill.s-archived, .pill.s-cancelled { opacity: .7; }
+    .pill.s-added, .pill.s-live { color: var(--accent); border-color: rgba(198, 242, 78, .4); background: var(--accent-dim); }
+    .pill.s-changed { color: var(--info); border-color: rgba(127, 200, 242, .4); }
+    .pill.s-removed { color: var(--bad); border-color: rgba(255, 143, 122, .4); }
+    .gap { color: var(--bad); font-weight: 700; } .thin { color: var(--warn); font-weight: 600; } .ok { color: var(--text); font-weight: 600; }
+    p.warn { color: var(--warn); }
+    .warnings h3 { color: var(--warn); }
+    ul.changes { columns: 2; column-gap: 24px; } ul.changes li { break-inside: avoid; margin: 2px 0; }
+    details summary { cursor: pointer; color: var(--accent); margin: 6px 0; }
+    .toolbar.sim label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+    .toolbar.sim input { width: 120px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--accent-dim); color: var(--accent); }
     .chip-x { background: none; border: 0; color: inherit; min-height: 0; padding: 0 6px; font-size: 15px; }

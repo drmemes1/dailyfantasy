@@ -56,6 +56,7 @@ Browsers reach the database only through the Supabase API with the publishable k
 | `request_account_deletion()`, `cancel_account_deletion()` | signed-in adult | Deletion request |
 | `my_admin_permissions()` | staff | The caller's permissions |
 | `admin_*` | staff with the permission and a second factor | See [ADMIN.md](ADMIN.md) |
+| `feature_flags` (table, read) | anyone | Read by the build with `current_content_manifest()` ([DEPLOYMENT.md](DEPLOYMENT.md)) |
 | `bootstrap_super_admin(email)` | service role only | The first super admin; refused once one exists |
 
 ### Idempotency

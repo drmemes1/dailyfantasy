@@ -52,6 +52,7 @@ Each phase is a set of commits on the working branch, deployable at every commit
 
 ### Phase 4: game management
 - Encounter and expedition builders, world manager (regions and environment rules, no player locations), economy manager with simulation, configuration and flags with history and rollback, publishing with preview, validation, scheduled publication and rollback. The game reads the published manifest through the existing `remoteContent` flag.
+- **Done (Phase 4, first part):** publishing preview with warnings and a diff, rollback by republishing, the build shipping published questions and flags (D10 revised: through the build, not `remoteContent`, so Juniper can voice them), the World coverage page and the economy simulator. **Still to do:** encounter and expedition builders, region rules, scheduled publication, more kinds than trivia from the database.
 
 ### Phase 5: intelligence and operations
 - AI content studio (provider interface, mock, real provider after approval; everything enters review), audio studio (keeps the Piper/Juniper build pipeline), analytics from aggregate counts, system health, privacy administration (export, deletion), consented Tesla diagnostics.

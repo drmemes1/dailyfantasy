@@ -19,6 +19,13 @@ export interface Overview {
 }
 export interface Revision { version: number; data: Row; changed_by: string | null; changed_at: string }
 export interface Publication { version: string; published_at: string; item_counts: Record<string, number>; warnings: unknown[]; note: string }
+export interface ManifestWarning { entity: string; id: string; problem: string }
+export interface Preview {
+  live_version: string | null;
+  counts: Record<string, number>;
+  warnings: ManifestWarning[];
+  changes: { added: number; removed: number; changed: number; entries: Array<{ section: string; id: string; change: 'added' | 'removed' | 'changed' }> };
+}
 export interface ConfigEntry {
   key: string; value_type: string; default_value: unknown; min_value: number | null; max_value: number | null;
   description: string; is_public: boolean; is_locked: boolean; value: unknown; version: number | null;
@@ -40,6 +47,8 @@ export interface AdminApi {
   history(table: CatalogTable, id: string): Promise<Revision[]>;
   publish(note: string): Promise<{ version: string; counts: Record<string, number>; warnings: unknown[] }>;
   publications(): Promise<Publication[]>;
+  preview(): Promise<Preview>;
+  republish(version: string, note: string): Promise<{ version: string; from: string; counts: Record<string, number> }>;
   config(): Promise<ConfigEntry[]>;
   configHistory(key: string): Promise<ConfigVersion[]>;
   setConfig(key: string, value: unknown, note: string): Promise<void>;
@@ -107,6 +116,9 @@ export class LiveAdminApi implements AdminApi {
   }
 
   async publish(note: string) { return check(await this.sb.rpc('publish_content_manifest', { p_note: note })) as any; }
+
+  async preview() { return check(await this.sb.rpc('admin_preview_manifest')) as Preview; }
+  async republish(version: string, note: string) { return check(await this.sb.rpc('admin_republish', { p_version: version, p_note: note })) as any; }
 
   async publications() {
     return check(await this.sb.from('content_publications').select('version, published_at, item_counts, warnings, note')

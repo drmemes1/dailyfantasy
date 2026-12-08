@@ -24,10 +24,11 @@ With no Supabase variables set, `/admin` says it is not connected and offers `?d
 |---|---|---|
 | Overview | Catalog counts by status, families, accounts, gems in the last 7 days, deletion requests, the live content version | `analytics.read` |
 | Collections, Garage, Questions, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
-| Economy | Limits, reward definitions, wallet check, wallet adjustment | `economy.read`, `economy.adjust` |
+| World | Published questions by place and age band; places the map can't detect | `content.read` |
+| Economy | Earning simulator, limits, reward definitions, wallet check, wallet adjustment | `content.read`, `economy.read`, `economy.adjust` |
 | Families | Find a parent's families by email (with a reason), family summary, deletion requests | `families.read`, `privacy.manage` |
-| Settings | Configuration with history and rollback, feature flags, publishing, staff and roles, audit log | per tab |
-| World, AI Studio | Placeholders: Phase 4, and a paid AI provider waiting for approval | — |
+| Settings | Configuration with history and rollback, feature flags, publishing (preview, publish, go back), staff and roles, audit log | per tab |
+| AI Studio | Placeholder: waits for the owner to approve a paid AI provider | — |
 
 ## The first super admin
 
@@ -64,7 +65,9 @@ Permissions are rows in `admin_permissions`, so a new role is data, not code.
 | Change configuration | `admin_set_config(key, value, note)` | `config.manage`; checks type and range, needs a note, refuses locked keys, keeps every version |
 | Roll configuration back | `admin_rollback_config(key, version)` | `config.manage` |
 | Edit content | insert or update on the catalog tables | `content.edit`; publishing or archiving needs `content.publish`; prices and rewards need `economy.manage` |
-| Publish the game's content | `publish_content_manifest(note)` | `content.publish`; writes a new versioned manifest that the game reads |
+| Publish the game's content | `publish_content_manifest(note)` | `content.publish`; writes a new versioned manifest that the next build ships |
+| Preview a publish | `admin_preview_manifest()` | `content.read`; counts, warnings and what changed against the live version; publishes nothing |
+| Go back to an earlier version | `admin_republish(version, note)` | `content.publish`; publishes that version's content again as a new version; nothing is deleted |
 | Adjust a wallet | `admin_adjust_wallet(profile, amount, reason, key)` | `economy.adjust`; reason of 10+ characters |
 | Check wallets | `admin_reconcile_wallets()` | `economy.read` |
 | Find a parent's families | `admin_find_families(email, reason)` | `families.read`; ids and roles only; logged |
@@ -78,8 +81,14 @@ Every one of these writes to `admin_audit_logs`, which nobody can edit or delete
 
 ## Content workflow
 
-`draft` → `review` → `approved` → `published` → `archived`. Each change keeps a revision. Content with `origin: community` can be published only after both an AI and a human review. The game never reads the tables: it reads the latest published manifest, in the same bundle format the content build makes today (decision D10).
+`draft` → `review` → `approved` → `published` → `archived`. Each change keeps a revision. Content with `origin: community` can be published only after both an AI and a human review. The game never reads the tables. Publishing writes a manifest; the next build reads it, checks each question, records Juniper's lines and ships it (decision D10, revised; see [DEPLOYMENT.md](DEPLOYMENT.md)). The Publishing tab shows:
+
+- **This deployment carries:** the publication (or content files) baked into the build you're looking at, and a warning when the database is ahead.
+- **Ready to publish:** what a publish would add, change and remove, and warnings. A question with no answer or nothing for Juniper to say after it, or a kind the game can't play yet, is left out of the build; warnings never block publishing.
+- **History** with **Go back to this**. Going back changes the live version only: the dashboard keeps later edits, so the next publish brings them back unless you change them first.
+
+The **World** page counts published questions by place and age band, and names places that questions mention but the map can't detect (coast and mountain today): those questions still play, just never as the question for that place. The **Economy** page has a simulator: drives a week, discoveries a drive, gems a discovery and the daily cap give gems a week and how many weeks each priced ride takes. It's arithmetic, and it changes nothing.
 
 ## Not built yet
 
-Asset uploads, the encounter and world builders (Phase 4), AI studio with a mock provider (Phase 5; a real provider needs the owner's approval of a paid key), and the deferred tables listed in [BACKEND_PLAN.md](BACKEND_PLAN.md).
+Asset uploads, the encounter and expedition builders, region rules, scheduled publication, AI studio with a mock provider (Phase 5; a real provider needs the owner's approval of a paid key), and the deferred tables listed in [BACKEND_PLAN.md](BACKEND_PLAN.md).

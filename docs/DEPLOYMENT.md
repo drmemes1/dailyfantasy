@@ -24,9 +24,17 @@ See `.env.example`. For local work copy it to `.env.local`, which git ignores.
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | same | The publishable key (Project Settings, API Keys). Safe in a page because Row Level Security protects the data |
 | `VITE_GROO_ENV` | Vercel, per environment | `Development`, `Staging` or `Production`: the badge on `/admin` |
 | `VITE_AUTH_PROVIDERS` | optional | `google,apple` to show those buttons; empty means email code only |
+| `GROO_CONTENT_SOURCE` | Vercel, per environment | `published` to build with the questions and flags published from `/admin`; unset uses the content files |
+| `GROO_REQUIRE_PUBLISHED` | optional, production | `1` fails the build if the publication can't be read, instead of falling back to the content files |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel only, server functions only, when the first one exists | The secret key. Never a `VITE_` name |
 
 Vite reads these at build time, so redeploy after changing them.
+
+## Getting published content into the game
+
+Publishing in `/admin` changes the database, not the deployed game. The next build picks it up when `GROO_CONTENT_SOURCE=published`: it reads the live publication with the publishable key (a secret key is refused), checks every question, records Juniper's lines for new ones (cached by their words, so only new lines are recorded) and writes which version it carries into `content/bundle.json`. The Publishing tab shows what this deployment carries and warns when the database is ahead. To deploy after a publish, redeploy in Vercel, or create a Vercel deploy hook and call it after publishing (a deploy hook URL is a secret: keep it out of the repository).
+
+Only trivia comes from the database so far; everything else Juniper says stays in `content/`. Database flags apply only to flags this build knows about, and a flag rolled out to less than 100% stays off, because the game has no identity to roll out by.
 
 ## Setting up a Supabase project
 

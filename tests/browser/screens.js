@@ -111,12 +111,50 @@ module.exports = [
     const log = await p.textContent('tbody');
     c.ok(log.includes('config.set'), 'configuration changes appear in the audit log');
 
-    // Publishing makes a new version with the counts.
+    // Publishing: a preview with warnings, a publish, and going back to an earlier version.
     await p.goto(U + 'admin?demo#/settings/publishing');
+    await p.waitForSelector('text=Ready to publish');
+    let pub = await p.textContent('main');
+    c.ok(/Would publish 195 questions/.test(pub), 'the preview counts what would be published');
+    c.ok(/t-demo-1/.test(pub) && /nothing for Juniper to say/.test(pub), 'the preview warns about a question Juniper has nothing to say after');
+    c.ok(/content files/.test(pub), 'it says this deployment carries the content files');
     await p.fill('input[aria-label="What changed"]', 'first publish');
     await p.click('text=Publish now');
-    await p.waitForSelector('tbody tr');
+    await p.waitForSelector('text=Nothing has changed since the live version');
     c.ok((await p.textContent('tbody')).includes('195 questions'), 'publishing counts the published questions');
+    c.ok(/not in this deployment yet/.test(await p.textContent('main')), 'it says the new version needs a deploy to reach the car');
+    await p.goto(U + 'admin?demo#/questions');
+    await p.fill('input[type=search]', 'sleep while it flies');
+    await p.waitForTimeout(200);
+    await p.click('tbody tr');
+    await p.selectOption('#f-status', 'archived');
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.modal', { state: 'detached' });
+    await p.goto(U + 'admin?demo#/settings/publishing');
+    await p.waitForSelector('text=Ready to publish');
+    c.ok(/0 added, 0 changed, 1 removed/.test(await p.textContent('main')), 'the preview shows the archived question as removed');
+    await p.click('text=Publish now');
+    await p.waitForFunction(() => document.querySelectorAll('tbody tr').length === 2);
+    await p.click('text=Go back to this');
+    await p.click('.modal footer button.primary');
+    await p.waitForFunction(() => document.querySelectorAll('tbody tr').length === 3);
+    pub = await p.textContent('tbody');
+    c.ok(/back to demo-1/.test(pub) && /195 questions/.test(pub), 'going back publishes the earlier version again as a new one');
+    c.ok(/1 removed/.test(await p.textContent('main')), 'after going back, the preview still shows the later edit waiting');
+
+    // World: places by age band, with the places the map can't detect called out.
+    await p.goto(U + 'admin?demo#/world');
+    await p.waitForSelector('tbody tr');
+    const world = await p.textContent('main');
+    c.ok(/Wishing Bridge/.test(world) && /Anywhere/.test(world), 'the world page lists the map\'s places and general questions');
+    c.ok(/no way to detect coast, mountain/.test(world), 'it says which question places the map cannot detect');
+
+    // Economy: the simulator does the sum with the daily cap.
+    await p.goto(U + 'admin?demo#/economy');
+    await p.waitForSelector('text=How long rides take to earn');
+    c.ok(/90 gems a week/.test(await p.textContent('main')), 'three drives of three 10-gem discoveries make 90 gems a week');
+    await p.fill('input[aria-label="Daily cap"]', '20');
+    c.ok(/60 gems a week/.test(await p.textContent('main')) && /daily cap is holding/.test(await p.textContent('main')), 'the daily cap limits a week');
     c.ok(![...p.hosts].some(h => /supabase/.test(h)), 'the demo contacts no backend');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();

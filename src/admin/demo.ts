@@ -3,7 +3,7 @@
 // content files, so the demo never holds content of its own. The rules it imitates (permissions, review before
 // publishing, reasons for support lookups) mirror the database; the database remains the authority.
 import type {
-  AdminApi, AuditEntry, CatalogTable, ConfigEntry, ConfigVersion, DeletionRequest, Flag, Overview, Publication, Revision,
+  AdminApi, AuditEntry, CatalogTable, ConfigEntry, ConfigVersion, DeletionRequest, Flag, ManifestWarning, Overview, Preview, Publication, Revision,
   Role, Row, StaffMember, Status,
 } from './api';
 import { AdminError } from './api';
@@ -26,6 +26,7 @@ export class DemoAdminApi implements AdminApi {
   private revisions: Array<Revision & { entity: string; entity_id: string }> = [];
   private log: AuditEntry[] = [];
   private pubs: Publication[] = [];
+  private snapshots: Record<string, Record<string, string>> = {};   // what each version held, by section:id
   private cfg: ConfigEntry[] = [
     { key: 'economy.daily_earn_cap', value_type: 'integer', default_value: 300, min_value: 0, max_value: 5000, description: 'Most gems one profile can earn from gameplay per UTC day', is_public: true, is_locked: false, value: 300, version: null },
     { key: 'privacy.child_cloud_sync', value_type: 'boolean', default_value: false, min_value: null, max_value: null, description: 'Child profiles may be stored in the cloud (decision D2). Locked.', is_public: true, is_locked: true, value: false, version: null },
@@ -46,7 +47,7 @@ export class DemoAdminApi implements AdminApi {
     const stamp = now();
     for (const it of (bundle?.items ?? []).filter((i: any) => i.type === 'trivia')) {
       this.tables.questions.push({ id: it.id, kind: 'trivia', prompt: it.text, answer: it.answer, accepted_answers: it.accept ?? [], explanation: it.fact ?? '',
-        ages: it.ages ?? ['all'], difficulty: 2, category_id: it.topic, place_kinds: it.place ? [it.place] : [], origin: it.origin ?? 'team',
+        ages: it.ages ?? ['all'], difficulty: 2, category_id: it.topic, place_kinds: it.place?.kind ? [it.place.kind] : [], origin: it.origin ?? 'team',
         reviewed: it.reviewed ?? [], status: it.status === 'published' ? 'published' : 'draft', content_version: 1, updated_at: stamp });
     }
     (rides?.rides ?? []).forEach((r: any, i: number) => this.tables.vehicles.push({ id: r.id, name: r.name, category: String(r.kind ?? 'other').toLowerCase(),
@@ -112,14 +113,63 @@ export class DemoAdminApi implements AdminApi {
     return this.revisions.filter(r => r.entity === table && r.entity_id === id);
   }
 
-  async publish(note: string) {
-    this.need('content.publish');
+  // What publishing would put live now, by section:id, without the bookkeeping fields (as the database compares them).
+  private snapshot() {
+    const out: Record<string, string> = {};
+    const sections: Array<[string, CatalogTable]> = [['questions', 'questions'], ['collectibles', 'collectibles'], ['vehicles', 'vehicles'], ['expeditions', 'expeditions'], ['rewards', 'reward_definitions']];
+    for (const [section, t] of sections) {
+      for (const r of this.tables[t].filter(x => x.status === 'published')) {
+        const { updated_at: _u, content_version: _v, ...body } = r;
+        out[`${section}:${r.id}`] = JSON.stringify(body, Object.keys(body).sort());
+      }
+    }
+    return out;
+  }
+  private warnings(): ManifestWarning[] {
+    return this.tables.questions.filter(q => q.status === 'published').flatMap(q =>
+      (q.kind ?? 'trivia') !== 'trivia' ? [{ entity: 'question', id: q.id, problem: 'the game only plays trivia so far: left out of the build' }]
+      : !String(q.answer ?? '').trim() || !String(q.explanation ?? '').trim() ? [{ entity: 'question', id: q.id, problem: 'no answer or nothing for Juniper to say after it: left out of the build' }]
+      : []);
+  }
+  private counts() {
     const live = (t: CatalogTable) => this.tables[t].filter(r => r.status === 'published').length;
-    const counts = { questions: live('questions'), collectibles: live('collectibles'), vehicles: live('vehicles'), accessories: 0, expeditions: live('expeditions') };
+    return { questions: live('questions'), collectibles: live('collectibles'), vehicles: live('vehicles'), accessories: 0, expeditions: live('expeditions') };
+  }
+
+  async preview(): Promise<Preview> {
+    this.need('content.read'); await this.loaded;
+    const now_ = this.snapshot(), live = this.pubs[0] ? this.snapshots[this.pubs[0].version] : {};
+    const entries: Preview['changes']['entries'] = [];
+    for (const k of new Set([...Object.keys(now_), ...Object.keys(live)])) {
+      const [section, id] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)];
+      const change = !(k in live) ? 'added' : !(k in now_) ? 'removed' : live[k] !== now_[k] ? 'changed' : null;
+      if (change) entries.push({ section, id, change });
+    }
+    entries.sort((a, b) => a.change.localeCompare(b.change) || a.section.localeCompare(b.section) || a.id.localeCompare(b.id));
+    const n = (c: string) => entries.filter(e => e.change === c).length;
+    return { live_version: this.pubs[0]?.version ?? null, counts: this.counts(), warnings: this.warnings(),
+      changes: { added: n('added'), removed: n('removed'), changed: n('changed'), entries: entries.slice(0, 500) } };
+  }
+
+  async publish(note: string) {
+    this.need('content.publish'); await this.loaded;
+    const counts = this.counts(), warnings = this.warnings();
     const version = `demo-${this.pubs.length + 1}`;
-    this.pubs.unshift({ version, published_at: now(), item_counts: counts, warnings: [], note });
+    this.snapshots[version] = this.snapshot();
+    this.pubs.unshift({ version, published_at: now(), item_counts: counts, warnings, note });
     this.record('content.published', 'content_publication', version, { counts });
-    return { version, counts, warnings: [] };
+    return { version, counts, warnings };
+  }
+
+  async republish(from: string, note: string) {
+    this.need('content.publish');
+    const old = this.pubs.find(p => p.version === from);
+    if (!old) throw new AdminError(`no published version ${from}`, 'P0002');
+    const version = `demo-${this.pubs.length + 1}`;
+    this.snapshots[version] = { ...this.snapshots[from] };
+    this.pubs.unshift({ ...old, version, published_at: now(), note: note.trim() || `back to ${from}` });
+    this.record('content.republished', 'content_publication', version, { from });
+    return { version, from, counts: old.item_counts };
   }
   async publications() { this.need('content.read'); return [...this.pubs]; }
 

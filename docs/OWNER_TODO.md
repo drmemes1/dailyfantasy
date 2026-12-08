@@ -15,6 +15,11 @@ Things only the owner can do. Claude keeps this list current and repeats it at t
 5. **First super admin:** sign in once at `/account`, then in the Supabase SQL editor run
    `select public.bootstrap_super_admin('your email');`. Then open `/admin` and scan the QR code with an authenticator app.
 
+## To ship content published from the dashboard
+
+6. **Vercel environment variable:** `GROO_CONTENT_SOURCE` = `published` (Preview and Development first). Then publish once in `/admin` and redeploy. The Publishing tab then says which version the deployment carries.
+7. **Optional:** a Vercel deploy hook, so a publish can be followed by a rebuild without opening Vercel. The hook URL is a secret: keep it in Vercel or a password manager, not in the repository.
+
 ## Decisions
 
 - **D2:** can children's profiles ever be stored in the cloud? Until you decide, the database refuses them.
