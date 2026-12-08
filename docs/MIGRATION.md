@@ -1,0 +1,93 @@
+# Migration plan, backlog and testing
+
+How Groo moves from today's code ([AUDIT.md](AUDIT.md)) to the target ([ARCHITECTURE.md](ARCHITECTURE.md)) **without a rewrite**. Every step below ships on its own: the game is deployable after each one, and features that aren't finished stay behind flags.
+
+## Principles
+
+1. **Move, don't rewrite.** Each existing module (`tiles.js`, `map.js`, `cars.js`, `family.js`, `together.js`, `content.js`) moves behind an engine interface and keeps its proven code. Code is rewritten only when a test shows it can't meet the interface.
+2. **Strangle `index.html` piece by piece.** New engines take over one responsibility at a time; the old code for that responsibility is deleted in the same change, never left running alongside.
+3. **Tests before moves.** A simulated drive records what fires and when *before* a step, and the same drive must give an equivalent log *after* it.
+4. **One step, one merge.** Each step is a branch merged to main only with the owner's approval.
+5. **Nothing in section 0 of RULES.md changes without the owner's explicit decision** (see D2, D3 and D4 in the architecture).
+
+## The steps
+
+Priorities from the owner: the world engine, the collection engine and the encounter engine. Steps F0 and F1 are groundwork those three need; F2 to F4 deliver them.
+
+| Step | What | Done when | Size |
+|---|---|---|---|
+| **F0. Safety net** | Move the Playwright drive scripts into `tests/browser/` and `tests/simulated-drives/` (the routes in `routes/` already exist). Run `test.sh` and the drives in GitHub Actions on every push. Add a `/diagnostics` page (plain HTML, no build step). Add `CLAUDE.md`. | CI is green on the branch; the diagnostics page opens on desktop and on a phone | Small |
+| **F1. Tooling, no behaviour change** | `package.json`, Vite, TypeScript with `allowJs`, Vitest. Vite builds the same pages; the existing scripts load unchanged. `build.sh` runs Vite after the Python content and audio steps. The Node tests move to Vitest. | Same game, same simulated-drive log, Vercel deploy works, bundle size recorded | Small to medium |
+| **F2a. Events, clock, random, session** | `src/engine/events.ts` (the event union and bus), `clock.ts`, `rng.ts` (seeded), and the session state machine. The session engine takes over `busy` / `round` / `askOpen` / `exploring` / `poiOpen`. Add `?seed=` so a simulated drive can be replayed exactly. | Those five variables are gone from `index.html`; the same seed gives the identical event log twice | Medium |
+| **F2b. World engine** | `LocationProvider` with `BrowserGPS`, `RouteSimulator` (today's `simulate()`), `VirtualExplorer` (today's explore mode). `Surroundings` wraps `tiles.js`. `MotionDetector` wraps today's parked logic. The map listens for `LOCATION_UPDATED`. Add coast and mountain detection to `tiles.js` (the audit found those questions currently play with no place). | No GPS code is left in `index.html`; each provider passes the same drive test | Medium |
+| **F2c. Encounter engine** | The engine and one module per kind: trivia, treasure, I spy, place discovery, little line, family game. It uses the seeded random generator and absorbs `Pace`, `treasure()`, `checkSpies` and `checkPois`. `Together` keeps turn-taking and audiences as the family engine. | `tick()` in `index.html` only calls the session engine; adding a kind needs no edit outside its module | Medium to large |
+| **F3. Saved data** | An IndexedDB wrapper with a schema version and migrations. A one-time migration reads every `tr_*` and `groo_*` key, writes it into the new store, and keeps the old keys for one release in case of rollback. Zod schemas for saved data. | Upgrading a browser with old data keeps the family, rides, moments and progress (tested with a saved snapshot) | Medium |
+| **F4a. Collection engine** | The collectible schema; the 30 cards in `cards-draft.md` become content files with art placeholders and an AI review. Discoveries come from encounters (`COLLECTIBLE_DISCOVERED`), with duplicates handled. A parked-only collection screen. Behind the `collection` flag. | 30 published collectibles; a simulated drive discovers them as expected; the same seed gives the same discoveries | Medium |
+| **F4b. Economy and garage** | The local gem ledger (append-only, with reward keys) shaped exactly like the future server ledger. Gems for discoveries, duplicates and kindness; rides and accessories bought with gems in the garage. Behind the `gems` flag. | Replaying the same reward key never adds gems twice; the balance always equals the ledger | Medium |
+| **F5. React screens** | Setup, garage, collection, family and moments move to React, loaded only when parked. The car view stays plain DOM (D1). | The car screen's start-up JavaScript doesn't grow; parked screens load on demand | Medium |
+| **F6. Missions and expeditions** | The mission engine over events; expeditions as content (theme, encounter weights, map theme, missions). | A new expedition is only content files | Medium |
+| **F7. Accounts (Phase 3)** | Supabase project, parent-only sign-in, tables from the architecture, server ledger, sync. **Only after the owner's go-ahead, decision D2 and a legal review** (children's privacy law). | Row Level Security tests pass; no child data leaves the device unless D2 says otherwise | Large |
+| **F8. AI and speech** | The AI content adapter behind the review rules; speech per D4. **Only after the owner approves paid services and D4.** | The game still works fully with both turned off | Medium |
+| **F9. Free Explore mode** | `VirtualExplorer` anywhere in the world, from home, with the same engines. | Free Explore plays the same encounters and collections as Car Mode | Medium |
+
+The Tesla FPS reading and the in-car check happen at F0 (diagnostics) and again after F1, F2b and F5, because those steps change what loads and runs.
+
+## Prioritized backlog
+
+**Now (needs only the owner's go-ahead to start):**
+1. F0: CI, drives in the repository, diagnostics page, `CLAUDE.md`.
+2. F1: Vite, TypeScript, Vitest with no change in behaviour.
+3. F2a: event bus, seeded random, clock, session engine, `?seed=` replay.
+4. F2b: location providers and surroundings; coast and mountain detection.
+5. F2c: encounter engine and kind modules.
+
+**Next:**
+6. F3: IndexedDB and migration of saved data.
+7. F4a: collection engine with the 30 draft cards.
+8. F4b: gems ledger, garage purchases.
+9. Cache recordings between Vercel builds (or commit the generated audio to a separate store) so builds stay fast as content grows.
+10. A Zod content schema that replaces `content/schema.json`, used by the game, the studio and the build.
+
+**Later (waiting on decisions or approvals):**
+11. F5: React screens.
+12. F6: missions and expeditions.
+13. F7: accounts and sync (D2, legal review, owner's go-ahead).
+14. F8: AI adapter and speech (paid-service approval, D4).
+15. F9: Free Explore.
+16. Passenger devices joining one session (D3).
+17. `TeslaTelemetry` provider, only if Tesla offers an approved way.
+
+**Content (can run in parallel at any time, through the studio and review rules):** more questions for thin places (the studio's coverage tab shows them), collectible facts, expedition packs.
+
+## Testing strategy
+
+| Level | What it checks | Tool | When |
+|---|---|---|---|
+| Content | Every item: schema, references, review rules, unsafe text, missing recordings or art | Python today, Zod later | Every build (the build fails) |
+| Unit | Engines with a fake clock and a fixed seed: pacing, turn-taking, encounter choice, ledger, duplicate handling, migrations | Vitest (Node test runner until F1) | Every push |
+| Integration | Engines talking over the bus: an encounter leads to exactly one reward; a reward key replayed adds nothing; quiet time blocks encounters | Vitest | Every push |
+| Simulated drives | The real game in Chromium on `routes/*.json` at high speed with a seed. Compares the event log with expectations: what fired, gaps between encounters, no two things talking at once, nothing while quiet, never more than one reward per encounter | Playwright | Every push (short routes), nightly (long routes) |
+| Browser | Setup flow, parked-only screens are blocked while moving, the map falls back when WebGL is missing, offline after the first visit | Playwright | Every push |
+| Performance budgets | Start-up JavaScript for the car screen, time to first map frame, memory after a 30-minute simulated drive, frames per second on a throttled CPU | Playwright plus Chromium tracing | Every merge to main |
+| Tesla | The diagnostics page, then a checklist in the car (below) | Manual | After F0, F1, F2b and F5, and before any public launch |
+
+### Tesla checklist (`docs/TESLA_COMPATIBILITY.md`, written at F0)
+
+Parked first, then on a short drive with a passenger operating the screen. Nobody touches the screen while moving: the checklist is run by a passenger or while parked.
+
+1. The diagnostics page: browser version, WebGL 1 and 2, MapLibre start, frame rate, IndexedDB, Cache Storage.
+2. Audio unlock after one tap, and playback through the car speakers.
+3. GPS: fixes arrive, with accuracy, speed and heading; parked detection switches correctly at a stop.
+4. Microphone permission and level (loudness only).
+5. The map holds an acceptable frame rate for 20 minutes; the simpler style takes over if it doesn't.
+6. Leaving and returning to the browser: the game resumes from its checkpoint.
+7. Going offline (a garage or a tunnel): content and tiles already seen keep working.
+8. When the car starts moving, the touch screens that are only for parked use lock.
+
+Results are recorded with the date, car model and software version in `docs/TESLA_COMPATIBILITY.md`.
+
+## Rollback
+
+- Every step is one merge to main, so reverting it is one revert commit; Vercel's previous deployment can be promoted at once.
+- Saved-data migrations (F3) keep the old keys for one release, so a rollback finds the data it expects.
+- Flags turn off unfinished features without a deploy.

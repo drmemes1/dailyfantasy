@@ -1,0 +1,322 @@
+# Groo architecture
+
+Groo is a browser-first, location-based game engine with progress that persists, built as one modular application (a "modular monolith"). Car Mode, Passenger Mode and Free Explore are three ways into **one** engine, not three games. The Tesla browser is a primary target but never a requirement.
+
+This is the target. [AUDIT.md](AUDIT.md) describes today's code, and [MIGRATION.md](MIGRATION.md) explains how to get from one to the other without breaking the working game. `RULES.md` section 0 overrides anything here.
+
+## The test of this design
+
+Six months from now, "add 50 dinosaurs, a submarine, a new expedition and a multiplayer family challenge" should mean:
+
+| Ask | What changes | What does not change |
+|---|---|---|
+| 50 dinosaurs | 50 files in `content/collectibles/`, their art, and an AI review pass | Collection engine, encounter engine |
+| A submarine | `content/vehicles/submarine.json` plus layered sprites | Garage engine, map renderer |
+| A new expedition | `content/expeditions/<id>.json` (theme, encounter weights, missions, map theme) | Encounter engine, mission engine |
+| A multiplayer family challenge | A new challenge kind (one module that registers itself) plus content. Joining from several devices is a session engine feature built once. | Everything else |
+
+## 1. System overview
+
+```mermaid
+flowchart TB
+  subgraph Modes["Modes (screens only, no game rules)"]
+    CAR[Car Mode<br/>audio-led, no touch while moving]
+    PAS[Passenger Mode<br/>see decision D3]
+    FREE[Free Explore<br/>anywhere, from home]
+  end
+  subgraph Engines["Engines (TypeScript, no UI framework)"]
+    W[World] --> E[Encounters]
+    S[Session] 
+    C[Collections]
+    EC[Economy]
+    G[Garage]
+    M[Missions]
+    F[Family]
+    A[Audio and AI]
+  end
+  BUS{{Typed event bus}}
+  subgraph Providers["Providers (replaceable adapters)"]
+    LOC[Location: BrowserGPS, RouteSimulator, VirtualExplorer, TeslaTelemetry later]
+    MAP[Map: OpenFreeMap tiles, MapLibre renderer, Canvas fallback]
+    STO[Storage: IndexedDB, cloud sync later]
+    SPE[Speech: loudness only now, on-device or consented server later]
+    AI[AI content: offline studio now, Claude or OpenAI adapter later]
+  end
+  CONTENT[(Content bundle<br/>validated, versioned, cached offline)]
+  API[Vercel functions:<br/>rewards, purchases, sync, content]
+  DB[(Supabase Postgres + Auth, Row Level Security)]
+  Modes --> S
+  Engines <--> BUS
+  W --> LOC & MAP
+  C & EC & M & F --> STO
+  E & C & G & M --> CONTENT
+  STO -.later.-> API --> DB
+  A --> SPE & AI
+```
+
+Rules of the structure:
+- **Modes** decide which screens show and which inputs are allowed. They contain no game rules.
+- **Engines** never import a UI framework and never import each other's internals. They talk through the event bus and the interfaces below.
+- **Providers** are the only code that touches the outside world (GPS, network, storage, microphone, AI). Each has a fake for tests.
+- **Content** is data. Engines read it through the content system and never hardcode a dinosaur, a vehicle or a question.
+
+## 2. Technology
+
+| Layer | Choice | Notes |
+|---|---|---|
+| Language | TypeScript (strict) | Introduced gradually: existing `.js` files keep working (`allowJs`) |
+| Build | Vite | Code splitting; the moving-car screen loads first and stays small |
+| Screens | React | For setup, garage, collection, family and studio screens. The car view (map, card, Juniper) stays plain DOM and canvas: see D1 |
+| State | Zustand | One store per area (session, profile, wallet). Engines own the logic; stores mirror state for screens |
+| Validation | Zod | **One schema source** for content, events, saved data and API payloads, shared by the game, the build tools, the studio and the server functions |
+| Map | MapLibre GL JS, pinned to the version in `vendor/` (5.24.1) until the diagnostics page proves another works in the Tesla | OpenFreeMap / OpenStreetMap data; attribution always visible |
+| Sprites | Canvas 2D and MapLibre symbol/sprite layers | Rides are already painted on canvas |
+| Geography | Turf.js modules (only the ones used) | Plus the existing tile decoder in `tiles.js` |
+| Spatial cells | Map tiles at zoom 14 as cells (`z14/x/y`), H3 later only if needed | See D5 |
+| Local storage | IndexedDB (small wrapper), versioned with migrations | Replaces the scattered localStorage keys |
+| Backend | Vercel functions in `api/` | Only for things that must be trusted: rewards, purchases, sync |
+| Database | Supabase Postgres, Auth, Storage; PostGIS if needed | **Phase 3, waiting for the owner's go-ahead** |
+| Narration | Recorded at build time (Piper) and played with Web Audio | Generated TTS only through the audio provider, and never for a child's name (RULES 0) |
+| Speech | Loudness detection now | See D4 |
+| AI content | Written and AI-reviewed in Claude Code sessions now; API adapter later | See D6 |
+| Tests | Vitest (unit), Playwright (browser and simulated drives) | Plus content validation in the build |
+| Hosting | GitHub plus Vercel | One deployable app |
+
+Not used: Next.js, Unity, Unreal, required 3D, microservices, Kubernetes.
+
+## 3. Engines and their interfaces
+
+The interfaces below are the contracts. Code grows behind them; changing one is an architecture change and gets written down here first.
+
+### Shared: events, randomness and time
+
+```ts
+// src/engine/events.ts: every event is a validated, typed object
+type GameEvent =
+  | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; at: number }
+  | { type: 'LOCATION_UPDATED'; fix: Fix }
+  | { type: 'MOTION_CHANGED'; state: 'parked' | 'moving' | 'unknown' }
+  | { type: 'BIOME_CHANGED'; biome: Biome; placeName?: string }
+  | { type: 'ENCOUNTER_STARTED'; encounterId: string; kind: EncounterKind; for: Audience }
+  | { type: 'CHALLENGE_COMPLETED'; encounterId: string; outcome: 'answered' | 'quiet' | 'skipped' }
+  | { type: 'COLLECTIBLE_DISCOVERED'; collectibleId: string; profileIds: string[]; rewardKey: string }
+  | { type: 'GEMS_AWARDED'; amount: number; reason: string; rewardKey: string }
+  | { type: 'MISSION_PROGRESS'; missionId: string; progress: number }
+  | { type: 'MISSION_COMPLETED'; missionId: string; rewardKey: string }
+  | { type: 'VEHICLE_UNLOCKED'; vehicleId: string }
+  | { type: 'QUIET_CHANGED'; quiet: boolean }
+  | { type: 'ADVENTURE_ENDED'; sessionId: string; at: number };
+
+interface EventBus { emit(e: GameEvent): void; on<T extends GameEvent['type']>(t: T, fn: (e: Extract<GameEvent, { type: T }>) => void): () => void; }
+interface Clock { now(): number }                          // real, or sped up for simulated drives
+interface Rng { next(): number; fork(label: string): Rng } // seeded; the same seed gives the same drive
+```
+
+Every reward carries a `rewardKey` (for example `session:<id>:encounter:<n>`), used as an idempotency key. The same reward can never be counted twice: not locally, not on retry, and not on the server.
+
+### A. World engine (`src/engine/world`)
+
+It owns position, motion, the surroundings and spawning.
+
+```ts
+interface LocationProvider { start(): void; stop(): void; subscribe(cb: (f: Fix | null) => void): () => void; readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle' }
+type Fix = { lat: number; lon: number; heading: number | null; mph: number | null; accuracy: number; at: number }
+interface Surroundings { here(f: Fix): Promise<Place>; near(f: Fix, radiusM: number): Promise<PlaceOfInterest[]> }  // today: tiles.js
+interface MotionDetector { state(): 'parked' | 'moving' | 'unknown' }  // unknown always counts as moving
+interface Spawner { cellFor(f: Fix): CellId; candidates(cell: CellId, ctx: SpawnContext): Spawn[] }  // procedural, section 6
+```
+
+Providers:
+- `BrowserGPS` (today's `watchPosition` code);
+- `RouteSimulator` (today's `simulate()`);
+- `VirtualExplorer` (today's explore mode, extended to go anywhere);
+- `TeslaTelemetry` (later, optional, never required).
+
+The gameplay code never knows which provider is running.
+
+### B. Encounter engine (`src/engine/encounters`)
+
+It decides what happens next. Given the same inputs and seed, it always decides the same thing.
+
+```ts
+interface EncounterContext { place: Place; biome: Biome; timeOfDay: 'morning' | 'day' | 'evening' | 'night'; audience: Audience; expedition?: string; recent: RecentLog; owned: Set<string>; energy: Energy; quiet: boolean; mode: Mode }
+interface EncounterKindModule {               // one module per kind; adding a kind = adding a module + content
+  kind: EncounterKind;                         // 'trivia' | 'treasure' | 'mystery_sound' | 'wildlife' | 'story' | 'family_challenge' | ...
+  eligible(ctx: EncounterContext, content: ContentIndex): Candidate[];
+  run(c: Candidate, io: EncounterIO): Promise<EncounterResult>;   // speaks, listens, shows; never awards rewards itself
+}
+interface EncounterEngine { register(m: EncounterKindModule): void; next(ctx: EncounterContext, rng: Rng): Candidate | null }
+```
+
+- **Choosing:** it weights candidates by place fit, expedition, rarity and what hasn't been seen lately. It enforces the three layers and the quiet periods (today's `Pace`), and it needs no AI call.
+- **Results:** `EncounterResult` lists the rewards the session should grant. Only the session engine emits reward events.
+
+### C. Session engine (`src/engine/session`)
+
+There is one adventure state machine. Only one thing talks at a time, and only one reward is granted per encounter.
+
+```
+idle → starting → exploring ⇄ encounter(intro → asking → listening → resolving → rewarding) → exploring … → ending → idle
+                     ↘ paused (quiet time, app hidden, Tesla minimised) ↗
+```
+
+It owns the audio channel, the single game loop and the checkpoint. It saves a checkpoint after each step, so a closed browser resumes where it left off. It replaces `busy`, `round`, `askOpen`, `exploring` and `poiOpen`.
+
+### D. Collection engine (`src/engine/collections`)
+
+Collectibles are content:
+
+```json
+{ "id": "wildlife_red_fox", "name": "Red Fox", "category": "wildlife", "rarity": "uncommon",
+  "habitats": ["forest", "park"], "timeOfDay": ["evening", "night"], "art": "collectibles/red-fox.webp",
+  "fact": "Foxes have excellent hearing.", "questionPack": "red_fox", "duplicateReward": 5,
+  "origin": "ai", "reviewed": ["ai 2026-12-08"], "status": "published", "contentVersion": 1 }
+```
+
+The engine records what each profile owns, handles duplicates (gems instead of a second copy) and exposes sets for missions ("all 8 planets"). Adding 100 collectibles is a content task. The validator checks that the art exists, references resolve and the fact passed review.
+
+### E. Economy engine (`src/engine/economy`)
+
+There is one spendable currency, **Groo Gems**. Gemstone cards are collectibles, not money.
+
+```ts
+type Tx = { id: string; rewardKey: string; profileId: string; amount: number; reason: 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }
+interface Wallet { balance(profileId: string): number; apply(tx: Tx): Result; history(profileId: string): Tx[] }  // append-only ledger
+```
+
+- The balance is always the sum of the ledger, never a stored number that a screen can edit.
+- Locally the ledger is in IndexedDB. Once cloud sync exists, the server function applies each transaction atomically, with `rewardKey` unique per profile, and the browser only reflects it.
+- Gems are never earned for speed or distance driven fast: only discovery, kindness, curiosity and calm.
+
+### F. Garage engine (`src/engine/garage`)
+
+Vehicles and accessories are content.
+- **Each vehicle provides:** a side sprite and a top sprite, a fixed orientation, colour masks, and points where accessories attach.
+- **Drawing:** the engine composes the layers on canvas, as `cars.js` does today. No picture is made per combination.
+- **Ownership:** unlocking a vehicle is a purchase transaction through the economy engine.
+
+### G. Mission engine (`src/engine/missions`)
+
+Missions are content: a goal written over events ("discover 10 animals", "every planet", "5 fossils on the Jurassic expedition"). The engine listens to the bus and keeps progress. It never calls the map or the collection code directly.
+
+### H. Family engine (`src/engine/family`)
+
+- **Accounts and profiles are separate.** The **parent account** is authenticated, adult only and Phase 3. Each **player profile** belongs to a family on the device.
+- **Today's features stay:** turn-taking, audiences (one person, the kids, the grown-ups, the whole car), the driver flag and energy (from `family.js`).
+- **Several devices later:** passenger devices joining one session is a session engine feature: one session, several devices, one leader device.
+- **How child profiles are stored** depends on decision D2.
+
+### I. Audio and AI engine (`src/engine/audio`)
+
+Juniper works in five steps: choose the content, narrate it, listen, interpret, respond. Each step has a provider:
+
+| Step | Now | Later, optional |
+|---|---|---|
+| Content | Reviewed bank (content bundle) | AI-generated, validated with Zod, reviewed, then cached |
+| Narration | Recordings made at build time | Generated TTS for adult-facing text only; never a child's name |
+| Listening | Loudness ("someone answered") | See D4 |
+| Interpretation | None (Juniper reveals the answer) | Constrained matching against the `accept` lists, plus simple commands like "quiet time" |
+| Response | Praise, the fact, rewards | The same |
+
+The game must always be fully playable with no AI and no connection.
+
+## 4. Repository structure (target)
+
+```
+CLAUDE.md                 rules for Claude Code sessions (read first)
+RULES.md                  product rules; section 0 never bends
+docs/                     VISION, ARCHITECTURE, AUDIT, MIGRATION, CONTENT, FAMILY, later SAFETY, PRIVACY, TESLA_COMPATIBILITY
+src/
+  app/                    start-up, routing between modes, the service worker
+  modes/car/ passenger/ free-explore/
+  engine/                 world/ encounters/ session/ collections/ economy/ garage/ missions/ family/ audio/  events.ts rng.ts clock.ts
+  providers/              location/ maps/ storage/ speech/ ai/
+  schemas/                Zod schemas: content, events, saved data, API (shared with tools/ and api/)
+  components/ screens/ stores/ utilities/
+  diagnostics/            the /diagnostics page
+content/                  questions/ collectibles/ vehicles/ accessories/ expeditions/ encounters/ missions/ lines/ games/
+public/assets/            vehicles/ collectibles/ avatars/ map-sprites/  (audio is generated into the build output)
+api/                      rewards/ purchases/ sync/ content/  (Phase 3+)
+supabase/                 migrations/ policies/ seed.sql      (Phase 3+)
+tests/                    unit/ integration/ browser/ simulated-drives/ content/
+tools/                    content build and validation, studio, audio generation, sprite processing, route simulator
+```
+
+Today's `content/*.txt` and `content/*.json` authoring formats stay. The content build compiles them into the bundle, so writers keep easy files.
+
+## 5. Data and database (Phase 3, after the owner's go-ahead and the legal review)
+
+**Content catalogs are not database tables.** Collectibles, vehicles, accessories, missions and expeditions stay in versioned, reviewed content files (decision D7). The database stores only ownership and progress, which point to content by id plus `content_version`.
+
+| Table | Purpose | Notes |
+|---|---|---|
+| `families` | A family group | |
+| `family_members` | Adult accounts in a family (`auth.users`) | Adults only |
+| `player_profiles` | Game profiles | **Depends on D2.** Under today's rules this table holds no child data: child profiles stay on the device |
+| `player_collectibles` | Discoveries per profile | Depends on D2 for child profiles |
+| `player_vehicles`, `player_accessories` | Ownership | |
+| `wallet_transactions` | The gem ledger, append only | `unique(profile_id, reward_key)` |
+| `player_missions` | Mission progress | |
+| `game_sessions` | Start, end, mode, device count | **No location history**, ever, by default |
+| `reward_events` | Reward records for deduplication and audit | `unique(reward_key)` |
+| `consent_records` | Parental consent and permissions | Who, what, when, version of the notice |
+
+- **Row Level Security everywhere:** a row is readable and writable only by adults in its family.
+- **Server-only writes:** rewards and purchases go through one database function per action, called by a Vercel function, applied in a single transaction with the idempotency key. The browser never writes balances.
+- **Keys:** only in environment variables, never a service key in the browser.
+
+## 6. Procedural world
+
+The world is divided into cells; at first these are the zoom-14 map tiles the game already uses (`z14/x/y`, about a square mile each). What can spawn in a cell is a pure function:
+
+```
+spawns(cell) = f(cell id, world seed, what the map says is there, expedition, content version, what this player already has)
+```
+
+- **The same cell gives the same world**, so a fox den by the river is still there next week, while the session seed varies which encounter comes up. That works the same in New Jersey, Tokyo or rural Alaska, with nothing designed by hand.
+- **Facts about a real place** come only from map data or reviewed content. When nothing reliable is known, Juniper gives a general fact ("rivers…") and never invents one about the place.
+
+## 7. Tesla compatibility module
+
+A `/diagnostics` page shows:
+- browser and version;
+- WebGL 1 and 2;
+- MapLibre start and frame rate;
+- GPS fixes, accuracy, speed and heading;
+- audio unlock and playback;
+- microphone permission and level;
+- IndexedDB and Cache Storage;
+- online or offline;
+- memory, where reported;
+- what happens when the browser is minimised.
+
+Every capability has a fallback:
+
+| Capability | First choice | Fallback |
+|---|---|---|
+| Map | MapLibre | Simpler style, then a canvas mini-map, then audio only |
+| Location | Browser GPS | Distance by time (today's no-location mode) |
+| Voice answers | Loudness detection | No answer checking; Juniper reveals the answer |
+| Narration | Recorded clips | Recorded clips bundled with the game (always available) |
+| Connection | Live content | Cached content bundle and tiles |
+| Saving | IndexedDB (plus cloud later) | Memory for the session |
+| Motion | Speed from GPS | Unknown counts as moving: the strict car mode |
+| Interruption | Checkpoint after each step | Resume when reopened |
+
+Groo never tries to get around a manufacturer's restrictions (video lockouts, background limits).
+
+## 8. Decisions, and where this differs from the proposal it came from
+
+Each decision is either made here (with the reason), or waits for the owner.
+
+| # | Decision | Status |
+|---|---|---|
+| D1 | **React for screens, not for the moving-car view.** The car view (map, question card, Juniper's status) stays plain DOM and canvas, driven by the session engine. It updates every second for hours on a car computer, and keeping React out of that loop keeps it light. React, Zustand and the screens load on demand when parked. | Made |
+| D2 | **Child data in the cloud.** The proposal syncs child profiles and collections to Supabase after parental consent. RULES 0 currently says children never send personal data anywhere and their profiles stay on the device. Options: (a) keep the rule: child progress stays on the device, and families move it with an export file or a device-to-device transfer; (b) change the rule: sync profiles that carry no name (an opaque id, avatar and age band; the nickname stays on the device), only after verifiable parental consent and a legal review. Engines are built so either works: the storage provider decides. | **Owner decides** before Phase 3 |
+| D3 | **Passenger Mode while moving.** The proposal allows richer touch interaction for passengers. RULES 0 says nobody touches the screen while the car is moving, and the game cannot tell a passenger's phone from the driver's. Options: keep the rule (Passenger Mode is richer only when parked, and voice while moving), or allow touch on a device a grown-up has set up as a passenger device, never on the car's screen. | **Owner decides** |
+| D4 | **Server speech-to-text.** The proposal sends short, consented voice clips to a server. RULES 0 and the README promise that no audio leaves the device. Options: keep loudness only; try speech recognition on the device (the browser's built-in recognition is not reliably on-device: Chrome sends audio to Google); or consented server recognition after D2-style consent and a legal review. | **Owner decides**; loudness until then |
+| D5 | **Map tiles as cells before H3.** The game already works in zoom-14 tiles. They are stable, free and need no extra library. H3 is added only if hexagon cells give a measured benefit. | Made |
+| D6 | **AI content through an offline studio first.** It's written and AI-reviewed in Claude Code sessions, with no API key and no AI at runtime. An API adapter (Claude or OpenAI) comes later, behind the same review rules, once the owner approves a paid service (RULES 17). | Made (owner's choice) |
+| D7 | **Catalogs in content files, not database tables.** One reviewed, versioned source that works offline and is validated in the build. The database stores only ownership. | Made |
+| D8 | **Keep the Python audio step.** Piper is a Python tool; recording stays a build step. Content validation moves to TypeScript and Zod, so the game, the tools and the server share one schema. | Made |
+| D9 | **Two map renderers stay separate.** `tiles.js` decodes map data for game logic (what kind of place this is), and MapLibre draws the map. This keeps game logic working when no map can be drawn. | Made |

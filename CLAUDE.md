@@ -1,0 +1,49 @@
+# Working on Groo
+
+Groo is a voice-led family car game for the Tesla browser, phones and tablets. Read these before changing anything:
+
+1. `RULES.md`. **Section 0 never bends.** Section 17 lists what needs the owner's explicit approval.
+2. `docs/ARCHITECTURE.md`: the target design and its decisions (D1 to D9). Changing an engine interface means updating that file first.
+3. `docs/MIGRATION.md`: which step we are on, and what "done" means for it.
+4. `docs/AUDIT.md`, `docs/CONTENT.md` and `docs/FAMILY.md`, as needed.
+
+## Hard rules
+
+- Nobody touches the screen while the car is moving. Unknown speed counts as moving.
+- Nothing rewards speed. Praise only.
+- Children never have accounts. No child's data leaves the device (until the owner decides D2 otherwise).
+- No audio leaves the device (until the owner decides D4 otherwise). Never stream cabin audio.
+- No precise location history is stored.
+- Nothing written by the public reaches a child without review (`origin: community` needs both an AI and a human review).
+- Keep the map attribution visible.
+- No secrets in the repository or the browser. Keys go only in environment variables.
+- Never try to get around Tesla's or any manufacturer's restrictions.
+
+## Approval needed (ask first, every time)
+
+Merging to main; making the repository public; launching publicly; anything that collects or sends new personal data; anything paid (including AI API keys); changing domains or infrastructure (including creating a Supabase project); anything that can't be undone on user data.
+
+## How to work
+
+- Move existing code behind interfaces rather than rewriting it. Delete the old path in the same change.
+- Keep the app deployable after every commit. Unfinished features go behind a flag in `flags.json`.
+- Game rules live in engines and content, never in screens. Engines talk through the event bus.
+- Content is data: never hardcode a question, collectible or vehicle in code.
+- Randomness goes through the seeded generator (from step F2a), so a drive can be replayed.
+- Every reward has a reward key, so it can never be counted twice.
+
+## Commands
+
+```bash
+./test.sh
+```
+
+```bash
+bash build.sh
+```
+
+```bash
+python3 tools/studio.py
+```
+
+`./test.sh` runs the content tests (Python) and the logic tests (Node). `build.sh` runs the tests, builds the content and recordings, and writes `public/`. Serve with `cd public && python3 -m http.server 8123` and try a simulated drive with `?sim=sample`. The studio runs on this computer only, at http://localhost:8700.
