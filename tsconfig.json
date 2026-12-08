@@ -12,6 +12,6 @@
     "skipLibCheck": true,
     "types": ["vitest/globals", "node"]
   },
-  "include": ["src", "*.js", "tests/unit"],
+  "include": ["src", "*.js", "tests/unit", "tests/db"],
   "exclude": ["node_modules", "public", ".stage", "vendor"]
 }

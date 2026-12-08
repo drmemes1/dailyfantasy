@@ -7,13 +7,20 @@
     "build:web": "vite build",
     "test": "vitest run",
     "test:browser": "node tests/browser/run.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:db": "vitest run --config vitest.db.config.mjs",
+    "seed:export": "python3 tools/export_seed.py"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1",
     "playwright": "1.63.0",
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
   }
 }

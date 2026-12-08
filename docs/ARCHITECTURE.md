@@ -244,26 +244,18 @@ tools/                    content build and validation, studio, audio generation
 
 Today's `content/*.txt` and `content/*.json` authoring formats stay. The content build compiles them into the bundle, so writers keep easy files.
 
-## 5. Data and database (Phase 3, after the owner's go-ahead and the legal review)
+## 5. Data and database (step F7; see [BACKEND_PLAN.md](BACKEND_PLAN.md), [DATABASE.md](DATABASE.md), [SECURITY.md](SECURITY.md))
 
-**Content catalogs are not database tables.** Collectibles, vehicles, accessories, missions and expeditions stay in versioned, reviewed content files (decision D7). The database stores only ownership and progress, which point to content by id plus `content_version`.
+Supabase provides Postgres, Auth and Storage. The schema lives in versioned migrations under `supabase/migrations/` and is tested on a local Postgres in `tests/db/`. No Supabase project exists until the owner creates one.
 
-| Table | Purpose | Notes |
-|---|---|---|
-| `families` | A family group | |
-| `family_members` | Adult accounts in a family (`auth.users`) | Adults only |
-| `player_profiles` | Game profiles | **Depends on D2.** Under today's rules this table holds no child data: child profiles stay on the device |
-| `player_collectibles` | Discoveries per profile | Depends on D2 for child profiles |
-| `player_vehicles`, `player_accessories` | Ownership | |
-| `wallet_transactions` | The gem ledger, append only | `unique(profile_id, reward_key)` |
-| `player_missions` | Mission progress | |
-| `game_sessions` | Start, end, mode, device count | **No location history**, ever, by default |
-| `reward_events` | Reward records for deduplication and audit | `unique(reward_key)` |
-| `consent_records` | Parental consent and permissions | Who, what, when, version of the notice |
-
-- **Row Level Security everywhere:** a row is readable and writable only by adults in its family.
-- **Server-only writes:** rewards and purchases go through one database function per action, called by a Vercel function, applied in a single transaction with the idempotency key. The browser never writes balances.
-- **Keys:** only in environment variables, never a service key in the browser.
+- **Two kinds of data, kept apart.** Published content reaches the game as one cached, versioned manifest (decision D10). Private player state (wallets, ownership, profiles) is read and written per family through Row Level Security.
+- **Accounts are adults only.** `auth.users` holds parents and staff. Player profiles belong to a family and are never accounts.
+- **Child profiles in the cloud are refused by the database** while the locked setting `privacy.child_cloud_sync` is off (decision D2). Adult profiles sync.
+- **Row Level Security on every table.** A row is visible only to adults in its family; catalog rows are public only when published; admin rights come from `admin_role_assignments`, checked in the database, and need a second factor (`aal2`).
+- **Trusted writes are database functions.** Rewards, purchases, adjustments and guest import each run in one transaction with an idempotency key (`processed_operations`, `unique(profile_id, idempotency_key)` on the ledger). The browser has no write access to wallets, ownership, roles or the audit log.
+- **Amounts come from the server.** The client says what happened (this collectible, this reward kind); the database looks up the amount, applies the daily cap and refuses unpublished items.
+- **No location history and no audio tables.** `game_sessions` (later) stores start, end, mode and device count only.
+- **Keys:** the publishable key may be in the browser; the service role key only in server environment variables.
 
 ## 6. Procedural world
 
@@ -312,11 +304,12 @@ Each decision is either made here (with the reason), or waits for the owner.
 | # | Decision | Status |
 |---|---|---|
 | D1 | **React for screens, not for the moving-car view.** The car view (map, question card, Juniper's status) stays plain DOM and canvas, driven by the session engine. It updates every second for hours on a car computer, and keeping React out of that loop keeps it light. React, Zustand and the screens load on demand when parked. | Made |
-| D2 | **Child data in the cloud.** The proposal syncs child profiles and collections to Supabase after parental consent. RULES 0 currently says children never send personal data anywhere and their profiles stay on the device. Options: (a) keep the rule: child progress stays on the device, and families move it with an export file or a device-to-device transfer; (b) change the rule: sync profiles that carry no name (an opaque id, avatar and age band; the nickname stays on the device), only after verifiable parental consent and a legal review. Engines are built so either works: the storage provider decides. | **Owner decides** before Phase 3 |
+| D2 | **Child data in the cloud.** The proposal syncs child profiles and collections to Supabase after parental consent. RULES 0 currently says children never send personal data anywhere and their profiles stay on the device. Options: (a) keep the rule: child progress stays on the device, and families move it with an export file or a device-to-device transfer; (b) change the rule: sync profiles that carry no name (an opaque id, avatar and age band; the nickname stays on the device), only after verifiable parental consent and a legal review. Engines are built so either works: the storage provider decides. | **Owner decides.** Until then the database refuses child profiles (`privacy.child_cloud_sync` is off and can only change by migration) |
 | D3 | **Passenger Mode while moving.** The proposal allows richer touch interaction for passengers. RULES 0 says nobody touches the screen while the car is moving, and the game cannot tell a passenger's phone from the driver's. Options: keep the rule (Passenger Mode is richer only when parked, and voice while moving), or allow touch on a device a grown-up has set up as a passenger device, never on the car's screen. | **Owner decides** |
 | D4 | **Server speech-to-text.** The proposal sends short, consented voice clips to a server. RULES 0 and the README promise that no audio leaves the device. Options: keep loudness only; try speech recognition on the device (the browser's built-in recognition is not reliably on-device: Chrome sends audio to Google); or consented server recognition after D2-style consent and a legal review. | **Owner decides**; loudness until then |
 | D5 | **Map tiles as cells before H3.** The game already works in zoom-14 tiles. They are stable, free and need no extra library. H3 is added only if hexagon cells give a measured benefit. | Made |
 | D6 | **AI content through an offline studio first.** It's written and AI-reviewed in Claude Code sessions, with no API key and no AI at runtime. An API adapter (Claude or OpenAI) comes later, behind the same review rules, once the owner approves a paid service (RULES 17). | Made (owner's choice) |
-| D7 | **Catalogs in content files, not database tables.** One reviewed, versioned source that works offline and is validated in the build. The database stores only ownership. | Made |
+| D7 | **Catalogs in content files, not database tables.** One reviewed, versioned source that works offline and is validated in the build. The database stores only ownership. | Replaced by D10 (owner's backend brief, December 2026) |
 | D8 | **Keep the Python audio step.** Piper is a Python tool; recording stays a build step. Content validation moves to TypeScript and Zod, so the game, the tools and the server share one schema. | Made |
 | D9 | **Two map renderers stay separate.** `tiles.js` decodes map data for game logic (what kind of place this is), and MapLibre draws the map. This keeps game logic working when no map can be drawn. | Made |
+| D10 | **The database is the authoring source; the game reads a published manifest.** The owner wants to add content from a dashboard without code. Catalog tables (`collectibles`, `vehicles`, `questions`, ...) hold drafts, reviews and history. Publishing writes one versioned manifest in the existing bundle format (`schema: 1`, `items[]`) to `content_publications`; the game loads it as one more source in `content.js` behind `remoteContent`, keeps the last good copy cached and never queries tables. The content files in `content/` stay the source for the built-in bundle and seed the database. Review rules (AI review for `origin: ai`, AI and human review for `origin: community`) are enforced by the database when an item is published. | Made |
