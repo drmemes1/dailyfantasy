@@ -76,6 +76,10 @@ module.exports = [
     c.ok(/Juniper: /.test(await p.textContent('.timeline')), 'Juniper\'s clips are listed');
     await p.waitForFunction(() => /[1-9][0-9.]* mi/.test(document.querySelector('.sim-summary')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
     c.ok(/[1-9][0-9.]* mi/.test(await p.textContent('.sim-summary')), 'distance builds up faster than real time: ' + (await p.textContent('.sim-summary')).slice(0, 80));
+    const deliberate = e => /Permissions policy violation: (microphone|geolocation)/.test(e);   // the frame is denied both on purpose
+    const online = p.errs.filter(e => !deliberate(e));
+    c.ok(online.length === 0, 'no script errors while online ' + online.join(' | '));
+    const crashes = []; p.on('pageerror', e => crashes.push(e.message));
     await p.check('input[aria-label=Offline]');
     await p.waitForFunction(() => /Network off/.test(document.querySelector('.timeline')?.textContent || ''));
     c.ok(true, 'the network can be switched off mid-drive');
@@ -84,9 +88,9 @@ module.exports = [
     await p.click('text=Stop and put my data back');
     c.ok(await p.evaluate(() => localStorage.getItem('tr_found') === '["keep-me"]' && localStorage.getItem('tr_asked') === null && !localStorage.getItem('groo-studio-sim-backup')), 'stopping puts this browser\'s game data back exactly');
     c.ok(!(await p.$('iframe.sim-frame')), 'the game frame is gone');
-    const errs = p.errs.filter(e => !/Permissions policy violation: (microphone|geolocation)/.test(e));   // the frame is denied both on purpose
-    c.ok(p.errs.length > errs.length, 'the simulated game is refused the microphone');
-    c.ok(errs.length === 0, 'no script errors ' + errs.join(' | '));
+    c.ok(p.errs.some(deliberate), 'the simulated game is refused the microphone');
+    // Offline, the map logs the tiles it couldn't load; that is expected. Nothing may crash.
+    c.ok(crashes.length === 0, 'nothing crashes offline or on stopping ' + crashes.join(' | '));
     await p.close();
   }],
 
