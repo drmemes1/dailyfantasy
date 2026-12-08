@@ -30,5 +30,14 @@ module.exports = [
     c.ok(JSON.stringify(kept) === '[1,2]', 'the game saves as before');
     c.ok(t.errs.length === 0, 'no script errors ' + t.errs.join(' | '));
     await t.ctx.close();
+
+    // Car pairing: with no backend configured there is nothing to link to, so the start screen stays as it was.
+    t = await page(b, U, '?flags=devicePairing');
+    await t.p.waitForFunction(() => window.GrooCloud, null, { timeout: 10000 });
+    await t.p.waitForTimeout(1500);
+    c.ok(await t.p.evaluate(() => !document.getElementById('carlink') && !document.getElementById('pairbox')), 'with no backend, no "Link this car"');
+    c.ok(!t.urls.some(u => /supabase/.test(u)), 'and nothing is contacted');
+    c.ok(t.errs.length === 0, 'no script errors ' + t.errs.join(' | '));
+    await t.ctx.close();
   }],
 ];

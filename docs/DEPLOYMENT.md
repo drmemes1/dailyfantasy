@@ -4,6 +4,12 @@ The game deploys exactly as before: Vercel runs `bash build.sh` and serves `publ
 
 Creating projects, adding keys to Vercel and merging to main are the owner's actions (CLAUDE.md, "Approval needed").
 
+## The Vercel project
+
+Groo deploys from one Vercel project only: **`dailyfantasy-q689`** (id `prj_dmjKosroh91Qs9mhICSUJH8MGiAp`), served at **https://car-groo.vercel.app** (its old address `dailyfantasy-q689.vercel.app` redirects there). Branch previews are at `dailyfantasy-q689-*.vercel.app`. The projects `dailyfantasy` and `dailyfantasy-3x7m` are leftovers: disconnect their Git (Settings → Git) so pushes build only once, and never set Groo's variables on them.
+
+Supabase Auth (Authentication → URL Configuration): Site URL `https://car-groo.vercel.app`; redirect URLs `https://car-groo.vercel.app/account`, `https://car-groo.vercel.app/admin`, and the same two paths on `https://dailyfantasy-q689-*.vercel.app` for previews.
+
 ## Environments
 
 | | Supabase | Vercel environment |
