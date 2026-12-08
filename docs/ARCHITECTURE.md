@@ -305,6 +305,16 @@ saved.backend()            // 'indexeddb', or 'localstorage' / 'memory' where In
 - **Cost.** `zod/mini` added about 25 KB to `engine.js` (8 KB gzipped): from 6.8 KB to 31.6 KB.
 - **Privacy.** Nothing here leaves the device. The only child data is `family` (first names or nicknames, age bands, avatars), as before.
 
+### How the parked screens load (step F5)
+
+- **Two scripts.** `src/screens/` (React) builds into its own script, `screens.js`, which sets `window.GrooScreens`. `index.html` never lists it.
+- **The loader.** `GrooEngine.loadScreens()` adds `screens.js` the first time a parked screen is drawn, and returns the same promise after that. The engine knows the screens only by type (`import type`), so React is not part of `engine.js`.
+- **The interface.** Each screen is one function, `GrooScreens.<screen>(box, props)`, that draws into a box at once (`flushSync`), so the caller can rely on what is on screen. Screens only draw what they are given. The rules stay in the engines; the game scripts pass in the engines' answers (for the card book, `cards()`, `owned()` and `progress()` from the collection engine).
+- **Which screens.** The garage (`Garage.tsx`), roll call (`Crew.tsx`), family moments (`Moments.tsx`) and the card book (`CardBook.tsx`). The garage draws before every trip, so in practice `screens.js` is fetched once per visit, parked, before the car moves. Nothing in the car view's once-a-second loop is React.
+- **The test.** A browser test checks that the start screen with nothing to show doesn't fetch `screens.js`, that the garage fetches it, that the card book later uses the same copy (one fetch in all), and that the start-up scripts stay at or under their size before F5 (164,672 bytes, MapLibre aside). Each screen has its own browser test.
+- **Cost.** React 19 makes `screens.js` about 220 KB (69 KB gzipped), fetched only when parked. The loader added 0.4 KB to `engine.js`; the drawing code that left `book.js`, `together.js`, `garage.js` and `index.html` more than made up for it.
+- **Zustand** waits until a screen needs shared state. So far each screen gets everything it shows from its caller.
+
 ## 4. Repository structure (target)
 
 ```

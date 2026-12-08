@@ -288,18 +288,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <p>Pick who is playing while you are parked. After that nobody needs to touch the screen: Juniper asks out loud, and you answer out loud.</p>
   <div id="crew" style="display:none">
     <h2>Who's riding?</h2>
-    <div id="crewlist"></div>
-    <button id="crewadd" class="soft">Add a rider</button>
-    <div id="crewform" style="display:none">
-      <label class="cf"><span>First name or nickname</span><input id="cfname" maxlength="20" autocomplete="off" spellcheck="false"></label>
-      <div class="cf"><span>Age</span><div class="chips" id="cfbands"></div></div>
-      <div class="cf"><span>Avatar</span><div class="chips av" id="cfavatars"></div></div>
-      <label class="cf"><span>Callsign Juniper says</span><select id="cfcall"></select></label>
-      <label class="cf"><span>Favourite ride</span><select id="cfride"></select></label>
-      <label class="cf tick"><input type="checkbox" id="cfdriver"><span>This is the driver. Juniper never asks the driver anything.</span></label>
-      <label class="cf tick" id="cfjoinsrow"><input type="checkbox" id="cfjoins"><span>The driver plays along, out loud only.</span></label>
-      <div class="cfbtns"><button id="cfsave" class="go">Save</button><button id="cfremove" class="soft">Remove</button><button id="cfcancel" class="soft">Cancel</button></div>
-    </div>
+    <div id="crewbox"></div>
     <p class="small">Names stay in this browser and are never sent anywhere. Juniper calls each person by their callsign.</p>
     <label class="opt" id="namesopt" style="display:none"><input type="checkbox" id="nameson"><span><b>Juniper says first names.</b> Downloads Juniper's list of about 500 recorded first names in one go, so the name you typed is looked up on this device and never sent. Names not on the list use the callsign.</span></label>
   </div>
@@ -319,33 +308,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="setupbook" style="display:none"><h2>Card book</h2><div id="setupcards" class="bookcards"></div></div>
 </div>
 
-<div id="garage">
-  <div class="gscreen">
-    <div class="ghead"><div><h1>Pick your ride</h1><div class="sub">Match the car you are riding in, or use one you drew.</div><div class="sub" id="gems" style="display:none"><b id="gemCount">0</b> Groo Gems · <span id="gemNote">Cards and kindness earn gems.</span></div></div><button class="go" id="startTrip">Start the trip</button></div>
-    <div class="hero">
-      <div class="sun"></div><div class="hill1"></div><div class="hill2"></div><div class="road"></div><div class="lane"></div>
-      <span class="chip" id="rideName">Swift · Sedan</span>
-      <div class="shadow" id="shadow"></div><canvas id="sideCar"></canvas>
-      <div class="maptile" id="maptile"><div class="strip"></div><canvas id="topCar"></canvas><span>On the map</span></div>
-      <div id="pad">
-        <canvas id="padCanvas" width="560" height="260"></canvas>
-        <div class="tools">
-          <button id="padClear">Start again</button>
-          <label>Use a photo<input type="file" id="padPhoto" accept="image/*"></label>
-          <button class="use" id="padDone">Use my drawing</button>
-        </div>
-      </div>
-    </div>
-    <div><span class="label">Shape</span><div class="shapes" id="shapes"></div></div>
-    <div class="gfoot"><div class="paints"><span class="label" style="margin-right:8px">Paint</span><span id="paints" style="display:flex;gap:12px;flex-wrap:wrap"></span><b id="paintName" style="font-size:18px;margin-left:8px"></b></div><span class="note">A grown-up says yes before a drawing goes on the big screen.</span></div>
-  </div>
-  <div id="gate"><div class="box">
-    <h2>Grown-up check</h2>
-    <img id="gateImg" alt="The drawing">
-    <div class="note">Is this OK to show on the car screen? It stays on this device.</div>
-    <div class="row"><button class="go" id="hold"><i></i>Hold to say yes</button><button class="quiet" id="gateNo">Not now</button></div>
-  </div></div>
-</div>
+<div id="garage"></div>   <!-- src/screens/Garage.tsx, drawn by garage.js when parked -->
 
 <div id="game">
   <!-- shown when the map cannot be: waiting for location, map turned off, or a screen without 3D -->
@@ -825,7 +788,7 @@ async function start(){
 }
 // Start screen, then Pick your ride, then the trip. All of this happens while parked.
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#setup').style.display='none';Garage.show()});
-$('#startTrip').onclick=start;
+Garage.startWith(start);
 </script>
 <script src="together.js"></script>
 <script src="book.js"></script>

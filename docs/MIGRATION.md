@@ -24,7 +24,7 @@ Priorities from the owner: the world engine, the collection engine and the encou
 | **F3. Saved data** (done; the localStorage mirror goes in the release after) | An IndexedDB wrapper with a schema version and migrations. A one-time migration reads every `tr_*` and `groo_*` key, writes it into the new store, and keeps the old keys for one release in case of rollback. Zod schemas for saved data. | Upgrading a browser with old data keeps the family, rides, moments and progress (tested with a saved snapshot) | Medium |
 | **F4a. Collection engine** (done, behind the flag: 29 cards published; the mountain peak waits for peak data) | The collectible schema; the 30 cards in `cards-draft.md` become content files with art placeholders and an AI review. Discoveries come from encounters (`COLLECTIBLE_DISCOVERED`), with duplicates handled. A parked-only collection screen. Behind the `collection` flag. | 30 published collectibles; a simulated drive discovers them as expected; the same seed gives the same discoveries | Medium |
 | **F4b. Economy and garage** (done, behind the `economy` flag; accessories wait for the garage engine) | The local gem ledger (append-only, with reward keys) shaped exactly like the future server ledger. Gems for discoveries, duplicates and kindness; rides and accessories bought with gems in the garage. Behind the `economy` flag. | Replaying the same reward key never adds gems twice; the balance always equals the ledger | Medium |
-| **F5. React screens** | Setup, garage, collection, family and moments move to React, loaded only when parked. The car view stays plain DOM (D1). | The car screen's start-up JavaScript doesn't grow; parked screens load on demand | Medium |
+| **F5. React screens** (done: the garage, roll call, family moments and the card book; the in-car Tesla check is still to do) | Setup, garage, collection, family and moments move to React, loaded only when parked. The car view stays plain DOM (D1). | The car screen's start-up JavaScript doesn't grow; parked screens load on demand | Medium |
 | **F6. Missions and expeditions** | The mission engine over events; expeditions as content (theme, encounter weights, map theme, missions). | A new expedition is only content files | Medium |
 | **F7. Accounts (Phase 3)** | Supabase project, parent-only sign-in, tables from the architecture, server ledger, sync. **Only after the owner's go-ahead, decision D2 and a legal review** (children's privacy law). | Row Level Security tests pass; no child data leaves the device unless D2 says otherwise | Large |
 | **F8. AI and speech** | The AI content adapter behind the review rules; speech per D4. **Only after the owner approves paid services and D4.** | The game still works fully with both turned off | Medium |
@@ -50,7 +50,7 @@ The Tesla FPS reading and the in-car check happen at F0 (diagnostics) and again 
 11. A Zod content schema that replaces `content/schema.json`, used by the game, the studio and the build (done: `src/content/schema.ts`; `content/schema.json` is generated from it).
 
 **Later (waiting on decisions or approvals):**
-12. F5: React screens.
+12. F5: React screens (done: `screens.js` loaded on demand, with the garage, roll call, family moments and the card book). The Tesla checklist runs again after F5.
 13. F6: missions and expeditions.
 14. F7: accounts and sync (D2, legal review, owner's go-ahead).
 15. F8: AI adapter and speech (paid-service approval, D4).

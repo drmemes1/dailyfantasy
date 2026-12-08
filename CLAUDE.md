@@ -28,6 +28,7 @@ Merging to main; making the repository public; launching publicly; anything that
 - Move existing code behind interfaces rather than rewriting it. Delete the old path in the same change.
 - Keep the app deployable after every commit. Unfinished features go behind a flag in `flags.json`.
 - Game rules live in engines and content, never in screens. Engines talk through the event bus.
+- Parked screens are React, in `src/screens/`, built into `screens.js` and loaded with `GrooEngine.loadScreens()` only when one is drawn. Never list `screens.js` in `index.html` or import React into the engine or the car view (D1).
 - Content is data: never hardcode a question, collectible or vehicle in code. What content may hold is defined once in `src/content/schema.ts`; after changing it, run `node tools/content_schema.mts write`.
 - A new kind of encounter is one module registered with the encounter engine (`E.encounters.register`). Never start one from the game loop or set the session yourself.
 - Randomness goes through the seeded generator (from step F2a), so a drive can be replayed.

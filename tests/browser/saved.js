@@ -23,6 +23,7 @@ module.exports = [
       await p.goto(U + '?flags=rollCall,familyGames');
       await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
       await p.waitForFunction(() => document.querySelectorAll('#crewlist .rider').length > 0, null, { timeout: 20000 }).catch(() => {});
+      await p.waitForFunction(() => document.querySelectorAll('#momentlist .moment').length > 0, null, { timeout: 20000 }).catch(() => {});
       return p.evaluate(() => ({
         sofar: document.querySelector('#sofar').textContent,
         nick: document.querySelector('#nickon').checked,

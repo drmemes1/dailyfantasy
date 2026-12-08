@@ -232,7 +232,7 @@ const Together = (() => {
     const box = $('#moments'); if (!box) return;
     const list = moments();
     box.style.display = on('familyGames') && list.length ? '' : 'none';
-    $('#momentlist').innerHTML = list.slice(-12).reverse().map(m => `<div class="moment"><small>${esc(m.date)} · ${esc(m.title)}</small><b>${esc(m.prompt)}</b><span>${m.who.length ? esc(m.who.join(', ')) : 'The whole car'}</span></div>`).join('');
+    if (list.length || $('#momentlist').childElementCount) GrooEngine.loadScreens().then(ui => ui.moments($('#momentlist'), { list })).catch(() => {});   // src/screens/Moments.tsx
   }
 
   // ---------------------------------------------------------------- the family panel inside Ask Groo (parked only)
@@ -250,7 +250,6 @@ const Together = (() => {
   }
 
   // ---------------------------------------------------------------- roll call screen (start screen, parked)
-  let editing = null;
   function setupUI() {
     const crew = $('#crew'); if (!crew) return;
     crew.style.display = on('rollCall') ? '' : 'none';
@@ -263,43 +262,24 @@ const Together = (() => {
     });
     $('#nameson').checked = Family.namesOn();
     $('#nameson').onchange = e => Family.setNames(e.target.checked);
-    // the form
-    $('#cfavatars').innerHTML = Family.AVATARS.map(a => `<button type="button" data-a="${a}" aria-label="${a}">${EMOJI[a]}</button>`).join('');
-    $('#cfbands').innerHTML = Family.BANDS.map(b => `<button type="button" data-b="${b}">${BAND_NAMES[b]}</button>`).join('');
-    $('#cfcall').innerHTML = Content.query('callsign').map(c => `<option value="${esc(c.id)}">${esc(c.text)}</option>`).join('');
-    Cars.load().then(() => { $('#cfride').innerHTML = '<option value="">No favourite</option>' + Cars.SHAPES.filter(s => s.status === 'ready').map(s => `<option value="${esc(s.id)}">${esc(s.name)}${s.kind ? ' · ' + esc(s.kind) : ''}</option>`).join(''); });
-    $('#cfavatars').onclick = e => { const b = e.target.closest('button'); if (b) pressOnly('#cfavatars', b); };
-    $('#cfbands').onclick = e => { const b = e.target.closest('button'); if (b) pressOnly('#cfbands', b); };
-    $('#cfdriver').onchange = e => { $('#cfjoinsrow').style.display = e.target.checked ? '' : 'none'; };
-    $('#crewadd').onclick = () => edit(null);
-    $('#cfcancel').onclick = () => { $('#crewform').style.display = 'none'; editing = null; };
-    $('#cfremove').onclick = () => { if (editing) Family.remove(editing); $('#crewform').style.display = 'none'; editing = null; drawCrew(); };
-    $('#cfsave').onclick = () => {
-      const pressed = s => { const b = document.querySelector(s + ' [aria-pressed="true"]'); return b ? b.dataset.a || b.dataset.b : null; };
-      Family.put({ id: editing, name: $('#cfname').value, band: pressed('#cfbands'), avatar: pressed('#cfavatars'), callsign: $('#cfcall').value, ride: $('#cfride').value, driver: $('#cfdriver').checked, joins: $('#cfjoins').checked });
-      $('#crewform').style.display = 'none'; editing = null; drawCrew();
-    };
+    Cars.load().then(drawCrew);   // the favourite-ride list comes from the garage
     drawCrew(); showMoments();
     $('#momentclear').onclick = () => { E.saved.remove('moments'); showMoments(); };
   }
-  function pressOnly(sel, b) { document.querySelectorAll(sel + ' button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-  function edit(id) {
-    const r = Family.riders().find(x => x.id === id) || { band: '7-10', avatar: Family.AVATARS[Family.riders().length % 12], callsign: (Content.query('callsign')[Family.riders().length] || {}).id };
-    editing = id;
-    $('#cfname').value = id ? r.name : '';
-    pressOnly('#cfavatars', document.querySelector(`#cfavatars [data-a="${r.avatar}"]`));
-    pressOnly('#cfbands', document.querySelector(`#cfbands [data-b="${r.band}"]`));
-    if (r.callsign) $('#cfcall').value = r.callsign;
-    $('#cfride').value = r.ride || '';
-    $('#cfdriver').checked = !!r.driver; $('#cfjoins').checked = !!r.joins; $('#cfjoinsrow').style.display = r.driver ? '' : 'none';
-    $('#cfremove').style.display = id ? '' : 'none';
-    $('#crewform').style.display = 'flex'; $('#cfname').focus();
-  }
+  // The list and the form are src/screens/Crew.tsx, loaded with the other parked screens. Family decides what a rider may hold.
   function drawCrew() {
-    const rs = Family.riders();
-    $('#crewlist').innerHTML = rs.map(r => `<button class="rider" data-id="${r.id}"><span class="av">${EMOJI[r.avatar] || ''}</span><span><b>${esc(r.name)}</b><small>${r.driver ? 'Driver' + (r.joins ? ' · plays along' : '') : esc(BAND_NAMES[r.band])}${callName(r) ? ' · ' + esc(callName(r)) : ''}</small></span></button>`).join('') || '<span class="empty">Nobody yet. Add each person in the car.</span>';
-    document.querySelectorAll('#crewlist .rider').forEach(b => b.onclick = () => edit(b.dataset.id));
-    $('#crewadd').style.display = rs.length >= 8 ? 'none' : '';
+    if (!on('rollCall')) return;
+    const rs = Family.riders(), calls = Content.query('callsign');
+    GrooEngine.loadScreens().then(ui => ui.crew($('#crewbox'), {
+      riders: rs, canAdd: rs.length < 8,
+      fresh: { band: '7-10', avatar: Family.AVATARS[rs.length % 12], callsign: (calls[rs.length] || {}).id || null, ride: null, driver: false, joins: false },
+      avatars: Family.AVATARS.map(a => ({ id: a, emoji: EMOJI[a] })),
+      bands: Family.BANDS.map(b => ({ id: b, name: BAND_NAMES[b] })),
+      callsigns: calls.map(c => ({ id: c.id, text: c.text })),
+      rides: (Cars.SHAPES || []).filter(s => s.status === 'ready').map(s => ({ id: s.id, name: s.name + (s.kind ? ' · ' + s.kind : '') })),
+      onSave: r => { Family.put(r); drawCrew(); },
+      onRemove: id => { Family.remove(id); drawCrew(); },
+    })).catch(() => {});
   }
   async function init() {
     await Promise.all([Flags.load(), Content.load(), E.saved.ready]);
