@@ -331,16 +331,59 @@ Today's `content/*.txt` and `content/*.json` authoring formats stay. The content
 
 ## 5. Data and database (step F7; see [BACKEND_PLAN.md](BACKEND_PLAN.md), [DATABASE.md](DATABASE.md), [SECURITY.md](SECURITY.md))
 
-Supabase provides Postgres, Auth and Storage. The schema lives in versioned migrations under `supabase/migrations/` and is tested on a local Postgres in `tests/db/`. No Supabase project exists until the owner creates one.
+Supabase provides Postgres, Auth and Storage. The schema lives in versioned migrations under `supabase/migrations/` and is tested on a local Postgres in `tests/db/`. One Supabase project exists (development); staging and production wait for the owner.
 
-- **Two kinds of data, kept apart.** Published content reaches the game as one versioned manifest, baked into the build so Juniper can voice it (decision D10, revised in Phase 4). Private player state (wallets, ownership, profiles) is read and written per family through Row Level Security.
-- **Accounts are adults only.** `auth.users` holds parents and staff. Player profiles belong to a family and are never accounts.
-- **Child profiles in the cloud are refused by the database** while the locked setting `privacy.child_cloud_sync` is off (decision D2). Adult profiles sync.
-- **Row Level Security on every table.** A row is visible only to adults in its family; catalog rows are public only when published; admin rights come from `admin_role_assignments`, checked in the database, and need a second factor (`aal2`).
-- **Trusted writes are database functions.** Rewards, purchases, adjustments and guest import each run in one transaction with an idempotency key (`processed_operations`, `unique(profile_id, idempotency_key)` on the ledger). The browser has no write access to wallets, ownership, roles or the audit log.
-- **Amounts come from the server.** The client says what happened (this collectible, this reward kind); the database looks up the amount, applies the daily cap and refuses unpublished items.
-- **No location history and no audio tables.** `game_sessions` (later) stores start, end, mode and device count only.
-- **Keys:** the publishable key may be in the browser; the service role key only in server environment variables.
+**D2 is decided: option B.** Families can sign in and sync, behind flags that are all off by default (`accounts`, `cloudSync`, `childCloudSync`, `devicePairing` in `flags.json`). It is built now and switched on later, not at public launch. Testing uses synthetic profiles and adult testers only.
+
+### What is stored, and what is not
+
+| Kept in the cloud | Stays on the device |
+|---|---|
+| Parent accounts (email, for signing in) | Every name: riders' first names, nicknames, callsigns |
+| Families, memberships (owner, guardian, member) | Age bands (they choose the questions on the device) |
+| Player profiles: a random id, `adult`, `child` or `shared`, an avatar id, the chosen ride | Drawings, the travel journal, family moments (they hold names or places) |
+| The shared family collection (one `shared` profile per family) and each child's own | Map and display settings for this screen |
+| Gems: the ledger, with the game's reward keys as idempotency keys | Anything about where the car is or was |
+| Collections, rides and accessories owned, avatars, missions, achievements, question progress | Audio (D4) |
+| Parental consent records, privacy settings, paired devices, deletion requests | |
+
+Never asked for, anywhere: a child's email, full name or birth date. No precise location history: places are never stored with a time.
+
+### Tables (F7 adds the ones in bold)
+
+- `families`, `family_memberships`, `user_profiles`: as before. Accounts are adults only.
+- `player_profiles`: the **nickname and age band columns are removed**; a profile is a random id, a kind, an avatar and a ride. **A `shared` profile** is made with every family and holds the family book and the family wallet (the device's profile `family`).
+- **`profile_progress`** (profile, name, value, version): the saved values that sync, from an allow-list: `collection`, `found`, `asked`, `disc`, `score`, `ride`, `used`, `avatar`, `missions`, `achievements`. Values are size-limited JSON. A write names the version it started from; if the server has moved on, the write is refused and the device merges (below).
+- **`family_settings`** (privacy settings, one row per family): sync on or off, pairing allowed, and children's cloud sync. Off is the default for children; it also needs the locked database setting `privacy.child_cloud_sync` and a parental consent record.
+- **`paired_devices`** and **`pairing_codes`**: a car linked to a family. Only a hash of the device's secret is stored.
+- Wallets, the ledger, ownership, consent and deletion requests: as before.
+
+### Who can do what (Row Level Security on every table)
+
+- A family's rows are visible only to the adults in it. Another family's rows are invisible, and writes to them are refused; `tests/db/` tries both for every table.
+- Nothing family-owned is written directly from the browser except renaming a family and choosing an avatar or ride. Gems, ownership, progress, pairing and settings go through database functions that check the caller, run in one transaction, and are idempotent.
+- **Children's profiles are refused by the database** unless all three hold: the locked setting `privacy.child_cloud_sync` (off until the privacy review and verifiable parental consent are in place, and changed only by a migration), the family's own setting, and an unrevoked `child_cloud_sync` consent record. Revoking that consent deletes the family's child profiles from the cloud.
+- Staff have no access to family tables. Support reads go through audited functions that never return names.
+
+### Device pairing (the car never signs in)
+
+1. The car, parked, calls `pair_start()` and shows a six-character code and a QR code for `/account#pair=CODE`. The code expires after 10 minutes. The car keeps a random device secret; the database keeps only its SHA-256 hash.
+2. A parent, signed in on a phone, approves the code for one family with `pair_approve(code, family)`. Wrong codes are counted, and an account that keeps guessing is stopped for an hour.
+3. The car learns it is linked with `pair_status(secret)`. From then on it calls `device_call(secret, operation, arguments)`, which checks the secret and acts for that family only, with the same functions and checks a signed-in parent uses.
+4. A parent unlinks a car from the account page (`pair_unlink(device)`), or the car unlinks itself. An unlinked car falls back to guest play with what it has saved.
+
+### Sync (offline first)
+
+- The game keeps reading and writing `GrooEngine.saved` exactly as today. Sync is a storage provider behind it (`src/backend/`): it watches writes to the allow-listed names, queues them in the outbox, and sends them when there is a connection. The game never waits for it.
+- Gems and cards keep their reward keys. The server ledger uses the same key as its idempotency key, so a reward replayed by the outbox, a second device or a guest import counts once.
+- Conflicts: the server keeps a version per value. Card books and question lists merge as sets (union); counts take the larger value; the chosen ride and avatar take the latest write. Gems are never merged: the server ledger is the balance.
+- **Guest mode is unchanged.** Signing in, or pairing a car, offers to move this device's progress into the family once (`import_guest_progress`, with the existing gem cap).
+
+### Privacy controls
+
+Export (`export_my_data`), account deletion (requested by the parent, processed with the audit log), consent records and revoking them, privacy settings, and unlinking devices are all on the account page from the first release.
+
+- **Keys:** only the publishable (anon) key reaches the browser, and RLS is what makes it safe. The service role key lives only in server environment variables, and nothing in the browser or the car needs it.
 
 ## 6. Procedural world
 

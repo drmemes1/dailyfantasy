@@ -9,6 +9,10 @@
     "collection": false,
     "economy": false,
     "namesPack": false,
-    "remoteContent": false
+    "remoteContent": false,
+    "accounts": false,
+    "cloudSync": false,
+    "childCloudSync": false,
+    "devicePairing": false
   }
 }
