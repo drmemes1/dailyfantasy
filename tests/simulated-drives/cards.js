@@ -52,7 +52,7 @@ module.exports = [
 
   ['gems: a ride is bought once in the garage, with a second tap', async (b, U, c) => {
     const p = await open(b, U, '?flags=economy');
-    await p.waitForFunction(() => window.Flags && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
+    await p.waitForFunction(() => typeof Flags !== 'undefined' && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
     await p.evaluate(() => Groo.engine.wallet.apply({ rewardKey: 'test:1', amount: 30, reason: 'discovery', ref: 'c-cow' }));
     await p.click('button[data-m="m"]');
     await p.waitForSelector('#shapes button[data-id="plane"]');
@@ -67,7 +67,7 @@ module.exports = [
     await p.click('#shapes button[data-id="sedan"]');
     c.ok(!(await tile('jetski')).locked, 'a ride bought stays unlocked');
     await p.reload();
-    await p.waitForFunction(() => window.Flags && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
+    await p.waitForFunction(() => typeof Flags !== 'undefined' && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
     const w = await p.evaluate(() => ({ balance: Groo.engine.wallet.balance(), bought: Groo.engine.wallet.bought(), again: Groo.engine.wallet.apply({ rewardKey: 'test:1', amount: 30, reason: 'discovery', ref: 'c-cow' }).ok }));
     c.ok(w.balance === 5 && w.bought.join() === 'ride:jetski', 'after a reload: 5 gems, the jet ski still bought');
     c.ok(!w.again, 'a reward key already counted adds nothing after a reload');
