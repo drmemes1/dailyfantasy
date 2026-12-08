@@ -784,18 +784,21 @@ async function start(){
   const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   E.world.start();   // the route simulator with ?sim=…, otherwise the device's location
   // The microphone opens once, after the tap that started the trip; it is read only inside listening windows.
+  // Juniper's servers (speech and AI) accept a car linked to the family: "Device <link secret>". Unlinked cars send nothing.
+  const carToken=()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null};
   mic=E.saved.get('mic')==='off'?null:await GrooEngine.openMicrophone(ctx);   // Grown-ups can turn the microphone off
   const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
       :mic?mic.asMicrophone(()=>hearAge,showLevel):async({maxMs})=>{await wait(Math.min(maxMs,7000));return{spoke:false,clip:null}},
-    stt:said?GrooEngine.scriptedSpeech(said.split('|')):null,
+    // Cloud speech (voiceCloud flag) goes through our own server with the car's link; the gate keeps children's voices on the device.
+    stt:said?GrooEngine.scriptedSpeech(said.split('|')):Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,timeoutMs:said?undefined:6000,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
   const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
   // and Juniper plays her recordings.
   // The AI layer is its own script (ai.js), fetched only when AI answers are on.
-  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null}})}).catch(()=>{});
+  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:carToken})}).catch(()=>{});
   tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
