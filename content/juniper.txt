@@ -307,3 +307,22 @@ say: Three in a row! Everybody joined in, so the car is glowing. Here are some b
 
 id: streak2
 say: Another streak! You are the most joined-in car on the road.
+
+# Map treasures: Juniper remarks once when a rare one comes into view. She never says where to go.
+id: shiny_park
+say: Ooh, something shiny over by the park.
+
+id: shiny_playground
+say: Ooh, something shiny near a playground.
+
+id: shiny_library
+say: Ooh, something shiny by a library.
+
+id: shiny_museum
+say: Ooh, something shiny near a museum.
+
+id: shiny_any
+say: Ooh, I can see something shiny on the map.
+
+id: maptreasure
+say: A map treasure! Let's see what it is.

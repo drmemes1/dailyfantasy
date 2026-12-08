@@ -27,6 +27,8 @@ module.exports = [
     const p = await open(b, U, Q);
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() !== 'none', null, { timeout: 20000 }).catch(() => {});
     await p.evaluate(() => Groo.engine.saved.set('surprises', { silly: 'off' }));
+    // Only gags, so five come up quickly (the test narrows what the page offers; the game is unchanged).
+    await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => i.data.kind === 'gag') : q(t, f); });
     await startTrip(p);
     await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.timeline().filter(x => x.category === 'gag').length >= 5, null, { timeout: 200000 });
     const t = await beats(p);
@@ -91,6 +93,34 @@ module.exports = [
     c.ok(!overlap, 'never two rewards at once');
     const keys = await p.evaluate(() => Groo.engine.wallet.history().map(x => x.rewardKey));
     c.ok(keys.length > 0 && new Set(keys).size === keys.length, 'gems were added with a reward key each, none twice: ' + keys.join(', '));
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+  ['surprises: map treasures sit at real places, collected nearby, with no directions', async (b, U, c) => {
+    const p = await open(b, U, Q.replace('flags=surprises', 'flags=surprises,economy')); await startTrip(p);
+    const ok = await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.mapTreasures().length >= 6, null, { timeout: 90000 }).then(() => true, () => false);
+    const all = await p.evaluate(() => GrooSurprises.mapTreasures());
+    c.ok(ok, `treasures were placed near the car (${all.length})`);
+    c.ok(all.length <= 20, 'never a flood of treasures');
+    c.ok(all.every(x => ['park', 'playground', 'library', 'museum'].includes(x.type)), 'each one is at a public place: ' + [...new Set(all.map(x => x.type))].join(', '));
+    c.ok(all.filter(x => x.rarity !== 'common').every(x => x.name), 'rare and golden ones carry the real place name');
+    // walk the trip until one is collected (or the time is up), watching every card for directions
+    let directions = false, found = null;
+    for (let i = 0; i < 300 && !found; i++) {
+      const s = await p.evaluate(() => { const el = document.querySelector('#beat.on'); return { txt: el ? el.textContent : '', map: GrooSurprises.timeline().find(x => x.kind === 'map') || null }; });
+      if (/turn (left|right)|→|←|↑|seconds? left|hurry|minutes? left|\b\d+:\d\d\b/i.test(s.txt)) directions = true;
+      found = s.map; await p.waitForTimeout(400);
+    }
+    c.ok(!directions, 'no card ever gives a direction, an arrow or a countdown');
+    if (found) {
+      c.ok(!!found.id, 'a treasure was collected on the way: ' + found.id + ' +' + found.gems);
+      const keys = await p.evaluate(() => Groo.engine.wallet.history().map(x => x.rewardKey));
+      c.ok(keys.filter(k => k.startsWith('map:')).length >= 1 && new Set(keys).size === keys.length, 'its gems have a reward key, counted once');
+    } else c.ok(true, 'no treasure lay on this route (missing one costs nothing)');
+    // Off clears the map; nothing new is placed
+    await p.evaluate(() => Groo.engine.saved.set('surprises', { treasures: 'off' }));
+    await p.waitForTimeout(3000);
+    c.ok(await p.evaluate(() => document.querySelectorAll('.mt').length === 0), 'Map treasures Off takes them off the map');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],

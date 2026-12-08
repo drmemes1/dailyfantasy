@@ -405,6 +405,8 @@ def check(it, where, problems):
             say('a mystery box prize needs gems from 0 to 10 (0 is a joke prize)')
         if d.get('puff') not in (None, 'green', 'grey', 'white'):
             say('puff must be green, grey or white')
+        if d.get('kind') == 'prize' and not d.get('emoji'):
+            say('a map-treasure prize needs an emoji')
     # Who wrote it, and who has checked it. AI-written items need the AI reviewer's pass before they are published.
     # Items from outside the team (community) also need a person's review: nothing written by the public reaches a child without it.
     if it['origin'] not in ORIGINS:
@@ -450,7 +452,33 @@ def compile_all(sources=SOURCES, everything=False):
                     items.append(dict(it, file=rel))
         except Bad as e:
             problems.append(str(e))
+    problems += treasure_config()[1]
     return items, narration, problems
+
+
+# Map treasures sit only at real public places. These kinds are never used: nobody is sent to a school, a fire station or an airport.
+TREASURE_NEVER = {'school', 'fire_station', 'airport'}
+
+
+def treasure_config():
+    """The "treasures" settings in content/surprises.json (the studio edits them), checked. Returns (config, problems)."""
+    c = json.load(open(P('content', 'surprises.json'), encoding='utf-8')).get('treasures') or {}
+    kinds = {t['id'] for t in json.load(open(P('places.json'), encoding='utf-8'))['types']}
+    bad = []
+    pl = c.get('places', [])
+    if not pl or any(p not in kinds or p in TREASURE_NEVER for p in pl):
+        bad.append('treasures.places must list public place kinds from places.json (never ' + ', '.join(sorted(TREASURE_NEVER)) + ')')
+    n = c.get('count', [6, 10])
+    if not (isinstance(n, list) and len(n) == 2 and all(isinstance(x, int) for x in n) and 1 <= n[0] <= n[1] <= 12):
+        bad.append('treasures.count must be [fewest, most], from 1 to 12')
+    if not (0.25 <= c.get('radiusMiles', 2) <= 3 and 0.1 <= c.get('nearbyMiles', 0.5) <= c.get('radiusMiles', 2)):
+        bad.append('treasures.radiusMiles must be 0.25 to 3, and nearbyMiles 0.1 up to radiusMiles')
+    if not (20 <= c.get('collectMetres', 50) <= 100):
+        bad.append('treasures.collectMetres must be 20 to 100')
+    g = c.get('gems', {})
+    if any(not isinstance(g.get(r, 0), int) or not 0 <= g.get(r, 0) <= 20 for r in ('common', 'rare', 'golden')):
+        bad.append('treasures.gems must be whole numbers from 0 to 20')
+    return c, ['content/surprises.json: ' + b for b in bad]
 
 
 def bundle(items):
@@ -463,7 +491,7 @@ def bundle(items):
         'version': now[:10] + '-' + slug(body),   # changes whenever the content changes
         'built': now,
         'counts': {t: sum(1 for i in items if i['type'] == t) for t in sorted({i['type'] for i in items})},
-        'config': {'far': far, 'placeLimits': places.get('limits', {})},
+        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0]},
         'items': items,
     }
 

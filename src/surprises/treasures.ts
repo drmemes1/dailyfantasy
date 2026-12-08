@@ -57,7 +57,8 @@ export function scatter(o: { at: { lat: number; lon: number }; places: Place[]; 
     const p = pool.splice(Math.floor(o.rand() * pool.length), 1)[0];
     if (out.some(t => miles(t, p) < 0.1)) continue;
     const d = miles(o.at, p), r = o.rand();
-    const rarity: Rarity = d >= c.goldenFrom && r < c.goldenChance ? 'golden' : d >= c.rareFrom && r < c.goldenChance + c.rareChance ? 'rare' : 'common';
+    // rare and golden ones show the real place name, so only a named place can be one
+    const rarity: Rarity = !p.name ? 'common' : d >= c.goldenFrom && r < c.goldenChance ? 'golden' : d >= c.rareFrom && r < c.goldenChance + c.rareChance ? 'rare' : 'common';
     out.push({ id: `${p.type}:${p.lat.toFixed(4)},${p.lon.toFixed(4)}`, lat: p.lat, lon: p.lon, type: p.type, name: p.name || null, rarity, found: false, told: false });
   }
   return out;

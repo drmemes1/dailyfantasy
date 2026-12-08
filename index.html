@@ -793,7 +793,10 @@ async function start(){
     items:()=>Content.query('beat'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
     silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{if(h.silentMic)micSilent=true;return h.spoke}):Promise.resolve(null),   // loudness only
-    miles:()=>dist,gems:(k,n,r,ref)=>Flags.on('economy')&&E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok})).catch(e=>console.error(e));
+    miles:()=>dist,gems:(k,n,r,ref)=>Flags.on('economy')&&E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,
+    // map treasures: only with a real position and the map showing; the position is used now and never kept
+    position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),marker:(el,la,lo)=>WorldMap.marker(el,la,lo),
+    mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures')})).catch(e=>console.error(e));
   try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}
   buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}

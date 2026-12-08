@@ -9,7 +9,7 @@ Something fun happens all the time on a drive, and a question is only one beat i
 | b | Beat scheduler, gags (30), Silly sounds setting | built |
 | c | Shout moments (12), dares (30), silly voices (15), would-you-rathers (25), world gags (12) | built |
 | d | Hitchhikers (8), mystery boxes, chases, streaks | built |
-| e | Map treasures | |
+| e | Map treasures (6 prize kinds) | built |
 
 ## How a drive is paced
 
@@ -62,6 +62,28 @@ short moment (the `surprise` encounter, priority 34, which counts as a beat for 
 Gems only with the `economy` flag on, each with its own reward key (counted once only). A gift, a box prize or a chase
 counts as a discovery; a streak as a mission. Nothing is ever given for speed.
 
+## Map treasures (stage e)
+
+6 to 10 treasures sit at real public places within about 2 miles of the car: parks, playgrounds, libraries and museums
+by default (the studio chooses from places.json; schools, fire stations and airports are never used). More are placed
+as the car moves on. Each looks like its rarity:
+
+| Rarity | Looks | Name shown | Gems |
+|---|---|---|---|
+| Common | white circle, chest | no | 2 |
+| Rare (0.4 miles or further) | blue ring, gem | the real place name | 5 |
+| Golden (0.9 miles or further) | gold double ring, star | the real place name | 10 |
+
+Only a place the map names can be rare or golden. The car collects one by passing within 50 metres, moving or parked;
+a card names the prize (one of 6 prize kinds) and the gems (economy flag only, reward key `map:` plus the encounter).
+When a rare or golden one comes into view, Juniper remarks on it once ("something shiny over by the park"). She never
+says how to get there: no arrow, no timer, no countdown, and missing one costs nothing. Markers draw nothing over the car
+and never flash.
+
+Grown-ups choose **Map treasures**: Off, Nearby only (half a mile) or Everywhere (the default). The settings live under
+`treasures` in `content/surprises.json`; the studio's Surprises page edits the place kinds, how many and how far. The
+car's position is used as it comes and never kept; with no real position, nothing is placed.
+
 ## Safety and privacy
 
 - The beat card sits at the bottom of the screen, never over the car, and has nothing to tap: it is safe while moving.
@@ -76,7 +98,7 @@ counts as a discovery; a streak as a mission. Nothing is ever given for speed.
 ## Content
 
 `content/surprises.json`, one entry per beat: `id` (names the recording), `kind` (gag, world, shout, dare, voice, wyr,
-hitchhiker), `card` (on screen, at most 80 letters, `{who}` for a rider's name), `say` (Juniper, recorded by the build),
+hitchhiker, box, chase, prize), `card` (on screen, at most 80 letters, `{who}` for a rider's name), `say` (Juniper, recorded by the build),
 and for gags `sound`, `tame` (required for rude sounds), `puff` (green, grey or white) and `blame`. The words allowed are
 in `src/content/beats.ts`, part of the content schema.
 

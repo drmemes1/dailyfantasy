@@ -125,6 +125,20 @@ form textarea{min-height:64px}.row{display:grid;grid-template-columns:repeat(4,1
     </form>
   </div>
   <div class="card" id="b-preview" hidden><h2>Preview</h2><div id="b-prevbox"></div><p class="note">Sounds are made by the game itself (surprises.js from the last build). Juniper's recording plays once the game has been built with this line.</p></div>
+  <div class="card"><h2>Map treasures</h2>
+    <p>Chests and gems placed at real public places near the car. Families choose Off, Nearby only or Everywhere in Grown-ups. Juniper never gives directions to them, and missing one costs nothing.</p>
+    <form id="mt-form">
+      <label>Allowed place types</label><div id="mt-places" class="bar" style="flex-wrap:wrap"></div>
+      <div class="row" style="grid-template-columns:repeat(5,1fr)">
+        <div><label>Fewest at once</label><input id="mt-fewest" type="number" min="1" max="12"></div>
+        <div><label>Most at once</label><input id="mt-most" type="number" min="1" max="12"></div>
+        <div><label>How far (miles, Everywhere)</label><input id="mt-radius" type="number" min="0.25" max="3" step="0.25"></div>
+        <div><label>How far (miles, Nearby only)</label><input id="mt-nearby" type="number" min="0.1" max="3" step="0.1"></div>
+        <div><label>Collected within (metres)</label><input id="mt-collect" type="number" min="20" max="100" step="5"></div>
+      </div>
+      <button class="go" type="submit">Save</button> <span class="msg" id="mt-msg"></span>
+    </form>
+  </div>
   <div class="card"><h2>Simulate a 20-minute trip</h2>
     <p>The game's own scheduler, with the beats that are on now. Each bar is a beat; the white space between bars is the gap from the end of one beat to the start of the next. A gold outline is the golden surprise.</p>
     <div class="bar"><label>Seed <input id="sim-seed" type="number" value="1" style="min-width:0;width:90px"></label><button class="s" id="sim-go">Run</button><span class="note" id="sim-note"></span></div>
@@ -140,7 +154,19 @@ form textarea{min-height:64px}.row{display:grid;grid-template-columns:repeat(4,1
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let D=null;
 const AGE={'4-6':'4 to 6','7-10':'7 to 10','grown-up':'Grown-up','all':'Everyone'};
-async function load(){D=await (await fetch('/api/content')).json();draw()}
+async function load(){D=await (await fetch('/api/content')).json();draw();drawTreasures()}
+function drawTreasures(){
+  const c=D.treasures||{},on=new Set(c.places||[]),n=c.count||[6,10];
+  $('#mt-places').innerHTML=(D.treasurePlaces||[]).map(k=>`<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(k)}"${on.has(k)?' checked':''}> ${esc(k.replace(/_/g,' '))}</label>`).join('');
+  $('#mt-fewest').value=n[0];$('#mt-most').value=n[1];$('#mt-radius').value=c.radiusMiles??2;$('#mt-nearby').value=c.nearbyMiles??0.5;$('#mt-collect').value=c.collectMetres??50;
+}
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='mt-form')return;e.preventDefault();
+  const r=await post('/api/treasures',{places:[...document.querySelectorAll('#mt-places input:checked')].map(x=>x.value),
+    fewest:$('#mt-fewest').value,most:$('#mt-most').value,radiusMiles:$('#mt-radius').value,nearbyMiles:$('#mt-nearby').value,collectMetres:$('#mt-collect').value});
+  $('#mt-msg').className='msg '+(r.problems.length?'bad':'ok');$('#mt-msg').textContent=r.problems.length?r.problems.join(' · '):'Saved. Rebuild the game to use it.';
+  if(!r.problems.length)await load();
+});
 async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return r.json()}
 const reviewed=i=>(i.reviewed||[]);
 const waiting=i=>{if(i.status!=='review')return null;const k=reviewed(i).map(r=>r.split(' ')[0]);if(i.origin!=='team'&&!k.includes('ai'))return 'AI review';if(i.origin==='community'&&!k.includes('human'))return 'A person';return 'Publishing'};

@@ -129,6 +129,22 @@ def change_surprises(change):
     return problems
 
 
+def set_treasures(body):
+    """Map treasure settings: which public places, how many, how far, how close to collect. The content check has the last word."""
+    def change(f):
+        c = dict(f.get('treasures') or {})
+        try:
+            c['places'] = [str(x) for x in body.get('places', c.get('places', []))]
+            c['count'] = [int(body['fewest']), int(body['most'])] if 'fewest' in body else c.get('count', [6, 10])
+            for k, t in (('radiusMiles', float), ('nearbyMiles', float), ('collectMetres', int)):
+                if k in body:
+                    c[k] = t(body[k])
+        except (TypeError, ValueError):
+            return ['the numbers must be numbers']
+        f['treasures'] = c
+    return change_surprises(change)
+
+
 def clean_beat(fields):
     out = {}
     for k in BEAT_FIELDS:
@@ -204,7 +220,9 @@ def content():
         flags = json.load(open(FLAGS, encoding='utf-8')).get('flags', {})
     except Exception:
         flags = {}
-    return {'items': items, 'problems': problems, 'schema': bc.SCHEMA, 'flags': flags, 'audio': audio, 'lines': lines}
+    kinds = [t['id'] for t in json.load(open(bc.P('places.json'), encoding='utf-8'))['types'] if t['id'] not in bc.TREASURE_NEVER]
+    return {'items': items, 'problems': problems, 'schema': bc.SCHEMA, 'flags': flags, 'audio': audio, 'lines': lines,
+            'treasures': bc.treasure_config()[0], 'treasurePlaces': kinds}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -253,6 +271,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400 if problems else 200, {'id': beat_id, 'problems': problems})
         if self.path == '/api/beat-set':
             problems = set_beat(body)
+            return self.send(400 if problems else 200, {'problems': problems})
+        if self.path == '/api/treasures':
+            problems = set_treasures(body)
             return self.send(400 if problems else 200, {'problems': problems})
         if self.path == '/api/flag':
             d = json.load(open(FLAGS, encoding='utf-8'))

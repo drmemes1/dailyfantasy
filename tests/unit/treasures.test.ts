@@ -29,6 +29,10 @@ describe('map treasures', () => {
     expect(all.some(x => x.rarity === 'rare')).toBe(true);
     expect(all.filter(x => x.rarity === 'common').length).toBeGreaterThan(all.length / 2);
   });
+  it('a place with no name on the map is only ever a common one (rare and golden show the real name)', () => {
+    const unnamed = places.map(p => ({ ...p, name: null }));
+    for (let s = 1; s < 40; s++) expect(scatter({ at, places: unnamed, have: [], setting: 'everywhere', config: DEFAULTS, rand: createRng(s).next }).every(x => x.rarity === 'common')).toBe(true);
+  });
   it('Nearby only keeps them close; Off places none', () => {
     const near = scatter({ at, places, have: [], setting: 'nearby', config: DEFAULTS, rand: createRng(4).next });
     expect(near.length).toBeGreaterThan(0);
