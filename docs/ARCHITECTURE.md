@@ -73,7 +73,7 @@ Rules of the structure:
 | Sprites | Canvas 2D and MapLibre symbol/sprite layers | Rides are already painted on canvas |
 | Geography | Turf.js modules (only the ones used) | Plus the existing tile decoder in `tiles.js` |
 | Spatial cells | Map tiles at zoom 14 as cells (`z14/x/y`), H3 later only if needed | See D5 |
-| Local storage | IndexedDB (small wrapper), versioned with migrations | Replaces the scattered localStorage keys |
+| Local storage | IndexedDB (small wrapper), versioned with migrations | Replaces the scattered localStorage keys. **Built in F3**: `src/engine/saved` |
 | Backend | Vercel functions in `api/` | Only for things that must be trusted: rewards, purchases, sync |
 | Database | Supabase Postgres, Auth, Storage; PostGIS if needed | **Phase 3, waiting for the owner's go-ahead** |
 | Narration | Recorded at build time (Piper) and played with Web Audio | Generated TTS only through the audio provider, and never for a child's name (RULES 0) |
@@ -258,6 +258,26 @@ Juniper works in five steps: choose the content, narrate it, listen, interpret, 
 | Response | Praise, the fact, rewards | The same |
 
 The game must always be fully playable with no AI and no connection.
+
+### Saved data on the device (`src/engine/saved`)
+
+**Built in F3.** One store, `GrooEngine.saved`, holds everything the game keeps on the device. It replaced the 15 separate `tr_*` and `groo_*` localStorage keys.
+
+```ts
+saved.get(name)            // a copy of the value, or its empty default; synchronous, from memory
+saved.set(name, value)     // checked against its Zod schema first; a value that doesn't fit is refused
+saved.remove(name)
+saved.ready                // resolves when IndexedDB is open, migrated and read; never rejects
+saved.backend()            // 'indexeddb', or 'localstorage' / 'memory' where IndexedDB can't be used
+```
+
+- **Where.** IndexedDB database `groo`, object store `saved`, one record per name, and `_version` for the schema version. The names and schemas are in `src/engine/saved/schemas.ts`: found, asked, score, disc, journal, journalOn, map, nick, mapstyle, tileurl, ride, drawing, family, moments, used.
+- **Versions.** `VERSION` is 1. `MIGRATIONS[n]` turns version n into n + 1; version 0 to 1 imports the old localStorage keys. A new field or shape means a new migration and a version bump, with a unit test.
+- **Checked.** Values are checked with Zod when read and when written. Bad or old data is dropped for that one value, never for the rest.
+- **Rollback.** For one release, every write also goes to the old localStorage key, and a value found there wins when the store opens, because it was written by this version or by a rolled-back one. The release after F3 removes the mirror and `fromLocal`.
+- **Start-up.** Reads are synchronous so the game code stays simple. The store starts from localStorage at once, then `ready` brings in IndexedDB; the game reads its saved values again after `ready`, and a trip waits for it.
+- **Cost.** `zod/mini` added about 25 KB to `engine.js` (8 KB gzipped): from 6.8 KB to 31.6 KB.
+- **Privacy.** Nothing here leaves the device. The only child data is `family` (first names or nicknames, age bands, avatars), as before.
 
 ## 4. Repository structure (target)
 

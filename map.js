@@ -98,7 +98,7 @@ const WorldMap = (() => {
     };
   }
   function makeGL(lat, lon) {
-    try { styleChoice = localStorage.getItem('tr_mapstyle') || 'auto'; } catch (e) {}
+    styleChoice = (window.GrooEngine && GrooEngine.saved.get('mapstyle')) || 'auto';   // no engine on the diagnostics page
     simple = styleChoice === 'simple';
     try {
       map = new maplibregl.Map({
@@ -163,7 +163,6 @@ const WorldMap = (() => {
   // If it stays under 20 for half a minute, the map switches to the simpler style. ?fps=1 shows the number on screen.
   const SHOW_FPS = new URLSearchParams(location.search).get('fps') === '1';
   let frames = 0, fpsT = performance.now(), slow = 0, fpsNow = null, styleChoice = 'auto';
-  try { styleChoice = localStorage.getItem('tr_mapstyle') || 'auto'; } catch (e) {}
   function countFrames() {
     frames++;
     const now = performance.now();

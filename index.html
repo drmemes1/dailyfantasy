@@ -400,27 +400,30 @@ let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],nea
 let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
 let mapOn=true,pos=null,heading=null,spot=null,lastPlace=null,shown='',ride=null;
-try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;mapOn=localStorage.getItem('tr_map')!=='off';
-  disc=JSON.parse(localStorage.getItem('tr_disc')||'{}');nickOn=localStorage.getItem('tr_nick')!=='off';
-  journalOn=localStorage.getItem('tr_journal_on')==='on';journal=journalOn?JSON.parse(localStorage.getItem('tr_journal')||'[]'):[]}catch(e){}
-const save=()=>{try{localStorage.setItem('tr_disc',JSON.stringify(disc));localStorage.setItem('tr_found',JSON.stringify(found));localStorage.setItem('tr_asked',JSON.stringify(asked));localStorage.setItem('tr_score',JSON.stringify({calm,hearts,spots:spotted}))}catch(e){}};
-if(found.length)$('#sofar').textContent='Treasures found so far: '+found.length;
-$('#mapon').checked=mapOn;$('#nickon').checked=nickOn;
-try{$('#mapstyle').value=localStorage.getItem('tr_mapstyle')||'auto'}catch(e){}
-$('#mapstyle').onchange=e=>{try{localStorage.setItem('tr_mapstyle',e.target.value)}catch(x){}};
-$('#nickon').onchange=e=>{nickOn=e.target.checked;try{localStorage.setItem('tr_nick',nickOn?'on':'off')}catch(x){}};
+// Everything kept on this device goes through the saved-data store (E.saved, docs/ARCHITECTURE.md). It is read once IndexedDB is open.
+function loadSaved(){
+  found=E.saved.get('found');asked=E.saved.get('asked');const sc=E.saved.get('score');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;
+  mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');nickOn=E.saved.get('nick')!=='off';
+  journalOn=E.saved.get('journalOn')==='on';journal=journalOn?E.saved.get('journal'):[];
+  $('#sofar').textContent=found.length?'Treasures found so far: '+found.length:'';
+  $('#mapon').checked=mapOn;$('#nickon').checked=nickOn;$('#mapstyle').value=E.saved.get('mapstyle')||'auto';
+  showJournal();
+}
+const save=()=>{E.saved.set('disc',disc);E.saved.set('found',found);E.saved.set('asked',asked);E.saved.set('score',{calm,hearts,spots:spotted})};
+$('#mapstyle').onchange=e=>E.saved.set('mapstyle',e.target.value);
+$('#nickon').onchange=e=>{nickOn=e.target.checked;E.saved.set('nick',nickOn?'on':'off')};
 // Travel journal: off unless a grown-up holds the button for two seconds. Only place names and dates are kept, on this device.
 function showJournal(){
   $('#jstate').textContent=journalOn?'On.':'Off.';$('#jhold span').textContent=journalOn?'Turn off':'Hold to turn on';$('#jclear').style.display=journalOn&&journal.length?'':'none';
   $('#journal').textContent=journalOn&&journal.length?'Journal: '+journal.slice(-30).reverse().map(j=>j.name+' ('+j.date+')').join(', '):'';
 }
-function saveJournal(){try{if(journalOn){localStorage.setItem('tr_journal_on','on');localStorage.setItem('tr_journal',JSON.stringify(journal.slice(-500)))}else{localStorage.removeItem('tr_journal_on');localStorage.removeItem('tr_journal')}}catch(e){}showJournal()}
+function saveJournal(){if(journalOn){E.saved.set('journalOn','on');E.saved.set('journal',journal.slice(-500))}else{E.saved.remove('journalOn');E.saved.remove('journal')}showJournal()}
 {let ht=null;const b=$('#jhold'),bar=b.querySelector('i'),stop=()=>{clearTimeout(ht);ht=null;bar.style.transition='none';bar.style.width='0'};
  b.onpointerdown=e=>{e.preventDefault();if(journalOn){journalOn=false;journal=[];saveJournal();return}
    stop();requestAnimationFrame(()=>{bar.style.transition='width 2s linear';bar.style.width='100%'});ht=setTimeout(()=>{stop();journalOn=true;saveJournal()},2000)};
  b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{if(ht)stop()};b.oncontextmenu=e=>e.preventDefault();
  $('#jclear').onclick=()=>{journal=[];saveJournal()}}
-showJournal();
+loadSaved();E.saved.ready.then(loadSaved);   // at once from the old keys, then again from IndexedDB
 
 const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dLa=(b.la-a.la)*r,dLo=(b.lo-a.lo)*r,x=Math.sin(dLa/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 function remaining(){
@@ -769,7 +772,8 @@ E.encounters.register({kind:'place_info',priority:99,check:()=>null,   // only o
 E.bus.on('CHALLENGE_COMPLETED',()=>{draw();setParked()});
 async function start(){
   S.begin('car',E.seed);
-  mapOn=$('#mapon').checked;try{localStorage.setItem('tr_map',mapOn?'on':'off')}catch(e){}
+  await E.saved.ready;
+  mapOn=$('#mapon').checked;E.saved.set('map',mapOn?'on':'off');
   await Cars.load();ride=Cars.ride();
   $('#garage').style.display='none';$('#game').style.display='block';
   ctx=new (window.AudioContext||window.webkitAudioContext)();

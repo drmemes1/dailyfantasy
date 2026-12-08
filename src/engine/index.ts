@@ -6,6 +6,7 @@ import { createRng, seedFrom } from './rng';
 import { createSession } from './session';
 import { createEncounters } from './encounters';
 import { browserGPS, createWorld, fromTiles, routeSimulator } from './world';
+import { createSaved } from './saved';
 
 export { createBus, createClock, createRng, seedFrom, createSession, createEncounters, createWorld, browserGPS, routeSimulator, fromTiles };
 export type { GameEvent, EventBus, EncounterKind, Mode, Panel } from './events';
@@ -15,6 +16,11 @@ export type { Session, Phase } from './session';
 export type { EncounterModule, EncounterEngine } from './encounters';
 export type { World, Fix, RawFix, LocationProvider, Place, Surroundings } from './world';
 export { miles } from './world';
+export { createSaved, VERSION as SAVED_VERSION } from './saved';
+export type { Saved, SavedName } from './saved';
+
+/** The one store for everything kept on this device (GrooEngine.saved). Other scripts use it as soon as engine.js has loaded. */
+export const saved = createSaved();
 
 /** Everything one adventure needs, made from the address: ?sim (a route in routes/), ?speed, ?nospeed and ?seed. */
 export function start(params: URLSearchParams = new URLSearchParams(location.search)) {
@@ -27,5 +33,5 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
   const provider = sim ? routeSimulator(sim, clock, { noSpeed: params.get('nospeed') === '1' }) : browserGPS(clock);
   const world = createWorld(bus, clock, provider);
   const encounters = createEncounters(session);
-  return { bus, clock, rng, seed, session, world, encounters, sim };
+  return { bus, clock, rng, seed, session, world, encounters, sim, saved };
 }

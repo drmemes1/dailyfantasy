@@ -12,9 +12,13 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "fake-indexeddb": "6.2.9",
     "playwright": "1.63.0",
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
   }
 }

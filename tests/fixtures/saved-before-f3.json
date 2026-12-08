@@ -1,0 +1,17 @@
+{
+  "_about": "localStorage as the game left it before F3 (one family after a few drives). Used to test the upgrade.",
+  "tr_found": "[0,1,2,3,4,5,6]",
+  "tr_asked": "[\"q_bridge_1\",\"q_lake_2\",\"q_town_3\"]",
+  "tr_score": "{\"calm\":4,\"hearts\":2,\"spots\":9}",
+  "tr_map": "on",
+  "tr_disc": "{\"park\":3,\"museum\":1}",
+  "tr_nick": "off",
+  "tr_journal_on": "on",
+  "tr_journal": "[{\"name\":\"Golden Gate Park\",\"type\":\"park\",\"date\":\"2026-11-02\"}]",
+  "tr_mapstyle": "simple",
+  "tr_tileurl": "https://tiles.openfreemap.org/planet/20261101_001001_pt/{z}/{x}/{y}.pbf",
+  "tr_ride": "{\"shape\":\"sedan\",\"paint\":\"#3b82f6\"}",
+  "groo_family": "{\"riders\":[{\"id\":\"rmia1\",\"name\":\"Mia\",\"band\":\"4-6\",\"avatar\":\"owl\",\"callsign\":null,\"ride\":null,\"driver\":false,\"joins\":false},{\"id\":\"rdad1\",\"name\":\"Dad\",\"band\":\"grown-up\",\"avatar\":\"bear\",\"callsign\":null,\"ride\":null,\"driver\":true,\"joins\":false}],\"energy\":\"calm\",\"names\":true}",
+  "groo_moments": "[{\"date\":\"2026-11-02\",\"title\":\"Story chain\",\"prompt\":\"A dragon who was afraid of bridges\",\"who\":[\"Mia\",\"Dad\"]}]",
+  "groo_used": "[\"story_chain\",\"would_you_rather\"]"
+}

@@ -8,14 +8,14 @@
 const Together = (() => {
   const EMOJI = { fox: '🦊', bear: '🐻', owl: '🦉', turtle: '🐢', rabbit: '🐰', dolphin: '🐬', lion: '🦁', panda: '🐼', frog: '🐸', unicorn: '🦄', octopus: '🐙', dino: '🦕' };
   const BAND_NAMES = { '4-6': '4 to 6', '7-10': '7 to 10', 'grown-up': 'Grown-up' };
-  const MOMENTS = 'groo_moments', USED = 'groo_used';
   let turns = null, pace = null, pack = null, log = [], t0 = 0, gameTurn = 0, logOn = false;
   const on = f => Flags.on(f);
   const RL = E.rng.fork('family');
   const pickOne = a => RL.pick(a);
-  const store = () => { try { return localStorage; } catch (e) { return null; } };
-  const used = (() => { try { return new Set(JSON.parse(store().getItem(USED) || '[]')); } catch (e) { return new Set(); } })();
-  const markUsed = id => { used.add(id); try { store().setItem(USED, JSON.stringify([...used].slice(-300))); } catch (e) {} };
+  // Which family games have been played lately, so they don't repeat. Read again once IndexedDB is open.
+  let used = new Set(E.saved.get('used'));
+  E.saved.ready.then(() => { used = new Set([...E.saved.get('used'), ...used]); });
+  const markUsed = id => { used.add(id); E.saved.set('used', [...used].slice(-300)); };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   // The layer log: what fired and when. Shown on screen in simulated drives (&log=1), and kept in window.GrooLog for tests.
@@ -222,10 +222,10 @@ const Together = (() => {
   }
 
   // ---------------------------------------------------------------- family moment cards: date, question and who played. Never what was said.
-  function moments() { try { return JSON.parse(store().getItem(MOMENTS) || '[]'); } catch (e) { return []; } }
+  const moments = () => E.saved.get('moments');
   function saveMoment(m) {
     const list = moments(); list.push({ date: m.date, title: String(m.title).slice(0, 40), prompt: String(m.prompt).slice(0, 160), who: (m.who || []).slice(0, 8).map(n => String(n).slice(0, 20)) });
-    try { store().setItem(MOMENTS, JSON.stringify(list.slice(-100))); } catch (e) {}
+    E.saved.set('moments', list.slice(-100));
     showMoments();
   }
   function showMoments() {
@@ -280,7 +280,7 @@ const Together = (() => {
       $('#crewform').style.display = 'none'; editing = null; drawCrew();
     };
     drawCrew(); showMoments();
-    $('#momentclear').onclick = () => { try { store().removeItem(MOMENTS); } catch (e) {} showMoments(); };
+    $('#momentclear').onclick = () => { E.saved.remove('moments'); showMoments(); };
   }
   function pressOnly(sel, b) { document.querySelectorAll(sel + ' button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
   function edit(id) {
@@ -302,7 +302,7 @@ const Together = (() => {
     $('#crewadd').style.display = rs.length >= 8 ? 'none' : '';
   }
   async function init() {
-    await Promise.all([Flags.load(), Content.load()]);
+    await Promise.all([Flags.load(), Content.load(), E.saved.ready]);
     setupUI();
   }
 

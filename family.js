@@ -4,10 +4,10 @@
 // an age band, an avatar, a callsign Juniper says out loud, a favourite ride, and whether they are the driver.
 // The driver is never asked anything, unless a grown-up ticks "the driver plays along" at roll call.
 const Family = (() => {
-  const KEY = 'groo_family', BANDS = ['4-6', '7-10', 'grown-up'], ENERGIES = ['calm', 'lively', 'nonstop'];
+  const BANDS = ['4-6', '7-10', 'grown-up'], ENERGIES = ['calm', 'lively', 'nonstop'];
   const AVATARS = ['fox', 'bear', 'owl', 'turtle', 'rabbit', 'dolphin', 'lion', 'panda', 'frog', 'unicorn', 'octopus', 'dino'];
   let riders = [], settings = { energy: 'lively', names: false }, temporary = false, n = 0;
-  const store = () => { try { return globalThis.localStorage; } catch (e) { return null; } };
+  const saved = () => globalThis.GrooEngine.saved;   // the saved-data store; engine.js loads before anything calls load()
 
   // Keeps only what a profile is allowed to hold, so nothing else can slip into storage.
   function clean(r, i) {
@@ -24,17 +24,15 @@ const Family = (() => {
     };
   }
   function load() {
-    try {
-      const d = JSON.parse(store().getItem(KEY) || '{}');
-      riders = (d.riders || []).slice(0, 8).map(clean);
-      settings = { energy: ENERGIES.includes(d.energy) ? d.energy : 'lively', names: !!d.names };
-    } catch (e) { riders = []; }
+    const d = saved().get('family');
+    riders = (d.riders || []).slice(0, 8).map(clean);
+    settings = { energy: ENERGIES.includes(d.energy) ? d.energy : 'lively', names: !!d.names };
     oneDriver();
     return riders;
   }
   function save() {
     if (temporary) return;
-    try { store().setItem(KEY, JSON.stringify({ riders, energy: settings.energy, names: settings.names })); } catch (e) {}
+    saved().set('family', { riders, energy: settings.energy, names: settings.names });
   }
   function oneDriver(keep) {
     let seen = false;
@@ -47,7 +45,7 @@ const Family = (() => {
     save(); return c;
   }
   function remove(id) { riders = riders.filter(r => r.id !== id); save(); }
-  function clear() { riders = []; try { store().removeItem(KEY); } catch (e) {} }
+  function clear() { riders = []; saved().remove('family'); }
 
   // For simulated drives: "Mia:4-6,Leo:7-10:owl,Dad:grown-up:driver". Never saved.
   function parse(s) {

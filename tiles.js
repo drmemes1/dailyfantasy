@@ -19,8 +19,8 @@ const Tiles = (() => {
   function timedFetch(url, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal }).finally(() => clearTimeout(t)); }
   async function template() {
     if (urlTmpl) return urlTmpl;
-    try { urlTmpl = (await (await timedFetch(TILEJSON, 8000)).json()).tiles[0]; try { localStorage.setItem('tr_tileurl', urlTmpl); } catch (e) {} }
-    catch (e) { urlTmpl = localStorage.getItem('tr_tileurl'); if (!urlTmpl) throw e; }
+    try { urlTmpl = (await (await timedFetch(TILEJSON, 8000)).json()).tiles[0]; if (window.GrooEngine) GrooEngine.saved.set('tileurl', urlTmpl); }
+    catch (e) { urlTmpl = window.GrooEngine && GrooEngine.saved.get('tileurl'); if (!urlTmpl) throw e; }
     return urlTmpl;
   }
   async function raw(z, x, y) {

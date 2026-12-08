@@ -21,7 +21,7 @@ Priorities from the owner: the world engine, the collection engine and the encou
 | **F2a. Events, clock, random, session** (done) | `src/engine/events.ts` (the event union and bus), `clock.ts`, `rng.ts` (seeded), and the session state machine. The session engine takes over `busy` / `round` / `askOpen` / `exploring` / `poiOpen`. Add `?seed=` so a simulated drive can be replayed exactly. | Those five variables are gone from `index.html`; the same seed gives the identical event log twice | Medium |
 | **F2b. World engine** (done; `VirtualExplorer` moved to F9, mountains not detectable from our tiles) | `LocationProvider` with `BrowserGPS`, `RouteSimulator` (today's `simulate()`), `VirtualExplorer` (today's explore mode). `Surroundings` wraps `tiles.js`. `MotionDetector` wraps today's parked logic. The map listens for `LOCATION_UPDATED`. Add coast and mountain detection to `tiles.js` (the audit found those questions currently play with no place). | No GPS code is left in `index.html`; each provider passes the same drive test | Medium |
 | **F2c. Encounter engine** (done) | The engine and one module per kind: trivia, treasure, I spy, place discovery, little line, family game. It uses the seeded random generator and absorbs `Pace`, `treasure()`, `checkSpies` and `checkPois`. `Together` keeps turn-taking and audiences as the family engine. | `tick()` in `index.html` only calls the session engine; adding a kind needs no edit outside its module | Medium to large |
-| **F3. Saved data** | An IndexedDB wrapper with a schema version and migrations. A one-time migration reads every `tr_*` and `groo_*` key, writes it into the new store, and keeps the old keys for one release in case of rollback. Zod schemas for saved data. | Upgrading a browser with old data keeps the family, rides, moments and progress (tested with a saved snapshot) | Medium |
+| **F3. Saved data** (done; the localStorage mirror goes in the release after) | An IndexedDB wrapper with a schema version and migrations. A one-time migration reads every `tr_*` and `groo_*` key, writes it into the new store, and keeps the old keys for one release in case of rollback. Zod schemas for saved data. | Upgrading a browser with old data keeps the family, rides, moments and progress (tested with a saved snapshot) | Medium |
 | **F4a. Collection engine** | The collectible schema; the 30 cards in `cards-draft.md` become content files with art placeholders and an AI review. Discoveries come from encounters (`COLLECTIBLE_DISCOVERED`), with duplicates handled. A parked-only collection screen. Behind the `collection` flag. | 30 published collectibles; a simulated drive discovers them as expected; the same seed gives the same discoveries | Medium |
 | **F4b. Economy and garage** | The local gem ledger (append-only, with reward keys) shaped exactly like the future server ledger. Gems for discoveries, duplicates and kindness; rides and accessories bought with gems in the garage. Behind the `gems` flag. | Replaying the same reward key never adds gems twice; the balance always equals the ledger | Medium |
 | **F5. React screens** | Setup, garage, collection, family and moments move to React, loaded only when parked. The car view stays plain DOM (D1). | The car screen's start-up JavaScript doesn't grow; parked screens load on demand | Medium |
@@ -42,20 +42,21 @@ The Tesla FPS reading and the in-car check happen at F0 (diagnostics) and again 
 5. F2c: encounter engine and kind modules.
 
 **Next:**
-6. F3: IndexedDB and migration of saved data.
-7. F4a: collection engine with the 30 draft cards.
-8. F4b: gems ledger, garage purchases.
-9. Cache recordings between Vercel builds (or commit the generated audio to a separate store) so builds stay fast as content grows.
-10. A Zod content schema that replaces `content/schema.json`, used by the game, the studio and the build.
+6. F3: IndexedDB and migration of saved data (done).
+7. Remove the localStorage mirror and `fromLocal` from `src/engine/saved` one release after F3.
+8. F4a: collection engine with the 30 draft cards.
+9. F4b: gems ledger, garage purchases.
+10. Cache recordings between Vercel builds (or commit the generated audio to a separate store) so builds stay fast as content grows.
+11. A Zod content schema that replaces `content/schema.json`, used by the game, the studio and the build.
 
 **Later (waiting on decisions or approvals):**
-11. F5: React screens.
-12. F6: missions and expeditions.
-13. F7: accounts and sync (D2, legal review, owner's go-ahead).
-14. F8: AI adapter and speech (paid-service approval, D4).
-15. F9: Free Explore.
-16. Passenger devices joining one session (D3).
-17. `TeslaTelemetry` provider, only if Tesla offers an approved way.
+12. F5: React screens.
+13. F6: missions and expeditions.
+14. F7: accounts and sync (D2, legal review, owner's go-ahead).
+15. F8: AI adapter and speech (paid-service approval, D4).
+16. F9: Free Explore.
+17. Passenger devices joining one session (D3).
+18. `TeslaTelemetry` provider, only if Tesla offers an approved way.
 
 **Content (can run in parallel at any time, through the studio and review rules):** more questions for thin places (the studio's coverage tab shows them), collectible facts, expedition packs.
 
