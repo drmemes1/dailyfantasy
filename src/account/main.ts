@@ -68,7 +68,7 @@ async function render(signedIn: boolean) {
 
 async function loadFamilies() {
   const sb = (await getClient())!;
-  const { data: families, error } = await sb.from('families').select('id, name, player_profiles(id, kind, nickname, age_bracket)').order('created_at');
+  const { data: families, error } = await sb.from('families').select('id, name, player_profiles(id, kind)').order('created_at');
   const list = $('families');
   list.replaceChildren();
   if (error) return say('home-msg', error.message, true);
@@ -78,16 +78,14 @@ async function loadFamilies() {
     const grownUps = f.player_profiles.filter((p: any) => p.kind === 'adult');
     li.innerHTML = '<strong></strong><div class="muted"></div>';
     li.querySelector('strong')!.textContent = f.name;
-    li.querySelector('div')!.textContent = grownUps.length
-      ? `Grown-up players: ${grownUps.map((p: any) => p.nickname ?? 'unnamed').join(', ')}. Children's profiles stay on your devices.`
-      : "No grown-up players yet. Children's profiles stay on your devices.";
+    // Profiles in the cloud carry no names: names stay on your devices (decision D2).
+    li.querySelector('div')!.textContent = `${grownUps.length ? `${grownUps.length} grown-up player${grownUps.length > 1 ? 's' : ''}` : 'No grown-up players yet'}. `
+      + "Names and children's profiles stay on your devices.";
     const add = document.createElement('button');
     add.className = 'quiet';
     add.textContent = 'Add a grown-up player';
     add.onclick = async () => {
-      const nickname = prompt('Nickname (no full names)')?.trim();
-      if (!nickname) return;
-      const { error: e } = await sb.from('player_profiles').insert({ family_id: f.id, kind: 'adult', nickname, age_bracket: 'adult' });
+      const { error: e } = await sb.from('player_profiles').insert({ family_id: f.id, kind: 'adult' });
       if (e) say('home-msg', e.message, true); else await loadFamilies();
     };
     li.append(add);

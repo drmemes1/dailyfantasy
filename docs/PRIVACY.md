@@ -13,14 +13,18 @@ Everything stays on the device: progress, settings and the names pack. Nothing i
 | Email address | Sign-in codes | Supabase Auth | The account is deleted |
 | Display name (optional) | Shown on the account page | `user_profiles` | The account is deleted |
 | Family name, memberships, roles | Sharing a family between adults | `families`, `family_memberships` | The family or account is deleted |
-| Grown-up player profiles: nickname, age bracket, preferences | Syncing an adult's progress between devices | `player_profiles`, `player_preferences` | Deleted by the family, or with the account |
+| Player profiles: a random id, adult / child / shared, avatar and ride; no names or age bands (those stay on the device) | Syncing progress between a family's devices | `player_profiles`, `player_preferences` | Deleted by the family, or with the account |
+| Progress: cards, question progress, gems counters, chosen ride and avatar, missions, achievements (an allow-list) | The same | `profile_progress` | With the profile |
+| Privacy settings: sync on or off, linking cars allowed, children's sync | The family's own choices | `family_settings` | With the family |
+| Linked cars: a label, who approved it, when, last seen, unlinked; a hash of the car's secret | Letting a car sync without anyone signing in on it | `paired_devices`, `paired_device_secrets` | With the family; unlinking removes the secret |
+| Pairing codes and wrong-code attempts | Linking a car; stopping guessing | `pairing_codes`, `pairing_failures` | A day; attempts with the account |
 | Gems ledger, discoveries, owned rides | The same progress, kept honest on the server | Economy tables | With the profile |
 | Consent records: purpose, notice version, who, when, revoked | Proof of consent | `consent_records` | With the family |
 | Deletion requests | Doing what was asked | `account_deletion_requests` | After processing |
 
 ## Not collected
 
-- **Children's data.** No child profile can exist in the cloud until the owner decides D2. The database refuses one. When D2 is decided, the decision, the consent wording and a legal review come first, then a migration.
+- **Children's names, emails, birth dates.** Never asked for. D2 is decided (option B): children's profiles may sync later, without names, but the database still refuses them until the locked setting `privacy.child_cloud_sync` is changed by a migration after the privacy review and verifiable parental consent, the family turns it on, and a consent record exists.
 - **Audio** of any kind (D4).
 - **Locations or routes.** There is no table for them.
 - Advertising identifiers, contacts, photos (image upload exists only behind its own consent and flag).

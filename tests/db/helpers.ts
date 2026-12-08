@@ -57,12 +57,12 @@ export async function newStaff(c: pg.Client, role: string): Promise<Caller> {
   return { id: u.id, aal: 'aal2' };
 }
 
-// A parent with a family and one adult player profile.
+// A parent with a family and one adult player profile (the family's shared profile is made with it).
 export async function newFamily(c: pg.Client, label = 'parent') {
   const parent = await newUser(c, label);
   const familyId: string = await rpc(c, parent, 'create_family', { p_name: `${label} family` });
   const [profile] = await rows(c, parent,
-    "insert into public.player_profiles (family_id, kind, nickname, age_bracket) values ($1, 'adult', 'Pat', 'adult') returning id", [familyId]);
+    "insert into public.player_profiles (family_id, kind, avatar_id) values ($1, 'adult', 'fox') returning id", [familyId]);
   return { parent, familyId, profileId: profile.id as string };
 }
 

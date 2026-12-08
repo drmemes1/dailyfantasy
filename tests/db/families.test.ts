@@ -45,15 +45,15 @@ describe('cross-family access', () => {
   it('refuses writes into another family', async () => {
     const a = await newFamily(c, 'a');
     const b = await newFamily(c, 'b');
-    await denied(as(c, b.parent, () => c.query("insert into public.player_profiles (family_id, kind, age_bracket) values ($1, 'adult', 'adult')", [a.familyId])));
-    const upd = await as(c, b.parent, () => c.query("update public.player_profiles set nickname = 'Hacked' where id = $1", [a.profileId]));
+    await denied(as(c, b.parent, () => c.query("insert into public.player_profiles (family_id, kind) values ($1, 'adult')", [a.familyId])));
+    const upd = await as(c, b.parent, () => c.query("update public.player_profiles set avatar_id = 'hacked' where id = $1", [a.profileId]));
     expect(upd.rowCount).toBe(0);
     const del = await as(c, b.parent, () => c.query('delete from public.player_profiles where id = $1', [a.profileId]));
     expect(del.rowCount).toBe(0);
     await denied(as(c, b.parent, () => c.query('insert into public.player_preferences (profile_id) values ($1)', [a.profileId])));
     await denied(rpc(c, b.parent, 'record_consent', { p_family: a.familyId, p_purpose: 'image_upload', p_notice_version: 'v1' }));
-    const [still] = await sudo(c, 'select nickname from public.player_profiles where id = $1', [a.profileId]);
-    expect(still.nickname).toBe('Pat');
+    const [still] = await sudo(c, 'select avatar_id from public.player_profiles where id = $1', [a.profileId]);
+    expect(still.avatar_id).toBe('fox');
   });
 
   it('does not let a profile move to another family', async () => {
@@ -67,8 +67,8 @@ describe('cross-family access', () => {
     const a = await newFamily(c, 'a');
     const grandpa = await newUser(c, 'grandpa');
     await sudo(c, "insert into public.family_memberships (family_id, user_id, role) values ($1, $2, 'member')", [a.familyId, grandpa.id]);
-    expect(await rows(c, grandpa, 'select id from public.player_profiles')).toEqual([{ id: a.profileId }]);
-    const upd = await as(c, grandpa, () => c.query("update public.player_profiles set nickname = 'Gramps' where id = $1", [a.profileId]));
+    expect((await rows(c, grandpa, "select id from public.player_profiles where kind = 'adult'"))).toEqual([{ id: a.profileId }]);
+    const upd = await as(c, grandpa, () => c.query("update public.player_profiles set avatar_id = 'owl' where id = $1", [a.profileId]));
     expect(upd.rowCount).toBe(0);
   });
 
@@ -79,17 +79,17 @@ describe('cross-family access', () => {
     expect(p.version).toBe(2);
   });
 
-  it('rejects nicknames that look like contact details', async () => {
-    const a = await newFamily(c, 'a');
-    for (const bad of ['me@mail', 'www.site', '5551234']) {
-      await denied(as(c, a.parent, () => c.query('update public.player_profiles set nickname = $1 where id = $2', [bad, a.profileId])), '23514');
-    }
+  it('keeps no names or age bands in the cloud: profiles have no columns for them', async () => {
+    const cols = (await sudo(c, "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'player_profiles'")).map(r => r.column_name);
+    expect(cols).not.toContain('nickname');
+    expect(cols).not.toContain('age_bracket');
+    expect(cols.filter(n => /name|birth|email|age/.test(n))).toEqual([]);
   });
 });
 
 describe('decision D2: child profiles stay on the device', () => {
   const addChild = (who: any, fid: string) =>
-    as(c, who, () => c.query("insert into public.player_profiles (family_id, kind, nickname, age_bracket) values ($1, 'child', 'Kit', '4-6')", [fid]));
+    as(c, who, () => c.query("insert into public.player_profiles (family_id, kind) values ($1, 'child')", [fid]));
 
   it('refuses a child profile while the setting is off, even with consent', async () => {
     const a = await newFamily(c, 'a');
@@ -113,11 +113,15 @@ describe('decision D2: child profiles stay on the device', () => {
       await c.query("insert into public.game_config_versions (key, version, value, note) values ('privacy.child_cloud_sync', 999, 'true', 'test only')");
       await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: a.parent.id, role: 'authenticated' })]);
       await c.query('set local role authenticated');
-      const child = "insert into public.player_profiles (family_id, kind, nickname, age_bracket) values ($1, 'child', 'Kit', '4-6') returning id";
+      const child = "insert into public.player_profiles (family_id, kind) values ($1, 'child') returning id";
       await c.query('savepoint before_consent');
       await expect(c.query(child, [a.familyId])).rejects.toThrow(/consent/);
       await c.query('rollback to savepoint before_consent');
       const { rows: [consent] } = await c.query("select public.record_consent($1, 'child_cloud_sync', 'notice-2026-12') as id", [a.familyId]);
+      await c.query('savepoint before_setting');
+      await expect(c.query(child, [a.familyId])).rejects.toThrow(/has not turned on/);   // consent alone is not enough
+      await c.query('rollback to savepoint before_setting');
+      await c.query('select public.set_family_settings($1, null, null, true)', [a.familyId]);
       const { rows: [kid] } = await c.query(child, [a.familyId]);
       expect(kid.id).toBeTruthy();
       await c.query('select public.revoke_consent($1)', [consent.id]);

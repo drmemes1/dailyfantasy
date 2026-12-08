@@ -52,8 +52,11 @@ describe('export', () => {
     const data = await rpc(c, a.parent, 'export_my_data');
     expect(data.account.id).toBe(a.parent.id);
     expect(data.families).toHaveLength(1);
-    expect(data.families[0].players[0].collectibles[0].collectible_id).toBe('owl');
-    expect(data.families[0].players[0].wallet).toBe(10);
+    const pat = data.families[0].players.find((p: any) => p.profile.id === a.profileId);
+    expect(pat.collectibles[0].collectible_id).toBe('owl');
+    expect(pat.wallet).toBe(10);
+    expect(data.families[0].players.map((p: any) => p.profile.kind).sort()).toEqual(['adult', 'shared']);
+    expect(data.families[0].settings).toMatchObject({ sync_enabled: true, child_cloud_sync: false });
     expect(JSON.stringify(data)).not.toContain(b.familyId);
   });
 });
@@ -89,7 +92,7 @@ describe('support access', () => {
     await denied(rpc(c, analyst, 'admin_family_summary', { p_family: a.familyId, p_reason: 'curious about it' }));
     await denied(rpc(c, support, 'admin_family_summary', { p_family: a.familyId, p_reason: 'why' }), '22023');
     const s = await rpc(c, support, 'admin_family_summary', { p_family: a.familyId, p_reason: 'Ticket 42: missing gems' });
-    expect(s.players).toHaveLength(1);
+    expect(s.players.map((p: any) => p.kind).sort()).toEqual(['adult', 'shared']);
     expect(JSON.stringify(s)).not.toContain('Pat');
     const [log] = await sudo(c, "select actor_id, details->>'reason' as reason from public.admin_audit_logs where action = 'support.family_viewed' and target_id = $1", [a.familyId]);
     expect(log).toEqual({ actor_id: support.id, reason: 'Ticket 42: missing gems' });
