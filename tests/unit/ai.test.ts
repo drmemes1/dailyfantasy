@@ -137,3 +137,32 @@ describe('names never leave', () => {
     expect(withoutNames('Joanna says hi', ['Jo'])).toBe('Joanna says hi');
   });
 });
+
+describe('a linked car signs in with its own secret', () => {
+  const ask = async () => ({ say: 'Yes! It is the blue whale!', verdict: 'right', end: true });
+  const secret = 'a'.repeat(64);
+  const car = (h = 'Device ' + secret) => post(q, { authorization: h });
+  test('a car a parent linked is let in, checked with device_call whoami', async () => {
+    const calls: Array<{ url: string; body: any; headers: any }> = [];
+    const db: typeof fetch = async (u, init) => { calls.push({ url: String(u), body: JSON.parse(String(init?.body)), headers: init?.headers });
+      return new Response(JSON.stringify({ family: 'f1', device: 'd1' }), { status: 200 }); };
+    expect((await handleAi(car(), env, { ask, fetch: db })).status).toBe(200);
+    expect(calls[0].url).toBe('https://x.supabase.co/rest/v1/rpc/device_call');
+    expect(calls[0].body).toEqual({ p_token: secret, p_op: 'whoami', p_args: {} });
+    expect(calls[0].headers.apikey).toBe('pk');
+  });
+  test('an unlinked car is refused', async () => {
+    const no: typeof fetch = async () => new Response(JSON.stringify({ code: '42501' }), { status: 403 });
+    expect((await handleAi(car(), env, { ask, fetch: no })).status).toBe(401);
+  });
+  test('a malformed secret never reaches the database', async () => {
+    let called = false;
+    const db: typeof fetch = async () => { called = true; return new Response('{}'); };
+    expect((await handleAi(car('Device short'), env, { ask, fetch: db })).status).toBe(401);
+    expect((await handleAi(car('Device ' + 'x'.repeat(63) + '!'), env, { ask, fetch: db })).status).toBe(401);
+    expect(called).toBe(false);
+  });
+  test('still off unless switched on', async () => {
+    expect((await handleAi(car(), { ...env, GROO_AI: undefined }, { ask, fetch: async () => new Response('{"family":"f","device":"d"}') })).status).toBe(503);
+  });
+});

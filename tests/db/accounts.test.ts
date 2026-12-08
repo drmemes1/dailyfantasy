@@ -257,3 +257,15 @@ describe('voice lines (catalog content for the voice chat)', () => {
     expect((await sudo(c, "select count(*)::int as n from public.voice_lines where id = 'vl-draft'"))[0].n).toBe(1);
   });
 });
+
+describe('a linked car asks who it is (for Juniper\'s AI)', () => {
+  it('gets its family and device, never a name; an unlinked car is refused', async () => {
+    const a = await newFamily(c);
+    const car = await pairedCar(a);
+    const me = await rpc(c, anon, 'device_call', { p_token: car.token, p_op: 'whoami', p_args: {} });
+    expect(me).toEqual({ family: a.familyId, device: car.device });
+    await denied(rpc(c, anon, 'device_call', { p_token: 'x'.repeat(48), p_op: 'whoami', p_args: {} }));
+    await rpc(c, a.parent, 'pair_unlink', { p_device: car.device });
+    await denied(rpc(c, anon, 'device_call', { p_token: car.token, p_op: 'whoami', p_args: {} }));
+  });
+});

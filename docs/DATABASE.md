@@ -33,6 +33,7 @@ The migration filenames carry the version each was recorded under on the develop
 | `…153011_voice_lines.sql` | `voice_lines`: per-item hints, "tell me more", closing lines and reactions for Juniper (F8), as catalog content: drafts, review, publishing, history; AI lines need a human review |
 | `…164142_admin_allowlist.sql` | Studio access: only emails on `private.admin_allowed_emails` (kept in the database, not here) may hold or use admin roles; `admin_access()` for the sign-in page; the authenticator requirement turned off for password sign-in (owner's choice) |
 | `…175956_collection_studio.sql` | B4, the Collection Studio: cards gain icon, question, answer, hint, often and sound; only known unlocks; a hint never says where to drive; publications keep cards' review record; the duplicate `dinosaurs` and `landmarks` categories archived in favour of the game's `fossil` and `landmark`. The seed loads the 30 game cards |
+| `…181708_device_whoami.sql` | `device_call(secret, 'whoami')` gives a linked car its family and device ids (never a name), so the AI endpoints' guard can let in cars a parent linked (`Authorization: Device <secret>`) and refuse unlinked ones |
 
 `supabase/seed.sql` holds the 194 published trivia questions. It is generated from `content/` by `npm run seed:export` and never edited by hand; `./test.sh` fails if it is out of date. Rows that already exist are left alone, so dashboard edits survive a re-run.
 
