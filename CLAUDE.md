@@ -32,6 +32,7 @@ Merging to main; making the repository public; launching publicly; anything that
 - A new kind of encounter is one module registered with the encounter engine (`E.encounters.register`). Never start one from the game loop or set the session yourself.
 - Randomness goes through the seeded generator (from step F2a), so a drive can be replayed.
 - Every reward has a reward key, so it can never be counted twice.
+- Anything kept on the device goes through the saved-data store (`GrooEngine.saved`), with a Zod schema in `src/engine/saved/schemas.ts`. Never call localStorage directly. A new shape for saved data needs a migration and a version bump.
 
 ## Commands
 

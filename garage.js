@@ -3,7 +3,18 @@
 // and it is kept in this browser only.
 const Garage = (() => {
   const $ = id => document.getElementById(id);
-  let state = null, padOpen = false, drew = false, stroke = null;
+  let state = null, padOpen = false, drew = false, stroke = null, asked = null;
+  // Groo Gems (economy flag): a ride with a price is bought once, with a second tap to be sure. The ride the family already
+  // uses is never taken away. Gems are only ever earned for cards and kindness.
+  const gemsOn = () => Flags.on('economy');
+  const owns = s => !gemsOn() || !s.price || s.id === state.shape || E.wallet.bought().includes('ride:' + s.id);
+  function buy(s) {
+    if (asked !== s.id) { asked = s.id; render(); return false; }
+    asked = null;
+    const r = E.wallet.apply({ rewardKey: 'buy:ride:' + s.id, amount: -s.price, reason: 'purchase', ref: 'ride:' + s.id });
+    if (!r.ok) { $('gemNote').textContent = 'Not enough gems yet. Cards and kindness earn gems.'; render(); return false; }
+    return true;
+  }
 
   async function show() {
     await Cars.load();
@@ -19,7 +30,7 @@ const Garage = (() => {
       b.innerHTML = '<img alt=""><span></span><small></small>'; b.querySelector('span').textContent = s.name; b.querySelector('small').textContent = s.status === 'soon' ? 'Coming soon' : s.kind;
       const im = b.querySelector('img'); im.src = Cars.DIR + s.id + '-side.png'; im.onerror = () => im.remove();
       if (s.status === 'soon') { b.disabled = true; b.classList.add('soon'); b.setAttribute('aria-label', s.name + ', coming soon'); }   // locked until its pictures arrive
-      else b.onclick = () => { state.shape = s.id; padOpen = false; Cars.save(state); render(); };
+      else b.onclick = () => { if (!owns(s) && !buy(s)) return; state.shape = s.id; padOpen = false; Cars.save(state); render(); };
       $('shapes').appendChild(b);
     });
     const d = document.createElement('button'); d.dataset.id = 'draw';
@@ -45,6 +56,16 @@ const Garage = (() => {
     const shape = Cars.SHAPES.find(s => s.id === state.shape);
     $('rideName').textContent = draw ? 'My drawing' : shape.name + ' · ' + shape.kind;
     document.querySelectorAll('#shapes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === (padOpen ? 'draw' : state.shape)));
+    $('gems').style.display = gemsOn() ? '' : 'none';
+    if (gemsOn()) {
+      $('gemCount').textContent = E.wallet.balance();
+      if (asked) { const s = Cars.SHAPES.find(x => x.id === asked); $('gemNote').textContent = `Tap ${s.name} again to buy it for ${s.price} gems.`; }
+      Cars.SHAPES.forEach(s => {
+        const b = document.querySelector(`#shapes button[data-id="${s.id}"]`); if (!b || s.status === 'soon') return;
+        const locked = !owns(s); b.classList.toggle('locked', locked);
+        b.querySelector('small').textContent = locked ? s.price + ' gems' : s.kind;
+      });
+    }
     document.querySelectorAll('#paints button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state.paint));
     $('paintName').textContent = (Cars.PAINTS.find(p => p.c === state.paint) || {}).name || '';
     $('pad').style.display = padOpen ? 'flex' : 'none';

@@ -9,7 +9,7 @@ const Cars = (() => {
   function load() {
     return loaded || (loaded = fetch('rides.json').then(r => r.json()).then(d => {
       const list = (d.rides || []).filter(r => /^[a-z0-9]+$/.test(r.id || '') && r.name);
-      if (list.length) SHAPES.splice(0, SHAPES.length, ...list.map(r => ({ id: r.id, name: r.name, kind: r.kind || '', status: r.status === 'soon' ? 'soon' : 'ready', mapWidth: +r.mapWidth || 84 })));
+      if (list.length) SHAPES.splice(0, SHAPES.length, ...list.map(r => ({ id: r.id, name: r.name, kind: r.kind || '', status: r.status === 'soon' ? 'soon' : 'ready', mapWidth: +r.mapWidth || 84, price: Math.max(0, parseInt(r.price, 10) || 0) })));
     }).catch(() => {}));
   }
   const ready = id => SHAPES.some(s => s.id === id && s.status === 'ready');
@@ -20,15 +20,15 @@ const Cars = (() => {
   // The choice is kept in this browser only. The drawing is stored only after a grown-up approves it.
   function ride() {
     let r = {};
-    try { r = JSON.parse(localStorage.getItem('tr_ride') || '{}'); } catch (e) {}
+    r = GrooEngine.saved.get('ride');
     if (r.shape !== 'draw' && !ready(r.shape)) r.shape = 'sedan';
     if (!/^#[0-9a-f]{6}$/i.test(r.paint || '')) r.paint = PAINTS[0].c;
     if (r.shape === 'draw' && !drawing()) r.shape = 'sedan';
     return r;
   }
-  const save = r => { try { localStorage.setItem('tr_ride', JSON.stringify({ shape: r.shape, paint: r.paint })); } catch (e) {} };
-  function drawing() { try { return localStorage.getItem('tr_drawing'); } catch (e) { return null; } }
-  function saveDrawing(url) { try { url ? localStorage.setItem('tr_drawing', url) : localStorage.removeItem('tr_drawing'); return true; } catch (e) { return false; } }
+  const save = r => GrooEngine.saved.set('ride', { shape: r.shape, paint: r.paint });
+  const drawing = () => GrooEngine.saved.get('drawing');
+  function saveDrawing(url) { if (url) return GrooEngine.saved.set('drawing', url); GrooEngine.saved.remove('drawing'); return true; }
 
   // A plain painted car for when the pictures are missing.
   function simple(view, paint) {

@@ -54,5 +54,5 @@ export function createWorld(bus: EventBus, clock: Clock, provider: LocationProvi
 
 export { createMotion, type Fix, type RawFix } from './motion';
 export { browserGPS, routeSimulator, type LocationProvider } from './providers';
-export { fromTiles, type Place, type PlaceKind, type Surroundings } from './surroundings';
+export { fromTiles, type Place, type PlaceKind, type Landmark, type Surroundings } from './surroundings';
 export { miles, bearing } from './geo';

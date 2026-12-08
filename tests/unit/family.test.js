@@ -1,4 +1,5 @@
 // Tests for family.js: profiles, turn-taking and pacing. Run with: npx vitest run
+import { createSaved } from '../../src/engine/saved';
 const assert = require('node:assert');
 const fs = require('fs');
 const vm = require('vm');
@@ -6,7 +7,8 @@ const path = require('path');
 
 function fresh() {
   const store = {};
-  const ctx = { localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, Date, Math, JSON, String, Set, Map, console };
+  const local = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+  const ctx = { GrooEngine: { saved: createSaved({ idb: null, local }) }, Date, Math, JSON, String, Set, Map, console };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', '..', 'family.js'), 'utf8') + '\n;globalThis.Family=Family;globalThis.makeTurns=makeTurns;globalThis.Pace=Pace;', ctx);

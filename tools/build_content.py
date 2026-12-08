@@ -185,6 +185,25 @@ def read_games(path, where):
                       voice={'intro': f'{gid}_intro'}, data=data, **common({k: str(v) for k, v in game.items() if k in ('status', 'credit', 'created', 'updated')})), voices
 
 
+CATEGORIES = ('wildlife', 'fossil', 'landmark')
+UNLOCKS = ('night', 'allCommon', 'found')
+
+
+def read_collectibles(path, where):
+    """Collectible cards. File-level origin, status and reviewed apply to every card unless the card has its own."""
+    f = json.load(open(path, encoding='utf-8'))
+    for c in f.get('cards', []):
+        cid = c.get('id') or ''
+        w = f'{where} card {cid or "?"}'
+        name, answer = c.get('name', ''), c.get('answer', '')
+        voices = {f'{cid}_found': f"{name}! {c.get('fact', '')}", f'{cid}_q': c.get('question', ''), f'{cid}_a': f'The answer is: {answer}.'}
+        data = {'category': c.get('category'), 'icon': c.get('icon'), 'places': c.get('places') or [], 'often': c.get('often') or [],
+                'unlock': c.get('unlock') or {}, 'question': c.get('question', ''), 'hint': c.get('hint', ''), 'sound': c.get('sound')}
+        meta = {k: str(c.get(k, f.get(k, ''))) for k in ('status', 'origin', 'reviewed', 'credit', 'created', 'updated', 'rarity') if c.get(k, f.get(k))}
+        yield w, item(id=cid or None, type='collectible', text=name, answer=answer, fact=c.get('fact'),
+                      voice={'found': f'{cid}_found', 'ask': f'{cid}_q', 'answer': f'{cid}_a'}, data=data, **common(meta)), voices
+
+
 def read_names(path=None):
     """Juniper's names list for the names pack: {key: name}. The key is the name in lower case without accents."""
     path = path or P('content', 'names.txt')
@@ -213,6 +232,7 @@ SOURCES = [
     ('content/family.txt', read_juniper),
     ('content/callsigns.txt', read_callsigns),
     ('content/games.json', read_games),
+    ('content/collectibles.json', read_collectibles),
     ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
@@ -287,6 +307,29 @@ def check(it, where, problems):
                     say(f'prompt {p["id"]} contains contact details')
             if d.get('kind') == 'story_chain' and not p.get('ending', '').strip():
                 say(f'story prompt {p["id"]} needs an ending')
+    if it['type'] == 'collectible':
+        d = it['data']
+        if d.get('category') not in CATEGORIES:
+            say(f'category "{d.get('category')}" is not one of {", ".join(CATEGORIES)}')
+        if not it['rarity']:
+            say('needs a rarity')
+        for k in d.get('places', []) + d.get('often', []):
+            if k not in S['placeKinds'] + S['landmarkKinds']:
+                say(f'place "{k}" is not one of {", ".join(S["placeKinds"] + S["landmarkKinds"])}')
+        for k in d.get('unlock', {}):
+            if k not in UNLOCKS:
+                say(f'unlock "{k}" is not one of {", ".join(UNLOCKS)}')
+        if it['rarity'] == 'rare' and not d.get('unlock') and not d.get('places'):
+            say('a rare card needs an unlock or a place')
+        if not (it['fact'] and it['answer'] and d.get('question') and d.get('hint') and d.get('icon')):
+            say('needs a fact, a question, an answer, a hint and an icon')
+        elif len(it['answer']) > lim['answer'] or len(d['question']) > lim['question'] or len(it['fact']) > lim['text']:
+            say('question, answer or fact is too long')
+        if re.search(r'\b(drive|go) to\b', d.get('hint', ''), re.I):
+            say('a hint says where a card lives, never where to drive')
+        for k in ('question', 'hint', 'sound'):
+            if d.get(k) and CONTACT.search(d[k]):
+                say(f'{k} contains contact details')
     # Who wrote it, and who has checked it. AI-written items need the AI reviewer's pass before they are published.
     # Items from outside the team (community) also need a person's review: nothing written by the public reaches a child without it.
     if it['origin'] not in ORIGINS:

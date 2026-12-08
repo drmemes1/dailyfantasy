@@ -242,3 +242,10 @@ say: We are near the sea! The sea is salty, and its waves bring in shells, seawe
 id: near_none
 say: Hmm, I can't see much on my map right here. Let's look out the window together! What can you see?
 
+
+# Collectible cards (collection flag): what Juniper says when a treasure chest holds a card.
+id: card_new
+say: Look, there is a card in the treasure chest! A new card for your card book.
+
+id: card_again
+say: Another card! You already have this one in your book, so here is a question about it.

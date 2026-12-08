@@ -1,0 +1,78 @@
+// What Groo keeps on this device, one entry per saved value, with the localStorage key it used before F3.
+// A value that doesn't match its schema is dropped and the default is used, so bad or old data can never break the game.
+// Nothing here is sent anywhere. Children's names live only inside `family`, on this device (RULES.md section 0).
+import * as z from 'zod/mini';
+
+const onOff = z.enum(['on', 'off']);
+const text = z.string().check(z.maxLength(2_000_000));   // a drawing is a data: URL, so allow it to be large
+
+export const SAVED = {
+  found: { old: 'tr_found', json: true, schema: z.array(z.union([z.number(), z.string()])), empty: [] as (number | string)[] },
+  asked: { old: 'tr_asked', json: true, schema: z.array(z.union([z.number(), z.string()])), empty: [] as (number | string)[] },
+  score: {
+    old: 'tr_score', json: true,
+    schema: z.object({ calm: z.optional(z.number()), hearts: z.optional(z.number()), spots: z.optional(z.number()) }),
+    empty: {} as { calm?: number; hearts?: number; spots?: number },
+  },
+  disc: { old: 'tr_disc', json: true, schema: z.record(z.string(), z.number()), empty: {} as Record<string, number> },
+  journal: {
+    old: 'tr_journal', json: true,
+    schema: z.array(z.object({ name: z.string(), type: z.optional(z.string()), date: z.string() })),
+    empty: [] as { name: string; type?: string; date: string }[],
+  },
+  journalOn: { old: 'tr_journal_on', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  map: { old: 'tr_map', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  nick: { old: 'tr_nick', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  mapstyle: { old: 'tr_mapstyle', json: false, schema: z.string().check(z.maxLength(20)), empty: null as string | null },
+  tileurl: { old: 'tr_tileurl', json: false, schema: z.string().check(z.maxLength(500)), empty: null as string | null },
+  ride: {
+    old: 'tr_ride', json: true,
+    schema: z.object({ shape: z.optional(z.string()), paint: z.optional(z.string()) }),
+    empty: {} as { shape?: string; paint?: string },
+  },
+  drawing: { old: 'tr_drawing', json: false, schema: text, empty: null as string | null },
+  family: {
+    old: 'groo_family', json: true,
+    // family.js cleans every rider field itself; here we only check the overall shape.
+    schema: z.object({
+      riders: z.optional(z.array(z.record(z.string(), z.unknown())).check(z.maxLength(8))),
+      energy: z.optional(z.string()),
+      names: z.optional(z.boolean()),
+    }),
+    empty: {} as { riders?: Record<string, unknown>[]; energy?: string; names?: boolean },
+  },
+  moments: {
+    old: 'groo_moments', json: true,
+    schema: z.array(z.object({ date: z.string(), title: z.string(), prompt: z.string(), who: z.array(z.string()) })),
+    empty: [] as { date: string; title: string; prompt: string; who: string[] }[],
+  },
+  used: { old: 'groo_used', json: true, schema: z.array(z.string()), empty: [] as string[] },
+  // The family's card book (F4a): when each card was first found and how many times, and the reward keys already counted.
+  // New in F3's version 1 with no old key, so it needs no migration.
+  collection: {
+    old: 'groo_collection', json: true,
+    schema: z.object({
+      owned: z.record(z.string(), z.object({ first: z.string(), finds: z.number() })),
+      keys: z.array(z.string()).check(z.maxLength(1000)),
+    }),
+    empty: { owned: {}, keys: [] } as { owned: Record<string, { first: string; finds: number }>; keys: string[] },
+  },
+  // The gem ledger (F4b): append-only, never trimmed, so the balance is always the sum of it.
+  gems: {
+    old: 'groo_gems', json: true,
+    schema: z.array(z.object({
+      id: z.string(), rewardKey: z.string(), profileId: z.string(), amount: z.number().check(z.int()),
+      reason: z.enum(['discovery', 'duplicate', 'mission', 'kindness', 'purchase']), ref: z.string(), at: z.number(),
+    })),
+    empty: [] as { id: string; rewardKey: string; profileId: string; amount: number; reason: 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }[],
+  },
+} as const;
+
+export type SavedName = keyof typeof SAVED;
+export type SavedValue<K extends SavedName> = (typeof SAVED)[K]['empty'];
+
+/** Checks a value against its schema. Returns the value, or undefined when it doesn't fit. */
+export function check<K extends SavedName>(name: K, value: unknown): SavedValue<K> | undefined {
+  const r = SAVED[name].schema.safeParse(value);
+  return r.success ? (r.data as SavedValue<K>) : undefined;
+}

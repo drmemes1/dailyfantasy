@@ -194,3 +194,40 @@ class Review(unittest.TestCase):
     def test_unknown_origin_or_badly_written_review_fails(self):
         self.assertTrue(any('origin' in p for p in self.problems('origin: robot\n')))
         self.assertTrue(any('reviewed' in p for p in self.problems('origin: ai\nreviewed: yes\n')))
+
+
+def cards(obj):
+    import json
+    return bc.compile_all([(tmp(json.dumps(obj), '.json'), bc.read_collectibles)])
+
+
+CARD = {'id': 'c-x', 'category': 'wildlife', 'name': 'Fox', 'rarity': 'common', 'icon': 'F', 'places': ['forest'],
+        'fact': 'Foxes hear very well.', 'question': 'Do foxes hear well?', 'answer': 'Yes', 'hint': 'Lives in the woods'}
+
+
+class Collectibles(unittest.TestCase):
+    def test_published_cards_have_recordings_and_mountain_peak_waits(self):
+        items, narration, _ = bc.compile_all()
+        c = [i for i in items if i['type'] == 'collectible']
+        self.assertEqual(len(c), 29)
+        self.assertNotIn('c-peak', [i['id'] for i in c])
+        for i in c:
+            for v in i['voice'].values():
+                self.assertTrue(narration.get(v), v)
+            self.assertIn('ai', ' '.join(i['reviewed']))
+        for clip in ('card_new', 'card_again'):
+            self.assertTrue(narration.get(clip))
+
+    def test_good_card_passes(self):
+        self.assertEqual(cards({'cards': [CARD]})[2], [])
+
+    def test_ai_cards_need_the_review_to_be_published(self):
+        p = cards({'origin': 'ai', 'cards': [CARD]})[2]
+        self.assertTrue(any('AI review' in x for x in p))
+        self.assertEqual(cards({'origin': 'ai', 'status': 'review', 'cards': [CARD]})[0], [])
+
+    def test_bad_cards_fail(self):
+        for bad, word in [({'category': 'robots'}, 'category'), ({'places': ['moon']}, 'place'), ({'unlock': {'magic': 1}}, 'unlock'),
+                          ({'hint': 'Drive to the woods'}, 'never where to drive'), ({'answer': ''}, 'needs a fact'),
+                          ({'rarity': 'rare', 'places': []}, 'rare card')]:
+            self.assertTrue(any(word in x for x in cards({'cards': [dict(CARD, **bad)]})[2]), word)
