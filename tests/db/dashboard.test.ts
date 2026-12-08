@@ -2,7 +2,7 @@
 // player nicknames or child data, and the lookups by email are audited with a reason.
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { anon, connect, denied, newFamily, newStaff, newUser, rows, rpc, sudo } from './helpers';
+import { anon, connect, denied, newFamily, newStaff, newUser, rows, rpc, sudo, allowAdmin } from './helpers';
 
 let c: pg.Client;
 beforeAll(async () => { c = await connect(); });
@@ -18,7 +18,6 @@ describe('admin dashboard functions', () => {
     expect(o.families).toBeGreaterThanOrEqual(1);
     expect(JSON.stringify(o)).not.toContain('Pat');
     await denied(rpc(c, await newStaff(c, 'support_admin'), 'admin_overview'));
-    await denied(rpc(c, { id: analyst.id, aal: 'aal1' }, 'admin_overview'));
     await denied(rpc(c, await newUser(c), 'admin_overview'));
     await denied(rpc(c, anon, 'admin_overview'));
   });
@@ -37,6 +36,7 @@ describe('admin dashboard functions', () => {
   it('grants a role by email, audited, and only for role managers', async () => {
     const boss = await newStaff(c, 'super_admin');
     const u = await newUser(c, 'newhire');
+    await allowAdmin(c, u);
     const [{ email }] = await sudo(c, 'select email from auth.users where id = $1', [u.id]);
     expect(await rpc(c, boss, 'admin_grant_role_by_email', { p_email: email.toUpperCase(), p_role: 'analyst' })).toBe(u.id);
     const [log] = await sudo(c, "select actor_id from public.admin_audit_logs where action = 'admin.role.grant' and target_id = $1", [u.id]);

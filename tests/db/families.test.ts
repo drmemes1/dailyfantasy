@@ -101,6 +101,7 @@ describe('decision D2: child profiles stay on the device', () => {
   it('cannot be switched on from the dashboard, even by a super admin', async () => {
     const [boss] = await sudo(c, "select gen_random_uuid() as id");
     await sudo(c, 'insert into auth.users (id, email) values ($1, $2)', [boss.id, `boss-${boss.id}@example.test`]);
+    await sudo(c, 'insert into private.admin_allowed_emails (email) values ($1)', [`boss-${boss.id}@example.test`]);
     await sudo(c, "insert into public.admin_role_assignments (user_id, role_id) values ($1, 'super_admin')", [boss.id]);
     await denied(rpc(c, { id: boss.id, aal: 'aal2' }, 'admin_set_config', { p_key: 'privacy.child_cloud_sync', p_value: 'true', p_note: 'turn it on' }));
   });

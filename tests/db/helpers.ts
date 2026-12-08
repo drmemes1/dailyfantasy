@@ -51,8 +51,14 @@ export async function newUser(c: pg.Client, label = 'user'): Promise<Caller> {
   return { id };
 }
 
+/** Puts an account's email on the admin allow-list (private.admin_allowed_emails), as the owner would. */
+export async function allowAdmin(c: pg.Client, who: Caller): Promise<void> {
+  await sudo(c, 'insert into private.admin_allowed_emails (email) select lower(email) from auth.users where id = $1 on conflict do nothing', [who.id]);
+}
+
 export async function newStaff(c: pg.Client, role: string): Promise<Caller> {
   const u = await newUser(c, role);
+  await allowAdmin(c, u);
   await sudo(c, 'insert into public.admin_role_assignments (user_id, role_id) values ($1, $2)', [u.id, role]);
   return { id: u.id, aal: 'aal2' };
 }
