@@ -22,8 +22,8 @@ module.exports = [
     t = await page(b, U, '?flags=cloudSync');
     await t.p.waitForFunction(() => window.GrooCloud, null, { timeout: 10000 });
     c.ok(t.urls.some(u => /cloud\.js/.test(u)), 'with cloudSync on, cloud.js loads');
-    const g = await t.p.evaluate(() => ({ flags: GrooCloud.flags, link: GrooCloud.link(), sync: typeof GrooCloud.sync }));
-    c.ok(g.flags.cloudSync === true && g.link === null && g.sync === 'undefined', 'with no linked car it starts no sync');
+    const g = await t.p.evaluate(() => ({ flags: GrooCloud.flags, link: GrooCloud.link(), status: GrooCloud.status() }));
+    c.ok(g.flags.cloudSync === true && g.link === null && g.status === null, 'with no linked car it starts no sync');
     c.ok(!t.urls.some(u => /supabase/.test(u)), 'and contacts no backend');
     // The game's own saved data still works as before.
     const kept = await t.p.evaluate(() => { GrooEngine.saved.set('found', [1, 2]); return GrooEngine.saved.get('found'); });

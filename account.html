@@ -21,6 +21,14 @@
     button.quiet { background: transparent; color: var(--text); border: 1px solid var(--line); }
     ul { list-style: none; padding: 0; margin: 0; } li { padding: 10px 0; border-top: 1px solid var(--line); } li:first-child { border-top: 0; }
     .msg { margin-top: 12px; } .msg.bad { color: var(--bad); }
+    h3 { font-size: 16px; margin: 18px 0 6px; color: var(--muted); font-weight: 600; }
+    .fam { padding: 16px 0; } .fam > strong { font-size: 20px; }
+    .tick { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; color: var(--text); font-size: 17px; }
+    .tick input { width: 22px; height: 22px; margin-top: 3px; flex: none; }
+    .tick small { display: block; color: var(--muted); font-size: 14px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+    .item button { margin-top: 0; }
+    #pair-code { font: 700 26px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; text-transform: uppercase; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -31,7 +39,7 @@
 
   <section id="off" hidden>
     <h2>Accounts aren't switched on</h2>
-    <p class="muted">This copy of Groo has no backend configured. The game works fully without one.</p>
+    <p class="muted" id="off-why">This copy of Groo has no backend configured. The game works fully without one.</p>
   </section>
 
   <section id="signin" hidden>
@@ -50,6 +58,21 @@
     </form>
     <div id="providers"></div>
     <p class="msg" id="signin-msg" role="status"></p>
+  </section>
+
+  <section id="pair" hidden>
+    <h2>Link a car</h2>
+    <p class="muted">In the car, while parked, choose <b>Link this car</b> on Groo's start screen. Type the code it shows, or scan its QR code with this phone.</p>
+    <form id="pair-form">
+      <label for="pair-code">Code from the car</label>
+      <input id="pair-code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+      <div id="pair-family-row">
+        <label for="pair-family">Family</label>
+        <select id="pair-family"></select>
+      </div>
+      <button>Link this car</button>
+    </form>
+    <p class="msg" id="pair-msg" role="status"></p>
   </section>
 
   <section id="home" hidden>
