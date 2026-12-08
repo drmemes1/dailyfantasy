@@ -54,7 +54,7 @@ How the game should spend it (the client enforces this): the gear only when a se
 
 1. Vercel, Production: `TESLA_CLIENT_ID`, `TESLA_CLIENT_SECRET` (done), then `GROO_TESLA=on`.
 2. Deploy, and check that `https://car-groo.vercel.app/.well-known/appspecific/com.tesla.3p.public-key.pem` shows the key (no redirect, no login page).
-3. Register the domain once: signed in to the Studio with `config.manage`, run `POST /api/tesla/register` (the Studio's console: `await fetch('/api/tesla/register',{method:'POST',headers:{authorization:'Bearer '+(await sb.auth.getSession()).data.session.access_token}})`). The answer should say `registered: true, key_on_file: true`.
+3. Register the domain once: in the Studio, Settings → Tesla → **Register with Tesla** (needs `config.manage`). It should say the domain is registered and Tesla has the key on file.
 4. Try it with `?flags=teslaLink` on `/account`: Connect your Tesla, approve on Tesla's page, come back to "Your Tesla is linked".
 5. When the game uses it (the voice chat wires `teslaCar` into the front page and the world engine), drive with `?flags=teslaLink`.
 
