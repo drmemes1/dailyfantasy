@@ -148,6 +148,7 @@ async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
     { id: 'config', label: 'Configuration', ok: can(ctx.perms, 'config.read') },
     { id: 'flags', label: 'Feature flags', ok: true },
     { id: 'staff', label: 'Staff and roles', ok: can(ctx.perms, 'admin.roles.read') },
+    { id: 'tesla', label: 'Tesla', ok: can(ctx.perms, 'system.read') || can(ctx.perms, 'config.manage') },
     { id: 'audit', label: 'Audit log', ok: can(ctx.perms, 'audit.read') },
   ].filter(t => t.ok);
   const current = tabs.find(t => t.id === tab) ?? tabs[0];
@@ -163,6 +164,24 @@ async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
           { label: 'On', cell: f => h('input', { type: 'checkbox', checked: f.enabled, disabled: !can(ctx.perms, 'config.manage'), 'aria-label': f.key,
               onchange: async (e: Event) => { const el = e.target as HTMLInputElement; if (!await succeeded(() => ctx.api.setFlag(f.key, el.checked), `${f.key} ${el.checked ? 'on' : 'off'}`)) el.checked = !el.checked; } }) },
         ], flags));
+      break;
+    }
+    case 'tesla': {
+      // docs/TESLA.md. Registering tells Tesla our domain; Tesla checks the public key there. Once per region.
+      const usage = can(ctx.perms, 'system.read') ? await ctx.api.teslaUsage().catch(() => null) : null;
+      const out = h('pre', { class: 'muted', id: 'teslaout' });
+      body = h('div', {},
+        h('p', { class: 'intro' }, 'Families link their Tesla on the account page; Groo then reads the gear and the route, live and read-only. Each read is a paid request to Tesla, stopped at the daily cap (the configuration key tesla.daily_requests).'),
+        usage ? h('div', { class: 'stats' }, stat('Requests today', usage.requests), stat('Daily cap', usage.cap), stat('Families linked', usage.families_linked)) : null,
+        h('h3', {}, 'Register with Tesla'),
+        h('p', { class: 'muted' }, 'Once, before any family can link (and again if the site moves). Needs GROO_TESLA=on in Vercel and the public key live at /.well-known/appspecific/com.tesla.3p.public-key.pem.'),
+        h('button', { class: 'primary', id: 'teslareg', disabled: !can(ctx.perms, 'config.manage'), onclick: async () => {
+          out.textContent = 'Asking Tesla…';
+          const r: { ok: boolean; status: number; body: Record<string, any> } = await ctx.api.teslaRegister().catch(e => ({ ok: false, status: 0, body: { error: String(e) } }));
+          out.textContent = r.ok ? `Registered ${r.body.domain} (${r.body.region}). Tesla has our public key on file.` : `Not registered (${r.status}): ${JSON.stringify(r.body)}`;
+          toast(r.ok ? 'Registered with Tesla' : 'Tesla registration failed', !r.ok);
+        } }, 'Register with Tesla'),
+        out);
       break;
     }
     case 'staff': {

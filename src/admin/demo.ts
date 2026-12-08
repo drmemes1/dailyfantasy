@@ -231,6 +231,8 @@ export class DemoAdminApi implements AdminApi {
     await this.setConfig(key, v.value, `rollback to version ${version}`);
   }
 
+  async teslaUsage() { return { requests: 12, cap: 300, families_linked: 1 }; }
+  async teslaRegister() { return { ok: true, status: 200, body: { region: 'na', domain: 'car-groo.vercel.app', registered: true, key_on_file: true } }; }
   async flags() { await this.loaded; return this.flagList.map(f => ({ ...f })); }
   async setFlag(key: string, enabled: boolean) {
     this.need('config.manage');
