@@ -1,0 +1,100 @@
+# Voice and AI (step F8, decision D4)
+
+Juniper should understand what players say and answer like an adventure companion: answers judged by meaning, hints, "tell me more", voice commands, choices and family challenges, inside the game's limits. This file holds the design, the provider evaluation and the costs. The rules are in section 0 of `RULES.md`.
+
+## Design
+
+```
+microphone window ─▶ privacy gate ─▶ speech-to-text ─▶ understand (on the device) ─▶ game
+   (indicator on)      may audio leave?   (provider)      commands, answers by meaning     │
+                        no ─▶ loudness only                         unsure ─▶ conversation ─▶ checked reply ─▶ voice
+```
+
+- **Listening windows.** The microphone opens only when the game asks (an answer, a choice, a command window), for a few seconds, with an indicator on screen (`VOICE_LISTENING`). Only that clip may be sent. Nothing listens in between; cabin conversation is never streamed.
+- **The privacy gate** (`createGate`, `src/engine/voice`) runs for every window:
+  - `voice` and `voiceCloud` flags off: nothing leaves the device.
+  - A child listening, or nobody known (guest mode): audio stays on the device unless `childVoiceCloud` is on **and** a parent's consent is recorded. Unknown listeners count as children.
+  - Offline: on the device only.
+- **Understanding on the device first** (`understand`, `src/engine/voice/understand.ts`). Free, instant and offline:
+  - commands: pause, resume, repeat, skip, hint, tell me more, how many gems, a different game, "I don't know";
+  - wishes: "I want to discover something about space";
+  - answers by meaning: "I think it's a dinosaur", "a fwog" for a frog (young children's r/l/w and th), years and numbers as said, yes and no.
+  - Tested against all 194 questions: every answer matches its own question, and fewer than 0.2% of other questions' answers count as right.
+- **Conversation** (next): only what the device can't settle goes to the AI, with the encounter's question, answer, fact and the age band, never a name. The reply must fit a schema (what to say, at most a few sentences; whether the answer was right) and pass the same checks as content (no contact details, allowed topics) before Juniper says it. Otherwise a recorded line plays.
+- **Speaking.** Recorded clips stay for everything known in advance. New sentences are spoken by a text-to-speech provider; a child's nickname is never sent to it (section 11 of `RULES.md`).
+- **Fallback.** When the network or a provider fails (2.5 seconds at most), the window still reports that someone spoke, and the game plays on with its recordings.
+- **Events** carry what kind of thing was understood (`VOICE_UNDERSTOOD`: command, topic, answer, unclear), never the words.
+- **Simulated drives** use `scriptedSpeech` (`?say=…`), which sends nothing anywhere.
+
+## Providers (researched 8 December 2026)
+
+The OpenAI, Deepgram and ElevenLabs sites (and one Tesla news site) were not reachable from the research session, so their figures come from search excerpts of the vendors' own pages. **Check each price and policy on the live page before a key is turned on.** Prices marked * are unverified.
+
+### Speech-to-text
+
+| Provider | Price | Children and noise | Retention and training |
+|---|---|---|---|
+| **OpenAI gpt-4o-mini-transcribe** | $0.003 a minute | Whisper family: the best published results on children's speech | Transcription keeps no abuse-monitoring copy and can have zero data retention. **OpenAI requires an approved zero-retention account before any under-13 data** |
+| OpenAI gpt-4o-transcribe | $0.006 a minute | as above | as above |
+| Deepgram Nova-3 | $0.0077 a minute* | no published data on children | **Trains on audio by default**; every request must send `mip_opt_out=true`, then nothing is kept |
+| Google Chirp | $0.024 a minute without logging ($0.016 only if Google may train on it: not acceptable) | none found | not logged by default |
+| ElevenLabs Scribe | $0.22 to $0.39 an hour (pages disagree) | none found | zero retention only on enterprise plans |
+| AssemblyAI streaming | $0.15 to $0.30 an hour* | none found | zero retention for streaming after opting out of training |
+| On the device: Moonshine, Whisper tiny, Vosk | free; 40 to 400 MB download | much weaker on children in noise; untested on the car's computer | nothing leaves the device |
+
+### Text-to-speech
+
+| Provider | Per 1,000 characters | Notes |
+|---|---|---|
+| **Piper in the browser** | free | **The same voice as Juniper's recordings**; download size to measure |
+| Google Cloud TTS | $0.004 to $0.03 (1 to 4 million characters free a month) | |
+| Deepgram Aura-2 | $0.03 | streaming |
+| OpenAI gpt-4o-mini-tts | about $0.015 a minute* | keeps abuse-monitoring logs 30 days without zero retention |
+| ElevenLabs Flash | $0.05 | the most natural and fastest; zero retention only on enterprise plans |
+| Kokoro (in the browser) | free | about 90 MB; a different voice from Juniper's |
+
+### Conversation (per million tokens: input / cached input / output)
+
+| Model | Price | Notes |
+|---|---|---|
+| **Claude Haiku 5.5** | $0.10 / $0.01 / $0.50 | Not kept by default and never used for training without permission. Zero retention by arrangement with Anthropic. Anthropic's rules for products used by minors: say it is an AI, comply with COPPA publicly. |
+| Claude Sonnet 5.5 | $2 / $0.10 / $10 | for harder conversations, if needed |
+| OpenAI GPT-5 nano | $0.05 / $0.005 / $0.40 | logs kept 30 days without zero retention |
+| Gemini Flash-Lite | $0.25 / – / $1.50 | the direct API keeps logs up to 55 days; zero retention only through Vertex AI |
+
+No vendor takes on COPPA for us: every one puts it on the customer.
+
+## Cost per drive
+
+A 60-minute drive with 40 listening windows (about 3.3 minutes of audio sent), 40 AI turns and about 2,500 characters of new speech:
+
+| Stack | Per drive | Per 100 drives |
+|---|---|---|
+| **Recommended:** gpt-4o-mini-transcribe + Claude Haiku 5.5 + Piper in the browser | **about 1.5 to 2 cents** | **about $1.40 to $1.80** |
+| Same with Deepgram for speech-to-text | about 3 cents | about $3.30 |
+| Highest quality: gpt-4o-transcribe + Claude Sonnet 5.5 + ElevenLabs | about 21 to 27 cents | about $21 to $27 |
+
+Answers matched on the device cost nothing, so real use should be lower than this.
+
+## Recommendation
+
+1. **Speech-to-text: OpenAI gpt-4o-mini-transcribe**, one short clip at a time through our server, with the expected answers as a hint. Cheapest, and the best published evidence on children's speech. **Deepgram Nova-3** (with `mip_opt_out=true` on every request) as the second provider behind the same interface.
+2. **Conversation: Claude Haiku 5.5**, with a fixed system prompt that keeps it inside the game, structured replies, and the content checks on every reply.
+3. **Text-to-speech: Piper in the browser**, so new sentences sound like the Juniper families already hear; a cloud voice (ElevenLabs or Google) only if Piper is too slow on the car's computer.
+4. **Before choosing for good: a bake-off** on consented adult recordings and synthetic child-like speech mixed with real cabin noise, scoring accuracy and delay for OpenAI, Deepgram and ElevenLabs.
+5. **Before children's voices go anywhere:** zero-retention agreements with the chosen vendors (OpenAI requires one for under-13 data), the privacy review, and verifiable parental consent.
+
+## Open risks
+
+- **Tesla microphone.** A 2026 Tesla software update reportedly lets websites ask for the cabin microphone, but reports say only on AMD Ryzen cars and possibly only while parked. If the car cuts the microphone while driving, voice in the car uses a paired phone or tablet instead. We never work around the car's limits. This needs the in-car test on the diagnostics page.
+- **Connection.** Every window needs a round trip; the fallback (loudness and recordings) and the on-device understanding keep the game going in tunnels and dead zones.
+- **Delay.** About 1 to 2 seconds per turn is expected; answers matched on the device skip the AI entirely.
+- **Children's accuracy** in a noisy car is unpublished for every vendor: our own bake-off decides.
+
+## Switching it on
+
+| Flag | What it does | When |
+|---|---|---|
+| `voice` | Listening windows, on-device understanding, voice commands | after in-car testing |
+| `voiceCloud` | Clips from grown-ups may go to the speech provider | after the owner approves the providers and costs |
+| `childVoiceCloud` | Clips may go out while a child is listening (also needs recorded consent) | after the privacy review, zero-retention agreements and verifiable parental consent |

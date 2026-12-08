@@ -20,6 +20,8 @@ export type GameEvent =
   | { type: 'COLLECTIBLE_DISCOVERED'; collectibleId: string; profileIds: string[]; rewardKey: string; duplicate: boolean; at: number }
   | { type: 'KINDNESS_DONE'; rewardKey: string; at: number }
   | { type: 'GEMS_CHANGED'; rewardKey: string; amount: number; reason: string; balance: number; at: number }
+  | { type: 'VOICE_LISTENING'; open: boolean; encounterId: string | null; at: number }   // the microphone indicator follows this
+  | { type: 'VOICE_UNDERSTOOD'; kind: 'command' | 'topic' | 'answer' | 'unclear'; detail: string; provider: string; encounterId: string | null; at: number }   // never the words themselves
   | { type: 'ADVENTURE_ENDED'; sessionId: string; at: number };
 
 export type EventType = GameEvent['type'];

@@ -273,6 +273,8 @@ Missions are content: a goal written over events ("discover 10 animals", "every 
 
 ### I. Audio and AI engine (`src/engine/audio`)
 
+**Voice (step F8, decision D4): `src/engine/voice`.** `createVoice({ bus, mic, stt, gate, now })` runs one listening window: it emits `VOICE_LISTENING` (open, then closed) for the microphone indicator, asks the privacy gate (`createGate`) whether the clip may leave the device, transcribes through a `SpeechToText` provider (or not at all), and understands the result on the device (`understand`: commands, topic wishes, answers by meaning). It emits `VOICE_UNDERSTOOD` with the kind of thing understood, never the words. Every failure falls back to loudness. Providers, costs and the flags are in `docs/VOICE.md`.
+
 Juniper works in five steps: choose the content, narrate it, listen, interpret, respond. Each step has a provider:
 
 | Step | Now | Later, optional |

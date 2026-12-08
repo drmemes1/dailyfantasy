@@ -23,6 +23,8 @@ export type { Card, Collection, Where, Find, Category } from './collections';
 export { createWallet, earnGems, GEMS } from './economy';
 export { checkBundle } from '../content/schema';
 export { loadScreens } from './screens';
+export { createVoice, createGate, scriptedSpeech, understand, matchAnswer } from './voice';
+export type { Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
 export type { GrooScreens } from './screens';
 export type { Wallet, Tx, Reason } from './economy';
 

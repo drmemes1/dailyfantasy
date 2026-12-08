@@ -9,6 +9,9 @@
     "collection": false,
     "economy": false,
     "namesPack": false,
-    "remoteContent": false
+    "remoteContent": false,
+    "voice": false,
+    "voiceCloud": false,
+    "childVoiceCloud": false
   }
 }
