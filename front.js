@@ -5,8 +5,8 @@
 const Front = (() => {
   let onStart = () => {}, view = 'home', started = false, ready = false;
   const on = f => Flags.on(f);
-  const emoji = () => Together.EMOJI;
-  const avatars = () => Family.AVATARS.map(a => ({ id: a, emoji: emoji()[a] }));
+  // Bundled pictures, not emoji: the Tesla browser has no colour emoji font (vendor/avatars, Twemoji, CC-BY 4.0).
+  const avatars = () => Family.AVATARS.map(a => ({ id: a, img: 'vendor/avatars/' + a + '.svg' }));
 
   // What every rider form needs: Family decides what a rider may hold, the one-driver rule and the limit of eight.
   function choices() {

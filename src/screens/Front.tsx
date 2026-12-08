@@ -13,7 +13,7 @@ export type RiderChoices = {
   /** A new rider's starting choices: the next free avatar and callsign. */
   fresh: Omit<Draft, 'id' | 'name'>;
   canAdd: boolean;
-  avatars: { id: string; emoji: string }[];
+  avatars: { id: string; img: string }[];
   callsigns: Pick[];
   rides: Pick[];
   onSave: (r: Draft) => void;
@@ -57,7 +57,7 @@ export type GrownUpsProps = RiderChoices & {
 };
 
 export type FirstVisitProps = {
-  avatars: { id: string; emoji: string }[];
+  avatars: { id: string; img: string }[];
   fresh: Omit<Draft, 'id' | 'name'>;
   shapes: { id: string; name: string; img: string }[];
   onDone: (r: Draft, shape: string | null) => void;
@@ -104,7 +104,7 @@ const CSS = `
 .fr-tile[aria-pressed=true]{background:var(--pale);border-color:var(--acc)}
 .fr-tile .t{display:flex;flex-direction:column;line-height:1.2;min-width:0}.fr-tile .t b{font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fr-tile .t small{font-size:13px;font-weight:700;color:var(--mute)}
-.fr-av{flex:none;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.fr-av{flex:none;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}.fr-av img{width:28px;height:28px}
 .fr-add{display:flex;align-items:center;justify-content:center;gap:8px;height:72px;border-radius:18px;background:#fff;border:2px dashed var(--mute);font-size:17px;font-weight:800;color:var(--soft)}
 .fr-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;border-radius:18px;background:#EEF0F5}
 .fr-seg button{height:46px;border-radius:14px;border:0;background:transparent;color:#4A5066;font-size:17px;font-weight:800}
@@ -136,7 +136,7 @@ const CSS = `
 .fr-form h2{font-size:26px}.fr-form label{display:flex;flex-direction:column;gap:6px;font-weight:800}
 .fr-form input[type=text],.fr-form select{height:52px;border-radius:14px;border:2px solid #D5D8E2;padding:0 14px;font:inherit;font-size:18px}
 .fr-chips{display:flex;flex-wrap:wrap;gap:8px}.fr-chips button{min-width:52px;height:52px;padding:0 14px;border-radius:14px;border:2px solid #D5D8E2;background:#fff;font-size:17px;font-weight:800}
-.fr-chips.av button{font-size:26px;padding:0}.fr-chips button[aria-pressed=true]{border-color:var(--acc);background:var(--pale)}
+.fr-chips.av{display:grid;grid-template-columns:repeat(6,60px);gap:10px}.fr-chips.av button{width:60px;height:60px;min-width:0;padding:0;display:flex;align-items:center;justify-content:center}.fr-chips.av img{width:38px;height:38px;pointer-events:none}@media (max-width:480px){.fr-chips.av{grid-template-columns:repeat(4,56px)}.fr-chips.av button{width:56px;height:56px}}.fr-chips button[aria-pressed=true]{border-color:var(--acc);background:var(--pale)}
 .fr-tick{flex-direction:row!important;align-items:center;font-weight:700!important}.fr-tick input{width:24px;height:24px}
 .fr-btns{display:flex;gap:10px;flex-wrap:wrap}.fr-btns button{height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--ink);background:#fff;font-size:17px;font-weight:800}
 .fr-btns .go{background:var(--accS);border-color:var(--accS);color:#fff!important}
@@ -154,8 +154,9 @@ const Fox = () => <svg role="img" aria-label="Juniper the fox" viewBox="0 0 48 4
 const Gem = ({ fill, label }: { fill: string; label: string }) => <svg role="img" aria-label={label} viewBox="0 0 24 24" style={{ width: 22, height: 22 }}><path d="M6 3h12l4 6-10 12L2 9z" fill={fill} /></svg>;
 const Plus = () => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: 20, height: 20 }} fill="none" stroke="#3D4560" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>;
 const Cog = () => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: 20, height: 20 }} fill="none" stroke="#3D4560" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>;
-function Avatar({ rider, riders, emoji }: { rider: Rider; riders: Rider[]; emoji: Record<string, string> }) {
-  return <span className="fr-av" style={{ background: colourOf(riders, rider.id) + '22' }} aria-hidden="true">{emoji[rider.avatar] || rider.name[0]}</span>;
+// Avatars are bundled pictures (vendor/avatars), never emoji: the Tesla browser has no colour emoji font.
+function Avatar({ rider, riders, img }: { rider: Rider; riders: Rider[]; img: Record<string, string> }) {
+  return <span className="fr-av" style={{ background: colourOf(riders, rider.id) + '22' }} aria-hidden="true">{img[rider.avatar] ? <img src={img[rider.avatar]} alt="" /> : rider.name[0]}</span>;
 }
 function Switch({ id, on, set, label }: { id?: string; on: boolean; set: (v: boolean) => void; label: string }) {
   return <button id={id} type="button" className="fr-sw" role="switch" aria-checked={on} aria-label={label} onClick={() => set(!on)} />;
@@ -176,7 +177,7 @@ function RiderForm({ draft: start, c, onClose }: { draft: Draft; c: RiderChoices
       <div className="fr-chips" role="group" aria-label="Explorer or grown-up">{BANDS.map(b =>
         <button key={b.id} type="button" aria-pressed={b.id === (d.band === 'grown-up' ? 'grown-up' : '4-6')} onClick={() => put({ band: b.id })}>{b.text}</button>)}</div>
       <div className="fr-chips av" role="group" aria-label="Avatar">{c.avatars.map(a =>
-        <button key={a.id} type="button" aria-label={a.id} aria-pressed={a.id === d.avatar} onClick={() => put({ avatar: a.id })}>{a.emoji}</button>)}</div>
+        <button key={a.id} type="button" aria-label={a.id} aria-pressed={a.id === d.avatar} onClick={() => put({ avatar: a.id })}><img src={a.img} alt="" /></button>)}</div>
       <label>What Juniper calls them
         <select id="rfcall" value={d.callsign || ''} onChange={e => put({ callsign: e.target.value || null })}>
           {c.callsigns.map(x => <option key={x.id} value={x.id}>{x.text}</option>)}
@@ -219,7 +220,7 @@ function RideImage({ ride }: { ride: NonNullable<HomeProps['ride']> }) {
 
 export function Home(p: HomeProps) {
   const { open, form } = useRiderForm(p);
-  const emoji = Object.fromEntries(p.avatars.map(a => [a.id, a.emoji]));
+  const img = Object.fromEntries(p.avatars.map(a => [a.id, a.img]));
   return <Frame label="Groo home">
     <div className="fr-top">
       <span className="fr-logo"><Spark />groo</span>
@@ -244,7 +245,7 @@ export function Home(p: HomeProps) {
           <h2>Who's riding today?</h2>
           <div className="fr-grid" id="riding">
             {p.riders.map(r => <button key={r.id} type="button" className="fr-tile" data-id={r.id} aria-pressed={!r.away} onClick={() => p.onToggle(r.id)}>
-              <Avatar rider={r} riders={p.riders} emoji={emoji} /><span className="t"><b>{r.name}</b><small>{roleOf(r)}</small></span></button>)}
+              <Avatar rider={r} riders={p.riders} img={img} /><span className="t"><b>{r.name}</b><small>{roleOf(r)}</small></span></button>)}
             {p.canAdd && <button id="addexplorer" type="button" className="fr-add" onClick={() => open(null)}><Plus />Add explorer</button>}
           </div>
         </div>
@@ -280,7 +281,7 @@ function Hold({ on, set }: { on: boolean; set: (v: boolean) => void }) {
 
 export function GrownUps(p: GrownUpsProps) {
   const { open, form } = useRiderForm(p);
-  const emoji = Object.fromEntries(p.avatars.map(a => [a.id, a.emoji]));
+  const img = Object.fromEntries(p.avatars.map(a => [a.id, a.img]));
   const call = Object.fromEntries(p.callsigns.map(c => [c.id, c.text]));
   return <Frame label="Settings for grown-ups">
     <div className="fr-gu-head">
@@ -325,7 +326,7 @@ export function GrownUps(p: GrownUpsProps) {
       <div className="fr-row" style={{ flexWrap: 'wrap' }}><h2>Explorers</h2><span className="fr-small">Name or nickname, avatar and what Juniper calls them. The driver is never asked a question.</span></div>
       <div className="fr-people" id="explorers">
         {p.riders.map(r => <div key={r.id} className="fr-person" data-id={r.id}>
-          <Avatar rider={r} riders={p.riders} emoji={emoji} />
+          <Avatar rider={r} riders={p.riders} img={img} />
           <span className="t"><b>{r.name}</b><small>{r.driver ? 'Driving' + (r.joins ? ' · plays along' : '') : (r.band === 'grown-up' ? 'Grown-up' : 'Explorer') + (r.callsign && call[r.callsign] ? ' · Callsign: ' + call[r.callsign] : '')}</small></span>
           <button type="button" onClick={() => open(r)}>Edit</button></div>)}
         {p.canAdd && <button id="guadd" type="button" className="fr-add" style={{ flex: '0 0 140px' }} onClick={() => open(null)}><Plus />Add</button>}
@@ -351,7 +352,7 @@ export function FirstVisit(p: FirstVisitProps) {
         <label>First name or nickname
           <input type="text" id="fvname" maxLength={20} autoComplete="off" spellCheck={false} autoFocus value={name} onChange={e => setName(e.target.value)} /></label>
         <div className="fr-chips av" role="group" aria-label="Avatar">{p.avatars.map(a =>
-          <button key={a.id} type="button" aria-label={a.id} aria-pressed={a.id === avatar} onClick={() => setAvatar(a.id)}>{a.emoji}</button>)}</div>
+          <button key={a.id} type="button" aria-label={a.id} aria-pressed={a.id === avatar} onClick={() => setAvatar(a.id)}><img src={a.img} alt="" /></button>)}</div>
         <p className="fr-small">Names stay in this browser and are never sent anywhere.</p>
         <div className="fr-btns"><button id="fvnext" className="go" type="button" disabled={!name.trim()} onClick={() => setStep(2)}>Next</button></div>
       </> : <>

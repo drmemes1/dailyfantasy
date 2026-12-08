@@ -60,6 +60,13 @@ module.exports = [
     await p.waitForSelector('#fvname', { timeout: 20000 }); await parked(p);
     c.ok(!(await p.isVisible('#play')), 'a first visit starts with "Add your first explorer"');
     c.ok(await p.isDisabled('#fvnext'), 'a name is needed first');
+    // The Tesla browser has no colour emoji font: avatars are bundled pictures, six to a row, big enough for a fingertip.
+    const av = await p.evaluate(() => { const b = [...document.querySelectorAll('#firstvisit .fr-chips.av button')];
+      return { n: b.length, loaded: b.filter(x => { const i = x.querySelector('img'); return i && i.complete && i.naturalWidth > 0; }).length,
+        rows: new Set(b.map(x => Math.round(x.getBoundingClientRect().top))).size, small: b.filter(x => x.getBoundingClientRect().width < 56).length,
+        text: b.map(x => x.textContent).join('') }; });
+    c.ok(av.n === 12 && av.loaded === 12 && av.text === '', `the 12 avatars are pictures, not emoji (${JSON.stringify(av)})`);
+    c.ok(av.rows === 2 && av.small === 0, 'two rows of six, each at least 56px');
     await p.fill('#fvname', 'Mia'); await p.click('#firstvisit [aria-label="owl"]'); await p.click('#fvnext');
     await p.click('#firstvisit .fr-rides button[data-id="suv"]'); await p.click('#fvdone');
     await p.waitForSelector('#play');
