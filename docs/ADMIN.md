@@ -27,7 +27,8 @@ With no Supabase variables set, `/admin` says it is not connected and offers `?d
 | Section | What it does | Needs |
 |---|---|---|
 | Overview | Catalog counts by status, families, accounts, gems in the last 7 days, deletion requests, the live content version | `analytics.read` |
-| Collections, Garage, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
+| Collections | The card book's cards as a picture grid (or a table), drawn with the game's own card style. The editor has no JSON: the card book page, rarity, unlock (night, every common card, or a number found), places ticked from a list, the fact, the repeat-find question and answer, the grey card's hint, and a live preview of the found and not-found card that redraws as you type. A new card starts with no gems for a repeat find, so editors without `economy.manage` can create one | `content.read` to see, `content.edit` to change |
+| Garage, Expeditions | Lists with search and status filters; an editor with history | `content.read` to see, `content.edit` to change |
 | World | The places the map recognises, their storybook names and Juniper's lines, and question counts per place | `content.read` |
 | Knowledge | Questions (editor with history); Coverage by place, category or encounter type against difficulty (easy = ages 4-6, medium = 7-10, hard = grown-ups), with gaps; Requests: drafts asked for from a gap, written from the request in the question editor, and closed | `content.read` to see, `content.edit` to change and to ask |
 | Publishing | What this deployment carries, a preview with changes and warnings, publish, history and going back | `content.read`, `content.publish` |
@@ -114,7 +115,7 @@ Every one of these writes to `admin_audit_logs`, which nobody can edit or delete
 `draft` → `review` → `approved` → `published` → `archived`. Each change keeps a revision. Content with `origin: community` can be published only after both an AI and a human review. The game never reads the tables. Publishing writes a manifest; the next build reads it, checks each question, records Juniper's lines and ships it (decision D10, revised; see [DEPLOYMENT.md](DEPLOYMENT.md)). The Publishing tab shows:
 
 - **This deployment carries:** the publication (or content files) baked into the build you're looking at, and a warning when the database is ahead.
-- **Ready to publish:** what a publish would add, change and remove, and warnings. A question with no answer or nothing for Juniper to say after it, or a kind the game can't play yet, is left out of the build; warnings never block publishing.
+- **Ready to publish:** what a publish would add, change and remove, and warnings. A question with no answer or nothing for Juniper to say after it, or a kind the game can't play yet, is left out of the build; so is a card without an icon, fact, question, answer or hint. Warnings never block publishing. Published cards replace the cards in `content/collectibles.json` at the next build, but only if at least one passes the checks, so the card book is never emptied by mistake.
 - **History** with **Go back to this**. Going back changes the live version only: the dashboard keeps later edits, so the next publish brings them back unless you change them first.
 
 The **World** page counts published questions by place and age band, and names places that questions mention but the map can't detect (mountain today: the map tiles carry no peaks): those questions still play, just never as the question for that place. The **Economy** page has a simulator: drives a week, discoveries a drive, gems a discovery and the daily cap give gems a week and how many weeks each priced ride takes. It's arithmetic, and it changes nothing.

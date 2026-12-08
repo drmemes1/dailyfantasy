@@ -7,6 +7,8 @@ import type { AdminApi, CatalogTable, Row, Status } from './api';
 import { attempt, empty, form, h, modal, pill, table as grid, toast, when } from './ui';
 import type { Field } from './ui';
 import { isKind, problemList, problems, readinessContext, readyPill } from './ready-ui';
+import { CARD_CATEGORIES, CARD_PLACES } from './readiness';
+import { cardFace, cardPreview, UNLOCK_HELP, UNLOCK_KINDS, unlockFromForm, unlockToForm } from './card';
 
 export interface Ctx { api: AdminApi; perms: string[] }
 
@@ -23,7 +25,9 @@ const review: Field[] = [
 /** The game's level for a question's age bands: easy, medium or hard (Part A). */
 const levelOf = (ages?: string[] | null) => DIFFICULTIES.filter(d => fits(ages, d.id) && !(ages ?? ['all']).includes('all')).map(d => d.label).join(', ') || 'Any';
 
-export const SPECS: Record<CatalogTable, { title: string; singular: string; fields: (row: Row, opts: Record<string, string[]>) => Field[]; columns: Array<{ label: string; cell: (r: Row) => any; class?: string }>; blank: () => Row }> = {
+export const SPECS: Record<CatalogTable, { title: string; singular: string; fields: (row: Row, opts: Record<string, string[]>) => Field[]; columns: Array<{ label: string; cell: (r: Row) => any; class?: string }>; blank: () => Row;
+  /** Plain form fields for a value kept as JSON, and back (B4: the Studio never asks for JSON). */
+  toForm?: (row: Row) => Row; fromForm?: (data: Row) => Row }> = {
   questions: {
     title: 'Questions', singular: 'question',
     blank: () => ({ id: '', kind: 'trivia', prompt: '', ages: ['7-10'], difficulty: 2, origin: 'team', reviewed: [], status: 'draft', accepted_answers: [], place_kinds: [] }),
@@ -73,22 +77,31 @@ export const SPECS: Record<CatalogTable, { title: string; singular: string; fiel
     ],
   },
   collectibles: {
-    title: 'Collections', singular: 'collectible',
-    blank: () => ({ id: '', name: '', category_id: '', rarity: 'common', duplicate_reward: 5, habitats: [], origin: 'team', reviewed: [], status: 'draft' }),
+    title: 'Collections', singular: 'card',
+    blank: () => ({ id: 'c-', name: '', category_id: 'wildlife', rarity: 'common', icon: '', fact: '', question: '', answer: '', hint: '',
+      habitats: [], often: [], unlock_conditions: {}, duplicate_reward: 0, origin: 'team', reviewed: [], status: 'draft' }),
+    toForm: unlockToForm, fromForm: unlockFromForm,
     fields: (row, o) => [
-      { name: 'id', label: 'Id', type: 'text', required: true, readOnlyAfterCreate: true },
+      { name: 'id', label: 'Id', type: 'text', required: true, readOnlyAfterCreate: true, help: 'Starts with c-, like c-red-fox' },
       { name: 'name', label: 'Name', type: 'text', required: true },
-      { name: 'category_id', label: 'Category', type: 'select', options: o.collectible_categories ?? [] },
-      { name: 'rarity', label: 'Rarity', type: 'select', options: RARITIES },
-      { name: 'description', label: 'Description', type: 'textarea' },
-      { name: 'fact', label: 'Fun fact', type: 'textarea' },
-      { name: 'habitats', label: 'Where it can appear', type: 'list', help: 'forest, water, park, city, mountain… (environments, never a player location)' },
+      { name: 'icon', label: 'Icon', type: 'text', required: true, help: 'One emoji, shown on the card until drawn art is added' },
+      { name: 'category_id', label: 'Card book page', type: 'select', options: CARD_CATEGORIES.filter(c => !o.collectible_categories || o.collectible_categories.includes(c)) },
+      { name: 'rarity', label: 'Rarity', type: 'select', options: ['common', 'uncommon', 'rare'], help: 'Earned, never random: uncommon needs 3 cards of its page first; rare needs its unlock' },
+      { name: 'unlock_kind', label: 'Unlock (rare cards)', type: 'select', options: UNLOCK_KINDS, help: UNLOCK_HELP },
+      { name: 'unlock_found', label: 'How many of its page first (for found)', type: 'number', min: 1, max: 50 },
+      { name: 'fact', label: 'Fun fact Juniper tells on the first find', type: 'textarea', required: true },
+      { name: 'question', label: 'Question for a repeat find', type: 'text', required: true },
+      { name: 'answer', label: 'Its answer', type: 'text', required: true, help: 'Short: 40 characters at most' },
+      { name: 'hint', label: 'Hint on the grey card', type: 'text', required: true, help: 'Where it lives, like "Lives in woods and parks". Never where to drive' },
+      { name: 'habitats', label: 'Where it can turn up', type: 'checks', options: CARD_PLACES, help: 'None ticked: anywhere. Kinds of place, never a player\'s location' },
+      { name: 'often', label: 'Where it turns up more often', type: 'checks', options: CARD_PLACES },
       { name: 'duplicate_reward', label: 'Gems for finding it again', type: 'number', min: 0, help: 'Needs the economy permission' },
       ...review, status(row),
     ],
     columns: [
-      { label: 'Name', cell: r => h('div', {}, h('div', { class: 'strong' }, r.name), h('div', { class: 'muted' }, r.fact ?? '')) },
-      { label: 'Category', cell: r => r.category_id },
+      { label: '', class: 'icon', cell: r => r.icon || '?' },
+      { label: 'Card', cell: r => h('div', {}, h('div', { class: 'strong' }, r.name), h('div', { class: 'muted' }, r.hint ?? '')) },
+      { label: 'Page', cell: r => r.category_id },
       { label: 'Rarity', cell: r => r.rarity },
       { label: 'Status', cell: r => pill(r.status) },
     ],
@@ -146,18 +159,27 @@ export async function editItem(ctx: Ctx, table: CatalogTable, row: Row, isNew: b
   const opts = more.opts ?? await options(ctx.api, table);
   const kind = isKind(table) ? table : null;
   const rctx = more.rctx ?? (kind ? await readinessContext(ctx.api, [kind]) : {});
-  const f = form(spec.fields(row, opts), row, isNew);
+  const f = form(spec.fields(row, opts), spec.toForm ? spec.toForm(row) : row, isNew);
+  const read = () => { const r = f.read(); return spec.fromForm ? spec.fromForm(r) : r; };
+  // Collections: the card as families will see it, redrawn as you type (B4).
+  let preview: HTMLElement | null = null;
+  if (table === 'collectibles') {
+    const box = h('div', { class: 'readiness preview' }, h('h3', {}, 'Card preview'));
+    preview = box;
+    const draw = () => { let r: Row; try { r = read(); } catch { return; } box.replaceChildren(h('h3', {}, 'Card preview'), cardPreview(r)); };
+    f.el.addEventListener('input', draw); f.el.addEventListener('change', draw); draw();
+  }
   const hist = h('div', { class: 'history' });
   if (!isNew) void ctx.api.history(table, row.id).then(revs => hist.replaceChildren(
     h('h3', {}, 'History'),
     revs.length ? h('ol', {}, ...revs.slice(0, 8).map(r => h('li', {}, `Version ${r.version} · ${r.data.status} · ${when(r.changed_at)}`))) : empty('No saved changes yet.'),
   )).catch(() => hist.remove());
-  modal(isNew ? `New ${spec.singular}` : `${spec.singular[0].toUpperCase()}${spec.singular.slice(1)}: ${row.id}`, h('div', {}, kind && !isNew ? h('div', { class: 'readiness' }, h('h3', {}, 'Readiness'), problemList(problems(kind, row, rctx))) : null, f.el, hist),
+  modal(isNew ? `New ${spec.singular}` : `${spec.singular[0].toUpperCase()}${spec.singular.slice(1)}: ${row.id}`, h('div', {}, preview, kind && !isNew ? h('div', { class: 'readiness' }, h('h3', {}, 'Readiness'), problemList(problems(kind, row, rctx))) : null, f.el, hist),
     editable ? [
       { label: 'Cancel' },
       { label: isNew ? 'Create' : 'Save', primary: true, run: async () => {
         let data: Row;
-        try { const read = f.read(); data = { ...read, id: isNew ? read.id : row.id }; } catch (e: any) { toast(`Check the fields: ${e.message}`, true); return false; }
+        try { const r = read(); data = { ...r, id: isNew ? r.id : row.id }; } catch (e: any) { toast(`Check the fields: ${e.message}`, true); return false; }
         const saved = await attempt(() => ctx.api.save(table, data, isNew), isNew ? 'Created' : 'Saved');
         if (!saved) return false;
         await more.after?.();
@@ -181,7 +203,11 @@ export async function catalogPage(ctx: Ctx, table: CatalogTable, intro: string):
     count.textContent = `${rows.length} shown`;
     list.replaceChildren(rows.length ? table_(rows) : empty(state.search || state.status ? 'Nothing matches.' : `No ${spec.singular}s yet.`));
   };
-  const table_ = (rows: Row[]) => grid(columns, rows, r => edit(r, false));
+  const cards = table === 'collectibles';
+  let view: 'cards' | 'table' = cards ? 'cards' : 'table';
+  const cardGrid = (rows: Row[]) => h('div', { class: 'cardgrid' }, ...rows.map(r => h('button', { type: 'button', onclick: () => edit(r, false), 'aria-label': `Edit ${r.name}` },
+    cardFace(r, true), h('span', {}, pill(r.status), ' ', kind ? readyPill(problems(kind, r, rctx)) : ''))));
+  const table_ = (rows: Row[]) => view === 'cards' ? cardGrid(rows) : grid(columns, rows, r => edit(r, false));
 
   const edit = (row: Row, isNew: boolean) => editItem(ctx, table, row, isNew, { opts, rctx, after: refresh });
 
@@ -191,6 +217,8 @@ export async function catalogPage(ctx: Ctx, table: CatalogTable, intro: string):
     h('select', { 'aria-label': 'Status', onchange: (e: Event) => { state.status = (e.target as HTMLSelectElement).value as Status; void refresh(); } },
       h('option', { value: '' }, 'Every status'), ...STATUSES.map(s => h('option', { value: s }, s))),
     count,
+    cards ? h('select', { 'aria-label': 'View', onchange: (e: Event) => { view = (e.target as HTMLSelectElement).value as typeof view; void refresh(); } },
+      h('option', { value: 'cards' }, 'Cards'), h('option', { value: 'table' }, 'Table')) : null,
     editable ? h('button', { class: 'primary', onclick: () => edit(spec.blank(), true) }, `New ${spec.singular}`) : null,
   );
   await refresh();

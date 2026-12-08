@@ -20,6 +20,54 @@ MANIFEST = {'schema': 1, 'source': 'groo-db', 'version': '2026-12-08-120000-abc1
 silent = lambda *a: None
 
 
+def card(id, **kw):
+    base = {'id': id, 'name': 'Red fox', 'category_id': 'wildlife', 'rarity': 'common', 'icon': '🦊', 'habitats': ['forest'], 'often': [],
+            'unlock_conditions': {}, 'fact': 'Foxes have whiskers on their legs too.', 'question': 'What colour is a red fox?',
+            'answer': 'Orange', 'hint': 'Lives in woods and towns', 'sound': None, 'origin': 'ai', 'reviewed': ['ai 2026-12-08'],
+            'status': 'published', 'content_version': 2}
+    base.update(kw)
+    return base
+
+
+class Cards(unittest.TestCase):
+    def setUp(self):
+        self.items, self.narration, problems = bc.compile_all()
+        self.assertEqual(problems, [])
+
+    def merge(self, cards, log=silent):
+        return pb.merge(self.items, self.narration, dict(MANIFEST, catalog={'collectibles': cards}), bc, log=log)
+
+    def test_published_cards_replace_the_file_cards_and_are_voiced(self):
+        items, narration, info = self.merge([card('c-db-fox'), card('c-db-owl', name='Owl', rarity='rare', habitats=[], unlock_conditions={'night': True})])
+        cards = [i for i in items if i['type'] == 'collectible']
+        self.assertEqual(sorted(c['id'] for c in cards), ['c-db-fox', 'c-db-owl'])
+        self.assertEqual(info['cards'], 2)
+        fox = next(c for c in cards if c['id'] == 'c-db-fox')
+        self.assertEqual((fox['data']['icon'], fox['data']['places'], fox['rarity']), ('🦊', ['forest'], 'common'))
+        self.assertEqual(narration['c-db-fox_q'], 'What colour is a red fox?')
+        self.assertNotIn('c-robin_q', narration)
+
+    def test_a_card_with_problems_is_left_out_and_said(self):
+        said = []
+        items, _, info = self.merge([card('c-db-fox'), card('c-db-bad', hint='Drive to the woods'), card('c-db-cat', category_id='space'),
+                                     card('c-db-unreviewed', reviewed=[])], log=said.append)
+        self.assertEqual([i['id'] for i in items if i['type'] == 'collectible'], ['c-db-fox'])
+        self.assertEqual(info['cards_skipped'], 3)
+        self.assertTrue(any('c-db-bad' in s and 'never where to drive' in s for s in said))
+
+    def test_no_good_published_card_keeps_the_file_cards(self):
+        said = []
+        items, narration, info = self.merge([card('c-db-bad', icon='')], log=said.append)
+        self.assertEqual(sum(1 for i in items if i['type'] == 'collectible'), sum(1 for i in self.items if i['type'] == 'collectible'))
+        self.assertIn('c-robin_q', narration)
+        self.assertTrue(any('keeps the cards' in s for s in said))
+
+    def test_no_catalog_keeps_the_file_cards(self):
+        items, _, info = pb.merge(self.items, self.narration, MANIFEST, bc, log=silent)
+        self.assertEqual(sum(1 for i in items if i['type'] == 'collectible'), sum(1 for i in self.items if i['type'] == 'collectible'))
+        self.assertEqual(info['cards'], 0)
+
+
 class Merge(unittest.TestCase):
     def setUp(self):
         self.items, self.narration, problems = bc.compile_all()
@@ -43,7 +91,7 @@ class Merge(unittest.TestCase):
             for clip in (i.get('voice') or {}).values():
                 if isinstance(clip, str) and clip in self.narration:
                     self.assertIn(clip, narration)
-        self.assertEqual(info, {'source': 'database', 'version': MANIFEST['version'], 'built': MANIFEST['built'], 'questions': 1, 'skipped': 4})
+        self.assertEqual(info, {'source': 'database', 'version': MANIFEST['version'], 'built': MANIFEST['built'], 'questions': 1, 'skipped': 4, 'cards': 0, 'cards_skipped': 0})
 
     def test_leaves_out_questions_with_problems_and_says_why(self):
         said = []

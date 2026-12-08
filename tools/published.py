@@ -8,7 +8,8 @@ with the same rules as the content files, and ships what passes. Juniper then re
     GROO_REQUIRE_PUBLISHED=1        fail the build if the publication can't be read (otherwise fall back to the files)
     VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY   where to read it (the publishable key only; a secret key is refused)
 
-Only trivia is taken from the database so far: the other kinds stay in the content files. A question with a problem is
+Trivia and collectible cards are taken from the database (cards only when at least one published card passes the
+checks, so an empty or broken catalog never empties the card book); the other kinds stay in the content files. A question with a problem is
 left out with a warning; it never stops the build, so one bad edit can't take the game down.
 """
 import base64, json, os, re, urllib.request
@@ -77,6 +78,48 @@ def to_item(q, built, bc):
     return it, {f"{q.get('id')}_q": it['text'], f"{q.get('id')}_a": it['fact'] or ''}
 
 
+def to_card(c, built, bc):
+    """A published collectible (a collectibles row) in the shape read_collectibles gives."""
+    cid, name, answer = c.get('id') or '', c.get('name') or '', c.get('answer') or ''
+    data = {'category': c.get('category_id'), 'icon': c.get('icon') or '', 'places': c.get('habitats') or [], 'often': c.get('often') or [],
+            'unlock': c.get('unlock_conditions') or {}, 'question': c.get('question') or '', 'hint': c.get('hint') or '', 'sound': c.get('sound')}
+    it = bc.item(id=cid or None, type='collectible', text=name, answer=answer or None, fact=c.get('fact') or None, rarity=c.get('rarity'),
+                 origin=c.get('origin') or 'team', reviewed=c.get('reviewed') or [], status='published', created=built, updated=built,
+                 version=c.get('content_version') or 1, voice={'found': f'{cid}_found', 'ask': f'{cid}_q', 'answer': f'{cid}_a'}, data=data)
+    return it, {f'{cid}_found': f"{name}! {c.get('fact') or ''}", f'{cid}_q': data['question'], f'{cid}_a': f'The answer is: {answer}.'}
+
+
+def merge_cards(items, narration, manifest, built, bc, log=print):
+    """Replace the file cards with the published cards, if any published card passes. Returns (items, narration, counts)."""
+    rows = ((manifest.get('catalog') or {}).get('collectibles')) or []
+    if not rows:
+        return items, narration, {'cards': 0, 'cards_skipped': 0}
+    keep = [i for i in items if i['type'] != 'collectible']
+    taken = {i['id'] for i in keep}
+    added, voices_all, skipped = [], {}, []
+    for c in rows:
+        it, voices = to_card(c, built, bc)
+        problems = []
+        bc.check(it, f"published {manifest.get('version')}", problems)
+        if it['id'] in taken:
+            problems.append(f'id "{it["id"]}" is already used by the content files')
+        if problems:
+            skipped.append((c.get('id'), '; '.join(p.split(': ', 1)[-1] for p in problems)))
+            continue
+        taken.add(it['id'])
+        added.append(it)
+        voices_all.update(voices)
+    for cid, why in skipped:
+        log(f'  ! left out card {cid}: {why}')
+    if not added:
+        log('  ! no published card passed the checks: the card book keeps the cards from content/collectibles.json')
+        return items, narration, {'cards': 0, 'cards_skipped': len(skipped)}
+    old = {v for i in items if i['type'] == 'collectible' for v in (i.get('voice') or {}).values()}
+    narration = {k: v for k, v in narration.items() if k not in old}
+    narration.update(voices_all)
+    return keep + added, narration, {'cards': len(added), 'cards_skipped': len(skipped)}
+
+
 def merge(items, narration, manifest, bc, log=print):
     """Replace the file trivia with the published trivia. Returns (items, narration, publication info)."""
     built = str(manifest.get('built') or '')[:10]
@@ -109,11 +152,12 @@ def merge(items, narration, manifest, bc, log=print):
         narration.update(voices)
     for qid, why in skipped:
         log(f'  ! left out {qid}: {why}')
+    out, narration, cards = merge_cards(keep + added, narration, manifest, built, bc, log)
     info = {'source': 'database', 'version': manifest.get('version'), 'built': manifest.get('built'),
-            'questions': len(added), 'skipped': len(skipped)}
+            'questions': len(added), 'skipped': len(skipped), **cards}
     if manifest.get('republished_from'):
         info['republished_from'] = manifest['republished_from']
-    return keep + added, narration, info
+    return out, narration, info
 
 
 def merge_flags(local, rows, log=print):
