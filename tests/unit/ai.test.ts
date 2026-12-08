@@ -129,3 +129,11 @@ describe('POST /api/report', () => {
     expect(sent).toContain('Whales are fish.'); expect(sent).not.toContain(q.heard);
   });
 });
+
+describe('names never leave', () => {
+  test('riders\' names are removed from what was heard', async () => {
+    const { withoutNames } = await import('../../src/engine/ai');
+    expect(withoutNames('Mia thinks it is a whale, right MIA?', ['Mia', 'Jo'])).toBe('friend thinks it is a whale, right friend?');
+    expect(withoutNames('Joanna says hi', ['Jo'])).toBe('Joanna says hi');
+  });
+});

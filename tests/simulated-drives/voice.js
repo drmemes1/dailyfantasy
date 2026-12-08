@@ -64,4 +64,29 @@ module.exports = [
     c.ok(!(await p.evaluate(() => Groo.engine.bus.log().some(e => e.type.startsWith('VOICE_')))), 'no voice events: loudness as before');
     await p.close();
   }],
+
+  ['voice: Juniper\'s AI answers (mock): a hint, then "tell me more", with the AI notice first', async (b, U, c) => {
+    const p = await open(b, U, '?sim=sample&speed=20&seed=5&flags=voice,voiceAi&ai=mock'); await startTrip(p); await ready(p);
+    const audio = [], status = [];
+    p.on('request', r => { const m = r.url().match(/audio\/([\w-]+)\./); if (m) audio.push(m[1]); });
+    await p.exposeFunction('__st', t => status.push(t));
+    await p.evaluate(() => new MutationObserver(() => __st(document.querySelector('#sttext').textContent)).observe(document.querySelector('#sttext'), { childList: true, characterData: true, subtree: true }));
+    await p.evaluate(() => {
+      let n = 0;
+      voice = GrooEngine.createVoice({ bus: Groo.engine.bus, now: Groo.engine.clock.now,
+        mic: async () => { await wait(500); return { spoke: true, clip: { audio: new Blob(), mime: '', ms: 500 } }; },
+        stt: { name: 'echo', onDevice: true, transcribe: async (cl, h) => ({ text: [`can you give me a hint`, `I think it's ${(h.expected || ['x'])[0]}`, 'tell me more about that'][n++ % 3], alternatives: [], provider: 'echo', ms: 0 }) },
+        gate: GrooEngine.createGate({ flag: f => Flags.on(f), consent: () => false, online: () => true }) });
+    });
+    await firstTreasure(p);
+    const u = await p.evaluate(understood);
+    c.ok(u.slice(0, 3).join() === 'command:hint,answer:right,command:more', `hint, then the answer, then "tell me more" (${u})`);
+    const hello = audio.indexOf('v_ai_hello');
+    c.ok(hello >= 0 && audio.filter(a => a === 'v_ai_hello').length === 1, 'Juniper says she is a computer helper, once');
+    c.ok(status.some(t => /clue/i.test(t)), 'the hint is shown');
+    c.ok(status.includes('You got it!'), 'the answer after the hint is praised');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];
+

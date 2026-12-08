@@ -437,12 +437,30 @@ function draw(){
 const say=t=>{$('#jtext').textContent=t};
 function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95);return wait(900)}
 let playing=null,micSilent=false;
+async function playBuf(ab){
+  if(ctx.state!=='running')await ctx.resume();
+  const b=await ctx.decodeAudioData(ab);
+  await new Promise(res=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(out);s.onended=()=>{if(playing===s)playing=null;res()};playing=s;s.start()});
+}
 async function clip(id){
-  try{if(ctx.state!=='running')await ctx.resume();
-    const r=await fetch('audio/'+id+'.'+ext);if(!r.ok)throw 0;
-    const b=await ctx.decodeAudioData(await r.arrayBuffer());
-    await new Promise(res=>{const s=ctx.createBufferSource();s.buffer=b;s.connect(out);s.onended=()=>{if(playing===s)playing=null;res()};playing=s;s.start()});
-  }catch(e){await wait(2500)}
+  try{const r=await fetch('audio/'+id+'.'+ext);if(!r.ok)throw 0;await playBuf(await r.arrayBuffer())}catch(e){await wait(2500)}
+}
+// Juniper's AI answers (src/engine/ai, behind the voiceAi flag): hints, answers the device could not settle, "tell me
+// more". Riders' names are removed before anything is sent. Once a trip, before her first made-up sentence, Juniper says
+// she is a computer helper (Anthropic's rule for products used by children). No voice for it: the words stay on screen.
+let ai=null,tts=null,aiHello=false;
+async function aiTurn(r){
+  if(!ai)return null;
+  const names=typeof Family!=='undefined'?Family.riders().map(x=>x.name||''):[];
+  r={...r,heard:GrooEngine.withoutNames(r.heard||'',names)};
+  try{return ai.safeTurn?await ai.safeTurn(r):await ai.turn(r)}catch(e){return null}
+}
+async function juniper(text){
+  if(!aiHello){aiHello=true;await clip('v_ai_hello')}
+  say(text);$('#sttext').textContent=text;
+  let b=null;try{b=tts&&await tts.speak(text)}catch(e){}
+  if(b){try{await playBuf(await b.arrayBuffer());return}catch(e){}}
+  await wait(Math.min(7000,1800+text.length*60));   // no voice: time to read it out
 }
 const hush=()=>{if(playing){try{playing.stop()}catch(e){}playing=null}};
 // Listening windows (src/engine/voice): the microphone is read only inside a window, and the window waits through
@@ -506,13 +524,23 @@ async function treasure(enc){
   if(who){await Together.announce(who);card('ask',{st:who.label})}
   await clip(q.vq);
   card('ask',{st:mic&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
-  const r=await hear(11000,{answer:q.a,accept:q.accept},who,enc&&enc.id,q.vq);
+  const expect={answer:q.a,accept:q.accept};
+  let r=await hear(11000,expect,who,enc&&enc.id,q.vq);
+  const aiOn=Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
+    encounter:{kind:'treasure',question:q.q,answer:q.a,accept:q.accept,fact:factOf(q)}});
+  // "Can I have a hint?": one clue without the answer, then one more try.
+  if(aiOn&&r.kind==='command'&&r.command==='hint'){const h=await turn('hint','',0);if(h){await juniper(h.say);card('ask',{st:'Listening. Say your answer out loud.'});r=await hear(11000,expect,who,enc&&enc.id,q.vq)}}
   // Praise only: right gets "You got it!", nearly gets "So close!", anything else is still a good guess.
-  const said=r.kind==='answer'?r.verdict:null,gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
+  let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
+  // Words the device could not settle ("the thing that swims and is really really big"): Juniper judges by meaning.
+  if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
   card('ask',{st:said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!'});
   await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   const ti=found.length%Math.max(1,D.treasures.length);
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
+  // "Tell me more": a short window after the answer, only with AI answers on.
+  if(aiOn){$('#sttext').textContent='Say "tell me more" to hear more';const m=await hear(5000,undefined,who,enc&&enc.id);
+    if(m.kind==='command'&&m.command==='more'){const t=await turn('more','');if(t)await juniper(t.say)}}
   found.push(ti);save();draw();
   reward('chest','You found the',(D.treasures[ti]||{}).name||'treasure');
   if(D.treasures[ti])await clip(D.treasures[ti].clip);if(found.length%5===0)await clip('mile');
@@ -793,6 +821,11 @@ async function start(){
       :mic?mic.asMicrophone(()=>hearAge,showLevel):async({maxMs})=>{await wait(Math.min(maxMs,7000));return{spoke:false,clip:null}},
     stt:said?GrooEngine.scriptedSpeech(said.split('|')):null,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
+  const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
+  // The servers need a signed-in grown-up (api/ai, api/tts); until accounts reach the game they answer "sign in first"
+  // and Juniper plays her recordings.
+  ai=aiMode==='mock'?GrooEngine.mockConversation():GrooEngine.serverConversation({token:()=>null});
+  tts=aiMode==='mock'?null:GrooEngine.serverSpeech({token:()=>null});
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello

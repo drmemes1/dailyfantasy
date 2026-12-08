@@ -215,3 +215,13 @@ export function serverSpeech(o: { url?: string; token?: () => string | null; tim
     },
   };
 }
+
+/** Removes riders' names from what was heard before it goes anywhere ("Mia says a whale" becomes "friend says a whale"). */
+export function withoutNames(text: string, names: readonly string[]): string {
+  let t = text;
+  for (const n of names) {
+    const w = n.trim(); if (w.length < 2) continue;
+    t = t.replace(new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'friend');
+  }
+  return t;
+}
