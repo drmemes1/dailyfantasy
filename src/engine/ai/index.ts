@@ -9,8 +9,8 @@
 //   the game plays a recorded line instead.
 // - The mock provider answers from the content itself, so the game, the tests and the Voice Studio work with no key.
 import * as z from 'zod/mini';
-import { CONTACT } from '../../content/schema';
-import { matchAnswer } from '../voice/understand';
+import { CONTACT } from '../../content/schema.js';
+import { matchAnswer } from '../voice/understand.js';
 
 export type Ask = 'judge' | 'hint' | 'more' | 'wish' | 'chat';
 export type TurnRequest = {

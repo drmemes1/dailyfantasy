@@ -131,6 +131,16 @@ Server settings (Vercel environment variables, never in the repository):
 | `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks the caller: a grown-up's session (`Bearer`, at `/auth/v1/user`) or a linked car's secret (`Device`, with `device_call` op `whoami`, migration `20261208181708_device_whoami.sql`) |
 
+## Grown-up test (OpenAI listening, Anthropic thinking)
+
+For adult testers only. Children's voices never leave the car: the gate refuses whenever anyone riding is an Explorer
+or nobody is set up (unknown counts as a child).
+
+1. In Vercel (Production): `OPENAI_API_KEY`, `GROO_STT=on`, `GROO_AI=on` (`GROO_VERCEL` already holds the Anthropic key).
+2. Open the game with `?flags=voice,voiceCloud,voiceAi,devicePairing,accounts`.
+3. Grown-ups, Link this car, and approve the code from the family account. Both servers accept the car's link.
+4. Set up riders as Grown-ups only, and play. Without a link, both servers refuse and Juniper plays her recordings.
+
 ## Switching it on
 
 | Flag | What it does | When |

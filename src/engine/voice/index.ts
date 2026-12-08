@@ -15,6 +15,7 @@ import { understand, type Expect, type Understanding } from './understand';
 export * from './understand';
 export { createEndpoint, PAUSE_MS } from './endpoint';
 export { openMicrophone } from './browser';
+export { serverSpeech } from './server';
 export type { BrowserMic } from './browser';
 
 /** One clip from one listening window. */

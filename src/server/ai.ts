@@ -3,8 +3,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import * as z from 'zod';
-import { MODELS, RequestSchema, SYSTEM_PROMPT, cacheKey, checkHeard, checkReply, userTurn, type TurnRequest, type TurnReply } from '../engine/ai';
-import { guard, json, metric, type Env } from './guard';
+import { MODELS, RequestSchema, SYSTEM_PROMPT, cacheKey, checkHeard, checkReply, userTurn, type TurnRequest, type TurnReply } from '../engine/ai/index.js';
+import { guard, json, metric, type Env } from './guard.js';
 
 const Reply = z.object({ say: z.string(), verdict: z.enum(['right', 'close', 'wrong', 'none']), end: z.boolean() });
 
