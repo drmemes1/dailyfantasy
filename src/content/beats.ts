@@ -2,7 +2,8 @@
 // file with no Zod so the surprise layer (surprises.js) can use them without carrying the schema library.
 
 /** The kinds of surprise beat, and the scheduler category each one fills (src/engine/beats). */
-export const BEAT_KINDS = { gag: 'gag', world: 'gag', shout: 'shout', dare: 'dare', voice: 'dare', wyr: 'dare', hitchhiker: 'reward' } as const;
+export const BEAT_KINDS = { gag: 'gag', world: 'gag', shout: 'shout', dare: 'dare', voice: 'dare', wyr: 'dare', hitchhiker: 'reward', box: 'reward', chase: 'reward', prize: 'map' } as const;
+// box: one prize in the mystery box loot table. prize: what a map treasure turns out to be (not scheduled: found on the map).
 /** The sounds a gag can make. They are made on the device (WebAudio), never downloaded. Rude ones are swapped for a tame
  *  one when grown-ups turn Silly sounds off. */
 export const SOUNDS = ['fart', 'burp', 'backfire', 'sneeze', 'boing', 'squeak', 'honk', 'splat', 'whoosh', 'pop', 'slide', 'quack', 'drumroll', 'hiccup', 'zap', 'tummy'] as const;

@@ -230,10 +230,11 @@ def read_surprises(path, where):
     f = json.load(open(path, encoding='utf-8'))
     for b in f.get('beats', []):
         bid = b.get('id') or ''
-        data = {k: b[k] for k in ('kind', 'sound', 'tame', 'puff', 'blame', 'weight', 'sub', 'seconds', 'effect', 'emoji') if k in b}
+        data = {k: b[k] for k in ('kind', 'sound', 'tame', 'puff', 'blame', 'weight', 'sub', 'seconds', 'effect', 'emoji', 'gift', 'gems', 'miles') if k in b}
         meta = {k: str(b[k]) for k in ('status', 'origin', 'reviewed', 'credit', 'created', 'updated') if b.get(k)}
         # say is the beat itself; yes and no answer a shout (noise, or quiet); pick is Juniper's own would-you-rather choice
-        lines = {'say': bid, 'yes': f'{bid}_yes', 'no': f'{bid}_no', 'pick': f'{bid}_pick'}
+        # bye: a hitchhiker leaving; caught: a chase caught
+        lines = {'say': bid, 'yes': f'{bid}_yes', 'no': f'{bid}_no', 'pick': f'{bid}_pick', 'bye': f'{bid}_bye', 'caught': f'{bid}_caught'}
         voice = {k: v for k, v in lines.items() if b.get(k)}
         yield f'{where} beat {bid or "?"}', item(id=bid or None, type='beat', text=b.get('card', ''), ages=b.get('ages') or ['all'],
                                                   fact=b.get('pick'), voice=voice, data=data, **common(meta)), {v: b[k] for k, v in voice.items()}
@@ -396,6 +397,12 @@ def check(it, where, problems):
             say("a would-you-rather needs Juniper's own pick")
         if d.get('seconds') is not None and not (isinstance(d['seconds'], int) and 10 <= d['seconds'] <= 90):
             say('seconds must be a whole number from 10 to 90')
+        if d.get('kind') == 'hitchhiker' and not ('bye' in it['voice'] and d.get('emoji')):
+            say('a hitchhiker needs an emoji and a goodbye line (bye)')
+        if d.get('kind') == 'chase' and not ('caught' in it['voice'] and isinstance(d.get('miles'), (int, float)) and 0.1 <= d['miles'] <= 1):
+            say('a chase needs miles (0.1 to 1, measured by distance, never speed) and a caught line')
+        if d.get('kind') == 'box' and not (isinstance(d.get('gems'), int) and not isinstance(d.get('gems'), bool) and 0 <= d['gems'] <= 10):
+            say('a mystery box prize needs gems from 0 to 10 (0 is a joke prize)')
         if d.get('puff') not in (None, 'green', 'grey', 'white'):
             say('puff must be green, grey or white')
     # Who wrote it, and who has checked it. AI-written items need the AI reviewer's pass before they are published.

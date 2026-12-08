@@ -34,6 +34,35 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['surprises: shout moments, dares, silly voices, would-you-rathers and world gags', async (b, U, c) => {
+    const p = await open(b, U, Q);
+    // Only the stage c kinds, so each comes up quickly (the test narrows what the page offers; the game is unchanged).
+    await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
+    await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => ['shout', 'dare', 'voice', 'wyr', 'world'].includes(i.data.kind)) : q(t, f); });
+    await startTrip(p);
+    let sawBars = false, sawScene = false, sawProgress = false, overCar = 0;
+    const until = Date.now() + 300000;
+    while (Date.now() < until) {
+      const s = await p.evaluate(() => {
+        const car = document.querySelector('#car').getBoundingClientRect(), fx = [...document.querySelectorAll('#beatfx span')];
+        const over = fx.filter(e => { const r = e.getBoundingClientRect(); return r.right > car.left && r.left < car.right && r.bottom > car.top && r.top < car.bottom && getComputedStyle(e).animationName === 'fx-rain'; }).length;
+        return { bars: document.querySelector('#beat.listening') !== null, scene: fx.length > 0, prog: !!document.querySelector('#beat.timed'), over,
+          kinds: [...new Set((window.GrooSurprises ? GrooSurprises.timeline() : []).map(x => x.kind).filter(Boolean))] };
+      });
+      sawBars ||= s.bars; sawScene ||= s.scene; sawProgress ||= s.prog; overCar = Math.max(overCar, s.over);
+      if (s.kinds.length >= 4 && sawBars && sawScene && sawProgress) break;
+      await p.waitForTimeout(300);
+    }
+    const t = await beats(p), kinds = [...new Set(t.map(x => x.kind).filter(Boolean))];
+    c.ok(kinds.length >= 4, 'four kinds or more came up: ' + kinds.join(', '));
+    c.ok(sawBars, 'a listening moment shows the bars on the card');
+    c.ok(sawScene, 'a world gag draws its scene on the map');
+    c.ok(sawProgress, 'a dare shows how long is left');
+    c.ok(overCar === 0, 'falling things never cross the car');
+    c.ok(t.filter(x => ['shout', 'voice'].includes(x.kind)).every((x, i, a) => i === a.length - 1 || x.heard !== undefined), 'every finished listening beat noted whether anybody was heard');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
   ['surprises: with the flag off the layer is never fetched', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=10'); await startTrip(p);
     await p.waitForTimeout(8000);

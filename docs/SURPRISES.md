@@ -7,7 +7,7 @@ Something fun happens all the time on a drive, and a question is only one beat i
 |---|---|---|
 | a | Location status and the grown-ups' location line | built |
 | b | Beat scheduler, gags (30), Silly sounds setting | built |
-| c | Shout moments (12), dares (30), silly voices (15), would-you-rathers (25), world gags (12) | next |
+| c | Shout moments (12), dares (30), silly voices (15), would-you-rathers (25), world gags (12) | built |
 | d | Hitchhikers (8), mystery boxes, chases, streaks | |
 | e | Map treasures | |
 
@@ -30,6 +30,21 @@ simulates trips with the same code.
 - **Everything counts.** I spy, discoveries and family games restart the gap when they end. Quiet time stops beats and
   questions alike.
 
+## The kinds of beat
+
+- **Gag**: a sound made on the device, a little puff behind the car for some, and one Juniper line. Nothing to answer.
+- **World gag**: a slow scene across the map for about eight seconds (taco rain, a cow on a skateboard crossing, the trees
+  doing handstands), a sound and one line. Falling and floating things keep out of the car's column; crossing things pass
+  above it. Nothing flashes.
+- **Shout moment**: "Everybody roar!" The microphone listens for 4 seconds, loudness only, with bars on the card. Any
+  noise counts; quiet gets a kind line, never a sad one. With no microphone Juniper assumes the best.
+- **Dare**: spoken only, no scoring, with a bar showing how long is left (10 to 90 seconds of game time). The build refuses
+  any dare that mentions seat belts, the driver, the wheel, windows, doors, the screen, phones, or anyone outside the car.
+- **Silly voice**: one rider (named on screen only) says a line as a pirate, a mouse, an opera singer. The microphone
+  listens for 6 seconds; Juniper reacts with delight.
+- **Would you rather**: two silly choices, everybody answers out loud (8 seconds of listening), then Juniper gives her own
+  pick and why, on the card and out loud.
+
 ## Safety and privacy
 
 - The beat card sits at the bottom of the screen, never over the car, and has nothing to tap: it is safe while moving.
@@ -38,6 +53,7 @@ simulates trips with the same code.
   and no green puff is drawn.
 - A gag that blames a rider shows their first name on the screen only. Juniper says it only from the recorded names
   pack on this device, or says the rider's callsign; nothing is sent anywhere.
+- Listening is loudness only: nothing is recorded, nothing is sent, and the bars show whenever the microphone is open.
 - Gags never mock anyone: the joke is always on the car, the map or Juniper, or a playful "was that you?".
 
 ## Content

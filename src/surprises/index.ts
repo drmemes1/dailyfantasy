@@ -1,4 +1,4 @@
-// The surprise layer (docs/SURPRISES.md): something fun all the time, with a question only one beat in four or five.
+// The surprise layer (docs/SURPRISES.md): something fun all the time, with a question only one beat in about five.
 // Built into surprises.js (window.GrooSurprises) and fetched by GrooEngine.loadSurprises() only when the `surprises` flag
 // is on, so cars without it never download it and the car view's start-up scripts do not grow.
 //
@@ -7,17 +7,20 @@
 // when the slot is a question, the page's treasure module asks it. Nothing here touches the screen's controls: the beat
 // card has nothing to tap, so it is safe while the car is moving.
 //
-// Privacy: a gag that "blames" a rider shows their first name on the screen only. Juniper says it only from the recorded
-// names pack on this device (or the rider's callsign), never through a speech or AI service.
+// Privacy: a beat that names a rider shows their first name on the screen only. Juniper says it only from the recorded
+// names pack on this device (or the rider's callsign), never through a speech or AI service. Listening is loudness only:
+// a short window (4 to 8 seconds) with bars on the card while it is open; nothing is recorded or sent.
 import type { EventBus } from '../engine/events';
 import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
 import { play, type Sound } from './sounds';
+import { CSS as MAP_CSS, ICON, cfg, scatter, reached, spotted, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
 
-export { simulate, GAPS, WEIGHTS } from '../engine/beats/scheduler';
+export { simulate, GAPS, WEIGHTS, CATEGORIES } from '../engine/beats/scheduler';
 export { play as playSound, SOUND_NAMES, CAP, FADE_IN } from './sounds';
+export { scatter, reached, spotted, DEFAULTS as TREASURE_DEFAULTS } from './treasures';
 
 export interface Rider { id: string; name: string; away?: boolean }
 export interface Host {
@@ -38,25 +41,54 @@ export interface Host {
   clip: (id: string) => Promise<void>;
   say: (status: string) => void;
   sayName: (r: Rider) => Promise<void>;
+  /** A loudness-only listening window: did anybody make a sound? null when there is no microphone. */
+  hear: (ms: number, level: (l: number) => void) => Promise<boolean | null>;
+  /** Miles driven this trip (on the timer when there is no real position). Chases and boxes use distance, never speed. */
+  miles: () => number;
+  /** Adds gems with a reward key (counted once only). False when gems are off or the key was used. */
+  gems: (rewardKey: string, amount: number, reason: 'discovery' | 'mission', ref: string) => boolean;
+  /** Map treasures: where the car is (only with a real position), public places near it, a map marker, and the settings. */
+  position?: () => { lat: number; lon: number } | null;
+  placesNear?: (lat: number, lon: number, metres: number) => Promise<Place[]>;
+  marker?: (el: HTMLElement, lat: number, lon: number) => { remove(): void } | null;
+  mapTreasures?: () => Setting;
+  treasureConfig?: () => Partial<TreasureConfig> | null;
   stage: HTMLElement;
   car: HTMLElement | null;
 }
 
-export interface Played { at: number; category: BeatCategory; id: string | null; golden: boolean; sound?: string }
+export interface Played { at: number; category: BeatCategory | 'follow'; id: string | null; kind?: string; golden: boolean; sound?: string; heard?: boolean | null; gems?: number }
 
-const CHIP: Record<string, { label: string; colour: string }> = {
-  gag: { label: 'Silly sound', colour: '#6C5CE7' }, world: { label: 'Look!', colour: '#1F8A70' }, shout: { label: 'Shout it!', colour: '#E4572E' },
-  dare: { label: 'Dare', colour: '#D94B8C' }, voice: { label: 'Silly voice', colour: '#2D9CDB' }, wyr: { label: 'Would you rather', colour: '#F28C28' },
-  hitchhiker: { label: 'Hitchhiker', colour: '#1F5FD0' }, golden: { label: 'Golden surprise', colour: '#B7860B' },
+type Kind = keyof typeof BEAT_KINDS;
+const LOOK: Record<string, { label: string; ink: string; tint: string; art?: string }> = {
+  gag: { label: 'Silly sound', ink: '#4B3CC4', tint: '#ECE9FF' }, world: { label: 'World gag', ink: '#1F7A4A', tint: '#E3F5EA', art: '🦊' },
+  shout: { label: 'Shout moment', ink: '#4B3CC4', tint: '#ECE9FF', art: '📣' }, dare: { label: 'Dare', ink: '#7A4A00', tint: '#FDF0D5', art: '🤖' },
+  voice: { label: 'Silly voice', ink: '#1F5FD0', tint: '#E3EDFF', art: '🎭' }, wyr: { label: 'Would you rather', ink: '#7A4A00', tint: '#FDF0D5', art: '🤔' },
+  hitchhiker: { label: 'Hitchhiker', ink: '#1F5FD0', tint: '#E3EDFF' }, box: { label: 'Mystery box', ink: '#6B2FA0', tint: '#F2E6FB', art: '📦' },
+  chase: { label: 'Chase', ink: '#0E7C66', tint: '#DFF5EF' }, map: { label: 'Map treasure', ink: '#7A5600', tint: '#FDEBC0' }, streak: { label: 'Streak', ink: '#7A5600', tint: '#FDEBC0', art: '✨' }, golden: { label: 'Golden surprise', ink: '#7A5600', tint: '#FDEBC0', art: '⭐' },
 };
 const CSS = `
-#beat{position:absolute;left:50%;bottom:48px;transform:translate(-50%,24px);width:min(620px,calc(100% - 32px));box-sizing:border-box;padding:22px 30px 26px;
-  border-radius:30px;background:#fff;color:#1F2440;box-shadow:0 14px 40px rgba(20,24,50,.28);opacity:0;pointer-events:none;
-  transition:opacity .35s,transform .35s;z-index:6;font-family:Figtree,system-ui,sans-serif;text-align:center}
+#beat{position:absolute;left:50%;bottom:28px;transform:translate(-50%,24px);width:min(720px,calc(100% - 32px));box-sizing:border-box;padding:24px 34px 26px;
+  border-radius:30px;background:#fff;color:#1F2440;box-shadow:0 14px 40px rgba(20,24,50,.22);opacity:0;pointer-events:none;
+  transition:opacity .35s,transform .35s;z-index:6;font-family:Figtree,system-ui,sans-serif;display:flex;gap:28px;align-items:center}
 #beat.on{opacity:1;transform:translate(-50%,0)}
-#beat .chip{display:inline-block;font:800 15px/1 Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;
-  padding:8px 14px;border-radius:999px;margin-bottom:10px}
-#beat .txt{font:600 clamp(26px,3.6vw,40px)/1.15 Fredoka,system-ui,sans-serif;margin:0}
+#beat .art{flex:none;width:112px;height:112px;border-radius:50%;display:none;place-items:center;font-size:64px;background:#F3F1FF}
+#beat.has-art .art{display:grid}
+#beat .body{flex:1;min-width:0}
+#beat .chip{display:inline-block;font:800 14px/1 Figtree,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;margin-bottom:12px}
+#beat .txt{font:600 clamp(26px,3.4vw,44px)/1.12 Fredoka,system-ui,sans-serif;margin:0}
+#beat .sub{font:600 clamp(16px,1.8vw,21px)/1.35 Figtree,system-ui,sans-serif;color:#5A6078;margin:10px 0 0}
+#beat .sub:empty{display:none}
+#beat .bars{display:none;align-items:center;gap:6px;margin-top:16px;color:#5A6078;font-weight:600}
+#beat.listening .bars{display:flex}
+#beat .bars i{width:12px;height:16px;border-radius:6px;background:#6C5CE7;transition:height .12s}
+#beat .bars span{margin-left:14px}
+#beat .prog{display:none;margin-top:14px}
+#beat.timed .prog{display:block}
+#beat .pb{height:12px;border-radius:6px;background:#E6E3F5;overflow:hidden}
+#beat .pb i{display:block;height:100%;width:0;background:#6C5CE7;border-radius:6px;transition:width .3s linear}
+#beat .pl{display:flex;justify-content:space-between;font-weight:600;color:#5A6078;margin-bottom:6px}
+#beat .pl b{color:#4B3CC4}
 #beat.golden{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#F2B544,#FFE08A,#F2B544) border-box;border:4px solid transparent}
 #game.parked #beat{bottom:120px}
 .puff{position:absolute;width:70px;height:70px;border-radius:50%;pointer-events:none;z-index:4;opacity:0;transform:translate(-50%,-50%) scale(.3);
@@ -65,8 +97,24 @@ const CSS = `
 .puff.grey{background:radial-gradient(circle,#B8BCC8 0,#9AA0AE 45%,rgba(154,160,174,0) 70%)}
 .puff.white{background:radial-gradient(circle,#fff 0,#E9F2FF 45%,rgba(233,242,255,0) 70%)}
 @keyframes puff{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
-@media (prefers-reduced-motion:reduce){#beat{transition:opacity .2s}.puff{animation-duration:.8s}}
-@media (max-width:700px){#beat{bottom:16px;padding:16px 18px 18px}}
+#beatfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#beatfx span{position:absolute;line-height:1;will-change:transform}
+@keyframes fx-rain{from{transform:translateY(-12vh) rotate(-10deg)}to{transform:translateY(112vh) rotate(25deg)}}
+@keyframes fx-cross{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+@keyframes fx-float{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh);opacity:.9}}
+@keyframes fx-flip{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(180deg)}}
+@keyframes fx-fade{0%{opacity:0}12%,85%{opacity:1}100%{opacity:0}}
+/* Riders and things ahead: small, slow, and only ever beside the car or ahead of it. */
+.sx-on{position:absolute;z-index:5;pointer-events:none;font-size:40px;line-height:1;transform:translate(-50%,-50%);transition:left .25s linear,top .25s linear,opacity .6s;filter:drop-shadow(0 3px 3px rgba(10,12,24,.3))}
+.sx-on.gone{opacity:0}
+.sx-on.bob{animation:sx-bob 2.4s ease-in-out infinite}.sx-on.wave{animation:sx-wave 2.8s ease-in-out infinite}.sx-on.hop{animation:sx-hop 3s ease-in-out infinite}
+.sx-on.run{animation:sx-wave 1.6s ease-in-out infinite}
+@keyframes sx-bob{0%,100%{margin-top:0}50%{margin-top:-6px}}
+@keyframes sx-wave{0%,100%{rotate:0deg}30%{rotate:-12deg}60%{rotate:12deg}}
+@keyframes sx-hop{0%,70%,100%{margin-top:0}80%{margin-top:-14px}}
+#car.sx-glow{filter:drop-shadow(0 0 10px #F2B544) drop-shadow(0 0 22px #FFE08A)!important;transition:filter 1.2s}
+@media (prefers-reduced-motion:reduce){#beat{transition:opacity .2s}.puff{animation-duration:.8s}#beatfx{display:none}.sx-on{animation:none!important}}
+@media (max-width:700px){#beat{bottom:16px;padding:16px 18px 18px;gap:14px}#beat .art{width:64px;height:64px;font-size:38px}}
 `;
 
 const wait = (ms: number) => new Promise<void>(ok => setTimeout(ok, ms));
@@ -79,37 +127,70 @@ export function question(now: number): boolean { return !!api && api.question(no
 export function timeline(): readonly Played[] { return api ? api.timeline() : []; }
 export function scheduler(): BeatScheduler | null { return api ? api.scheduler : null; }
 export const active = () => !!api;
+/** What rides along or waits ahead now, if anything (for tests). */
+export function riding() { return api ? api.riding() : null; }
+/** The map treasures placed this trip (for tests and the grown-ups' view). Kept in memory only. */
+export function mapTreasures() { return api ? api.treasures() : []; }
 
 function make(h: Host) {
   const sched = createScheduler({ energy: h.energy(), now: h.now(), rand: h.rand });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
   const watch = createMotionWatch();
+  // What rides along or waits ahead (one at a time), and the streak of answers in a row.
+  let extra: Extra | null = null, streak = 0, streakDue = false, streaks = 0;
 
   // ------------------------------------------------------------------ what there is to play
   const live = () => h.items().filter(i => i.type === 'beat' && i.status === 'published').map(i => ({ ...i, weight: typeof i.data.weight === 'number' ? i.data.weight : 1 }));
-  const byCategory = (c: BeatCategory) => live().filter(i => BEAT_KINDS[i.data.kind as keyof typeof BEAT_KINDS] === c && i.weight > 0);
+  const categoryOf = (i: Item) => BEAT_KINDS[i.data.kind as Kind] as BeatCategory | undefined;
+  const byCategory = (c: BeatCategory) => live().filter(i => categoryOf(i) === c && i.weight > 0);
   function available(): BeatCategory[] {
     const cats = new Set<BeatCategory>();
-    for (const i of live()) if (i.weight > 0) cats.add(BEAT_KINDS[i.data.kind as keyof typeof BEAT_KINDS] as BeatCategory);
+    for (const i of live()) { const c = categoryOf(i); if (c && i.weight > 0 && !(c === 'reward' && extra)) cats.add(c); }
     if (h.questions()) cats.add('question');
     return [...cats];
   }
   sched.setAvailable(available());
   const deck = (c: string) => { let d = decks.get(c); if (!d) decks.set(c, d = createDeck(h.rand)); return d; };
+  const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
-  // ------------------------------------------------------------------ the beat card and the puff
-  const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+  // ------------------------------------------------------------------ the beat card, the map effects and the puff
+  const style = document.createElement('style'); style.textContent = CSS + MAP_CSS; document.head.appendChild(style);
   const card = document.createElement('div'); card.id = 'beat'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
-  card.innerHTML = '<span class="chip"></span><p class="txt"></p>';
+  card.innerHTML = '<div class="art" aria-hidden="true"></div><div class="body"><span class="chip"></span><p class="txt"></p><p class="sub"></p>'
+    + '<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening… any noise counts</span></div>'
+    + '<div class="prog"><div class="pl"><span class="pa"></span><b class="pz"></b></div><div class="pb"><i></i></div></div></div>';
   h.stage.appendChild(card);
-  function show(kind: string, text: string, golden: boolean) {
-    const chip = CHIP[golden ? 'golden' : kind] ?? CHIP.gag, c = card.querySelector('.chip') as HTMLElement;
-    c.textContent = chip.label; c.style.background = chip.colour;
-    (card.querySelector('.txt') as HTMLElement).textContent = text;
-    card.classList.toggle('golden', golden); card.classList.add('on');
+  const q = (s: string) => card.querySelector(s) as HTMLElement;
+  function show(kind: string, text: string, o: { sub?: string; golden?: boolean; art?: string | null } = {}) {
+    const look = LOOK[o.golden ? 'golden' : kind] ?? LOOK.gag, chip = q('.chip');
+    chip.textContent = look.label; chip.style.color = look.ink; chip.style.background = look.tint;
+    q('.txt').textContent = text; q('.sub').textContent = o.sub ?? '';
+    const art = o.art === undefined ? look.art : o.art;
+    q('.art').textContent = art ?? ''; q('.art').style.background = look.tint;
+    card.classList.toggle('has-art', !!art); card.classList.toggle('golden', !!o.golden);
+    card.classList.remove('listening', 'timed'); card.classList.add('on');
   }
-  const hide = () => card.classList.remove('on');
+  const sub = (t: string) => { q('.sub').textContent = t; };
+  const hide = () => card.classList.remove('on', 'listening', 'timed');
+  const SHAPE = [.4, .7, .9, 1, .9, .7, .4];
+  const level = (l: number) => card.querySelectorAll<HTMLElement>('.bars i').forEach((b, i) => { b.style.height = Math.round(16 + Math.min(1, l / 0.02) * 30 * SHAPE[i]) + 'px'; });
+  async function hear(ms: number): Promise<boolean | null> {
+    card.classList.add('listening');
+    try { return await h.hear(ms, level); } finally { card.classList.remove('listening'); level(0); }
+  }
+  /** Waits ms of game time (simulated drives run faster), filling the progress bar. */
+  async function timed(ms: number, label: string) {
+    card.classList.add('timed'); q('.pa').textContent = label;
+    const t0 = h.now();
+    for (;;) {
+      const gone = h.now() - t0, left = Math.max(0, ms - gone);
+      q('.pb i').style.width = Math.min(100, gone / ms * 100) + '%'; q('.pz').textContent = Math.ceil(left / 1000) + ' s to go';
+      if (left <= 0) break;
+      await wait(250);
+    }
+    card.classList.remove('timed');
+  }
   function puff(colour: string) {
     const car = h.car;
     if (!car || car.style.display === 'none' || !car.offsetWidth) return;
@@ -121,31 +202,248 @@ function make(h: Host) {
     p.style.top = (r.top - s.top + r.height / 2 + Math.sin(back) * dist) + 'px';
     h.stage.appendChild(p); setTimeout(() => p.remove(), 1800);
   }
-
-  // ------------------------------------------------------------------ running a gag
-  function blame(): Rider | null {
+  // A world gag: a slow scene across the map for about eight seconds. Nothing flashes, and nothing is drawn over the
+  // car: falling and floating things keep out of its column, crossing things pass above it.
+  function scene(effect: string, emoji: string) {
+    const fx = document.createElement('div'); fx.id = 'beatfx'; fx.setAttribute('aria-hidden', 'true');
+    const s = h.stage.getBoundingClientRect(), car = h.car && h.car.offsetWidth ? h.car.getBoundingClientRect() : null;
+    const cx = car ? (car.left - s.left + car.width / 2) / s.width * 100 : 50;
+    const clear = (x: number) => Math.abs(x - cx) < 12 ? (x < cx ? cx - 14 : cx + 14) : x;
+    const add = (css: string) => { const e = document.createElement('span'); e.textContent = emoji; e.style.cssText = css; fx.appendChild(e); };
+    if (effect === 'rain') for (let i = 0; i < 16; i++) add(`left:${clear(3 + h.rand() * 92)}%;top:0;font-size:${34 + h.rand() * 26}px;animation:fx-rain ${6 + h.rand() * 2}s linear ${h.rand() * 2.5}s both`);
+    else if (effect === 'float') for (let i = 0; i < 10; i++) add(`left:${clear(3 + h.rand() * 92)}%;top:100%;font-size:${36 + h.rand() * 20}px;animation:fx-float ${6 + h.rand() * 2}s ease-in ${h.rand() * 2}s both`);
+    else if (effect === 'cross') add(`left:0;top:18%;font-size:96px;animation:fx-cross 8s linear both`);
+    else for (let i = 0; i < 10; i++) add(`left:${clear(4 + h.rand() * 90)}%;top:${6 + h.rand() * 30}%;font-size:44px;animation:fx-flip 7s ease-in-out both,fx-fade 7.5s linear both`);
+    h.stage.appendChild(fx); setTimeout(() => fx.remove(), 10500);
+  }
+  function rider(): Rider | null {
     const rs = h.riders().filter(r => !r.away && r.name);
-    return rs.length ? rs[Math.floor(h.rand() * rs.length)] : null;
+    return rs.length ? one(rs) : null;
   }
-  async function gag(it: Item, golden: boolean) {
-    const d = it.data as { sound?: Sound; tame?: Sound; puff?: string; blame?: boolean; kind: string };
-    const rude = RUDE_SOUNDS.includes(d.sound as never);
-    const sound = rude && !h.silly() ? d.tame : d.sound;
-    const who = d.blame ? blame() : null;
-    const text = it.text.replace(/\{who\}/g, who ? who.name : 'Somebody');
-    if (golden) { show(d.kind, 'A golden surprise!', true); await h.clip('golden1'); }
-    show(d.kind, text, golden);
-    h.say(text.length > 40 ? 'Silly sound!' : text);
-    if (d.puff && (!rude || h.silly())) puff(d.puff);
-    const ctx = h.audio();
-    if (ctx && sound) await play(ctx, sound);
-    await wait(250);
-    if (who) await h.sayName(who);
-    if (it.voice.say) await h.clip(it.voice.say);
-    await wait(900);
-    hide(); h.say('Watching for treasure');
-    return sound;
+  const sound = async (name: Sound | undefined) => { const ctx = h.audio(); if (ctx && name) await play(ctx, name); };
+
+  // ------------------------------------------------------------------ the kinds of beat
+  type D = { kind: Kind; sound?: Sound; tame?: Sound; puff?: string; blame?: boolean; sub?: string; seconds?: number; effect?: string; emoji?: string; miles?: number };
+  const RUN: Record<Kind, (it: Item, d: D, e: Played) => Promise<void>> = {
+    async gag(it, d, e) {
+      const rude = RUDE_SOUNDS.includes(d.sound as never), s = rude && !h.silly() ? d.tame : d.sound;
+      const who = d.blame ? rider() : null, text = it.text.replace(/\{who\}/g, who ? who.name : 'Somebody');
+      show('gag', text, { art: null, golden: e.golden });
+      h.say(text.length > 40 ? 'Silly sound!' : text);
+      if (d.puff && (!rude || h.silly())) puff(d.puff);
+      e.sound = s; await sound(s);
+      await wait(250);
+      if (who) await h.sayName(who);
+      await h.clip(it.voice.say);
+      await wait(900);
+    },
+    async world(it, d, e) {
+      show('world', it.text, { sub: d.sub, golden: e.golden }); h.say(it.text);
+      scene(d.effect ?? 'rain', d.emoji ?? '⭐');
+      e.sound = d.sound; await sound(d.sound);
+      await h.clip(it.voice.say);
+      await wait(3500);
+    },
+    async shout(it, d, e) {
+      show('shout', it.text, { sub: d.sub, golden: e.golden }); h.say(it.text);
+      await h.clip(it.voice.say);
+      e.heard = await hear(4000);   // any noise counts; quiet still gets a kind line
+      await h.clip(e.heard === false ? it.voice.no : it.voice.yes);
+      await wait(600);
+    },
+    async dare(it, d, e) {
+      show('dare', it.text, { golden: e.golden }); h.say('Dare time');
+      await h.clip(it.voice.say);
+      await timed((d.seconds ?? 30) * 1000, 'Dare');
+      await h.clip(one(['dare_done1', 'dare_done2', 'dare_done3']));
+      await wait(400);
+    },
+    async voice(it, d, e) {
+      const who = d.blame ? rider() : null;
+      show('voice', it.text, { sub: (who ? who.name + ', ' + (d.sub ?? '').toLowerCase() : d.sub), golden: e.golden });
+      h.say(who ? who.name + "'s silly voice" : 'Silly voice');
+      if (who) await h.sayName(who);
+      await h.clip(it.voice.say);
+      e.heard = await hear(6000);
+      await h.clip(e.heard === false ? 'voice_no1' : one(['voice_yes1', 'voice_yes2', 'voice_yes3']));
+      await wait(400);
+    },
+    async wyr(it, d, e) {
+      show('wyr', it.text, { sub: 'Everybody say your answer out loud!', golden: e.golden }); h.say('Would you rather');
+      await h.clip(it.voice.say);
+      e.heard = await hear(8000);
+      sub(it.fact ?? ''); await h.clip(it.voice.pick);
+      await wait(1500);
+    },
+    // Rewards: a hitchhiker rides along, a box or a chase waits ahead. Each one finishes later, as a follow-up.
+    async hitchhiker(it, d, e) {
+      show('hitchhiker', it.text, { art: d.emoji ?? '🐌', golden: e.golden }); h.say('A hitchhiker!');
+      const el = rideAlong(d.emoji ?? '🐌', 'beside');
+      await h.clip(it.voice.say);
+      const ride = (45 + h.rand() * 45) * 1000;   // 45 to 90 seconds of game time
+      extra = { type: 'hitch', it, el, until: h.now() + ride, since: h.now() };
+      await wait(600);
+    },
+    async box(it, d, e) {
+      show('box', 'A mystery box ahead!', { sub: 'It opens when we reach it.', golden: e.golden }); h.say('Mystery box ahead');
+      const el = rideAlong('📦', 'ahead');
+      extra = { type: 'ahead', kind: 'box', it, el, from: h.miles(), miles: 0.2, since: h.now() };
+      await h.clip('box_ahead'); await wait(600);
+    },
+    async chase(it, d, e) {
+      show('chase', it.text, { art: d.emoji, golden: e.golden }); h.say(it.text);
+      const el = rideAlong(d.emoji ?? '🎈', 'ahead'); el.classList.add('run');
+      extra = { type: 'ahead', kind: 'chase', it, el, from: h.miles(), miles: d.miles ?? 0.25, since: h.now() };
+      await h.clip(it.voice.say); await wait(600);
+    },
+    async prize() { /* found on the map, never scheduled (stage e) */ },
+  };
+
+  // ------------------------------------------------------------------ things that ride along or wait ahead
+  type Extra = { type: 'hitch'; it: Item; el: HTMLElement; until: number; since: number }
+    | { type: 'ahead'; kind: 'box' | 'chase'; it: Item; el: HTMLElement; from: number; miles: number; since: number };
+  const GIVE_UP = 15 * 60_000;   // a box or chase still not reached after 15 minutes (parked a long time) quietly goes
+  function carFront() {
+    const car = h.car, s = h.stage.getBoundingClientRect();
+    if (!car || car.style.display === 'none' || !car.offsetWidth) return null;
+    const r = car.getBoundingClientRect(), m = /rotate\((-?[\d.]+)deg\)/.exec(car.style.transform || ''), rot = m ? +m[1] : -90;
+    const a = (rot + (car.classList.contains('drawn') ? -90 : 0)) * Math.PI / 180;
+    return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, dx: Math.cos(a), dy: Math.sin(a), size: Math.max(r.width, r.height) };
   }
+  // A rider sits beside the car, never over it; a thing ahead sits along the road in front and comes closer as the car goes.
+  function rideAlong(emoji: string, where: 'beside' | 'ahead') {
+    const el = document.createElement('div'); el.className = 'sx-on ' + (where === 'beside' ? 'bob' : ''); el.textContent = emoji; el.setAttribute('aria-hidden', 'true');
+    el.dataset.where = where; h.stage.appendChild(el); place(el, 0); return el;
+  }
+  function place(el: HTMLElement, progress: number) {
+    const f = carFront();
+    if (!f) { el.style.opacity = '0'; return; }
+    el.style.opacity = '';
+    if (el.dataset.where === 'beside') {   // just off the car's side, level with its middle
+      const d = f.size * 0.62; el.style.left = (f.x - f.dy * d) + 'px'; el.style.top = (f.y + f.dx * d) + 'px';
+    } else {
+      const d = f.size * 0.75 + 200 * (1 - Math.min(1, progress)); el.style.left = (f.x + f.dx * d) + 'px'; el.style.top = (f.y + f.dy * d) + 'px';
+    }
+  }
+  const MOODS = ['bob', 'wave', 'hop'];
+  setInterval(() => {
+    if (!extra) return;
+    if (extra.type === 'hitch') {
+      place(extra.el, 0);
+      const k = Math.floor((h.now() - extra.since) / 15000) % MOODS.length;   // a new idle move every 15 seconds
+      if (!extra.el.classList.contains(MOODS[k])) { extra.el.classList.remove(...MOODS); extra.el.classList.add(MOODS[k]); }
+    } else place(extra.el, (h.miles() - extra.from) / extra.miles);
+  }, 250);
+  const leave = (el: HTMLElement) => { el.classList.add('gone'); setTimeout(() => el.remove(), 800); };
+  function endExtra() { if (extra) leave(extra.el); extra = null; sched.setAvailable(available()); }
+  // ------------------------------------------------------------------ map treasures (stage e)
+  const treasures: Treasure[] = [], markers = new Map<string, { remove(): void }>();
+  let scannedAt: { lat: number; lon: number } | null = null, scanning = false, mapFind: Treasure | null = null, mapShiny: Treasure | null = null, lastSetting: Setting = 'everywhere';
+  function markerFor(t: Treasure) {
+    const el = document.createElement('div'); el.className = 'mt ' + t.rarity; el.setAttribute('aria-hidden', 'true');
+    el.textContent = ICON[t.rarity];
+    if (t.rarity !== 'common' && t.name) { const b = document.createElement('b'); b.textContent = t.name; el.appendChild(b); }   // rare and golden show the real name
+    const m = h.marker?.(el, t.lat, t.lon); if (m) markers.set(t.id, m);
+  }
+  async function mapTick() {
+    if (!h.mapTreasures || !h.position || !h.placesNear || !h.marker) return;   // the page offers no map treasures
+    const setting = h.mapTreasures(), at = h.position(), c = cfg(h.treasureConfig?.());
+    if (setting !== lastSetting) { lastSetting = setting; for (const m of markers.values()) m.remove(); markers.clear(); treasures.forEach(t => !t.found && markerFor(t)); }
+    if (setting === 'off') { for (const m of markers.values()) m.remove(); markers.clear(); return; }
+    if (!at) return;   // no real position: nothing placed, nothing collected
+    if (!mapFind) { const t = reached(at, treasures, c.collectMetres); if (t) { t.found = true; mapFind = t; } }
+    if (!mapShiny) { const t = spotted(at, treasures); if (t) { t.told = true; mapShiny = t; } }
+    if (scanning || (scannedAt && between(scannedAt, at) < 0.3)) return;   // more as the car moves on
+    scanning = true;
+    try {
+      const reach = setting === 'nearby' ? c.nearbyMiles : c.radiusMiles;
+      const places = await h.placesNear(at.lat, at.lon, reach * 1609.34);
+      for (const t of scatter({ at, places, have: treasures, setting, config: c, rand: h.rand })) { treasures.push(t); markerFor(t); }
+      scannedAt = at;
+    } catch { /* the map pieces are not there yet: try again next time */ }
+    scanning = false;
+  }
+  setInterval(() => { void mapTick(); }, 2000);
+
+  /** What finishes now: a map treasure reached, a rare one in view, a streak to cheer, a rider getting off, a box or chase reached. */
+  function followUp(now: number): string | null {
+    if (mapFind) return 'find';
+    if (mapShiny) return 'shiny';
+    if (streakDue) return 'streak';
+    if (!extra) return null;
+    if (extra.type === 'hitch') return now >= extra.until ? 'bye' : null;
+    if (now - extra.since > GIVE_UP) { endExtra(); return null; }   // no sad line: it just goes
+    return h.miles() - extra.from >= extra.miles ? 'reach' : null;
+  }
+  async function follow(what: string, enc: string, e: Played) {
+    if (what === 'find') {
+      const t = mapFind!; mapFind = null; const c = cfg(h.treasureConfig?.());
+      const m = markers.get(t.id); if (m) { m.remove(); markers.delete(t.id); }
+      show('map', 'A map treasure!', { art: ICON[t.rarity], sub: t.name ?? '' }); e.kind = 'map'; e.id = t.id;
+      await h.clip('maptreasure');
+      const prize = deck('prize').draw(live().filter(i => i.data.kind === 'prize' && i.weight > 0));
+      const n = c.gems[t.rarity], got = h.gems('map:' + enc, n, 'discovery', t.type + (t.rarity === 'common' ? '' : ':' + t.rarity));
+      await sound('pop');
+      show('map', prize ? prize.text : 'Treasure!', { art: (prize?.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} gems` : '' });
+      e.gems = got ? n : 0;
+      if (prize) await h.clip(prize.voice.say);
+      await wait(1000); return;
+    }
+    if (what === 'shiny') {
+      const t = mapShiny!; mapShiny = null; e.kind = 'shiny'; e.id = t.id;
+      show('map', 'Something shiny!', { art: ICON[t.rarity], sub: t.name ?? '' });   // a remark, never a direction
+      await h.clip(['park', 'playground', 'library', 'museum'].includes(t.type) ? 'shiny_' + t.type : 'shiny_any');
+      await wait(600); return;
+    }
+    if (what === 'streak') {
+      streakDue = false; streaks++;
+      h.car?.classList.add('sx-glow'); setTimeout(() => h.car?.classList.remove('sx-glow'), 9000);
+      const got = h.gems('streak:' + enc, 3, 'mission', 'streak');
+      show('streak', 'Three in a row!', { sub: got ? 'The car is glowing. +3 gems' : 'Everybody joined in. The car is glowing!' });
+      e.kind = 'streak'; e.gems = got ? 3 : 0;
+      await h.clip(streaks % 2 ? 'streak1' : 'streak2'); await wait(800); return;
+    }
+    const x = extra!;
+    if (x.type === 'hitch') {
+      const d = x.it.data as { emoji?: string; gift?: string };
+      const got = h.gems('hitch:' + enc, 2, 'discovery', x.it.id);
+      show('hitchhiker', 'A gift: ' + (d.gift ?? 'a surprise') + '!', { art: d.emoji, sub: got ? '+2 gems' : '' });
+      e.kind = 'hitchhiker'; e.id = x.it.id; e.gems = got ? 2 : 0;
+      endExtra(); await h.clip(x.it.voice.bye); await wait(800); return;
+    }
+    if (x.kind === 'chase') {
+      const d = x.it.data as { emoji?: string };
+      const got = h.gems('chase:' + enc, 2, 'discovery', x.it.id);
+      show('chase', 'Caught it!', { art: d.emoji, sub: got ? '+2 gems' : '' });
+      e.kind = 'chase'; e.id = x.it.id; e.gems = got ? 2 : 0;
+      endExtra(); await sound('pop'); await h.clip(x.it.voice.caught); await wait(800); return;
+    }
+    show('box', 'Mystery box!', { sub: 'Let\'s open it…' }); e.kind = 'box';
+    endExtra(); await h.clip('box_open');
+    const loot = deck('box').draw(live().filter(i => i.data.kind === 'box' && i.weight > 0));
+    if (!loot) return;
+    const n = Number(loot.data.gems) || 0, got = n > 0 && h.gems('box:' + enc, n, 'discovery', loot.id);
+    await sound('pop');
+    show('box', loot.text, { art: (loot.data.emoji as string) ?? '🎁', sub: got ? `+${n} gems` : '' });
+    e.id = loot.id; e.gems = got ? n : 0;
+    await h.clip(loot.voice.say); await wait(1000);
+  }
+  // Three answers in a row (a shout, a silly voice, a would-you-rather or a question) light the car up.
+  function responded(heard: boolean | null | undefined) {
+    if (heard == null) return;   // no microphone: neither a step nor a break
+    if (!heard) { streak = 0; return; }
+    if (++streak >= 3) { streak = 0; streakDue = true; }
+  }
+  h.encounters.register<string>({
+    kind: 'surprise', priority: 34,   // a follow-up comes before a new beat, and counts as one
+    check: now => !h.quiet() && followUp(now),
+    run: async (what, enc) => {
+      const e: Played = { at: h.now(), category: 'follow', id: null, golden: false };
+      played.push(e);
+      try { await follow(what, enc.id, e); } finally { hide(); h.say('Watching for treasure'); }
+      return 'done' as const;
+    },
+  });
 
   // ------------------------------------------------------------------ the encounter module
   h.encounters.register<Slot>({
@@ -156,12 +454,21 @@ function make(h: Host) {
       return s && s.category !== 'question' && byCategory(s.category).length ? s : null;
     },
     run: async (s) => {
-      const it = deck(s.category).draw(byCategory(s.category));
+      let pool = byCategory(s.category);
+      if (s.category === 'reward') {   // pick the kind of reward first (a hitchhiker, a box or a chase), then one of them
+        const kinds = [...new Set(pool.map(i => i.data.kind as string))];
+        const k = kinds.length ? one(kinds) : null;
+        pool = k === 'box' ? pool.filter(i => i.data.kind === 'box').slice(0, 1) : pool.filter(i => i.data.kind === k);
+      }
+      const it = s.category === 'reward' && pool[0]?.data.kind === 'box' ? pool[0] : deck(s.category).draw(pool);
       if (!it) return 'skipped';
-      const entry: Played = { at: h.now(), category: s.category, id: it.id, golden: s.golden };
-      played.push(entry);
-      entry.sound = await gag(it, s.golden);
-      return 'done';
+      const d = it.data as D, e: Played = { at: h.now(), category: s.category, id: it.id, kind: d.kind, golden: s.golden };
+      played.push(e);
+      if (s.golden) { show(d.kind, 'A golden surprise!', { golden: true }); await h.clip('golden1'); }
+      try { await (RUN[d.kind] ?? RUN.gag)(it, d, e); } finally { hide(); h.say('Watching for treasure'); }
+      if (extra) sched.setAvailable(available());   // one reward at a time: none while something rides along or waits ahead
+      responded(e.heard);
+      return e.heard ? 'answered' : 'done';
     },
   });
 
@@ -170,11 +477,15 @@ function make(h: Host) {
   h.bus.on('ENCOUNTER_STARTED', e => {
     // The engine starts the beat right after its check, in the same tick, so the slot due now is the one it checked.
     if (e.kind === 'beat') { sched.started(sched.due(e.at)?.category ?? null, e.at); return; }
+    if (e.kind === 'surprise') { sched.started(null, e.at); return; }
     const c = CATEGORY[e.kind] ?? null;
     if (c === 'question') played.push({ at: e.at, category: 'question', id: null, golden: false });
     sched.started(c, e.at);
   });
-  h.bus.on('CHALLENGE_COMPLETED', e => { sched.ended(e.at); sched.setEnergy(h.energy()); });
+  h.bus.on('CHALLENGE_COMPLETED', e => {
+    sched.ended(e.at); sched.setEnergy(h.energy());
+    if (e.kind === 'treasure') responded(e.outcome === 'answered' ? true : e.outcome === 'quiet' ? false : null);
+  });
   // Sharp turns, hard stops and pulling away hold the next beat for a few seconds.
   h.bus.on('LOCATION_UPDATED', e => {
     if (!e.usable || !e.fix) return;
@@ -187,5 +498,7 @@ function make(h: Host) {
     scheduler: sched,
     question: (now: number) => { if (h.quiet()) return false; const s = sched.due(now); return !!s && s.category === 'question'; },
     timeline: () => played.slice(),
+    riding: () => (extra ? { type: extra.type, id: extra.it.id } : null),
+    treasures: () => treasures.map(t => ({ ...t })),
   };
 }

@@ -4,7 +4,7 @@
 import type { Fix } from './world/motion';
 
 export type Mode = 'car' | 'passenger' | 'explore';
-export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible' | 'beat';
+export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible' | 'beat' | 'surprise';
 export type Outcome = 'answered' | 'quiet' | 'skipped' | 'done';
 export type Panel = 'ask' | 'poi' | 'book';
 

@@ -118,7 +118,10 @@
     "dare": "dare",
     "voice": "dare",
     "wyr": "dare",
-    "hitchhiker": "reward"
+    "hitchhiker": "reward",
+    "box": "reward",
+    "chase": "reward",
+    "prize": "map"
   },
   "sounds": [
     "fart",

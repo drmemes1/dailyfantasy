@@ -270,3 +270,28 @@ say: Just so you know, I'm a computer helper, not a real person. Some of my answ
 
 id: golden1
 say: A golden surprise! Those only happen once a trip. Everybody cheer!
+
+# The surprise layer (docs/SURPRISES.md): shared lines for dares and silly voices.
+id: dare_done1
+say: And stop! Dare complete. You are all brilliant.
+
+id: dare_done2
+say: Time's up! That was the best dare ever.
+
+id: dare_done3
+say: And stop! You can all be normal again. If you want to.
+
+id: voice_yes1
+say: Ha ha! That was perfect. Do it again later!
+
+id: voice_yes2
+say: Bravo! I am giving that a standing ovation.
+
+id: voice_yes3
+say: Oh, that was so silly. I love it!
+
+id: voice_no1
+say: I bet that sounded amazing. My ears are just a little sleepy.
+
+id: wyr_mine
+say: Here's mine!

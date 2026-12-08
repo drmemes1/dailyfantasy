@@ -127,6 +127,9 @@ export function rules(it: Item): string[] {
     if (it.text.length > 80) out.push('card text over 80 letters');
     if (d.weight != null && !(typeof d.weight === 'number' && d.weight >= 0 && d.weight <= 10)) out.push('weight is not 0 to 10');
     if (d.kind === 'world' && !has(EFFECTS, d.effect)) out.push('needs an effect');
+    if (d.kind === 'hitchhiker' && !(it.voice.bye && d.emoji)) out.push('needs an emoji and a goodbye line');
+    if (d.kind === 'chase' && !(it.voice.caught && typeof d.miles === 'number' && d.miles >= 0.1 && d.miles <= 1)) out.push('needs miles (0.1 to 1) and a caught line');
+    if (d.kind === 'box' && !(Number.isInteger(d.gems) && (d.gems as number) >= 0 && (d.gems as number) <= 10)) out.push('needs gems from 0 to 10');
     if ((d.kind === 'dare' || d.kind === 'voice') && new RegExp(DARE_BANNED, 'i').test(it.text + ' ' + String(d.sub ?? ''))) out.push('a dare may not involve belts, the driver, windows, doors, the screen or anyone outside');
     if ((d.kind === 'gag' || d.kind === 'world') && (!has(SOUNDS, d.sound) || has(RUDE_SOUNDS, d.sound) && (!has(SOUNDS, d.tame) || has(RUDE_SOUNDS, d.tame)))) out.push('needs a known sound, and a tame one for a rude sound');
   }
