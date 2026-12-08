@@ -4,13 +4,15 @@ import { createBus } from './events';
 import { createClock } from './clock';
 import { createRng, seedFrom } from './rng';
 import { createSession } from './session';
+import { createEncounters } from './encounters';
 import { browserGPS, createWorld, fromTiles, routeSimulator } from './world';
 
-export { createBus, createClock, createRng, seedFrom, createSession, createWorld, browserGPS, routeSimulator, fromTiles };
+export { createBus, createClock, createRng, seedFrom, createSession, createEncounters, createWorld, browserGPS, routeSimulator, fromTiles };
 export type { GameEvent, EventBus, EncounterKind, Mode, Panel } from './events';
 export type { Clock } from './clock';
 export type { Rng } from './rng';
 export type { Session, Phase } from './session';
+export type { EncounterModule, EncounterEngine } from './encounters';
 export type { World, Fix, RawFix, LocationProvider, Place, Surroundings } from './world';
 export { miles } from './world';
 
@@ -24,5 +26,6 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
   const session = createSession(bus, clock);
   const provider = sim ? routeSimulator(sim, clock, { noSpeed: params.get('nospeed') === '1' }) : browserGPS(clock);
   const world = createWorld(bus, clock, provider);
-  return { bus, clock, rng, seed, session, world, sim };
+  const encounters = createEncounters(session);
+  return { bus, clock, rng, seed, session, world, encounters, sim };
 }

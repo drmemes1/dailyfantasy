@@ -120,31 +120,27 @@ const Together = (() => {
     if (layer === 'encounter') note('encounter', what || 'treasure');
   }
   const spotted = () => { if (pace) pace.fired('ambient', T()); };   // an I spy moment counts as Juniper's little line
-  function tick(now) {
-    if (!pace || !S.free()) return false;
-    if (on('familyGames') && pace.game(now)) { play(); return true; }
-    if (on('energy') && pace.ambient(now)) { ambient(); return true; }
-    return false;
-  }
+  // Family games and little lines are encounter modules (src/engine/encounters): the engine runs them when the session is free.
+  const lines = () => Content.query('line').filter(i => i.id.startsWith('amb_'));
+  E.encounters.register({ kind: 'family_game', priority: 40, check: now => !!pace && on('familyGames') && pace.game(now) && games().length > 0 && 'next', run: k => runGame(k === 'next' ? null : k) });
+  E.encounters.register({ kind: 'ambient', priority: 50, check: now => !!pace && on('energy') && pace.ambient(now) && lines().length > 0 && 'line', run: () => ambient() });
+  E.encounters.register({ kind: 'notice', priority: 99, check: () => null, run: async v => { say(v ? 'Quiet time' : 'Watching for treasure'); await clip(v ? 'quiet_on' : 'quiet_off'); } });
   async function ambient() {
-    const all = Content.query('line').filter(i => i.id.startsWith('amb_'));
-    if (!all.length) return;
+    const all = lines();
     let pool = all.filter(i => !used.has(i.id));
     if (!pool.length) { all.forEach(i => used.delete(i.id)); pool = all; }
     const it = pickOne(pool);
-    const enc = S.startEncounter('ambient'); if (!enc) return;
     pace.fired('ambient', T()); markUsed(it.id); note('ambient', it.id);
     say(it.text.length > 60 ? 'Juniper says…' : it.text);
     await clip(it.voice.say);
-    say('Watching for treasure'); S.endEncounter(enc);
+    say('Watching for treasure');
   }
   function setQuiet(v, speak = true) {
     if (!pace) pace = Pace.make({ energy: Family.energy(), now: T(), rand: E.rng.fork('pace').next });
     if (pace.quiet() === !!v) return;
     pace.setQuiet(v); note('quiet', v ? 'on' : 'off');
     const b = $('#famquiet'); if (b) { b.setAttribute('aria-pressed', !!v); b.querySelector('span').textContent = v ? 'Quiet time is on' : 'Quiet time'; }
-    const enc = speak && S.startEncounter('notice');
-    if (enc) { say(v ? 'Quiet time' : 'Watching for treasure'); clip(v ? 'quiet_on' : 'quiet_off').then(() => S.endEncounter(enc)); }
+    if (speak) E.encounters.trigger('notice', !!v);
   }
 
   // ---------------------------------------------------------------- family games
@@ -168,12 +164,16 @@ const Together = (() => {
     note('game turn', (r ? r.name : 'someone') + (heard ? ' spoke' : ' (quiet)'));
     return heard;
   }
-  async function play(kind) {
+  // A family game on demand (the parked game buttons, or the voice hook): runs if nothing else is talking.
+  function play(kind) {
     const all = games();
-    if (S.busy() || !all.length) return false;
+    if (!all.length || (kind && !all.some(x => x.data.kind === kind || x.id === kind))) return Promise.resolve(false);
+    return E.encounters.trigger('family_game', kind || null);
+  }
+  async function runGame(kind) {
+    const all = games();
     const g = kind ? all.find(x => x.data.kind === kind || x.id === kind) : all[gameTurn++ % all.length];
-    if (!g) return false;
-    const enc = S.startEncounter('family_game'); if (!enc) return false;
+    if (!g) return 'skipped';
     if (pace) pace.fired('game', T());
     note('game', g.data.kind);
     $('#card').classList.add('on'); $('#game').classList.add('asking');
@@ -218,7 +218,7 @@ const Together = (() => {
     await wait(1500);
     $('#card').classList.remove('on'); $('#game').classList.remove('asking'); say('Watching for treasure');
     if (pace) pace.fired('game', T());
-    S.endEncounter(enc); return true;
+    return 'done';
   }
 
   // ---------------------------------------------------------------- family moment cards: date, question and who played. Never what was said.
@@ -308,6 +308,6 @@ const Together = (() => {
 
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, tick, play, setQuiet, moments, log: () => log };
+  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log };
 })();
 Together.init();
