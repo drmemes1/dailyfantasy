@@ -11,6 +11,8 @@ microphone window ─▶ privacy gate ─▶ speech-to-text ─▶ understand (o
 ```
 
 - **Listening windows.** The microphone opens only when the game asks (an answer, a choice, a command window), for a few seconds, with an indicator on screen (`VOICE_LISTENING`). Only that clip may be sent. Nothing listens in between; cabin conversation is never streamed.
+- **Adaptive listening** (`createEndpoint`, `src/engine/voice/endpoint.ts`). The window learns the car's noise in its first half second, follows it as the road changes, and waits through pauses before deciding an answer is finished: 2 seconds for ages 4 to 6, 1.6 for 7 to 10, 1.2 for grown-ups. While someone keeps talking it stays open (up to 20 seconds), so long and hesitant answers are kept whole. The same code serves loudness-only play, so there is one listening path, not two.
+- **The microphone** (`openMicrophone`, `src/engine/voice/browser.ts`) opens once after the tap that starts the trip, and is read only inside windows. A clip is recorded only when the gate allows it, and only for that window.
 - **The privacy gate** (`createGate`, `src/engine/voice`) runs for every window:
   - `voice` and `voiceCloud` flags off: nothing leaves the device.
   - A child listening, or nobody known (guest mode): audio stays on the device unless `childVoiceCloud` is on **and** a parent's consent is recorded. Unknown listeners count as children.
@@ -24,7 +26,8 @@ microphone window ─▶ privacy gate ─▶ speech-to-text ─▶ understand (o
 - **Speaking.** Recorded clips stay for everything known in advance. New sentences are spoken by a text-to-speech provider; a child's nickname is never sent to it (section 11 of `RULES.md`).
 - **Fallback.** When the network or a provider fails (2.5 seconds at most), the window still reports that someone spoke, and the game plays on with its recordings.
 - **Events** carry what kind of thing was understood (`VOICE_UNDERSTOOD`: command, topic, answer, unclear), never the words.
-- **Simulated drives** use `scriptedSpeech` (`?say=…`), which sends nothing anywhere.
+- **In the game today** (behind the `voice` flag): the treasure question understands answers ("You got it!" when right, "So close!" when nearly, still praise when not), "say it again" repeats the question, and "I don't know" or "skip" goes gently to the answer. Hints, "tell me more", gems and topic wishes are understood and wait for the library of pre-written lines.
+- **Simulated drives** use `scriptedSpeech` (`?say=…`), which sends nothing anywhere. `tests/simulated-drives/voice.js` checks answers, commands, the indicator, the gate and that voice off changes nothing.
 
 ## Providers (researched 8 December 2026)
 

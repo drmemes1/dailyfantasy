@@ -380,7 +380,7 @@ const Around=GrooEngine.fromTiles(Tiles);   // what kind of place the car is at 
 const T=E.clock.now;
 // Groo Gems (economy flag): an append-only ledger in the economy engine. Gems are earned only for cards and kindness.
 E.wallet=GrooEngine.createWallet({bus:E.bus,saved:E.saved,now:T});
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,micAn,micBuf,lastT=0,lastTick=0,flip=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0,flip=0;
 let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
 let mapOn=true,pos=null,heading=null,spot=null,lastPlace=null,shown='',ride=null;
@@ -419,7 +419,7 @@ const placeName=p=>p&&W&&W.places[p]?W.places[p].name:null;
 async function loadContent(){
   await Promise.all([Content.load(),Flags.load()]);
   const tier=i=>i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g';
-  D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
+  D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
   D.treasures=Content.query('treasure').slice().sort((a,b)=>a.data.order-b.data.order).map(i=>({name:i.text,clip:i.voice.found}));
   D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));
   D.ask=Content.query('ask').map(i=>({id:i.data.key,icon:i.data.icon,ask:i.text,says:i.data.says}));
@@ -445,24 +445,31 @@ async function clip(id){
   }catch(e){await wait(2500)}
 }
 const hush=()=>{if(playing){try{playing.stop()}catch(e){}playing=null}};
-function level(){if(!micAn)return 0;micAn.getFloatTimeDomainData(micBuf);let s=0;for(const v of micBuf)s+=v*v;return Math.sqrt(s/micBuf.length)}
-function listen(max){
+// Listening windows (src/engine/voice): the microphone is read only inside a window, and the window waits through
+// pauses (longer for young children) and stays open while someone keeps talking. Loudness only, unless voice is on.
+const bars=()=>[...document.querySelectorAll('#wave i')],SHAPE=[.5,.8,1,.8,.5];
+const showLevel=l=>bars().forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/.02)*26*SHAPE[i])+'px');   // the bars rise gently when someone talks
+function listen(max,age){
   $('#card').classList.add('listening');
-  const bars=[...document.querySelectorAll('#wave i')],shape=[.5,.8,1,.8,.5];
-  const done=v=>{$('#card').classList.remove('listening');bars.forEach(b=>b.style.height='');return v};
+  const done=v=>{$('#card').classList.remove('listening');bars().forEach(b=>b.style.height='');return v};
   // No microphone on this screen (some car browsers give none): give time to say it, then share the answer kindly.
-  if(!micAn){$('#card').classList.remove('listening');return wait(7000).then(()=>done(false))}
-  // Voice detection: the microphone goes through a voice-band filter, and the road-noise level is tracked as it changes.
-  // Someone is talking when the level stays clearly above the noise for a moment.
-  let floor=0,n=0,hot=0,heard=false,quiet=0,peak=0;const t0=performance.now();
-  return new Promise(res=>{const iv=setInterval(()=>{
-    const l=level(),t=performance.now()-t0;peak=Math.max(peak,l);
-    bars.forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/Math.max(floor*4,.01))*26*shape[i])+'px');   // the bars rise gently when someone talks
-    if(t<500){floor+=l;n++;if(t>=400)floor/=n;return}
-    if(l>Math.max(floor*1.7,.0015)){hot++;quiet=0;if(hot>=2)heard=true}
-    else{hot=0;floor=floor*.95+l*.05;if(heard){quiet+=100;if(quiet>=1200){clearInterval(iv);res(done(true))}}}
-    if(t>max){clearInterval(iv);if(peak===0)micSilent=true;res(done(heard))}
-  },100)});
+  if(!mic){$('#card').classList.remove('listening');return wait(7000).then(()=>done(false))}
+  return mic.window({waitMs:max,record:false,age,onLevel:showLevel}).then(h=>{if(h.silentMic)micSilent=true;return done(h.spoke)});
+}
+// Who is listening, for the privacy gate: unknown counts as a child (guest mode, or roll call off).
+function audience(who){const rs=(who&&who.who)||(Flags.on('rollCall')?Family.eligible():[]);return{bands:rs.map(r=>r.band),known:rs.length>0}}
+const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
+let hearAge;
+// One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
+async function hear(max,expect,who,encId,again){
+  if(!(voice&&Flags.on('voice')))return{kind:'unclear',spoke:await listen(max)};
+  const a=audience(who);hearAge=youngest(a);
+  for(let n=0;;n++){
+    const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
+    if(r.silentMic)micSilent=true;
+    if(r.kind==='command'&&r.command==='repeat'&&again&&n<2){card('ask',{st:'Here it is again'});await clip('v_again');await clip(again);continue}
+    return r;
+  }
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
 function pick(place,want){
@@ -498,10 +505,12 @@ async function treasure(enc){
   await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));
   if(who){await Together.announce(who);card('ask',{st:who.label})}
   await clip(q.vq);
-  card('ask',{st:micAn&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
-  const heard=await listen(11000);
-  card('ask',{st:heard?'I heard you!':'Let\'s find out!'});
-  await clip(heard?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
+  card('ask',{st:mic&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
+  const r=await hear(11000,{answer:q.a,accept:q.accept},who,enc&&enc.id,q.vq);
+  // Praise only: right gets "You got it!", nearly gets "So close!", anything else is still a good guess.
+  const said=r.kind==='answer'?r.verdict:null,gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
+  card('ask',{st:said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!'});
+  await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   const ti=found.length%Math.max(1,D.treasures.length);
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   found.push(ti);save();draw();
@@ -522,7 +531,7 @@ async function treasure(enc){
   lastPlace=place;spot=null;WorldMap.setTreasure(null);
   prevAt=dist;nextAt=dist+SPACING;lastT=T();
   Together.fired('encounter','treasure'+(who?' · '+who.label:''));
-  return heard?'answered':'quiet';
+  return r.spoke?'answered':'quiet';
 }
 
 // ---------- Ask Groo: fixed answers, tapped only while the car is parked ----------
@@ -724,7 +733,7 @@ function tick(){
   const gps=now-lastFixT<15000;
   if(!gps)dist+=MPS*dt;
   $('#gpstext').textContent=(SIM?'Simulated · ':'')+(gps?'Following the car':'No location: using time');$('#gpsdot').classList.toggle('on',gps);
-  $('#mictext').textContent=!micAn?'Mic off: Juniper can\'t hear on this screen':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!micAn&&!micSilent);
+  $('#mictext').textContent=!mic?'Mic off: Juniper can\'t hear on this screen':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!mic&&!micSilent);
   // the storybook map when we know where the car is; otherwise a short note from Juniper
   const want=mapOn&&gps&&WorldMap.tier()?'map':'note';
   if(want==='note'){
@@ -776,10 +785,15 @@ async function start(){
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
   const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   E.world.start();   // the route simulator with ?sim=…, otherwise the device's location
-  // The microphone only measures loudness, through a voice-band filter so road rumble and wind count less. No audio leaves the device.
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});const src=ctx.createMediaStreamSource(st);
-    const hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=250;lp.type='lowpass';lp.frequency.value=3500;
-    micAn=ctx.createAnalyser();micAn.fftSize=1024;micBuf=new Float32Array(1024);src.connect(hp).connect(lp).connect(micAn)}catch(e){}
+  // The microphone opens once, after the tap that started the trip; it is read only inside listening windows.
+  mic=await GrooEngine.openMicrophone(ctx);
+  const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
+  voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
+    mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
+      :mic?mic.asMicrophone(()=>hearAge,showLevel):async({maxMs})=>{await wait(Math.min(maxMs,7000));return{spoke:false,clip:null}},
+    stt:said?GrooEngine.scriptedSpeech(said.split('|')):null,
+    gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
+  E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   say('Saying hello');await chime();await clip('intro');await Together.rollCall();say('Watching for treasure');

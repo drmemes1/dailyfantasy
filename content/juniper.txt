@@ -249,3 +249,16 @@ say: Look, there is a card in the treasure chest! A new card for your card book.
 
 id: card_again
 say: Another card! You already have this one in your book, so here is a question about it.
+
+# Voice (behind the voice flag): what Juniper says when she understood the answer. Praise only.
+id: v_right1
+say: Yes! You got it! The answer is.
+
+id: v_right2
+say: That's right! Brilliant thinking! The answer is.
+
+id: v_close
+say: Ooh, so close! Great try. The answer is.
+
+id: v_again
+say: Here is the question again.
