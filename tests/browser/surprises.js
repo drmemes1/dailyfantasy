@@ -63,6 +63,37 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['surprises: hitchhikers, mystery boxes and chases finish later, one at a time, with gems counted once', async (b, U, c) => {
+    const p = await open(b, U, Q.replace('flags=surprises', 'flags=surprises,economy'));
+    await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
+    await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => ['hitchhiker', 'box', 'chase', 'gag'].includes(i.data.kind)) : q(t, f); });
+    await startTrip(p);
+    let rode = false, beside = true;
+    const until = Date.now() + 360000;
+    while (Date.now() < until) {
+      const s = await p.evaluate(() => {
+        const el = document.querySelector('.sx-on'), car = document.querySelector('#car').getBoundingClientRect();
+        const r = el && el.getBoundingClientRect(), over = !!r && r.right - 4 > car.left && r.left + 4 < car.right && r.bottom - 4 > car.top && r.top + 4 < car.bottom;
+        const t = window.GrooSurprises ? GrooSurprises.timeline() : [];
+        return { riding: window.GrooSurprises && GrooSurprises.riding(), shown: !!el && el.style.opacity !== '0', over, follows: [...new Set(t.filter(x => x.category === 'follow').map(x => x.kind))] };
+      });
+      if (s.riding && s.riding.type === 'hitch') { rode = true; if (s.shown && s.over) beside = false; }   // drawn only where the map shows the car
+      if (['hitchhiker', 'box', 'chase'].every(k => s.follows.includes(k))) break;
+      await p.waitForTimeout(400);
+    }
+    const t = await beats(p), follows = t.filter(x => x.category === 'follow');
+    c.ok(rode, 'a hitchhiker rode along');
+    c.ok(beside, 'it sits beside the car, never on top of it');
+    for (const k of ['hitchhiker', 'box', 'chase']) c.ok(follows.some(x => x.kind === k), k + ' finished: ' + follows.filter(x => x.kind === k).map(x => (x.id || '') + ' +' + x.gems).join(', '));
+    // one reward at a time: between a reward beat and its ending, no other reward starts
+    let pending = false, overlap = false;
+    for (const x of t) { if (x.category === 'reward') { if (pending) overlap = true; pending = true; } if (x.category === 'follow' && ['hitchhiker', 'box', 'chase'].includes(x.kind)) pending = false; }
+    c.ok(!overlap, 'never two rewards at once');
+    const keys = await p.evaluate(() => Groo.engine.wallet.history().map(x => x.rewardKey));
+    c.ok(keys.length > 0 && new Set(keys).size === keys.length, 'gems were added with a reward key each, none twice: ' + keys.join(', '));
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
   ['surprises: with the flag off the layer is never fetched', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=10'); await startTrip(p);
     await p.waitForTimeout(8000);

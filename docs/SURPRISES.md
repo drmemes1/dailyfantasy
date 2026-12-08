@@ -8,7 +8,7 @@ Something fun happens all the time on a drive, and a question is only one beat i
 | a | Location status and the grown-ups' location line | built |
 | b | Beat scheduler, gags (30), Silly sounds setting | built |
 | c | Shout moments (12), dares (30), silly voices (15), would-you-rathers (25), world gags (12) | built |
-| d | Hitchhikers (8), mystery boxes, chases, streaks | |
+| d | Hitchhikers (8), mystery boxes, chases, streaks | built |
 | e | Map treasures | |
 
 ## How a drive is paced
@@ -44,6 +44,23 @@ simulates trips with the same code.
   listens for 6 seconds; Juniper reacts with delight.
 - **Would you rather**: two silly choices, everybody answers out loud (8 seconds of listening), then Juniper gives her own
   pick and why, on the card and out loud.
+
+## Rewards (stage d)
+
+One at a time: while something rides along or waits ahead, no other reward beat comes. Each finishes later as its own
+short moment (the `surprise` encounter, priority 34, which counts as a beat for the gap).
+
+- **Hitchhiker**: a creature hops on and rides beside the car (never on top of it) for 45 to 90 seconds of game time,
+  with a new idle move every 15 seconds (bob, wave, hop), then hops off and leaves a small gift (2 gems).
+- **Mystery box**: appears ahead on the road and comes closer as the car goes; it opens after 0.2 miles of driving. What
+  is inside comes from the loot table (the `box` beats, by weight), with joke prizes (a rubber chicken, one sock) worth 0.
+- **Chase**: something runs ahead and is caught after the car has gone a set distance further (0.2 to 0.3 miles).
+  Distance, never speed: driving faster never helps. A box or chase not reached after 15 minutes (parked) quietly goes.
+- **Streak**: three answers in a row (a shout, a silly voice, a would-you-rather or a question, heard by the microphone)
+  make the car glow and add 3 bonus gems. Quiet breaks the streak; no microphone neither counts nor breaks it.
+
+Gems only with the `economy` flag on, each with its own reward key (counted once only). A gift, a box prize or a chase
+counts as a discovery; a streak as a mission. Nothing is ever given for speed.
 
 ## Safety and privacy
 

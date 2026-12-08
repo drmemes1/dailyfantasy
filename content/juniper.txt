@@ -295,3 +295,15 @@ say: I bet that sounded amazing. My ears are just a little sleepy.
 
 id: wyr_mine
 say: Here's mine!
+
+id: box_ahead
+say: Ooh, a mystery box on the road ahead! It opens when we reach it.
+
+id: box_open
+say: We reached the mystery box! Let's open it. Three, two, one.
+
+id: streak1
+say: Three in a row! Everybody joined in, so the car is glowing. Here are some bonus gems!
+
+id: streak2
+say: Another streak! You are the most joined-in car on the road.
