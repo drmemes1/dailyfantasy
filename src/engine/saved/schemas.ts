@@ -30,6 +30,11 @@ export const SAVED = {
     schema: z.object({ shape: z.optional(z.string()), paint: z.optional(z.string()) }),
     empty: {} as { shape?: string; paint?: string },
   },
+  // The first visit is done (Part A), and whether Grown-ups turned the microphone off.
+  welcomed: { old: 'groo_welcomed', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  mic: { old: 'groo_mic', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  // How hard the questions are (Part A): easier, mixed or harder. Unset means mixed.
+  level: { old: 'groo_level', json: false, schema: z.enum(['easier', 'mixed', 'harder']), empty: null as 'easier' | 'mixed' | 'harder' | null },
   drawing: { old: 'tr_drawing', json: false, schema: text, empty: null as string | null },
   family: {
     old: 'groo_family', json: true,

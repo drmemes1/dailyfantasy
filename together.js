@@ -7,7 +7,6 @@
 // and the engines: S (the session, which decides what may talk) and E (game time and seeded randomness).
 const Together = (() => {
   const EMOJI = { fox: '🦊', bear: '🐻', owl: '🦉', turtle: '🐢', rabbit: '🐰', dolphin: '🐬', lion: '🦁', panda: '🐼', frog: '🐸', unicorn: '🦄', octopus: '🐙', dino: '🦕' };
-  const BAND_NAMES = { '4-6': '4 to 6', '7-10': '7 to 10', 'grown-up': 'Grown-up' };
   let turns = null, pace = null, pack = null, log = [], t0 = 0, gameTurn = 0, logOn = false;
   const on = f => Flags.on(f);
   const RL = E.rng.fork('family');
@@ -102,7 +101,7 @@ const Together = (() => {
   }
   async function announce(t) {
     say(t.label);
-    note('turn', t.label + ' · ' + { e: 'little', b: 'big', g: 'grown-up' }[t.tier] + ' question');
+    note('turn', t.label + ' · ' + (t.tier === 'g' ? 'grown-up question' : 'explorer question (Juniper\'s mix)'));
     if (t.kind === 'one') { await sayName(t.who[0]); await clip(spoken(t.who[0]) ? 'to_you' + (1 + RL.int(3)) : 'to_you2'); }
     else await clip('to_' + t.kind);
   }
@@ -228,12 +227,7 @@ const Together = (() => {
     E.saved.set('moments', list.slice(-100));
     showMoments();
   }
-  function showMoments() {
-    const box = $('#moments'); if (!box) return;
-    const list = moments();
-    box.style.display = on('familyGames') && list.length ? '' : 'none';
-    if (list.length || $('#momentlist').childElementCount) GrooEngine.loadScreens().then(ui => ui.moments($('#momentlist'), { list })).catch(() => {});   // src/screens/Moments.tsx
-  }
+  function showMoments() { if (typeof Front !== 'undefined') Front.drawGrown(); }   // the moments list is in Grown-ups (front.js)
 
   // ---------------------------------------------------------------- the family panel inside Ask Groo (parked only)
   function buildFamilyPanel() {
@@ -249,45 +243,14 @@ const Together = (() => {
     q.onclick = () => { if (parked()) setQuiet(!(pace && pace.quiet())); };
   }
 
-  // ---------------------------------------------------------------- roll call screen (start screen, parked)
-  function setupUI() {
-    const crew = $('#crew'); if (!crew) return;
-    crew.style.display = on('rollCall') ? '' : 'none';
-    $('#energyopt').style.display = on('energy') ? '' : 'none';
-    $('#namesopt').style.display = on('rollCall') && on('namesPack') ? '' : 'none';
-    Family.load();
-    document.querySelectorAll('#energyopt button').forEach(b => {
-      b.setAttribute('aria-pressed', b.dataset.e === Family.energy());
-      b.onclick = () => { Family.setEnergy(b.dataset.e); document.querySelectorAll('#energyopt button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
-    });
-    $('#nameson').checked = Family.namesOn();
-    $('#nameson').onchange = e => Family.setNames(e.target.checked);
-    Cars.load().then(drawCrew);   // the favourite-ride list comes from the garage
-    drawCrew(); showMoments();
-    $('#momentclear').onclick = () => { E.saved.remove('moments'); showMoments(); };
-  }
-  // The list and the form are src/screens/Crew.tsx, loaded with the other parked screens. Family decides what a rider may hold.
-  function drawCrew() {
-    if (!on('rollCall')) return;
-    const rs = Family.riders(), calls = Content.query('callsign');
-    GrooEngine.loadScreens().then(ui => ui.crew($('#crewbox'), {
-      riders: rs, canAdd: rs.length < 8,
-      fresh: { band: '7-10', avatar: Family.AVATARS[rs.length % 12], callsign: (calls[rs.length] || {}).id || null, ride: null, driver: false, joins: false },
-      avatars: Family.AVATARS.map(a => ({ id: a, emoji: EMOJI[a] })),
-      bands: Family.BANDS.map(b => ({ id: b, name: BAND_NAMES[b] })),
-      callsigns: calls.map(c => ({ id: c.id, text: c.text })),
-      rides: (Cars.SHAPES || []).filter(s => s.status === 'ready').map(s => ({ id: s.id, name: s.name + (s.kind ? ' · ' + s.kind : '') })),
-      onSave: r => { Family.put(r); drawCrew(); },
-      onRemove: id => { Family.remove(id); drawCrew(); },
-    })).catch(() => {});
-  }
   async function init() {
     await Promise.all([Flags.load(), Content.load(), E.saved.ready]);
-    setupUI();
+    Family.load();
+    Front.init();   // the front page (front.js): riders, chattiness and the settings
   }
 
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log };
+  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, EMOJI, log: () => log };
 })();
 Together.init();

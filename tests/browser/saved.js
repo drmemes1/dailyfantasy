@@ -22,20 +22,23 @@ module.exports = [
     const look = async () => {
       await p.goto(U + '?flags=rollCall,familyGames');
       await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
-      await p.waitForFunction(() => document.querySelectorAll('#crewlist .rider').length > 0, null, { timeout: 20000 }).catch(() => {});
-      await p.waitForFunction(() => document.querySelectorAll('#momentlist .moment').length > 0, null, { timeout: 20000 }).catch(() => {});
-      return p.evaluate(() => ({
-        sofar: document.querySelector('#sofar').textContent,
-        nick: document.querySelector('#nickon').checked,
-        style: document.querySelector('#mapstyle').value,
-        crew: [...document.querySelectorAll('#crewlist .rider b')].map(b => b.textContent),
+      // Home, then Grown-ups (Part A): what each shows comes from the saved data.
+      await p.waitForSelector('#play', { timeout: 20000 });
+      const home = await p.evaluate(() => ({
+        treasures: document.querySelector('#homecounts [aria-label="Treasures found"]').parentElement.textContent,
+        crew: [...document.querySelectorAll('#riding .fr-tile b')].map(b => b.textContent),
+      }));
+      await p.click('#grownups'); await p.waitForSelector('#gudone');
+      return { ...home, ...(await p.evaluate(() => ({
+        nick: document.querySelector('#nickon').getAttribute('aria-checked') === 'true',
+        style: document.querySelector('[aria-label="Map detail"] [aria-pressed=true]').dataset.v,
         moments: document.querySelectorAll('#momentlist .moment').length,
         ride: Cars.ride(),
-        journal: document.querySelector('#journal').textContent,
-      }));
+        journal: (document.querySelector('#journal') || {}).textContent || '',
+      }))) };
     };
     const check = (s, when) => {
-      c.ok(s.sofar === 'Treasures found so far: 7', `${when}: progress is kept (${s.sofar})`);
+      c.ok(s.treasures === '7', `${when}: progress is kept (${s.treasures} treasures on Home)`);
       c.ok(s.crew.join(',') === 'Mia,Dad', `${when}: the family is kept (${s.crew})`);
       c.ok(s.moments === 1, `${when}: the family moment is kept`);
       c.ok(s.ride.shape === 'sedan' && s.ride.paint === '#3b82f6', `${when}: the ride is kept`);

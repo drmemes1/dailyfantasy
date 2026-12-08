@@ -49,12 +49,21 @@ const WATCH = `window.__v={badShows:0,shows:0,maxRealMph:0};let __lp=null;setInt
  if(__lp&&cur.n-__lp.n>=1000){window.__real=miles(__lp,cur)/((cur.T-__lp.T)/3600000);__lp=cur}else if(!__lp)__lp=cur;
  if(getComputedStyle(document.querySelector('#askbtn')).display!=='none'){__v.shows++;if((window.__real||0)>1.5){__v.badShows++;__v.maxRealMph=Math.max(__v.maxRealMph,__real)}}},150)`;
 
-async function startTrip(p, { mode = 'm', map = true } = {}) {
-  await p.click(`button[data-m="${mode}"]`);
-  if (!map) await p.evaluate(() => { document.querySelector('#mapon').checked = false; });
+// The front page (Part A): Home, after the first visit if this browser has never been welcomed (simulated drives skip it).
+async function home(p, { name = 'Sam' } = {}) {
+  await p.waitForSelector('#play, #fvname', { timeout: 30000 });
+  if (await p.isVisible('#fvname')) { await p.fill('#fvname', name); await p.click('#fvnext'); await p.click('#fvdone'); }
+  await p.waitForSelector('#play', { timeout: 20000 });
+}
+async function startTrip(p, { level, map = true } = {}) {
+  await home(p);
+  if (level) await p.evaluate(l => Groo.engine.saved.set('level', l), level);
+  if (!map) await p.evaluate(() => { mapOn = false; });
   await p.waitForTimeout(300);
-  await p.click('#startTrip');
+  await p.click('#play');
   await p.evaluate(WATCH);
 }
+// Home, then the garage.
+async function garage(p) { await home(p); await p.click('#opengarage'); }
 
-module.exports = { serve, ARGS, checker, open, startTrip, PUBLIC };
+module.exports = { serve, ARGS, checker, open, startTrip, home, garage, PUBLIC };

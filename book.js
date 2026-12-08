@@ -75,9 +75,14 @@ const Book = (() => {
     if (!on()) return;
     $('#bookbtn').style.display = '';
     $('#bookbtn').onclick = open; $('#bookclose').onclick = close;
-    // On the start screen (parked by definition), once something has been found.
-    if (Object.keys(collection().owned()).length) { $('#setupbook').style.display = ''; render($('#setupcards')).catch(() => {}); }
   }
+  // From Home's Collection button (parked, before the trip).
+  function openFromHome() {
+    if (!on()) return;
+    $('#setupbook').style.display = 'flex'; render($('#setupcards')).catch(() => {});
+    $('#setupbookclose').onclick = () => { $('#setupbook').style.display = 'none'; };
+  }
+  const count = () => on() ? Object.keys(collection().owned()).length : null;
   init();
-  return { open, close, collection };
+  return { open, close, collection, openFromHome, count };
 })();

@@ -50,9 +50,11 @@ async function boot() {
   startSync();
 
   if (f.devicePairing) {
-    const setup = document.getElementById('setup');
-    if (!setup) return;
-    mountPairing(document, setup, {
+    // Built once in #pairhost; front.js shows it inside Grown-ups (a grown-up action, never on Home).
+    const host = document.getElementById('pairhost');
+    if (!host) return;
+    host.hidden = false;
+    mountPairing(document, host, {
       rpc: (fn, args) => sb.rpc(fn, args),
       parked,
       link: readLink,

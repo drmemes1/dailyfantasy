@@ -1,0 +1,113 @@
+// front.js: the front page (Part A), drawn while parked before the trip. The screens are src/screens/Front.tsx (Home,
+// Grown-ups, the first visit), loaded with the other parked screens. This file gives them what to show and keeps the
+// rules where they live: riders in family.js, rides in cars.js and garage.js, settings in the saved-data store.
+// Nothing here runs once the trip has started: start() hides the front page, and nothing on it can be reached again.
+const Front = (() => {
+  let onStart = () => {}, view = 'home', started = false, ready = false;
+  const on = f => Flags.on(f);
+  const emoji = () => Together.EMOJI;
+  const avatars = () => Family.AVATARS.map(a => ({ id: a, emoji: emoji()[a] }));
+
+  // What every rider form needs: Family decides what a rider may hold, the one-driver rule and the limit of eight.
+  function choices() {
+    const rs = Family.riders(), calls = Content.query('callsign');
+    return {
+      canAdd: rs.length < 8,
+      fresh: { band: '4-6', avatar: Family.AVATARS[rs.length % 12], callsign: (calls[rs.length] || {}).id || null, ride: null, driver: false, joins: false, away: false },
+      avatars: avatars(),
+      callsigns: calls.map(c => ({ id: c.id, text: c.text })),
+      rides: (Cars.SHAPES || []).filter(s => s.status === 'ready').map(s => ({ id: s.id, text: s.name + (s.kind ? ' · ' + s.kind : '') })),
+      onSave: r => { Family.put(r); draw(); },
+      onRemove: id => { Family.remove(id); draw(); },
+    };
+  }
+
+  // Today's ride for Home: its name and its picture, painted in the family's colour (or the family's own drawing).
+  function today() {
+    const r = Cars.ride(), shape = Cars.SHAPES.find(s => s.id === r.shape);
+    const paint = (Cars.PAINTS.find(p => p.c.toLowerCase() === String(r.paint).toLowerCase()) || {}).name;
+    if (r.shape === 'draw' && Cars.drawing()) return { name: 'My drawing', paint: () => new Promise(ok => {
+      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); ok(c); };
+      img.onerror = () => ok(null); img.src = Cars.drawing();
+    }) };
+    if (!shape) return null;
+    return { name: (paint ? paint + ' ' : '') + shape.name, paint: () => Cars.paint(shape.id, 'side', r.paint) };
+  }
+
+  function show(which) {
+    view = which;
+    $('#setup').style.display = 'block';
+    $('#home').style.display = which === 'grown' ? 'none' : 'block';
+    $('#grown').style.display = which === 'grown' ? 'block' : 'none';
+  }
+
+  async function drawHome() {
+    if (started || !ready) return;
+    const [ui] = await Promise.all([GrooEngine.loadScreens(), Cars.load()]);
+    // The first visit: nobody added yet and never welcomed. Simulated drives (?sim=) skip it.
+    if (!Family.riders().length && !E.saved.get('welcomed') && !P.get('sim')) {
+      ui.firstVisit($('#home'), {
+        avatars: avatars(), fresh: choices().fresh,
+        shapes: Cars.SHAPES.filter(s => s.status === 'ready' && !s.price).map(s => ({ id: s.id, name: s.name, img: Cars.DIR + s.id + '-side.png' })),
+        onDone: (r, shape) => {
+          Family.put(r);
+          if (shape) Cars.save({ ...Cars.ride(), shape });
+          E.saved.set('welcomed', 'on');
+          draw();
+        },
+      });
+      return;
+    }
+    ui.home($('#home'), {
+      ...choices(),
+      riders: Family.riders(),
+      ride: today(),
+      energy: Family.energy(), onEnergy: e => { Family.setEnergy(e); drawHome(); },
+      counts: { gems: on('economy') ? E.wallet.balance() : null, treasures: found.length, hearts },
+      cards: Book.count(),
+      onToggle: id => { const r = Family.riders().find(x => x.id === id); if (r) Family.put({ ...r, away: !r.away }); drawHome(); },
+      onCollection: () => Book.openFromHome(),
+      onGarage: () => { $('#setup').style.display = 'none'; Garage.show(); },   // its Back button comes back here
+      onPlay: () => play(),
+      onGrownUps: () => { show('grown'); drawGrown(); },
+    });
+  }
+
+  async function drawGrown() {
+    if (started || !ready) return;
+    const ui = await GrooEngine.loadScreens();
+    ui.grownUps($('#grown'), {
+      ...choices(),
+      riders: Family.riders(),
+      names: on('rollCall') && on('namesPack') ? Family.namesOn() : null, onNames: v => { Family.setNames(v); drawGrown(); },
+      mic: E.saved.get('mic') !== 'off', onMic: v => { v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
+      map: mapOn, onMap: v => { mapOn = v; E.saved.set('map', v ? 'on' : 'off'); drawGrown(); },
+      nick: nickOn, onNick: v => { nickOn = v; E.saved.set('nick', v ? 'on' : 'off'); drawGrown(); },
+      detail: E.saved.get('mapstyle') || 'auto', onDetail: v => { E.saved.set('mapstyle', v); drawGrown(); },
+      level: GrooEngine.levelOf(E.saved.get('level')), onLevel: v => { E.saved.set('level', v); drawGrown(); },
+      journal: { on: journalOn, entries: journal.slice(-30).reverse().map(j => j.name + ' (' + j.date + ')') },
+      onJournal: v => { journalOn = v; if (!v) journal = []; saveJournal(); },
+      onJournalClear: () => { journal = []; saveJournal(); },
+      moments: on('familyGames') ? Together.moments() : null,
+      onMomentsClear: () => { E.saved.remove('moments'); drawGrown(); },
+      account: on('accounts'),
+      onDone: () => { show('home'); drawHome(); },
+    });
+    // "Link this car" (devicePairing flag) is built once by the cloud script in #pairhost; it is shown here, with the grown-ups.
+    const link = $('#carlink'), spot = $('#guextra');
+    if (link && spot && link.parentElement !== spot) spot.appendChild(link);
+  }
+
+  function draw() { if (!ready) return; if (view === 'grown') { drawGrown(); } else { show('home'); drawHome(); } }
+  // Called once riders, flags and content are loaded (together.js), so the first visit is never shown by mistake.
+  function init() { ready = true; draw(); }
+
+  // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
+  function play() { started = true; $('#setup').style.display = 'none'; onStart(); }
+
+  return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play };
+})();
+// Home's "Let's play" and the garage's "Start the trip" both start the trip (start() in index.html); the garage's Back returns here.
+Front.startWith(start);
+Garage.startWith(() => Front.play());
+Garage.backTo(() => Front.draw());

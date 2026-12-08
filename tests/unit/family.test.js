@@ -23,7 +23,7 @@ test('profiles keep only allowed fields and are stored on this device only', () 
   const saved = JSON.parse(c.store.groo_family);
   assert.strictEqual(saved.riders[0].name, 'Mia b');
   assert.strictEqual(saved.riders[0].email, undefined);
-  assert.deepStrictEqual(Object.keys(saved.riders[0]).sort(), ['avatar', 'band', 'callsign', 'driver', 'id', 'joins', 'name', 'ride']);
+  assert.deepStrictEqual(Object.keys(saved.riders[0]).sort(), ['avatar', 'away', 'band', 'callsign', 'driver', 'id', 'joins', 'name', 'ride']);
 });
 
 test('only one driver, and the driver is never asked unless they play along', () => {
