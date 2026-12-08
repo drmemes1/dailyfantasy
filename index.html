@@ -769,7 +769,8 @@ E.encounters.register({kind:'discovery',priority:20,   // a place with an icon t
   take:()=>{discQueue.shift()},
   run:p=>discover(p)});
 E.encounters.register({kind:'treasure',priority:30,   // by distance on whatever road the family takes, paced by Together
-  check:now=>{const due=dist>=nextAt;return Together.encounterOk(now,due,now-lastT>60000&&(due||now-lastT>180000))&&'treasure'},
+  check:now=>{const due=dist>=nextAt,X=window.GrooSurprises;   // with the surprise layer on, a question is one of its beats
+    return(X&&X.active()?X.question(now):Together.encounterOk(now,due,now-lastT>60000&&(due||now-lastT>180000)))&&'treasure'},
   run:(_,enc)=>treasure(enc)});
 E.encounters.register({kind:'place_info',priority:99,check:()=>null,   // only on demand: Groo.tellAbout(place)
   run:async p=>{say(plabel(p));await clip('poi_'+p.type+'_fact');say('Watching for treasure')}});
@@ -787,6 +788,10 @@ async function start(){
   await loadContent();
   if(Flags.on('economy')&&!E.earning)E.earning=GrooEngine.earnGems(E.bus,E.wallet);
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
+  // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
+  if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
+    items:()=>Content.query('beat'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
+    silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car')})).catch(e=>console.error(e));
   try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}
   buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}

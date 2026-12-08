@@ -21,6 +21,7 @@ export const TYPES = {
   discovery: 'An unexpected discovery that needs no answer (planned).',
   game: 'A family game: how turns work, an intro, prompts with age bands, and an optional reward.',
   collectible: 'A collectible card: content/collectibles.json, used by the collection engine.',
+  beat: 'A surprise beat between questions (content/surprises.json). data.kind says which kind.',
 } as const;
 export const THEMES = {
   jurassic: 'Jurassic Expedition: dinosaurs and fossils',
@@ -51,6 +52,8 @@ export const STATUSES = ['draft', 'review', 'published', 'retired'] as const;
 export const ORIGINS = ['team', 'ai', 'community'] as const;
 export const GAME_KINDS = ['ask_each', 'share_moment', 'story_chain', 'would_you_rather', 'memory_chain'] as const;
 export const CATEGORIES = ['wildlife', 'fossil', 'landmark'] as const;
+export { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.ts';
+import { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.ts';
 export const UNLOCKS = ['night', 'allCommon', 'found'] as const;
 export const LIMITS = { text: 300, question: 160, answer: 40 } as const;
 /** Links, email addresses, phone numbers and handles. Content never carries contact details. Used with the i flag. */
@@ -117,6 +120,16 @@ export function rules(it: Item): string[] {
     if (!(it.fact && it.answer && d.question && d.hint && d.icon)) out.push('needs a fact, a question, an answer, a hint and an icon');
     if (/\b(drive|go) to\b/i.test(String(d.hint || ''))) out.push('a hint says where a card lives, never where to drive');
   }
+  if (it.type === 'beat') {
+    const has = (l: readonly string[], v: unknown) => l.includes(v as never);
+    if (!has(Object.keys(BEAT_KINDS), d.kind)) out.push('unknown beat kind');
+    if (!it.voice.say) out.push('needs a say line');
+    if (it.text.length > 80) out.push('card text over 80 letters');
+    if (d.weight != null && !(typeof d.weight === 'number' && d.weight >= 0 && d.weight <= 10)) out.push('weight is not 0 to 10');
+    if (d.kind === 'world' && !has(EFFECTS, d.effect)) out.push('needs an effect');
+    if ((d.kind === 'dare' || d.kind === 'voice') && new RegExp(DARE_BANNED, 'i').test(it.text + ' ' + String(d.sub ?? ''))) out.push('a dare may not involve belts, the driver, windows, doors, the screen or anyone outside');
+    if ((d.kind === 'gag' || d.kind === 'world') && (!has(SOUNDS, d.sound) || has(RUDE_SOUNDS, d.sound) && (!has(SOUNDS, d.tame) || has(RUDE_SOUNDS, d.tame)))) out.push('needs a known sound, and a tame one for a rude sound');
+  }
   if (it.status === 'published') {
     const by = new Set(it.reviewed.map(r => r.split(' ')[0]));
     if (it.origin !== 'team' && !by.has('ai')) out.push('is published without the AI review');
@@ -157,6 +170,7 @@ export function schemaJson() {
     about: 'Generated from src/content/schema.ts by `node tools/content_schema.mts write`: edit that file, not this one. The words the content model allows. tools/build_content.py checks every item against these and fails the build on anything else; the build then checks the bundle with the Zod schema too.',
     types: TYPES, ages: AGES, difficulties: DIFFICULTIES, difficultyAges: DIFFICULTY_AGES, topics: TOPICS, themes: THEMES, placeKinds: PLACE_KINDS, landmarkKinds: LANDMARK_KINDS,
     rarities: RARITIES, statuses: STATUSES, origins: ORIGINS, gameKinds: GAME_KINDS, categories: CATEGORIES, unlocks: UNLOCKS,
+    beatKinds: BEAT_KINDS, sounds: SOUNDS, rudeSounds: RUDE_SOUNDS, effects: EFFECTS, dareBanned: DARE_BANNED,
     limits: LIMITS, contactPattern: CONTACT,
   };
 }

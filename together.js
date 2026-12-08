@@ -122,7 +122,7 @@ const Together = (() => {
   // Family games and little lines are encounter modules (src/engine/encounters): the engine runs them when the session is free.
   const lines = () => Content.query('line').filter(i => i.id.startsWith('amb_'));
   E.encounters.register({ kind: 'family_game', priority: 40, check: now => !!pace && on('familyGames') && pace.game(now) && games().length > 0 && 'next', run: k => runGame(k === 'next' ? null : k) });
-  E.encounters.register({ kind: 'ambient', priority: 50, check: now => !!pace && on('energy') && pace.ambient(now) && lines().length > 0 && 'line', run: () => ambient() });
+  E.encounters.register({ kind: 'ambient', priority: 50, check: now => !!pace && on('energy') && !globalThis.GrooSurprises?.active() && pace.ambient(now) && lines().length > 0 && 'line', run: () => ambient() });
   E.encounters.register({ kind: 'notice', priority: 99, check: () => null, run: async v => { say(v ? 'Quiet time' : 'Watching for treasure'); await clip(v ? 'quiet_on' : 'quiet_off'); } });
   async function ambient() {
     const all = lines();
@@ -251,6 +251,6 @@ const Together = (() => {
 
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, EMOJI, log: () => log };
+  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, EMOJI, log: () => log, sayName, quiet: () => !!pace && pace.quiet() };
 })();
 Together.init();

@@ -267,3 +267,6 @@ say: Here is the question again.
 # Said once a trip, before the first answer Juniper makes up herself rather than reads from her script.
 id: v_ai_hello
 say: Just so you know, I'm a computer helper, not a real person. Some of my answers are made up by a computer, so if anything sounds odd, tell a grown-up!
+
+id: golden1
+say: A golden surprise! Those only happen once a trip. Everybody cheer!

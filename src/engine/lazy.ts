@@ -1,9 +1,11 @@
-// Loads a plain script the first time it is needed, and never before: the parked screens (screens.js, React) and
-// Juniper's AI layer (ai.js). The engine only knows their shape (import type), so neither is part of engine.js.
+// Loads a plain script the first time it is needed, and never before: the parked screens (screens.js, React), Juniper's
+// AI layer (ai.js) and the surprise layer (surprises.js). The engine only knows their shape (import type), so none is in engine.js.
 import type * as Screens from '../screens/index';
 import type * as Ai from './ai/index';
+import type * as Surprises from '../surprises/index';
 export type GrooScreens = typeof Screens;
 export type GrooAi = typeof Ai;
+export type GrooSurprises = typeof Surprises;
 
 const loading = new Map<string, Promise<unknown>>();
 function load<T>(src: string, name: string): Promise<T> {
@@ -24,3 +26,4 @@ function load<T>(src: string, name: string): Promise<T> {
 }
 export const loadScreens = (src = 'screens.js') => load<GrooScreens>(src, 'GrooScreens');
 export const loadAi = (src = 'ai.js') => load<GrooAi>(src, 'GrooAi');
+export const loadSurprises = (src = 'surprises.js') => load<GrooSurprises>(src, 'GrooSurprises');

@@ -218,6 +218,27 @@ def read_collectibles(path, where):
                       voice={'found': f'{cid}_found', 'ask': f'{cid}_q', 'answer': f'{cid}_a'}, data=data, **common(meta)), voices
 
 
+BEAT_KINDS = dict(SCHEMA.get('beatKinds', {}))
+SOUNDS = tuple(SCHEMA.get('sounds', []))
+RUDE_SOUNDS = tuple(SCHEMA.get('rudeSounds', []))
+EFFECTS = tuple(SCHEMA.get('effects', []))
+DARE_BANNED = re.compile(SCHEMA.get('dareBanned', '(?!)'), re.I)
+
+
+def read_surprises(path, where):
+    """Surprise beats (docs/SURPRISES.md). The card text is shown on screen; say is what Juniper says (recorded)."""
+    f = json.load(open(path, encoding='utf-8'))
+    for b in f.get('beats', []):
+        bid = b.get('id') or ''
+        data = {k: b[k] for k in ('kind', 'sound', 'tame', 'puff', 'blame', 'weight', 'sub', 'seconds', 'effect', 'emoji') if k in b}
+        meta = {k: str(b[k]) for k in ('status', 'origin', 'reviewed', 'credit', 'created', 'updated') if b.get(k)}
+        # say is the beat itself; yes and no answer a shout (noise, or quiet); pick is Juniper's own would-you-rather choice
+        lines = {'say': bid, 'yes': f'{bid}_yes', 'no': f'{bid}_no', 'pick': f'{bid}_pick'}
+        voice = {k: v for k, v in lines.items() if b.get(k)}
+        yield f'{where} beat {bid or "?"}', item(id=bid or None, type='beat', text=b.get('card', ''), ages=b.get('ages') or ['all'],
+                                                  fact=b.get('pick'), voice=voice, data=data, **common(meta)), {v: b[k] for k, v in voice.items()}
+
+
 def read_names(path=None):
     """Juniper's names list for the names pack: {key: name}. The key is the name in lower case without accents."""
     path = path or P('content', 'names.txt')
@@ -247,6 +268,7 @@ SOURCES = [
     ('content/callsigns.txt', read_callsigns),
     ('content/games.json', read_games),
     ('content/collectibles.json', read_collectibles),
+    ('content/surprises.json', read_surprises),
     ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
@@ -348,6 +370,34 @@ def check(it, where, problems):
         for k in ('question', 'hint', 'sound'):
             if d.get(k) and CONTACT.search(d[k]):
                 say(f'{k} contains contact details')
+    if it['type'] == 'beat':
+        d = it['data']
+        if d.get('kind') not in BEAT_KINDS:
+            say(f'beat kind "{d.get("kind")}" is not one of {", ".join(BEAT_KINDS)}')
+        if not it['voice']:
+            say('needs a say line')
+        if len(it['text']) > 80:
+            say('card text is longer than 80 letters; keep it short enough to read at a glance')
+        w = d.get('weight')
+        if w is not None and not (isinstance(w, (int, float)) and not isinstance(w, bool) and 0 <= w <= 10):
+            say('weight must be a number from 0 to 10')
+        if d.get('kind') in ('gag', 'world'):
+            if d.get('sound') not in SOUNDS:
+                say(f'sound "{d.get("sound")}" is not one of {", ".join(SOUNDS)}')
+            if d.get('sound') in RUDE_SOUNDS and (d.get('tame') not in SOUNDS or d.get('tame') in RUDE_SOUNDS):
+                say('a rude sound needs a tame sound (tame) for when Silly sounds is off')
+        if d.get('kind') == 'world' and d.get('effect') not in EFFECTS:
+            say(f'effect "{d.get("effect")}" is not one of {", ".join(EFFECTS)}')
+        if d.get('kind') in ('dare', 'voice') and DARE_BANNED.search(it['text'] + ' ' + str(d.get('sub') or '')):
+            say('a dare may never involve seat belts, the driver, windows, doors, the screen or anyone outside the car')
+        if d.get('kind') == 'shout' and not ('yes' in it['voice'] and 'no' in it['voice']):
+            say('a shout moment needs yes (somebody made noise) and no (it was quiet: say something kind)')
+        if d.get('kind') == 'wyr' and 'pick' not in it['voice']:
+            say("a would-you-rather needs Juniper's own pick")
+        if d.get('seconds') is not None and not (isinstance(d['seconds'], int) and 10 <= d['seconds'] <= 90):
+            say('seconds must be a whole number from 10 to 90')
+        if d.get('puff') not in (None, 'green', 'grey', 'white'):
+            say('puff must be green, grey or white')
     # Who wrote it, and who has checked it. AI-written items need the AI reviewer's pass before they are published.
     # Items from outside the team (community) also need a person's review: nothing written by the public reaches a child without it.
     if it['origin'] not in ORIGINS:

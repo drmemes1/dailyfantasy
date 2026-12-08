@@ -17,6 +17,7 @@
     "voice": false,
     "voiceCloud": false,
     "childVoiceCloud": false,
-    "voiceAi": false
+    "voiceAi": false,
+    "surprises": false
   }
 }

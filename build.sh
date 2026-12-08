@@ -13,6 +13,7 @@ npx --no-install vite build --config vite.engine.config.mjs
 npx --no-install vite build --config vite.cloud.config.mjs
 npx --no-install vite build --config vite.screens.config.mjs   # the parked screens (React), loaded only when one is needed
 npx --no-install vite build --config vite.ai.config.mjs   # Juniper's AI layer, loaded only with the voiceAi flag on
+npx --no-install vite build --config vite.surprises.config.mjs   # the surprise layer, loaded only with the surprises flag on
 npx --no-install vite build
 ls public public/audio | head -20
 du -sh public

@@ -81,6 +81,7 @@ const Front = (() => {
       riders: Family.riders(),
       names: on('rollCall') && on('namesPack') ? Family.namesOn() : null, onNames: v => { Family.setNames(v); drawGrown(); },
       mic: E.saved.get('mic') !== 'off', onMic: v => { v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
+      silly: on('surprises') ? E.saved.get('surprises').silly !== 'off' : null, onSilly: v => { E.saved.set('surprises', { silly: v ? 'on' : 'off' }); drawGrown(); },
       map: mapOn, onMap: v => { mapOn = v; E.saved.set('map', v ? 'on' : 'off'); drawGrown(); },
       nick: nickOn, onNick: v => { nickOn = v; E.saved.set('nick', v ? 'on' : 'off'); drawGrown(); },
       detail: E.saved.get('mapstyle') || 'auto', onDetail: v => { E.saved.set('mapstyle', v); drawGrown(); },

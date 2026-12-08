@@ -13,7 +13,8 @@
     "mystery": "A mysterious object or ongoing mystery clue (planned).",
     "discovery": "An unexpected discovery that needs no answer (planned).",
     "game": "A family game: how turns work, an intro, prompts with age bands, and an optional reward.",
-    "collectible": "A collectible card: content/collectibles.json, used by the collection engine."
+    "collectible": "A collectible card: content/collectibles.json, used by the collection engine.",
+    "beat": "A surprise beat between questions (content/surprises.json). data.kind says which kind."
   },
   "ages": [
     "4-6",
@@ -110,6 +111,44 @@
     "allCommon",
     "found"
   ],
+  "beatKinds": {
+    "gag": "gag",
+    "world": "gag",
+    "shout": "shout",
+    "dare": "dare",
+    "voice": "dare",
+    "wyr": "dare",
+    "hitchhiker": "reward"
+  },
+  "sounds": [
+    "fart",
+    "burp",
+    "backfire",
+    "sneeze",
+    "boing",
+    "squeak",
+    "honk",
+    "splat",
+    "whoosh",
+    "pop",
+    "slide",
+    "quack",
+    "drumroll",
+    "hiccup",
+    "zap",
+    "tummy"
+  ],
+  "rudeSounds": [
+    "fart",
+    "burp"
+  ],
+  "effects": [
+    "rain",
+    "cross",
+    "float",
+    "flip"
+  ],
+  "dareBanned": "unbuckl|seat ?belt|belt|driver|steering|wheel|window|door|screen|tablet|phone|outside|stranger|other cars?|people (in|on)|wave at|honk|horn|stand up|get up|seat ?out|lean",
   "limits": {
     "text": 300,
     "question": 160,
