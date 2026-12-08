@@ -2,6 +2,7 @@
 //   * sign in with an emailed code (no pop-ups, works in the car's browser too);
 //   * create a family; link a car with the code it shows (typed, or filled in from its QR: /account#pair=ABC234);
 //   * per family: privacy settings, linked cars (unlink), consents (withdraw);
+//   * per family, with the teslaLink flag: connect the family's Tesla (read-only, docs/TESLA.md), or unlink it;
 //   * download everything, or ask for the account to be deleted.
 // Profiles in the cloud carry no names or ages: riders are added in the car, and their names stay there (decision D2).
 import { getClient, oauthProviders, sendSignInCode, signInWithProvider, signOut, verifySignInCode } from '../backend/client';
@@ -10,7 +11,16 @@ import { flagsFrom } from '../engine/cloud-loader';
 
 /** The privacy notice a consent recorded here refers to. Change it when the notice's wording changes. */
 const NOTICE_VERSION = 'family-privacy-2026-12';
-const PENDING = 'groo_pair_code';
+const PENDING = 'groo_pair_code', TESLA_PENDING = 'groo_tesla_link';
+let teslaOn = false;
+const TESLA_MSG: Record<string, [string, boolean]> = {
+  linked: ['Your Tesla is linked. Groo reads its gear and route while you drive, and never stores where it goes.', false],
+  declined: ['Nothing was linked: Tesla\'s sign-in was cancelled.', true],
+  expired: ['That took too long or came from somewhere else. Please try again.', true],
+  nocar: ['That Tesla account has no car Groo can see.', true],
+  failed: ['Tesla didn\'t finish linking. Please try again in a minute.', true],
+  off: ['Linking a Tesla isn\'t switched on yet.', true],
+};
 const PURPOSES: Record<string, string> = {
   child_cloud_sync: "Children's progress in the cloud",
   location_features: 'Location features',
@@ -40,10 +50,21 @@ async function start() {
   // A code from the car's QR code survives signing in (which may come back through the email's link).
   const fromLink = codeFromHash(location.hash);
   if (fromLink) { sessionStorage.setItem(PENDING, fromLink); history.replaceState(null, '', location.pathname + location.search); }
+  // Back from Tesla's sign-in (api/tesla/callback): ?tesla=<outcome>, and when linked, #<family>.<sealed tokens>.
+  // The blob only means something to our server; it is saved with this parent's own session, then the address is cleaned.
+  const teslaOutcome = new URLSearchParams(location.search).get('tesla');
+  if (teslaOutcome) {
+    const m = /^#([0-9a-f-]{36})\.(v1\.[A-Za-z0-9_.-]+)$/.exec(location.hash);
+    if (teslaOutcome === 'linked' && m) sessionStorage.setItem(TESLA_PENDING, JSON.stringify({ family: m[1], sealed: m[2] }));
+    else sessionStorage.setItem(TESLA_PENDING, JSON.stringify({ outcome: teslaOutcome }));
+    history.replaceState(null, '', location.pathname);
+  }
 
   const sb = await getClient();
   if (!sb) { show('off'); return; }
-  if (!(await flags()).accounts) {
+  const f0 = await flags();
+  teslaOn = !!f0.teslaLink;
+  if (!f0.accounts) {
     say('off-why', 'Family accounts are still being tested. The game works fully without one.');
     show('off');
     return;
@@ -119,7 +140,53 @@ async function render(signedIn: boolean) {
   if (!signedIn) return;
   const pending = sessionStorage.getItem(PENDING);
   if (pending) { $<HTMLInputElement>('pair-code').value = pending; $('pair').scrollIntoView(); }
+  await finishTesla();
   await loadFamilies();
+}
+
+// Save the Tesla link that came back from Tesla's sign-in, once, and say how it went.
+async function finishTesla() {
+  const raw = sessionStorage.getItem(TESLA_PENDING);
+  if (!raw) return;
+  sessionStorage.removeItem(TESLA_PENDING);
+  const p = JSON.parse(raw) as { family?: string; sealed?: string; outcome?: string };
+  if (p.family && p.sealed) {
+    const { error } = await (await getClient())!.rpc('tesla_link_save', { p_family: p.family, p_sealed: p.sealed });
+    return error ? say('home-msg', `Couldn't save the Tesla link: ${error.message}`, true) : say('home-msg', TESLA_MSG.linked[0]);
+  }
+  const [text, bad] = TESLA_MSG[p.outcome || ''] ?? TESLA_MSG.failed;
+  say('home-msg', text, bad);
+}
+
+// Off to Tesla's own sign-in page; Tesla sends the parent back to /api/tesla/callback, then here.
+async function connectTesla(family: string, msg: HTMLElement) {
+  const { data } = await (await getClient())!.auth.getSession();
+  const r = await fetch('/api/tesla/login', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (data.session?.access_token ?? '') }, body: JSON.stringify({ family }) });
+  const b = await r.json().catch(() => ({})) as { url?: string; error?: string };
+  if (r.ok && b.url) location.href = b.url;
+  else { msg.textContent = `Couldn't start linking the Tesla: ${b.error ?? r.status}`; msg.classList.add('bad'); }
+}
+
+function teslaPart(f: Family, rpc: (fn: string, args: Record<string, unknown>) => Promise<unknown>, msg: HTMLElement): HTMLElement {
+  const box = el('div', {}, el('p', { className: 'muted', textContent: 'Checking…' }));
+  void (async () => {
+    const st = await rpc('tesla_link_status', { p_family: f.id }) as { linked?: boolean; linked_at?: string } | null;
+    if (!st) return box.replaceChildren();
+    const note = 'Read-only: Groo reads the gear, speed and the route you set in the car while you drive, so it can unlock setup only in Park and place surprises on your way. It never controls the car, never wakes it, and never stores where it is or goes.';
+    if (st.linked) {
+      const b = el('button', { className: 'quiet', textContent: 'Unlink Tesla' });
+      b.onclick = async () => {
+        if (!confirm('Unlink your Tesla? Groo forgets its sign-in at once. You can also remove Groo in the Tesla app under Security, Third-Party Apps.')) return;
+        if (await rpc('tesla_unlink', { p_family: f.id })) await loadFamilies();
+      };
+      box.replaceChildren(el('div', { className: 'item' }, el('span', {}, 'Tesla linked', el('small', { className: 'muted', textContent: ` · since ${day(st.linked_at)}` })), b), el('p', { className: 'muted', textContent: note }));
+    } else {
+      const b = el('button', { className: 'quiet', textContent: 'Connect your Tesla' });
+      b.onclick = () => void connectTesla(f.id, msg);
+      box.replaceChildren(el('p', { className: 'muted', textContent: note }), b);
+    }
+  })();
+  return box;
 }
 
 interface Settings { sync_enabled: boolean; pairing_enabled: boolean; child_cloud_sync: boolean }
@@ -207,6 +274,7 @@ function familyCard(f: Family, childAvailable: boolean): HTMLElement {
     card.append(el('div', { className: 'item' },
       el('span', {}, d.label, el('small', { className: 'muted', textContent: ` · linked ${day(d.created_at)}${d.last_seen_at ? ` · last seen ${day(d.last_seen_at)}` : ''}` })), b));
   }
+  if (teslaOn) card.append(el('h3', { textContent: 'Your Tesla' }), teslaPart(f, rpc, msg));
   if (consents.length) {
     card.append(el('h3', { textContent: 'Consents you gave' }));
     for (const c of consents) {

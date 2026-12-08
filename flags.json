@@ -18,6 +18,7 @@
     "voiceCloud": false,
     "childVoiceCloud": false,
     "voiceAi": false,
-    "surprises": false
+    "surprises": false,
+    "teslaLink": false
   }
 }
