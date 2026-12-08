@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groo content studio</title>
+<style>
+:root{--ink:#1f2440;--mute:#646a85;--line:#e1e3ee;--accent:#6c4fe0;--pale:#efeafe;--good:#1f8a5b;--warn:#b26a00;--bad:#c0392b;--bg:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+header h1{font-size:19px;margin:0}header small{color:var(--mute)}
+nav{display:flex;gap:6px;margin-left:auto}nav button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--pale);border-color:var(--accent);color:var(--accent)}nav .n{background:var(--accent);color:#fff;border-radius:9px;padding:0 7px;margin-left:6px;font-size:12px}
+main{padding:20px 22px;max-width:1300px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}.bar input,.bar select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}.bar input{min-width:240px}
+.count{color:var(--mute);margin-left:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:#fafbfe}
+td.q{max-width:520px}td.q b{display:block}td.q span{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--line);margin:1px 3px 1px 0;white-space:nowrap}
+.st-published{color:var(--good)}.st-review{color:var(--warn)}.st-draft{color:var(--mute)}.st-retired{color:var(--bad)}
+button.s{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;margin:2px}
+button.ok{border-color:var(--good);color:var(--good)}button.no{border-color:var(--bad);color:var(--bad)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px}.card p{margin:4px 0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.heat td,.heat th{text-align:center;padding:6px}.heat td{font-weight:700}.heat .z{background:#fdecea;color:var(--bad)}.heat .lo{background:#fff6e5;color:var(--warn)}
+form label{display:block;margin:10px 0 4px;font-weight:600}form input,form select,form textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px}
+form textarea{min-height:64px}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.go{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 20px;cursor:pointer;margin-top:14px}
+.msg{margin-top:10px;padding:10px 12px;border-radius:9px;display:none}.msg.err{display:block;background:#fdecea;color:var(--bad)}.msg.okm{display:block;background:#e7f6ee;color:var(--good)}
+.problems{background:#fdecea;color:var(--bad);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:none}
+.flag{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.flag input{width:20px;height:20px}
+.note{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Groo content studio</h1><small id="ver">Runs on this computer only</small>
+<nav><button data-tab="review">Review queue<span class="n" id="nreview">0</span></button><button data-tab="all">All content</button><button data-tab="gaps">Coverage</button><button data-tab="add">Add a question</button><button data-tab="flags">Feature flags</button></nav></header>
+<main>
+<div class="problems" id="problems"></div>
+
+<section id="t-review">
+  <div class="card"><h2>How review works</h2>
+    <p>AI-written questions are checked by the AI reviewer before they are published. Questions sent in by people outside the team also need a person's approval here, after the AI review.</p>
+    <p>Approving publishes the question in the content file. Commit the change with git to send it to the game.</p></div>
+  <table><thead><tr><th>Question</th><th>For</th><th>Origin</th><th>Reviewed</th><th>Waiting for</th><th></th></tr></thead><tbody id="queue"></tbody></table>
+</section>
+
+<section id="t-all" hidden>
+  <div class="bar">
+    <input id="f-q" placeholder="Search the words">
+    <select id="f-type"></select><select id="f-status"></select><select id="f-ages"></select><select id="f-topic"></select><select id="f-theme"></select><select id="f-place"></select><select id="f-origin"></select>
+    <span class="count" id="f-count"></span>
+  </div>
+  <table><thead><tr><th>Item</th><th>Type</th><th>For</th><th>Tags</th><th>Status</th><th></th></tr></thead><tbody id="list"></tbody></table>
+</section>
+
+<section id="t-gaps" hidden>
+  <div class="grid">
+    <div class="card"><h2>Trivia by place and age</h2><table class="heat" id="heat-place"></table><p class="note">Red: none yet. Orange: fewer than 4.</p></div>
+    <div class="card"><h2>Trivia by expedition and age</h2><table class="heat" id="heat-theme"></table></div>
+    <div class="card"><h2>Trivia by topic</h2><table class="heat" id="heat-topic"></table></div>
+    <div class="card"><h2>Everything</h2><table class="heat" id="heat-type"></table></div>
+  </div>
+</section>
+
+<section id="t-add" hidden>
+  <div class="card"><h2 id="formtitle">Add a trivia question</h2>
+  <form id="qform">
+    <input type="hidden" id="q-id">
+    <div class="row">
+      <div><label>For</label><select id="q-ages"><option value="little">Ages 4 to 6</option><option value="big">Ages 7 to 10</option><option value="grown-up">Grown-ups</option></select></div>
+      <div><label>Topic</label><select id="q-topic"></select></div>
+      <div><label>Expedition</label><select id="q-theme"></select></div>
+      <div><label>Kind of place</label><select id="q-place"></select></div>
+    </div>
+    <label>Question Juniper asks</label><input id="q-ask" maxlength="160" required>
+    <label>Short answer on screen</label><input id="q-answer" maxlength="40" required>
+    <label>What Juniper says after (start with the answer, then a fun fact)</label><textarea id="q-say" maxlength="300" required></textarea>
+    <label>Other answers that count (commas between)</label><input id="q-accept">
+    <div class="row"><div><label>Where the fact can be checked</label><input id="q-source"></div><div><label>Written by</label><input id="q-credit"></div>
+      <div><label>Who wrote it</label><select id="q-origin"><option value="team">The Groo team (published now)</option><option value="community">Someone outside the team (goes to review)</option></select></div></div>
+    <button class="go" type="submit" id="q-save">Save</button> <button class="s" type="button" id="q-new">Start a new one</button>
+    <div class="msg" id="q-msg"></div>
+  </form>
+  <p class="note">New and changed questions go through the same check as the build. Juniper's recording is made when the game is next built.</p></div>
+</section>
+
+<section id="t-flags" hidden>
+  <div class="card"><h2>Feature flags</h2><p>Features that are built but not live. Turning one on here changes flags.json; commit it to make it live for everyone.</p><div id="flaglist"></div></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let D=null;
+const AGE={'4-6':'4 to 6','7-10':'7 to 10','grown-up':'Grown-up','all':'Everyone'};
+async function load(){D=await (await fetch('/api/content')).json();draw()}
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return r.json()}
+const reviewed=i=>(i.reviewed||[]);
+const waiting=i=>{if(i.status!=='review')return null;const k=reviewed(i).map(r=>r.split(' ')[0]);if(i.origin!=='team'&&!k.includes('ai'))return 'AI review';if(i.origin==='community'&&!k.includes('human'))return 'A person';return 'Publishing'};
+const words=i=>i.type==='trivia'?`<b>${esc(i.text)}</b><span>${esc(i.answer)}</span>`:i.type==='game'?`<b>${esc(i.text)}</b><span>${i.data.prompts.length} prompts</span>`:`<b>${esc(i.text)}</b>`;
+const audio=i=>{const v=Object.values(i.voice||{})[0];return D.audio&&v?`<button class="s" onclick="new Audio('/audio/${esc(v)}.mp3').play()">Hear it</button>`:''};
+function draw(){
+  $('#ver').textContent='Runs on this computer only · '+D.items.filter(i=>i.status==='published').length+' published items';
+  const pr=$('#problems');pr.style.display=D.problems.length?'block':'none';pr.innerHTML='<b>The content check found problems:</b><br>'+D.problems.map(esc).join('<br>');
+  // review queue
+  const q=D.items.filter(i=>i.status==='review'||i.status==='draft');$('#nreview').textContent=q.length;
+  $('#queue').innerHTML=q.map(i=>{const w=waiting(i)||'Draft';const can=i.type==='trivia'&&w!=='AI review';
+    return `<tr><td class="q">${words(i)}<span>${esc(i.fact||'')}</span></td><td>${i.ages.map(a=>AGE[a]).join(', ')}</td><td>${esc(i.origin)}</td><td>${esc(reviewed(i).join(', ')||'nobody yet')}</td><td>${esc(w)}</td>
+    <td>${can?`<button class="s ok" data-ok="${esc(i.id)}">Approve and publish</button>`:''}${i.type==='trivia'?`<button class="s" data-edit="${esc(i.id)}">Edit</button><button class="s no" data-no="${esc(i.id)}">Reject</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6">Nothing waiting.</td></tr>';
+  filters();list();gaps();flags();
+}
+function opts(sel,label,vals){const el=$(sel),cur=el.value;el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(AGE[v]||v)}</option>`).join('');el.value=cur}
+function filters(){
+  const S=D.schema,uniq=k=>[...new Set(D.items.map(i=>i[k]).filter(Boolean))].sort();
+  opts('#f-type','Every type',uniq('type'));opts('#f-status','Any status',S.statuses);opts('#f-ages','Any age',S.ages);
+  opts('#f-topic','Any topic',S.topics);opts('#f-theme','Any expedition',Object.keys(S.themes));opts('#f-place','Any place',S.placeKinds);opts('#f-origin','Anyone',['team','ai','community']);
+  for(const [s,l,v] of [['#q-topic','No topic',S.topics],['#q-theme','No expedition',Object.keys(S.themes)],['#q-place','No place',S.placeKinds]])opts(s,l,v);
+}
+function list(){
+  const f=k=>$('#f-'+k).value,w=$('#f-q').value.toLowerCase();
+  const rows=D.items.filter(i=>(!f('type')||i.type===f('type'))&&(!f('status')||i.status===f('status'))&&(!f('ages')||i.ages.includes(f('ages')))&&(!f('topic')||i.topic===f('topic'))&&(!f('theme')||i.theme===f('theme'))&&(!f('place')||(i.place&&i.place.kind)===f('place'))&&(!f('origin')||i.origin===f('origin'))&&(!w||JSON.stringify([i.text,i.answer,i.fact,i.data&&i.data.prompts]).toLowerCase().includes(w)));
+  $('#f-count').textContent=rows.length+' of '+D.items.length;
+  $('#list').innerHTML=rows.slice(0,400).map(i=>`<tr><td class="q">${words(i)}</td><td>${esc(i.type)}</td><td>${i.ages.map(a=>AGE[a]).join(', ')}</td><td>${[i.topic,i.theme,i.place&&i.place.kind,i.origin!=='team'&&i.origin].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</td><td class="st-${esc(i.status)}">${esc(i.status)}</td><td>${audio(i)}${i.type==='trivia'?`<button class="s" data-edit="${esc(i.id)}">Edit</button>`:''}${i.type==='trivia'&&i.status==='published'?`<button class="s no" data-retire="${esc(i.id)}">Retire</button>`:''}</td></tr>`).join('');
+}
+function heat(sel,rows,cols,count,plain){
+  $(sel).innerHTML='<tr><th></th>'+cols.map(c=>`<th>${esc(AGE[c]||c)}</th>`).join('')+'</tr>'+rows.map(r=>'<tr><th>'+esc(r)+'</th>'+cols.map(c=>{const n=count(r,c);return `<td class="${plain?'':n===0?'z':n<4?'lo':''}">${n}</td>`}).join('')+'</tr>').join('');
+}
+function gaps(){
+  const T=D.items.filter(i=>i.type==='trivia'&&i.status==='published'),A=['4-6','7-10','grown-up'];
+  heat('#heat-place',D.schema.placeKinds,A,(p,a)=>T.filter(i=>i.place&&i.place.kind===p&&i.ages.includes(a)).length);
+  heat('#heat-theme',Object.keys(D.schema.themes),A,(t,a)=>T.filter(i=>i.theme===t&&i.ages.includes(a)).length);
+  heat('#heat-topic',D.schema.topics,['questions'],(t)=>T.filter(i=>i.topic===t).length);
+  const types=[...new Set(D.items.map(i=>i.type))].sort();
+  heat('#heat-type',types,['published','review','draft'],(t,s)=>D.items.filter(i=>i.type===t&&i.status===s).length,true);
+}
+function flags(){$('#flaglist').innerHTML=Object.entries(D.flags).map(([k,v])=>`<label class="flag"><input type="checkbox" data-flag="${esc(k)}" ${v?'checked':''}><b>${esc(k)}</b></label>`).join('')}
+function tab(name){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===name));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+name)}
+const AGEW={'4-6':'little','7-10':'big','grown-up':'grown-up'};
+function edit(id){
+  const i=D.items.find(x=>x.id===id);tab('add');$('#formtitle').textContent='Edit '+id;$('#q-id').value=id;
+  $('#q-ages').value=AGEW[i.ages[0]]||'big';$('#q-topic').value=i.topic||'';$('#q-theme').value=i.theme||'';$('#q-place').value=(i.place&&i.place.kind)||'';
+  $('#q-ask').value=i.text;$('#q-answer').value=i.answer||'';$('#q-say').value=i.fact||'';$('#q-accept').value=(i.accept||[]).join(', ');
+  $('#q-source').value=i.source||'';$('#q-credit').value=i.credit||'';$('#q-origin').disabled=true;$('#q-msg').className='msg';
+}
+function fresh(){$('#qform').reset();$('#q-id').value='';$('#q-origin').disabled=false;$('#formtitle').textContent='Add a trivia question';$('#q-msg').className='msg'}
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.dataset.tab){tab(t.dataset.tab);if(t.dataset.tab==='add'&&!$('#q-id').value)fresh()}
+  if(t.dataset.edit)edit(t.dataset.edit);
+  const act=async(body)=>{const r=await post('/api/status',body);if(r.problems.length)alert(r.problems.join('\n'));await load()};
+  if(t.dataset.ok)await act({id:t.dataset.ok,status:'published',person:true});
+  if(t.dataset.no&&confirm('Reject this question? It is kept as retired and never reaches the game.'))await act({id:t.dataset.no,status:'retired'});
+  if(t.dataset.retire&&confirm('Retire this question? It stops coming up in the game.'))await act({id:t.dataset.retire,status:'retired'});
+});
+document.addEventListener('change',async e=>{if(e.target.dataset.flag){await post('/api/flag',{name:e.target.dataset.flag,on:e.target.checked});await load()}});
+document.querySelectorAll('.bar input,.bar select').forEach(el=>el.oninput=list);
+$('#q-new').onclick=fresh;
+$('#qform').onsubmit=async e=>{e.preventDefault();
+  const v=k=>$('#q-'+k).value;
+  const r=await post('/api/question',{id:v('id')||null,origin:v('origin'),fields:{ages:v('ages'),topic:v('topic'),theme:v('theme'),place:v('place'),ask:v('ask'),answer:v('answer'),say:v('say'),accept:v('accept'),source:v('source'),credit:v('credit')}});
+  const m=$('#q-msg');
+  if(r.problems.length){m.className='msg err';m.innerHTML='Not saved. The check says:<br>'+r.problems.map(esc).join('<br>')}
+  else{m.className='msg okm';m.textContent=v('id')?'Saved.':(v('origin')==='community'?'Saved as '+r.id+'. It waits for the AI review, then for a person.':'Saved and published as '+r.id+'.');$('#q-id').value=r.id;await load()}
+};
+tab('review');load();
+</script>
+</body>
+</html>

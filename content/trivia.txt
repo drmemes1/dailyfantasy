@@ -1,16 +1,20 @@
 # Groo trivia. Anyone can add questions to this file.
 # Leave one blank line between questions. Each question has these lines:
 #   id:     a short unique name, like t-cowmoo. Never change it once published (it names the recording).
-#   ages:   little (ages 4 to 6) or big (ages 7 to 10)
+#   ages:   little (ages 4 to 6), big (ages 7 to 10) or grown-up
 #   ask:    the question Juniper reads aloud
 #   answer: the short answer shown on screen
 #   say:    what Juniper says afterwards, starting with the answer
-#   topic:  optional. animals, space, nature, science, geography, people, vehicles, numbers, words or everyday
+#   topic:  optional. One of the topics in content/schema.json, like animals, space, nature, science or history
 #   theme:  optional. An expedition: jurassic, space, deepblue, wild, history or engineers
 #   accept: optional. Other answers that count, separated by commas (for voice understanding later)
 #   source: optional. Where the fact can be checked
 #   credit: optional. Who wrote it
-#   place:  optional. bridge, river, lake, park, forest or town. The question is
+#   origin: optional. team (the default), ai (written by AI) or community (sent in by someone outside the team)
+#   reviewed: who has checked it, like "ai 2026-12-08" or "ai 2026-12-08, human 2026-12-09".
+#           AI-written questions need the AI review before they are published; community questions need the AI review and a person's.
+#   status: optional. draft, review, published (the default) or retired. Only published questions reach the game.
+#   place:  optional. bridge, river, lake, park, forest, town, farm, coast or mountain. The question is
 #           preferred when a treasure sits at that kind of place (see world.json).
 # Keep it kind, true and easy to say out loud. Add new questions at the end.
 
@@ -692,3 +696,1117 @@ ask: What gas do plants take in from the air?
 answer: Carbon dioxide
 say: Carbon dioxide! Plants take it in and give out oxygen.
 place: park
+
+
+# ---- Batch 2026-12-08: written by AI, checked by the AI reviewer (26 fixed, 2 rejected) before publishing.
+
+id: t-90bb1c95
+ages: grown-up
+ask: What is the capital city of Australia?
+answer: Canberra
+say: Canberra! It was built as a new capital so Sydney and Melbourne would not have to compete.
+topic: geography
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-699bfd6f
+ages: grown-up
+ask: How many bones are in an adult human body?
+answer: Two hundred six
+say: Two hundred and six! Babies are born with more, and some join together as they grow.
+topic: science
+accept: 206
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-cb59bdab
+ages: grown-up
+ask: In what year did people first walk on the moon?
+answer: 1969
+say: Nineteen sixty nine! Neil Armstrong and Buzz Aldrin walked on the moon that summer.
+topic: history
+theme: space
+accept: nineteen sixty nine
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-655af48c
+ages: grown-up
+ask: Which planet is the hottest in our solar system?
+answer: Venus
+say: Venus! Its very thick air traps heat like a blanket, so it is even hotter than Mercury, which is closer to the sun.
+topic: space
+theme: space
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7f79f34f
+ages: grown-up
+ask: Who painted the Mona Lisa?
+answer: Leonardo da Vinci
+say: Leonardo da Vinci! He was a painter, an inventor and a scientist too.
+topic: history
+theme: history
+accept: Leonardo,da Vinci
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7fe76816
+ages: grown-up
+ask: What is the chemical symbol for gold?
+answer: Au
+say: The letters A and U! They come from aurum, the old Latin word for gold.
+topic: science
+accept: A U,Au,A and U
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-b94421b2
+ages: grown-up
+ask: What is the tallest mountain in the world above sea level?
+answer: Mount Everest
+say: Mount Everest! It is in the Himalayas, on the border of Nepal and China.
+topic: geography
+place: mountain
+accept: Everest
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-48f6e8a9
+ages: grown-up
+ask: About how long does sunlight take to reach Earth?
+answer: About eight minutes
+say: About eight minutes! The light we see left the sun eight minutes ago.
+topic: space
+theme: space
+accept: eight minutes
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-3e9a9bec
+ages: grown-up
+ask: Counting cold deserts too, what is the largest desert in the world?
+answer: Antarctica
+say: Antarctica! A desert is a place with very little rain or snow. The Sahara is the biggest hot desert.
+topic: geography
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-41ebfc60
+ages: grown-up
+ask: What is the largest organ of the human body?
+answer: The skin
+say: The skin! It covers and protects your whole body.
+topic: science
+accept: skin
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-350f77e8
+ages: grown-up
+ask: What does a seismograph measure?
+answer: Earthquakes
+say: Earthquakes! It records how much the ground shakes.
+topic: science
+theme: engineers
+accept: earthquake,ground shaking,ground movement,vibrations,seismic waves
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-fcf783cc
+ages: grown-up
+ask: Which metal is a liquid at room temperature?
+answer: Mercury
+say: Mercury! It is the only metal that is liquid at room temperature.
+topic: science
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-897a903a
+ages: grown-up
+ask: How many keys does a standard piano have?
+answer: Eighty eight
+say: Eighty eight! Fifty two white keys and thirty six black keys.
+topic: everyday
+accept: 88
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-b556be76
+ages: grown-up
+ask: At what temperature does water freeze, in degrees Fahrenheit?
+answer: Thirty two
+say: Thirty two degrees! That is zero on the Celsius scale.
+topic: science
+accept: 32
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-b102425b
+ages: grown-up
+ask: What is the longest bone in the human body?
+answer: The thigh bone
+say: The thigh bone! It is called the femur, and it is the strongest bone too.
+topic: science
+accept: femur
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-5dae5396
+ages: grown-up
+ask: Who wrote the play Romeo and Juliet?
+answer: William Shakespeare
+say: William Shakespeare! He wrote it more than four hundred years ago.
+topic: history
+theme: history
+accept: Shakespeare
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-1575b5b0
+ages: grown-up
+ask: Which gas makes up most of the air we breathe?
+answer: Nitrogen
+say: Nitrogen! About seventy eight percent of the air is nitrogen.
+topic: science
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-65933e76
+ages: grown-up
+ask: Which famous bridge in San Francisco is painted orange?
+answer: The Golden Gate Bridge
+say: The Golden Gate Bridge! Its color is called International Orange, and it helps the bridge stand out in the fog.
+topic: engineering
+theme: engineers
+place: bridge
+accept: Golden Gate
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-9aaba750
+ages: grown-up
+ask: In which country are the Great Pyramids of Giza?
+answer: Egypt
+say: Egypt! The pyramids are more than four thousand years old.
+topic: history
+theme: history
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-5a78de07
+ages: big
+ask: What is a baby goat called?
+answer: A kid
+say: A kid! Just like a child. Baby goats love to jump and play.
+topic: animals
+place: farm
+accept: kid,kids
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-59a472c2
+ages: grown-up
+ask: Which ocean lies between the United States and Europe?
+answer: The Atlantic
+say: The Atlantic Ocean! It is the second biggest ocean on Earth.
+topic: geography
+accept: Atlantic
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-5568bb91
+ages: grown-up
+ask: What is the main ingredient in guacamole?
+answer: Avocado
+say: Avocado! It is often mashed up with lime, onion and a little salt.
+topic: everyday
+accept: avocados
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-fa30f7a9
+ages: grown-up
+ask: How many strings does a standard guitar have?
+answer: Six
+say: Six! Some guitars have twelve, but most have six.
+topic: everyday
+accept: 6
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-c9893409
+ages: little
+ask: What do we call a baby sheep?
+answer: A lamb
+say: A lamb! Lambs stay close to their mothers in the field.
+topic: animals
+place: farm
+accept: lamb
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7749ac19
+ages: little
+ask: What do hens lay?
+answer: Eggs
+say: Eggs! A hen can lay almost one egg every day.
+topic: animals
+place: farm
+accept: egg
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-91b4a8cd
+ages: little
+ask: What do cows munch on most of the day?
+answer: Grass
+say: Grass! Cows spend many hours a day eating and chewing.
+topic: animals
+place: farm
+accept: hay
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-71c4261b
+ages: little
+ask: What is a baby horse called?
+answer: A foal
+say: A foal! A foal can stand up soon after it is born.
+topic: animals
+place: farm
+accept: foal,colt,filly
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-024783b4
+ages: little
+ask: What big machine pulls a plow on a farm?
+answer: A tractor
+say: A tractor! Its big wheels help it drive through muddy fields.
+topic: vehicles
+theme: engineers
+place: farm
+accept: tractor
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-5ff7882c
+ages: big
+ask: A cow's stomach has how many parts?
+answer: Four
+say: Four! Each part helps the cow break down the grass it eats.
+topic: animals
+place: farm
+accept: 4
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-5882b4c8
+ages: big
+ask: What do we call a field where grapes grow?
+answer: A vineyard
+say: A vineyard! Grapes grow on vines in long rows.
+topic: nature
+place: farm
+accept: vineyard
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-82b7f80e
+ages: big
+ask: What is a group of cows called?
+answer: A herd
+say: A herd! Cows like to stay together.
+topic: animals
+place: farm
+accept: herd
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-f599bd6d
+ages: big
+ask: Which corn snack bursts open into white fluffy pieces when you heat it?
+answer: Popcorn
+say: Popcorn! Each kernel has a tiny drop of water inside that turns to steam and goes pop!
+topic: science
+place: farm
+accept: popping corn
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-6ce2fd52
+ages: little
+ask: Which beach animal has a shell and walks sideways?
+answer: A crab
+say: A crab! Crabs scuttle sideways across the sand.
+topic: animals
+theme: deepblue
+place: coast
+accept: crab
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7d218b40
+ages: little
+ask: Is ocean water salty or sweet?
+answer: Salty
+say: Salty! That is why we can't drink seawater.
+topic: nature
+theme: deepblue
+place: coast
+accept: salt
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-9a166f34
+ages: big
+ask: What makes the ocean tides go in and out?
+answer: The moon
+say: The moon! Its pull tugs on the oceans, with a little help from the sun, making the tides rise and fall.
+topic: science
+theme: deepblue
+place: coast
+accept: moon,the moon and the sun,gravity,the moon's gravity
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-b63f8111
+ages: big
+ask: What do we call a tall tower with a bright light that helps ships?
+answer: A lighthouse
+say: A lighthouse! Its light helps ships find their way at night.
+topic: engineering
+theme: engineers
+place: coast
+accept: lighthouse
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-1c19e84f
+ages: big
+ask: What do we call a big group of fish swimming together?
+answer: A school
+say: A school! Swimming together helps fish stay safe.
+topic: animals
+theme: deepblue
+place: coast
+accept: school of fish,shoal
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-633cd56d
+ages: little
+ask: What white stuff covers tall mountains in winter?
+answer: Snow
+say: Snow! Mountain tops are cold, so the snow can stay a long time.
+topic: weather
+place: mountain
+accept: snow
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-aa187936
+ages: big
+ask: What do we call a mountain that can erupt with hot lava?
+answer: A volcano
+say: A volcano! Lava is melted rock from deep inside the Earth.
+topic: science
+accept: volcano
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-afe9cb52
+ages: big
+ask: Is it usually warmer or colder at the top of a mountain?
+answer: Colder
+say: Colder! The air gets thinner and cooler the higher you go.
+topic: science
+place: mountain
+accept: cold
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-6852fa20
+ages: big
+ask: What do we call a huge river of ice that slowly moves down a mountain?
+answer: A glacier
+say: A glacier! Glaciers move so slowly you can't see them move.
+topic: nature
+place: mountain
+accept: glacier
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-6a4041f9
+ages: little
+ask: Which mountain animal has special hooves for climbing steep rocks?
+answer: A mountain goat
+say: A mountain goat! Their special hooves help them climb steep rocks.
+topic: animals
+theme: wild
+place: mountain
+accept: goat,bighorn sheep,ibex,ram
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-a4f0f684
+ages: little
+ask: What do trains ride on when they cross a bridge?
+answer: Tracks
+say: Tracks! The rails keep the train right where it should be.
+topic: vehicles
+theme: engineers
+place: bridge
+accept: rails,train tracks
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-c2c8f41c
+ages: big
+ask: What were many old bridges built from, long before steel?
+answer: Stone
+say: Stone! Some stone bridges are more than two thousand years old.
+topic: history
+theme: history
+place: bridge
+accept: stone,wood,rock,brick,bricks,rope
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-cd02b948
+ages: big
+ask: Which kind of bridge can lift up to let tall boats pass under?
+answer: A drawbridge
+say: A drawbridge! Castles had them too, over the moat.
+topic: engineering
+theme: engineers
+place: bridge
+accept: drawbridge,lift bridge
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-8d38cc2f
+ages: big
+ask: What do we call the place where a river begins?
+answer: The source
+say: The source! Many rivers start as a small spring or melting snow up in the hills.
+topic: geography
+place: river
+accept: source,spring,headwaters,the start
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-9412345f
+ages: big
+ask: Which long river flows through Egypt?
+answer: The Nile
+say: The Nile! It is one of the longest rivers in the world.
+topic: geography
+theme: history
+place: river
+accept: Nile
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-30799437
+ages: big
+ask: What do we call the five big lakes near the border of the United States and Canada?
+answer: The Great Lakes
+say: The Great Lakes! Together they hold a huge share of the world's fresh lake water.
+topic: geography
+place: lake
+accept: Great Lakes
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-e167bd5b
+ages: little
+ask: Which bird with long legs stands very still in shallow water to catch fish?
+answer: A heron
+say: A heron! Herons wait so patiently for a fish to swim by.
+topic: animals
+theme: wild
+place: lake
+accept: heron,egret,crane,stork
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-49548312
+ages: little
+ask: What do lily pads float on?
+answer: Water
+say: Water! Frogs like to sit on lily pads in ponds and lakes.
+topic: nature
+place: lake
+accept: pond,lake
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7815d379
+ages: big
+ask: What do we call trees that keep their green leaves all year?
+answer: Evergreens
+say: Evergreens! Pine trees and fir trees are evergreens.
+topic: nature
+place: forest
+accept: evergreen,pine trees
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-6c535c23
+ages: big
+ask: How can you tell how old a tree is?
+answer: Count its rings
+say: Count its rings! In most places, a tree grows one new ring each year.
+topic: nature
+place: forest
+accept: rings,tree rings,count the rings
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-b4cd13d6
+ages: little
+ask: Which bird taps on trees with its beak to find bugs?
+answer: A woodpecker
+say: A woodpecker! Tap tap tap!
+topic: animals
+theme: wild
+place: forest
+accept: woodpecker
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-fbc4115e
+ages: little
+ask: What do we call the people whose job is to put out fires?
+answer: Firefighters
+say: Firefighters! They help keep everyone in town safe.
+topic: people
+place: town
+accept: firefighter,fire fighters,firemen,fireman,fire department
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-70398fb5
+ages: little
+ask: What do people put in a mailbox to send to a friend?
+answer: A letter
+say: A letter! The mail carrier takes it all the way to your friend.
+topic: everyday
+place: town
+accept: letter,card,postcard,mail
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-21fbbc84
+ages: little
+ask: Which big building in town do doctors and nurses work in?
+answer: A hospital
+say: A hospital! Doctors and nurses work there day and night.
+topic: people
+place: town
+accept: hospital,clinic,doctor's office
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7a9babd9
+ages: little
+ask: What playground ride goes up and down with a friend on each end?
+answer: A seesaw
+say: A seesaw! Up you go, and down you come!
+topic: fun
+place: park
+accept: seesaw,teeter totter
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-8fade6e1
+ages: big
+ask: Which helpful insect carries pollen from flower to flower?
+answer: A bee
+say: A bee! Bees help flowers make seeds and fruit.
+topic: animals
+theme: wild
+place: park
+accept: bee,bees,butterfly
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7de05e9e
+ages: little
+ask: Which dinosaur had three horns on its face?
+answer: Triceratops
+say: Triceratops! Its name means three horned face.
+topic: dinosaurs
+theme: jurassic
+accept: triceratops
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-294a5293
+ages: little
+ask: Did baby dinosaurs hatch from eggs?
+answer: Yes
+say: Yes! Dinosaurs laid eggs, and some even sat on their nests like birds do.
+topic: dinosaurs
+theme: jurassic
+accept: yes
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-2e7a75e8
+ages: big
+ask: Which dinosaur had big bony plates along its back?
+answer: Stegosaurus
+say: Stegosaurus! It also had spikes on its tail.
+topic: dinosaurs
+theme: jurassic
+accept: stegosaurus
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-4f74954e
+ages: big
+ask: Which reptiles flew in the sky in the time of the dinosaurs?
+answer: Pterosaurs
+say: Pterosaurs! They flew, but they were not dinosaurs. They were their flying cousins.
+topic: dinosaurs
+theme: jurassic
+accept: pterodactyl,pterodactyls,pterosaur,pteranodon
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-867d6743
+ages: big
+ask: Which animals alive today came from dinosaurs?
+answer: Birds
+say: Birds! Scientists say birds came from dinosaurs, so a chicken has dinosaur cousins.
+topic: dinosaurs
+theme: jurassic
+accept: bird
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-ba4ab925
+ages: big
+ask: What do we call the rocky remains of plants and animals from long ago?
+answer: Fossils
+say: Fossils! They help us learn about animals that lived millions of years ago.
+topic: dinosaurs
+theme: jurassic
+accept: fossil
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-850da884
+ages: little
+ask: What do astronauts wear to go outside in space?
+answer: A space suit
+say: A space suit! It gives them air to breathe and keeps them safe.
+topic: space
+theme: space
+accept: spacesuit,space suit
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-f86f00ca
+ages: little
+ask: What shines in the night sky and changes shape over the month?
+answer: The moon
+say: The moon! Sometimes it looks round and full, and sometimes it is just a thin smile.
+topic: space
+theme: space
+accept: moon
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-4e52d50f
+ages: big
+ask: What is the name of our galaxy?
+answer: The Milky Way
+say: The Milky Way! It has billions of stars, and our sun is one of them.
+topic: space
+theme: space
+accept: Milky Way
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-642bd7d5
+ages: big
+ask: Which planet is closest to the sun?
+answer: Mercury
+say: Mercury! It is also the smallest planet.
+topic: space
+theme: space
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-0081c41e
+ages: big
+ask: What do we call a space rock that makes a streak of light in the sky?
+answer: A meteor
+say: A meteor! People sometimes call it a shooting star.
+topic: space
+theme: space
+accept: shooting star,meteor
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-7f280689
+ages: little
+ask: Which sea animal has eight arms?
+answer: An octopus
+say: An octopus! It can change color to hide.
+topic: ocean
+theme: deepblue
+accept: octopus
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-beb284f9
+ages: big
+ask: What do we call a baby whale?
+answer: A calf
+say: A calf! Baby cows and baby elephants are called calves too.
+topic: ocean
+theme: deepblue
+accept: calf
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-b6b00539
+ages: big
+ask: Which wobbly sea animal has no bones and no brain?
+answer: A jellyfish
+say: A jellyfish! Jellyfish have been around even longer than dinosaurs.
+topic: ocean
+theme: deepblue
+accept: jellyfish,jelly
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-6eb548fe
+ages: big
+ask: Reefs in warm seas are built by tiny animals. What are they called?
+answer: Coral polyps
+say: Coral polyps! Millions of them together build a whole reef.
+topic: ocean
+theme: deepblue
+accept: coral,corals,polyps
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-e01777be
+ages: little
+ask: Which big ocean animal breathes air through a blowhole?
+answer: A whale
+say: A whale! It comes up to the surface to breathe.
+topic: ocean
+theme: deepblue
+accept: whale,dolphin
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-449ed85f
+ages: little
+ask: Which big cat has a fluffy mane around its head?
+answer: A lion
+say: A lion! Lions live together in groups called prides.
+topic: animals
+theme: wild
+accept: lion
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-82c78ff8
+ages: big
+ask: What do we call animals that sleep in the day and are awake at night?
+answer: Nocturnal
+say: Nocturnal! Owls and bats are nocturnal.
+topic: animals
+theme: wild
+accept: nocturnal animals
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-f313852d
+ages: little
+ask: Which black and white bear loves to eat bamboo?
+answer: A panda
+say: A panda! Pandas spend about half of every day eating bamboo.
+topic: animals
+theme: wild
+accept: panda,giant panda
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-9197630f
+ages: big
+ask: Which animal carries its baby in a pouch?
+answer: A kangaroo
+say: A kangaroo! Koalas carry their babies in pouches too.
+topic: animals
+theme: wild
+accept: kangaroo,koala,wallaby,wombat,opossum,possum
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-b38fa4b5
+ages: big
+ask: What did ancient Egyptians write on, made from a river plant?
+answer: Papyrus
+say: Papyrus! It is where our word paper comes from.
+topic: history
+theme: history
+accept: papyrus
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-5c2aa8ef
+ages: big
+ask: Which ancient people built the Colosseum?
+answer: The Romans
+say: The Romans! The Colosseum in Rome is almost two thousand years old.
+topic: history
+theme: history
+accept: Romans,Rome
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-2acc8c29
+ages: big
+ask: In which country is the Great Wall?
+answer: China
+say: China! The Great Wall stretches for thousands of miles.
+topic: history
+theme: history
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-e7f79755
+ages: big
+ask: What were the metal suits that knights wore called?
+answer: Armor
+say: Armor! It protected knights like a shell.
+topic: history
+theme: history
+accept: suit of armor
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-70297f0f
+ages: big
+ask: Which simple machine uses a long bar to help lift heavy things?
+answer: A lever
+say: A lever! A seesaw is a kind of lever.
+topic: engineering
+theme: engineers
+accept: lever
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-a7a9b4c2
+ages: little
+ask: What round parts help a car roll along the road?
+answer: Wheels
+say: Wheels! Round things roll so smoothly.
+topic: vehicles
+theme: engineers
+accept: wheel,tires
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-e82c6ef5
+ages: big
+ask: What kind of metal does a magnet pull on?
+answer: Iron
+say: Iron! Magnets stick to the fridge because it has iron or steel in it.
+topic: science
+theme: engineers
+accept: steel,nickel,cobalt
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08
+
+id: t-28d76a6e
+ages: big
+ask: What machine with giant blades turns wind into electricity?
+answer: A wind turbine
+say: A wind turbine! As the blades spin, they make electricity.
+topic: engineering
+theme: engineers
+accept: windmill,wind turbine
+origin: ai
+reviewed: ai 2026-12-08
+status: published
+created: 2026-12-08

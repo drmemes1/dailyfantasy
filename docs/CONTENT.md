@@ -19,6 +19,8 @@ Everything Juniper can say or show is one kind of thing: a **content item**. Tri
 | `status` | `draft`, `review`, `published`, `retired`. Only `published` reaches the game. |
 | `credit`, `source` | Who wrote it, and where the fact can be checked |
 | `lang`, `version`, `created`, `updated` | Language, revision and dates |
+| `origin` | Who wrote it: `team` (default), `ai` (written by AI) or `community` (sent in by someone outside the team) |
+| `reviewed` | Who has checked it and when, like `ai 2026-12-08, human 2026-12-09` |
 | `voice` | The recordings it uses, for example `{ "ask": "t-4abfd108_q", "answer": "t-4abfd108_a" }` |
 | `data` | Anything special to the type (an icon, map matching rules, a game's turn rules) |
 
@@ -41,6 +43,35 @@ The authoring files stay easy to edit. `tools/build_content.py` compiles them in
 | `places.json` | `place_fact` |
 
 The build fails, saying which file and entry, if anything is wrong: a missing id or answer, an unknown age band, topic, theme or place, an answer too long to show, a duplicate id or recording, or a link, email address, phone number or handle anywhere in the text (content never carries contact details).
+
+## Writing and reviewing content
+
+There is no API key and no AI inside the game. New content is written in a Claude Code session and checked before it ships:
+
+1. **Written:** new questions are added to the content files with `origin: ai` and `status: review`, so they stay out of the game.
+2. **AI review:** a separate reviewer agent, which did not write them, checks every item for accuracy, one clear answer, age fit, anything upsetting or unsafe for children (and anything that rewards speed), how it sounds read aloud, place fit and duplicates. It reports PASS, FIX or REJECT for each.
+3. **Fixed and published:** fixes are applied, rejects are removed, and passed items get `reviewed: ai <date>` and `status: published`.
+4. **A person, for outside content:** anything with `origin: community` also needs a person's approval in the studio (`reviewed: ai <date>, human <date>`).
+
+The build enforces this: an AI-written item cannot be published without the AI review, and a community item cannot be published without both.
+
+The first batch (2026-12-08) added 86 questions: grown-up questions, farm, coast and mountain questions, more questions for each kind of place, and questions for each expedition. The reviewer passed 60, fixed 26 and rejected 2 (a place name that is politically disputed, and a third beaver question).
+
+## The content studio
+
+```
+python3 tools/studio.py
+```
+
+Then open http://localhost:8700. It runs on your computer only and is never part of the public game. It shows:
+
+- the review queue, with what each item is waiting for (the AI review or a person), and Approve and Reject buttons;
+- all content, with filters and a button to hear Juniper's recording (after `bash build.sh`);
+- coverage tables showing where content is thin (by kind of place, expedition, age and topic);
+- a form to add or edit trivia questions;
+- the feature flags.
+
+Every change goes through the same check as the build; a change that fails is not saved. Changes are written to the content files: commit them to publish.
 
 ## How the game gets it
 

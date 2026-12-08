@@ -71,7 +71,7 @@ def item(**kw):
     """A content item with every common field present."""
     base = {'id': None, 'type': None, 'ages': ['all'], 'topic': None, 'theme': None, 'place': None, 'text': '', 'answer': None,
             'accept': [], 'fact': None, 'rarity': None, 'status': 'published', 'credit': None, 'source': None, 'lang': 'en',
-            'version': 1, 'created': BASELINE, 'updated': BASELINE, 'voice': {}, 'data': {}}
+            'version': 1, 'created': BASELINE, 'updated': BASELINE, 'origin': 'team', 'reviewed': [], 'voice': {}, 'data': {}}
     base.update({k: v for k, v in kw.items() if v is not None})
     if base['updated'] == BASELINE and base['created'] != BASELINE:
         base['updated'] = base['created']
@@ -84,7 +84,8 @@ def common(b):
     place = {'kind': b['place'].lower()} if b.get('place') else None
     out = dict(topic=b.get('topic') or None, theme=b.get('theme') or None, place=place, accept=acc, rarity=b.get('rarity') or None,
                status=b.get('status') or 'published', credit=b.get('credit') or None, source=b.get('source') or None,
-               lang=b.get('lang') or 'en', created=b.get('created') or BASELINE, updated=b.get('updated') or BASELINE)
+               lang=b.get('lang') or 'en', created=b.get('created') or BASELINE, updated=b.get('updated') or BASELINE,
+               origin=b.get('origin') or 'team', reviewed=[r.strip() for r in b.get('reviewed', '').split(',') if r.strip()])
     if b.get('version'):
         out['version'] = int(b['version']) if b['version'].isdigit() else b['version']
     return out
@@ -155,6 +156,7 @@ def read_callsigns(path, where):
         yield f'{where} line {n}', item(id=cid, type='callsign', text=name, voice={'say': cid}), {cid: name + '!'}
 
 
+ORIGINS = ('team', 'ai', 'community')
 GAME_KINDS = ('ask_each', 'share_moment', 'story_chain', 'would_you_rather', 'memory_chain')
 
 
@@ -281,13 +283,26 @@ def check(it, where, problems):
                     say(f'prompt {p["id"]} contains contact details')
             if d.get('kind') == 'story_chain' and not p.get('ending', '').strip():
                 say(f'story prompt {p["id"]} needs an ending')
+    # Who wrote it, and who has checked it. AI-written items need the AI reviewer's pass before they are published.
+    # Items from outside the team (community) also need a person's review: nothing written by the public reaches a child without it.
+    if it['origin'] not in ORIGINS:
+        say(f'origin "{it["origin"]}" is not one of {", ".join(ORIGINS)}')
+    for r in it['reviewed']:
+        if not re.fullmatch(r'(ai|human) \d{4}-\d{2}-\d{2}', r):
+            say(f'reviewed "{r}" should look like "ai 2026-12-08" or "human 2026-12-08"')
+    if it['status'] == 'published':
+        kinds = {r.split()[0] for r in it['reviewed']}
+        if it['origin'] in ('ai', 'community') and 'ai' not in kinds:
+            say('is published without the AI review (add "reviewed: ai <date>" once the reviewer has passed it, or set status: review)')
+        if it['origin'] == 'community' and 'human' not in kinds:
+            say('comes from outside the team and is published without a person\'s review (needs "reviewed: ai <date>, human <date>")')
     for d in ('created', 'updated'):
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(it[d])):
             say(f'{d} must be a date like 2026-12-07')
 
 
-def compile_all(sources=SOURCES):
-    """Returns (items, narration, problems)."""
+def compile_all(sources=SOURCES, everything=False):
+    """Returns (items, narration, problems). With everything=True, items also holds drafts and items in review (for the studio)."""
     items, narration, problems, seen_ids, seen_voice = [], {}, [], {}, {}
     for rel, reader in sources:
         path = P(rel)
@@ -307,8 +322,10 @@ def compile_all(sources=SOURCES):
                         problems.append(f'{where}: recording "{clip}" is also used at {seen_voice[clip]}')
                     seen_voice.setdefault(clip, where)
                 if it['status'] == 'published':
-                    items.append(it)
+                    items.append(dict(it, file=rel) if everything else it)
                     narration.update(voices)
+                elif everything:
+                    items.append(dict(it, file=rel))
         except Bad as e:
             problems.append(str(e))
     return items, narration, problems

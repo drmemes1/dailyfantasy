@@ -167,3 +167,30 @@ class Family(unittest.TestCase):
         self.assertEqual(bc.name_key('Zoë'), 'zoe')
         _, problems = bc.read_names(tmp('Mia\nmia\nR2D2\nhttp://x\n', '.txt'))
         self.assertEqual(len(problems), 3)
+
+
+class Review(unittest.TestCase):
+    BASE = GOOD.replace('id: t-good1', 'id: t-rev1')
+
+    def problems(self, extra):
+        return trivia(self.BASE + extra)[2]
+
+    def test_team_questions_need_no_review_line(self):
+        self.assertEqual(self.problems(''), [])
+
+    def test_ai_question_cannot_publish_without_ai_review(self):
+        self.assertTrue(any('AI review' in p for p in self.problems('origin: ai\n')))
+        self.assertEqual(self.problems('origin: ai\nreviewed: ai 2026-12-08\n'), [])
+
+    def test_ai_question_in_review_stays_out_of_the_game(self):
+        items, _, problems = trivia(self.BASE + 'origin: ai\nstatus: review\n')
+        self.assertEqual(problems, [])
+        self.assertEqual(items, [])
+
+    def test_community_question_needs_a_person_as_well(self):
+        self.assertTrue(any("person" in p for p in self.problems('origin: community\nreviewed: ai 2026-12-08\n')))
+        self.assertEqual(self.problems('origin: community\nreviewed: ai 2026-12-08, human 2026-12-09\n'), [])
+
+    def test_unknown_origin_or_badly_written_review_fails(self):
+        self.assertTrue(any('origin' in p for p in self.problems('origin: robot\n')))
+        self.assertTrue(any('reviewed' in p for p in self.problems('origin: ai\nreviewed: yes\n')))

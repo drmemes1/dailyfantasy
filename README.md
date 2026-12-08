@@ -10,7 +10,7 @@ The real drive is the game board. A storybook map follows the car: roads become 
 - Microphone audio never leaves the device. The game only measures loudness to tell when someone has answered.
 
 ## Add questions
-Edit `content/trivia.txt`. All content lives in `content/` and is checked by the build; see [docs/CONTENT.md](docs/CONTENT.md). Each question has an `id` line (any new short name, like `t-mynew1`) and then `ages`, `ask`, `answer`, `say`, with a blank line between questions. Add new ones at the end.
+Edit `content/trivia.txt`. All content lives in `content/` and is checked by the build. Run `python3 tools/studio.py` for the content studio (on your computer only); see [docs/CONTENT.md](docs/CONTENT.md). Each question has an `id` line (any new short name, like `t-mynew1`) and then `ages`, `ask`, `answer`, `say`, with a blank line between questions. Add new ones at the end.
 
 Add an optional `place:` line (bridge, river, lake, park, forest or town) to make a question come up when the treasure sits at that kind of place.
 
