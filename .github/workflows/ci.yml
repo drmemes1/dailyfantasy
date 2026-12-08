@@ -1,0 +1,47 @@
+# Runs on every push and pull request: the content and logic tests, then a full build and the browser tests
+# and simulated drives against it. Nothing here deploys; Vercel deploys main on its own.
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Content and logic tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: ./test.sh
+
+  browser:
+    name: Build, browser tests and simulated drives
+    needs: unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      # Juniper's voice and the recordings already made, so a build only records lines that changed.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            _voice
+            _audio_cache
+          key: voice-${{ hashFiles('content/**', 'world.json', 'places.json') }}
+          restore-keys: voice-
+      - run: bash build.sh
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tests/browser/run.js

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groo diagnostics</title>
+<style>
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(vendor/fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(vendor/fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{--ink:#1F2440;--mute:#5A6078;--accent:#6C5CE7;--pale:#EEEAFD;--card:#fff;--bg:#F6F5FB;--ok:#1E8E5A;--warn:#B26A00;--fail:#C0392B}
+@media (prefers-color-scheme:dark){:root{--ink:#E8ECF5;--mute:#A9B3C7;--accent:#9D8CFF;--pale:#2A2B4A;--card:#1C2036;--bg:#12152A;--ok:#5BD69A;--warn:#F2B35B;--fail:#FF8A7A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 18px/1.4 Nunito,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:30px;margin:0 0 4px}p.lead{color:var(--mute);margin:0 0 20px}
+.note{background:var(--pale);border-radius:16px;padding:14px 18px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+td{padding:12px 16px;border-top:1px solid var(--pale);vertical-align:top}tr:first-child td{border-top:0}
+td.n{width:34%;font-weight:800}td.s{width:90px;font-weight:800}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.fail{color:var(--fail)}.info{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+button{height:56px;padding:0 24px;border-radius:28px;border:2px solid var(--accent);background:var(--card);color:var(--ink);font:800 18px Nunito,system-ui,sans-serif}
+button.main{background:var(--accent);color:#fff}
+#map{height:260px;border-radius:16px;overflow:hidden;margin-top:16px;display:none;background:var(--pale)}
+pre{white-space:pre-wrap;background:var(--card);border-radius:16px;padding:16px;font-size:14px;display:none}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Groo diagnostics</h1>
+<p class="lead">What this browser can do, and what Groo will fall back to. Nothing on this page is sent anywhere.</p>
+<div class="note">Use this page while parked. The buttons below ask for location and the microphone, play a sound and draw the map for 20 seconds. <a href="./">Back to Groo</a></div>
+<table id="results"></table>
+<div class="btns">
+  <button class="main" id="bAudio">Play a sound</button>
+  <button id="bGps">Test location</button>
+  <button id="bMic">Test microphone</button>
+  <button id="bMap">Test the map (20 s)</button>
+  <button id="bCopy">Copy the report</button>
+</div>
+<div id="map"></div>
+<pre id="report"></pre>
+</main>
+<script>
+// Every check reports one row: a name, a state (ok, warn, fail or info) and what was found.
+// window.GrooDiagnostics holds the results, for the browser tests and for copying into docs/TESLA_COMPATIBILITY.md.
+const D = window.GrooDiagnostics = { results: [], done: false };
+const $ = s => document.querySelector(s);
+function row(name, state, detail) {
+  const r = D.results.find(x => x.name === name);
+  if (r) Object.assign(r, { state, detail }); else D.results.push({ name, state, detail });
+  $('#results').innerHTML = D.results.map(x => `<tr><td class="n">${x.name}</td><td class="s ${x.state}">${{ ok: 'Works', warn: 'Partly', fail: 'No', info: '' }[x.state]}</td><td>${x.detail}</td></tr>`).join('');
+}
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+function browser() {
+  const ua = navigator.userAgent;
+  const tesla = /Tesla/i.test(ua) || /QtCarBrowser/i.test(ua);
+  const chrome = (ua.match(/Chrom(?:e|ium)\/([\d.]+)/) || [])[1];
+  row('Browser', 'info', esc((tesla ? 'Looks like a Tesla. ' : '') + (chrome ? 'Chromium ' + chrome + '. ' : '') + ua));
+  row('Screen', 'info', `${innerWidth} × ${innerHeight} at ${devicePixelRatio || 1}× · ${matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse'}`);
+}
+
+function webgl() {
+  for (const [name, kind] of [['WebGL 1', 'webgl'], ['WebGL 2', 'webgl2']]) {
+    try {
+      const gl = document.createElement('canvas').getContext(kind);
+      if (!gl) { row(name, name === 'WebGL 2' ? 'warn' : 'fail', 'Not available'); continue; }
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      row(name, 'ok', esc(`${gpu} · largest texture ${gl.getParameter(gl.MAX_TEXTURE_SIZE)}`));
+    } catch (e) { row(name, 'fail', esc(e.message)); }
+  }
+  const any = D.results.some(r => /^WebGL/.test(r.name) && r.state === 'ok');
+  row('Map fallback', 'info', any ? 'The full map can be tried; it switches to the simpler style if it is slow.' : 'No WebGL: Groo plays by voice without the map.');
+}
+
+async function storage() {
+  try {
+    await new Promise((ok, no) => {
+      const q = indexedDB.open('groo-diagnostics', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('t');
+      q.onerror = () => no(q.error);
+      q.onsuccess = () => {
+        const db = q.result, tx = db.transaction('t', 'readwrite');
+        tx.objectStore('t').put(Date.now(), 'k');
+        tx.oncomplete = () => { db.close(); indexedDB.deleteDatabase('groo-diagnostics'); ok(); };
+        tx.onerror = () => no(tx.error);
+      };
+    });
+    row('IndexedDB', 'ok', 'Can save progress on this device');
+  } catch (e) { row('IndexedDB', 'fail', 'Progress only lasts until the page closes · ' + esc(e && e.message)); }
+  try {
+    const c = await caches.open('groo-diagnostics'); await c.put('/x', new Response('x')); await caches.delete('groo-diagnostics');
+    row('Cache Storage', 'ok', 'Content and recordings can be kept for offline play');
+  } catch (e) { row('Cache Storage', 'warn', 'Offline play is limited · ' + esc(e && e.message)); }
+  try {
+    const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+    row('Storage space', 'info', est ? `${Math.round(est.usage / 1e6)} MB used of about ${Math.round(est.quota / 1e6)} MB` : 'Not reported');
+  } catch (e) { row('Storage space', 'info', 'Not reported'); }
+  try { localStorage.setItem('groo-diag', '1'); localStorage.removeItem('groo-diag'); row('localStorage', 'ok', 'Works'); }
+  catch (e) { row('localStorage', 'fail', esc(e.message)); }
+}
+
+function device() {
+  const mem = navigator.deviceMemory ? navigator.deviceMemory + ' GB (reported by the browser)' : 'Not reported';
+  const heap = performance.memory ? ` · page uses ${Math.round(performance.memory.usedJSHeapSize / 1e6)} MB of ${Math.round(performance.memory.jsHeapSizeLimit / 1e6)} MB` : '';
+  row('Memory', 'info', mem + heap);
+  row('Processor', 'info', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' cores' : 'Not reported');
+  const online = () => row('Online', navigator.onLine ? 'ok' : 'warn', navigator.onLine ? 'Connected' : 'Offline: Groo uses what it saved earlier');
+  online(); addEventListener('online', online); addEventListener('offline', online);
+  row('Location permission', 'info', 'Press "Test location"');
+  row('Microphone', 'info', 'Press "Test microphone"');
+}
+
+// Audio: can a sound play, and does it need a tap first?
+let ctx = null;
+function audioState() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return row('Audio', 'fail', 'No Web Audio: Juniper cannot speak');
+  ctx = ctx || new AC();
+  row('Audio', ctx.state === 'running' ? 'ok' : 'warn', ctx.state === 'running' ? 'Ready' : 'Needs a tap first (normal): press "Play a sound"');
+}
+$('#bAudio').onclick = async () => {
+  audioState();
+  try {
+    await ctx.resume();
+    const fmt = await (await fetch('audio/format.json')).json();
+    const res = await fetch(`audio/intro.${fmt.ext}`);
+    if (res.ok) {
+      const buf = await ctx.decodeAudioData(await res.arrayBuffer());
+      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start();
+      row('Audio', 'ok', `Playing one of Juniper's recordings (${fmt.ext}). Did you hear it through the speakers?`);
+    } else {
+      const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = 0.15; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.4);
+      row('Audio', 'ok', 'Playing a beep. Did you hear it?');
+    }
+  } catch (e) { row('Audio', 'fail', esc(e.message)); }
+};
+
+// Location: a few fixes, with accuracy, speed and heading. Nothing is saved.
+$('#bGps').onclick = () => {
+  if (!navigator.geolocation) return row('Location permission', 'fail', 'No location: Groo counts distance by time instead');
+  row('Location permission', 'info', 'Waiting for the first fix…');
+  let n = 0; const t0 = performance.now();
+  const id = navigator.geolocation.watchPosition(p => {
+    n++;
+    const c = p.coords;
+    row('Location permission', 'ok', `Fix ${n} after ${Math.round((performance.now() - t0) / 1000)} s · accuracy ${Math.round(c.accuracy)} m · speed ${c.speed == null ? 'not given (Groo works it out)' : Math.round(c.speed * 2.237) + ' mph'} · heading ${c.heading == null || isNaN(c.heading) ? 'not given (Groo works it out)' : Math.round(c.heading) + '°'}`);
+    if (n >= 5) navigator.geolocation.clearWatch(id);
+  }, e => { row('Location permission', 'fail', esc(e.message) + ' · Groo counts distance by time instead'); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+};
+
+// Microphone: only the loudness, exactly as the game uses it. No sound is recorded or sent.
+$('#bMic').onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioState(); await ctx.resume();
+    const src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
+    const data = new Uint8Array(an.fftSize); let peak = 0; const t0 = performance.now();
+    const tickMic = () => {
+      an.getByteTimeDomainData(data);
+      let sum = 0; for (const v of data) sum += (v - 128) * (v - 128);
+      peak = Math.max(peak, Math.sqrt(sum / data.length));
+      row('Microphone', 'ok', `Say something… loudest so far ${Math.round(peak)} (talking is usually above 10). Only the loudness is measured; nothing is recorded.`);
+      if (performance.now() - t0 < 6000) requestAnimationFrame(tickMic); else stream.getTracks().forEach(t => t.stop());
+    };
+    tickMic();
+  } catch (e) { row('Microphone', 'warn', 'Not allowed or not available (' + esc(e.message) + '). Juniper reveals the answers instead.'); }
+};
+
+// The map: load the same map code the game uses and draw it for 20 seconds, turning slowly, then report the frame rate.
+$('#bMap').onclick = async () => {
+  $('#map').style.display = 'block';
+  row('Map', 'info', 'Starting…');
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  try {
+    if (!window.WorldMap) await Promise.all([load('tiles.js'), load('map.js')]);
+    const W = await (await fetch('world.json')).json();
+    Tiles.init(W);
+    const t0 = performance.now();
+    const tier = await WorldMap.init($('#map'), W);
+    if (!tier) return row('Map', 'fail', 'Could not start: ' + esc(WorldMap.why()) + '. Groo plays by voice.');
+    const lat = 37.8077, lon = -122.4750; let h = 0, firstFrame = null;
+    const iv = setInterval(() => { h = (h + 6) % 360; WorldMap.follow(lat, lon, h, 25); if (!firstFrame && $('#map canvas')) firstFrame = Math.round(performance.now() - t0); }, 1000);
+    setTimeout(() => {
+      clearInterval(iv);
+      const f = WorldMap.fps();
+      row('Map', f == null ? 'warn' : f >= 30 ? 'ok' : f >= 20 ? 'warn' : 'fail',
+        `${f == null ? 'No frame rate measured' : Math.round(f) + ' frames a second'} · ${WorldMap.simple() ? 'simple' : 'full'} style · started in ${firstFrame == null ? '?' : (firstFrame / 1000).toFixed(1)} s · MapLibre ${window.maplibregl ? maplibregl.getVersion() : '?'}`);
+    }, 20000);
+  } catch (e) { row('Map', 'fail', esc(e.message)); }
+};
+
+// Leaving and coming back: do timers keep running while the browser is hidden or minimised?
+let hiddenAt = null, ticks = 0;
+setInterval(() => ticks++, 1000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = { t: performance.now(), ticks }; return; }
+  if (!hiddenAt) return;
+  const secs = (performance.now() - hiddenAt.t) / 1000, ran = ticks - hiddenAt.ticks;
+  row('When hidden', ran >= secs * 0.8 ? 'ok' : 'warn', `Hidden for ${Math.round(secs)} s; timers ran ${ran} times (${Math.round(Math.min(1, ran / Math.max(1, secs)) * 100)}%). Groo resumes when you come back.`);
+});
+
+$('#bCopy').onclick = async () => {
+  const text = `Groo diagnostics, ${new Date().toISOString().slice(0, 16).replace('T', ' ')}\n` + D.results.map(r => `${r.name}: ${r.state} · ${r.detail.replace(/<[^>]+>/g, '')}`).join('\n');
+  $('#report').textContent = text; $('#report').style.display = 'block';
+  try { await navigator.clipboard.writeText(text); $('#bCopy').textContent = 'Copied'; } catch (e) { $('#bCopy').textContent = 'Select the text below to copy'; }
+};
+
+(async () => {
+  browser(); webgl(); device(); audioState();
+  row('When hidden', 'info', 'Switch away from the browser and come back to test');
+  await storage();
+  D.done = true;
+})();
+</script>
+</body>
+</html>

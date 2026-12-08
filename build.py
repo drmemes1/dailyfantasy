@@ -3,7 +3,7 @@ subprocess.check_call([sys.executable, "tools/build_content.py"])   # validates 
 D = json.load(open("narration.json"))
 shutil.rmtree("public/audio", ignore_errors=True)   # no stale recordings from earlier builds
 os.makedirs("public/audio", exist_ok=True)
-for f in ("index.html", "test.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json", "family.js", "together.js"):
+for f in ("index.html", "test.html", "diagnostics.html", "tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "flags.json", "family.js", "together.js"):
     shutil.copy(f, "public/" + f)
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car

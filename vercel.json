@@ -2,5 +2,11 @@
   "buildCommand": "bash build.sh",
   "installCommand": "echo skip",
   "outputDirectory": "public",
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/diagnostics",
+      "destination": "/diagnostics.html"
+    }
+  ]
 }

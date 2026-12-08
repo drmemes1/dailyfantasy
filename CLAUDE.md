@@ -43,7 +43,11 @@ bash build.sh
 ```
 
 ```bash
+node tests/browser/run.js
+```
+
+```bash
 python3 tools/studio.py
 ```
 
-`./test.sh` runs the content tests (Python) and the logic tests (Node). `build.sh` runs the tests, builds the content and recordings, and writes `public/`. Serve with `cd public && python3 -m http.server 8123` and try a simulated drive with `?sim=sample`. The studio runs on this computer only, at http://localhost:8700.
+`./test.sh` runs the content tests (Python) and the logic tests (Node). `node tests/browser/run.js` runs the browser tests and simulated drives against `public/` (build first; add a word to run only matching tests). GitHub Actions runs both on every push. `build.sh` needs `python3.12` for the voice step, and runs the tests, builds the content and recordings, and writes `public/`. Serve it with `cd public && python3 -m http.server 8123` and try a simulated drive with `?sim=sample`. The studio runs on this computer only, at http://localhost:8700.
