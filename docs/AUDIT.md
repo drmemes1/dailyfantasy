@@ -47,7 +47,7 @@ Every script is a self-contained object on the page (`Tiles`, `WorldMap`, `Cars`
 3. **Saved data has no structure.** Progress lives in about 15 `localStorage` keys (`tr_*`, `groo_*`) with no schema version and no migrations.
 4. **Encounter logic is scattered and not repeatable.** It uses `Math.random()` directly, so a drive can't be replayed exactly. Each kind of encounter has its own trigger and cooldown.
 5. **Browser tests live outside the repository.** The Playwright drive scripts used so far are scratch files, not in `tests/`. There is no CI.
-6. **The schema is defined twice.** The content rules are in Python (`build_content.py`, `schema.json`), while the game reads the bundle with no validation of its own.
+6. **The schema is defined twice.** The content rules are in Python (`build_content.py`, `schema.json`), while the game reads the bundle with no validation of its own. *(Fixed after F4: one Zod schema in `src/content/schema.ts`, used by the build, the studio and the game.)*
 7. **Slow builds.** Every Vercel build installs Piper and records about 1,160 clips (645 lines plus 515 names). The recording cache helps locally but does not survive between Vercel builds.
 8. **The Tesla is untested for this build.** There is no diagnostics page. GPS, timers and microphone behaviour in the background, and the map frame rate, are unknown in the car.
 9. **Outside services the game depends on:** OpenFreeMap tiles (no fallback provider), the MapLibre version in `vendor/`, and the Piper voice download at build time.

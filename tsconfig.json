@@ -10,8 +10,9 @@
     "noEmit": true,
     "isolatedModules": true,
     "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
     "types": ["vitest/globals", "node"]
   },
-  "include": ["src", "*.js", "tests/unit"],
+  "include": ["src", "*.js", "tests/unit", "tools/*.mts"],
   "exclude": ["node_modules", "public", ".stage", "vendor"]
 }

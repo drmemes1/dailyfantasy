@@ -21,6 +21,7 @@ export type { Saved, SavedName } from './saved';
 export { createCollection, cardsFrom, isNight, UNCOMMON_AFTER } from './collections';
 export type { Card, Collection, Where, Find, Category } from './collections';
 export { createWallet, earnGems, GEMS } from './economy';
+export { checkBundle } from '../content/schema';
 export type { Wallet, Tx, Reason } from './economy';
 
 /** The one store for everything kept on this device (GrooEngine.saved). Other scripts use it as soon as engine.js has loaded. */
