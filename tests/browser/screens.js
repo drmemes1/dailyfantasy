@@ -146,9 +146,10 @@ module.exports = [
     await p.selectOption('select[aria-label=Speed]', '60');
     await p.click('text=Load the game');
     const game = await (await p.waitForSelector('iframe.sim-frame')).contentFrame();
-    await game.waitForSelector('#startTrip', { state: 'attached' });
+    await game.waitForSelector('button[data-m="m"]');
     c.ok(new URL(game.url()).searchParams.get('sim') === 'long' && new URL(game.url()).searchParams.get('speed') === '60', 'the frame runs the real game on the chosen route and speed');
     await game.click('button[data-m="m"]');
+    await game.waitForSelector('#startTrip', { timeout: 20000 });   // the garage is drawn (React) once it opens
     await game.click('#startTrip');   // a real tap inside the game, as a family would
     await p.waitForFunction(() => /Adventure started/.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 30000 });
     c.ok(true, 'the timeline shows the engine\'s events');
