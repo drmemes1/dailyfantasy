@@ -1,6 +1,8 @@
 // Every event in the game is one of these typed objects. Engines talk to each other only through the bus.
 // See docs/ARCHITECTURE.md section 3. Adding an event type means adding it here and to that file.
 
+import type { Fix } from './world/motion';
+
 export type Mode = 'car' | 'passenger' | 'explore';
 export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice';
 export type Outcome = 'answered' | 'quiet' | 'skipped' | 'done';
@@ -9,6 +11,8 @@ export type Panel = 'ask' | 'poi';
 export type GameEvent =
   | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; seed: number; at: number }
   | { type: 'ADVENTURE_READY'; sessionId: string; at: number }
+  | { type: 'LOCATION_UPDATED'; usable: boolean; fix: Fix | null; moved: number; hardStop: boolean; at: number }   // moved: miles since the last counted fix
+  | { type: 'MOTION_CHANGED'; state: 'parked' | 'moving' | 'unknown'; at: number }
   | { type: 'ENCOUNTER_STARTED'; encounterId: string; kind: EncounterKind; at: number }
   | { type: 'CHALLENGE_COMPLETED'; encounterId: string; kind: EncounterKind; outcome: Outcome; at: number }
   | { type: 'PANEL_CHANGED'; panel: Panel | null; at: number }

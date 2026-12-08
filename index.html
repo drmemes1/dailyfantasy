@@ -394,12 +394,12 @@ const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,M
 // The engines (src/engine, built into engine.js): game time, seeded randomness (?seed= replays a drive), and the session,
 // which decides what may talk: one thing at a time, and nothing new while a parked-only panel is open.
 const E=GrooEngine.start(P),S=E.session,R={lines:E.rng.fork('lines'),questions:E.rng.fork('questions')};
-const NOSPEED=P.get('nospeed')==='1';   // &nospeed=1: the location gives no speed or heading, like some car browsers
+const Around=GrooEngine.fromTiles(Tiles);   // what kind of place the car is at (Surroundings, today read from the map tiles by tiles.js)
 const T=E.clock.now;
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,last=null,lastFixT=0,micAn,micBuf,lastT=0,lastTick=0,flip=0;
+let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,mode='m',dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,micAn,micBuf,lastT=0,lastTick=0,flip=0;
 let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
-let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false,lastSp=null,lastSpT=0;
-let mapOn=true,pos=null,heading=null,headFrom=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='',stillSince=null,ride=null;
+let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
+let mapOn=true,pos=null,heading=null,spot=null,spotBusy=false,spotTry=0,spotMin=1e9,lastPlace=null,shown='',ride=null;
 try{found=JSON.parse(localStorage.getItem('tr_found')||'[]');asked=JSON.parse(localStorage.getItem('tr_asked')||'[]');const sc=JSON.parse(localStorage.getItem('tr_score')||'{}');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;mapOn=localStorage.getItem('tr_map')!=='off';
   disc=JSON.parse(localStorage.getItem('tr_disc')||'{}');nickOn=localStorage.getItem('tr_nick')!=='off';
   journalOn=localStorage.getItem('tr_journal_on')==='on';journal=journalOn?JSON.parse(localStorage.getItem('tr_journal')||'[]'):[]}catch(e){}
@@ -439,7 +439,7 @@ async function loadContent(){
   D.far=Content.config('far')||[];
   D.near=Object.fromEntries(Content.query('line').filter(i=>i.id.startsWith('near_')).map(i=>[i.id.slice(5),i.text]));
 }
-const PLAIN={bridge:'A bridge',river:'A river',lake:'A lake',forest:'The woods',park:'A park',farm:'Farm land',town:'A town'};
+const PLAIN={bridge:'A bridge',river:'A river',lake:'A lake',coast:'The coast',forest:'The woods',park:'A park',farm:'Farm land',town:'A town'};
 function draw(){
   const {rem,span}=remaining();
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
@@ -500,7 +500,7 @@ const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCas
 async function treasure(){
   const enc=S.startEncounter('treasure');if(!enc)return;draw();setParked();
   let place=null,d=null;
-  if(mapOn&&pos&&T()-lastFixT<15000){try{d=await Promise.race([Tiles.describe(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
+  if(mapOn&&pos&&T()-lastFixT<15000){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
   const who=Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
   const q=pick(place,who&&who.tier);
   // the real name of where the treasure is, or a plain description; the storybook nickname is an optional small line
@@ -536,8 +536,8 @@ async function treasure(){
 }
 
 // ---------- Ask Groo: fixed answers, tapped only while the car is parked ----------
-// Parked means the last location fix was recent, slower than 1 mph, and the car has been still for 3 seconds.
-const parked=()=>!!pos&&T()-lastFixT<30000&&pos.mph!=null&&pos.mph<STILL&&stillSince!=null&&T()-stillSince>=3000;
+// Parked means the last location fix was recent, slower than 1.2 mph, and the car has been still for 3 seconds (the world engine decides).
+const parked=()=>E.world.parked();
 function setParked(){
   const ok=parked()&&!S.round();
   $('#game').classList.toggle('parked',ok);
@@ -566,7 +566,7 @@ async function answerAsk(a,btn){
     else if(m>far[far.length-1]+2.5){id='far_more';text='We have driven more than one hundred miles! What a big adventure.'}
     else{const n=far.reduce((b,x)=>Math.abs(x-m)<Math.abs(b-m)?x:b,far[0]);id='far_'+n;text='We have driven about '+n+' mile'+(n>1?'s':'')+' so far. What great explorers!'}
   }else if(a.icon==='look'){   // what kind of place is close by, from the map already on this device
-    let d=null;try{if(pos)d=await Tiles.describe(pos.la,pos.lo)}catch(e){}
+    let d=null;try{if(pos)d=await Around.here(pos.la,pos.lo)}catch(e){}
     const k=d&&d.kind,n=D.near||{};id=k&&n[k]?'near_'+k:'near_none';text=n[k||'none']||'';
     const nm=d&&(d.name||(k==='town'?null:d.town&&'Near '+d.town));
     if(nm){$('#askans').innerHTML='<b></b><span></span>';$('#askans b').textContent=nm;$('#askans span').textContent=text;say('Juniper is answering');await clip(id);if(S.panel()==='ask')say('Ask me anything');return}
@@ -576,39 +576,17 @@ async function answerAsk(a,btn){
 }
 $('#askbtn').onclick=openAsk;$('#askclose').onclick=closeAsk;
 
-function fix(p){
-  const c=p.coords,t=T();
-  if(c.accuracy<=60){
-    const here={la:c.latitude,lo:c.longitude,t};
-    // heading: from the GPS when moving, otherwise from the last 15 metres travelled
-    if(c.heading!=null&&!isNaN(c.heading)&&(c.speed||0)>1.5)heading=c.heading;
-    else if(headFrom&&miles(headFrom,here)>.0095){const r=Math.PI/180,y=Math.sin((here.lo-headFrom.lo)*r)*Math.cos(here.la*r),x=Math.cos(headFrom.la*r)*Math.sin(here.la*r)-Math.sin(headFrom.la*r)*Math.cos(here.la*r)*Math.cos((here.lo-headFrom.lo)*r);heading=(Math.atan2(y,x)/r+360)%360}
-    if(!headFrom||miles(headFrom,here)>.0095)headFrom=here;
-    pos=here;pos.mph=speedNow(here,c.speed);
-    if(pos.mph!=null&&pos.mph<STILL){if(stillSince==null)stillSince=t}else stillSince=null;
-    if(mapOn){WorldMap.follow(here.la,here.lo,heading,pos.mph||0);turnCar()}
-    seekSpot();setParked();
-  }
-  if(last&&c.accuracy<=60){
-    const d=miles(last,{la:c.latitude,lo:c.longitude}),dt=(t-last.t)/3600000;
-    if(d>.002&&dt>0&&d/dt<130){
-      dist+=d;legGps+=d;last={la:c.latitude,lo:c.longitude,t};
-      const sp=c.speed!=null&&!isNaN(c.speed)?c.speed*2.23694:d/dt,ds=(t-lastSpT)/1000;
-      if(lastSp!=null&&ds>=.8&&ds<=3&&c.accuracy<=30&&Math.max(sp,lastSp)>8&&Math.abs(sp-lastSp)/ds>8)harsh=true;
-      lastSp=sp;lastSpT=t;
-    }else if(d/dt>=130){last={la:c.latitude,lo:c.longitude,t};lastSp=null}
-  }else if(c.accuracy<=60)last={la:c.latitude,lo:c.longitude,t};
-  lastFixT=t;
-}
-// Speed in mph. Uses the speed the location gives; if it gives none, works it out from where the car was 3 to 10 seconds ago.
-// Unknown (null) until there is enough to tell, and unknown never counts as parked.
-const STILL=1.2;let track=[];
-function speedNow(here,sp){
-  track.push(here);while(track.length&&here.t-track[0].t>10000)track.shift();
-  if(sp!=null&&!isNaN(sp)&&sp>=0)return sp*2.23694;
-  const old=track.find(p=>here.t-p.t>=3000);
-  return old?miles(old,here)/((here.t-old.t)/3600000):null;
-}
+// The world engine (src/engine/world) works out position, speed, heading, parking, distance and hard stops from each location fix.
+// The page keeps a copy of what its screens and features use.
+E.bus.on('LOCATION_UPDATED',e=>{
+  lastFixT=e.at;
+  if(!e.usable)return;
+  const f=e.fix;pos={la:f.lat,lo:f.lon,t:f.at,mph:f.mph};heading=f.heading;
+  if(e.moved){dist+=e.moved;legGps+=e.moved}
+  if(e.hardStop)harsh=true;
+  if(mapOn){WorldMap.follow(pos.la,pos.lo,heading,pos.mph||0);turnCar()}
+  seekSpot();setParked();
+});
 // The car on the map: the chosen car in its paint, seen from above. The pictures face right, so a quarter turn points them up the screen.
 async function paintMapCar(){
   const c=await Cars.paint(ride.shape,'top',ride.paint),el=$('#car');
@@ -734,7 +712,7 @@ $('#zin').onclick=()=>WorldMap.zoomBy(1);$('#zout').onclick=()=>WorldMap.zoomBy(
 // What kind of place the car is at, with its name and the nearest town, refreshed every 10 seconds.
 async function seekHere(){
   if(!mapOn||!pos||Date.now()-hereTry<10000||T()-lastFixT>15000)return;
-  hereTry=Date.now();try{here=await Tiles.describe(pos.la,pos.lo);draw()}catch(e){}
+  hereTry=Date.now();try{here=await Around.here(pos.la,pos.lo);draw()}catch(e){}
 }
 // Hook for the voice feature (later): "what is that?" answers with the nearest icon, preferring ones ahead of the car.
 window.Groo={
@@ -752,27 +730,8 @@ window.Groo={
 // Treasures are not pinned to a place on the map: a pin ahead looked like directions when the family was going another way.
 // They come by distance on whatever road the family takes, and the question matches the kind of place the car is at when it arrives.
 function seekSpot(){}
-async function simulate(){
-  // Route file: {"points":[[lat,lon,mph],...]}. mph is optional and applies from that point on (default 30). mph 0 parks the car there.
-  let pts;try{pts=(await (await fetch('routes/'+encodeURIComponent(SIM)+'.json')).json()).points}catch(e){return}
-  if(!pts||pts.length<2)return;
-  const R=3958.8,r=Math.PI/180,seg=[];let mph=30;
-  for(let i=0;i<pts.length-1;i++){
-    const [a,b]=[pts[i],pts[i+1]];if(a[2]!=null)mph=a[2];
-    const x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;
-    seg.push({a,b,len:R*Math.hypot(x,y),mph,hd:(Math.atan2(x,y)/r+360)%360});
-  }
-  let i=0,into=0,lastEmit=T();
-  const iv=setInterval(()=>{
-    const now=T(),dt=(now-lastEmit)/1000;if(dt<1)return;lastEmit=now;
-    let move=seg[i].mph*dt/3600;
-    while(i<seg.length&&into+move>=seg[i].len){move-=seg[i].len-into;into=0;i++}
-    if(i>=seg.length){clearInterval(iv);return}
-    into+=move;const s=seg[i],f=into/s.len;
-    fix({coords:{latitude:s.a[0]+(s.b[0]-s.a[0])*f,longitude:s.a[1]+(s.b[1]-s.a[1])*f,accuracy:8,speed:NOSPEED?null:s.mph/2.23694,heading:NOSPEED?null:s.hd}});
-  },250);
-}
 function tick(){
+  E.world.tick();
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
   const gps=now-lastFixT<15000;
   if(!gps)dist+=MPS*dt;
@@ -816,8 +775,7 @@ async function start(){
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
   const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
-  if(SIM)simulate();
-  else if('geolocation' in navigator)navigator.geolocation.watchPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+  E.world.start();   // the route simulator with ?sim=…, otherwise the device's location
   // The microphone only measures loudness, through a voice-band filter so road rumble and wind count less. No audio leaves the device.
   try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});const src=ctx.createMediaStreamSource(st);
     const hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=250;lp.type='lowpass';lp.frequency.value=3500;

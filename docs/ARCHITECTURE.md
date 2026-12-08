@@ -93,14 +93,15 @@ The interfaces below are the contracts. Code grows behind them; changing one is 
 ```ts
 // src/engine/events.ts: every event is a typed object (validated with Zod once events cross a boundary: saved, synced or sent)
 // Built in F2a: ADVENTURE_STARTED, ADVENTURE_READY, ENCOUNTER_STARTED, CHALLENGE_COMPLETED, PANEL_CHANGED, EXPLORE_CHANGED, ADVENTURE_ENDED.
+// Built in F2b: LOCATION_UPDATED, MOTION_CHANGED.
 // The others arrive with the engines that emit them.
 type GameEvent =
   | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; seed: number; at: number }
   | { type: 'ADVENTURE_READY'; sessionId: string; at: number }          // the welcome is over; encounters may start
   | { type: 'PANEL_CHANGED'; panel: 'ask' | 'poi' | null; at: number }  // a parked-only panel opened or closed
   | { type: 'EXPLORE_CHANGED'; exploring: boolean; at: number }
-  | { type: 'LOCATION_UPDATED'; fix: Fix }
-  | { type: 'MOTION_CHANGED'; state: 'parked' | 'moving' | 'unknown' }
+  | { type: 'LOCATION_UPDATED'; usable: boolean; fix: Fix | null; moved: number; hardStop: boolean; at: number }  // moved: miles counted since the last fix
+  | { type: 'MOTION_CHANGED'; state: 'parked' | 'moving' | 'unknown'; at: number }
   | { type: 'BIOME_CHANGED'; biome: Biome; placeName?: string }
   | { type: 'ENCOUNTER_STARTED'; encounterId: string; kind: EncounterKind; for: Audience }
   | { type: 'CHALLENGE_COMPLETED'; encounterId: string; outcome: 'answered' | 'quiet' | 'skipped' }
@@ -125,18 +126,22 @@ Every reward carries a `rewardKey` (for example `session:<id>:encounter:<n>`), u
 It owns position, motion, the surroundings and spawning.
 
 ```ts
-interface LocationProvider { start(): void; stop(): void; subscribe(cb: (f: Fix | null) => void): () => void; readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle' }
-type Fix = { lat: number; lon: number; heading: number | null; mph: number | null; accuracy: number; at: number }
-interface Surroundings { here(f: Fix): Promise<Place>; near(f: Fix, radiusM: number): Promise<PlaceOfInterest[]> }  // today: tiles.js
-interface MotionDetector { state(): 'parked' | 'moving' | 'unknown' }  // unknown always counts as moving
+interface LocationProvider { readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle'; start(onFix: (f: RawFix) => void): void; stop(): void }
+type RawFix = { lat: number; lon: number; accuracy: number; speed: number | null; heading: number | null; at: number }   // as the provider gives it
+type Fix = { lat: number; lon: number; heading: number | null; mph: number | null; accuracy: number; at: number }     // after motion: speed and heading worked out when missing
+interface Motion { update(raw: RawFix): { usable; fix; moved; hardStop }; parked(now): boolean }   // pure logic, unit tested
+interface World { start(); stop(); push(raw: RawFix); tick(); fix(): Fix | null; parked(): boolean; motion(): 'parked' | 'moving' | 'unknown' }  // unknown always counts as moving
+interface Surroundings { here(lat: number, lon: number): Promise<Place> }   // today: tiles.js (fromTiles); places of interest move behind it later
 interface Spawner { cellFor(f: Fix): CellId; candidates(cell: CellId, ctx: SpawnContext): Spawn[] }  // procedural, section 6
 ```
 
 Providers:
-- `BrowserGPS` (today's `watchPosition` code);
-- `RouteSimulator` (today's `simulate()`);
-- `VirtualExplorer` (today's explore mode, extended to go anywhere);
+- `BrowserGPS` (built in F2b);
+- `RouteSimulator` (built in F2b, from routes/ files; `?sim=…&speed=…&nospeed=1`);
+- `VirtualExplorer` (F9, Free Explore). Today's explore mode only lets a parked family drag the map; it never moves the car, so it stays a map feature;
 - `TeslaTelemetry` (later, optional, never required).
+
+Place kinds: bridge, coast, lake, river, forest, park, farm, town. Mountains are not detected: OpenFreeMap's zoom-14 tiles carry no mountain peaks (checked at Mount Tamalpais and Mount Diablo). Mountain questions are general, so they are asked anywhere.
 
 The gameplay code never knows which provider is running.
 

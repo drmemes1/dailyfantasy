@@ -1,0 +1,65 @@
+// Where fixes come from. The rest of the game never knows which one is running.
+//   BrowserGPS      the device's location (the car, a phone or a tablet)
+//   RouteSimulator  a route file from routes/, for desk testing and simulated drives (?sim=sample&speed=10)
+// Later: VirtualExplorer (Free Explore, step F9) and a vehicle provider only if a manufacturer offers an approved way.
+import type { Clock } from '../clock';
+import type { RawFix } from './motion';
+
+export interface LocationProvider {
+  readonly kind: 'gps' | 'simulator' | 'virtual' | 'vehicle';
+  start(onFix: (f: RawFix) => void): void;
+  stop(): void;
+}
+
+export function browserGPS(clock: Clock): LocationProvider {
+  let id: number | null = null;
+  return {
+    kind: 'gps',
+    start(onFix) {
+      if (!('geolocation' in navigator)) return;
+      id = navigator.geolocation.watchPosition(p => {
+        const c = p.coords;
+        onFix({ lat: c.latitude, lon: c.longitude, accuracy: c.accuracy, speed: c.speed, heading: c.heading, at: clock.now() });
+      }, () => {}, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+    },
+    stop() { if (id != null) navigator.geolocation.clearWatch(id); id = null; },
+  };
+}
+
+// Route file: {"points": [[lat, lon, mph], ...]}. mph is optional and applies from that point on (default 30). mph 0 parks the car there.
+type Point = [number, number, number?];
+export function routeSimulator(name: string, clock: Clock, opts: { noSpeed?: boolean; load?: (name: string) => Promise<Point[] | null> } = {}): LocationProvider {
+  let iv: ReturnType<typeof setInterval> | null = null, stopped = false;
+  const load = opts.load ?? (async (n: string) => {
+    try { return (await (await fetch('routes/' + encodeURIComponent(n) + '.json')).json()).points as Point[]; } catch { return null; }
+  });
+  return {
+    kind: 'simulator',
+    async start(onFix) {
+      const pts = await load(name);
+      if (!pts || pts.length < 2 || stopped) return;   // no route (for example ?sim=none): no location at all
+      const R = 3958.8, r = Math.PI / 180, seg: { a: Point; b: Point; len: number; mph: number; hd: number }[] = [];
+      let mph = 30;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        if (a[2] != null) mph = a[2];
+        const x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r;
+        seg.push({ a, b, len: R * Math.hypot(x, y), mph, hd: (Math.atan2(x, y) / r + 360) % 360 });
+      }
+      let i = 0, into = 0, lastEmit = clock.now();
+      iv = setInterval(() => {
+        const now = clock.now(), dt = (now - lastEmit) / 1000;
+        if (dt < 1) return;
+        lastEmit = now;
+        let move = seg[i].mph * dt / 3600;
+        while (i < seg.length && into + move >= seg[i].len) { move -= seg[i].len - into; into = 0; i++; }
+        if (i >= seg.length) { if (iv) clearInterval(iv); return; }
+        into += move;
+        const s = seg[i], f = into / s.len;
+        onFix({ lat: s.a[0] + (s.b[0] - s.a[0]) * f, lon: s.a[1] + (s.b[1] - s.a[1]) * f, accuracy: 8,
+          speed: opts.noSpeed ? null : s.mph / 2.23694, heading: opts.noSpeed ? null : s.hd, at: now });
+      }, 250);
+    },
+    stop() { stopped = true; if (iv) clearInterval(iv); iv = null; },
+  };
+}

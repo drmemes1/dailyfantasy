@@ -12,7 +12,7 @@ module.exports = [
     c.ok(Object.values(texts).every(t => t.length > 20), 'each button shows an answer');
     await p.evaluate(() => { nextAt = 0; lastT = 0; }); await p.waitForTimeout(2500);
     c.ok(!(await p.evaluate(() => Groo.engine.session.round())), 'no treasure starts while Ask Groo is open');
-    await p.evaluate(() => { const s = pos; for (let i = 1; i <= 3; i++) fix({ coords: { latitude: s.la + i * 0.0001, longitude: s.lo, accuracy: 8, speed: 10, heading: 0 } }); });
+    await p.evaluate(() => { const s = pos, w = Groo.engine.world; for (let i = 1; i <= 3; i++) w.push({ lat: s.la + i * 0.0001, lon: s.lo, accuracy: 8, speed: 10, heading: 0, at: Groo.engine.clock.now() }); });
     await p.waitForTimeout(300);
     c.ok(!(await p.isVisible('#ask')) && !(await p.isVisible('#askbtn')), 'moving off closes Ask Groo and hides the button');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
