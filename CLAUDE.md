@@ -11,8 +11,10 @@ Groo is a voice-led family car game for the Tesla browser, phones and tablets. R
 
 - Nobody touches the screen while the car is moving. Unknown speed counts as moving.
 - Nothing rewards speed. Praise only.
-- Children never have accounts. No child's data leaves the device (until the owner decides D2 otherwise).
-- No audio leaves the device (until the owner decides D4 otherwise). Never stream cabin audio.
+- Children never have accounts; only parents sign in. Children are pseudonymous profiles under the family account. Never collect a child's email, full name or date of birth; nicknames and age bands stay on the device (D2).
+- Children's cloud sync and sending children's voices to a speech service stay behind flags, off, until the privacy review and verifiable parental consent are done. Develop with synthetic profiles, adult testers and synthetic audio.
+- The microphone listens only in short windows with a visible indicator. Never stream cabin audio; send only the clip one gameplay moment needs, to an approved provider (D4).
+- Juniper's AI stays inside gameplay and age-appropriate learning, never an open chatbot. Check its replies before a child hears them; never send a child's nickname to an AI or voice service.
 - No precise location history is stored.
 - Nothing written by the public reaches a child without review (`origin: community` needs both an AI and a human review).
 - Keep the map attribution visible.
@@ -21,7 +23,7 @@ Groo is a voice-led family car game for the Tesla browser, phones and tablets. R
 
 ## Approval needed (ask first, every time)
 
-Merging to main; making the repository public; launching publicly; anything that collects or sends new personal data; anything paid (including AI API keys); changing domains or infrastructure (including creating a Supabase project); anything that can't be undone on user data.
+Merging to main; making the repository public; launching publicly; anything that collects or sends new personal data; anything paid (including turning on an AI or speech API key); changing domains or infrastructure (including creating a Supabase project); anything that can't be undone on user data.
 
 ## How to work
 

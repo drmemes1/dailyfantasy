@@ -26,8 +26,8 @@ Priorities from the owner: the world engine, the collection engine and the encou
 | **F4b. Economy and garage** (done, behind the `economy` flag; accessories wait for the garage engine) | The local gem ledger (append-only, with reward keys) shaped exactly like the future server ledger. Gems for discoveries, duplicates and kindness; rides and accessories bought with gems in the garage. Behind the `economy` flag. | Replaying the same reward key never adds gems twice; the balance always equals the ledger | Medium |
 | **F5. React screens** (done: the garage, roll call, family moments and the card book; the in-car Tesla check is still to do) | Setup, garage, collection, family and moments move to React, loaded only when parked. The car view stays plain DOM (D1). | The car screen's start-up JavaScript doesn't grow; parked screens load on demand | Medium |
 | **F6. Missions and expeditions** | The mission engine over events; expeditions as content (theme, encounter weights, map theme, missions). | A new expedition is only content files | Medium |
-| **F7. Accounts (Phase 3)** | Supabase project, parent-only sign-in, tables from the architecture, server ledger, sync. **Only after the owner's go-ahead, decision D2 and a legal review** (children's privacy law). | Row Level Security tests pass; no child data leaves the device unless D2 says otherwise | Large |
-| **F8. AI and speech** | The AI content adapter behind the review rules; speech per D4. **Only after the owner approves paid services and D4.** | The game still works fully with both turned off | Medium |
+| **F7. Accounts and sync** (D2 decided: option b; building now behind flags) | Supabase, parent-only sign-in, family accounts with player profiles, server ledger, offline-first sync, consent, export, deletion, device pairing. Children's cloud sync stays off until the privacy review and verifiable consent. | Row Level Security tests pass; no child data leaves the device unless D2 says otherwise | Large |
+| **F8. Voice and AI** (D4 decided; building now behind flags) | The voice interaction engine: provider-agnostic speech-to-text, text-to-speech and bounded conversation; answer matching, hints, commands, family challenges. Paid providers are turned on only after the owner sees costs. Children's voices go out only after the privacy review and consent. | The game still works fully with both turned off | Medium |
 | **F9. Free Explore mode** | `VirtualExplorer` anywhere in the world, from home, with the same engines. | Free Explore plays the same encounters and collections as Car Mode | Medium |
 
 The Tesla FPS reading and the in-car check happen at F0 (diagnostics) and again after F1, F2b and F5, because those steps change what loads and runs.
@@ -52,8 +52,8 @@ The Tesla FPS reading and the in-car check happen at F0 (diagnostics) and again 
 **Later (waiting on decisions or approvals):**
 12. F5: React screens (done: `screens.js` loaded on demand, with the garage, roll call, family moments and the card book). The Tesla checklist runs again after F5.
 13. F6: missions and expeditions.
-14. F7: accounts and sync (D2, legal review, owner's go-ahead).
-15. F8: AI adapter and speech (paid-service approval, D4).
+14. F7: accounts and sync (D2 decided; in a separate chat, behind flags).
+15. F8: voice and AI (D4 decided; in progress, behind flags; paid providers after the owner sees costs).
 16. F9: Free Explore.
 17. Passenger devices joining one session (D3).
 18. `TeslaTelemetry` provider, only if Tesla offers an approved way.

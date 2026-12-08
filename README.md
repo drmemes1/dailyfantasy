@@ -8,6 +8,7 @@ The real drive is the game board. A storybook map follows the car: roads become 
 - No accounts, no names, no location history. Treasures and scores stay in this browser's local storage.
 - **The map reveals rough location to OpenFreeMap.** To draw the map, the game downloads OpenStreetMap pieces (tiles) from [OpenFreeMap](https://openfreemap.org). Each tile covers about a square mile, so their servers can tell roughly where the car is. OpenFreeMap says it keeps no IP addresses in its access logs; error logs may hold an IP address and the requested tile for up to 7 days, and requests pass through Cloudflare. Tiles already downloaded are kept in the browser's cache. The start screen says this, and unticking "Show the storybook map" turns it off completely.
 - Microphone audio never leaves the device. The game only measures loudness to tell when someone has answered.
+- Coming, switched off for now: parent accounts with cloud sync, and voice recognition with an AI Juniper. Both follow section 0 of [RULES.md](RULES.md): pseudonymous child profiles, short listening windows, no voiceprints, and nothing for children until the privacy review and parental consent are done.
 
 ## Add questions
 Edit `content/trivia.txt`. All content lives in `content/` and is checked by the build. Run `python3 tools/studio.py` for the content studio (on your computer only); see [docs/CONTENT.md](docs/CONTENT.md). Each question has an `id` line (any new short name, like `t-mynew1`) and then `ages`, `ask`, `answer`, `say`, with a blank line between questions. Add new ones at the end.
