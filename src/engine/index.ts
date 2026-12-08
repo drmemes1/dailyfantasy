@@ -23,6 +23,8 @@ export { createCollection, cardsFrom, isNight, UNCOMMON_AFTER } from './collecti
 export type { Card, Collection, Where, Find, Category } from './collections';
 export { createWallet, earnGems, GEMS } from './economy';
 export { checkBundle } from '../content/schema';
+export { nextDifficulty, levelOf, LEVELS, MIX } from './questions/mix';
+export type { Level, Difficulty } from './questions/mix';
 export { loadScreens, loadAi } from './lazy';
 export { createVoice, createGate, scriptedSpeech, understand, matchAnswer, openMicrophone } from './voice';
 export type { BrowserMic, Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';

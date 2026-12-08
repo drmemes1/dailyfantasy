@@ -49,7 +49,7 @@ const WATCH = `window.__v={badShows:0,shows:0,maxRealMph:0};let __lp=null;setInt
  if(__lp&&cur.n-__lp.n>=1000){window.__real=miles(__lp,cur)/((cur.T-__lp.T)/3600000);__lp=cur}else if(!__lp)__lp=cur;
  if(getComputedStyle(document.querySelector('#askbtn')).display!=='none'){__v.shows++;if((window.__real||0)>1.5){__v.badShows++;__v.maxRealMph=Math.max(__v.maxRealMph,__real)}}},150)`;
 
-async function startTrip(p, { mode = 'm', map = true } = {}) {
+async function startTrip(p, { mode = 'mixed', map = true } = {}) {
   await p.click(`button[data-m="${mode}"]`);
   if (!map) await p.evaluate(() => { document.querySelector('#mapon').checked = false; });
   await p.waitForTimeout(300);

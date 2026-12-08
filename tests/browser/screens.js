@@ -55,7 +55,7 @@ module.exports = [
 
   ['garage (React): paint, shape, and a drawing kept only after a grown-up holds yes', async (b, U, c) => {
     const p = await open(b, U, '');
-    await p.click('button[data-m="m"]');
+    await p.click('button[data-m="mixed"]');
     await p.waitForSelector('#shapes button[data-id="suv"]', { timeout: 20000 });
     await p.click('#paints button[aria-label="Blue"]'); await p.click('#shapes button[data-id="suv"]');
     c.ok((await p.textContent('#rideName')) === 'Roamer · SUV' && (await p.textContent('#paintName')) === 'Blue', 'the chosen shape and paint show');
@@ -102,7 +102,7 @@ module.exports = [
   }],
 
   ['map switched off: nothing is fetched from the map server', async (b, U, c) => {
-    const p = await open(b, U, '?sim=sample&speed=10'); await startTrip(p, { mode: 'e', map: false });
+    const p = await open(b, U, '?sim=sample&speed=10'); await startTrip(p, { mode: 'easier', map: false });
     await p.waitForTimeout(8000);
     c.ok(![...p.hosts].some(h => /openfreemap/.test(h)), 'no requests to OpenFreeMap');
     c.ok((await p.textContent('#notetitle')) === 'The map is off', 'the note says the map is off');
@@ -148,9 +148,9 @@ module.exports = [
     await p.selectOption('select[aria-label=Speed]', '60');
     await p.click('text=Load the game');
     const game = await (await p.waitForSelector('iframe.sim-frame')).contentFrame();
-    await game.waitForSelector('button[data-m="m"]');
+    await game.waitForSelector('button[data-m="mixed"]');
     c.ok(new URL(game.url()).searchParams.get('sim') === 'long' && new URL(game.url()).searchParams.get('speed') === '60', 'the frame runs the real game on the chosen route and speed');
-    await game.click('button[data-m="m"]');
+    await game.click('button[data-m="mixed"]');
     await game.waitForSelector('#startTrip', { timeout: 20000 });   // the garage is drawn (React) once it opens
     await game.click('#startTrip');   // a real tap inside the game, as a family would
     await p.waitForFunction(() => /Adventure started/.test(document.querySelector('.timeline')?.textContent || ''), null, { timeout: 30000 });
