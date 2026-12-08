@@ -127,7 +127,7 @@ Server settings (Vercel environment variables, never in the repository):
 | Variable | What |
 |---|---|
 | `GROO_AI`, `GROO_STT` | `on` to switch each paid service on |
-| `ANTHROPIC_API_KEY`, `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
+| `GROO_VERCEL` (the Anthropic key; `ANTHROPIC_API_KEY` also works), `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
 | `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks that the caller is a signed-in grown-up |
 

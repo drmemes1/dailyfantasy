@@ -1,5 +1,5 @@
 // POST /api/ai: one bounded turn of Juniper's conversation (src/engine/ai). Anthropic by default (Claude Haiku 5.5),
-// chosen by GROO_AI_MODEL; the reply is parsed against the schema by the SDK and checked again before it is returned.
+// chosen by GROO_AI_MODEL. The key is the Vercel variable GROO_VERCEL (ANTHROPIC_API_KEY also works); the reply is parsed against the schema by the SDK and checked again before it is returned.
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import * as z from 'zod';
@@ -50,7 +50,7 @@ export async function handleAi(req: Request, env: Env, deps: { ask?: AskModel; f
   const cache = deps.cache ?? shared, key = cacheKey(body), hit = key ? cache.get(key) : undefined;
   if (hit) { metric({ service: 'ai', provider: 'cache', ok: true, ms: 0 }); return json(200, hit); }
   const model = env.GROO_AI_MODEL || MODELS.live, t0 = Date.now();
-  const ask = deps.ask ?? anthropicModel(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }));
+  const ask = deps.ask ?? anthropicModel(new Anthropic({ apiKey: env.GROO_VERCEL || env.ANTHROPIC_API_KEY }));
   try {
     const out = await ask(body, model);
     const c = checkReply(out, body);
