@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkBundle, schemaJson, type Item } from '../../src/content/schema';
+import { checkBundle, difficultyOf, schemaJson, type Item } from '../../src/content/schema';
 
 const root = path.join(__dirname, '..', '..');
 
@@ -38,11 +38,22 @@ describe('the rules', () => {
     [{ origin: 'community', reviewed: ['ai 2026-12-08'] }, "person's review"],
     [{ reviewed: ['yes'] }, 'reviewed'],
     [{ id: 'Bad Id' }, 'id'],
+    [{ difficulty: 'tricky' } as never, 'difficulty'],
     [{ type: 'collectible', rarity: 'common', data: { category: 'wildlife', hint: 'Drive to the farm', question: 'q', icon: 'x' } }, 'never where to drive'],
     [{ type: 'game', data: { kind: 'tag', prompts: [] } }, 'game kind'],
   ])('%o fails: %s', (patch, word) => expect(problems(patch)).toContain(word));
   test('drafts may be unreviewed, and team items need no review', () => {
     expect(problems({ origin: 'ai', status: 'review' })).toBe('');
     expect(problems({ origin: 'community', reviewed: ['ai 2026-12-08', 'human 2026-12-09'] })).toBe('');
+  });
+});
+
+describe('difficulty', () => {
+  test('an item says its difficulty, or its ages stand in for one (older bundles)', () => {
+    expect(difficultyOf({ ...good, difficulty: 'hard' })).toBe('hard');
+    expect(difficultyOf({ ...good, ages: ['4-6'] })).toBe('easy');
+    expect(difficultyOf({ ...good, ages: ['7-10'] })).toBe('medium');
+    expect(difficultyOf({ ...good, ages: ['grown-up'] })).toBe('hard');
+    expect(problems({ difficulty: 'medium' })).toBe('');
   });
 });

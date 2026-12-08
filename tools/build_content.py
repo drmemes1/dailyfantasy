@@ -23,6 +23,8 @@ STAGE = '.stage'   # files copied into the site as they are; Vite builds the pag
 SCHEMA = json.load(open(P('content', 'schema.json'), encoding='utf-8'))
 BASELINE = '2026-12-07'          # created/updated date for entries that do not give one
 AGES_WORDS = {'little': ['4-6'], 'big': ['7-10'], 'grown-up': ['grown-up'], 'grownup': ['grown-up'], 'all': ['all'], 'everyone': ['all']}
+DIFF_AGES = SCHEMA['difficultyAges']   # easy -> 4-6, medium -> 7-10, hard -> grown-up (the database still keeps ages)
+AGE_DIFF = {'4-6': 'easy', '7-10': 'medium', '11-13': 'medium', '14-17': 'hard', 'grown-up': 'hard'}
 CONTACT = re.compile(SCHEMA['contactPattern'], re.I)   # links, emails, phone numbers, handles (from src/content/schema.ts)
 
 
@@ -71,12 +73,22 @@ def ages_of(v, where):
     return out
 
 
+def difficulty_of(ages):
+    """The difficulty an item's age bands mean (the youngest band wins), or None for 'all'."""
+    for a in ('4-6', '7-10', '11-13', '14-17', 'grown-up'):
+        if a in (ages or []):
+            return AGE_DIFF[a]
+    return None
+
+
 def item(**kw):
     """A content item with every common field present."""
-    base = {'id': None, 'type': None, 'ages': ['all'], 'topic': None, 'theme': None, 'place': None, 'text': '', 'answer': None,
+    base = {'id': None, 'type': None, 'ages': ['all'], 'difficulty': None, 'topic': None, 'theme': None, 'place': None, 'text': '', 'answer': None,
             'accept': [], 'fact': None, 'rarity': None, 'status': 'published', 'credit': None, 'source': None, 'lang': 'en',
             'version': 1, 'created': BASELINE, 'updated': BASELINE, 'origin': 'team', 'reviewed': [], 'voice': {}, 'data': {}}
     base.update({k: v for k, v in kw.items() if v is not None})
+    if base['type'] == 'trivia' and not base['difficulty']:
+        base['difficulty'] = difficulty_of(base['ages'])
     if base['updated'] == BASELINE and base['created'] != BASELINE:
         base['updated'] = base['created']
     return base
@@ -100,7 +112,9 @@ def common(b):
 def read_trivia(path, where):
     for n, b in blocks(path):
         w = f'{where} line {n}'
-        yield w, item(id=b.get('id'), type='trivia', ages=ages_of(b.get('ages'), w), text=b.get('ask', ''), answer=b.get('answer'),
+        d = (b.get('difficulty') or '').strip().lower() or None
+        ages = [DIFF_AGES[d]] if d in DIFF_AGES else ages_of(b.get('ages'), w)
+        yield w, item(id=b.get('id'), type='trivia', ages=ages, difficulty=d, text=b.get('ask', ''), answer=b.get('answer'),
                       fact=b.get('say'), voice={'ask': f"{b.get('id')}_q", 'answer': f"{b.get('id')}_a"},
                       **common(b)), {f"{b.get('id')}_q": b.get('ask', ''), f"{b.get('id')}_a": b.get('say', '')}
 
@@ -248,6 +262,10 @@ def check(it, where, problems):
         say('needs an id of lower-case letters, numbers, - or _ (it names the recording)')
     if it['type'] not in S['types']:
         say(f'type "{it["type"]}" is not one of {", ".join(S["types"])}')
+    if it.get('difficulty') and it['difficulty'] not in S['difficulties']:
+        say(f'difficulty "{it["difficulty"]}" is not one of {", ".join(S["difficulties"])}')
+    if it['type'] == 'trivia' and not it.get('difficulty'):
+        say('needs a difficulty: easy, medium or hard')
     for a in it['ages']:
         if a not in S['ages']:
             say(f'age band "{a}" is not one of {", ".join(S["ages"])} (or little / big)')

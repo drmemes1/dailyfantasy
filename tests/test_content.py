@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import build_content as bc
 
 GOOD = """id: t-good1
-ages: little
+difficulty: easy
 ask: What sound does a cow make?
 answer: Moo!
 say: Moo! Cows moo to talk to each other.
@@ -51,8 +51,28 @@ class Rejects(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(items[0]['ages'], ['4-6'])
 
+    def test_difficulty_sets_ages(self):
+        for d, band in (('easy', '4-6'), ('medium', '7-10'), ('hard', 'grown-up')):
+            items, _, problems = trivia(GOOD.replace('difficulty: easy', 'difficulty: ' + d))
+            self.assertEqual(problems, [])
+            self.assertEqual((items[0]['difficulty'], items[0]['ages']), (d, [band]))
+
+    def test_old_age_lines_still_mean_a_difficulty(self):
+        for ages, d in (('little', 'easy'), ('big', 'medium'), ('grown-up', 'hard')):
+            items, _, problems = trivia(GOOD.replace('difficulty: easy', 'ages: ' + ages))
+            self.assertEqual(problems, [])
+            self.assertEqual(items[0]['difficulty'], d)
+
+    def test_bad_difficulty(self):
+        self.assertProblem(GOOD.replace('difficulty: easy', 'difficulty: tricky'), 'difficulty')
+
     def test_bad_age_band(self):
-        self.assertProblem(GOOD.replace('ages: little', 'ages: toddler'), 'age band')
+        self.assertProblem(GOOD.replace('difficulty: easy', 'ages: toddler'), 'age band')
+
+    def test_every_question_has_a_difficulty(self):
+        items, _, problems = bc.compile_all([(bc.P('content', 'trivia.txt'), bc.read_trivia)])
+        self.assertEqual(problems, [])
+        self.assertTrue(all(i['difficulty'] in ('easy', 'medium', 'hard') for i in items if i['type'] == 'trivia'))
 
     def test_missing_answer(self):
         self.assertProblem(GOOD.replace('answer: Moo!\n', ''), 'needs an answer')
