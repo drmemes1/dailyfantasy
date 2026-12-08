@@ -31,6 +31,7 @@ The migration filenames carry the version each was recorded under on the develop
 | `…152834_f7_shared_profiles.sql` | Adds the `shared` profile kind (its own migration: a new enum value can't be used in the same transaction) |
 | `…153009_f7_accounts.sql` | F7: profiles without names, a shared profile per family, `profile_progress` and `sync_push` / `sync_pull`, `family_settings`, device pairing (`pair_*`, `device_call`), one access check for parents and linked cars |
 | `…153011_voice_lines.sql` | `voice_lines`: per-item hints, "tell me more", closing lines and reactions for Juniper (F8), as catalog content: drafts, review, publishing, history; AI lines need a human review |
+| `…164142_admin_allowlist.sql` | Studio access: only emails on `private.admin_allowed_emails` (kept in the database, not here) may hold or use admin roles; `admin_access()` for the sign-in page; the authenticator requirement turned off for password sign-in (owner's choice) |
 
 `supabase/seed.sql` holds the 194 published trivia questions. It is generated from `content/` by `npm run seed:export` and never edited by hand; `./test.sh` fails if it is out of date. Rows that already exist are left alone, so dashboard edits survive a re-run.
 

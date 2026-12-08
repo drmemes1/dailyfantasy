@@ -1,7 +1,7 @@
 // Administrator roles, the second-factor requirement, the audit log, configuration and catalog publishing rules.
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { anon, as, connect, denied, newStaff, newUser, rows, rpc, sudo } from './helpers';
+import { anon, as, connect, denied, newStaff, newUser, rows, rpc, sudo, allowAdmin } from './helpers';
 
 let c: pg.Client;
 beforeAll(async () => { c = await connect(); });
@@ -20,6 +20,7 @@ describe('privilege escalation', () => {
     const boss = await newStaff(c, 'super_admin');
     const designer = await newStaff(c, 'game_designer');
     const u = await newUser(c);
+    await allowAdmin(c, u);
     await denied(rpc(c, designer, 'admin_grant_role', { p_user: u.id, p_role: 'analyst' }));   // no admin.roles.manage
     await rpc(c, boss, 'admin_grant_role', { p_user: u.id, p_role: 'analyst' });
     const [log] = await sudo(c, "select actor_id, details from public.admin_audit_logs where action = 'admin.role.grant' and target_id = $1", [u.id]);
@@ -41,13 +42,50 @@ describe('privilege escalation', () => {
     expect((await sudo(c, "select count(*)::int as n from public.admin_role_assignments where role_id = 'super_admin'"))[0].n).toBe(supers.length + 1);
   });
 
-  it('requires a second factor for every admin permission', async () => {
+  it('requires a second factor for every admin permission while admin.require_mfa is on', async () => {
     const boss = await newStaff(c, 'super_admin');
     const noMfa = { id: boss.id, aal: 'aal1' as const };
-    expect(await rpc(c, noMfa, 'my_admin_permissions')).toEqual([]);
-    await denied(rpc(c, noMfa, 'admin_set_config', { p_key: 'economy.daily_earn_cap', p_value: '200', p_note: 'lower it' }));
-    expect(await rows(c, noMfa, "select id from public.expeditions")).toEqual([]);   // drafts hidden without aal2
-    expect((await rows(c, boss, "select id from public.expeditions")).length).toBe(6);
+    // The owner turned it off (password sign-in); turning it back on must still lock everything to aal2.
+    expect(await rpc(c, noMfa, 'my_admin_permissions')).toContain('*');
+    const mfa = (on: boolean) => sudo(c, "insert into public.game_config_versions (key, version, value) select 'admin.require_mfa', max(version) + 1, $1::jsonb from public.game_config_versions where key = 'admin.require_mfa'", [String(on)]);
+    await mfa(true);
+    try {
+      expect(await rpc(c, noMfa, 'my_admin_permissions')).toEqual([]);
+      expect((await rpc(c, noMfa, 'admin_access')).mfa_required).toBe(true);
+      await denied(rpc(c, noMfa, 'admin_set_config', { p_key: 'economy.daily_earn_cap', p_value: '200', p_note: 'lower it' }));
+      expect(await rows(c, noMfa, "select id from public.expeditions")).toEqual([]);   // drafts hidden without aal2
+      expect((await rows(c, boss, "select id from public.expeditions")).length).toBe(6);
+    } finally {
+      await mfa(false);
+    }
+  });
+
+  it('lets only allow-listed, confirmed emails hold or use an admin role', async () => {
+    const stranger = await newUser(c, 'stranger');
+    await expect(sudo(c, "insert into public.admin_role_assignments (user_id, role_id) values ($1, 'super_admin')", [stranger.id])).rejects.toThrow(/allow-list/);
+    const boss = await newStaff(c, 'super_admin');
+    await denied(rpc(c, boss, 'admin_grant_role', { p_user: stranger.id, p_role: 'analyst' }));
+    expect(await rpc(c, { ...stranger, aal: 'aal2' }, 'admin_access')).toEqual({ allowed: false, mfa_required: false, has_role: false });
+    expect(await rpc(c, boss, 'admin_access')).toEqual({ allowed: true, mfa_required: false, has_role: true });
+    // Taken off the list, a role already held stops working at once.
+    const email = (await sudo(c, 'select email from auth.users where id = $1', [boss.id]))[0].email;
+    await sudo(c, 'delete from private.admin_allowed_emails where email = $1', [email]);
+    try {
+      expect(await rpc(c, boss, 'my_admin_permissions')).toEqual([]);
+      await denied(rpc(c, boss, 'admin_overview'));
+    } finally {
+      await sudo(c, 'insert into private.admin_allowed_emails (email) values ($1)', [email]);
+    }
+    // An email that was never confirmed counts as not allowed.
+    await sudo(c, 'update auth.users set email_confirmed_at = null where id = $1', [boss.id]);
+    try {
+      expect(await rpc(c, boss, 'my_admin_permissions')).toEqual([]);
+    } finally {
+      await sudo(c, 'update auth.users set email_confirmed_at = now() where id = $1', [boss.id]);
+    }
+    expect(await rpc(c, boss, 'my_admin_permissions')).toContain('*');
+    // Nobody signed in can read the list.
+    await denied(rows(c, boss, 'select * from private.admin_allowed_emails'));
   });
 
   it('only lets the service role bootstrap the first super admin', async () => {

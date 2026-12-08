@@ -8,9 +8,11 @@ It is never part of the car screen and is loaded only on its own page.
 
 ## Getting in
 
-1. Sign in with an emailed code (the same as `/account`, but it returns to `/admin`).
-2. Second factor. The first time, the page shows a QR code for an authenticator app (1Password, Google Authenticator, Authy). After that, it asks for the six-digit code. This needs TOTP switched on in Supabase Auth.
-3. At least one admin role. Without one, the page says so and shows nothing else.
+1. Sign in with your email and password. The first time (or if you forget it), choose "Email me a code instead"; after the code, the page offers to set a password (at least 10 characters). "Password" in the top bar changes it later.
+2. The account's email must be on the admin allow-list (`private.admin_allowed_emails`). The owner decided (December 2026) that only the owner's own email is on it for now; another email is added only when the owner says so, with one insert in the Supabase SQL editor: `insert into private.admin_allowed_emails (email, note) values ('name@example.com', 'why');`. The list is not in the repository and the API cannot read it. An account taken off the list loses every admin permission at once, even with a role.
+3. At least one admin role, given only to allowed accounts. Without one, the page says so and shows nothing else.
+
+An authenticator code is not required while the locked setting `admin.require_mfa` is off (the owner's choice, with password sign-in and the allow-list). Turning it back on is one new version of that setting in a migration; the sign-in code for it is still in place.
 
 The sidebar shows only the sections your permissions allow. The database still checks every request, so a hidden button is a convenience, not the protection.
 
@@ -62,8 +64,8 @@ No AI provider is connected (that needs the owner's approval, and it is paid). W
 
 Run this once per environment:
 
-1. Sign in once at `/account` with the email that will be the super admin. That creates the account.
-2. Open `/admin` and set up the second factor when it asks. Every admin permission needs a session with `aal2`.
+1. Put the email on the allow-list (see "Getting in").
+2. Sign in once at `/admin` with an emailed code. That creates the account.
 3. In the Supabase SQL editor for that project (it runs with the service role), run:
 
    ```sql
