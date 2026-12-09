@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Paper Mill Playhouse: the old stone-and-brick mill turned theatre, with its big gabled roof, a glowing marquee over the doors and the little river tumbling over a low dam beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="26" opacity=".35"/>
+  <!-- the river and the little falls on the left -->
+  <path class="water ln" d="M8 160 C24 156 44 158 58 164 L58 196 C56 210 50 222 40 234 L8 234 Z"/>
+  <path class="stone-dark ln" d="M8 188 C24 186 44 188 58 192 V198 C44 194 24 192 8 194 Z"/>
+  <path class="light" d="M16 198 v14 h2 v-14 z M26 198 v18 h2 v-18 z M36 198 v12 h2 v-12 z M46 198 v16 h2 v-16 z" opacity=".75"/>
+  <path class="light" d="M18 220 h10 v1.6 h-10 z M30 226 h8 v1.6 h-8 z" opacity=".7"/>
+  <!-- the tall mill wing at the back -->
+  <path class="brick-side ln" d="M176 112 L188 104 V64 L176 72 Z"/>
+  <path class="brick ln" d="M128 112 V72 H176 V112 Z"/>
+  <path class="roof ln" d="M124 72 H180 L152 50 Z"/>
+  <path class="roof-side ln" d="M180 72 L192 64 L162 44 L152 50 Z"/>
+  <g class="window"><path d="M136 80 h8 v12 h-8 z M148 80 h8 v12 h-8 z M160 80 h8 v12 h-8 z"/></g>
+  <!-- the brick chimney stack -->
+  <path class="brick-side ln" d="M198 112 L204 108 V42 L198 46 Z"/>
+  <path class="brick ln" d="M186 112 V46 H198 V112 Z"/>
+  <path class="stone ln" d="M184 46 H200 L206 42 H190 Z"/>
+  <!-- the main theatre hall -->
+  <path class="stone-side ln" d="M212 198 L224 190 V118 L212 126 Z"/>
+  <path class="stone ln" d="M64 198 V126 H212 V198 Z"/>
+  <!-- fieldstone lower wall -->
+  <path class="stone-side ln" d="M64 198 V160 H212 V198 Z"/>
+  <g class="stone-dark" opacity=".6"><path d="M70 166 h10 v6 h-10 z M86 170 h12 v6 h-12 z M104 165 h9 v6 h-9 z M180 166 h10 v6 h-10 z M196 170 h10 v6 h-10 z M72 182 h12 v6 h-12 z M92 186 h8 v5 h-8 z M184 184 h12 v6 h-12 z M200 188 h8 v5 h-8 z"/></g>
+  <!-- the big gabled roof -->
+  <path class="roof ln" d="M56 126 H220 L196 96 H80 Z"/>
+  <path class="roof-side ln" d="M220 126 L232 118 L206 90 L196 96 Z"/>
+  <path class="stone ln" d="M54 126 H222 V131 H54 Z"/>
+  <g class="window"><path d="M76 138 h12 v14 h-12 z M98 138 h12 v14 h-12 z M166 138 h12 v14 h-12 z M188 138 h12 v14 h-12 z"/></g>
+  <!-- the glowing marquee over the doors -->
+  <path class="steel-dark ln" d="M110 168 V196 M166 168 V196"/>
+  <path class="roof-side ln" d="M104 156 H172 L180 166 H96 Z"/>
+  <path class="stone ln" d="M96 166 H180 V174 H96 Z"/>
+  <g class="gold"><circle cx="102" cy="170" r="2"/><circle cx="112" cy="170" r="2"/><circle cx="122" cy="170" r="2"/><circle cx="132" cy="170" r="2"/><circle cx="142" cy="170" r="2"/><circle cx="152" cy="170" r="2"/><circle cx="162" cy="170" r="2"/><circle cx="172" cy="170" r="2"/></g>
+  <path class="window ln" d="M118 198 V178 H158 V198 Z"/>
+  <path class="ln-thin" d="M128 178 V198 M138 178 V198 M148 178 V198"/>
+  <path class="stone-side ln" d="M60 198 H216 V204 H60 Z"/>
+  <path class="sand ln" d="M116 204 H160 L170 230 H106 Z"/>
+</svg>

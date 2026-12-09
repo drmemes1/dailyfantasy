@@ -15,7 +15,6 @@
   <path class="brick-side ln" d="M100 76 h8 v14 h-8 z M144 76 h8 v14 h-8 z"/>
   <path class="steel-side ln" d="M78 96 L170 96 L154 70 L94 70 Z"/>
   <path class="steel-dark ln" d="M170 96 L182 88 L162 66 L154 70 Z"/>
-  <path class="brick ln" d="M98 74 h8 v10 h-8 z M146 74 h8 v10 h-8 z" opacity="0"/>
   <g class="window ln"><path d="M90 102 h9 v11 h-9 z M149 102 h9 v11 h-9 z M90 118 h9 v12 h-9 z M149 118 h9 v12 h-9 z M168 104 L173 101 V112 L168 115 Z"/></g>
   <!-- the columned porch -->
   <path class="stone ln" d="M104 104 L124 90 L144 104 Z"/>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Elizabeth River Parkway: a long green park where the little river winds between leafy trees, with a footpath and a small arched footbridge. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="106" ry="18"/>
+  <path class="grass ln" d="M14 196 L40 112 L216 112 L242 196 Z"/>
+  <path class="grass-dark" d="M24 160 L232 160 L242 196 L14 196 Z" opacity=".3"/>
+  <path class="grass-dark ln" d="M14 196 H242 V204 H14 Z"/>
+  <!-- the winding river -->
+  <path class="water ln" d="M96 112 L118 112 C122 128 148 132 150 146 C152 160 110 162 108 176 C106 186 124 192 130 196 L96 196 C90 190 78 182 80 172 C84 152 128 156 126 144 C124 134 98 128 96 112 Z"/>
+  <path class="water-dark" d="M84 176 C88 186 98 192 104 196 L96 196 C90 190 80 184 84 176 Z M122 136 C134 140 144 142 146 148 C140 144 130 142 122 136 Z" opacity=".8"/>
+  <path class="light" d="M102 180 h8 v1.6 h-8 z M118 150 h10 v1.6 h-10 z M106 124 h6 v1.4 h-6 z" opacity=".7"/>
+  <!-- the footpath -->
+  <path class="sand ln" d="M150 196 C158 180 172 170 186 160 C200 150 204 134 200 112 L208 112 C212 136 206 154 192 164 C178 174 166 184 162 196 Z"/>
+  <path class="sand ln" d="M30 176 C52 170 70 166 88 166 L88 172 C70 172 52 176 34 182 Z"/>
+  <!-- the little arched footbridge over the river -->
+  <path class="stone-side ln" d="M78 172 C90 156 120 156 132 172 L132 178 C120 164 90 164 78 178 Z"/>
+  <path class="stone ln" d="M76 166 C90 150 120 150 134 166 L132 172 C120 158 90 158 78 172 Z"/>
+  <path class="ln-thin cable" d="M78 160 C90 144 120 144 132 160 M78 160 V168 M90 151 V158 M105 147 V154 M120 151 V158 M132 160 V168"/>
+  <!-- trees along the banks -->
+  <path class="tree-dark ln" d="M44 190 v-14 h5 v14 z M210 196 v-14 h5 v14 z M168 140 v-10 h4 v10 z"/>
+  <g class="tree-dark ln"><circle cx="58" cy="126" r="14"/><circle cx="180" cy="122" r="12"/><circle cx="226" cy="150" r="14"/><circle cx="34" cy="146" r="12"/></g>
+  <g class="tree ln"><circle cx="46" cy="164" r="17"/><circle cx="76" cy="132" r="13"/><circle cx="170" cy="126" r="14"/><circle cx="212" cy="168" r="18"/><circle cx="148" cy="118" r="10"/><circle cx="222" cy="128" r="11"/><circle cx="178" cy="186" r="10"/></g>
+  <path class="tree-dark" d="M52 150 A15 15 0 0 1 56 178 A17 17 0 0 0 52 150 Z M218 152 A16 16 0 0 1 222 184 A18 18 0 0 0 218 152 Z" opacity=".8"/>
+</svg>

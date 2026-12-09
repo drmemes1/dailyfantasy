@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Eagle Rock Reservation: a tall rocky cliff with trees on top and a stone lookout wall, looking out over the valley to the far-off skyline of New York City. -->
+  <ellipse class="shadow" cx="140" cy="218" rx="108" ry="18"/>
+  <!-- the far-off city skyline -->
+  <path class="steel-side" d="M140 120 V92 h8 v28 z M150 120 V80 h7 v40 z M160 120 V70 l4 -8 l4 8 v50 z M172 120 V86 h8 v34 z M184 120 V96 h6 v24 z M194 120 V76 h7 v44 z M204 120 V90 h8 v30 z M216 120 V100 h8 v20 z M228 120 V94 h6 v26 z" opacity=".9"/>
+  <path class="ln-thin" d="M164 62 V52"/>
+  <g class="window" opacity=".8"><path d="M152 86 h2 v3 h-2 z M152 96 h2 v3 h-2 z M163 80 h2 v3 h-2 z M163 92 h2 v3 h-2 z M197 84 h2 v3 h-2 z M197 96 h2 v3 h-2 z M175 94 h2 v3 h-2 z"/></g>
+  <!-- the green valley below -->
+  <path class="grass ln" d="M100 120 H252 V206 H100 Z"/>
+  <path class="grass-dark" d="M100 150 H252 V206 H100 Z" opacity=".35"/>
+  <g class="tree"><circle cx="150" cy="142" r="6"/><circle cx="178" cy="150" r="7"/><circle cx="214" cy="140" r="6"/><circle cx="236" cy="162" r="7"/><circle cx="196" cy="176" r="7"/><circle cx="160" cy="182" r="6"/></g>
+  <!-- the rocky cliff -->
+  <path class="stone-dark ln" d="M4 210 V96 L60 88 L104 100 L128 124 L120 160 L136 210 Z"/>
+  <path class="stone-side ln" d="M4 210 V96 L60 88 L104 100 L96 130 L104 168 L92 210 Z"/>
+  <path class="ln-thin" d="M30 110 L40 140 L32 170 M62 100 L70 132 L60 166 L66 200 M84 108 L90 140" opacity=".7"/>
+  <!-- the stone lookout wall on top -->
+  <path class="stone ln" d="M8 96 L104 100 L104 92 L8 88 Z"/>
+  <g class="stone ln"><path d="M14 88 v-6 h8 v6 z M38 89 v-6 h8 v6 z M62 90 v-6 h8 v6 z M86 91 v-6 h8 v6 z"/></g>
+  <!-- trees on the clifftop -->
+  <g class="tree-dark ln"><circle cx="20" cy="62" r="16"/><circle cx="72" cy="58" r="13"/></g>
+  <g class="tree ln"><circle cx="42" cy="56" r="16"/><circle cx="92" cy="70" r="11"/></g>
+  <!-- an eagle soaring -->
+  <path class="steel-dark ln" d="M150 34 C158 28 166 28 172 34 C178 28 186 28 194 34 C186 34 178 38 172 42 C166 38 158 34 150 34 Z"/>
+  <path class="light ln" d="M169 34 C169 30 175 30 175 34 Z"/>
+</svg>

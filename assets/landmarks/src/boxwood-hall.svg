@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Boxwood Hall: the pale two-and-a-half-storey colonial house with a gabled roof, three dormers, end chimneys, green shutters and boxwood hedges along the front. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="110" ry="22" opacity=".35"/>
+  <!-- a tree behind on the left -->
+  <path class="stone-dark ln" d="M34 196 L38 150 L44 150 L46 196 Z"/>
+  <circle class="tree-dark ln" cx="40" cy="132" r="22"/>
+  <circle class="tree ln" cx="34" cy="126" r="14"/>
+  <!-- chimneys -->
+  <path class="brick-side ln" d="M80 92 L86 88 V64 L80 68 Z"/>
+  <path class="brick ln" d="M68 92 V68 H80 V92 Z"/>
+  <path class="brick-side ln" d="M200 92 L206 88 V60 L200 64 Z"/>
+  <path class="brick ln" d="M188 92 V64 H200 V92 Z"/>
+  <!-- side wall and gable -->
+  <path class="stone-side ln" d="M200 198 L216 188 V118 L200 128 Z"/>
+  <path class="stone-side ln" d="M200 128 L216 118 L208 84 Z"/>
+  <!-- the roof -->
+  <path class="steel-side ln" d="M46 130 L204 130 L208 84 L62 84 Z"/>
+  <path class="steel-dark" d="M50 124 L203 124 L204 130 L46 130 Z" opacity=".6"/>
+  <!-- the front wall -->
+  <path class="stone ln" d="M56 198 V130 H200 V198 Z"/>
+  <path class="stone-side" d="M56 148 H200 V149.5 H56 Z M56 166 H200 V167.5 H56 Z M56 184 H200 V185.5 H56 Z" opacity=".7"/>
+  <path class="ln-thin" d="M56 198 H200"/>
+  <!-- dormers -->
+  <g class="stone ln">
+    <path d="M84 122 V104 H102 V122 Z M119 122 V104 H137 V122 Z M154 122 V104 H172 V122 Z"/>
+  </g>
+  <g class="steel-dark ln">
+    <path d="M80 106 L93 94 L106 106 Z M115 106 L128 94 L141 106 Z M150 106 L163 94 L176 106 Z"/>
+  </g>
+  <g class="window">
+    <path d="M88 120 V109 H98 V120 Z M123 120 V109 H133 V120 Z M158 120 V109 H168 V120 Z"/>
+  </g>
+  <!-- shutters and windows -->
+  <g class="copper-dark ln-thin">
+    <path d="M64 136 h5 v20 h-5 z M83 136 h5 v20 h-5 z M98 136 h5 v20 h-5 z M117 136 h5 v20 h-5 z M134 136 h5 v20 h-5 z M153 136 h5 v20 h-5 z M168 136 h5 v20 h-5 z M187 136 h5 v20 h-5 z"/>
+    <path d="M64 166 h5 v20 h-5 z M83 166 h5 v20 h-5 z M168 166 h5 v20 h-5 z M187 166 h5 v20 h-5 z"/>
+  </g>
+  <g class="copper-dark">
+    <path d="M64 136 h5 v20 h-5 z M83 136 h5 v20 h-5 z M98 136 h5 v20 h-5 z M117 136 h5 v20 h-5 z M134 136 h5 v20 h-5 z M153 136 h5 v20 h-5 z M168 136 h5 v20 h-5 z M187 136 h5 v20 h-5 z"/>
+    <path d="M64 166 h5 v20 h-5 z M83 166 h5 v20 h-5 z M168 166 h5 v20 h-5 z M187 166 h5 v20 h-5 z"/>
+  </g>
+  <g class="window">
+    <path d="M70 136 h12 v20 h-12 z M104 136 h12 v20 h-12 z M140 136 h12 v20 h-12 z M174 136 h12 v20 h-12 z M70 166 h12 v20 h-12 z M174 166 h12 v20 h-12 z"/>
+  </g>
+  <!-- the front door with its fanlight and little porch -->
+  <path class="stone ln" d="M110 198 V170 H146 V198 Z"/>
+  <path class="stone ln" d="M106 170 L150 170 L128 156 Z"/>
+  <path class="window" d="M120 198 V176 H136 V198 Z"/>
+  <path class="copper-dark ln" d="M122 198 V180 H134 V198 Z"/>
+  <path class="stone-side ln" d="M104 198 H152 V204 H104 Z"/>
+  <!-- boxwood hedges -->
+  <g class="tree-dark ln">
+    <ellipse cx="70" cy="200" rx="14" ry="8"/><ellipse cx="94" cy="202" rx="11" ry="7"/><ellipse cx="164" cy="202" rx="11" ry="7"/><ellipse cx="188" cy="200" rx="14" ry="8"/>
+  </g>
+  <g class="tree">
+    <ellipse cx="66" cy="197" rx="7" ry="3.5"/><ellipse cx="91" cy="199" rx="5" ry="3"/><ellipse cx="161" cy="199" rx="5" ry="3"/><ellipse cx="184" cy="197" rx="7" ry="3.5"/>
+  </g>
+</svg>

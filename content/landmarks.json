@@ -1047,9 +1047,17 @@
         "description": "park in Westfield, New Jersey"
       },
       "area": "westfield-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/mindowaskin-park-day.png",
+        "night": "assets/landmarks/mindowaskin-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1073,9 +1081,17 @@
         "description": "museum in Westfield, New Jersey"
       },
       "area": "westfield-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/miller-cory-house-day.png",
+        "night": "assets/landmarks/miller-cory-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1099,9 +1115,17 @@
         "description": "park in Westfield, New Jersey"
       },
       "area": "westfield-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/echo-lake-park-day.png",
+        "night": "assets/landmarks/echo-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1125,9 +1149,17 @@
         "description": "park in Westfield, New Jersey"
       },
       "area": "westfield-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/tamaques-park-day.png",
+        "night": "assets/landmarks/tamaques-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1151,9 +1183,17 @@
         "description": "library in Westfield, New Jersey"
       },
       "area": "westfield-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/westfield-memorial-library-day.png",
+        "night": "assets/landmarks/westfield-memorial-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1177,9 +1217,17 @@
         "description": "museum in Mountainside, New Jersey"
       },
       "area": "mountainside-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/trailside-nature-and-science-center-day.png",
+        "night": "assets/landmarks/trailside-nature-and-science-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1203,9 +1251,17 @@
         "description": "park in Mountainside, New Jersey"
       },
       "area": "mountainside-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/watchung-reservation-day.png",
+        "night": "assets/landmarks/watchung-reservation-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1229,9 +1285,17 @@
         "description": "museum in Mountainside, New Jersey"
       },
       "area": "mountainside-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/deacon-andrew-hetfield-house-day.png",
+        "night": "assets/landmarks/deacon-andrew-hetfield-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1255,9 +1319,17 @@
         "description": "park in Cranford, New Jersey"
       },
       "area": "cranford-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/nomahegan-park-day.png",
+        "night": "assets/landmarks/nomahegan-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1281,9 +1353,17 @@
         "description": "museum in Cranford, New Jersey"
       },
       "area": "cranford-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/crane-phillips-house-day.png",
+        "night": "assets/landmarks/crane-phillips-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1307,9 +1387,17 @@
         "description": "park in Scotch Plains and Fanwood, New Jersey"
       },
       "area": "scotch-plains-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/historic-fanwood-train-station-park-day.png",
+        "night": "assets/landmarks/historic-fanwood-train-station-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1333,9 +1421,17 @@
         "description": "garden in Summit and New Providence, New Jersey"
       },
       "area": "summit-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/reeves-reed-arboretum-day.png",
+        "night": "assets/landmarks/reeves-reed-arboretum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -1359,9 +1455,17 @@
         "description": "theatre in Summit and New Providence, New Jersey"
       },
       "area": "summit-nj",
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/summit-playhouse-day.png",
+        "night": "assets/landmarks/summit-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",

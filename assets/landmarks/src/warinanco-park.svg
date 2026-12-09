@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Warinanco Park: a big green park around a curving lake, with a stone boathouse on the shore, flower beds and shady trees. -->
+  <ellipse class="shadow" cx="146" cy="208" rx="112" ry="22"/>
+  <ellipse class="grass-dark ln" cx="128" cy="160" rx="118" ry="50"/>
+  <ellipse class="grass ln" cx="128" cy="154" rx="118" ry="48"/>
+  <ellipse class="grass-dark" cx="128" cy="166" rx="110" ry="34" opacity=".2"/>
+  <!-- the lake -->
+  <path class="water ln" d="M42 150 C44 130 82 118 118 124 C150 130 160 118 182 124 C204 130 206 152 186 160 C164 168 150 160 128 170 C100 182 40 174 42 150 Z"/>
+  <path class="water-dark" d="M52 162 C70 176 102 176 124 166 C104 180 62 180 52 162 Z M160 158 C176 160 190 156 196 148 C194 160 176 164 160 158 Z" opacity=".8"/>
+  <path class="light" d="M70 140 h18 v2 h-18 z M128 140 h14 v2 h-14 z M168 136 h12 v2 h-12 z" opacity=".7"/>
+  <!-- the stone boathouse with its red roof -->
+  <path class="stone-side ln" d="M150 146 L160 140 V122 L150 128 Z"/>
+  <path class="stone ln" d="M108 146 V128 H150 V146 Z"/>
+  <path class="roof-side ln" d="M150 129 L162 122 L150 108 Z"/>
+  <path class="roof ln" d="M102 130 L152 130 L150 108 L112 108 Z"/>
+  <g class="window">
+    <path d="M114 146 V138 A5 5 0 0 1 124 138 V146 Z M126 146 V138 A5 5 0 0 1 136 138 V146 Z M138 146 V138 A5 5 0 0 1 148 138 V146 Z"/>
+  </g>
+  <path class="stone-side ln" d="M104 146 H156 V151 H104 Z"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M24 172 C50 190 92 194 120 188 C150 182 180 186 206 196 L202 200 C178 192 150 188 122 194 C92 200 48 196 20 176 Z"/>
+  <!-- flower beds -->
+  <ellipse class="stone-side ln" cx="210" cy="176" rx="20" ry="7"/>
+  <g class="gold"><circle cx="198" cy="175" r="2.6"/><circle cx="206" cy="173" r="2.6"/><circle cx="214" cy="174" r="2.6"/><circle cx="222" cy="176" r="2.6"/><circle cx="210" cy="178" r="2.6"/></g>
+  <g class="brick"><circle cx="202" cy="178" r="2.6"/><circle cx="218" cy="179" r="2.6"/><circle cx="210" cy="172" r="2.4"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln">
+    <circle cx="32" cy="136" r="12"/><circle cx="214" cy="128" r="11"/><circle cx="92" cy="114" r="9"/><circle cx="62" cy="188" r="9"/><circle cx="170" cy="196" r="10"/><circle cx="236" cy="156" r="9"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="46" cy="124" r="11"/><circle cx="196" cy="116" r="10"/><circle cx="74" cy="112" r="8"/><circle cx="24" cy="158" r="9"/><circle cx="146" cy="196" r="9"/><circle cx="226" cy="140" r="9"/><circle cx="96" cy="196" r="8"/><circle cx="168" cy="110" r="8"/>
+  </g>
+</svg>

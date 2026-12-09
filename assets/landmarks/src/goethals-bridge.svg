@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Goethals Bridge: twin cable-stayed spans over the Arthur Kill, each road held up by fans of cables from tall concrete towers. -->
+  <ellipse class="shadow" cx="146" cy="214" rx="110" ry="16"/>
+  <ellipse class="water ln" cx="128" cy="204" rx="122" ry="22"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="118" ry="14" opacity=".5"/>
+  <path class="light" d="M40 200 h20 v2 h-20 z M150 210 h24 v2 h-24 z M196 198 h16 v2 h-16 z" opacity=".6"/>
+  <!-- the far span (behind) -->
+  <path class="steel-side ln" d="M98 196 V40 H106 V196 Z"/>
+  <path class="steel-side ln" d="M178 196 V40 H186 V196 Z"/>
+  <path class="ln-thin cable" d="M102 52 L22 136 M102 60 L42 136 M102 68 L62 136 M102 76 L82 136 M102 52 L182 136 M102 60 L162 136 M102 68 L142 136 M102 76 L122 136"/>
+  <path class="ln-thin cable" d="M182 52 L102 136 M182 60 L122 136 M182 68 L142 136 M182 76 L162 136 M182 52 L250 120 M182 60 L250 128 M182 68 L234 136 M182 76 L210 136"/>
+  <path class="steel-side ln" d="M4 134 H252 V142 H4 Z"/>
+  <!-- the near span -->
+  <path class="stone-side ln" d="M90 204 L95 201 V36 L90 39 Z"/>
+  <path class="stone ln" d="M80 204 V42 L84 30 L90 39 V204 Z"/>
+  <path class="stone-side ln" d="M170 204 L175 201 V36 L170 39 Z"/>
+  <path class="stone ln" d="M160 204 V42 L164 30 L170 39 V204 Z"/>
+  <path class="ln-thin cable" d="M85 46 L8 148 M85 54 L26 148 M85 62 L44 148 M85 70 L62 148 M85 46 L162 148 M85 54 L144 148 M85 62 L126 148 M85 70 L108 148"/>
+  <path class="ln-thin cable" d="M165 46 L88 148 M165 54 L106 148 M165 62 L124 148 M165 70 L142 148 M165 46 L246 134 M165 54 L246 144 M165 62 L224 148 M165 70 L188 148"/>
+  <!-- the near road deck -->
+  <path class="stone ln" d="M2 146 H254 V152 H2 Z"/>
+  <path class="steel-side ln" d="M2 152 H254 V160 H2 Z"/>
+  <path class="stone-dark" d="M2 158 H254 V160 H2 Z" opacity=".6"/>
+  <!-- tower bases in the water -->
+  <path class="stone-side ln" d="M74 206 V198 H100 V206 Z"/>
+  <path class="stone-side ln" d="M154 206 V198 H180 V206 Z"/>
+</svg>
