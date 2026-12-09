@@ -58,7 +58,9 @@ const Book = (() => {
   });
 
   // ---------------------------------------------------------------- the card book (src/screens/CardBook.tsx, loaded only when parked)
+  const toured = () => Flags.on('welcomeTiers') && GrooEngine.loadWelcome().then(w => w.tour('collection'), () => {});
   async function render(box) {
+    toured();
     const c = collection(), ui = await GrooEngine.loadScreens();
     ui.book(box, { names: NAMES, cards: c.cards(), owned: c.owned(), progress: c.progress() });
   }

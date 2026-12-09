@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { DEFAULT_CONFIG, LINES, gemsFor, levelOfBand, pickGame, play, readResult, type GameDef, type Heard, type Host, type MiniSaved, type Player } from '../../src/minigames/engine';
 import { decoy, dice, roll } from '../../src/minigames/games/dice';
 import { GAMES } from '../../src/minigames/index';
+import { emptySeen, heardRules, rulesHeard } from '../../src/engine/welcome';
 
 const seq = (xs: number[]) => { let i = 0; return () => xs[i++ % xs.length]; };
 function rng(seed = 7) { let x = seed; return () => { x = (x * 1103515245 + 12345) & 0x7fffffff; return x / 0x80000000; }; }
@@ -249,5 +250,30 @@ describe("goblin's dice", () => {
     for (const v of Object.values(LINES)) for (const id of typeof v === 'string' ? [v] : Array.isArray(v) ? v : Object.values(v)) used.add(id);
     for (const id of used) expect(lines[id], id).toBeTruthy();
     expect(GAMES.map(g => g.id)).toContain('dice');
+  });
+});
+
+describe('rules twice, then a reminder (docs/WELCOME.md, welcomeTiers)', () => {
+  test('the full rules the first two times, then the one-line reminder; "how do I play?" brings the full rules back', async () => {
+    let seen = emptySeen();
+    const withSeen = (t: ReturnType<typeof host>) => Object.assign(t.h, {
+      rules: (g: string) => rulesHeard(seen, kids, g), heardRules: (g: string) => { seen = heardRules(seen, kids, g); }, has: () => true,
+    });
+    const intros: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const t = host({ players: kids, heard: Array(8).fill(R('right')) });
+      await play(withSeen(t), dice, { rounds: 1 }, { rarity: 'common', key: 'k' + i });
+      intros.push(t.said.find(s => s.startsWith('mg_dice_intro') || s.startsWith('mg_dice_remind'))!);
+    }
+    expect(intros).toEqual(['mg_dice_intro', 'mg_dice_intro', 'mg_dice_remind1', 'mg_dice_remind2']);
+    const t = host({ players: kids, heard: [R('unsure', 'rules'), ...Array(8).fill(R('right'))] });
+    await play(withSeen(t), dice, { rounds: 1 }, { rarity: 'common', key: 'k9' });
+    expect(t.said.filter(s => s === 'mg_dice_intro')).toHaveLength(1);   // the reminder at the start, the full rules on request
+    expect(readResult({ kind: 'command', command: 'howto', spoke: true, why: 'understood' }).command).toBe('rules');
+  });
+  test('without the flag (no counts) the rules always play in full', async () => {
+    const t = host({ players: kids, heard: Array(8).fill(R('right')) });
+    await play(t.h, dice, { rounds: 1 }, { rarity: 'common', key: 'k' });
+    expect(t.said).toContain('mg_dice_intro');
   });
 });

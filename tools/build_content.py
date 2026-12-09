@@ -143,6 +143,16 @@ def read_juniper(path, where):
                                         **common(b)), {lid: b.get('say', '')}
 
 
+def read_welcome(path, where):
+    """Juniper's greetings and how-to lines (content/welcome.json, docs/WELCOME.md): one line item each, with its tier."""
+    tiers = ('first', 'howto', 'newcomer', 'short', 'early', 'tip', 'returning', 'regular', 'last_stars', 'last_cards', 'last_places')
+    for n, b in enumerate(json.load(open(path, encoding='utf-8')).get('lines') or []):
+        lid, tier = b.get('id'), b.get('tier')
+        if tier not in tiers:
+            raise SystemExit(f'{where} line {n + 1}: tier must be one of {", ".join(tiers)}')
+        yield f'{where} line {n + 1}', item(id=lid, type='line', text=b.get('say', ''), topic='fun', voice={'say': lid}, data={'tier': tier}), {lid: b.get('say', '')}
+
+
 def read_world_places(path, where):
     w = json.load(open(path, encoding='utf-8'))
     for kind, info in w.get('places', {}).items():
@@ -405,6 +415,7 @@ SOURCES = [
     ('content/collectibles.json', read_collectibles),
     ('content/surprises.json', read_surprises),
     ('content/minigames.json', read_minigames),
+    ('content/welcome.json', read_welcome),
     ('content/chests.json', read_chests),
     ('world.json', read_world_places),
     ('places.json', read_places),

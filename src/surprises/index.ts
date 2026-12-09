@@ -17,6 +17,7 @@ import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
 import { play, type Sound } from './sounds';
 import { CSS as MAP_CSS, ICON, cfg, scatter, reached, spotted, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { emptySeen, heardRules, rulesHeard, type Seen } from '../engine/welcome';
 import { openChest, configFrom, levelOfBand, readResult, sound as mgSound, notes as mgNotes, type Card as GameCard, type Host as GameHost, type Item as GameItem, type MiniSaved, type Nearby, type Rarity } from '../minigames';
 
 export { simulate, GAPS, WEIGHTS, CATEGORIES } from '../engine/beats/scheduler';
@@ -75,6 +76,8 @@ export interface GameEnv {
   level(): string | null;
   /** Published content of a type (riddles, eggs, tunes…). */
   items(type: string): readonly GameItem[];
+  /** What riders have heard (welcomeTiers flag on): each game's rules in full twice, then a reminder. null: off. */
+  seen?: { get(): Seen; set(v: Seen): void } | null;
 }
 /** The Studio's simulator opens a chest by setting this on the game's window (same origin only): a game, and the
  *  content item to play, which may be one still in review. words: false plays the two-choice fallback. */
@@ -109,6 +112,7 @@ function gameEnv(): GameEnv | null {
     chestNow: () => new URLSearchParams(location.search).get('chest'),
     level: () => saved.get('level') ?? null,
     items: t => Content.query(t),
+    seen: Flags.on('welcomeTiers') ? { get: () => saved.get('seen') ?? emptySeen(), set: v => saved.set('seen', v) } : null,
   };
 }
 
@@ -513,6 +517,9 @@ function make(h: Host) {
       notes: (seq, n, bpm) => mgNotes(h.audio(), seq, n, bpm),
       items: t => [...G.items(t), ...(pool ?? []).filter(x => x.type === t && !G.items(t).some(i => i.id === x.id))],
       nearby, effect,
+      rules: G.seen ? g => rulesHeard(G.seen!.get(), players(), g) : undefined,
+      heardRules: G.seen ? g => G.seen!.set(heardRules(G.seen!.get(), players(), g)) : undefined,
+      has: id => !!G.line(id),
     };
     if (answers) {   // the Studio's simulator: pretend riders, in real time, with the level meter moving
       let n = 0;

@@ -250,6 +250,6 @@ const Together = (() => {
 
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, quiet: () => !!pace && pace.quiet() };
+  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, quiet: () => !!pace && pace.quiet() };
 })();
 Together.init();

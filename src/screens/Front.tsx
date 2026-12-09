@@ -46,6 +46,8 @@ export type GrownUpsProps = RiderChoices & {
   silly: boolean | null; onSilly: (v: boolean) => void;
   treasures: string | null; onTreasures: (v: string) => void;
   tester: boolean | null;
+  /** welcomeTiers: Juniper remembers what each rider has heard. replay: the full introduction next trip; reset (tester mode): forget everything. */
+  welcome: boolean; onWelcome: (what: 'replay' | 'reset') => Promise<unknown>;
   map: boolean; onMap: (v: boolean) => void;
   detail: string; onDetail: (v: string) => void;
   level: string; onLevel: (v: string) => void;
@@ -284,6 +286,7 @@ function Hold({ on, set }: { on: boolean; set: (v: boolean) => void }) {
 }
 
 export function GrownUps(p: GrownUpsProps) {
+  const [done, setDone] = useState<'replay' | 'reset' | null>(null);
   const { open, form } = useRiderForm(p);
   const img = Object.fromEntries(p.avatars.map(a => [a.id, a.img]));
   const call = Object.fromEntries(p.callsigns.map(c => [c.id, c.text]));
@@ -304,7 +307,10 @@ export function GrownUps(p: GrownUpsProps) {
         {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and stars at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>
           <Seg label="Map treasures" value={p.treasures} set={p.onTreasures} list={[{ id: 'off', text: 'Off' }, { id: 'nearby', text: 'Nearby only' }, { id: 'everywhere', text: 'Everywhere' }]} /></div>}
         {p.tester != null && <div className="fr-row"><span className="t"><b>Tester mode{p.tester ? ': on' : ''}</b><small>For the owner's account only. Speech bench and test tools, on this device. Never sends a child's voice anywhere.</small></span>
-          <div className="fr-btns"><button id="testeropen" type="button" onClick={() => { location.href = 'tester.html'; }}>Tester tools</button></div></div>}
+          <div className="fr-btns"><button id="testeropen" type="button" onClick={() => { location.href = 'tester.html'; }}>Tester tools</button>
+            {p.welcome && p.tester && <button id="seenreset" type="button" onClick={() => { void p.onWelcome('reset').then(() => setDone('reset')); }}>{done === 'reset' ? 'Forgotten' : "Reset what I've seen"}</button>}</div></div>}
+        {p.welcome && <div className="fr-row"><span className="t"><b>Introduction</b><small>Juniper explains how to play on the first trip only, then keeps it short. Anyone can ask her "How do I play?" at any time.</small></span>
+          <div className="fr-btns"><button id="introreplay" type="button" onClick={() => { void p.onWelcome('replay').then(() => setDone('replay')); }}>{done === 'replay' ? 'Next trip: the full introduction' : 'Replay the introduction'}</button></div></div>}
         <div className="fr-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}><span className="t"><b>Questions</b><small>Juniper mixes easy, medium and hard questions, leaning easy.</small></span>
           <Seg label="Questions" value={p.level} set={p.onLevel} list={[{ id: 'easier', text: 'Easier' }, { id: 'mixed', text: 'Mixed' }, { id: 'harder', text: 'Harder' }]} /></div>
       </div>

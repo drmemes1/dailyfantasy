@@ -1,5 +1,5 @@
 {
-  "about": "Chest mini-games (docs/MINIGAMES.md). lines: everything Juniper says in the games. Each id names its recording (never change an id once published); card is shown on the surprise card, say is spoken (recorded by the build). config: which games are on, which chest rarities drop each game and how often (weights), the stars for a full game and for a game with no right answer (the gems setting; stars are the one currency), and the bonus for a finished set. Never anything for speed.",
+  "about": "Chest mini-games (docs/MINIGAMES.md). lines: everything Juniper says in the games. A game's rules line (mg_<game>_intro) plays the first two times each rider plays it; after that, its one-line reminders mg_<game>_remind1 and 2 take turns (with the welcomeTiers flag on). Each id names its recording (never change an id once published); card is shown on the surprise card, say is spoken (recorded by the build). config: which games are on, which chest rarities drop each game and how often (weights), the stars for a full game and for a game with no right answer (the gems setting; stars are the one currency), and the bonus for a finished set. Never anything for speed.",
   "config": {
     "enabled": {
       "dice": true,
@@ -193,6 +193,14 @@
     "mg_dice_intro": {
       "card": "Goblin's dice!",
       "say": "A goblin pops out of the chest with his dice! Shout the total before he finishes counting on his fingers."
+    },
+    "mg_dice_remind1": {
+      "card": "Goblin's dice again! Add them up and say the total.",
+      "say": "Goblin's dice again! Add them up and say the total."
+    },
+    "mg_dice_remind2": {
+      "card": "Here comes the goblin with his dice. You know what to do!",
+      "say": "Here comes the goblin with his dice. You know what to do!"
     },
     "mg_dice_roll": {
       "card": "Rattle, rattle, roll!",
@@ -426,6 +434,14 @@
       "card": "A locked box!",
       "say": "A locked box! It only opens for a riddle. Ready?"
     },
+    "mg_riddle_remind1": {
+      "card": "A riddle box! Ready?",
+      "say": "A riddle box! Ready?"
+    },
+    "mg_riddle_remind2": {
+      "card": "Another locked box. Riddle time!",
+      "say": "Another locked box. Riddle time!"
+    },
     "mg_box_opens": {
       "card": "The box clicks open!",
       "say": "Click! The box pops open!"
@@ -441,6 +457,14 @@
     "mg_echo_intro": {
       "card": "An echo shell!",
       "say": "An echo shell! I play some sounds, and you say them back in the same order."
+    },
+    "mg_echo_remind1": {
+      "card": "The echo shell! Say the sounds back in order.",
+      "say": "The echo shell! Say the sounds back in order."
+    },
+    "mg_echo_remind2": {
+      "card": "Echo shell time! Listen, then copy me.",
+      "say": "Echo shell time! Listen, then copy me."
     },
     "mg_echo_listen": {
       "card": "Listen…",
@@ -481,6 +505,14 @@
     "mg_tune_intro": {
       "card": "A music box!",
       "say": "A music box! Listen to the tune. Do you know what it is?"
+    },
+    "mg_tune_remind1": {
+      "card": "The music box! Can you name the tune?",
+      "say": "The music box! Can you name the tune?"
+    },
+    "mg_tune_remind2": {
+      "card": "A music box again. Listen closely!",
+      "say": "A music box again. Listen closely!"
     },
     "mg_tune_what": {
       "card": "What tune is it?",
@@ -533,6 +565,14 @@
     "mg_compass_intro": {
       "card": "A magic compass!",
       "say": "A magic compass! It spins and spins, and points at something."
+    },
+    "mg_compass_remind1": {
+      "card": "The magic compass again! Let's see where it points.",
+      "say": "The magic compass again! Let's see where it points."
+    },
+    "mg_compass_remind2": {
+      "card": "Spin, spin, spin! The compass is pointing.",
+      "say": "Spin, spin, spin! The compass is pointing."
     },
     "mg_spot_passengers": {
       "card": "Passengers, look out!",
@@ -674,6 +714,14 @@
       "card": "A story stone!",
       "say": "A story stone! I start a story, and you each add a bit. Here we go."
     },
+    "mg_story_remind1": {
+      "card": "A story stone! You know how it works: add a bit each.",
+      "say": "A story stone! You know how it works: add a bit each."
+    },
+    "mg_story_remind2": {
+      "card": "Story time! I'll start, and you carry on.",
+      "say": "Story time! I'll start, and you carry on."
+    },
     "mg_story_first": {
       "card": "What happens next?",
       "say": "What happens next? Tell us!"
@@ -722,6 +770,14 @@
       "card": "A potion bottle!",
       "say": "A potion bottle! It fizzes. Which potion should the car drink?"
     },
+    "mg_potion_remind1": {
+      "card": "Another potion! Which one should the car drink?",
+      "say": "Another potion! Which one should the car drink?"
+    },
+    "mg_potion_remind2": {
+      "card": "Fizz, fizz! Time to pick a potion.",
+      "say": "Fizz, fizz! Time to pick a potion."
+    },
     "mg_fx_tiny": {
       "card": "Tiny!",
       "say": "Tiny!"
@@ -753,6 +809,14 @@
     "mg_chicken_intro": {
       "card": "A rubber chicken!",
       "say": "It's… a rubber chicken!"
+    },
+    "mg_chicken_remind1": {
+      "card": "The rubber chicken is back!",
+      "say": "The rubber chicken is back!"
+    },
+    "mg_chicken_remind2": {
+      "card": "Squeak! It's the rubber chicken again.",
+      "say": "Squeak! It's the rubber chicken again."
     },
     "mg_chicken_1": {
       "card": "Why did the chicken cross the road?",

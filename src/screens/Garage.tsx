@@ -22,6 +22,8 @@ export type GarageProps = {
   /** Keeps an approved drawing. False if it could not be kept. */
   onDrawing: (url: string) => boolean;
   onStart: () => void;
+  /** "Start the trip", or "Back to the map" when opened from the map during the trip. */
+  startLabel?: string;
   /** The family's places: real places whose fun fact they have heard, newest last (kept on this device). */
   places: { name: string; type: string }[];
   /** Back to Home, when the garage was opened from there. */
@@ -152,7 +154,7 @@ export function Garage(p: GarageProps) {
           <div className="sub" id="stars"><b id="starCount">{p.stars}</b> stars · <span id="starNote">{p.canSpend ? note : 'Right answers earn stars. Prizes and upgrades are coming soon.'}</span></div>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>{p.onBack && <button className="soft" id="garageBack" onClick={p.onBack}>Back</button>}
-          <button className="go" id="startTrip" onClick={p.onStart}>Start the trip</button></div>
+          <button className="go" id="startTrip" onClick={p.onStart}>{p.startLabel ?? 'Start the trip'}</button></div>
       </div>
       <div className="hero">
         <div className="sun"></div><div className="hill1"></div><div className="hill2"></div><div className="road"></div><div className="lane"></div>
@@ -181,7 +183,7 @@ export function Garage(p: GarageProps) {
       </div>
       <div id="places"><span className="label">Places we've learned about · {p.places.length}</span>
         {p.places.length
-          ? <div className="shapes" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>{p.places.slice().reverse().slice(0, 24).map(x => <span key={x.type + x.name} className="placechip" style={{ background: '#fff', borderRadius: 18, padding: '10px 16px', display: 'flex', flexDirection: 'column', fontSize: 17 }}><b>{x.name}</b><small style={{ opacity: .7 }}>{x.type === 'landmark' ? 'Landmark' : x.type.replace(/_/g, ' ')}</small></span>)}</div>
+          ? <div className="shapes" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>{p.places.slice().reverse().slice(0, 24).map(x => <span key={x.type + x.name} className="placechip" style={{ background: '#fff', borderRadius: 18, padding: '10px 16px', display: 'flex', flexDirection: 'column', fontSize: 17 }}><b>{x.name}</b><small style={{ opacity: .7 }}>{x.type === 'landmark' ? 'Landmark' : (x.type.charAt(0).toUpperCase() + x.type.slice(1)).replace(/_/g, ' ')}</small></span>)}</div>
           : <div className="sub">When Juniper spots a real place, say yes to its fun fact and it joins your collection here.</div>}
       </div>
     </div>

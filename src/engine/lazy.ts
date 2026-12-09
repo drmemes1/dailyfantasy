@@ -7,6 +7,7 @@ import type * as Tesla from '../tesla/index';
 import type * as Hear from '../hear/index';
 import type * as Shop from '../shop/index';
 import type * as Convert from '../convert/index';
+import type * as Welcome from '../welcome/index';
 export type GrooScreens = typeof Screens;
 export type GrooAi = typeof Ai;
 export type GrooSurprises = typeof Surprises;
@@ -14,6 +15,7 @@ export type GrooTesla = typeof Tesla;
 export type GrooHear = typeof Hear;
 export type GrooShop = typeof Shop;
 export type GrooConvert = typeof Convert;
+export type GrooWelcome = typeof Welcome;
 
 const loading = new Map<string, Promise<unknown>>();
 function load<T>(src: string, name: string): Promise<T> {
@@ -38,8 +40,12 @@ export const loadSurprises = (src = 'surprises.js') => load<GrooSurprises>(src, 
 export const loadTesla = (src = 'tesla.js') => load<GrooTesla>(src, 'GrooTesla');
 /** On-device listening's recognizer (hear.js); GrooEngine.onDeviceSpeech() loads it on first use. */
 export const loadHear = (src = 'hear.js') => load<GrooHear>(src, 'GrooHear');
+/** Greetings by tier and what each rider has seen (welcome.js, welcomeTiers flag). */
+export const loadWelcome = (src = 'welcome.js') => load<GrooWelcome>(src, 'GrooWelcome');
+/** Ask Groo (ask.js, a plain script beside the game page that sets window.GrooAsk); fetched on the first tap. */
+export const loadAsk = (src = 'ask.js') => load<{ open(): void; close(): void }>(src, 'GrooAsk');
 /** The garage screen's rules (garage.js, a plain script that sets window.GrooGarage); fetched the first time it opens. */
-export const loadGarage = (src = 'garage.js') => load<{ show(): Promise<void>; startWith(f: () => void): void; backTo(f: () => void): void }>(src, 'GrooGarage');
+export const loadGarage = (src = 'garage.js') => load<{ show(): Promise<void>; startWith(f: () => void): void; backTo(f: (() => void) | null): void; trip(back: () => void): Promise<void>; close(): void }>(src, 'GrooGarage');
 /** The star shop (shop.js); the garage loads it when it opens. */
 export const loadShop = (src = 'shop.js') => load<GrooShop>(src, 'GrooShop');
 /** The one-off hearts-to-stars move (convert.js); loaded only when old counts exist. */

@@ -4,7 +4,7 @@
 // Stars: a ride with a price is bought once from the star shop (shop.js), with a second tap to be sure. Spending stays
 // behind the economy flag until prizes and upgrades are built out; the ride the family already uses is never taken away.
 window.GrooGarage = (() => {
-  let onStart = () => {}, onBack = null;
+  let onStart = () => {}, onBack = null, onTrip = false;
   const spendOn = () => Flags.on('economy');
   let shop = null;   // the star shop (shop.js), fetched the first time the garage opens
   const owns = (s, ride) => !spendOn() || s.id === ride.shape || shop.owns('ride', s.id);
@@ -21,13 +21,19 @@ window.GrooGarage = (() => {
       onRide: r => { Cars.save(r); draw(); },
       onBuy: id => { const ok = buy(id); draw(); return ok; },
       onDrawing: url => !!Cars.saveDrawing(url),
-      onStart: () => onStart(),
+      onStart: () => onStart(), startLabel: onTrip ? 'Back to the map' : 'Start the trip',
       onBack: onBack && (() => { document.getElementById('garage').style.display = 'none'; onBack(); }),
     });
   }
-  async function show() {
-    document.getElementById('garage').style.display = 'block';
+  async function show(trip = false) {   // trip: opened from the map while parked, during the trip
+    onTrip = trip;
+    if (Flags.on('welcomeTiers')) GrooEngine.loadWelcome().then(w => w.tour('garage'), () => {});   // what each rider has seen
+    const g = document.getElementById('garage'); g.style.display = 'block'; g.classList.toggle('ontrip', trip);
     await draw();
   }
-  return { show, startWith: f => { onStart = f; }, backTo: f => { onBack = f; } };
+  // During the trip: tapping the map while parked opens the garage (index.html), with "Back to the map" instead of
+  // "Start the trip". It closes the moment the car moves.
+  const close = () => { const g = document.getElementById('garage'); g.style.display = 'none'; g.classList.remove('ontrip'); };
+  const trip = back => { onStart = back; onBack = null; return show(true); };
+  return { show, startWith: f => { onStart = f; }, backTo: f => { onBack = f; }, trip, close };
 })();
