@@ -1222,7 +1222,8 @@
       "n": 8,
       "towns": [
         "Queens"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "camden-nj",
@@ -1237,7 +1238,8 @@
         "Cherry Hill",
         "Haddonfield",
         "Collingswood"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "atlantic-city-nj",
@@ -1252,7 +1254,8 @@
         "Margate City",
         "Ventnor City",
         "Galloway Township"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "ocean-city-nj",

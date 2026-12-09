@@ -16961,6 +16961,550 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "jacob-riis-park",
+      "qid": "Q6119176",
+      "osm": false,
+      "name": "Jacob Riis Park",
+      "kind": "park",
+      "lat": 40.56865,
+      "lon": -73.87219,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rockaways-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jacob-riis-park-day.png",
+        "night": "assets/landmarks/jacob-riis-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Jacob Riis Park is a big seaside park with a sandy beach and a grand old brick bathhouse where swimmers have changed for nearly a hundred years.",
+        "spot": "Look, the big brick bathhouse by the beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rockaway-beach",
+      "qid": "Q34711903",
+      "osm": false,
+      "name": "Rockaway Beach",
+      "kind": "beach",
+      "lat": 40.57139,
+      "lon": -73.85139,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rockaways-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rockaway-beach-day.png",
+        "night": "assets/landmarks/rockaway-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Rockaway Beach is a long sandy beach with a boardwalk beside the ocean. Lots of New Yorkers come here to swim, build sandcastles and learn to surf.",
+        "spot": "Can you see the ocean waves at Rockaway Beach?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marine-parkway-gil-hodges-memorial-bridge",
+      "qid": "Q2487804",
+      "osm": false,
+      "name": "Marine Parkway-Gil Hodges Memorial Bridge",
+      "kind": "bridge",
+      "lat": 40.57344,
+      "lon": -73.88494,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rockaways-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marine-parkway-gil-hodges-memorial-bridge-day.png",
+        "night": "assets/landmarks/marine-parkway-gil-hodges-memorial-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The middle of this bridge can lift straight up between its two tall towers to let big boats sail underneath. It is named after Gil Hodges, a famous baseball player.",
+        "spot": "Look, a bridge with two tall towers that can lift up!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-tilden",
+      "qid": "Q5472178",
+      "osm": false,
+      "name": "Fort Tilden",
+      "kind": "fort",
+      "lat": 40.56145,
+      "lon": -73.89552,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rockaways-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-tilden-day.png",
+        "night": "assets/landmarks/fort-tilden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Tilden was once an army fort that guarded the way into New York Harbor. Today it is a wild park with sand dunes, a quiet beach and old concrete bunkers.",
+        "spot": "Spot the old fort hiding in the sand dunes!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "floyd-bennett-field",
+      "qid": "Q1430350",
+      "osm": false,
+      "name": "Floyd Bennett Field",
+      "kind": "airport",
+      "lat": 40.59108,
+      "lon": -73.89373,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rockaways-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/floyd-bennett-field-day.png",
+        "night": "assets/landmarks/floyd-bennett-field-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Floyd Bennett Field was New York City's very first city airport, where famous pilots once took off. Now it is a park where families camp and fly kites.",
+        "spot": "Look, the old airport with its little control tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "benjamin-franklin-bridge",
+      "qid": "Q817485",
+      "osm": false,
+      "name": "Benjamin Franklin Bridge",
+      "kind": "suspension_bridge",
+      "lat": 39.953,
+      "lon": -75.134,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "camden-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/benjamin-franklin-bridge-day.png",
+        "night": "assets/landmarks/benjamin-franklin-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Ben Franklin Bridge joins New Jersey and Philadelphia across the Delaware River. When it opened in 1926 it was the longest suspension bridge in the world!",
+        "spot": "Look, the giant Ben Franklin Bridge over the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "adventure-aquarium",
+      "qid": "Q12052749",
+      "osm": false,
+      "name": "Adventure Aquarium",
+      "kind": "aquarium",
+      "lat": 39.94544,
+      "lon": -75.1315,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "camden-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/adventure-aquarium-day.png",
+        "night": "assets/landmarks/adventure-aquarium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Adventure Aquarium has hippos, penguins and sharks. You can even walk across a rope bridge right over a big tank full of sharks!",
+        "spot": "Can you see the aquarium with the wavy roof?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "battleship-new-jersey",
+      "qid": "Q4873237",
+      "osm": false,
+      "name": "Battleship New Jersey",
+      "kind": "museum",
+      "lat": 39.94011,
+      "lon": -75.13196,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "camden-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/battleship-new-jersey-day.png",
+        "night": "assets/landmarks/battleship-new-jersey-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This giant battleship sailed the oceans for many years and now floats on the river as a museum. Families can explore it and even sleep aboard overnight!",
+        "spot": "Look, a giant grey battleship on the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "walt-whitman-house",
+      "qid": "Q7964081",
+      "osm": false,
+      "name": "Walt Whitman House",
+      "kind": "museum",
+      "lat": 39.94239,
+      "lon": -75.12347,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "camden-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/walt-whitman-house-day.png",
+        "night": "assets/landmarks/walt-whitman-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The famous poet Walt Whitman lived in this little house when he was old. He wrote a big book of poems about America called Leaves of Grass.",
+        "spot": "Spot the little house where a famous poet lived!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cooper-river-park",
+      "qid": "Q34856883",
+      "osm": false,
+      "name": "Cooper River Park",
+      "kind": "park",
+      "lat": 39.92459,
+      "lon": -75.06668,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "camden-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cooper-river-park-day.png",
+        "night": "assets/landmarks/cooper-river-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cooper River Park wraps around a long, calm lake where rowing teams race their boats. Families come here to walk, bike and watch the boats glide by.",
+        "spot": "Look, the long lake where rowers race!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "haddy-the-hadrosaurus",
+      "qid": null,
+      "osm": true,
+      "name": "Haddy the Hadrosaurus",
+      "kind": "statue",
+      "lat": 39.89706,
+      "lon": -75.03437,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "camden-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/haddy-the-hadrosaurus-day.png",
+        "night": "assets/landmarks/haddy-the-hadrosaurus-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, one of the first dinosaur skeletons ever found was dug up in Haddonfield. This big statue of the Hadrosaurus, called Haddy, celebrates it!",
+        "spot": "Look, a dinosaur statue! Can you say hello to Haddy?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "indian-king-tavern",
+      "qid": "Q14705648",
+      "osm": false,
+      "name": "Indian King Tavern",
+      "kind": "museum",
+      "lat": 39.89902,
+      "lon": -75.03045,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "camden-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/indian-king-tavern-day.png",
+        "night": "assets/landmarks/indian-king-tavern-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old tavern in Haddonfield is where New Jersey's leaders met in 1777, during the American Revolution. Today it is a museum.",
+        "spot": "Spot the old brick tavern with the hanging sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lucy-the-elephant",
+      "qid": "Q1873754",
+      "osm": false,
+      "name": "Lucy the Elephant",
+      "kind": "monument",
+      "lat": 39.32084,
+      "lon": -74.51161,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "atlantic-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lucy-the-elephant-day.png",
+        "night": "assets/landmarks/lucy-the-elephant-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lucy is a giant elephant you can walk inside! She was built in 1881, has windows in her sides and a lookout on her back.",
+        "spot": "Look, a giant elephant on the beach! Hello, Lucy!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "absecon-lighthouse",
+      "qid": "Q4669685",
+      "osm": false,
+      "name": "Absecon Lighthouse",
+      "kind": "lighthouse",
+      "lat": 39.36611,
+      "lon": -74.41417,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "atlantic-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/absecon-lighthouse-day.png",
+        "night": "assets/landmarks/absecon-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Absecon Lighthouse is the tallest lighthouse in New Jersey. Visitors can climb its winding stairs all the way to the top.",
+        "spot": "Look up, the tallest lighthouse in New Jersey!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "steel-pier",
+      "qid": "Q1455092",
+      "osm": false,
+      "name": "Steel Pier",
+      "kind": "pier",
+      "lat": 39.35715,
+      "lon": -74.41883,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "atlantic-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/steel-pier-day.png",
+        "night": "assets/landmarks/steel-pier-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Steel Pier is an amusement park built on a long pier over the ocean, with a giant Ferris wheel and rides above the waves.",
+        "spot": "Can you see the big Ferris wheel over the ocean?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "boardwalk-hall",
+      "qid": "Q887566",
+      "osm": false,
+      "name": "Boardwalk Hall",
+      "kind": "arena",
+      "lat": 39.355,
+      "lon": -74.4386,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "atlantic-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/boardwalk-hall-day.png",
+        "night": "assets/landmarks/boardwalk-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Boardwalk Hall is a huge old hall right on the boardwalk. Inside is one of the biggest pipe organs in the whole world!",
+        "spot": "Look, the giant hall on the boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "atlantic-city-aquarium",
+      "qid": null,
+      "osm": true,
+      "name": "Atlantic City Aquarium",
+      "kind": "aquarium",
+      "lat": 39.37698,
+      "lon": -74.4202,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "atlantic-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/atlantic-city-aquarium-day.png",
+        "night": "assets/landmarks/atlantic-city-aquarium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This aquarium by the water shows fish and other sea creatures that live in the ocean and bays near the Jersey Shore.",
+        "spot": "Spot the aquarium with a fish on its roof!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
