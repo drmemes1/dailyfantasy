@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Count Basie Theatre: the old brick theatre on the main street, with tall arched windows, a glowing marquee over the doors and a tall lit-up blade sign. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="112" ry="22"/>
+  <ellipse class="stone" cx="128" cy="204" rx="112" ry="20" opacity=".8"/>
+  <!-- the hall -->
+  <path class="brick-side ln" d="M198 200 L214 190 V66 L198 76 Z"/>
+  <path class="stone-side ln" d="M50 76 L66 66 H214 L198 76 Z"/>
+  <path class="brick ln" d="M50 200 V76 H198 V200 Z"/>
+  <path class="stone ln" d="M46 84 V74 H202 V84 Z"/>
+  <path class="stone" d="M50 146 h148 v4 h-148 z"/>
+  <path class="ln-thin" d="M50 146 H198 M50 150 H198"/>
+  <!-- three tall arched windows -->
+  <g class="stone ln"><path d="M68 140 V106 A12 12 0 0 1 92 106 V140 Z M112 140 V106 A12 12 0 0 1 136 106 V140 Z M156 140 V106 A12 12 0 0 1 180 106 V140 Z"/></g>
+  <g class="window"><path d="M72 138 V106 A8 8 0 0 1 88 106 V138 Z M116 138 V106 A8 8 0 0 1 132 106 V138 Z M160 138 V106 A8 8 0 0 1 176 106 V138 Z"/></g>
+  <path class="ln-thin" d="M80 98 V138 M124 98 V138 M168 98 V138"/>
+  <path class="window" d="M64 90 h8 v6 h-8 z M92 90 h8 v6 h-8 z M120 90 h8 v6 h-8 z M148 90 h8 v6 h-8 z M176 90 h8 v6 h-8 z"/>
+  <!-- the doors -->
+  <path class="stone-dark ln" d="M70 200 V176 H178 V200 Z"/>
+  <path class="window" d="M76 200 V180 H94 V200 Z M100 200 V180 H118 V200 Z M130 200 V180 H148 V200 Z M154 200 V180 H172 V200 Z"/>
+  <!-- the marquee -->
+  <path class="gold-dark ln" d="M54 174 L194 174 L206 166 L66 166 Z"/>
+  <path class="gold ln" d="M54 174 H194 V160 H54 Z"/>
+  <path class="stone ln" d="M60 170 H188 V164 H60 Z"/>
+  <g class="window"><circle cx="58" cy="177" r="2"/><circle cx="70" cy="177" r="2"/><circle cx="82" cy="177" r="2"/><circle cx="94" cy="177" r="2"/><circle cx="106" cy="177" r="2"/><circle cx="118" cy="177" r="2"/><circle cx="130" cy="177" r="2"/><circle cx="142" cy="177" r="2"/><circle cx="154" cy="177" r="2"/><circle cx="166" cy="177" r="2"/><circle cx="178" cy="177" r="2"/><circle cx="190" cy="177" r="2"/></g>
+  <!-- the tall blade sign -->
+  <path class="roof-side ln" d="M120 160 L126 156 V30 L120 34 Z"/>
+  <path class="roof ln" d="M104 160 V34 H120 V160 Z"/>
+  <path class="gold ln" d="M100 36 L112 20 L124 36 Z"/>
+  <g class="window"><circle cx="112" cy="46" r="2.2"/><circle cx="112" cy="58" r="2.2"/><circle cx="112" cy="70" r="2.2"/><circle cx="112" cy="82" r="2.2"/><circle cx="112" cy="94" r="2.2"/><circle cx="112" cy="106" r="2.2"/><circle cx="112" cy="118" r="2.2"/><circle cx="112" cy="130" r="2.2"/><circle cx="112" cy="142" r="2.2"/><circle cx="112" cy="154" r="2.2"/></g>
+</svg>

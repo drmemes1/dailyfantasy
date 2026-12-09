@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- South Mountain Reservation: a forested ridge with a rocky ledge and Hemlock Falls splashing down into a stream, with a wooden footbridge below. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- the wooded mountain -->
+  <path class="grass-dark ln" d="M8 204 C30 120 70 70 130 60 C190 52 228 110 248 204 Z"/>
+  <path class="grass ln" d="M8 204 C26 150 58 112 100 104 C140 98 172 130 186 204 Z"/>
+  <!-- trees on the slopes -->
+  <g class="tree-dark ln"><circle cx="100" cy="72" r="13"/><circle cx="150" cy="66" r="14"/><circle cx="198" cy="96" r="14"/><circle cx="222" cy="134" r="14"/><circle cx="58" cy="108" r="13"/><circle cx="232" cy="176" r="13"/></g>
+  <g class="tree ln"><circle cx="122" cy="68" r="13"/><circle cx="176" cy="78" r="13"/><circle cx="80" cy="88" r="12"/><circle cx="40" cy="136" r="14"/><circle cx="30" cy="174" r="14"/><circle cx="214" cy="112" r="11"/><circle cx="70" cy="152" r="11"/></g>
+  <!-- the rocky ledge and the waterfall -->
+  <path class="stone-side ln" d="M112 104 L172 100 L180 196 L104 196 Z"/>
+  <path class="stone ln" d="M112 104 L172 100 L166 112 L118 116 Z"/>
+  <path class="stone-dark" d="M112 130 l16 -2 l-2 10 l-14 2 z M154 150 l18 -2 l2 12 l-18 2 z M108 170 l14 -2 l0 10 l-14 2 z" opacity=".6"/>
+  <path class="water ln" d="M130 110 L152 108 C154 140 156 170 160 196 L124 196 C128 170 130 140 130 110 Z"/>
+  <path class="light" d="M136 114 v76 h2.4 v-76 z M145 112 v80 h2.4 v-80 z" opacity=".75"/>
+  <!-- the splash pool and stream -->
+  <ellipse class="water ln" cx="142" cy="198" rx="34" ry="9"/>
+  <path class="water ln" d="M120 202 C106 210 96 214 82 226 L112 226 C122 216 134 210 150 206 Z"/>
+  <path class="light" d="M126 196 q6 -6 12 0 q6 -6 12 0 q6 -6 10 0" fill="none" opacity=".8"/>
+  <!-- the little wooden footbridge -->
+  <path class="roof-side ln" d="M80 214 H124 V220 H80 Z"/>
+  <path class="ln-thin cable" d="M80 206 H124 M84 206 V214 M102 206 V214 M120 206 V214"/>
+</svg>

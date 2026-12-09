@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Beacon station: the little brick station building and long covered platform beside the railroad tracks, the Hudson River just behind. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <!-- the river behind -->
+  <path class="grass-dark ln" d="M8 92 C50 76 110 80 150 70 C190 62 226 72 248 80 V100 H8 Z"/>
+  <path class="water ln" d="M8 98 H248 V132 H8 Z"/>
+  <path class="light" d="M40 114 h24 M170 108 h28" stroke="none" opacity=".5"/>
+  <!-- the ground -->
+  <path class="grass ln" d="M8 130 H248 V208 C180 222 70 222 8 208 Z"/>
+  <!-- the tracks -->
+  <path class="stone-dark ln" d="M8 142 H248 V160 H8 Z"/>
+  <g class="ln-thin cable"><path d="M8 147 H248 M8 155 H248"/></g>
+  <path class="ln-thin" d="M18 142 V160 M34 142 V160 M50 142 V160 M66 142 V160 M82 142 V160 M98 142 V160 M114 142 V160 M130 142 V160 M146 142 V160 M162 142 V160 M178 142 V160 M194 142 V160 M210 142 V160 M226 142 V160 M242 142 V160" opacity=".35"/>
+  <!-- the long platform with its canopy -->
+  <path class="stone ln" d="M8 160 H248 V168 H8 Z"/>
+  <g class="steel-dark ln"><path d="M24.5 196 V172 H27.5 V196 Z M56.5 196 V172 H59.5 V196 Z M208.5 196 V172 H211.5 V196 Z M236.5 196 V172 H239.5 V196 Z"/></g>
+  <!-- the brick station building -->
+  <path class="brick-side ln" d="M180 206 L196 196 V156 L180 166 Z"/>
+  <path class="roof-side ln" d="M180 166 L196 156 L176 128 L160 138 Z"/>
+  <path class="brick ln" d="M76 206 V166 H180 V206 Z"/>
+  <path class="roof ln" d="M64 168 L88 136 H176 L196 168 Z"/>
+  <path class="roof-side" d="M64 168 H186 L190 162 H69 Z" opacity=".8"/>
+  <path class="stone ln" d="M72 172 H184 V176 H72 Z"/>
+  <g class="window ln"><path d="M88 182 h16 v16 h-16 z M152 182 h16 v16 h-16 z"/></g>
+  <path class="ln-thin" d="M96 182 V198 M160 182 V198"/>
+  <path class="copper ln" d="M118 206 V182 A10 10 0 0 1 138 182 V206 Z"/>
+  <path class="stone-side ln" d="M126 136 V126 H138 V136 Z"/>
+  <!-- the platform canopy -->
+  <path class="steel-side ln" d="M8 168 L22 168 L22 172 L8 172 Z"/>
+  <path class="copper ln" d="M10 170 L20 164 H70 V170 Z M196 170 L206 164 H248 V170 Z"/>
+  <path class="copper-dark ln" d="M10 170 H70 V174 H10 Z M196 170 H248 V174 H196 Z"/>
+  <g class="tree ln"><circle cx="22" cy="200" r="9"/><circle cx="234" cy="202" r="9"/></g>
+</svg>

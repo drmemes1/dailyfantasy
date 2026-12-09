@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Poughkeepsie station: the grand old brick-and-stone station with three huge arched windows and a tiled hipped roof, beside the tracks and the Hudson. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <!-- the river behind -->
+  <path class="water ln" d="M8 112 H248 V140 H8 Z"/>
+  <path class="grass-dark ln" d="M8 112 C60 96 140 98 248 94 V112 Z"/>
+  <!-- the ground and tracks -->
+  <path class="grass ln" d="M8 138 H248 V208 C180 222 70 222 8 208 Z"/>
+  <path class="stone-dark ln" d="M8 142 H248 V154 H8 Z"/>
+  <g class="ln-thin cable"><path d="M8 145 H248 M8 151 H248"/></g>
+  <!-- the station -->
+  <path class="brick-side ln" d="M206 200 L222 190 V110 L206 120 Z"/>
+  <path class="roof-side ln" d="M206 120 L222 110 L198 84 L182 94 Z"/>
+  <path class="roof ln" d="M28 120 L54 88 H198 L222 114 L206 120 Z"/>
+  <path class="roof-side" d="M28 120 H206 L210 112 H34 Z" opacity=".8"/>
+  <path class="brick ln" d="M36 200 V120 H206 V200 Z"/>
+  <path class="stone ln" d="M32 126 V118 H210 V126 Z"/>
+  <path class="stone ln" d="M36 200 V188 H206 V200 Z"/>
+  <!-- three huge arched windows -->
+  <g class="stone ln"><path d="M52 188 V150 A18 18 0 0 1 88 150 V188 Z M103 188 V150 A18 18 0 0 1 139 150 V188 Z M154 188 V150 A18 18 0 0 1 190 150 V188 Z"/></g>
+  <g class="window"><path d="M56 186 V150 A14 14 0 0 1 84 150 V186 Z M107 186 V150 A14 14 0 0 1 135 150 V186 Z M158 186 V150 A14 14 0 0 1 186 150 V186 Z"/></g>
+  <path class="ln-thin" d="M70 136 V186 M121 136 V186 M172 136 V186 M56 160 H84 M107 160 H135 M158 160 H186"/>
+  <!-- the clock-free gable centre and roof vents -->
+  <path class="stone ln" d="M112 100 L121 88 L130 100 Z"/>
+  <!-- the platform canopy -->
+  <path class="copper ln" d="M8 164 L18 158 H36 V164 Z M206 164 L216 158 H248 V164 Z"/>
+  <path class="copper-dark ln" d="M8 164 H36 V168 H8 Z M206 164 H248 V168 H206 Z"/>
+  <g class="tree ln"><circle cx="18" cy="198" r="9"/><circle cx="234" cy="200" r="9"/></g>
+</svg>

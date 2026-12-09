@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Historic Fanwood Train Station Park: a little Victorian station with a wide bracketed roof, a platform, a lamp and the rails in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="120" ry="26" opacity=".35"/>
+  <!-- trees in the park -->
+  <g class="tree-dark ln"><circle cx="222" cy="140" r="16"/><circle cx="30" cy="146" r="13"/></g>
+  <g class="tree ln"><circle cx="230" cy="120" r="16"/><circle cx="208" cy="122" r="12"/><circle cx="26" cy="128" r="14"/></g>
+  <!-- the platform -->
+  <path class="stone-side ln" d="M26 196 H230 V203 H26 Z"/>
+  <path class="stone ln" d="M26 196 L230 196 L222 186 L34 186 Z"/>
+  <!-- the station walls, board and batten -->
+  <path class="stone-side ln" d="M188 188 L200 180 V128 L188 136 Z"/>
+  <path class="sand ln" d="M60 188 V136 H188 V188 Z"/>
+  <path class="ln-thin" d="M68 150 V188 M76 150 V188 M84 150 V188 M92 150 V188 M100 150 V188 M140 150 V188 M148 150 V188 M156 150 V188 M164 150 V188 M172 150 V188 M180 150 V188" opacity=".4"/>
+  <path class="ln-thin" d="M192 146 V182 M196 143 V180" opacity=".4"/>
+  <!-- the chimney -->
+  <path class="brick-side ln" d="M158 102 L164 98 V74 L158 78 Z"/>
+  <path class="brick ln" d="M146 106 V78 H158 V102 Z"/>
+  <path class="stone ln" d="M144 78 H160 L166 74 H150 Z"/>
+  <!-- the wide overhanging roof -->
+  <path class="roof ln" d="M38 142 L210 142 L180 100 L76 100 Z"/>
+  <path class="roof-side ln" d="M210 142 L222 134 L184 96 L180 100 Z"/>
+  <path class="roof-side ln" d="M38 142 H210 V148 H38 Z"/>
+  <path class="shadow" d="M60 148 H188 V156 H60 Z"/>
+  <!-- the brackets under the eaves -->
+  <g class="stone ln"><path d="M60 162 V148 H48 Z M188 162 V148 H200 Z M90 156 V148 H82 Z M124 156 V148 H116 Z M158 156 V148 H150 Z"/></g>
+  <!-- windows, the bay and the door -->
+  <g class="stone ln"><path d="M68 156 h14 v24 h-14 z M88 156 h14 v24 h-14 z M150 156 h14 v24 h-14 z M168 156 h14 v24 h-14 z"/></g>
+  <g class="window"><path d="M71 159 h8 v18 h-8 z M91 159 h8 v18 h-8 z M153 159 h8 v18 h-8 z M171 159 h8 v18 h-8 z"/></g>
+  <path class="stone ln" d="M106 190 V154 H140 V190 Z"/>
+  <path class="window ln" d="M110 158 h8 v20 h-8 z M120 158 h8 v20 h-8 z M130 158 h7 v20 h-7 z"/>
+  <path class="stone-side ln" d="M104 154 H142 V150 H104 Z"/>
+  <!-- the two rails across the front -->
+  <path class="stone-dark" d="M24 212 H232 V228 H24 Z" opacity=".55"/>
+  <g class="brick-side ln"><path d="M32 210 h6 v20 h-6 z M52 210 h6 v20 h-6 z M72 210 h6 v20 h-6 z M92 210 h6 v20 h-6 z M112 210 h6 v20 h-6 z M132 210 h6 v20 h-6 z M152 210 h6 v20 h-6 z M172 210 h6 v20 h-6 z M192 210 h6 v20 h-6 z M212 210 h6 v20 h-6 z"/></g>
+  <path class="steel" d="M22 212 H234 V216 H22 Z M22 223 H234 V227 H22 Z"/>
+  <path class="ln-thin cable" d="M22 212 H234 M22 216 H234 M22 223 H234 M22 227 H234"/>
+  <!-- the old platform lamp -->
+  <path class="steel-dark ln" d="M38 194 h10 v4 h-10 z"/>
+  <path class="steel-dark ln" d="M41 194 V138 H45 V194 Z"/>
+  <path class="steel-dark ln" d="M35 136 L51 136 L43 126 Z"/>
+  <path class="window ln" d="M37 136 h12 v14 h-12 z"/>
+  <path class="steel-dark ln" d="M36 150 h14 v3 h-14 z"/>
+  <circle class="gold" cx="43" cy="143" r="2.5"/>
+</svg>

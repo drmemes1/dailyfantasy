@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bush-Holley House: the long old clapboard house in Cos Cob with its big chimneys and porch, by the water where painters came to work. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="22"/>
+  <!-- the harbour behind -->
+  <path class="water ln" d="M10 150 Q10 128 40 128 H216 Q246 128 246 150 V170 H10 Z"/>
+  <path class="light ln-thin" d="M24 142 Q36 138 48 142 M206 140 Q218 136 230 140" opacity=".9"/>
+  <ellipse class="grass" cx="128" cy="204" rx="118" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M204 196 L216 189 V128 L204 135 Z"/>
+  <path class="steel-dark ln" d="M204 135 L216 128 L196 100 L184 107 Z"/>
+  <path class="stone ln" d="M52 196 V135 H204 V196 Z"/>
+  <path class="ln-thin" d="M52 146 H204 M52 157 H204 M52 168 H204 M52 179 H204" opacity=".5"/>
+  <path class="steel-dark ln" d="M46 137 L72 107 H184 L210 137 Z"/>
+  <path class="steel ln-thin" d="M76 114 H180" opacity=".8"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M96 112 V88 H110 V112 Z M150 112 V88 H164 V112 Z"/>
+  <path class="brick-side" d="M106 90 h4 v22 h-4 z M160 90 h4 v22 h-4 z"/>
+  <path class="brick-side ln" d="M94 90 V84 H112 V90 Z M148 90 V84 H166 V90 Z"/>
+  <!-- windows with shutters -->
+  <g class="window">
+    <path d="M64 142 h12 v16 h-12 z M92 142 h12 v16 h-12 z M152 142 h12 v16 h-12 z M180 142 h12 v16 h-12 z"/>
+  </g>
+  <g class="steel-dark">
+    <path d="M60 142 h4 v16 h-4 z M76 142 h4 v16 h-4 z M88 142 h4 v16 h-4 z M104 142 h4 v16 h-4 z M148 142 h4 v16 h-4 z M164 142 h4 v16 h-4 z M176 142 h4 v16 h-4 z M192 142 h4 v16 h-4 z"/>
+  </g>
+  <!-- the porch -->
+  <path class="stone-side ln" d="M44 174 L60 162 H196 L212 174 Z"/>
+  <path class="ln" d="M56 174 V196 M92 174 V196 M128 174 V196 M164 174 V196 M200 174 V196"/>
+  <path class="window" d="M118 178 h20 v18 h-20 z"/>
+  <path class="window" d="M68 180 h12 v12 h-12 z M176 180 h12 v12 h-12 z"/>
+  <path class="stone ln" d="M40 202 L48 196 H208 L216 202 Z"/>
+  <!-- trees -->
+  <circle class="tree ln" cx="30" cy="170" r="20"/>
+  <path class="tree-dark" d="M35 151 A18 18 0 0 1 37 189 A20 20 0 0 0 35 151 Z" opacity=".9"/>
+  <circle class="tree-dark ln" cx="232" cy="176" r="16"/>
+</svg>

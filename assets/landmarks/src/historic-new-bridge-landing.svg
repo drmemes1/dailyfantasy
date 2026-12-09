@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Historic New Bridge Landing: the old red sandstone Steuben House with its gambrel roof, beside the Hackensack River and the little iron swing bridge. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="100" ry="20"/>
+  <!-- river -->
+  <path class="water ln" d="M160 160 C190 158 230 162 250 168 L250 224 L120 224 C140 210 150 184 160 160 Z"/>
+  <path class="ln-thin" d="M170 190 h26 M206 204 h30 M150 212 h20"/>
+  <!-- bank -->
+  <path class="grass ln" d="M6 210 C10 170 60 150 128 150 C150 150 160 154 160 160 C150 184 140 210 120 222 L6 222 Z"/>
+  <path class="grass-dark" d="M10 214 C30 196 80 190 136 196 C132 206 126 216 120 222 L8 222 Z" opacity=".35"/>
+  <!-- iron swing bridge -->
+  <path class="steel-side ln" d="M150 168 L246 160 L246 166 L150 174 Z"/>
+  <path class="cable ln-thin" d="M156 168 L172 150 L188 166 L204 148 L220 164 L236 146 L244 160 M156 160 L244 146"/>
+  <path class="cable ln-thin" d="M156 168 L156 158 M244 160 L244 146"/>
+  <path class="stone-side ln" d="M192 168 h12 v22 h-12 z"/>
+  <!-- the Steuben House -->
+  <path class="brick-side ln" d="M134 194 L148 186 V138 L134 146 Z"/>
+  <path class="brick ln" d="M30 194 V146 H134 V194 Z"/>
+  <path class="ln-thin" d="M30 158 H134 M30 170 H134 M30 182 H134" opacity=".45"/>
+  <path class="steel-dark ln" d="M24 148 L36 122 L60 104 H110 L130 122 L140 148 Z"/>
+  <path class="steel-side ln" d="M110 104 L122 98 L144 116 L154 140 L140 148 L130 122 Z"/>
+  <path class="stone ln" d="M48 128 V118 H60 V128 Z M78 128 V118 H90 V128 Z M104 128 V118 H116 V128 Z"/>
+  <g class="window"><path d="M50 127 V120 H58 V127 Z M80 127 V120 H88 V127 Z M106 127 V120 H114 V127 Z"/></g>
+  <g class="window"><path d="M42 156 h12 v14 h-12 z M66 156 h12 v14 h-12 z M110 156 h12 v14 h-12 z M42 176 h12 v14 h-12 z M110 176 h12 v14 h-12 z"/></g>
+  <path class="stone ln" d="M84 194 V172 H100 V194 Z"/>
+  <path class="brick-side ln" d="M54 106 V92 H64 V102 Z M100 104 V92 H110 V104 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="18" cy="168" r="12"/></g>
+  <g class="tree ln"><circle cx="20" cy="196" r="10"/><circle cx="156" cy="146" r="9"/></g>
+</svg>

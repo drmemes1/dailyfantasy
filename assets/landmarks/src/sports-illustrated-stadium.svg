@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sports Illustrated Stadium: the soccer stadium with silver walls, a glassy band and a light roof ringing the seats around a green pitch. -->
+  <ellipse class="shadow" cx="148" cy="214" rx="112" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="20" opacity=".35"/>
+  <!-- the outer wall -->
+  <path class="steel-side ln" d="M16 132 V178 Q16 206 128 208 Q240 206 240 178 V132 Z"/>
+  <path class="steel ln" d="M16 132 V178 Q16 200 128 202 Q190 201 216 192 V140 Z"/>
+  <path class="glass ln" d="M16 140 Q20 166 128 170 Q236 166 240 140 V154 Q236 180 128 184 Q20 180 16 154 Z"/>
+  <path class="ln-thin" d="M36 160 V196 M58 168 V200 M82 172 V202 M106 174 V203 M128 175 V203 M150 174 V203 M174 172 V202 M198 168 V200 M220 160 V196"/>
+  <!-- the roof ring -->
+  <ellipse class="stone ln" cx="128" cy="132" rx="114" ry="40"/>
+  <ellipse class="stone-side" cx="128" cy="138" rx="112" ry="34" opacity=".5"/>
+  <!-- the seats -->
+  <ellipse class="roof-side ln" cx="128" cy="130" rx="86" ry="26"/>
+  <ellipse class="roof" cx="128" cy="126" rx="84" ry="22"/>
+  <!-- the pitch -->
+  <ellipse class="grass-dark ln" cx="128" cy="128" rx="64" ry="16"/>
+  <path class="grass ln" d="M74 128 L90 116 H166 L182 128 L166 140 H90 Z"/>
+  <path class="ln-thin cable" d="M128 116 V140"/>
+  <ellipse class="ln-thin cable" cx="128" cy="128" rx="10" ry="4"/>
+  <path class="light" d="M86 126 h6 v4 h-6 z M164 126 h6 v4 h-6 z"/>
+  <!-- the roof edge glowing over the seats -->
+  <path class="ln-thin" d="M14 132 A114 40 0 0 1 242 132"/>
+  <path class="window" d="M30 116 h10 v3 h-10 z M70 100 h10 v3 h-10 z M120 94 h16 v3 h-16 z M176 100 h10 v3 h-10 z M216 116 h10 v3 h-10 z"/>
+</svg>

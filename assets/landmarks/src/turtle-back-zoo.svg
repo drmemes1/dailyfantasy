@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Turtle Back Zoo: the big rounded rock with a turtle-shell pattern that the zoo is named for, a penguin pool in front with two penguins, and trees around. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="26" opacity=".35"/>
+  <!-- trees behind -->
+  <path class="tree-dark ln" d="M26 190 v-22 h6 v22 z M222 190 v-22 h6 v22 z"/>
+  <circle class="tree ln" cx="29" cy="142" r="24"/>
+  <path class="tree-dark" d="M34 120 A21 21 0 0 1 36 164 A24 24 0 0 0 34 120 Z" opacity=".9"/>
+  <circle class="tree ln" cx="225" cy="140" r="24"/>
+  <path class="tree-dark" d="M230 118 A21 21 0 0 1 232 162 A24 24 0 0 0 230 118 Z" opacity=".9"/>
+  <!-- the turtle-back rock -->
+  <path class="stone-side ln" d="M44 168 C48 102 92 70 132 70 C176 70 212 104 214 168 Z"/>
+  <path class="stone ln" d="M44 168 C48 102 92 70 132 70 C164 70 190 88 200 120 C196 146 170 160 132 164 C96 166 66 164 44 168 Z"/>
+  <!-- the shell plates -->
+  <g class="ln" fill="none">
+    <path d="M112 88 L150 88 L162 108 L150 128 L112 128 L100 108 Z"/>
+    <path d="M100 108 L72 106 M112 128 L98 150 M150 128 L164 150 M162 108 L190 106 M112 88 L104 76 M150 88 L160 76"/>
+    <path d="M72 106 L60 136 M190 106 L202 136 M98 150 L66 156 M164 150 L196 156"/>
+  </g>
+  <path class="stone-dark" d="M114 92 L148 92 L156 108 L148 124 L114 124 L106 108 Z" opacity=".35"/>
+  <!-- the penguin pool -->
+  <path class="stone ln" d="M60 196 C60 176 100 170 128 170 C156 170 196 176 196 196 C196 210 160 214 128 214 C96 214 60 210 60 196 Z"/>
+  <path class="water ln" d="M70 196 C70 182 104 178 128 178 C152 178 186 182 186 196 C186 206 156 208 128 208 C100 208 70 206 70 196 Z"/>
+  <path class="light" d="M90 198 h14 v1.8 h-14 z M150 194 h12 v1.8 h-12 z" opacity=".7"/>
+  <!-- two penguins on the rocks by the pool -->
+  <g transform="translate(96 190) scale(1.6) translate(-96 -188)">
+    <path class="steel-dark ln" d="M96 186 C88 186 86 170 88 160 C90 150 104 150 106 160 C108 170 104 186 96 186 Z"/>
+    <path class="light" d="M97 183 C92 182 92 170 93 164 C95 160 100 160 101 164 C102 170 102 182 97 183 Z"/>
+    <path class="gold ln" d="M99 157 L106 159 L99 161 Z"/>
+    <circle class="light" cx="95" cy="156" r="1.6"/>
+    <path class="gold" d="M91 186 h5 v3 h-5 z M98 186 h5 v3 h-5 z"/>
+  </g>
+  <g transform="translate(162 196) scale(1.6) translate(-162 -192)">
+    <path class="steel-dark ln" d="M162 190 C154 190 152 174 154 164 C156 154 170 154 172 164 C174 174 170 190 162 190 Z"/>
+    <path class="light" d="M161 187 C156 186 156 174 157 168 C159 164 164 164 165 168 C166 174 166 186 161 187 Z"/>
+    <path class="gold ln" d="M157 161 L150 163 L157 165 Z"/>
+    <circle class="light" cx="163" cy="160" r="1.6"/>
+    <path class="gold" d="M156 190 h5 v3 h-5 z M163 190 h5 v3 h-5 z"/>
+  </g>
+</svg>

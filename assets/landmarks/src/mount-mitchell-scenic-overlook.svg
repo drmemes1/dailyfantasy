@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mount Mitchell Scenic Overlook: a high grassy hilltop with a railing and a viewing telescope, looking out over the blue bay to the far-off city skyline. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the far-off skyline across the bay -->
+  <g class="steel-side ln">
+    <path d="M96 92 V70 H104 V92 Z M108 92 V60 H116 V92 Z M120 92 V50 H126 V92 Z M130 92 V66 H138 V92 Z M142 92 V74 H150 V92 Z M154 92 V64 H160 V92 Z"/>
+  </g>
+  <path class="ln-thin" d="M123 50 V40"/>
+  <g class="window"><path d="M110 66 h2 v3 h-2 z M110 76 h2 v3 h-2 z M122 58 h2 v3 h-2 z M122 70 h2 v3 h-2 z M132 72 h2 v3 h-2 z M156 70 h2 v3 h-2 z"/></g>
+  <!-- the bay -->
+  <path class="water ln" d="M6 140 Q4 96 40 92 H216 Q252 96 250 140 V150 H6 Z"/>
+  <path class="water-dark" d="M4 120 H252 V150 H4 Z" opacity=".4"/>
+  <path class="stone" d="M30 104 h24 v2 h-24 z M170 100 h30 v2 h-30 z M90 130 h26 v2 h-26 z M200 128 h20 v2 h-20 z" opacity=".8"/>
+  <!-- the hilltop -->
+  <path class="grass ln" d="M4 214 Q2 170 6 150 Q60 136 128 140 Q200 136 252 150 Q254 170 252 214 Q128 232 4 214 Z"/>
+  <path class="grass-dark" d="M4 196 Q128 214 252 196 V214 Q128 232 4 214 Z" opacity=".35"/>
+  <!-- the overlook terrace and railing -->
+  <path class="stone-side ln" d="M40 180 H216 V188 H40 Z"/>
+  <path class="stone ln" d="M52 156 H204 L216 180 H40 Z"/>
+  <path class="steel-dark ln cable" d="M52 156 V142 M78 156 V142 M104 156 V142 M130 156 V142 M156 156 V142 M182 156 V142 M204 156 V142"/>
+  <path class="cable ln" d="M50 142 H206 M50 149 H206"/>
+  <!-- the viewing telescope -->
+  <path class="steel-dark ln" d="M124 176 V158 h6 V176 Z"/>
+  <path class="steel-side ln" d="M118 158 V152 H136 V158 Z"/>
+  <path class="steel ln" d="M114 152 L140 144 L142 150 L116 158 Z"/>
+  <circle class="glass ln" cx="142" cy="147" r="4"/>
+  <!-- a bench -->
+  <path class="brick-side ln" d="M168 172 H198 V168 H168 Z M170 172 v6 M196 172 v6 M168 168 V160 H198 V164 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="22" cy="168" r="16"/><circle cx="236" cy="170" r="16"/></g>
+  <g class="tree ln"><circle cx="40" cy="196" r="12"/><circle cx="222" cy="198" r="12"/></g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sagamore Hill: Theodore Roosevelt's big Queen Anne house on the hill, brick below and shingles above, with steep gables, tall chimneys and a long shady porch. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M82 70 V36 H94 V70 Z M168 62 V30 H180 V62 Z"/>
+  <path class="stone-dark ln" d="M80 38 V32 H96 V38 Z M166 32 V26 H182 V32 Z"/>
+  <!-- the big roof -->
+  <path class="roof-side ln" d="M198 112 L214 102 L190 60 L176 68 Z"/>
+  <path class="roof ln" d="M30 112 L66 68 H176 L198 112 Z"/>
+  <!-- the front gables -->
+  <path class="brick-side ln" d="M44 112 L76 58 L108 112 Z"/>
+  <path class="ln-thin" d="M58 100 H94 M66 88 H86"/>
+  <path class="window" d="M70 98 V82 H82 V98 Z"/>
+  <path class="brick-side ln" d="M128 112 L156 66 L184 112 Z"/>
+  <path class="ln-thin" d="M140 100 H172 M148 88 H164"/>
+  <path class="window" d="M150 100 V86 H162 V100 Z"/>
+  <!-- the house: shingles above, brick below -->
+  <path class="roof-side ln" d="M206 196 L218 188 V104 L206 112 Z"/>
+  <path class="brick-side ln" d="M36 150 V112 H206 V150 Z"/>
+  <path class="ln-thin" d="M36 124 H206 M36 136 H206"/>
+  <path class="brick ln" d="M36 196 V150 H206 V196 Z"/>
+  <g class="stone ln"><path d="M52 144 V118 H68 V144 Z M88 144 V118 H104 V144 Z M140 144 V118 H156 V144 Z M176 144 V118 H192 V144 Z"/></g>
+  <g class="window"><path d="M54 142 V120 H66 V142 Z M90 142 V120 H102 V142 Z M142 142 V120 H154 V142 Z M178 142 V120 H190 V142 Z"/></g>
+  <!-- the long porch -->
+  <path class="roof-side ln" d="M28 164 L44 150 H214 L204 164 Z"/>
+  <path class="stone ln" d="M24 170 V164 H208 V170 Z"/>
+  <g class="stone ln"><path d="M32 196 V170 H36 V196 Z M72 196 V170 H76 V196 Z M112 196 V170 H116 V196 Z M152 196 V170 H156 V196 Z M196 196 V170 H200 V196 Z"/></g>
+  <g class="window"><path d="M48 192 V176 H62 V192 Z M88 192 V176 H102 V192 Z M168 192 V176 H182 V192 Z"/></g>
+  <path class="steel-dark ln" d="M124 196 V176 H144 V196 Z"/>
+  <path class="stone ln" d="M24 200 V196 H210 V200 Z"/>
+  <g class="tree ln"><circle cx="20" cy="150" r="12"/><circle cx="236" cy="172" r="12"/></g>
+  <g class="tree-dark ln"><circle cx="230" cy="148" r="10"/></g>
+</svg>

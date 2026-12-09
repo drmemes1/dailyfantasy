@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Thomas Edison National Historical Park: Edison's long red-brick laboratory with rows of tall windows, a tall chimney, and a glowing light bulb above. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="26" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="18" opacity=".7"/>
+  <!-- the tall chimney -->
+  <path class="brick-side ln" d="M206 110 L212 106 V44 L206 48 Z"/>
+  <path class="brick ln" d="M192 110 V48 H206 V110 Z"/>
+  <path class="stone ln" d="M190 48 H208 L214 44 H196 Z"/>
+  <path class="stone" d="M192 58 h14 v3 h-14 z"/>
+  <!-- the laboratory building -->
+  <path class="brick-side ln" d="M206 198 L218 190 V96 L206 104 Z"/>
+  <path class="brick ln" d="M36 198 V104 H206 V198 Z"/>
+  <path class="stone-side ln" d="M32 104 H210 L222 96 H44 Z"/>
+  <path class="stone ln" d="M32 104 H210 V110 H32 Z"/>
+  <path class="stone" d="M36 148 h170 v4 h-170 z"/>
+  <path class="ln-thin" d="M36 148 H206 M36 152 H206"/>
+  <!-- rows of tall windows -->
+  <g class="stone ln"><path d="M46 142 V118 h14 v24 z M68 142 V118 h14 v24 z M90 142 V118 h14 v24 z M112 142 V118 h14 v24 z M134 142 V118 h14 v24 z M156 142 V118 h14 v24 z M178 142 V118 h14 v24 z"/></g>
+  <g class="window"><path d="M48 140 V120 h10 v20 z M70 140 V120 h10 v20 z M92 140 V120 h10 v20 z M114 140 V120 h10 v20 z M136 140 V120 h10 v20 z M158 140 V120 h10 v20 z M180 140 V120 h10 v20 z"/></g>
+  <g class="stone ln"><path d="M46 186 V160 h14 v26 z M68 186 V160 h14 v26 z M90 186 V160 h14 v26 z M156 186 V160 h14 v26 z M178 186 V160 h14 v26 z"/></g>
+  <g class="window"><path d="M48 184 V162 h10 v22 z M70 184 V162 h10 v22 z M92 184 V162 h10 v22 z M158 184 V162 h10 v22 z M180 184 V162 h10 v22 z"/></g>
+  <path class="ln-thin" d="M53 120 V140 M75 120 V140 M97 120 V140 M119 120 V140 M141 120 V140 M163 120 V140 M185 120 V140 M48 130 H58 M70 130 H80 M92 130 H102 M114 130 H124 M136 130 H146 M158 130 H168 M180 130 H190"/>
+  <!-- the arched doorway -->
+  <path class="stone ln" d="M112 198 V172 A16 14 0 0 1 144 172 V198 Z"/>
+  <path class="roof-side ln" d="M117 198 V174 A11 10 0 0 1 139 174 V198 Z"/>
+  <path class="ln-thin" d="M128 164 V198"/>
+  <path class="stone-side ln" d="M30 198 H212 V204 H30 Z"/>
+  <!-- a glowing light bulb above the lab -->
+  <circle class="flame-glow" cx="100" cy="52" r="30" opacity=".55"/>
+  <path class="flame-hot ln" d="M100 26 C114 26 122 36 122 48 C122 58 114 62 110 70 L90 70 C86 62 78 58 78 48 C78 36 86 26 100 26 Z"/>
+  <path class="ln-thin" d="M94 68 L94 54 L100 48 L106 54 L106 68"/>
+  <path class="steel ln" d="M90 70 H110 V84 H90 Z"/>
+  <path class="ln-thin" d="M90 75 H110 M90 80 H110"/>
+  <path class="steel-dark ln" d="M95 84 H105 L102 90 H98 Z"/>
+</svg>

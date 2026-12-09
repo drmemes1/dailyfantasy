@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Coney Island Boardwalk: the wide wooden boardwalk with its railing and lamp posts, the sandy beach and the ocean, and the tall red Parachute Jump tower behind. -->
+  <ellipse class="shadow" cx="150" cy="220" rx="106" ry="16"/>
+  <!-- the Parachute Jump tower behind -->
+  <path class="roof-side ln" d="M166 150 L176 56 L180 56 L174 150 Z"/>
+  <path class="roof ln" d="M138 150 L156 56 L164 56 L150 150 Z"/>
+  <path class="ln-thin cable" d="M146 140 L170 120 M150 118 L174 100 M154 96 L176 80 M158 74 L178 62 M144 120 L170 140 M150 96 L172 118 M154 76 L174 96"/>
+  <path class="roof ln" d="M120 56 C130 38 200 38 210 56 Z"/>
+  <path class="ln-thin cable" d="M120 56 L124 72 M138 56 L140 74 M156 56 L158 76 M174 56 L174 76 M192 56 L192 74 M210 56 L206 72"/>
+  <path class="steel ln" d="M150 44 L168 44 L166 34 L152 34 Z"/>
+  <path class="steel-dark ln" d="M158 34 V26 h2 V34 Z"/>
+  <!-- the ocean -->
+  <path class="water ln" d="M4 150 H252 V176 H4 Z"/>
+  <path class="water-dark" d="M4 166 H252 V176 H4 Z" opacity=".5"/>
+  <path class="light" d="M30 158 h20 M110 162 h24 M200 156 h22" opacity=".6"/>
+  <!-- the sandy beach -->
+  <path class="sand ln" d="M4 176 C60 170 190 170 252 176 V192 H4 Z"/>
+  <!-- the boardwalk -->
+  <path class="sand ln" d="M4 192 H252 V206 H4 Z"/>
+  <path class="stone-dark" d="M4 196 H252 V197 H4 Z M4 201 H252 V202 H4 Z" opacity=".55"/>
+  <path class="brick-side ln" d="M4 206 H252 V214 H4 Z"/>
+  <path class="ln-thin" d="M30 206 V214 M60 206 V214 M90 206 V214 M120 206 V214 M150 206 V214 M180 206 V214 M210 206 V214 M240 206 V214"/>
+  <!-- the railing -->
+  <path class="ln cable" fill="none" d="M4 182 H252 M4 188 H252"/>
+  <path class="ln-thin cable" d="M16 182 V192 M36 182 V192 M56 182 V192 M76 182 V192 M96 182 V192 M116 182 V192 M136 182 V192 M156 182 V192 M176 182 V192 M196 182 V192 M216 182 V192 M236 182 V192"/>
+  <!-- lamp posts -->
+  <g class="steel-dark ln">
+    <path d="M44 192 V146 h3 V192 Z M126 192 V146 h3 V192 Z M208 192 V146 h3 V192 Z"/>
+  </g>
+  <g class="light ln">
+    <circle cx="45.5" cy="142" r="6"/><circle cx="127.5" cy="142" r="6"/><circle cx="209.5" cy="142" r="6"/>
+  </g>
+  <!-- beach umbrella -->
+  <path class="gold ln" d="M70 172 C74 162 98 162 102 172 Z"/>
+  <path class="ln-thin" d="M86 172 V180"/>
+</svg>

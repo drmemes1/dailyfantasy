@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Edward Hopper House: the painter's white clapboard boyhood home in Nyack, two storeys with a side-gable roof, a front porch and a painter's easel on the lawn. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="108" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="108" ry="22" opacity=".35"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M80 84 V60 H92 V84 Z"/>
+  <path class="brick ln" d="M170 84 V60 H182 V84 Z"/>
+  <!-- the house: side wall and roof -->
+  <path class="stone-side ln" d="M196 196 L214 184 V106 L196 118 Z"/>
+  <path class="stone-side ln" d="M196 118 L214 106 L206 78 Z"/>
+  <path class="roof ln" d="M38 120 L60 78 H206 L198 120 Z"/>
+  <path class="roof-side" d="M38 120 L198 120 L200 112 L42 112 Z" opacity=".8"/>
+  <path class="stone ln" d="M44 196 V118 H196 V196 Z"/>
+  <!-- clapboard lines -->
+  <path class="ln-thin" d="M44 128 H196 M44 138 H196 M44 148 H196 M44 158 H196 M44 168 H196 M44 178 H196 M44 188 H196" opacity=".35"/>
+  <!-- upstairs windows with shutters -->
+  <g class="copper ln"><path d="M56 126 h6 v20 h-6 z M80 126 h6 v20 h-6 z M100 126 h6 v20 h-6 z M124 126 h6 v20 h-6 z M144 126 h6 v20 h-6 z M168 126 h6 v20 h-6 z"/></g>
+  <g class="window ln"><path d="M62 126 h18 v20 h-18 z M106 126 h18 v20 h-18 z M150 126 h18 v20 h-18 z"/></g>
+  <path class="ln-thin" d="M71 126 V146 M62 136 H80 M115 126 V146 M106 136 H124 M159 126 V146 M150 136 H168"/>
+  <!-- front porch -->
+  <path class="stone-side ln" d="M36 164 L204 164 L210 156 L42 156 Z"/>
+  <path class="stone ln" d="M36 164 H204 V170 H36 Z"/>
+  <g class="stone ln"><path d="M42 170 h6 v26 h-6 z M80 170 h6 v26 h-6 z M154 170 h6 v26 h-6 z M192 170 h6 v26 h-6 z"/></g>
+  <g class="window ln"><path d="M56 174 h18 v18 h-18 z M166 174 h18 v18 h-18 z"/></g>
+  <path class="roof ln" d="M108 196 V172 H132 V196 Z"/>
+  <path class="stone ln" d="M34 196 H206 V202 H34 Z"/>
+  <!-- the painter's easel on the lawn -->
+  <path class="ln" fill="none" d="M222 214 L230 176 L238 214 M230 176 V214"/>
+  <path class="stone ln" d="M218 172 H242 V194 H218 Z"/>
+  <path class="water" d="M220 186 H240 V192 H220 Z"/>
+  <path class="gold" d="M224 176 h6 v6 h-6 z"/>
+  <!-- a tree -->
+  <circle class="tree-dark ln" cx="24" cy="176" r="12"/>
+  <circle class="tree ln" cx="30" cy="162" r="11"/>
+</svg>

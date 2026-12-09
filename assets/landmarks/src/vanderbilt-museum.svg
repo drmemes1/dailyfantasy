@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Suffolk County Vanderbilt Museum: the white Spanish-style mansion with red tile roofs, arches and a bell tower above the harbour, and the round planetarium dome beside it. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <!-- the harbour behind -->
+  <path class="water ln" d="M6 128 Q6 104 36 104 H220 Q250 104 250 128 V150 H6 Z"/>
+  <path class="light ln-thin" d="M24 120 Q36 114 48 120 M200 118 Q212 112 224 118" opacity=".9"/>
+  <ellipse class="grass" cx="128" cy="200" rx="122" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <!-- the bell tower -->
+  <path class="stone-side ln" d="M102 120 L112 114 V52 L102 58 Z"/>
+  <path class="stone ln" d="M74 120 V58 H102 V120 Z"/>
+  <path class="steel-dark ln" d="M80 84 V70 A8 8 0 0 1 96 70 V84 Z"/>
+  <path class="gold" d="M86 78 a2 2 0 0 1 4 0 v4 h-4 z"/>
+  <path class="stone ln" d="M70 58 V52 H106 V58 Z"/>
+  <path class="roof ln" d="M70 52 C70 32 106 32 106 52 Z"/>
+  <path class="roof-side" d="M94 36 C102 40 106 46 106 52 H98 C98 46 96 40 94 36 Z" opacity=".8"/>
+  <path class="ln-thin" d="M88 34 V24"/>
+  <!-- the mansion -->
+  <path class="stone-side ln" d="M160 194 L172 186 V118 L160 126 Z"/>
+  <path class="roof-side ln" d="M150 116 L174 118 L160 126 Z"/>
+  <path class="roof ln" d="M22 126 L36 112 H160 L174 118 L160 126 Z"/>
+  <path class="stone ln" d="M26 194 V126 H160 V194 Z"/>
+  <!-- the arcade of arches -->
+  <g class="stone-side ln"><path d="M36 194 V172 A9 9 0 0 1 54 172 V194 Z M62 194 V172 A9 9 0 0 1 80 172 V194 Z M88 194 V172 A9 9 0 0 1 106 172 V194 Z M114 194 V172 A9 9 0 0 1 132 172 V194 Z"/></g>
+  <g class="window"><path d="M40 194 V172 A5 5 0 0 1 50 172 V194 Z M66 194 V172 A5 5 0 0 1 76 172 V194 Z M92 194 V172 A5 5 0 0 1 102 172 V194 Z M118 194 V172 A5 5 0 0 1 128 172 V194 Z"/></g>
+  <g class="window"><path d="M40 152 V140 A4 4 0 0 1 48 140 V152 Z M118 152 V140 A4 4 0 0 1 126 140 V152 Z M140 152 V140 A4 4 0 0 1 148 140 V152 Z M140 186 V172 A4 4 0 0 1 148 172 V186 Z"/></g>
+  <path class="roof ln" d="M22 162 H136 L132 158 H26 Z"/>
+  <!-- the planetarium -->
+  <path class="stone-side ln" d="M180 200 V168 H244 V200 Z"/>
+  <path class="stone ln" d="M180 200 V168 H226 V200 Z"/>
+  <path class="steel ln" d="M176 170 C176 128 248 128 248 170 Z"/>
+  <path class="steel-side" d="M226 136 C240 144 248 156 248 170 H230 C232 156 230 144 226 136 Z" opacity=".9"/>
+  <path class="light" d="M190 150 C194 142 202 138 210 137 C202 142 198 148 196 154 Z" opacity=".8"/>
+  <path class="stone ln" d="M174 172 V166 H250 V172 Z"/>
+  <path class="steel-dark ln" d="M196 200 V182 H210 V200 Z"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Marquand Park: a leafy arboretum park full of huge old trees of many kinds, with a winding path, a big sandbox and a little slide. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="16"/>
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M34 120 L222 120 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M26 150 L230 150 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- the giant trees -->
+  <path class="brick-side ln" d="M56 150 h10 v-40 h-10 z M186 146 h10 v-34 h-10 z M122 128 h8 v-30 h-8 z"/>
+  <g class="tree-dark ln"><circle cx="60" cy="80" r="30"/><circle cx="196" cy="88" r="26"/><circle cx="126" cy="70" r="20"/></g>
+  <g class="tree ln"><circle cx="48" cy="92" r="20"/><circle cx="76" cy="66" r="16"/><circle cx="184" cy="96" r="16"/><circle cx="208" cy="72" r="14"/><circle cx="118" cy="80" r="12"/></g>
+  <!-- a tall pointy evergreen -->
+  <path class="tree-dark ln" d="M232 54 L248 116 L216 116 Z"/>
+  <path class="tree ln" d="M232 54 L216 116 L226 116 Z" opacity=".8"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M20 196 C40 176 80 172 104 164 C126 156 150 150 172 152 C196 154 210 150 222 140 L228 144 C214 158 198 162 172 160 C150 158 128 166 108 172 C84 180 46 182 30 198 Z"/>
+  <!-- the sandbox with a little slide -->
+  <path class="stone-side ln" d="M128 186 L214 186 L222 200 L136 200 Z"/>
+  <path class="sand ln" d="M132 182 L212 182 L218 194 L138 194 Z"/>
+  <path class="roof ln" d="M160 182 L172 160 L178 160 L166 182 Z"/>
+  <path class="steel-dark ln" d="M176 160 h3 v22 h-3 z M186 160 h3 v22 h-3 z"/>
+  <path class="ln-thin" d="M178 166 H188 M178 172 H188 M178 178 H188"/>
+  <path class="gold ln" d="M174 156 H192 V161 H174 Z"/>
+  <circle class="copper ln" cx="202" cy="188" r="4"/>
+  <path class="flame ln" d="M146 190 L152 184 L158 190 Z"/>
+  <g class="tree ln"><circle cx="24" cy="168" r="10"/><circle cx="236" cy="176" r="10"/></g>
+</svg>

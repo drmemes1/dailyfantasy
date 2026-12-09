@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kosciuszko Bridge: the new cable-stayed bridge, two tall pale towers with fans of cables holding the wide road deck over Newtown Creek. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="124" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="124" ry="22" opacity=".35"/>
+  <!-- the creek -->
+  <path class="water ln" d="M40 222 C70 198 180 196 220 222 C180 230 80 232 40 222 Z"/>
+  <path class="light" d="M100 214 h24 M150 220 h18" opacity=".5"/>
+  <!-- far tower -->
+  <path class="stone-side ln" d="M196 206 L202 202 V28 L196 32 Z"/>
+  <path class="stone ln" fill-rule="evenodd" d="M172 206 H196 V32 H172 Z M178 206 V150 H190 V206 Z M178 136 V48 H190 V136 Z"/>
+  <!-- near tower -->
+  <path class="stone-side ln" d="M86 210 L92 206 V24 L86 28 Z"/>
+  <path class="stone ln" fill-rule="evenodd" d="M62 210 H86 V28 H62 Z M68 210 V150 H80 V210 Z M68 136 V44 H80 V136 Z"/>
+  <!-- fans of cables -->
+  <path class="ln-thin cable" d="M74 40 L4 134 M74 48 L20 134 M74 56 L36 134 M74 64 L50 134 M74 40 L144 134 M74 48 L128 134 M74 56 L112 134 M74 64 L98 134"/>
+  <path class="ln-thin cable" d="M184 44 L252 134 M184 52 L236 134 M184 60 L222 134 M184 68 L208 134 M184 44 L148 134 M184 52 L160 134 M184 60 L172 134"/>
+  <!-- the deck -->
+  <path class="steel ln" d="M2 140 L254 140 L254 134 L2 134 Z"/>
+  <path class="steel-side ln" d="M2 140 H254 V150 H2 Z"/>
+  <path class="window" d="M6 144 h244 v2 h-244 z" opacity=".6"/>
+  <!-- lights along the top of the towers -->
+  <path class="light" d="M66 30 h16 v3 h-16 z M176 34 h16 v3 h-16 z" opacity=".8"/>
+  <!-- approach piers -->
+  <path class="stone ln" d="M16 150 h8 v58 h-8 z M124 150 h8 v56 h-8 z M228 150 h8 v56 h-8 z"/>
+</svg>

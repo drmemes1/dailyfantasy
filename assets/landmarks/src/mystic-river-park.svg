@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mystic River Park, downtown Mystic: the little green riverside park with its benches and trees, beside the old Mystic River drawbridge, its deck lifted up for a boat to pass, with the big concrete counterweight over the top. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the river -->
+  <path class="water ln" d="M8 158 L248 158 L248 196 L8 196 Z"/>
+  <path class="water-dark" d="M30 180 h40 M140 176 h40 M190 188 h40" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <!-- far bank -->
+  <path class="grass ln" d="M150 158 L248 158 L248 148 L150 148 Z"/>
+  <path class="stone-side ln" d="M150 158 L248 158 L248 164 L150 164 Z"/>
+  <!-- the bridge piers -->
+  <path class="stone-side ln" d="M122 196 V150 h14 v46 Z"/>
+  <path class="stone ln" d="M100 196 V146 h22 v50 Z"/>
+  <path class="stone ln" d="M150 160 V146 h96 v4 h-96 Z"/>
+  <path class="cable ln-thin" d="M152 140 H246 M160 140 V146 M180 140 V146 M200 140 V146 M220 140 V146 M240 140 V146"/>
+  <!-- the raised leaf of the drawbridge -->
+  <path class="steel ln" d="M116 146 L156 44 L170 50 L130 150 Z"/>
+  <path class="steel-dark ln" d="M130 150 L170 50 L178 54 L138 152 Z"/>
+  <path class="cable ln-thin" d="M124 140 L162 52 M134 146 L172 54"/>
+  <path class="ln-thin" d="M126 132 L136 136 M134 112 L144 116 M142 92 L152 96 M150 72 L160 76"/>
+  <!-- the overhead counterweight frame -->
+  <path class="steel-dark ln" d="M102 146 V60 h6 v86 Z M126 146 V60 h6 v86 Z"/>
+  <path class="steel-dark ln" d="M98 60 H140 V54 H98 Z"/>
+  <path class="stone-dark ln" d="M84 54 V30 H128 V54 Z"/>
+  <path class="stone-side ln" d="M128 54 L136 50 V26 L128 30 Z"/>
+  <path class="stone ln" d="M84 30 L92 26 H136 L128 30 Z"/>
+  <!-- the near bank: the park -->
+  <path class="stone-side ln" d="M8 196 L248 196 L248 204 L8 204 Z"/>
+  <path class="grass ln" d="M8 164 L100 164 L100 196 L8 196 Z"/>
+  <path class="grass ln" d="M8 196 L248 196 L248 214 L8 214 Z"/>
+  <path class="grass-dark" d="M8 204 L248 204 L248 214 L8 214 Z" opacity=".35"/>
+  <!-- benches and a lamp -->
+  <path class="roof-side ln" d="M30 188 h22 v4 h-22 z M60 188 h22 v4 h-22 z"/>
+  <path class="ln-thin" d="M32 192 v4 M50 192 v4 M62 192 v4 M80 192 v4 M30 184 h22 M60 184 h22"/>
+  <path class="ln" d="M90 192 V170" fill="none"/>
+  <circle class="light ln" cx="90" cy="168" r="4"/>
+  <g class="tree-dark ln"><circle cx="20" cy="160" r="13"/></g>
+  <g class="tree ln"><circle cx="48" cy="164" r="14"/><circle cx="226" cy="138" r="10"/><circle cx="200" cy="136" r="9"/></g>
+</svg>

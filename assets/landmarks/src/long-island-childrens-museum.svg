@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Long Island Children's Museum: a long, low hangar-style building with a rounded roof, bright coloured panels, big round windows and play blocks by the door. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="100" ry="14" opacity=".7"/>
+  <!-- the rounded roof -->
+  <path class="roof-side ln" d="M206 122 C204 104 196 94 184 89 L194 84 C208 90 218 100 220 114 Z"/>
+  <path class="roof ln" d="M30 122 C34 96 60 84 120 84 C170 84 202 92 206 122 Z"/>
+  <path class="roof-side" d="M30 122 C34 108 52 100 80 98 C60 104 44 112 42 122 Z" opacity=".6"/>
+  <path class="ln-thin" d="M60 90 C52 100 48 110 48 122 M100 85 C96 98 94 110 94 122 M140 85 C142 98 144 110 144 122 M180 90 C186 100 190 110 190 122"/>
+  <!-- the building -->
+  <path class="stone-side ln" d="M206 198 L220 190 V112 L206 120 Z"/>
+  <path class="stone ln" d="M30 198 V122 H206 V198 Z"/>
+  <!-- bright panels -->
+  <path class="gold ln" d="M30 122 H74 V160 H30 Z"/>
+  <path class="copper ln" d="M74 122 H118 V160 H74 Z"/>
+  <path class="glass ln" d="M118 122 H162 V160 H118 Z"/>
+  <path class="roof ln" d="M162 122 H206 V160 H162 Z"/>
+  <!-- big round windows -->
+  <g class="stone ln"><circle cx="52" cy="141" r="12"/><circle cx="96" cy="141" r="12"/><circle cx="140" cy="141" r="12"/><circle cx="184" cy="141" r="12"/></g>
+  <g class="window"><circle cx="52" cy="141" r="8"/><circle cx="96" cy="141" r="8"/><circle cx="140" cy="141" r="8"/><circle cx="184" cy="141" r="8"/></g>
+  <!-- the glass entrance -->
+  <path class="glass ln" d="M98 198 V170 H146 V198 Z"/>
+  <path class="ln-thin" d="M114 170 V198 M130 170 V198"/>
+  <path class="steel ln" d="M92 170 L152 170 L158 164 L98 164 Z"/>
+  <g class="window"><path d="M40 172 h18 v14 h-18 z M66 172 h18 v14 h-18 z M160 172 h18 v14 h-18 z M184 172 h14 v14 h-14 z"/></g>
+  <!-- play blocks by the door -->
+  <path class="gold ln" d="M206 214 V198 H222 V214 Z"/>
+  <path class="copper ln" d="M224 214 V198 H240 V214 Z"/>
+  <path class="roof ln" d="M214 198 V182 H232 V198 Z"/>
+  <path class="glass ln" d="M16 214 V200 H30 V214 Z"/>
+</svg>

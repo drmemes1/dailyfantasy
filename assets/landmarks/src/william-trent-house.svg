@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- William Trent House: the 1719 red brick Georgian house with a hipped roof topped by a white railed lookout cupola, tall chimneys, white windows and a centre door. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="28" cy="130" r="16"/><circle cx="230" cy="124" r="16"/></g>
+  <g class="tree ln"><circle cx="40" cy="150" r="12"/></g>
+  <!-- chimneys -->
+  <g class="brick ln"><path d="M70 92 h12 v-28 h-12 z M174 92 h12 v-28 h-12 z"/></g>
+  <g class="stone ln"><path d="M68 66 h16 v-5 h-16 z M172 66 h16 v-5 h-16 z"/></g>
+  <!-- the hipped roof and cupola -->
+  <path class="steel-side ln" d="M168 76 L214 110 L200 118 Z"/>
+  <path class="steel ln" d="M46 114 L88 76 L168 76 L204 114 Z"/>
+  <path class="steel-side" d="M50 110 L200 110 L204 114 L46 114 Z" opacity=".7"/>
+  <path class="stone ln" d="M112 76 V60 H144 V76 Z"/>
+  <path class="stone-side ln" d="M144 76 L150 72 V56 L144 60 Z"/>
+  <path class="ln-thin" d="M114 60 V52 M120 60 V52 M126 60 V52 M132 60 V52 M138 60 V52 M144 60 V52 M112 52 H146"/>
+  <path class="window" d="M118 63 h8 v10 h-8 z M130 63 h8 v10 h-8 z"/>
+  <!-- the brick house -->
+  <path class="brick-side ln" d="M196 192 L208 184 V108 L196 116 Z"/>
+  <path class="brick ln" d="M58 192 V116 H196 V192 Z"/>
+  <path class="stone ln" d="M56 118 V114 H198 V118 Z"/>
+  <path class="stone" d="M58 152 h138 v3 h-138 z"/>
+  <g class="stone ln"><path d="M68 144 V124 h16 v20 Z M96 144 V124 h16 v20 Z M144 144 V124 h16 v20 Z M172 144 V124 h16 v20 Z M120 144 V124 h16 v20 Z M68 184 V162 h16 v22 Z M96 184 V162 h16 v22 Z M144 184 V162 h16 v22 Z M172 184 V162 h16 v22 Z"/></g>
+  <g class="window"><path d="M71 142 V126 h10 v16 Z M99 142 V126 h10 v16 Z M147 142 V126 h10 v16 Z M175 142 V126 h10 v16 Z M123 142 V126 h10 v16 Z M71 182 V164 h10 v18 Z M99 182 V164 h10 v18 Z M147 182 V164 h10 v18 Z M175 182 V164 h10 v18 Z"/></g>
+  <path class="ln-thin" d="M71 134 H81 M99 134 H109 M147 134 H157 M175 134 H185 M123 134 H133 M71 173 H81 M99 173 H109 M147 173 H157 M175 173 H185"/>
+  <!-- the door -->
+  <path class="stone ln" d="M116 192 V166 L128 158 L140 166 V192 Z"/>
+  <path class="roof-side ln" d="M121 192 V168 H135 V192 Z"/>
+  <path class="stone-side ln" d="M110 192 H146 V198 H110 Z"/>
+</svg>

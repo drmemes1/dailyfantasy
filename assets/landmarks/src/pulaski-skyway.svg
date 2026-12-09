@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Pulaski Skyway: the long dark steel truss bridge riding high on its legs over the river and the marsh. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the marsh and the river -->
+  <path class="grass ln" d="M6 214 Q128 228 250 214 L250 190 Q128 180 6 190 Z"/>
+  <path class="water ln" d="M70 186 Q128 182 186 186 L196 216 Q128 224 60 216 Z"/>
+  <path class="water-dark" d="M66 204 Q128 210 192 204 L196 216 Q128 224 60 216 Z" opacity=".5"/>
+  <path class="grass-dark ln-thin" d="M16 196 v-8 M22 198 v-10 M28 196 v-7 M218 196 v-8 M226 198 v-10 M234 196 v-7 M40 202 v-8 M206 204 v-8"/>
+  <!-- the legs -->
+  <g class="steel-dark ln">
+    <path d="M22 196 V140 H30 V196 Z M54 196 V128 H62 V196 Z M88 206 V118 H96 V206 Z M160 206 V118 H168 V206 Z M194 196 V128 H202 V196 Z M226 196 V140 H234 V196 Z"/>
+  </g>
+  <path class="ln-thin cable" d="M24 160 L60 146 M24 146 L60 160 M56 150 L94 136 M56 136 L94 150 M162 136 L200 150 M162 150 L200 136 M196 146 L232 160 M196 160 L232 146"/>
+  <!-- the road deck -->
+  <path class="steel-side ln" d="M4 146 L252 146 L252 154 L4 154 Z"/>
+  <path class="steel ln" d="M4 146 L252 146 L248 140 L8 140 Z"/>
+  <!-- the two big cantilever humps -->
+  <path class="steel-dark ln" fill-rule="evenodd" d="M58 140 Q90 50 128 100 Q166 50 198 140 Z M74 140 Q94 78 120 112 V140 Z M136 140 V112 Q162 78 182 140 Z"/>
+  <path class="ln-thin cable" d="M82 112 V140 M94 92 V140 M106 92 V140 M150 92 V140 M162 92 V140 M174 112 V140 M82 112 L106 140 M94 92 L120 122 M106 92 L82 140 M174 112 L150 140 M162 92 L136 122 M150 92 L174 140 M128 100 V140"/>
+  <path class="ln-thin cable" d="M8 140 L22 118 L36 140 L50 118 L64 140 M192 140 L206 118 L220 140 L234 118 L248 140 M22 118 H50 M206 118 H234"/>
+</svg>

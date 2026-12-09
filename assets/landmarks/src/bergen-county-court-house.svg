@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bergen County Court House: the white stone courthouse in Hackensack, with its row of columns, wide front steps and the big dome on top. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="114" ry="24" opacity=".35"/>
+  <!-- the dome -->
+  <path class="stone-side ln" d="M150 110 L158 106 V82 L150 86 Z"/>
+  <path class="stone ln" d="M106 110 V86 H150 V110 Z"/>
+  <g class="window"><path d="M112 104 V94 A3 3 0 0 1 118 94 V104 Z M125 104 V94 A3 3 0 0 1 131 94 V104 Z M138 104 V94 A3 3 0 0 1 144 94 V104 Z"/></g>
+  <path class="stone-side ln" d="M102 88 H160 L154 82 H104 Z"/>
+  <path class="copper ln" d="M104 84 C104 54 154 54 154 84 Z"/>
+  <path class="copper-dark" d="M138 60 C150 66 154 74 154 84 L144 84 C144 74 142 66 138 60 Z" opacity=".8"/>
+  <path class="copper-light" d="M112 80 C112 70 116 64 120 61 C118 68 117 74 117 80 Z" opacity=".8"/>
+  <path class="stone ln" d="M124 58 h10 v-8 h-10 z"/>
+  <path class="copper ln" d="M122 50 C122 42 136 42 136 50 Z"/>
+  <!-- the main block -->
+  <path class="stone-side ln" d="M212 194 L226 186 V108 L212 116 Z"/>
+  <path class="stone ln" d="M44 194 V116 H212 V194 Z"/>
+  <path class="stone-side ln" d="M40 118 L54 108 H226 L212 118 Z"/>
+  <path class="stone ln" d="M40 126 V116 H216 V126 Z"/>
+  <!-- the portico and pediment -->
+  <path class="stone ln" d="M86 140 L128 118 L170 140 Z"/>
+  <path class="stone-dark" d="M100 136 L128 122 L156 136 Z" opacity=".6"/>
+  <path class="stone-side ln" d="M84 146 V140 H172 V146 Z"/>
+  <path class="window" d="M94 182 V148 H162 V182 Z" opacity=".8"/>
+  <g class="stone ln"><path d="M90 182 h7 v-36 h-7 z M104 182 h7 v-36 h-7 z M118 182 h7 v-36 h-7 z M132 182 h7 v-36 h-7 z M146 182 h7 v-36 h-7 z M160 182 h7 v-36 h-7 z"/></g>
+  <!-- side windows -->
+  <g class="window"><path d="M54 134 h10 v16 h-10 z M70 134 h10 v16 h-10 z M176 134 h10 v16 h-10 z M192 134 h10 v16 h-10 z M54 162 h10 v16 h-10 z M70 162 h10 v16 h-10 z M176 162 h10 v16 h-10 z M192 162 h10 v16 h-10 z"/></g>
+  <!-- steps -->
+  <path class="stone-side ln" d="M80 194 V186 H176 V194 Z"/>
+  <path class="stone ln" d="M74 202 V194 H182 V202 Z"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- King Manor: Rufus King's pale wooden farmhouse, with its gambrel roof, chimneys, a columned front porch, and big shady trees in King Park. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="130" r="20"/><circle cx="228" cy="124" r="20"/></g>
+  <g class="tree ln"><circle cx="48" cy="112" r="16"/><circle cx="212" cy="108" r="16"/></g>
+  <!-- the house -->
+  <path class="stone-side ln" d="M196 192 L214 180 V122 L196 134 Z"/>
+  <path class="stone ln" d="M44 192 V134 H196 V192 Z"/>
+  <path class="ln-thin" d="M44 146 H196 M44 158 H196 M44 170 H196 M44 182 H196" opacity=".35"/>
+  <!-- gambrel roof -->
+  <path class="steel-dark ln" d="M38 136 L52 108 L72 94 H174 L190 108 L202 136 Z"/>
+  <path class="steel-side ln" d="M196 134 L202 136 L220 124 L206 96 L190 108 Z"/>
+  <path class="steel ln" d="M72 94 L84 86 H186 L174 94 Z"/>
+  <path class="steel-side ln" d="M174 94 L186 86 L206 96 L190 108 Z"/>
+  <path class="ln-thin" d="M52 108 H190"/>
+  <!-- dormers -->
+  <g class="stone ln"><path d="M74 118 V106 L82 100 L90 106 V118 Z M150 118 V106 L158 100 L166 106 V118 Z"/></g>
+  <g class="window"><path d="M78 116 V108 H86 V116 Z M154 116 V108 H162 V116 Z"/></g>
+  <!-- chimneys -->
+  <path class="brick ln" d="M88 88 V74 H98 V88 Z M152 88 V74 H162 V88 Z"/>
+  <!-- windows with shutters -->
+  <g class="steel-dark"><path d="M52 144 h4 v20 h-4 z M74 144 h4 v20 h-4 z M162 144 h4 v20 h-4 z M184 144 h4 v20 h-4 z"/></g>
+  <g class="window"><path d="M57 144 h16 v20 h-16 z M167 144 h16 v20 h-16 z M57 170 h16 v16 h-16 z M167 170 h16 v16 h-16 z"/></g>
+  <path class="ln-thin" d="M65 144 V164 M175 144 V164 M57 154 H73 M167 154 H183"/>
+  <!-- the columned porch -->
+  <path class="stone ln" d="M94 136 L120 116 L146 136 Z"/>
+  <path class="steel-dark" d="M108 132 L120 123 L132 132 Z" opacity=".35"/>
+  <path class="stone ln" d="M92 140 V134 H148 V140 Z"/>
+  <path class="window" d="M110 192 V156 A10 10 0 0 1 130 156 V192 Z" opacity=".75"/>
+  <path class="roof-side ln" d="M113 192 V162 H127 V192 Z"/>
+  <g class="stone ln"><path d="M96 192 V140 H102 V192 Z M138 192 V140 H144 V192 Z"/></g>
+  <path class="stone ln" d="M90 198 H150 V192 H90 Z"/>
+</svg>

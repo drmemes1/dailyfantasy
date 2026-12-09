@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- InfoAge Science Center: the giant dish antenna that once sent a radio signal to the Moon, on its steel frame beside the old low lab buildings. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="22" opacity=".35"/>
+  <!-- the Moon -->
+  <circle class="stone ln" cx="222" cy="34" r="16"/>
+  <circle class="stone-side" cx="216" cy="30" r="4"/>
+  <circle class="stone-side" cx="228" cy="40" r="3"/>
+  <!-- the low lab building -->
+  <path class="stone-side ln" d="M218 200 L230 192 V150 L218 158 Z"/>
+  <path class="stone ln" d="M128 200 V158 H218 V200 Z"/>
+  <path class="steel-side ln" d="M124 160 L138 148 H230 L218 160 Z"/>
+  <path class="window" d="M138 168 h12 v12 h-12 z M160 168 h12 v12 h-12 z M182 168 h12 v12 h-12 z M202 168 h10 v12 h-10 z"/>
+  <path class="steel-dark ln" d="M150 200 V186 H164 V200 Z"/>
+  <!-- the steel frame -->
+  <path class="steel-side ln" d="M50 200 L76 130 H84 L64 200 Z M118 200 L92 130 H100 L132 200 Z"/>
+  <path class="cable ln-thin" d="M58 180 L124 180 M66 160 L114 160 M58 180 L114 160 M66 160 L124 180"/>
+  <path class="steel ln" d="M70 132 H106 V124 H70 Z"/>
+  <!-- the big dish, tilted up toward the sky -->
+  <path class="steel ln" d="M24 92 C30 136 104 150 148 120 C120 104 70 70 24 92 Z"/>
+  <path class="steel-side" d="M24 92 C30 136 104 150 148 120 C110 136 52 128 24 92 Z" opacity=".9"/>
+  <path class="ln-thin" d="M40 96 C60 120 100 128 132 118 M60 86 L86 132 M96 90 L100 138"/>
+  <!-- the feed arms -->
+  <path class="cable ln" d="M40 98 L104 58 M140 120 L104 58 M86 136 L104 58"/>
+  <path class="steel-dark ln" d="M98 62 V50 H110 V62 Z"/>
+  <!-- the signal -->
+  <path class="ln-thin" d="M118 48 q8 -10 18 -14 M124 54 q12 -14 26 -20 M130 60 q16 -18 34 -26"/>
+</svg>

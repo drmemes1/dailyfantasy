@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Branch Brook Park: a long winding lake under a stone footbridge, lined with pink cherry trees in full spring bloom. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="112" ry="18"/>
+  <ellipse class="grass-dark ln" cx="128" cy="166" rx="120" ry="50"/>
+  <ellipse class="grass ln" cx="128" cy="160" rx="120" ry="48"/>
+  <!-- the lake -->
+  <path class="water ln" d="M14 150 C40 140 70 150 100 152 C130 154 150 140 180 136 C210 132 232 140 244 148 C236 156 214 152 192 156 C166 160 150 174 118 172 C82 170 50 160 20 164 Z"/>
+  <path class="water-dark" d="M40 162 C70 160 96 170 120 168 C96 176 66 166 40 162 Z" opacity=".7"/>
+  <!-- the stone footbridge -->
+  <path class="stone-side ln" d="M110 168 L140 168 L144 164 L114 164 Z"/>
+  <path class="stone ln" d="M104 170 C108 150 146 150 150 170 L142 170 C140 158 114 158 112 170 Z"/>
+  <path class="stone ln" d="M100 152 H154 V156 H100 Z"/>
+  <path class="ln-thin cable" d="M102 152 V146 M114 152 V146 M127 152 V146 M140 152 V146 M152 152 V146 M102 146 H152"/>
+  <!-- cherry trees: trunks -->
+  <g class="stone-dark ln">
+    <path d="M30 140 l2 -16 h4 l2 16 z M64 132 l2 -16 h4 l2 16 z M100 130 l2 -16 h4 l2 16 z M168 126 l2 -16 h4 l2 16 z M204 128 l2 -16 h4 l2 16 z M232 136 l2 -16 h4 l2 16 z"/>
+    <path d="M40 196 l2 -16 h4 l2 16 z M80 200 l2 -16 h4 l2 16 z M170 200 l2 -16 h4 l2 16 z M210 192 l2 -16 h4 l2 16 z"/>
+  </g>
+  <!-- cherry blossoms -->
+  <g class="brick ln">
+    <circle cx="34" cy="118" r="14"/><circle cx="68" cy="110" r="14"/><circle cx="104" cy="108" r="13"/><circle cx="172" cy="104" r="14"/><circle cx="208" cy="106" r="14"/><circle cx="236" cy="116" r="11"/>
+    <circle cx="44" cy="174" r="14"/><circle cx="84" cy="178" r="14"/><circle cx="174" cy="178" r="14"/><circle cx="214" cy="170" r="14"/>
+  </g>
+  <g class="stone">
+    <circle cx="28" cy="112" r="3"/><circle cx="38" cy="122" r="2.4"/><circle cx="62" cy="104" r="3"/><circle cx="72" cy="114" r="2.4"/><circle cx="98" cy="104" r="3"/><circle cx="108" cy="112" r="2.4"/><circle cx="166" cy="98" r="3"/><circle cx="176" cy="108" r="2.4"/><circle cx="202" cy="100" r="3"/><circle cx="212" cy="110" r="2.4"/><circle cx="232" cy="112" r="2.4"/>
+    <circle cx="38" cy="168" r="3"/><circle cx="48" cy="178" r="2.4"/><circle cx="78" cy="172" r="3"/><circle cx="88" cy="182" r="2.4"/><circle cx="168" cy="172" r="3"/><circle cx="178" cy="182" r="2.4"/><circle cx="208" cy="164" r="3"/><circle cx="218" cy="174" r="2.4"/>
+  </g>
+  <g class="brick-side" opacity=".7">
+    <path d="M26 126 a14 14 0 0 0 22 -4 a10 10 0 0 1 -22 4 z M60 118 a14 14 0 0 0 22 -4 a10 10 0 0 1 -22 4 z M164 112 a14 14 0 0 0 22 -4 a10 10 0 0 1 -22 4 z M200 114 a14 14 0 0 0 22 -4 a10 10 0 0 1 -22 4 z"/>
+  </g>
+</svg>

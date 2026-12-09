@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Meadowlands Museum: the small old sandstone farmhouse in Rutherford, with a steep shingled roof, a white wooden wing, a chimney at each end and big shade trees. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="112" ry="24" opacity=".35"/>
+  <!-- big trees behind -->
+  <path class="roof-side ln" d="M50 150 h10 v-50 h-10 z M206 150 h10 v-50 h-10 z"/>
+  <g class="tree-dark ln"><circle cx="44" cy="96" r="22"/><circle cx="216" cy="92" r="20"/></g>
+  <g class="tree ln"><circle cx="62" cy="80" r="18"/><circle cx="200" cy="78" r="16"/></g>
+  <!-- white wooden wing -->
+  <path class="stone-side ln" d="M186 194 L198 187 V152 L186 159 Z"/>
+  <path class="stone ln" d="M150 194 V156 H186 V194 Z"/>
+  <path class="ln-thin" d="M150 166 H186 M150 176 H186 M150 186 H186" opacity=".5"/>
+  <path class="steel-dark ln" d="M146 158 L160 136 H182 L190 158 Z"/>
+  <path class="steel-side ln" d="M182 136 L192 130 L202 152 L190 158 Z"/>
+  <path class="window" d="M162 168 h10 v12 h-10 z"/>
+  <!-- the stone house -->
+  <path class="stone-dark ln" d="M50 194 V140 H150 V194 Z"/>
+  <g class="stone-side"><path d="M54 150 h16 v8 h-16 z M78 164 h18 v8 h-18 z M120 150 h20 v8 h-20 z M56 178 h14 v8 h-14 z M128 176 h16 v8 h-16 z"/></g>
+  <path class="steel-dark ln" d="M42 142 L74 96 H128 L158 142 Z"/>
+  <path class="ln-thin" d="M56 122 H146"/>
+  <path class="stone-dark ln" d="M70 102 V84 H80 V98 Z M120 98 V84 H130 V102 Z"/>
+  <g class="window"><path d="M60 152 h12 v14 h-12 z M124 152 h12 v14 h-12 z M90 106 h10 v10 h-10 z"/></g>
+  <path class="roof ln" d="M90 194 V166 H108 V194 Z"/>
+  <path class="stone-side ln" d="M84 200 H114 L110 194 H88 Z"/>
+</svg>

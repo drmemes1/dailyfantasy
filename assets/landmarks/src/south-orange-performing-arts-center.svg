@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- South Orange Performing Arts Center: a modern brick theatre with a tall glass corner tower glowing over the doors and a sweeping canopy. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="26" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="18" opacity=".7"/>
+  <!-- the stage house behind -->
+  <path class="brick-side ln" d="M206 120 L216 114 V70 L206 76 Z"/>
+  <path class="brick ln" d="M140 120 V76 H206 V120 Z"/>
+  <path class="stone ln" d="M138 76 H208 L218 70 H148 Z"/>
+  <!-- the main brick block -->
+  <path class="brick-side ln" d="M214 198 L226 190 V114 L214 122 Z"/>
+  <path class="brick ln" d="M108 198 V122 H214 V198 Z"/>
+  <path class="stone ln" d="M104 122 H218 L230 114 H116 Z"/>
+  <path class="stone" d="M108 152 h106 v4 h-106 z"/>
+  <g class="window"><path d="M120 130 h12 v16 h-12 z M140 130 h12 v16 h-12 z M160 130 h12 v16 h-12 z M180 130 h12 v16 h-12 z M198 130 h10 v16 h-10 z M150 164 h14 v26 h-14 z M172 164 h14 v26 h-14 z M194 164 h14 v26 h-14 z"/></g>
+  <!-- the tall glass corner tower -->
+  <path class="glass-side ln" d="M104 198 L112 192 V48 L104 54 Z"/>
+  <path class="glass ln" d="M48 198 V54 H104 V198 Z"/>
+  <path class="steel ln" d="M44 54 H108 L116 48 H52 Z"/>
+  <path class="steel ln" d="M44 54 H108 V60 H44 Z"/>
+  <path class="ln-thin" d="M62 60 V198 M76 60 V198 M90 60 V198 M48 84 H104 M48 108 H104 M48 132 H104 M48 156 H104"/>
+  <g class="window" opacity=".75"><path d="M49 61 h12 v22 h-12 z M77 85 h12 v22 h-12 z M63 109 h12 v22 h-12 z M91 133 h12 v22 h-12 z M49 133 h12 v22 h-12 z"/></g>
+  <path class="light" d="M52 64 l8 0 l-6 26 l-6 0 z" opacity=".4"/>
+  <!-- the sweeping canopy over the doors -->
+  <path class="steel-side ln" d="M40 168 C80 160 120 158 150 162 L150 170 C120 166 80 168 40 176 Z"/>
+  <path class="steel-dark ln" d="M58 198 V172 M132 198 V166"/>
+  <path class="window ln" d="M64 198 V180 H124 V198 Z"/>
+  <path class="ln-thin" d="M79 180 V198 M94 180 V198 M109 180 V198"/>
+  <path class="stone-side ln" d="M40 198 H220 V204 H40 Z"/>
+</svg>

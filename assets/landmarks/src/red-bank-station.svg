@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Red Bank station: the old Victorian station house with deep overhanging eaves on wooden brackets, a little roof dormer, the platform and the rails. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="24" opacity=".35"/>
+  <!-- the platform and the rails in front -->
+  <path class="stone-side ln" d="M10 196 H246 V204 H10 Z"/>
+  <path class="stone ln" d="M18 184 H238 L246 196 H10 Z"/>
+  <path class="steel" d="M8 214 H248 V216 H8 Z M8 222 H248 V224 H8 Z"/>
+  <path class="ln-thin cable" d="M8 214 H248 M8 222 H248 M20 210 V228 M44 210 V228 M68 210 V228 M92 210 V228 M116 210 V228 M140 210 V228 M164 210 V228 M188 210 V228 M212 210 V228 M236 210 V228"/>
+  <!-- the station house -->
+  <path class="brick-side ln" d="M196 184 L206 178 V124 L196 130 Z"/>
+  <path class="brick ln" d="M58 184 V130 H196 V184 Z"/>
+  <path class="stone" d="M58 156 h138 v3 h-138 z" opacity=".9"/>
+  <g class="stone ln"><path d="M72 172 V144 A7 7 0 0 1 86 144 V172 Z M98 172 V144 A7 7 0 0 1 112 144 V172 Z M142 172 V144 A7 7 0 0 1 156 144 V172 Z M168 172 V144 A7 7 0 0 1 182 144 V172 Z"/></g>
+  <g class="window"><path d="M75 170 V144 A4 4 0 0 1 83 144 V170 Z M101 170 V144 A4 4 0 0 1 109 144 V170 Z M145 170 V144 A4 4 0 0 1 153 144 V170 Z M171 170 V144 A4 4 0 0 1 179 144 V170 Z"/></g>
+  <path class="stone ln" d="M118 184 V146 A9 9 0 0 1 136 146 V184 Z"/>
+  <path class="window" d="M121 184 V147 A6 6 0 0 1 133 147 V184 Z"/>
+  <!-- the deep eaves on brackets -->
+  <path class="stone-dark ln" d="M40 130 L54 140 M76 130 L76 140 M178 130 L178 140 M214 130 L200 140"/>
+  <path class="roof ln" d="M30 130 H224 L198 96 H56 Z"/>
+  <path class="roof-side ln" d="M224 130 L232 124 L206 92 L198 96 Z"/>
+  <path class="stone ln" d="M28 130 H226 V135 H28 Z"/>
+  <path class="ln-thin" d="M64 106 H190 M50 118 H206"/>
+  <!-- the dormer and chimney -->
+  <path class="stone ln" d="M114 108 V92 L127 80 L140 92 V108 Z"/>
+  <path class="roof ln" d="M110 94 L127 76 L144 94 L140 96 L127 82 L114 96 Z"/>
+  <path class="window" d="M122 106 V95 A5 5 0 0 1 132 95 V106 Z"/>
+  <path class="brick ln" d="M168 100 V82 H178 V100 Z"/>
+  <path class="stone ln" d="M166 84 V80 H180 V84 Z"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Poricy Park: the old red farm barn of the nature centre, a meadow, and the shallow brook where families search for fossil sea shells. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="36"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="28" opacity=".35"/>
+  <!-- woods behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="150" r="20"/><circle cx="222" cy="146" r="22"/><circle cx="196" cy="136" r="16"/></g>
+  <!-- the red barn -->
+  <path class="brick-side ln" d="M152 170 L168 160 V110 L152 120 Z"/>
+  <path class="brick ln" d="M64 170 V120 H152 V170 Z"/>
+  <path class="roof-side ln" d="M54 122 L84 82 H138 L168 112 L152 122 Z"/>
+  <path class="roof ln" d="M54 122 L84 82 L114 122 Z"/>
+  <path class="ln" fill="none" d="M84 82 H138 L168 112"/>
+  <path class="stone ln" d="M94 170 V138 H124 V170 Z"/>
+  <path class="ln-thin" d="M94 138 L124 170 M124 138 L94 170"/>
+  <path class="stone ln" d="M78 102 h12 v12 h-12 z"/>
+  <path class="window" d="M80 104 h8 v8 h-8 z"/>
+  <path class="stone ln" d="M134 132 h12 v12 h-12 z"/>
+  <path class="window" d="M136 134 h8 v8 h-8 z"/>
+  <!-- the brook -->
+  <path class="water ln" d="M4 186 C40 176 70 190 110 186 C150 182 170 170 210 176 C230 179 244 176 252 172 L252 186 C236 192 220 190 206 188 C170 186 152 200 110 202 C70 204 40 196 4 202 Z"/>
+  <path class="water-dark" d="M20 196 C60 194 90 200 120 196 C80 206 50 202 20 196 Z" opacity=".6"/>
+  <!-- pebbles -->
+  <g class="stone ln"><ellipse cx="56" cy="190" rx="5" ry="3"/><ellipse cx="160" cy="184" rx="4" ry="2.5"/><ellipse cx="228" cy="181" rx="4" ry="2.5"/></g>
+  <!-- a big fossil shell on the bank -->
+  <path class="stone ln" d="M176 220 L168 200 C168 190 180 186 188 186 C196 186 208 190 208 200 L200 220 Z"/>
+  <path class="stone-side ln" d="M178 220 L176 226 H200 L198 220 Z"/>
+  <path class="ln-thin" d="M188 220 V188 M182 220 L176 192 M194 220 L200 192 M178 220 L170 200 M198 220 L206 200"/>
+  <!-- a little shell on the left bank -->
+  <path class="stone ln" d="M74 224 L68 212 C68 206 76 204 80 204 C84 204 92 206 92 212 L86 224 Z"/>
+  <path class="ln-thin" d="M80 224 V206 M76 224 L72 210 M84 224 L88 210"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Acorn Hall: the tall Italianate house with wide bracketed eaves, a square belvedere on top, a long front porch, and a great oak tree beside it. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- the belvedere on top -->
+  <path class="roof-side ln" d="M116 62 L124 56 H160 L152 62 Z"/>
+  <path class="sand ln" d="M120 82 V62 H152 V82 Z"/>
+  <g class="window"><path d="M125 66 h6 v12 h-6 z M141 66 h6 v12 h-6 z"/></g>
+  <!-- the house -->
+  <path class="roof-side ln" d="M80 92 L96 80 H208 L194 92 Z"/>
+  <path class="sand ln" d="M194 196 L208 187 V92 L194 101 Z" opacity=".9"/>
+  <path class="stone-side" d="M194 196 L208 187 V92 L194 101 Z" opacity=".5"/>
+  <path class="sand ln" d="M88 196 V96 H194 V196 Z"/>
+  <path class="roof ln" d="M80 100 V92 H202 V100 Z"/>
+  <g class="stone-side"><path d="M92 100 h4 v5 h-4 z M108 100 h4 v5 h-4 z M124 100 h4 v5 h-4 z M140 100 h4 v5 h-4 z M156 100 h4 v5 h-4 z M172 100 h4 v5 h-4 z M186 100 h4 v5 h-4 z"/></g>
+  <!-- tall upper windows -->
+  <g class="stone ln"><path d="M100 140 V112 H114 V140 Z M134 140 V112 H148 V140 Z M168 140 V112 H182 V140 Z"/></g>
+  <g class="window"><path d="M103 137 V115 H111 V137 Z M137 137 V115 H145 V137 Z M171 137 V115 H179 V137 Z"/></g>
+  <!-- the long porch -->
+  <path class="roof ln" d="M84 156 L92 148 H198 L198 156 Z"/>
+  <g class="stone ln"><path d="M92 196 V156 H96 V196 Z M118 196 V156 H122 V196 Z M162 196 V156 H166 V196 Z M188 196 V156 H192 V196 Z"/></g>
+  <g class="window"><path d="M102 190 V164 H112 V190 Z M172 190 V164 H182 V190 Z"/></g>
+  <path class="roof-side ln" d="M134 196 V164 H150 V196 Z"/>
+  <path class="stone ln" d="M84 202 V196 H198 V202 Z"/>
+  <!-- the great oak -->
+  <path class="roof-side ln" d="M46 200 L50 150 L58 150 L62 200 Z"/>
+  <path class="ln-thin" d="M54 160 L40 138 M56 156 L70 134"/>
+  <g class="tree-dark ln"><circle cx="34" cy="120" r="20"/><circle cx="74" cy="118" r="20"/></g>
+  <g class="tree ln"><circle cx="54" cy="100" r="22"/><circle cx="46" cy="134" r="14"/><circle cx="68" cy="138" r="13"/></g>
+  <!-- bushes -->
+  <g class="tree ln"><circle cx="222" cy="196" r="10"/></g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Frelinghuysen Arboretum: the white Colonial Revival mansion with its columned porch and dormers, a sweeping lawn, flower beds and many kinds of trees, round and pointed. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="36"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="26" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><path d="M30 150 L44 92 L58 150 Z"/><path d="M196 150 L212 86 L228 150 Z"/></g>
+  <g class="tree ln"><circle cx="70" cy="110" r="16"/><circle cx="182" cy="108" r="15"/></g>
+  <!-- the mansion -->
+  <path class="steel-side ln" d="M60 118 L76 98 H192 L176 118 Z"/>
+  <path class="stone-side ln" d="M176 166 L190 157 V108 L176 118 Z"/>
+  <path class="stone ln" d="M70 166 V118 H176 V166 Z"/>
+  <g class="stone ln"><path d="M90 110 V100 L96 94 L102 100 V110 Z M120 110 V100 L126 94 L132 100 V110 Z M150 110 V100 L156 94 L162 100 V110 Z"/></g>
+  <g class="window"><path d="M93 109 v-7 h6 v7 z M123 109 v-7 h6 v7 z M153 109 v-7 h6 v7 z"/></g>
+  <path class="stone ln" d="M66 122 V116 H180 V122 Z"/>
+  <g class="window"><path d="M78 130 h10 v12 h-10 z M158 130 h10 v12 h-10 z M78 150 h10 v12 h-10 z M158 150 h10 v12 h-10 z"/></g>
+  <!-- the columned porch -->
+  <path class="stone-side ln" d="M98 128 L123 112 L148 128 Z"/>
+  <path class="stone-dark" d="M102 132 H144 V166 H102 Z" opacity=".6"/>
+  <path class="window" d="M116 166 V146 H130 V166 Z"/>
+  <g class="stone ln"><path d="M100 166 V130 H106 V166 Z M112 166 V130 H118 V166 Z M128 166 V130 H134 V166 Z M140 166 V130 H146 V166 Z"/></g>
+  <path class="stone ln" d="M96 132 V126 H150 V132 Z"/>
+  <path class="stone-side ln" d="M94 172 V166 H152 V172 Z"/>
+  <!-- the lawn, a path and flower beds -->
+  <path class="sand ln" d="M114 172 H132 C138 190 150 204 168 220 H142 C126 206 116 190 114 172 Z"/>
+  <path class="grass ln" d="M40 184 C60 176 90 178 100 186 C90 196 54 198 40 184 Z"/>
+  <g class="brick"><circle cx="54" cy="186" r="4"/><circle cx="68" cy="188" r="4"/><circle cx="84" cy="186" r="4"/></g>
+  <g class="gold"><circle cx="61" cy="182" r="3.5"/><circle cx="76" cy="183" r="3.5"/><circle cx="91" cy="188" r="3.5"/></g>
+  <!-- trees on the lawn -->
+  <g class="tree-dark ln"><path d="M206 206 L220 164 L234 206 Z"/></g>
+  <g class="tree ln"><circle cx="24" cy="186" r="13"/><circle cx="188" cy="190" r="12"/></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Haven Union Station: the grand Beaux-Arts station, a long brick-and-stone hall with five huge arched windows, a heavy cornice and wings either side. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="118" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="118" ry="20" opacity=".35"/>
+  <path class="stone-side" d="M14 206 L242 206 L236 222 L20 222 Z" opacity=".7"/>
+  <!-- wings -->
+  <path class="brick-side ln" d="M232 204 L244 197 V134 L232 141 Z"/>
+  <path class="brick ln" d="M14 204 V141 H58 V204 Z M196 204 V141 H232 V204 Z"/>
+  <path class="stone ln" d="M12 146 V138 H60 V146 Z M194 146 V138 H234 V146 Z"/>
+  <path class="stone-side ln" d="M234 138 L244 132 L244 134 L234 140 Z"/>
+  <g class="window"><path d="M22 156 h10 v16 h-10 z M40 156 h10 v16 h-10 z M22 182 h10 v18 h-10 z M40 182 h10 v18 h-10 z M204 156 h10 v16 h-10 z M218 156 h10 v16 h-10 z M204 182 h10 v18 h-10 z M218 182 h10 v18 h-10 z"/></g>
+  <!-- the central hall -->
+  <path class="brick-side ln" d="M196 204 L208 197 V100 L196 107 Z"/>
+  <path class="stone-side ln" d="M58 107 L70 100 H208 L196 107 Z"/>
+  <path class="brick ln" d="M58 204 V107 H196 V204 Z"/>
+  <path class="stone ln" d="M54 118 V106 H200 V118 Z"/>
+  <path class="stone" d="M58 196 h138 v8 h-138 z"/>
+  <path class="ln-thin" d="M58 196 H196"/>
+  <!-- five tall arched windows -->
+  <g class="stone ln"><path d="M64 194 V148 A10 10 0 0 1 84 148 V194 Z M90 194 V148 A10 10 0 0 1 110 148 V194 Z M116 194 V148 A11 11 0 0 1 138 148 V194 Z M144 194 V148 A10 10 0 0 1 164 148 V194 Z M170 194 V148 A10 10 0 0 1 190 148 V194 Z"/></g>
+  <g class="window"><path d="M67 192 V148 A7 7 0 0 1 81 148 V192 Z M93 192 V148 A7 7 0 0 1 107 148 V192 Z M119 192 V148 A8 8 0 0 1 135 148 V192 Z M147 192 V148 A7 7 0 0 1 161 148 V192 Z M173 192 V148 A7 7 0 0 1 187 148 V192 Z"/></g>
+  <path class="ln-thin" d="M67 168 H81 M93 168 H107 M119 168 H135 M147 168 H161 M173 168 H187"/>
+  <!-- small attic windows -->
+  <g class="window"><path d="M70 124 h8 v8 h-8 z M96 124 h8 v8 h-8 z M123 124 h8 v8 h-8 z M150 124 h8 v8 h-8 z M176 124 h8 v8 h-8 z"/></g>
+  <!-- clock -->
+  <circle class="stone ln" cx="127" cy="98" r="9"/>
+  <path class="ln-thin" d="M127 98 V92 M127 98 L131 100"/>
+</svg>

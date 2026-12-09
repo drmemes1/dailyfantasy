@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Planting Fields Arboretum: Coe Hall, the stone Tudor-style mansion with steep gables and tall chimneys, beside a glass greenhouse and big garden trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- big trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="120" r="20"/><circle cx="232" cy="110" r="18"/></g>
+  <!-- chimneys -->
+  <path class="stone-side ln" d="M52 74 V36 H62 V74 Z M120 70 V34 H130 V70 Z"/>
+  <path class="stone-dark ln" d="M50 38 V32 H64 V38 Z M118 36 V30 H132 V36 Z"/>
+  <!-- Coe Hall roof and gables -->
+  <path class="steel-side ln" d="M150 112 L162 104 L148 76 L136 84 Z"/>
+  <path class="steel-dark ln" d="M30 112 L48 84 H136 L150 112 Z"/>
+  <path class="stone ln" d="M38 112 L60 70 L82 112 Z"/>
+  <path class="stone ln" d="M98 112 L118 76 L138 112 Z"/>
+  <path class="ln-thin" d="M60 74 V112 M118 80 V112"/>
+  <!-- Coe Hall -->
+  <path class="stone-side ln" d="M150 196 L162 188 V104 L150 112 Z"/>
+  <path class="stone ln" d="M30 196 V112 H150 V196 Z"/>
+  <path class="stone-dark" d="M30 150 h120 v3 h-120 z" opacity=".55"/>
+  <g class="stone-side ln"><path d="M46 142 V118 H74 V142 Z M104 142 V118 H132 V142 Z M46 184 V160 H74 V184 Z M104 184 V160 H132 V184 Z"/></g>
+  <g class="window"><path d="M49 140 V120 H71 V140 Z M107 140 V120 H129 V140 Z M49 182 V162 H71 V182 Z M107 182 V162 H129 V182 Z"/></g>
+  <path class="ln-thin" d="M56 120 V140 M64 120 V140 M114 120 V140 M122 120 V140 M56 162 V182 M64 162 V182 M114 162 V182 M122 162 V182 M49 130 H71 M107 130 H129"/>
+  <path class="steel-dark ln" d="M82 196 V172 A7 7 0 0 1 96 172 V196 Z"/>
+  <!-- the greenhouse -->
+  <path class="glass-side ln" d="M236 198 L246 192 V150 L236 156 Z"/>
+  <path class="glass ln" d="M168 198 V156 H236 V198 Z"/>
+  <path class="glass ln" d="M164 158 C172 128 232 128 240 158 Z"/>
+  <path class="glass-side ln" d="M232 134 C238 140 242 148 244 154 L240 158 C238 150 236 142 232 134 Z"/>
+  <path class="ln-thin" d="M180 156 V198 M192 156 V198 M204 156 V198 M216 156 V198 M228 156 V198 M168 176 H236 M184 140 C186 146 186 152 186 156 M202 134 V156 M220 140 C218 146 218 152 218 156"/>
+  <path class="stone ln" d="M164 160 V154 H240 V160 Z"/>
+  <path class="tree" d="M174 196 C174 184 186 182 188 196 Z M210 196 C210 184 224 182 226 196 Z" opacity=".85"/>
+  <!-- flower beds -->
+  <g class="roof ln"><circle cx="40" cy="206" r="3"/><circle cx="52" cy="208" r="3"/><circle cx="196" cy="210" r="3"/></g>
+  <g class="gold ln"><circle cx="64" cy="206" r="3"/><circle cx="208" cy="210" r="3"/><circle cx="184" cy="208" r="3"/></g>
+</svg>

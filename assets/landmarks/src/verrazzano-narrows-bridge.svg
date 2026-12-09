@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Verrazzano-Narrows Bridge: the giant grey suspension bridge with tall steel towers, each with cross beams and arched tops, a double deck and long sweeping cables over the Narrows. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <ellipse class="water" cx="128" cy="206" rx="124" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="124" ry="24" opacity=".45"/>
+  <path class="light" d="M120 224 h28 M200 200 h20 M40 214 h18" opacity=".5"/>
+  <!-- far tower -->
+  <path class="steel-side ln" d="M206 200 L212 196 V22 L206 26 Z"/>
+  <path class="steel ln" fill-rule="evenodd" d="M178 200 H206 V26 H178 Z M184 196 V122 H200 V196 Z M184 112 V74 H200 V112 Z M184 64 V36 A8 6 0 0 1 200 36 V64 Z"/>
+  <path class="steel-dark ln" d="M176 28 H208 V22 H176 Z"/>
+  <!-- near tower -->
+  <path class="steel-side ln" d="M78 204 L84 200 V20 L78 24 Z"/>
+  <path class="steel ln" fill-rule="evenodd" d="M50 204 H78 V24 H50 Z M56 200 V122 H72 V200 Z M56 112 V74 H72 V112 Z M56 64 V34 A8 6 0 0 1 72 34 V64 Z"/>
+  <path class="steel-dark ln" d="M48 26 H80 V20 H48 Z"/>
+  <!-- main cables -->
+  <path class="ln cable" fill="none" stroke-width="3.6" d="M64 22 Q128 160 192 24 M64 22 Q40 80 2 112 M192 24 Q218 82 254 110"/>
+  <path class="ln-thin cable" d="M84 70 V118 M98 92 V118 M112 104 V118 M128 108 V118 M144 104 V118 M158 92 V118 M172 70 V118 M46 60 V118 M32 82 V118 M18 98 V118 M210 62 V118 M224 84 V118 M238 98 V118"/>
+  <!-- the double deck -->
+  <path class="steel ln" d="M2 118 L254 118 L254 112 L2 112 Z"/>
+  <path class="steel-side ln" d="M2 118 H254 V136 H2 Z"/>
+  <path class="steel-dark" d="M2 126 H254 V128 H2 Z" opacity=".7"/>
+  <path class="ln-thin cable" d="M10 118 L16 126 L22 118 L28 126 L34 118 L40 126 L46 118 M90 118 L96 126 L102 118 L108 126 L114 118 L120 126 L126 118 L132 126 L138 118 L144 126 L150 118 L156 126 L162 118 L168 126 L174 118 M212 118 L218 126 L224 118 L230 126 L236 118 L242 126 L248 118" opacity=".6"/>
+  <path class="window" d="M6 130 h244 v2 h-244 z" opacity=".7"/>
+  <!-- tower legs in front of the deck -->
+  <path class="steel ln" d="M50 136 H56 V204 H50 Z M72 136 H78 V204 H72 Z M178 136 H184 V200 H178 Z M200 136 H206 V200 H200 Z"/>
+  <path class="steel ln" d="M50 160 H78 V168 H50 Z M178 160 H206 V168 H178 Z"/>
+  <path class="steel-side ln" d="M78 204 L84 200 V136 H78 Z M206 200 L212 196 V136 H206 Z"/>
+  <path class="stone ln" d="M44 204 H84 V210 H44 Z M172 200 H212 V206 H172 Z"/>
+</svg>

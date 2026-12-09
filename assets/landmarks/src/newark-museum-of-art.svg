@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Newark Museum of Art: the pale stone museum with its columned entrance and arched windows, and the red-brick Victorian Ballantine House beside it. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="140" cy="206" rx="90" ry="14" opacity=".6"/>
+  <!-- the Ballantine House -->
+  <path class="brick ln" d="M38 128 V70 H50 V128 Z"/>
+  <path class="steel-side ln" d="M22 118 L54 84 L86 118 Z"/>
+  <path class="brick ln" d="M24 198 V118 H90 V198 Z"/>
+  <path class="brick ln" d="M30 118 L54 92 L78 118 Z"/>
+  <path class="stone ln" d="M44 112 h20 v6 h-20 z"/>
+  <g class="window"><path d="M32 130 h12 v18 h-12 z M68 130 h12 v18 h-12 z M46 98 h12 v12 h-12 z M32 164 h12 v20 h-12 z"/></g>
+  <path class="stone ln" d="M56 198 V164 H90 V198 Z"/>
+  <path class="stone-side ln" d="M54 164 H92 V158 H54 Z"/>
+  <path class="window" d="M64 198 V172 H78 V198 Z"/>
+  <!-- the museum -->
+  <path class="stone-side ln" d="M218 200 L230 192 V92 L218 100 Z"/>
+  <path class="stone-side ln" d="M90 100 L102 92 H230 L218 100 Z"/>
+  <path class="stone ln" d="M90 200 V100 H218 V200 Z"/>
+  <path class="stone-dark ln" d="M87 110 V99 H221 V110 Z"/>
+  <path class="stone-side" d="M90 150 h128 v3 h-128 z" opacity=".8"/>
+  <!-- arched windows -->
+  <g class="window">
+    <path d="M98 144 V124 A7 7 0 0 1 112 124 V144 Z M196 144 V124 A7 7 0 0 1 210 124 V144 Z M98 190 V168 A7 7 0 0 1 112 168 V190 Z M196 190 V168 A7 7 0 0 1 210 168 V190 Z"/>
+  </g>
+  <!-- the columned entrance -->
+  <path class="stone ln" d="M118 122 H190 V114 H118 Z"/>
+  <path class="stone-side ln" d="M120 122 H188 V128 H120 Z"/>
+  <path class="window" d="M122 198 V128 H186 V198 Z" opacity=".9"/>
+  <g class="stone ln">
+    <path d="M122 198 V128 H130 V198 Z M140 198 V128 H148 V198 Z M160 198 V128 H168 V198 Z M178 198 V128 H186 V198 Z"/>
+  </g>
+  <path class="stone-side ln" d="M112 198 H196 V204 H112 Z"/>
+  <!-- a tree in the garden -->
+  <path class="stone-dark ln" d="M236 200 L238 170 L242 170 L244 200 Z"/>
+  <circle class="tree-dark ln" cx="240" cy="160" r="13"/>
+  <circle class="tree ln" cx="236" cy="156" r="8"/>
+</svg>

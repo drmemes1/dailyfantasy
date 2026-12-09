@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Liberty Science Center: the long museum building, its great round planetarium dome and the tall square lattice tower. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <!-- the lattice tower -->
+  <path class="steel-side ln" d="M208 186 L214 182 V40 L208 44 Z"/>
+  <path class="steel ln" fill-rule="evenodd" d="M182 186 H208 V44 H182 Z M188 180 H202 V150 H188 Z M188 142 H202 V112 H188 Z M188 104 H202 V74 H188 Z M188 66 H202 V50 H188 Z"/>
+  <path class="ln-thin cable" d="M188 180 L202 150 M202 180 L188 150 M188 142 L202 112 M202 142 L188 112 M188 104 L202 74 M202 104 L188 74"/>
+  <path class="glass-side ln" d="M210 44 L218 39 V22 L210 27 Z"/>
+  <path class="glass ln" d="M178 44 H210 V27 H178 Z"/>
+  <path class="steel ln" d="M176 27 L184 22 H218 L210 27 Z"/>
+  <path class="window" d="M182 31 h6 v9 h-6 z M192 31 h6 v9 h-6 z M202 31 h5 v9 h-5 z"/>
+  <!-- the dome -->
+  <path class="steel-side ln" d="M44 150 A50 50 0 0 1 144 150 Z"/>
+  <path class="steel ln" d="M44 150 A50 50 0 0 1 120 107 Q86 116 76 150 Z"/>
+  <path class="ln-thin" d="M58 124 Q94 118 130 124 M50 138 Q94 132 138 138 M94 100 Q80 124 76 150 M94 100 Q108 124 112 150"/>
+  <path class="steel-dark ln" d="M40 156 V150 H148 V156 Z"/>
+  <!-- the main building -->
+  <path class="brick-side ln" d="M210 198 L222 190 V146 L210 154 Z"/>
+  <path class="stone-side ln" d="M28 154 L40 146 H222 L210 154 Z"/>
+  <path class="brick ln" d="M28 198 V154 H210 V198 Z"/>
+  <path class="stone ln" d="M26 160 V153 H212 V160 Z"/>
+  <!-- the big glass entrance -->
+  <path class="glass ln" d="M100 198 V166 H156 V198 Z"/>
+  <path class="glass-side" d="M146 198 V166 H156 V198 Z" opacity=".8"/>
+  <path class="ln-thin" d="M114 166 V198 M128 166 V198 M142 166 V198 M100 182 H156"/>
+  <path class="window" d="M38 168 h10 v12 h-10 z M56 168 h10 v12 h-10 z M74 168 h10 v12 h-10 z M168 168 h10 v12 h-10 z M186 168 h10 v12 h-10 z"/>
+  <path class="stone-dark" d="M28 188 h72 v3 h-72 z M156 188 h54 v3 h-54 z" opacity=".55"/>
+  <!-- trees -->
+  <circle class="tree-dark ln" cx="22" cy="200" r="11"/>
+  <circle class="tree ln" cx="232" cy="204" r="12"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Discovery Museum and Planetarium: the science museum's low building with its big white planetarium dome, a telescope slit and stars twinkling above. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- stars -->
+  <g class="gold ln-thin">
+    <path d="M40 50 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z"/>
+    <path d="M206 40 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z"/>
+    <path d="M220 92 l2 5 l5 1 l-4 3 l1 5 l-4 -2 l-4 2 l1 -5 l-4 -3 l5 -1 z"/>
+    <path d="M60 96 l2 5 l5 1 l-4 3 l1 5 l-4 -2 l-4 2 l1 -5 l-4 -3 l5 -1 z"/>
+  </g>
+  <!-- the museum building -->
+  <path class="steel-side ln" d="M214 198 L226 191 V142 L214 149 Z"/>
+  <path class="steel ln" d="M30 149 L42 142 H226 L214 149 Z"/>
+  <path class="stone ln" d="M30 198 V149 H214 V198 Z"/>
+  <path class="brick" d="M30 186 h184 v12 h-184 z" opacity=".55"/>
+  <path class="window" d="M42 158 h22 v18 h-22 z M184 158 h22 v18 h-22 z"/>
+  <path class="glass ln" d="M100 198 V164 H156 V198 Z"/>
+  <path class="ln-thin" d="M114 164 V198 M128 164 V198 M142 164 V198"/>
+  <!-- the dome -->
+  <path class="stone-side ln" d="M76 150 V138 H180 V150 Z"/>
+  <path class="stone ln" d="M74 140 A54 54 0 0 1 182 140 Z"/>
+  <path class="stone-side" d="M140 88 A54 54 0 0 1 182 140 H158 A54 60 0 0 0 140 88 Z" opacity=".8"/>
+  <path class="steel-dark ln" d="M120 140 L122 88 Q128 86 134 88 L136 140 Z"/>
+  <path class="ln-thin" d="M86 118 Q128 108 170 118"/>
+  <!-- the telescope -->
+  <path class="steel ln" d="M124 96 L146 70 L152 76 L130 100 Z"/>
+</svg>

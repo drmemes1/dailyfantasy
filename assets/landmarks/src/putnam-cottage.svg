@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Putnam Cottage: the little old red tavern with its big fieldstone chimneys, beside the steep rocky hill General Putnam rode down. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="22"/>
+  <!-- the steep rocky hill -->
+  <path class="grass-dark ln" d="M150 206 L176 112 Q190 92 206 100 L252 206 Z"/>
+  <path class="stone-dark ln" d="M182 122 l10 -4 l6 8 l-8 6 z M198 146 l12 -2 l4 10 l-12 4 z M176 160 l10 -2 l4 8 l-10 4 z M212 178 l12 -2 l4 10 l-12 4 z"/>
+  <path class="sand ln-thin" d="M184 112 L170 140 L196 150 L172 172 L200 186 L186 206"/>
+  <ellipse class="grass" cx="120" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="120" cy="216" rx="110" ry="22" opacity=".35"/>
+  <!-- the cottage -->
+  <path class="brick-side ln" d="M160 198 L172 191 V140 L160 147 Z"/>
+  <path class="steel-dark ln" d="M160 147 L172 140 L154 112 L142 119 Z"/>
+  <path class="brick ln" d="M40 198 V147 H160 V198 Z"/>
+  <path class="ln-thin" d="M40 158 H160 M40 169 H160 M40 180 H160" opacity=".45"/>
+  <path class="steel-dark ln" d="M34 149 L58 119 H142 L166 149 Z"/>
+  <!-- the fieldstone chimneys -->
+  <path class="stone-side ln" d="M40 198 V112 H58 V198 Z"/>
+  <path class="stone-side ln" d="M134 122 V92 H152 V122 Z"/>
+  <path class="stone-dark" d="M44 130 h6 v4 h-6 z M50 150 h6 v4 h-6 z M44 172 h7 v4 h-7 z M138 100 h6 v4 h-6 z M144 112 h5 v3 h-5 z" opacity=".8"/>
+  <path class="stone ln" d="M38 114 V108 H60 V114 Z M132 94 V88 H154 V94 Z"/>
+  <!-- windows and door -->
+  <g class="window">
+    <path d="M70 158 h12 v14 h-12 z M124 158 h12 v14 h-12 z M70 180 h12 v12 h-12 z M124 180 h12 v12 h-12 z"/>
+  </g>
+  <path class="stone ln" d="M94 198 V166 H112 V198 Z"/>
+  <path class="steel-dark" d="M97 198 V169 H109 V198 Z"/>
+  <path class="stone ln" d="M86 204 L92 198 H114 L120 204 Z"/>
+  <!-- a tree -->
+  <path class="tree-dark ln" d="M20 200 v-24 h6 v24 z"/>
+  <circle class="tree ln" cx="23" cy="160" r="18"/>
+</svg>

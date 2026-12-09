@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jones Beach Theater: the big open-air amphitheatre by the bay, rows of seats curving down to the water, and the stage under white sail-like canopies between two square towers. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="20"/>
+  <!-- the bay behind -->
+  <path class="water ln" d="M6 110 Q6 86 36 86 H220 Q250 86 250 110 V130 H6 Z"/>
+  <path class="light ln-thin" d="M30 102 Q42 96 54 102 M200 104 Q212 98 224 104" opacity=".9"/>
+  <!-- the two towers -->
+  <path class="stone-side ln" d="M64 132 L72 128 V54 L64 58 Z"/>
+  <path class="stone ln" d="M44 132 V58 H64 V132 Z"/>
+  <path class="roof ln" d="M42 58 L54 44 L66 58 Z"/>
+  <path class="stone-side ln" d="M212 132 L220 128 V54 L212 58 Z"/>
+  <path class="stone ln" d="M192 132 V58 H212 V132 Z"/>
+  <path class="roof ln" d="M190 58 L202 44 L214 58 Z"/>
+  <g class="window"><path d="M50 70 h8 v10 h-8 z M50 92 h8 v10 h-8 z M198 70 h8 v10 h-8 z M198 92 h8 v10 h-8 z"/></g>
+  <!-- the stage and its sail canopies -->
+  <path class="steel-dark ln" d="M66 136 V110 H190 V136 Z"/>
+  <path class="light ln" d="M66 112 L98 76 L128 108 L158 76 L190 112 Z"/>
+  <path class="stone-side" d="M98 76 L128 108 L118 108 Z M158 76 L190 112 L180 112 Z" opacity=".6"/>
+  <path class="ln-thin cable" d="M98 76 V112 M158 76 V112"/>
+  <path class="stone ln" d="M60 142 V134 H196 V142 Z"/>
+  <!-- the moat between stage and seats -->
+  <path class="water ln" d="M24 152 Q128 136 232 152 L232 160 Q128 144 24 160 Z"/>
+  <!-- the curved rows of seats -->
+  <path class="stone-side ln" d="M14 214 L14 166 Q128 146 242 166 L242 214 Q128 228 14 214 Z"/>
+  <path class="steel ln" d="M18 172 Q128 152 238 172 L238 180 Q128 160 18 180 Z"/>
+  <path class="steel ln" d="M16 186 Q128 166 240 186 L240 194 Q128 174 16 194 Z"/>
+  <path class="steel ln" d="M14 200 Q128 180 242 200 L242 208 Q128 188 14 208 Z"/>
+  <path class="ln-thin" d="M70 160 L66 216 M128 154 V222 M186 160 L190 216"/>
+</svg>

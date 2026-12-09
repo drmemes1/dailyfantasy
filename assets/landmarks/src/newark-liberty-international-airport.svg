@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Newark Liberty International Airport: the tall control tower with its glass cab, a long glass terminal with a curved roof, and the runway in front. -->
+  <ellipse class="shadow" cx="148" cy="214" rx="108" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="22" opacity=".35"/>
+  <!-- the terminal -->
+  <path class="glass-side ln" d="M150 186 L162 179 V138 L150 145 Z"/>
+  <path class="glass ln" d="M14 186 V145 H150 V186 Z"/>
+  <path class="steel ln" d="M8 148 Q80 120 156 146 L168 139 Q92 112 20 140 Z"/>
+  <path class="steel-side ln" d="M8 148 Q80 126 156 146 V150 Q80 132 8 152 Z"/>
+  <path class="ln-thin" d="M30 150 V186 M50 146 V186 M70 144 V186 M90 144 V186 M110 145 V186 M130 147 V186 M14 166 H150"/>
+  <path class="window" d="M18 186 V170 H146 V186 Z" opacity=".5"/>
+  <!-- the control tower -->
+  <path class="stone-side ln" d="M206 190 L212 186 V70 L206 74 Z"/>
+  <path class="stone ln" d="M190 190 V74 H206 V190 Z"/>
+  <path class="stone-side" d="M190 110 h16 v3 h-16 z M190 150 h16 v3 h-16 z" opacity=".7"/>
+  <path class="steel ln" d="M180 74 L216 74 L206 64 H190 Z"/>
+  <path class="glass-side ln" d="M218 62 L224 58 L220 40 L214 44 Z"/>
+  <path class="glass ln" d="M176 62 H218 L214 44 H180 Z"/>
+  <path class="ln-thin" d="M188 44 L186 62 M197 44 V62 M206 44 L208 62"/>
+  <path class="window" d="M182 58 h32 v4 h-32 z" opacity=".6"/>
+  <path class="steel-side ln" d="M176 44 L180 36 H214 L218 44 Z"/>
+  <path class="ln" d="M197 36 V20"/>
+  <circle class="flame" cx="197" cy="19" r="2.5"/>
+  <!-- the runway -->
+  <path class="steel-dark ln" d="M4 206 L234 186 L252 198 L22 220 Z"/>
+  <path class="light" d="M30 210 l14 -1.2 l1 2 l-14 1.2 z M66 207 l14 -1.2 l1 2 l-14 1.2 z M102 204 l14 -1.2 l1 2 l-14 1.2 z M138 201 l14 -1.2 l1 2 l-14 1.2 z M174 198 l14 -1.2 l1 2 l-14 1.2 z M210 195 l14 -1.2 l1 2 l-14 1.2 z"/>
+</svg>

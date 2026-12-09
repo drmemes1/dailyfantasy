@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- City Island: a little island in the water that looks like a seaside fishing village; small colourful wooden houses, a white clapboard house with a porch, wooden docks and the low bridge to the mainland. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="20"/>
+  <ellipse class="water" cx="128" cy="200" rx="124" ry="44"/>
+  <ellipse class="water-dark" cx="128" cy="210" rx="124" ry="34" opacity=".4"/>
+  <path class="light" d="M20 176 h16 M214 226 h18 M40 226 h16" stroke-width="1.6" opacity=".6"/>
+  <!-- the low bridge on the left -->
+  <path class="stone-side ln" d="M2 168 H52 V174 H2 Z"/>
+  <path class="stone ln" d="M2 168 H52 L54 164 H4 Z"/>
+  <path class="stone-side ln" d="M12 174 h6 v12 h-6 z M30 174 h6 v12 h-6 z"/>
+  <path class="ln-thin cable" d="M4 162 H52"/>
+  <!-- the island -->
+  <path class="sand ln" d="M44 186 C44 160 90 144 140 144 C196 144 236 158 236 182 C236 206 196 214 140 214 C84 214 44 208 44 186 Z"/>
+  <path class="grass ln" d="M52 182 C52 162 94 150 140 150 C192 150 228 162 228 180 C228 198 192 206 140 206 C90 206 52 200 52 182 Z"/>
+  <path class="grass-dark" d="M56 190 C80 200 200 204 226 186 C222 200 190 206 140 206 C94 206 58 200 56 190 Z" opacity=".4"/>
+  <!-- houses -->
+  <g>
+    <path class="brick-side ln" d="M92 176 L98 172 V152 L92 156 Z"/>
+    <path class="brick ln" d="M68 176 V156 H92 V176 Z"/>
+    <path class="roof ln" d="M64 157 L80 140 L96 157 Z"/>
+    <path class="roof-side ln" d="M96 157 L102 152 L86 136 L80 140 Z"/>
+    <path class="window" d="M73 162 h6 v7 h-6 z M83 162 h6 v7 h-6 z"/>
+  </g>
+  <g>
+    <path class="stone-side ln" d="M150 182 L158 177 V146 L150 151 Z"/>
+    <path class="stone ln" d="M108 182 V151 H150 V182 Z"/>
+    <path class="ln-thin" d="M108 158 H150 M108 164 H150 M108 170 H150 M108 176 H150" opacity=".3"/>
+    <path class="steel-side ln" d="M102 152 L129 128 L156 152 Z"/>
+    <path class="steel-dark ln" d="M156 152 L164 147 L136 123 L129 128 Z"/>
+    <path class="window" d="M114 157 h8 v9 h-8 z M136 157 h8 v9 h-8 z"/>
+    <path class="copper ln" d="M104 182 V172 H154 V182"/>
+    <path class="copper-dark ln" d="M125 182 V171 H133 V182 Z"/>
+  </g>
+  <g>
+    <path class="glass-side ln" d="M194 178 L200 174 V154 L194 158 Z"/>
+    <path class="glass ln" d="M168 178 V158 H194 V178 Z"/>
+    <path class="roof ln" d="M164 159 L181 142 L198 159 Z"/>
+    <path class="roof-side ln" d="M198 159 L204 154 L187 138 L181 142 Z"/>
+    <path class="window" d="M173 163 h6 v7 h-6 z M184 163 h6 v7 h-6 z"/>
+  </g>
+  <!-- trees -->
+  <g class="tree ln"><circle cx="210" cy="166" r="10"/><circle cx="60" cy="170" r="8"/></g>
+  <!-- wooden docks with posts -->
+  <path class="stone-dark ln" d="M150 206 L176 206 L196 232 L170 232 Z"/>
+  <path class="ln-thin" d="M156 214 H182 M162 222 H189"/>
+  <g class="stone-side ln"><path d="M168 232 h4 v6 h-4 z M194 232 h4 v6 h-4 z"/></g>
+  <path class="stone-dark ln" d="M88 206 L104 206 L98 228 L82 228 Z"/>
+  <g class="stone-side ln"><path d="M80 228 h4 v6 h-4 z M96 228 h4 v6 h-4 z"/></g>
+</svg>

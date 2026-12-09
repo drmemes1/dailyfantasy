@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Maritime Aquarium at Norwalk: the old red-brick factory buildings on the Norwalk River with a glass entrance, and a harbour seal popping up in the water. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="16"/>
+  <!-- the river -->
+  <path class="water ln" d="M6 186 Q6 172 30 172 H226 Q250 172 250 186 V210 Q128 228 6 210 Z"/>
+  <path class="light ln-thin" d="M30 200 Q42 196 54 200 M150 208 Q162 204 174 208" opacity=".9"/>
+  <path class="stone ln" d="M20 176 H236 V184 H20 Z"/>
+  <!-- the brick buildings -->
+  <path class="brick-side ln" d="M224 176 L236 169 V96 L224 103 Z"/>
+  <path class="roof-side ln" d="M150 103 L162 96 H236 L224 103 Z"/>
+  <path class="brick ln" d="M150 176 V103 H224 V176 Z"/>
+  <path class="brick ln" d="M30 176 V90 H112 V176 Z"/>
+  <path class="roof-side ln" d="M26 92 L48 70 H94 L116 92 Z"/>
+  <path class="stone ln" d="M60 82 h22 v6 h-22 z" opacity=".9"/>
+  <g class="window">
+    <path d="M40 104 V96 A5 5 0 0 1 50 96 V104 Z M60 104 V96 A5 5 0 0 1 70 96 V104 Z M80 104 V96 A5 5 0 0 1 90 96 V104 Z M100 104 V98 A4 4 0 0 1 106 98 V104 Z"/>
+    <path d="M40 132 V122 A5 5 0 0 1 50 122 V132 Z M60 132 V122 A5 5 0 0 1 70 122 V132 Z M80 132 V122 A5 5 0 0 1 90 122 V132 Z M100 132 V122 A3 3 0 0 1 106 122 V132 Z"/>
+    <path d="M40 160 V150 A5 5 0 0 1 50 150 V160 Z M60 160 V150 A5 5 0 0 1 70 150 V160 Z M80 160 V150 A5 5 0 0 1 90 160 V160 Z"/>
+    <path d="M160 118 h10 v12 h-10 z M180 118 h10 v12 h-10 z M200 118 h10 v12 h-10 z M160 146 h10 v12 h-10 z M180 146 h10 v12 h-10 z M200 146 h10 v12 h-10 z"/>
+  </g>
+  <!-- the glass entrance between them -->
+  <path class="glass ln" d="M112 176 V120 L150 110 V176 Z"/>
+  <path class="glass-side" d="M134 115 L150 110 V176 H134 Z" opacity=".6"/>
+  <path class="ln-thin" d="M124 117 V176 M137 114 V176 M112 148 L150 142"/>
+  <path class="steel ln" d="M108 122 L152 110 L152 104 L108 116 Z"/>
+  <!-- the seal -->
+  <path class="steel-dark ln" d="M96 206 Q94 186 104 180 Q116 176 120 186 Q122 196 118 206 Z"/>
+  <path class="steel-side" d="M98 200 Q100 190 106 186 Q102 196 104 204 Z" opacity=".7"/>
+  <circle class="light" cx="110" cy="184" r="2"/>
+  <path class="ln-thin" d="M118 190 l6 -2 M118 192 l6 1"/>
+  <path class="water ln" d="M86 206 Q108 198 130 206 Q108 212 86 206 Z"/>
+</svg>

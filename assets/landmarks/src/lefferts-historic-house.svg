@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lefferts Historic House: the white Dutch farmhouse with a curving gambrel roof whose flared eaves shelter a long front porch on slim columns, with dormers, chimneys and a little garden. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="110" r="16"/><circle cx="226" cy="104" r="16"/></g>
+  <g class="tree ln"><circle cx="46" cy="96" r="13"/></g>
+  <!-- chimneys -->
+  <path class="brick ln" d="M62 78 h10 v-20 h-10 z M184 78 h10 v-20 h-10 z"/>
+  <!-- side gable end -->
+  <path class="stone-side ln" d="M200 196 L216 186 V138 L208 108 L200 102 Z"/>
+  <!-- the gambrel roof with flared eaves -->
+  <path class="steel-dark ln" d="M58 70 H198 L208 104 C214 120 222 132 232 138 H24 C34 132 42 120 48 104 Z"/>
+  <path class="steel-side" d="M48 104 H208 C214 120 222 132 232 138 H24 C34 132 42 120 48 104 Z" opacity=".8"/>
+  <path class="ln" fill="none" d="M48 104 H208"/>
+  <!-- dormers -->
+  <g>
+    <path class="stone ln" d="M76 118 V102 L86 92 L96 102 V118 Z"/>
+    <path class="window" d="M81 104 h10 v10 h-10 z"/>
+    <path class="stone ln" d="M118 118 V102 L128 92 L138 102 V118 Z"/>
+    <path class="window" d="M123 104 h10 v10 h-10 z"/>
+    <path class="stone ln" d="M160 118 V102 L170 92 L180 102 V118 Z"/>
+    <path class="window" d="M165 104 h10 v10 h-10 z"/>
+  </g>
+  <!-- the white walls under the porch -->
+  <path class="stone ln" d="M44 196 V140 H200 V196 Z"/>
+  <path class="ln-thin" d="M44 152 H200 M44 164 H200 M44 176 H200 M44 188 H200" opacity=".3"/>
+  <g class="window">
+    <path d="M58 150 h14 v20 h-14 z M90 150 h14 v20 h-14 z M154 150 h14 v20 h-14 z M180 150 h12 v20 h-12 z"/>
+  </g>
+  <path class="copper-dark ln" d="M58 150 h-5 v20 h5 z M72 150 h5 v20 h-5 z M90 150 h-5 v20 h5 z M104 150 h5 v20 h-5 z M154 150 h-5 v20 h5 z M168 150 h5 v20 h-5 z"/>
+  <!-- the Dutch door -->
+  <path class="copper-dark ln" d="M118 196 V150 H138 V196 Z"/>
+  <path class="ln-thin" d="M118 172 H138"/>
+  <!-- the porch floor and columns -->
+  <path class="stone-side ln" d="M28 196 H216 V204 H28 Z"/>
+  <g class="stone ln"><path d="M34 196 V138 h5 V196 Z M80 196 V138 h5 V196 Z M144 196 V138 h5 V196 Z M206 196 V138 h5 V196 Z"/></g>
+  <!-- a little garden patch -->
+  <path class="brick-side ln" d="M150 222 L196 222 L206 212 L160 212 Z"/>
+  <g class="tree ln"><circle cx="164" cy="214" r="4"/><circle cx="178" cy="214" r="4"/><circle cx="192" cy="214" r="4"/></g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Great Kills Park: a long curving sandy beach by the sea, grassy dunes with beach grass, a lifeguard chair and a few trees. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the sea -->
+  <path class="water ln" d="M6 130 Q6 104 40 104 H216 Q250 104 250 130 V196 Q128 214 6 196 Z"/>
+  <path class="water-dark" d="M6 112 Q128 100 250 112 V124 Q128 112 6 124 Z" opacity=".4"/>
+  <path class="light ln-thin" d="M20 150 Q40 144 60 150 Q80 156 100 150 M120 140 Q140 134 160 140 Q180 146 200 140 M60 128 Q80 122 100 128 M170 122 Q190 116 210 122" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 214 L6 186 Q60 160 128 166 Q200 172 250 156 L250 214 Q128 230 6 214 Z"/>
+  <path class="light" d="M6 190 Q60 164 128 170 Q200 176 250 160 V164 Q200 180 128 174 Q60 168 6 194 Z" opacity=".7"/>
+  <!-- the dunes -->
+  <path class="grass ln" d="M140 214 Q160 186 190 184 Q220 182 250 176 L250 214 Q200 222 140 214 Z"/>
+  <path class="grass-dark ln-thin" d="M168 196 l-3 -12 M172 196 l0 -14 M176 196 l3 -12 M200 192 l-3 -12 M204 192 l0 -14 M208 192 l3 -12 M230 190 l-3 -12 M234 190 l0 -14 M238 190 l3 -12"/>
+  <path class="tree-dark ln" d="M222 186 v-18 h5 v18 z"/>
+  <circle class="tree ln" cx="224" cy="160" r="15"/>
+  <circle class="tree-dark ln" cx="244" cy="170" r="10"/>
+  <!-- the lifeguard chair -->
+  <path class="stone-side ln" d="M68 198 L76 158 M96 198 L88 158 M72 182 H92" fill="none"/>
+  <path class="stone ln" d="M70 160 H94 V150 H70 Z"/>
+  <path class="stone ln" d="M72 150 V134 H92 V150 Z"/>
+  <path class="roof ln" d="M64 132 Q82 116 100 132 Z"/>
+  <path class="light" d="M82 120 L76 132 H88 Z" opacity=".7"/>
+  <!-- a beach umbrella -->
+  <path class="steel-dark ln" d="M130 204 V176"/>
+  <path class="copper ln" d="M110 178 Q130 156 150 178 Z"/>
+  <path class="light" d="M130 160 L124 178 H136 Z" opacity=".7"/>
+  <!-- a bucket and shells -->
+  <path class="gold ln" d="M156 206 L172 206 L170 194 L158 194 Z"/>
+  <path class="ln-thin" d="M158 194 Q164 186 170 194"/>
+  <circle class="stone ln" cx="40" cy="204" r="3"/>
+  <circle class="stone ln" cx="112" cy="212" r="3"/>
+</svg>

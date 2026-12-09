@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Queens Museum: the long, pale building from the World's Fairs, with its row of tall square pillars and its big glass wall at one end. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="120" ry="24" opacity=".35"/>
+  <path class="stone-side" d="M20 206 L232 206 L236 200 L24 200 Z" opacity=".8"/>
+  <!-- the body -->
+  <path class="stone-side ln" d="M218 196 L238 182 V92 L218 106 Z"/>
+  <path class="stone ln" d="M24 196 V106 H218 V196 Z"/>
+  <path class="stone ln" d="M20 106 L40 92 H238 L218 106 Z"/>
+  <path class="stone-dark ln" d="M20 112 V104 H222 V112 Z"/>
+  <!-- the shade between the pillars -->
+  <path class="window" d="M34 126 H164 V196 H34 Z" opacity=".55"/>
+  <path class="stone-dark" d="M34 122 H164 V128 H34 Z" opacity=".6"/>
+  <!-- the square pillars -->
+  <g class="stone ln">
+    <path d="M30 196 V116 H40 V196 Z M54 196 V116 H64 V196 Z M78 196 V116 H88 V196 Z M102 196 V116 H112 V196 Z M126 196 V116 H136 V196 Z M150 196 V116 H160 V196 Z"/>
+  </g>
+  <g class="stone-side">
+    <path d="M37 196 V116 H40 V196 Z M61 196 V116 H64 V196 Z M85 196 V116 H88 V196 Z M109 196 V116 H112 V196 Z M133 196 V116 H136 V196 Z M157 196 V116 H160 V196 Z"/>
+  </g>
+  <!-- the glass wall -->
+  <path class="glass ln" d="M168 196 V116 H214 V196 Z"/>
+  <path class="glass-side" d="M196 116 H214 V196 H184 Z" opacity=".6"/>
+  <path class="ln-thin" d="M168 136 H214 M168 156 H214 M168 176 H214 M184 116 V196 M199 116 V196"/>
+  <path class="ln-thin" d="M224 120 L232 115 M224 140 L232 135 M224 160 L232 155 M224 180 L232 175"/>
+  <!-- steps -->
+  <path class="stone ln" d="M22 202 H166 V196 H22 Z"/>
+</svg>

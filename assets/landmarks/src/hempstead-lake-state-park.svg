@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hempstead Lake State Park: a big lake wrapped in woods, with a little wooden dock, reeds along the shore and ducks on the water. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="106" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="168" rx="120" ry="52"/>
+  <ellipse class="grass-dark" cx="128" cy="180" rx="116" ry="40" opacity=".3"/>
+  <!-- the lake -->
+  <path class="water ln" d="M40 168 C38 146 70 132 112 132 C150 132 186 138 208 152 C226 164 214 186 184 192 C150 198 110 200 78 194 C54 190 42 182 40 168 Z"/>
+  <path class="water-dark" d="M52 184 C78 196 130 198 170 192 C130 202 74 200 52 184 Z" opacity=".7"/>
+  <path class="light ln-thin" d="M80 158 Q92 154 104 158 M140 172 Q152 168 164 172 M170 150 Q180 146 190 150" opacity=".9"/>
+  <!-- the wooden dock -->
+  <path class="brick-side ln" d="M150 196 L176 160 L182 162 L158 198 Z"/>
+  <path class="roof-side ln" d="M144 194 L172 156 L180 158 L152 198 Z"/>
+  <path class="ln-thin" d="M150 186 L158 188 M156 178 L164 180 M162 170 L170 172 M168 162 L175 164"/>
+  <!-- ducks -->
+  <g class="stone ln">
+    <path d="M86 172 C86 166 100 166 102 172 Z"/>
+    <path d="M112 182 C112 176 126 176 128 182 Z"/>
+  </g>
+  <g class="copper ln"><circle cx="88" cy="166" r="3.5"/><circle cx="114" cy="176" r="3.5"/></g>
+  <path class="gold" d="M82 165 l3 1.5 -3 1.5 z M108 175 l3 1.5 -3 1.5 z"/>
+  <!-- reeds -->
+  <path class="ln-thin" d="M44 176 V160 M48 176 V156 M52 178 V162 M204 172 V156 M208 170 V152 M212 168 V158"/>
+  <g class="brick-side"><ellipse cx="48" cy="156" rx="1.6" ry="4"/><ellipse cx="208" cy="152" rx="1.6" ry="4"/></g>
+  <!-- woods behind the lake -->
+  <g class="tree-dark ln">
+    <circle cx="30" cy="140" r="12"/><circle cx="64" cy="124" r="13"/><circle cx="104" cy="116" r="12"/><circle cx="146" cy="116" r="13"/><circle cx="186" cy="124" r="12"/><circle cx="224" cy="140" r="12"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="46" cy="132" r="11"/><circle cx="84" cy="122" r="12"/><circle cx="126" cy="120" r="12"/><circle cx="166" cy="122" r="11"/><circle cx="206" cy="132" r="11"/><circle cx="236" cy="164" r="10"/><circle cx="22" cy="166" r="10"/>
+  </g>
+  <g class="tree ln"><circle cx="230" cy="190" r="9"/><circle cx="28" cy="196" r="9"/></g>
+</svg>

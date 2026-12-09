@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Eisenhower Park: a huge green park with a lake, winding paths, lots of trees and the curved outdoor stage by the water. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="106" ry="16"/>
+  <!-- the park: a tilted green field with a low edge -->
+  <path class="grass-dark ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M36 92 L220 92 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M28 130 L228 130 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- the lake -->
+  <path class="water ln" d="M60 120 C80 108 130 106 150 118 C166 128 156 144 134 146 C112 148 104 160 78 158 C54 156 40 140 48 130 C52 124 54 122 60 120 Z"/>
+  <path class="water-dark" d="M56 148 C70 158 96 158 108 152 C96 162 66 160 56 148 Z" opacity=".7"/>
+  <path class="light ln-thin" d="M78 124 Q88 120 98 124 M110 132 Q120 128 130 132" opacity=".9"/>
+  <!-- the outdoor stage by the lake -->
+  <path class="stone ln" d="M150 170 L226 170 L232 182 L144 182 Z"/>
+  <path class="stone-side ln" d="M144 182 L232 182 L232 188 L144 188 Z"/>
+  <path class="steel-side ln" d="M156 170 C156 128 220 128 220 170 Z"/>
+  <path class="light ln" d="M164 170 C164 140 212 140 212 170 Z"/>
+  <path class="ln-thin" d="M188 136 V170 M172 146 L180 170 M204 146 L196 170"/>
+  <path class="window" d="M168 162 h40 v6 h-40 z"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M22 196 C40 178 60 172 90 172 C118 172 132 164 140 152 C146 142 160 132 180 124 L186 128 C168 136 154 146 148 156 C138 172 120 180 92 180 C64 180 46 186 32 198 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln">
+    <circle cx="44" cy="104" r="9"/><circle cx="208" cy="104" r="8"/><circle cx="30" cy="172" r="10"/><circle cx="236" cy="190" r="9"/><circle cx="120" cy="190" r="8"/><circle cx="170" cy="104" r="7"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="66" cy="102" r="10"/><circle cx="120" cy="100" r="8"/><circle cx="196" cy="116" r="10"/><circle cx="226" cy="140" r="11"/><circle cx="100" cy="192" r="8"/><circle cx="20" cy="186" r="8"/><circle cx="58" cy="190" r="8"/><circle cx="144" cy="100" r="8"/><circle cx="236" cy="164" r="8"/>
+  </g>
+</svg>

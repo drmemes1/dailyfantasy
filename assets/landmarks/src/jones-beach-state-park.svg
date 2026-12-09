@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jones Beach State Park: the tall brick water tower with its open arches and pointed green roof, standing over the long sandy ocean beach with bright umbrellas. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the ocean -->
+  <path class="water ln" d="M6 176 Q6 152 36 152 H220 Q250 152 250 176 V196 H6 Z"/>
+  <path class="light ln-thin" d="M150 166 Q164 160 178 166 M196 174 Q210 168 224 174 M20 172 Q30 168 40 172" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 214 L6 186 Q128 176 250 186 L250 214 Q128 230 6 214 Z"/>
+  <path class="light ln-thin" d="M10 188 Q128 178 246 188" opacity=".8"/>
+  <!-- the water tower -->
+  <path class="brick-side ln" d="M124 196 L136 190 V60 L124 66 Z"/>
+  <path class="brick ln" d="M92 196 V66 H124 V196 Z"/>
+  <path class="stone ln" d="M88 200 V188 H128 V200 Z"/>
+  <path class="stone-side ln" d="M128 200 L140 194 V182 L128 188 Z"/>
+  <path class="stone" d="M92 150 h32 v3 h-32 z M92 110 h32 v3 h-32 z"/>
+  <path class="ln-thin" d="M92 150 H124 M92 110 H124"/>
+  <g class="window"><path d="M104 162 h8 v14 h-8 z M104 122 h8 v14 h-8 z M104 84 h8 v14 h-8 z"/></g>
+  <!-- the open arches at the top -->
+  <path class="stone ln" d="M88 66 V58 H128 V66 Z"/>
+  <path class="stone-side ln" d="M128 66 L140 60 V52 L128 58 Z"/>
+  <path class="stone ln" d="M90 58 V36 H126 V58 Z"/>
+  <path class="stone-side ln" d="M126 58 L138 52 V30 L126 36 Z"/>
+  <g class="steel-dark ln"><path d="M95 58 V44 A4 4 0 0 1 103 44 V58 Z M107 58 V44 A4 4 0 0 1 115 44 V58 Z M118 58 V44 A3.5 3.5 0 0 1 125 44 V58 Z"/></g>
+  <path class="stone ln" d="M86 36 V30 H130 V36 Z"/>
+  <!-- the pointed roof -->
+  <path class="copper-dark ln" d="M110 6 L136 28 L130 30 Z"/>
+  <path class="copper ln" d="M86 30 L110 6 L130 30 Z"/>
+  <path class="ln-thin" d="M110 6 V-2"/>
+  <!-- umbrellas -->
+  <path class="ln-thin" d="M40 204 V186 M188 204 V186 M222 200 V184"/>
+  <path class="roof ln" d="M28 188 Q40 174 52 188 Z"/>
+  <path class="gold ln" d="M176 188 Q188 174 200 188 Z"/>
+  <path class="copper ln" d="M212 186 Q222 174 232 186 Z"/>
+  <path class="light" d="M36 186 Q40 178 44 186 Z M184 186 Q188 178 192 186 Z" opacity=".8"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Yale Bowl: the huge round earth-and-concrete bowl stadium, its rings of seats sloping down to the green football field, with the tunnel entrances round the rim. -->
+  <ellipse class="shadow" cx="140" cy="182" rx="118" ry="44"/>
+  <!-- outer bank -->
+  <ellipse class="grass ln" cx="128" cy="164" rx="118" ry="54"/>
+  <path class="grass-dark" d="M10 164 A118 54 0 0 0 246 164 L246 170 A118 54 0 0 1 10 170 Z" opacity=".4"/>
+  <!-- the rim and seats -->
+  <ellipse class="stone ln" cx="128" cy="158" rx="104" ry="44"/>
+  <ellipse class="stone-side ln" cx="128" cy="160" rx="92" ry="37"/>
+  <g class="ln-thin" opacity=".7"><ellipse cx="128" cy="161" rx="84" ry="33"/><ellipse cx="128" cy="162" rx="76" ry="29"/><ellipse cx="128" cy="163" rx="68" ry="25.5"/></g>
+  <!-- the field -->
+  <ellipse class="grass ln" cx="128" cy="164" rx="60" ry="22"/>
+  <path class="grass-dark" d="M78 160 h100 v8 h-100 z" opacity=".3"/>
+  <path class="light" d="M88 163 h80 v2 h-80 z M99 156 h2 l-2 16 h-2 z M113 154 h2 v20 h-2 z M127 153 h2 v22 h-2 z M141 154 h2 v20 h-2 z M155 156 h2 l2 16 h-2 z" opacity=".9"/>
+  <!-- goal posts -->
+  <path class="gold ln" d="M76 164 V150 M82 164 V148 M76 154 H82" fill="none"/>
+  <path class="gold ln" d="M174 164 V148 M180 164 V150 M174 154 H180" fill="none"/>
+  <!-- tunnel portals in the front wall -->
+  <path class="stone-dark ln" d="M40 184 A100 42 0 0 0 216 184 L216 190 A100 42 0 0 1 40 190 Z"/>
+  <g class="window"><path d="M58 190 v-7 a4 4 0 0 1 8 0 v7 Z M92 198 v-7 a4 4 0 0 1 8 0 v7 Z M124 200 v-7 a4 4 0 0 1 8 0 v7 Z M156 198 v-7 a4 4 0 0 1 8 0 v7 Z M190 190 v-7 a4 4 0 0 1 8 0 v7 Z"/></g>
+  <!-- trees round the outside -->
+  <g class="tree-dark ln"><circle cx="18" cy="140" r="11"/><circle cx="238" cy="140" r="11"/><circle cx="60" cy="112" r="9"/><circle cx="198" cy="112" r="9"/></g>
+  <g class="tree ln"><circle cx="28" cy="196" r="11"/><circle cx="230" cy="198" r="11"/><circle cx="126" cy="106" r="8"/></g>
+</svg>

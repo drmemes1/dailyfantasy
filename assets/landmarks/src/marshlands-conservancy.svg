@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Marshlands Conservancy: the salt marsh beside Long Island Sound, tall marsh grasses cut by winding tidal creeks, a wooden boardwalk path and a white egret standing in the shallows. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="110" ry="16"/>
+  <ellipse class="grass" cx="128" cy="196" rx="124" ry="38"/>
+  <ellipse class="grass-dark" cx="128" cy="206" rx="122" ry="28" opacity=".35"/>
+  <!-- the Sound beyond -->
+  <path class="water ln" d="M16 176 C14 160 60 152 128 152 C196 152 242 160 240 176 C200 166 60 166 16 176 Z"/>
+  <!-- woods at the back -->
+  <g class="tree-dark ln"><circle cx="38" cy="150" r="14"/><circle cx="218" cy="150" r="14"/></g>
+  <!-- tidal creeks -->
+  <path class="water ln" d="M128 168 C110 178 150 186 120 196 C96 204 100 214 128 222 L118 224 C88 214 86 200 112 192 C136 184 100 176 120 166 Z"/>
+  <path class="water ln" d="M186 172 C176 184 214 190 196 204 L188 204 C202 190 168 184 178 172 Z"/>
+  <!-- marsh grass tufts -->
+  <g class="grass-dark ln">
+    <path d="M30 196 l4 -24 l4 20 l4 -26 l4 22 l4 -20 l4 24 Z"/>
+    <path d="M150 210 l4 -22 l4 18 l4 -24 l4 20 l4 -18 l4 22 Z"/>
+    <path d="M206 196 l4 -20 l4 16 l4 -22 l4 18 l4 -16 l4 20 Z"/>
+    <path d="M70 182 l3 -16 l3 12 l3 -18 l3 14 l3 -14 l3 16 Z"/>
+  </g>
+  <g class="sand ln">
+    <path d="M52 212 l4 -18 l4 14 l4 -20 l4 16 l4 -14 l4 18 Z"/>
+    <path d="M176 196 l3 -14 l3 10 l3 -16 l3 12 l3 -10 l3 14 Z"/>
+  </g>
+  <!-- the boardwalk path -->
+  <path class="sand ln" d="M86 222 L118 176 L128 176 L98 222 Z"/>
+  <path class="ln-thin" d="M90 216 H100 M94 210 H104 M98 204 H108 M102 198 H112 M106 192 H116 M110 186 H120 M114 180 H124"/>
+  <!-- a white egret in the creek -->
+  <path class="ln" d="M142 196 L140 210 M148 196 L150 210"/>
+  <path class="light ln" d="M134 184 C134 174 150 172 156 182 C158 192 142 198 134 184 Z"/>
+  <path class="light ln" d="M152 178 C154 166 150 156 156 150 L162 152 C158 158 160 168 156 180 Z"/>
+  <circle class="light ln" cx="160" cy="150" r="4"/>
+  <path class="gold ln" d="M163 149 L174 151 L163 152 Z"/>
+</svg>

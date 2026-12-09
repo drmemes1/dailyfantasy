@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Playland: the old seaside amusement park, with the wooden Dragon Coaster whose train rides into a big green dragon's mouth, and an Art Deco tower. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="110" ry="16"/>
+  <ellipse class="grass" cx="128" cy="208" rx="122" ry="26"/>
+  <ellipse class="sand" cx="128" cy="212" rx="114" ry="18" opacity=".8"/>
+  <!-- the Art Deco tower -->
+  <path class="stone-side ln" d="M54 204 L62 200 V86 L54 90 Z"/>
+  <path class="stone ln" d="M32 204 V90 H54 V204 Z"/>
+  <path class="stone ln" d="M36 90 V74 H50 V90 Z"/>
+  <path class="stone ln" d="M39 74 V62 H47 V74 Z"/>
+  <path class="ln" d="M43 62 V48"/>
+  <circle class="gold ln" cx="43" cy="46" r="3"/>
+  <path class="copper" d="M36 100 h14 v4 h-14 z M36 150 h14 v4 h-14 z"/>
+  <path class="window" d="M38 112 h4 v26 h-4 z M44 112 h4 v26 h-4 z M38 162 h4 v26 h-4 z M44 162 h4 v26 h-4 z"/>
+  <!-- the coaster's wooden frame -->
+  <g class="ln-thin cable">
+    <path d="M78 200 V120 M94 200 V92 M110 200 V78 M126 200 V96 M142 200 V138 M158 200 V122 M174 200 V112 M190 200 V128"/>
+    <path d="M78 200 L94 150 L110 200 L126 150 L142 200 L158 160 L174 200 L190 160 M78 160 L94 120 M94 120 L110 160 M110 120 L126 160 M126 160 L142 140 M158 140 L174 170 M174 140 L190 170"/>
+    <path d="M78 170 H190 M78 140 H130"/>
+  </g>
+  <!-- the track -->
+  <path class="roof ln" d="M70 124 C80 114 88 82 104 74 C116 70 122 86 130 100 C138 116 140 140 148 138 C156 134 164 106 178 108 C192 110 196 128 204 130 L204 136 C194 134 190 116 178 114 C166 112 160 142 148 144 C134 146 132 118 124 104 C118 92 114 80 106 80 C92 86 86 118 72 130 Z"/>
+  <!-- the coaster train -->
+  <path class="gold ln" d="M150 140 L164 120 L170 124 L156 144 Z"/>
+  <path class="ln-thin" d="M155 133 L161 137 M159 127 L165 131"/>
+  <!-- the dragon's head swallowing the track -->
+  <path class="copper ln" d="M198 104 C210 92 236 96 242 116 L246 132 C246 142 238 146 232 142 L222 138 L216 146 C206 146 198 140 198 132 Z"/>
+  <path class="copper-dark" d="M232 104 C240 108 242 118 244 132 C244 140 238 142 234 140 L236 128 Z" opacity=".8"/>
+  <path class="steel-dark ln" d="M200 126 L222 122 L222 138 L204 138 Z"/>
+  <path class="light ln" d="M204 122 L208 116 L212 122 Z M214 122 L218 116 L222 122 Z"/>
+  <circle class="light ln" cx="226" cy="108" r="5"/>
+  <circle class="steel-dark" cx="227" cy="108" r="2"/>
+  <path class="copper ln" d="M216 98 L220 84 L228 98 Z M230 100 L238 88 L240 104 Z"/>
+  <path class="copper ln" d="M206 146 L208 200 H226 L230 142 Z"/>
+  <path class="copper-dark" d="M222 144 L226 144 L224 200 H220 Z" opacity=".8"/>
+  <path class="ln-thin" d="M210 160 Q218 156 226 160 M210 176 Q218 172 226 176"/>
+</svg>

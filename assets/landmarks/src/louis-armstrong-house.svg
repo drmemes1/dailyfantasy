@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Louis Armstrong House: the jazz star's neat three-storey red-brick home, with white trim, a little front porch and a hedge and tree. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="110" ry="22" opacity=".35"/>
+  <!-- the house -->
+  <path class="brick-side ln" d="M176 196 L196 184 V60 L176 72 Z"/>
+  <path class="brick ln" d="M64 196 V72 H176 V196 Z"/>
+  <path class="stone ln" d="M60 72 L80 60 H198 L178 72 Z"/>
+  <path class="stone ln" d="M58 78 V70 H180 V78 Z"/>
+  <path class="stone ln" d="M178 72 L198 60 V66 L180 78 Z"/>
+  <path class="stone" d="M64 114 h112 v3 h-112 z M64 154 h112 v3 h-112 z"/>
+  <path class="ln-thin" d="M64 114 H176 M64 157 H176"/>
+  <!-- windows with white frames -->
+  <g class="stone ln">
+    <path d="M76 84 h22 v24 h-22 z M110 84 h22 v24 h-22 z M144 84 h22 v24 h-22 z"/>
+    <path d="M76 124 h22 v24 h-22 z M110 124 h22 v24 h-22 z M144 124 h22 v24 h-22 z"/>
+    <path d="M76 164 h22 v22 h-22 z M144 164 h22 v22 h-22 z"/>
+  </g>
+  <g class="window">
+    <path d="M79 87 h16 v18 h-16 z M113 87 h16 v18 h-16 z M147 87 h16 v18 h-16 z"/>
+    <path d="M79 127 h16 v18 h-16 z M113 127 h16 v18 h-16 z M147 127 h16 v18 h-16 z"/>
+    <path d="M79 167 h16 v16 h-16 z M147 167 h16 v16 h-16 z"/>
+  </g>
+  <path class="ln-thin" d="M87 87 V105 M121 87 V105 M155 87 V105 M87 127 V145 M121 127 V145 M155 127 V145 M87 167 V183 M155 167 V183"/>
+  <path class="ln-thin" d="M182 90 L190 85 V100 L182 105 Z M182 130 L190 125 V140 L182 145 Z"/>
+  <!-- the front door and porch -->
+  <path class="stone ln" d="M108 196 V164 H134 V196 Z"/>
+  <path class="roof-side ln" d="M112 196 V168 H130 V196 Z"/>
+  <circle class="gold" cx="126" cy="182" r="1.6"/>
+  <path class="stone ln" d="M102 166 L140 166 L136 158 L106 158 Z"/>
+  <path class="stone ln" d="M104 204 H138 V196 H104 Z"/>
+  <!-- hedge and tree -->
+  <path class="tree-dark ln" d="M40 204 C38 192 48 186 60 188 C64 184 72 186 70 196 L70 204 Z M140 204 C140 194 150 190 160 192 C168 188 178 190 180 198 L180 206 Z"/>
+  <path class="stone-dark ln" d="M216 200 V160 H222 V200 Z"/>
+  <circle class="tree ln" cx="218" cy="140" r="22"/>
+  <circle class="tree-dark" cx="226" cy="148" r="12" opacity=".5"/>
+</svg>

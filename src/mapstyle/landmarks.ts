@@ -71,6 +71,12 @@ export function attachLandmarks(map: any, o: { mode: () => 'day' | 'night'; pack
   const { pack } = o, base = o.base ?? '';
   if (!pack.places.length && !pack.kinds.length) return;
   shown = pack;
+  // Sprites load only when the map needs one (a landmark in view), so hundreds of landmarks cost nothing up front.
+  const byId = new Map(pack.places.map(p => [p.id, p]));
+  map.on('styleimagemissing', (e: { id: string }) => {
+    const m = /^m2lm-(.+)-(day|night)$/.exec(e.id), l = m && byId.get(m[1]);
+    if (l) void ensure(e.id, m![2] === 'night' ? l.night : l.day);
+  });
   // A tap on a sprite opens its fact; index.html sets window.lmTap and allows it only while parked.
   map.on('click', 'landmark-art', (e: any) => {
     const l = pack.places.find(p => p.id === e.features?.[0]?.properties?.id);
@@ -91,7 +97,6 @@ export function attachLandmarks(map: any, o: { mode: () => 'day' | 'night'; pack
     map.addSource('m2landmarks', { type: 'geojson', data: { type: 'FeatureCollection', features: pack.places.map(l => ({
       type: 'Feature', geometry: { type: 'Point', coordinates: [l.lon, l.lat] },
       properties: { id: l.id, name: l.name, icon: `m2lm-${l.id}-${mode}`, rank: Math.round((1 - l.notability) * 100), off: [0, Math.round(128 * (1 - (l.anchor?.[1] ?? 0.86)))] } })) } });
-    for (const l of pack.places) void ensure(`m2lm-${l.id}-${mode}`, mode === 'night' ? l.night : l.day);
     map.addLayer({ id: 'landmark-art', type: 'symbol', source: 'm2landmarks', minzoom: 12,
       layout: { 'icon-image': ['get', 'icon'], 'icon-anchor': 'bottom', 'icon-offset': ['get', 'off'], 'icon-allow-overlap': true,
         'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.35, 15, 0.7, 17, 1], 'symbol-sort-key': ['get', 'rank'],
@@ -110,9 +115,18 @@ export function attachLandmarks(map: any, o: { mode: () => 'day' | 'night'; pack
   };
   // The pack can arrive before or after the style loads, and a day/night switch replaces the style. A map that follows
   // the car is never idle, so check on load, on style changes and once a second until the layers are there.
-  const add = () => { if (map.isStyleLoaded() && !map.getSource('m2landmarks')) layers(); };
+  // Landmarks within 40 km of the middle of the map are fetched ahead, so they are there before they come into view.
+  let lastNear = 0;
+  const nearby = () => {
+    if (Date.now() - lastNear < 5000) return;
+    lastNear = Date.now();
+    const c = map.getCenter?.(), mode = o.mode();
+    if (c) for (const l of pack.places) if (metres({ lat: c.lat, lon: c.lng }, l) < 40000) void ensure(`m2lm-${l.id}-${mode}`, mode === 'night' ? l.night : l.day);
+  };
+  const add = () => { if (map.isStyleLoaded() && !map.getSource('m2landmarks')) { layers(); lastNear = 0; } nearby(); };
   add();
   map.on('load', add);
+  map.on('moveend', nearby);
   map.on('styledata', () => setTimeout(add, 0));
   setInterval(add, 1000);
 }

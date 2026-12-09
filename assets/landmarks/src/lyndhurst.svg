@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lyndhurst: the Gothic Revival mansion above the Hudson, pale grey marble with pointed arched windows, battlements and a tall square tower with corner pinnacles. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="22" opacity=".35"/>
+  <!-- trees -->
+  <circle class="tree-dark ln" cx="26" cy="160" r="18"/>
+  <circle class="tree-dark ln" cx="234" cy="164" r="16"/>
+  <circle class="tree ln" cx="236" cy="154" r="10"/>
+  <!-- the left wing -->
+  <path class="steel ln" d="M30 198 V128 H96 V198 Z"/>
+  <path class="steel ln" d="M28 128 V120 h6 v4 h6 v-4 h6 v4 h6 v-4 h6 v4 h6 v-4 h6 v4 h6 v-4 h6 v4 h6 v-4 h4 v8 Z"/>
+  <path class="window" d="M40 172 V150 L46 140 L52 150 V172 Z M60 172 V150 L66 140 L72 150 V172 Z M80 172 V150 L86 140 L92 150 V172 Z"/>
+  <!-- the main block with the big gable -->
+  <path class="steel-side ln" d="M194 198 L208 190 V126 L194 134 Z"/>
+  <path class="steel ln" d="M96 198 V134 H194 V198 Z"/>
+  <path class="steel ln" d="M132 134 L150 98 L168 134 Z"/>
+  <path class="steel-side" d="M150 98 L168 134 H160 L150 112 Z" opacity=".7"/>
+  <path class="window" d="M142 130 V118 L150 106 L158 118 V130 Z"/>
+  <path class="ln-thin" d="M150 106 V130"/>
+  <path class="steel ln" d="M146 98 L150 88 L154 98 Z"/>
+  <path class="window" d="M106 186 V160 L114 148 L122 160 V186 Z M138 186 V156 L150 140 L162 156 V186 Z M174 186 V160 L182 148 L190 160 V186 Z"/>
+  <path class="ln-thin" d="M150 140 V186 M138 166 H162"/>
+  <path class="steel-dark ln" d="M140 198 V190 H160 V198 Z"/>
+  <!-- the tall square tower -->
+  <path class="steel-side ln" d="M226 198 L236 192 V76 L226 82 Z"/>
+  <path class="steel ln" d="M200 198 V82 H226 V198 Z"/>
+  <path class="steel ln" d="M196 82 V72 h6 v4 h6 v-4 h6 v4 h6 v-4 h6 v4 h4 v-4 h2 v10 Z"/>
+  <path class="steel ln" d="M196 72 L199 56 L202 72 Z M224 72 L227 56 L230 72 Z"/>
+  <path class="window" d="M207 108 V96 L213 88 L219 96 V108 Z M207 146 V128 L213 120 L219 128 V146 Z M207 180 V164 L213 156 L219 164 V180 Z"/>
+  <path class="ln-thin" d="M200 114 H226 M200 152 H226"/>
+</svg>

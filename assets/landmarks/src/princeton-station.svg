@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Princeton station, home of the Dinky: the little stone station house with its slate roof, a long glassy platform canopy, and the short line of rails that ends at the buffer stop. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="16"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="26"/>
+  <g class="tree-dark ln"><circle cx="30" cy="104" r="16"/><circle cx="226" cy="98" r="15"/></g>
+  <g class="tree ln"><circle cx="46" cy="116" r="12"/><circle cx="212" cy="112" r="11"/></g>
+  <!-- the stone station house -->
+  <path class="stone-side ln" d="M124 158 L136 150 V112 L124 120 Z"/>
+  <path class="stone ln" d="M40 158 V120 H124 V158 Z"/>
+  <path class="ln-thin" d="M40 132 H124 M40 145 H124 M54 120 V132 M84 120 V132 M110 120 V132 M68 132 V145 M98 132 V145 M54 145 V158 M110 145 V158"/>
+  <g class="stone-dark ln"><path d="M50 156 V136 Q57 128 64 136 V156 Z M98 156 V136 Q105 128 112 136 V156 Z"/></g>
+  <g class="window"><path d="M53 156 V138 Q57 133 61 138 V156 Z M101 156 V138 Q105 133 109 138 V156 Z"/></g>
+  <path class="roof-side ln" d="M76 158 V136 H90 V158 Z"/>
+  <path class="steel-side ln" d="M110 82 L142 112 L130 120 Z"/>
+  <path class="steel-dark ln" d="M30 120 L56 82 L110 82 L134 120 Z"/>
+  <path class="stone ln" d="M60 80 L70 64 L80 80 Z"/>
+  <path class="stone-side ln" d="M28 120 H136 V124 H28 Z"/>
+  <!-- the platform canopy -->
+  <path class="glass-side ln" d="M140 128 L248 120 L248 126 L140 134 Z"/>
+  <path class="glass ln" d="M140 128 L248 120 L240 112 L136 120 Z"/>
+  <path class="steel-dark ln" d="M150 133 h3 v24 h-3 z M190 130 h3 v27 h-3 z M230 127 h3 v30 h-3 z"/>
+  <!-- the platform -->
+  <path class="stone ln" d="M18 158 H248 V166 H18 Z"/>
+  <path class="stone-side ln" d="M18 166 H248 V172 H18 Z"/>
+  <!-- the rails, ending at the buffer stop on the left -->
+  <path class="steel-dark" d="M30 178 H248 V190 H30 Z" opacity=".55"/>
+  <path class="ln-thin cable" d="M42 176 V192 M58 176 V192 M74 176 V192 M90 176 V192 M106 176 V192 M122 176 V192 M138 176 V192 M154 176 V192 M170 176 V192 M186 176 V192 M202 176 V192 M218 176 V192 M234 176 V192"/>
+  <path class="ln cable" d="M30 179 H248 M30 188 H248"/>
+  <path class="roof ln" d="M16 172 H30 V194 H16 Z"/>
+  <path class="gold ln" d="M18 176 H28 V180 H18 Z"/>
+</svg>

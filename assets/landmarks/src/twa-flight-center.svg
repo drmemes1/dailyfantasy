@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- TWA Flight Center: Saarinen's white concrete shell roof spreading out like a bird's wings, over tall slanted glass walls, on its curving piers. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="118" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="118" ry="20" opacity=".35"/>
+  <ellipse class="steel ln" cx="128" cy="190" rx="96" ry="14"/>
+  <!-- the glass walls under the wings -->
+  <path class="glass ln" d="M40 176 L62 128 L118 120 L118 186 Z"/>
+  <path class="glass ln" d="M216 176 L194 128 L138 120 L138 186 Z"/>
+  <path class="glass-side" d="M138 120 L194 128 L216 176 L176 182 Z" opacity=".6"/>
+  <path class="ln-thin" d="M58 178 L74 126 M78 181 L88 124 M98 184 L104 122 M198 178 L182 126 M178 181 L168 124 M158 184 L152 122 M44 166 L118 158 M212 166 L138 158 M52 148 L118 142 M204 148 L138 142"/>
+  <!-- the left and right wings -->
+  <path class="stone ln" d="M8 108 C30 86 66 76 100 82 C112 84 122 92 128 102 L118 124 C100 118 76 118 56 126 C40 132 22 128 8 108 Z"/>
+  <path class="stone-side ln" d="M8 108 C22 128 40 132 56 126 C76 118 100 118 118 124 L116 132 C98 126 76 126 58 134 C38 140 18 132 8 108 Z"/>
+  <path class="stone ln" d="M248 108 C226 86 190 76 156 82 C144 84 134 92 128 102 L138 124 C156 118 180 118 200 126 C216 132 234 128 248 108 Z"/>
+  <path class="stone-side ln" d="M248 108 C234 128 216 132 200 126 C180 118 156 118 138 124 L140 132 C158 126 180 126 198 134 C218 140 238 132 248 108 Z"/>
+  <!-- the beak at the front -->
+  <path class="stone ln" d="M98 114 C110 104 118 96 128 90 C138 96 146 104 158 114 C146 124 110 124 98 114 Z"/>
+  <path class="stone-side" d="M128 90 C138 96 146 104 158 114 C150 120 140 122 132 122 C134 110 132 98 128 90 Z" opacity=".8"/>
+  <!-- the curving piers -->
+  <path class="stone ln" d="M40 176 C46 162 58 150 72 146 L78 154 C64 160 54 170 52 184 Z"/>
+  <path class="stone ln" d="M216 176 C210 162 198 150 184 146 L178 154 C192 160 202 170 204 184 Z"/>
+  <path class="stone-side ln" d="M118 186 V124 H138 V186 Z"/>
+  <path class="window" d="M122 186 V150 A6 6 0 0 1 134 150 V186 Z"/>
+</svg>

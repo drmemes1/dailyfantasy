@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Lee Museum: the small white Judge Moore House with its porch, chimney and shutters, on a green lawn. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="92" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="108" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="108" ry="24" opacity=".35"/>
+  <!-- chimney -->
+  <path class="brick-side ln" d="M170 74 L178 70 V44 L170 48 Z"/>
+  <path class="brick ln" d="M158 74 V48 H170 V74 Z"/>
+  <!-- house -->
+  <path class="stone-side ln" d="M196 192 L216 180 V112 L196 124 Z"/>
+  <path class="stone ln" d="M60 192 V124 H196 V192 Z"/>
+  <path class="ln-thin" d="M60 140 H196 M60 156 H196 M60 172 H196" opacity=".5"/>
+  <!-- roof -->
+  <path class="roof ln" d="M50 126 L82 76 H184 L206 126 Z"/>
+  <path class="roof-side ln" d="M184 76 L204 66 L226 114 L206 126 Z"/>
+  <path class="ln-thin" d="M66 104 H192"/>
+  <!-- dormers -->
+  <path class="stone ln" d="M96 104 V88 L106 80 L116 88 V104 Z M140 104 V88 L150 80 L160 88 V104 Z"/>
+  <path class="window" d="M101 102 V91 H111 V102 Z M145 102 V91 H155 V102 Z"/>
+  <!-- windows with shutters -->
+  <g class="window"><path d="M74 134 h14 v18 h-14 z M168 134 h14 v18 h-14 z M74 164 h14 v18 h-14 z M168 164 h14 v18 h-14 z"/></g>
+  <g class="copper-dark"><path d="M68 134 h5 v18 h-5 z M89 134 h5 v18 h-5 z M162 134 h5 v18 h-5 z M183 134 h5 v18 h-5 z M68 164 h5 v18 h-5 z M89 164 h5 v18 h-5 z M162 164 h5 v18 h-5 z M183 164 h5 v18 h-5 z"/></g>
+  <!-- porch and door -->
+  <path class="stone-side ln" d="M104 192 V162 H152 V192 Z"/>
+  <path class="roof ln" d="M98 164 L128 146 L158 164 Z"/>
+  <path class="copper-dark ln" d="M120 192 V170 H136 V192 Z"/>
+  <path class="stone ln" d="M106 164 h5 v28 h-5 z M145 164 h5 v28 h-5 z"/>
+  <path class="stone-side ln" d="M96 200 H160 L156 192 H100 Z"/>
+  <!-- shrubs -->
+  <g class="tree ln"><circle cx="58" cy="196" r="10"/><circle cx="200" cy="194" r="10"/><circle cx="84" cy="198" r="7"/></g>
+</svg>

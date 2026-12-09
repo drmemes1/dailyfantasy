@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mindowaskin Park: the round pond with its fountain and ducks, the white gazebo on the bank, round trees and a curving path. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="178" rx="116" ry="48"/>
+  <ellipse class="grass-dark" cx="128" cy="190" rx="112" ry="34" opacity=".3"/>
+  <!-- trees at the back -->
+  <path class="tree-dark ln" d="M42 162 v-26 h6 v26 z M98 136 v-20 h6 v20 z M150 132 v-20 h6 v20 z M226 168 v-26 h6 v26 z"/>
+  <circle class="tree-dark ln" cx="101" cy="104" r="18"/>
+  <circle class="tree ln" cx="153" cy="100" r="19"/>
+  <path class="tree-dark" d="M158 82 A17 17 0 0 1 160 117 A19 19 0 0 0 158 82 Z" opacity=".9"/>
+  <circle class="tree ln" cx="45" cy="122" r="25"/>
+  <path class="tree-dark" d="M50 99 A22 22 0 0 1 52 145 A25 25 0 0 0 50 99 Z" opacity=".9"/>
+  <circle class="tree ln" cx="229" cy="128" r="23"/>
+  <path class="tree-dark" d="M234 107 A20 20 0 0 1 236 149 A23 23 0 0 0 234 107 Z" opacity=".9"/>
+  <!-- the gazebo on the bank -->
+  <ellipse class="stone-side ln" cx="190" cy="160" rx="28" ry="8"/>
+  <ellipse class="stone ln" cx="190" cy="157" rx="28" ry="8"/>
+  <path class="shadow" d="M168 156 V128 H212 V156 Z"/>
+  <g class="stone ln">
+    <path d="M166 158 V126 h5 V158 Z M181 162 V128 h5 V162 Z M195 162 V128 h5 V162 Z M209 158 V126 h5 V158 Z"/>
+  </g>
+  <path class="stone ln" d="M166 146 H214 V150 H166 Z"/>
+  <path class="copper ln" d="M158 128 L222 128 Q206 112 190 96 Q174 112 158 128 Z"/>
+  <path class="copper-dark" d="M190 96 Q206 112 222 128 L196 128 Z" opacity=".8"/>
+  <path class="stone ln" d="M156 128 H224 V133 H156 Z"/>
+  <path class="copper ln" d="M188 96 V88 h4 v8 Z"/>
+  <circle class="gold ln" cx="190" cy="86" r="3"/>
+  <!-- the curving path -->
+  <path class="sand ln" d="M132 226 C150 208 196 206 214 190 C224 180 214 170 200 166 L210 162 C232 170 236 186 222 198 C202 214 166 214 150 226 Z"/>
+  <!-- the round pond -->
+  <ellipse class="stone-side ln" cx="110" cy="182" rx="74" ry="28"/>
+  <ellipse class="water ln" cx="110" cy="180" rx="68" ry="24"/>
+  <path class="water-dark" d="M46 184 C60 200 160 202 176 184 C166 204 56 206 46 184 Z" opacity=".7"/>
+  <!-- the fountain -->
+  <ellipse class="stone ln" cx="110" cy="180" rx="12" ry="4"/>
+  <path class="light ln" d="M110 178 C104 172 96 168 92 160 C98 160 104 164 107 168 C105 158 106 148 110 138 C114 148 115 158 113 168 C116 164 122 160 128 160 C124 168 116 172 110 178 Z"/>
+  <path class="water" d="M108 166 C108 158 109 150 110 144 C111 150 112 158 112 166 Z" opacity=".7"/>
+  <!-- ducks -->
+  <g class="stone ln">
+    <path d="M64 186 C64 180 78 180 80 184 C80 189 66 190 64 186 Z M146 194 C146 188 160 188 162 192 C162 197 148 198 146 194 Z M150 172 C150 167 162 167 163 171 C163 175 152 176 150 172 Z"/>
+    <circle cx="78" cy="179" r="3.5"/><circle cx="160" cy="187" r="3.5"/><circle cx="161" cy="166" r="3"/>
+  </g>
+  <path class="gold" d="M81 178 l4 1 l-4 2 z M163 186 l4 1 l-4 2 z M164 165 l3 1 l-3 2 z"/>
+</svg>

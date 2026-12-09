@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bear Mountain Bridge: a green-grey steel suspension bridge with two tall lattice towers, slung between steep wooded mountains over the Hudson. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="water" cx="128" cy="204" rx="120" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="120" ry="22" opacity=".45"/>
+  <path class="light" d="M110 214 h26 M180 200 h18" stroke="none" opacity=".5"/>
+  <!-- the mountains on both sides -->
+  <path class="grass-dark ln" d="M4 200 L4 70 C24 44 52 44 70 70 L84 132 L60 210 Z"/>
+  <path class="grass-dark ln" d="M252 200 L252 60 C230 36 200 40 184 66 L170 132 L196 210 Z"/>
+  <g class="tree ln"><circle cx="22" cy="72" r="9"/><circle cx="48" cy="64" r="9"/><circle cx="20" cy="110" r="9"/><circle cx="232" cy="62" r="9"/><circle cx="206" cy="70" r="9"/><circle cx="236" cy="104" r="9"/></g>
+  <path class="stone-side" d="M30 150 L60 146 L58 190 L36 196 Z M226 150 L196 146 L198 190 L220 196 Z" opacity=".7"/>
+  <!-- the towers -->
+  <g>
+    <path class="steel-side ln" d="M96 182 L101 179 V40 L96 43 Z"/>
+    <path class="copper ln" fill-rule="evenodd" d="M78 182 H96 V43 H78 Z M83 176 H91 V140 H83 Z M83 132 H91 V96 H83 Z M83 88 H91 V52 H83 Z"/>
+    <path class="steel-side ln" d="M178 182 L183 179 V40 L178 43 Z"/>
+    <path class="copper ln" fill-rule="evenodd" d="M160 182 H178 V43 H160 Z M165 176 H173 V140 H165 Z M165 132 H173 V96 H165 Z M165 88 H173 V52 H165 Z"/>
+  </g>
+  <!-- main cables and hangers -->
+  <path class="ln cable" fill="none" stroke-width="3" d="M87 42 Q128 140 169 42 M87 42 Q70 90 46 116 M169 42 Q186 90 210 116"/>
+  <path class="ln-thin cable" d="M104 84 V118 M116 102 V118 M128 106 V118 M140 102 V118 M152 84 V118 M70 82 V118 M58 102 V118 M186 82 V118 M198 102 V118"/>
+  <!-- the deck -->
+  <path class="steel ln" d="M42 118 H214 V124 H42 Z"/>
+  <path class="steel-side ln" d="M42 124 H214 V132 H42 Z"/>
+  <path class="ln-thin cable" d="M50 124 L58 132 L66 124 L74 132 L82 124 M104 124 L112 132 L120 124 L128 132 L136 124 L144 132 L152 124 M174 124 L182 132 L190 124 L198 132 L206 124" opacity=".7"/>
+  <!-- tower bases in the water -->
+  <path class="stone ln" d="M74 182 H100 V192 H74 Z M156 182 H182 V192 H156 Z"/>
+</svg>

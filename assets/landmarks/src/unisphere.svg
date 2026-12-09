@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Unisphere: the giant open steel globe of the Earth on its tripod, with three orbit rings, standing in a round fountain pool. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="96" ry="18"/>
+  <!-- the fountain pool -->
+  <ellipse class="stone-side ln" cx="128" cy="208" rx="110" ry="26"/>
+  <ellipse class="stone ln" cx="128" cy="204" rx="110" ry="24"/>
+  <ellipse class="water ln" cx="128" cy="204" rx="98" ry="18"/>
+  <ellipse class="water-dark" cx="128" cy="208" rx="98" ry="13" opacity=".45"/>
+  <!-- fountain jets -->
+  <g class="light" opacity=".9">
+    <path d="M40 204 Q42 188 46 184 Q46 194 44 204 Z M66 214 Q68 196 72 192 Q72 204 70 214 Z M186 214 Q188 196 192 192 Q192 204 190 214 Z M212 204 Q214 188 218 184 Q218 194 216 204 Z M60 194 Q62 182 65 179 Q65 188 64 194 Z M192 194 Q194 182 197 179 Q197 188 196 194 Z"/>
+  </g>
+  <!-- the tripod base -->
+  <path class="steel-side ln" d="M128 202 L140 202 L134 170 L128 170 Z"/>
+  <path class="steel ln" d="M114 202 L128 202 L128 170 L122 170 Z"/>
+  <path class="steel ln" d="M100 204 L112 204 L124 176 L120 174 Z M144 204 L156 204 L136 174 L132 176 Z"/>
+  <!-- the globe -->
+  <circle class="glass ln" cx="128" cy="100" r="72" opacity=".55"/>
+  <g transform="rotate(-20 128 100)">
+    <!-- continents -->
+    <path class="grass ln" style="stroke-width:1.4" d="M74 52 C88 42 112 40 120 50 C124 60 114 66 110 76 C106 86 96 90 92 98 C88 92 82 84 72 80 C64 74 64 60 74 52 Z"/>
+    <path class="grass ln" style="stroke-width:1.4" d="M100 104 C110 102 118 110 116 124 C114 140 106 152 100 162 C96 150 96 138 92 126 C90 116 92 106 100 104 Z"/>
+    <path class="grass ln" style="stroke-width:1.4" d="M140 46 C150 40 166 42 172 50 C176 56 168 60 162 62 C156 64 150 60 144 60 C138 58 136 50 140 46 Z"/>
+    <path class="grass ln" style="stroke-width:1.4" d="M140 70 C152 66 170 68 176 78 C180 90 172 104 166 118 C162 128 156 136 152 132 C150 122 152 112 146 104 C138 96 132 84 134 76 C136 72 138 71 140 70 Z"/>
+    <path class="grass ln" style="stroke-width:1.4" d="M178 54 C188 56 196 66 198 80 C194 84 186 80 182 72 C178 66 176 58 178 54 Z"/>
+    <path class="grass ln" style="stroke-width:1.4" d="M170 140 C178 136 188 140 188 148 C184 154 174 154 170 148 Z"/>
+    <!-- the steel lines of latitude and longitude -->
+    <path class="ln-thin cable" d="M128 28 V172 M62 70 H194 M56 100 H200 M62 130 H194"/>
+    <ellipse class="ln-thin cable" fill="none" cx="128" cy="100" rx="30" ry="72"/>
+    <ellipse class="ln-thin cable" fill="none" cx="128" cy="100" rx="56" ry="72"/>
+  </g>
+  <circle class="ln" fill="none" cx="128" cy="100" r="72"/>
+  <!-- the three orbit rings -->
+  <ellipse class="ln cable" fill="none" stroke-width="3" cx="128" cy="100" rx="94" ry="22" transform="rotate(-24 128 100)"/>
+  <ellipse class="ln cable" fill="none" stroke-width="3" cx="128" cy="100" rx="90" ry="26" transform="rotate(30 128 100)"/>
+  <ellipse class="ln cable" fill="none" stroke-width="3" cx="128" cy="92" rx="86" ry="16" transform="rotate(4 128 92)"/>
+  <circle class="gold ln" cx="46" cy="138" r="4"/>
+  <circle class="gold ln" cx="204" cy="140" r="4"/>
+  <circle class="gold ln" cx="214" cy="96" r="4"/>
+</svg>

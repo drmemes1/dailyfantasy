@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Staten Island Zoo: the brick zoo gateway among the trees, with a plump groundhog popping out of its burrow in front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <path class="tree-dark ln" d="M28 196 v-28 h6 v28 z M222 196 v-28 h6 v28 z"/>
+  <circle class="tree ln" cx="31" cy="146" r="24"/>
+  <path class="tree-dark" d="M36 124 A22 22 0 0 1 38 168 A24 24 0 0 0 36 124 Z" opacity=".9"/>
+  <circle class="tree ln" cx="225" cy="144" r="24"/>
+  <path class="tree-dark" d="M230 122 A22 22 0 0 1 232 166 A24 24 0 0 0 230 122 Z" opacity=".9"/>
+  <!-- the gateway -->
+  <path class="tree-dark" d="M84 184 V120 A44 34 0 0 1 172 120 V184 Z"/>
+  <path class="brick-side ln" d="M198 186 L206 180 V84 L198 90 Z"/>
+  <path class="brick ln" fill-rule="evenodd" d="M58 186 V90 H198 V186 H172 V120 A44 34 0 0 0 84 120 V186 Z"/>
+  <path class="stone ln" d="M54 92 V82 H202 V92 Z"/>
+  <path class="roof ln" d="M56 82 L72 62 H184 L200 82 Z"/>
+  <path class="roof-side ln" d="M200 82 L208 76 L192 58 L184 62 Z"/>
+  <path class="stone ln" d="M100 76 V66 H156 V76 Z"/>
+  <path class="stone ln" d="M80 120 A48 38 0 0 1 176 120 L170 120 A42 32 0 0 0 86 120 Z"/>
+  <path class="window" d="M64 104 h12 v14 h-12 z M180 104 h12 v14 h-12 z"/>
+  <path class="ln-thin" d="M92 184 V126 M104 184 V112 M116 184 V106 M128 184 V104 M140 184 V106 M152 184 V112 M164 184 V126 M84 150 H172"/>
+  <path class="sand ln" d="M100 186 H156 L174 226 H82 Z"/>
+  <g transform="translate(-58.8 -61.8) scale(1.3)">
+  <!-- the groundhog and its burrow -->
+  <ellipse class="stone-dark ln" cx="196" cy="206" rx="22" ry="7"/>
+  <path class="roof-side ln" d="M180 206 C178 186 184 170 196 166 C208 170 214 186 212 206 Z"/>
+  <path class="sand" d="M188 204 C186 192 190 182 196 180 C202 182 206 192 204 204 Z"/>
+  <circle class="roof-side ln" cx="196" cy="160" r="12"/>
+  <circle class="roof-side ln" cx="187" cy="150" r="3.5"/>
+  <circle class="roof-side ln" cx="205" cy="150" r="3.5"/>
+  <ellipse class="sand ln" cx="196" cy="165" rx="6" ry="4"/>
+  <circle class="steel-dark" cx="191" cy="157" r="1.8"/>
+  <circle class="steel-dark" cx="201" cy="157" r="1.8"/>
+  <path class="steel-dark" d="M194 162 h4 l-2 2 z"/>
+  <path class="roof-side ln" d="M186 184 q-6 4 -4 10 M206 184 q6 4 4 10" fill="none"/>
+  </g>
+</svg>

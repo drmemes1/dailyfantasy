@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Great Captain Island Light: the old grey granite keeper's house with its lighthouse tower on the front, on a rocky island in Long Island Sound. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="16"/>
+  <!-- the Sound and the island -->
+  <path class="water ln" d="M6 196 Q6 172 40 172 H216 Q250 172 250 196 V210 Q128 228 6 210 Z"/>
+  <path class="light ln-thin" d="M18 200 Q30 196 42 200 M214 204 Q226 200 238 204" opacity=".9"/>
+  <path class="grass ln" d="M30 204 Q40 176 128 170 Q216 176 226 204 Q128 218 30 204 Z"/>
+  <g class="stone-dark ln">
+    <path d="M30 204 Q34 192 48 194 Q58 198 54 208 Q40 210 30 204 Z"/>
+    <path d="M200 208 Q204 194 218 194 Q228 198 226 206 Q212 212 200 208 Z"/>
+    <path d="M150 214 Q152 204 164 204 Q174 206 172 214 Q160 218 150 214 Z"/>
+  </g>
+  <!-- the lantern's beams -->
+  <path class="flame-glow" d="M128 46 L250 24 L250 64 Z M128 46 L6 24 L6 64 Z" opacity=".6"/>
+  <!-- the house -->
+  <path class="steel-side ln" d="M200 190 L212 183 V132 L200 139 Z"/>
+  <path class="steel-dark ln" d="M200 139 L212 132 L188 108 L176 115 Z"/>
+  <path class="steel ln" d="M56 190 V139 H200 V190 Z"/>
+  <path class="steel-dark ln" d="M50 141 L74 115 H176 L204 141 Z"/>
+  <path class="stone ln" d="M70 122 V108 H80 V122 Z M172 122 V108 H182 V122 Z"/>
+  <path class="steel-side" d="M56 160 h144 v3 h-144 z" opacity=".7"/>
+  <path class="window" d="M68 150 h10 v14 h-10 z M86 150 h10 v14 h-10 z M160 150 h10 v14 h-10 z M178 150 h10 v14 h-10 z M68 172 h10 v14 h-10 z M178 172 h10 v14 h-10 z"/>
+  <!-- the tower on the front -->
+  <path class="steel-side ln" d="M144 190 L150 186 V80 L144 84 Z"/>
+  <path class="steel ln" d="M112 190 V84 H144 V190 Z"/>
+  <path class="steel-dark ln" d="M120 190 V170 A8 8 0 0 1 136 170 V190 Z"/>
+  <path class="window" d="M123 112 h10 v14 h-10 z M123 140 h10 v14 h-10 z"/>
+  <!-- the gallery and lantern -->
+  <path class="stone ln" d="M106 84 V78 H150 V84 Z"/>
+  <path class="ln-thin cable" d="M108 78 V70 H148 V78 M118 70 V78 M128 70 V78 M138 70 V78"/>
+  <path class="steel-dark ln" d="M116 70 V50 H140 V70 Z"/>
+  <path class="light ln" d="M119 67 V53 H137 V67 Z"/>
+  <path class="flame-hot" d="M124 63 C124 57 132 57 132 63 Z"/>
+  <path class="steel-dark ln" d="M112 50 L128 36 L144 50 Z"/>
+  <path class="ln" d="M128 36 V28"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Historic Speedwell: the white clapboard factory building where the telegraph was shown, with its big wooden water wheel beside it, a mill pond and a telegraph wire on poles. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the mill pond -->
+  <path class="water ln" d="M150 210 C160 190 220 186 244 196 C248 208 220 220 180 220 C164 220 152 216 150 210 Z"/>
+  <!-- the factory -->
+  <path class="stone-side ln" d="M150 192 L164 183 V96 L150 105 Z"/>
+  <path class="roof-side ln" d="M110 105 L128 68 L164 96 L150 105 Z"/>
+  <path class="stone ln" d="M70 192 V105 L110 66 L150 105 V192 Z"/>
+  <path class="ln-thin" d="M70 118 H150 M70 128 H150 M70 138 H150 M70 148 H150 M70 158 H150 M70 168 H150 M70 178 H150" opacity=".35"/>
+  <path class="roof ln" d="M64 108 L110 62 L156 108 L150 108 L110 70 L70 108 Z"/>
+  <g class="window"><path d="M104 96 h12 v12 h-12 z M80 120 h12 v14 h-12 z M104 120 h12 v14 h-12 z M128 120 h12 v14 h-12 z M80 150 h12 v14 h-12 z M128 150 h12 v14 h-12 z"/></g>
+  <path class="roof-side ln" d="M102 192 V160 H118 V192 Z"/>
+  <!-- the water wheel -->
+  <path class="roof-side ln" d="M166 186 V150 H172 V186 Z"/>
+  <circle class="roof-side ln" cx="190" cy="152" r="34"/>
+  <circle class="sand ln" cx="190" cy="152" r="27"/>
+  <circle class="roof-side ln" cx="190" cy="152" r="6"/>
+  <path class="roof-side ln" d="M190 125 V179 M163 152 H217 M171 133 L209 171 M209 133 L171 171"/>
+  <g class="roof ln"><path d="M186 116 h8 v8 h-8 z M186 180 h8 v8 h-8 z M154 148 h8 v8 h-8 z M218 148 h8 v8 h-8 z M162 124 l6 -6 l6 6 l-6 6 z M206 124 l6 -6 l6 6 l-6 6 z M162 180 l6 -6 l6 6 l-6 6 z M206 180 l6 -6 l6 6 l-6 6 z"/></g>
+  <!-- the telegraph poles and wire -->
+  <g class="roof-side ln"><path d="M26 198 V120 M52 196 V128"/></g>
+  <g class="roof-side ln"><path d="M20 124 H32 M46 132 H58"/></g>
+  <path class="cable ln-thin" d="M26 124 Q40 132 52 132 Q62 132 70 128"/>
+  <g class="tree ln"><circle cx="232" cy="120" r="12"/></g>
+</svg>

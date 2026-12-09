@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Botanic Garden: the Japanese Hill-and-Pond Garden with its red gate standing in the pond, blossoming cherry trees, and the glass conservatory behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="24" opacity=".35"/>
+  <!-- the glass conservatory behind -->
+  <path class="glass-side ln" d="M196 120 L206 114 V84 L196 90 Z"/>
+  <path class="glass ln" d="M118 120 V90 H196 V120 Z"/>
+  <path class="steel ln" d="M114 90 L124 84 H206 L196 90 Z"/>
+  <path class="glass ln" d="M140 90 V74 C140 62 174 62 174 74 V90 Z"/>
+  <path class="ln-thin" d="M134 90 V120 M150 90 V120 M166 90 V120 M182 90 V120 M118 104 H196 M148 64 V90 M157 62 V90 M166 64 V90"/>
+  <!-- a little hill with trees -->
+  <path class="grass-dark ln" d="M12 150 C26 110 70 104 102 128 C114 138 116 146 112 152 Z"/>
+  <circle class="tree-dark ln" cx="40" cy="116" r="12"/>
+  <circle class="tree ln" cx="62" cy="108" r="10"/>
+  <!-- the pond -->
+  <path class="water ln" d="M24 172 C34 150 80 144 124 148 C170 150 220 144 236 164 C248 180 222 196 180 198 C130 200 60 200 34 190 C22 186 20 178 24 172 Z"/>
+  <path class="water-dark" d="M30 186 C70 198 180 200 232 180 C220 196 120 204 30 186 Z" opacity=".6"/>
+  <!-- the red gate (torii) standing in the water -->
+  <path class="roof ln" d="M150 186 V132 h7 V186 Z M187 186 V132 h7 V186 Z"/>
+  <path class="roof ln" d="M144 142 H200 V148 H144 Z"/>
+  <path class="roof ln" d="M136 124 C156 130 188 130 208 124 L206 132 C188 136 156 136 138 132 Z"/>
+  <path class="roof-side" d="M136 124 C156 130 188 130 208 124 L208 122 C188 128 156 128 136 122 Z"/>
+  <path class="roof" d="M150 186 h7 v6 h-7 z M187 186 h7 v6 h-7 z" opacity=".35"/>
+  <!-- stepping stones -->
+  <g class="stone ln"><ellipse cx="62" cy="182" rx="8" ry="3"/><ellipse cx="82" cy="186" rx="7" ry="3"/><ellipse cx="102" cy="184" rx="7" ry="3"/></g>
+  <!-- cherry trees in blossom -->
+  <path class="brick-side ln" d="M226 170 L224 140 h4 L232 170 Z"/>
+  <g class="light ln"><circle cx="216" cy="132" r="13"/><circle cx="236" cy="128" r="12"/><circle cx="226" cy="116" r="12"/></g>
+  <g class="flame" opacity=".55"><circle cx="212" cy="128" r="3"/><circle cx="222" cy="138" r="3"/><circle cx="234" cy="124" r="3"/><circle cx="228" cy="112" r="3"/><circle cx="240" cy="134" r="2.5"/></g>
+  <path class="brick-side ln" d="M28 176 L28 150 h4 L34 176 Z"/>
+  <g class="light ln"><circle cx="22" cy="146" r="11"/><circle cx="40" cy="144" r="11"/><circle cx="30" cy="134" r="10"/></g>
+  <g class="flame" opacity=".55"><circle cx="20" cy="144" r="2.5"/><circle cx="34" cy="132" r="2.5"/><circle cx="42" cy="146" r="2.5"/></g>
+</svg>

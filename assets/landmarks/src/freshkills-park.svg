@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Freshkills Park: wide rolling grassy hills with tall meadow grass, a winding path to a lookout on top and a creek through the marsh below. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the far hill -->
+  <path class="grass-dark ln" d="M6 160 Q60 90 128 96 Q190 100 250 150 L250 180 L6 180 Z"/>
+  <!-- the near hill -->
+  <path class="grass ln" d="M6 200 Q40 128 110 120 Q180 116 250 170 L250 210 Q128 228 6 210 Z"/>
+  <path class="grass-dark" d="M6 200 Q100 176 250 196 L250 210 Q128 228 6 210 Z" opacity=".35"/>
+  <!-- the creek and the marsh -->
+  <path class="water ln" d="M6 206 Q60 196 120 204 Q180 212 250 200 L250 210 Q128 228 6 214 Z"/>
+  <path class="ln-thin" d="M30 198 l-2 -8 M34 198 v-10 M38 198 l2 -8 M200 202 l-2 -8 M204 202 v-10 M208 202 l2 -8"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M150 200 Q120 186 150 170 Q180 156 140 144 Q118 136 116 126 L124 124 Q128 134 146 140 Q194 156 158 174 Q132 186 162 200 Z"/>
+  <!-- the lookout on top -->
+  <path class="stone-side ln" d="M98 126 L104 122 V108 L98 112 Z"/>
+  <path class="stone ln" d="M78 126 V112 H98 V126 Z"/>
+  <path class="ln-thin cable" d="M76 112 V104 H100 V112 M84 104 V112 M92 104 V112"/>
+  <path class="roof ln" d="M74 104 L88 92 L102 104 Z"/>
+  <!-- meadow grass tufts -->
+  <path class="grass-dark ln-thin" d="M40 170 l-3 -10 M44 170 v-12 M48 170 l3 -10 M70 156 l-3 -10 M74 156 v-12 M78 156 l3 -10 M200 160 l-3 -10 M204 160 v-12 M208 160 l3 -10 M220 176 l-3 -10 M224 176 v-12 M228 176 l3 -10 M100 180 l-3 -10 M104 180 v-12 M108 180 l3 -10"/>
+  <!-- flowers -->
+  <g class="gold ln-thin"><circle cx="58" cy="176" r="3"/><circle cx="188" cy="176" r="3"/><circle cx="88" cy="168" r="3"/><circle cx="212" cy="188" r="3"/></g>
+  <g class="roof ln-thin"><circle cx="66" cy="186" r="3"/><circle cx="178" cy="188" r="3"/></g>
+  <!-- a bird overhead -->
+  <path class="ln-thin" d="M176 60 q6 -6 12 0 q6 -6 12 0 M204 44 q4 -4 8 0 q4 -4 8 0"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Morristown Green: the old town green with crossing paths, a bronze statue group of Revolutionary patriots on its plinth, lamp posts, big trees and brick town buildings behind. -->
+  <ellipse class="shadow" cx="148" cy="214" rx="108" ry="14"/>
+  <!-- town buildings behind -->
+  <path class="brick ln" d="M20 116 V72 H64 V116 Z"/>
+  <path class="stone ln" d="M64 116 V62 H112 V116 Z"/>
+  <path class="brick ln" d="M144 116 V66 H190 V116 Z"/>
+  <path class="stone ln" d="M190 116 V78 H236 V116 Z"/>
+  <path class="stone-side ln" d="M17 74 V68 H67 V74 Z M61 64 V58 H115 V64 Z M141 68 V62 H193 V68 Z M187 80 V74 H239 V80 Z"/>
+  <g class="window"><path d="M28 82 h8 v10 h-8 z M48 82 h8 v10 h-8 z M28 100 h8 v10 h-8 z M48 100 h8 v10 h-8 z M72 74 h8 v10 h-8 z M96 74 h8 v10 h-8 z M72 94 h8 v10 h-8 z M96 94 h8 v10 h-8 z M152 76 h8 v10 h-8 z M174 76 h8 v10 h-8 z M152 96 h8 v10 h-8 z M174 96 h8 v10 h-8 z M198 88 h8 v10 h-8 z M220 88 h8 v10 h-8 z"/></g>
+  <!-- the green -->
+  <path class="stone-side ln" d="M10 202 L246 202 L246 210 L10 210 Z"/>
+  <path class="grass ln" d="M30 116 L226 116 L246 202 L10 202 Z"/>
+  <!-- crossing paths -->
+  <path class="sand ln" d="M30 120 L44 116 L238 198 L220 202 Z"/>
+  <path class="sand ln" d="M212 116 L226 120 L36 202 L18 198 Z"/>
+  <!-- the statue on its plinth in the middle -->
+  <ellipse class="stone ln" cx="128" cy="164" rx="22" ry="8"/>
+  <path class="stone-side ln" d="M120 164 H138 L144 160 V146 L138 150 H120 Z"/>
+  <path class="stone ln" d="M114 164 V150 H138 V164 Z"/>
+  <path class="copper ln" d="M114 150 C114 136 116 128 118 124 L124 124 C126 130 126 140 126 150 Z"/>
+  <circle class="copper ln" cx="121" cy="119" r="4.5"/>
+  <path class="copper ln" d="M125 150 C126 132 128 122 131 118 L137 118 C139 126 140 138 140 150 Z"/>
+  <circle class="copper ln" cx="134" cy="112" r="5"/>
+  <path class="copper-dark ln" d="M131 108 L137 108 L139 104 L129 104 Z"/>
+  <path class="copper-dark" d="M135 122 C137 130 138 140 138 150 L133 150 C133 140 133 130 132 122 Z" opacity=".8"/>
+  <!-- lamp posts -->
+  <g class="steel-dark ln"><path d="M64 160 V136 M192 160 V136"/></g>
+  <g class="window ln"><circle cx="64" cy="134" r="4"/><circle cx="192" cy="134" r="4"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="44" cy="140" r="14"/><circle cx="212" cy="140" r="14"/></g>
+  <g class="tree ln"><circle cx="40" cy="180" r="13"/><circle cx="216" cy="182" r="13"/><circle cx="90" cy="134" r="10"/><circle cx="168" cy="134" r="10"/></g>
+</svg>

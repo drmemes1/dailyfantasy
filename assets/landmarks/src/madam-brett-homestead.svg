@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Madam Brett Homestead: the long, low white-shingled Dutch farmhouse with a deep sloping roof, little dormers and a red door, under big old trees. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="114" ry="22" opacity=".35"/>
+  <!-- big old trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="100" r="22"/><circle cx="214" cy="94" r="22"/></g>
+  <g class="tree ln"><circle cx="66" cy="84" r="18"/><circle cx="190" cy="80" r="18"/></g>
+  <path class="stone-dark ln" d="M38 120 h6 v40 h-6 z M210 116 h6 v40 h-6 z"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M206 194 L220 186 V146 L206 154 Z"/>
+  <path class="stone-side ln" d="M206 154 L220 146 L200 110 Z"/>
+  <path class="roof ln" d="M28 158 L66 108 H200 L220 146 L206 158 Z"/>
+  <path class="roof-side" d="M28 158 H206 L210 150 H34 Z" opacity=".8"/>
+  <path class="ln-thin" d="M44 140 H210 M58 124 H204" opacity=".3"/>
+  <!-- chimney -->
+  <path class="stone-side ln" d="M152 112 V92 H164 V112 Z"/>
+  <!-- little dormers -->
+  <g>
+    <path class="stone ln" d="M84 134 V122 L94 114 L104 122 V134 Z"/>
+    <path class="roof ln" d="M80 124 L94 110 L108 124 L104 124 L94 115 L84 124 Z"/>
+    <path class="window" d="M89 124 h10 v8 h-10 z"/>
+    <path class="stone ln" d="M144 134 V122 L154 114 L164 122 V134 Z"/>
+    <path class="roof ln" d="M140 124 L154 110 L168 124 L164 124 L154 115 L144 124 Z"/>
+    <path class="window" d="M149 124 h10 v8 h-10 z"/>
+  </g>
+  <!-- shingled walls -->
+  <path class="stone ln" d="M36 194 V158 H206 V194 Z"/>
+  <path class="ln-thin" d="M36 166 H206 M36 174 H206 M36 182 H206 M36 190 H206" opacity=".3"/>
+  <g class="window ln"><path d="M50 166 h16 v18 h-16 z M78 166 h16 v18 h-16 z M150 166 h16 v18 h-16 z M178 166 h16 v18 h-16 z"/></g>
+  <path class="ln-thin" d="M58 166 V184 M86 166 V184 M158 166 V184 M186 166 V184"/>
+  <path class="roof ln" d="M112 194 V164 H132 V194 Z"/>
+  <path class="ln-thin" d="M112 178 H132"/>
+  <path class="stone-side ln" d="M32 194 H210 V200 H32 Z"/>
+</svg>

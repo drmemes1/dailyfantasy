@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- JFK Airport: the tall control tower with its wide glass top, a long glass terminal, the runway with its lights, and an orange windsock. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="24" opacity=".35"/>
+  <!-- the runway -->
+  <path class="steel-dark ln" d="M14 214 L222 178 L240 188 L36 226 Z"/>
+  <path class="light" d="M48 216 l16 -3 l0.6 2 l-16 3 Z M88 209 l16 -3 l0.6 2 l-16 3 Z M128 202 l16 -3 l0.6 2 l-16 3 Z M168 195 l16 -3 l0.6 2 l-16 3 Z M204 189 l14 -2.4 l0.6 2 l-14 2.4 Z"/>
+  <g class="gold"><circle cx="22" cy="210" r="2"/><circle cx="60" cy="204" r="2"/><circle cx="100" cy="197" r="2"/><circle cx="140" cy="190" r="2"/><circle cx="180" cy="183" r="2"/><circle cx="218" cy="176" r="2"/></g>
+  <!-- the long terminal -->
+  <path class="steel-side ln" d="M232 166 L244 158 V138 L232 146 Z"/>
+  <path class="glass ln" d="M150 166 V146 H232 V166 Z"/>
+  <path class="steel ln" d="M146 146 L158 138 H244 L232 146 Z"/>
+  <path class="ln-thin" d="M164 146 V166 M178 146 V166 M192 146 V166 M206 146 V166 M220 146 V166"/>
+  <path class="steel-side ln" d="M70 168 L78 164 V146 L70 150 Z"/>
+  <path class="glass ln" d="M12 168 V150 H70 V168 Z"/>
+  <path class="steel ln" d="M8 150 L16 144 H78 L70 150 Z"/>
+  <path class="ln-thin" d="M24 150 V168 M38 150 V168 M52 150 V168"/>
+  <!-- the control tower -->
+  <path class="stone-side ln" d="M134 180 L142 176 V64 L134 68 Z"/>
+  <path class="stone ln" d="M116 180 V68 H134 V180 Z"/>
+  <path class="stone-dark" d="M116 100 h18 v3 h-18 z M116 130 h18 v3 h-18 z M116 160 h18 v3 h-18 z" opacity=".6"/>
+  <path class="window" d="M122 76 h6 v10 h-6 z M122 110 h6 v10 h-6 z M122 140 h6 v10 h-6 z"/>
+  <path class="stone ln" d="M110 68 L146 68 L150 62 L114 62 Z"/>
+  <path class="glass ln" d="M106 62 L150 62 L156 40 L100 40 Z"/>
+  <path class="glass-side" d="M134 62 L150 62 L156 40 L138 40 Z" opacity=".8"/>
+  <path class="window" d="M106 58 L150 58 L152 50 L104 50 Z" opacity=".55"/>
+  <path class="ln-thin" d="M116 62 L113 40 M128 62 L128 40 M140 62 L143 40"/>
+  <path class="steel ln" d="M96 40 L160 40 L154 32 L102 32 Z"/>
+  <path class="ln-thin cable" d="M118 32 V16 M136 32 V22"/>
+  <circle class="roof ln" cx="118" cy="15" r="2.4"/>
+  <!-- the windsock -->
+  <path class="ln cable" d="M90 196 V166"/>
+  <path class="flame ln" d="M90 166 L110 170 L108 178 L90 176 Z"/>
+  <path class="light" d="M96 167 L100 168 L100 177 L96 176.5 Z M104 169 L107 169.6 L106 178 L103 177.6 Z"/>
+</svg>

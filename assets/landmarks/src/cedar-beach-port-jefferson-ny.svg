@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cedar Beach, Mount Sinai: the long sandy beach between Long Island Sound and the harbour, with dune grass, a lifeguard chair, a beach umbrella and the bluffs beyond. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="102" ry="18"/>
+  <!-- the far bluffs -->
+  <path class="sand ln" d="M8 116 C40 100 70 96 100 104 C130 92 170 94 196 104 C220 98 236 102 248 108 L248 128 L8 128 Z"/>
+  <path class="tree-dark ln" d="M8 112 C30 96 60 94 80 100 C106 90 130 92 150 98 C176 88 220 94 248 104 L248 108 C236 102 220 98 196 104 C170 94 130 92 100 104 C70 96 40 100 8 116 Z"/>
+  <!-- the Sound -->
+  <path class="water ln" d="M8 124 L248 124 L248 168 L8 168 Z"/>
+  <path class="water-dark" d="M24 140 h36 M90 134 h48 M168 142 h50 M50 156 h46 M130 152 h40" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <!-- waves on the shore -->
+  <path class="light ln" d="M8 166 C24 160 36 170 52 164 C68 158 80 170 96 164 C112 158 124 170 140 164 C156 158 168 170 184 164 C200 158 212 170 228 164 C236 161 242 163 248 164 L248 172 L8 172 Z"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M8 170 L248 170 L248 214 L8 214 Z"/>
+  <path class="stone-dark" d="M8 204 L248 204 L248 214 L8 214 Z" opacity=".25"/>
+  <!-- dune grass -->
+  <g class="grass-dark ln-thin"><path d="M24 212 L20 194 M28 212 L30 190 M32 212 L38 196 M212 212 L208 192 M218 212 L220 188 M224 212 L232 196 M236 212 L238 198"/></g>
+  <path class="grass" d="M18 212 C22 200 36 200 40 212 Z M206 212 C212 198 232 198 240 212 Z"/>
+  <!-- lifeguard chair -->
+  <path class="ln" d="M150 206 L156 162 M176 206 L170 162 M152 190 H174 M154 176 H172" fill="none"/>
+  <path class="stone ln" d="M152 162 H176 V168 H152 Z"/>
+  <path class="stone ln" d="M156 162 V148 H174 V162 Z"/>
+  <path class="roof ln" d="M150 148 L163 138 L180 148 Z"/>
+  <!-- beach umbrella and towel -->
+  <path class="ln" d="M86 206 L92 172" fill="none"/>
+  <path class="roof ln" d="M66 178 C70 158 110 156 118 172 Z"/>
+  <path class="stone" d="M80 176 C82 164 92 160 96 174 Z" opacity=".9"/>
+  <path class="glass ln" d="M98 198 L128 198 L132 208 L102 208 Z"/>
+  <path class="ln-thin" d="M106 198 L110 208 M116 198 L120 208"/>
+  <!-- shells -->
+  <g class="stone ln-thin"><path d="M60 204 a3 3 0 0 1 6 0 Z M190 200 a3 3 0 0 1 6 0 Z"/></g>
+</svg>

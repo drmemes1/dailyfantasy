@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Verona Park: the big park lake with a stone footbridge, the boathouse with its red roof on the shore, ducks on the water and trees all round. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="106" ry="18"/>
+  <path class="grass ln" d="M14 120 C40 96 210 92 242 118 L248 196 C200 214 60 216 8 196 Z"/>
+  <path class="grass-dark" d="M10 170 C60 182 200 180 246 168 L248 196 C200 214 60 216 8 196 Z" opacity=".3"/>
+  <!-- the lake -->
+  <path class="water ln" d="M40 140 C60 118 120 116 150 124 C186 132 222 128 228 148 C234 168 196 186 150 184 C110 182 92 192 62 186 C30 180 26 156 40 140 Z"/>
+  <path class="water-dark" d="M44 172 C70 186 110 180 150 180 C190 180 222 166 226 156 C224 176 190 188 150 186 C110 186 80 194 56 184 Z" opacity=".7"/>
+  <path class="stone" d="M70 140 h18 v2 h-18 z M170 136 h14 v2 h-14 z M120 168 h16 v2 h-16 z" opacity=".7"/>
+  <!-- the stone footbridge across the narrow end -->
+  <path class="stone-side ln" d="M60 158 Q80 140 100 158 L100 166 Q80 150 60 166 Z"/>
+  <path class="stone ln" d="M56 158 Q80 136 104 158 L100 160 Q80 142 60 160 Z"/>
+  <path class="cable ln-thin" d="M58 154 Q80 132 102 154"/>
+  <!-- the boathouse -->
+  <path class="stone-side ln" d="M196 128 L206 122 V104 L196 110 Z"/>
+  <path class="stone ln" d="M156 128 V110 H196 V128 Z"/>
+  <path class="roof-side ln" d="M176 92 L190 86 L208 104 L196 110 Z"/>
+  <path class="roof ln" d="M150 112 L176 92 L196 110 Z"/>
+  <g class="window"><path d="M162 114 h8 v10 h-8 z M180 114 h8 v10 h-8 z"/></g>
+  <path class="sand ln" d="M150 128 H202 L198 136 H146 Z"/>
+  <!-- ducks -->
+  <g class="stone ln"><ellipse cx="120" cy="150" rx="6" ry="3.5"/><ellipse cx="138" cy="158" rx="5" ry="3"/></g>
+  <g class="stone ln"><circle cx="115" cy="146" r="2.5"/><circle cx="134" cy="155" r="2.2"/></g>
+  <g class="gold"><path d="M111 146 l-3 1 l3 1 z M130 155 l-3 1 l3 1 z"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="118" r="13"/><circle cx="96" cy="104" r="12"/><circle cx="226" cy="112" r="13"/><circle cx="26" cy="190" r="12"/><circle cx="234" cy="186" r="12"/></g>
+  <g class="tree ln"><circle cx="54" cy="110" r="12"/><circle cx="124" cy="104" r="11"/><circle cx="214" cy="196" r="10"/><circle cx="104" cy="200" r="10"/><circle cx="42" cy="200" r="9"/></g>
+</svg>

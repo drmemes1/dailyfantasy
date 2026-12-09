@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Yogi Berra Museum and Learning Center: the brick-and-glass museum in front of its ballpark, with the grandstand, the baseball diamond and tall light towers behind. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="104" ry="20"/>
+  <path class="grass ln" d="M10 150 L128 96 L246 150 L128 206 Z"/>
+  <!-- the ballpark: grandstand, diamond and bases -->
+  <path class="steel-side ln" d="M130 98 L232 144 L236 134 L134 88 Z"/>
+  <path class="steel ln" d="M126 96 L130 98 L232 144 L240 136 L136 86 Z" opacity=".9"/>
+  <path class="sand ln" d="M58 140 L108 118 L158 140 L108 162 Z"/>
+  <path class="grass ln" d="M78 140 L108 127 L138 140 L108 153 Z"/>
+  <circle class="sand ln" cx="108" cy="140" r="5"/>
+  <g class="stone ln"><path d="M103 160 h10 l-5 5 z M56 137 h7 v6 h-7 z M105 115 h7 v6 h-7 z M153 137 h7 v6 h-7 z"/></g>
+  <!-- light towers -->
+  <g class="steel-dark ln"><path d="M34 146 V62 M180 112 V40"/></g>
+  <g class="steel ln"><path d="M24 54 h20 v10 h-20 z M170 32 h20 v10 h-20 z"/></g>
+  <g class="window"><path d="M27 57 h5 v4 h-5 z M36 57 h5 v4 h-5 z M173 35 h5 v4 h-5 z M182 35 h5 v4 h-5 z"/></g>
+  <!-- the museum -->
+  <path class="brick-side ln" d="M196 204 L210 195 V146 L196 155 Z"/>
+  <path class="stone-side ln" d="M72 155 L86 146 H210 L196 155 Z"/>
+  <path class="brick ln" d="M72 204 V155 H196 V204 Z"/>
+  <path class="stone ln" d="M68 162 V154 H200 V162 Z"/>
+  <path class="glass ln" d="M110 204 V168 H186 V204 Z"/>
+  <path class="ln-thin" d="M129 168 V204 M148 168 V204 M167 168 V204 M110 186 H186"/>
+  <g class="stone ln"><path d="M80 194 V170 H100 V194 Z"/></g>
+  <path class="window" d="M83 191 V173 H97 V191 Z"/>
+</svg>

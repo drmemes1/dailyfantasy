@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Wadsworth: the old granite fort by the water, three rows of arched gun windows, with the great Verrazzano-Narrows Bridge tower rising behind it. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="water" cx="128" cy="212" rx="122" ry="26"/>
+  <ellipse class="water-dark" cx="128" cy="218" rx="122" ry="20" opacity=".45"/>
+  <!-- the bridge behind -->
+  <path class="steel-side ln" d="M186 132 L192 128 V14 L186 18 Z"/>
+  <path class="steel ln" fill-rule="evenodd" d="M160 132 H186 V18 H160 Z M166 126 H180 V76 H166 Z M166 68 H180 V26 H166 Z"/>
+  <path class="ln cable" fill="none" stroke-width="3" d="M173 18 Q120 70 6 92 M173 18 Q214 50 252 66"/>
+  <path class="ln-thin cable" d="M150 36 V60 M134 50 V68 M116 62 V74 M96 72 V80 M74 80 V86 M52 86 V90 M196 30 V64 M216 40 V66 M236 52 V67"/>
+  <path class="steel ln" d="M4 92 L252 66 L252 72 L4 98 Z"/>
+  <path class="steel-side ln" d="M4 98 L252 72 L252 80 L4 106 Z"/>
+  <!-- the hill and trees -->
+  <path class="grass ln" d="M150 196 Q160 150 200 140 Q236 136 250 150 L250 204 Z"/>
+  <circle class="tree ln" cx="214" cy="140" r="14"/>
+  <circle class="tree-dark ln" cx="238" cy="148" r="12"/>
+  <!-- the fort -->
+  <path class="stone-side ln" d="M180 204 L196 194 V124 L180 132 Z"/>
+  <path class="stone ln" d="M22 204 V132 H180 V204 Z"/>
+  <path class="stone-dark ln" d="M18 132 V124 H184 V132 Z"/>
+  <path class="stone-side ln" d="M184 124 L198 116 H38 L18 124 Z"/>
+  <!-- the gun windows -->
+  <g class="window">
+    <path d="M32 154 V146 A5 5 0 0 1 42 146 V154 Z M54 154 V146 A5 5 0 0 1 64 146 V154 Z M76 154 V146 A5 5 0 0 1 86 146 V154 Z M98 154 V146 A5 5 0 0 1 108 146 V154 Z M120 154 V146 A5 5 0 0 1 130 146 V154 Z M142 154 V146 A5 5 0 0 1 152 146 V154 Z M164 154 V146 A5 5 0 0 1 174 146 V154 Z"/>
+    <path d="M32 176 V168 A5 5 0 0 1 42 168 V176 Z M54 176 V168 A5 5 0 0 1 64 168 V176 Z M76 176 V168 A5 5 0 0 1 86 168 V176 Z M98 176 V168 A5 5 0 0 1 108 168 V176 Z M120 176 V168 A5 5 0 0 1 130 168 V176 Z M142 176 V168 A5 5 0 0 1 152 168 V176 Z M164 176 V168 A5 5 0 0 1 174 168 V176 Z"/>
+    <path d="M32 198 V190 A5 5 0 0 1 42 190 V198 Z M54 198 V190 A5 5 0 0 1 64 190 V198 Z M76 198 V190 A5 5 0 0 1 86 190 V198 Z M98 198 V190 A5 5 0 0 1 108 190 V198 Z M120 198 V190 A5 5 0 0 1 130 190 V198 Z M142 198 V190 A5 5 0 0 1 152 190 V198 Z M164 198 V190 A5 5 0 0 1 174 190 V198 Z"/>
+  </g>
+  <path class="stone-dark" d="M22 160 h158 v2 h-158 z M22 182 h158 v2 h-158 z" opacity=".55"/>
+  <path class="stone-side ln" d="M14 208 H188 L196 202 V210 L188 214 H14 Z"/>
+</svg>

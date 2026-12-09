@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Grounds for Sculpture: a sculpture park of lawns, a pond and trees, with big bright outdoor sculptures (a tall red arc, a stack of stone blocks) and one of its famous peacocks showing off its tail. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="16"/>
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M34 112 L222 112 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M26 146 L230 146 L246 200 L10 200 Z" opacity=".25"/>
+  <g class="tree-dark ln"><circle cx="40" cy="106" r="16"/><circle cx="214" cy="100" r="15"/></g>
+  <g class="tree ln"><circle cx="60" cy="118" r="11"/><circle cx="196" cy="114" r="11"/></g>
+  <!-- the pond -->
+  <path class="water ln" d="M118 130 C140 122 190 124 200 134 C208 144 186 150 166 148 C144 146 108 144 118 130 Z"/>
+  <!-- the tall red arc sculpture -->
+  <path class="roof ln" d="M30 186 C30 110 110 110 110 186 L98 186 C98 128 42 128 42 186 Z"/>
+  <path class="roof-side ln" d="M110 186 L116 182 C116 116 46 106 36 128 C48 116 108 124 110 186 Z"/>
+  <!-- the stacked blocks -->
+  <path class="stone-dark ln" d="M180 150 h22 v20 h-22 z"/>
+  <path class="steel ln" d="M176 132 h28 v18 h-28 z"/>
+  <path class="gold ln" d="M184 116 h16 v16 h-16 z"/>
+  <path class="stone-side" d="M196 150 h6 v20 h-6 z M198 132 h6 v18 h-6 z" opacity=".7"/>
+  <!-- the peacock -->
+  <g transform="translate(150 178)">
+    <path class="copper ln" d="M-34 4 C-44 -24 -26 -50 0 -52 C26 -50 44 -24 34 4 Z"/>
+    <g class="copper-dark ln"><path d="M-24 0 C-32 -20 -20 -38 0 -40 C20 -38 32 -20 24 0 Z"/></g>
+    <g class="gold ln"><circle cx="-24" cy="-18" r="4"/><circle cx="-12" cy="-34" r="4"/><circle cx="0" cy="-42" r="4"/><circle cx="12" cy="-34" r="4"/><circle cx="24" cy="-18" r="4"/><circle cx="-14" cy="-12" r="3"/><circle cx="14" cy="-12" r="3"/><circle cx="0" cy="-24" r="3"/></g>
+    <g class="water-dark"><circle cx="-24" cy="-18" r="1.6"/><circle cx="-12" cy="-34" r="1.6"/><circle cx="0" cy="-42" r="1.6"/><circle cx="12" cy="-34" r="1.6"/><circle cx="24" cy="-18" r="1.6"/></g>
+    <path class="glass-side ln" d="M-8 10 C-10 -4 -6 -12 0 -12 C6 -12 10 -4 8 10 Z"/>
+    <path class="glass-side ln" d="M-3 -10 C-4 -18 -2 -24 1 -26 C5 -26 6 -22 4 -18 L3 -10 Z"/>
+    <path class="gold ln" d="M5 -24 L10 -22 L5 -20 Z"/>
+    <path class="ln-thin" d="M0 -26 L-2 -32 M2 -26 L2 -32 M4 -26 L6 -31"/>
+    <path class="ln" d="M-3 10 V18 M3 10 V18" fill="none"/>
+  </g>
+</svg>

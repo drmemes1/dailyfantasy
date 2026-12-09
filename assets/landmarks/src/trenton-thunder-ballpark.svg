@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Trenton Thunder Ballpark: the riverside baseball park, the green outfield and sandy diamond, the curved grandstand behind home plate under its roof, and tall light towers. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="110" ry="14"/>
+  <!-- the outfield -->
+  <path class="grass ln" d="M128 186 L24 104 C64 70 192 70 232 104 Z"/>
+  <path class="grass-dark" d="M128 186 L44 120 C82 94 174 94 212 120 Z" opacity=".3"/>
+  <path class="stone-dark ln" d="M24 104 C64 70 192 70 232 104 L238 98 C196 62 60 62 18 98 Z"/>
+  <!-- the infield diamond -->
+  <path class="sand ln" d="M128 184 L82 146 C98 122 158 122 174 146 Z"/>
+  <path class="grass ln" d="M128 170 L106 151 L128 134 L150 151 Z"/>
+  <g class="light ln"><path d="M124 170 h8 v6 h-8 z M102 148 h7 v7 h-7 z M124 130 h7 v7 h-7 z M147 148 h7 v7 h-7 z"/></g>
+  <circle class="sand ln" cx="128" cy="153" r="5"/>
+  <path class="ln-thin cable" d="M128 176 L24 104 M128 176 L232 104"/>
+  <!-- the grandstand curved behind home plate -->
+  <path class="steel-side ln" d="M54 180 C78 210 178 210 202 180 L202 190 C178 220 78 220 54 190 Z"/>
+  <path class="steel ln" d="M54 180 C78 210 178 210 202 180 L190 174 C170 198 86 198 66 174 Z"/>
+  <path class="ln-thin" d="M60 178 C84 204 172 204 196 178 M64 176 C86 200 170 200 192 176"/>
+  <path class="roof ln" d="M48 184 C74 220 182 220 208 184 L214 190 C186 228 70 228 42 190 Z"/>
+  <!-- the scoreboard -->
+  <path class="steel-dark ln" d="M126 66 h4 v-10 h-4 z"/>
+  <path class="steel-dark ln" d="M106 36 H150 V58 H106 Z"/>
+  <path class="window" d="M110 40 H146 V54 H110 Z"/>
+  <!-- light towers -->
+  <path class="ln cable" d="M28 100 V34 M228 100 V34"/>
+  <g class="steel ln"><path d="M18 26 H38 V36 H18 Z M218 26 H238 V36 H218 Z"/></g>
+  <g class="light"><path d="M21 29 h4 v4 h-4 z M27 29 h4 v4 h-4 z M33 29 h3 v4 h-3 z M221 29 h4 v4 h-4 z M227 29 h4 v4 h-4 z M233 29 h3 v4 h-3 z"/></g>
+</svg>

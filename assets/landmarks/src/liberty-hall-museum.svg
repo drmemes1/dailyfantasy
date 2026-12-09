@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Liberty Hall Museum: the big pale Victorian mansion with green shutters, a slate roof, a little tower and a wide front porch, on its lawn among old trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="26" opacity=".35"/>
+  <!-- old trees -->
+  <path class="tree-dark ln" d="M26 198 v-24 h6 v24 z M224 198 v-24 h6 v24 z"/>
+  <circle class="tree ln" cx="29" cy="150" r="24"/>
+  <path class="tree-dark" d="M34 128 A21 21 0 0 1 36 172 A24 24 0 0 0 34 128 Z" opacity=".9"/>
+  <circle class="tree ln" cx="227" cy="150" r="22"/>
+  <path class="tree-dark" d="M232 130 A19 19 0 0 1 234 170 A22 22 0 0 0 232 130 Z" opacity=".9"/>
+  <!-- the little tower -->
+  <path class="stone-side ln" d="M140 92 L148 87 V58 L140 63 Z"/>
+  <path class="stone ln" d="M116 92 V63 H140 V92 Z"/>
+  <path class="steel-dark ln" d="M112 63 H144 L128 40 Z"/>
+  <path class="steel-side ln" d="M144 63 L150 58 L132 38 L128 40 Z"/>
+  <path class="ln-thin" d="M128 40 V32"/>
+  <g class="window"><path d="M121 68 h5 v12 h-5 z M130 68 h5 v12 h-5 z"/></g>
+  <!-- the main house -->
+  <path class="stone-side ln" d="M204 198 L216 190 V100 L204 108 Z"/>
+  <path class="stone ln" d="M52 198 V108 H204 V198 Z"/>
+  <path class="ln-thin" d="M52 124 H204 M52 140 H204 M52 156 H204 M52 172 H204 M52 188 H204" opacity=".25"/>
+  <!-- the slate roof -->
+  <path class="steel-side ln" d="M44 108 H212 L192 84 H64 Z"/>
+  <path class="steel-dark ln" d="M212 108 L222 100 L200 78 L192 84 Z"/>
+  <path class="stone ln" d="M42 108 H214 V113 H42 Z"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M76 86 V68 H86 V86 Z M170 86 V68 H180 V86 Z"/>
+  <!-- upstairs windows with green shutters -->
+  <g class="copper ln"><path d="M62 120 h5 v22 h-5 z M85 120 h5 v22 h-5 z M100 120 h5 v22 h-5 z M123 120 h5 v22 h-5 z M138 120 h5 v22 h-5 z M161 120 h5 v22 h-5 z M176 120 h5 v22 h-5 z"/></g>
+  <g class="window"><path d="M68 120 h16 v22 h-16 z M106 120 h16 v22 h-16 z M144 120 h16 v22 h-16 z M182 120 h14 v22 h-14 z"/></g>
+  <path class="ln-thin" d="M76 120 V142 M68 131 H84 M114 120 V142 M106 131 H122 M152 120 V142 M144 131 H160 M189 120 V142 M182 131 H196"/>
+  <!-- the porch roof and columns -->
+  <path class="steel-side ln" d="M44 158 H212 L204 150 H52 Z"/>
+  <path class="stone ln" d="M44 158 H212 V163 H44 Z"/>
+  <g class="window"><path d="M66 168 h16 v24 h-16 z M174 168 h16 v24 h-16 z"/></g>
+  <path class="stone ln" d="M114 198 V170 A14 12 0 0 1 142 170 V198 Z"/>
+  <path class="copper-dark ln" d="M119 198 V172 A9 8 0 0 1 137 172 V198 Z"/>
+  <g class="stone ln"><path d="M50 198 V163 h6 v35 z M86 198 V163 h6 v35 z M100 198 V163 h6 v35 z M150 198 V163 h6 v35 z M164 198 V163 h6 v35 z M200 198 V163 h6 v35 z"/></g>
+  <!-- the porch floor and steps -->
+  <path class="stone-side ln" d="M44 198 H212 V204 H44 Z"/>
+  <path class="stone-dark ln" d="M112 204 H144 V210 H112 Z"/>
+  <path class="sand ln" d="M112 210 H144 L156 232 H100 Z"/>
+</svg>

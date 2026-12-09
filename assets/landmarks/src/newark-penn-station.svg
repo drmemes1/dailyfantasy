@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Newark Penn Station: the 1930s stone station with three giant windows, low wings either side and the raised tracks behind. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="118" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="118" ry="20" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="106" ry="14" opacity=".7"/>
+  <!-- the raised tracks and platform roof behind -->
+  <path class="steel-side ln" d="M6 108 H250 V118 H6 Z"/>
+  <path class="steel ln" d="M10 92 L246 92 L250 84 L14 84 Z"/>
+  <path class="steel-dark ln" d="M10 92 H246 V96 H10 Z"/>
+  <path class="ln-thin" d="M20 96 V108 M60 96 V108 M200 96 V108 M236 96 V108"/>
+  <path class="ln-thin cable" d="M6 104 H250 M6 106 H250"/>
+  <!-- the wings -->
+  <path class="stone-side ln" d="M232 200 L242 194 V126 L232 132 Z"/>
+  <path class="stone ln" d="M16 200 V132 H232 V200 Z"/>
+  <path class="stone-dark ln" d="M14 136 V130 H234 V136 Z"/>
+  <g class="window">
+    <path d="M24 146 h10 v20 h-10 z M42 146 h10 v20 h-10 z M60 146 h10 v20 h-10 z M184 146 h10 v20 h-10 z M202 146 h10 v20 h-10 z M220 146 h8 v20 h-8 z"/>
+    <path d="M24 176 h10 v20 h-10 z M42 176 h10 v20 h-10 z M60 176 h10 v20 h-10 z M184 176 h10 v20 h-10 z M202 176 h10 v20 h-10 z M220 176 h8 v20 h-8 z"/>
+  </g>
+  <!-- the tall middle hall -->
+  <path class="stone-side ln" d="M176 200 L186 194 V86 L176 92 Z"/>
+  <path class="stone ln" d="M80 200 V92 H176 V200 Z"/>
+  <path class="stone ln" d="M100 92 V82 H156 V92 Z"/>
+  <path class="stone ln" d="M112 82 V74 H144 V82 Z"/>
+  <path class="stone-dark ln" d="M78 98 V90 H178 V98 Z"/>
+  <g class="stone-side ln">
+    <path d="M88 186 V108 H112 V186 Z M116 186 V108 H140 V186 Z M144 186 V108 H168 V186 Z"/>
+  </g>
+  <g class="window">
+    <path d="M91 184 V111 H109 V184 Z M119 184 V111 H137 V184 Z M147 184 V111 H165 V184 Z"/>
+  </g>
+  <path class="ln-thin" d="M100 111 V184 M128 111 V184 M156 111 V184 M91 136 H109 M119 136 H137 M147 136 H165 M91 160 H109 M119 160 H137 M147 160 H165"/>
+  <path class="stone-dark" d="M80 186 H176 V200 H80 Z" opacity=".6"/>
+  <path class="window" d="M96 200 V190 H116 V200 Z M140 200 V190 H160 V200 Z"/>
+</svg>

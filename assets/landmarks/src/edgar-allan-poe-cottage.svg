@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Edgar Allan Poe Cottage: the small white wooden farmhouse with a steep roof, little upstairs windows under the eaves and a porch across the front, a big tree beside it and a black bird on the roof. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <!-- the tree -->
+  <path class="tree-dark ln" d="M212 198 v-34 h8 v34 z"/>
+  <circle class="tree ln" cx="216" cy="138" r="30"/>
+  <path class="tree-dark" d="M222 110 A27 27 0 0 1 226 166 A30 30 0 0 0 222 110 Z" opacity=".9"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M176 196 L192 186 V128 L176 138 Z"/>
+  <path class="stone ln" d="M48 196 V138 H176 V196 Z"/>
+  <path class="ln-thin" d="M48 146 H176 M48 154 H176 M48 162 H176 M48 170 H176 M48 178 H176 M48 186 H176" opacity=".25"/>
+  <!-- the steep roof -->
+  <path class="steel-side ln" d="M40 140 L74 86 H150 L184 140 Z"/>
+  <path class="steel-dark ln" d="M184 140 L198 130 L164 78 L150 86 Z"/>
+  <path class="stone-side ln" d="M130 86 V68 H142 V86 Z"/>
+  <!-- little upstairs windows under the eaves -->
+  <g class="stone ln"><path d="M78 124 V112 H96 V124 Z M128 124 V112 H146 V124 Z"/></g>
+  <g class="window"><path d="M81 122 V114 H93 V122 Z M131 122 V114 H143 V122 Z"/></g>
+  <!-- shutters and windows -->
+  <g class="steel-dark ln"><path d="M58 150 h5 v20 h-5 z M83 150 h5 v20 h-5 z M136 150 h5 v20 h-5 z M161 150 h5 v20 h-5 z"/></g>
+  <g class="window"><path d="M64 150 h18 v20 h-18 z M142 150 h18 v20 h-18 z"/></g>
+  <path class="ln-thin" d="M73 150 V170 M64 160 H82 M151 150 V170 M142 160 H160"/>
+  <path class="stone-dark ln" d="M104 196 V152 H122 V196 Z"/>
+  <!-- the porch roof and posts -->
+  <path class="steel-side ln" d="M40 176 H184 L176 168 H48 Z"/>
+  <g class="stone ln"><path d="M46 196 V176 h5 v20 z M96 196 V176 h5 v20 z M126 196 V176 h5 v20 z M174 196 V176 h5 v20 z"/></g>
+  <path class="stone-side ln" d="M40 196 H184 V202 H40 Z"/>
+  <!-- the black bird on the roof -->
+  <path class="steel-dark ln" d="M98 86 C98 78 104 74 110 76 C114 72 120 74 118 78 L114 80 C116 84 112 88 106 88 Z"/>
+  <path class="gold" d="M118 76 l5 1 l-5 2 z"/>
+</svg>

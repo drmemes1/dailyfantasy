@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Coney Island Cyclone: the old wooden roller coaster, a white criss-cross wooden frame under a red track with its big first drop and bumpy hills. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="sand" cx="128" cy="210" rx="118" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="214" rx="112" ry="20" opacity=".35"/>
+  <!-- the white wooden frame: the side face -->
+  <path class="stone-side ln" d="M60 206 L70 200 V40 L60 46 Z"/>
+  <!-- tall frame under the lift hill and the first drop -->
+  <path class="stone ln" d="M20 206 V150 L60 46 V206 Z"/>
+  <path class="stone ln" d="M60 206 V46 L96 150 L112 206 Z"/>
+  <path class="stone ln" d="M112 206 L118 120 L140 120 L146 206 Z"/>
+  <path class="stone ln" d="M146 206 L156 164 L176 164 L184 206 Z"/>
+  <path class="stone ln" d="M184 206 L192 140 L214 140 L222 206 Z"/>
+  <!-- the criss-cross wood -->
+  <path class="ln-thin cable" d="M24 170 L60 112 M24 200 L60 150 M30 150 L60 80 M60 80 L82 112 M60 112 L92 150 M60 150 L104 190 M60 190 L98 160 M60 130 L80 100"/>
+  <path class="ln-thin cable" d="M114 190 L144 150 M116 150 L142 190 M118 130 L140 160 M148 200 L180 170 M150 170 L182 200 M186 190 L218 150 M190 150 L220 190 M192 170 L216 200"/>
+  <path class="ln-thin cable" d="M20 178 H60 M60 120 H86 M60 178 H106 M114 160 H144 M150 184 H182 M188 174 H220"/>
+  <!-- the red track -->
+  <path class="roof ln" d="M14 154 L58 40 C62 34 64 34 66 40 L100 152 C104 162 110 162 114 150 L120 120 C124 110 136 110 140 120 L148 156 C152 168 160 168 164 158 L170 160 C176 168 184 160 188 146 L194 136 C200 128 208 128 214 136 L226 166 L240 172 L240 180 L222 172 L208 142 C204 136 200 136 196 142 L190 154 C186 170 174 176 166 166 L162 166 C156 178 144 176 140 160 L132 124 C130 118 126 118 124 124 L118 154 C114 172 100 170 94 156 L62 50 L22 156 Z"/>
+  <path class="roof-side" d="M22 156 L62 50 L60 46 L18 154 Z" opacity=".7"/>
+  <!-- the station at the end -->
+  <path class="stone-side ln" d="M246 210 L252 206 V186 L246 190 Z"/>
+  <path class="stone ln" d="M222 210 V190 H246 V210 Z"/>
+  <path class="roof ln" d="M218 190 L224 180 H252 L246 190 Z"/>
+  <path class="window" d="M226 194 H242 V204 H226 Z"/>
+</svg>

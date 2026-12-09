@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Drake House Museum: the white colonial farmhouse with its long front porch, shutters, chimneys and old shade trees. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="118" r="20"/><circle cx="220" cy="110" r="22"/></g>
+  <g class="tree ln"><circle cx="54" cy="136" r="16"/><circle cx="206" cy="132" r="16"/></g>
+  <!-- chimneys -->
+  <path class="brick ln" d="M70 84 L80 84 L80 64 L70 64 Z M174 84 L184 84 L184 64 L174 64 Z"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M196 196 L210 186 V112 L196 122 Z"/>
+  <path class="roof-side ln" d="M182 76 L210 112 L196 122 Z"/>
+  <path class="roof ln" d="M52 122 L74 76 L182 76 L196 122 Z"/>
+  <path class="roof-side" d="M56 114 L192 114 L196 122 L52 122 Z" opacity=".6"/>
+  <path class="stone ln" d="M60 196 V122 H196 V196 Z"/>
+  <path class="ln-thin" d="M60 134 H196 M60 146 H196 M60 158 H196 M60 170 H196 M60 182 H196" opacity=".35"/>
+  <!-- upstairs windows with shutters -->
+  <g class="copper-dark ln"><path d="M70 128 h5 v18 h-5 z M93 128 h5 v18 h-5 z M118 128 h5 v18 h-5 z M141 128 h5 v18 h-5 z M164 128 h5 v18 h-5 z M187 128 h5 v18 h-5 z"/></g>
+  <path class="window ln" d="M76 128 h16 v18 h-16 z M124 128 h16 v18 h-16 z M170 128 h16 v18 h-16 z"/>
+  <path class="ln-thin" d="M84 128 V146 M132 128 V146 M178 128 V146"/>
+  <!-- the front porch -->
+  <path class="stone-side ln" d="M54 166 L202 166 L206 160 L58 160 Z"/>
+  <path class="stone ln" d="M52 168 L204 168 L204 162 L52 162 Z"/>
+  <path class="window ln" d="M76 174 h14 v16 h-14 z M164 174 h14 v16 h-14 z"/>
+  <path class="roof-side ln" d="M120 196 V174 H136 V196 Z"/>
+  <circle class="gold" cx="132" cy="186" r="1.6"/>
+  <g class="stone ln"><path d="M58 196 h5 v-28 h-5 z M94 196 h5 v-28 h-5 z M150 196 h5 v-28 h-5 z M192 196 h5 v-28 h-5 z"/></g>
+  <path class="stone-side ln" d="M50 196 H208 V202 H50 Z"/>
+  <path class="stone-dark ln" d="M112 202 H144 V208 H112 Z"/>
+  <!-- shrubs -->
+  <g class="tree ln"><circle cx="40" cy="196" r="9"/><circle cx="218" cy="196" r="9"/></g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ritz Theatre: the old 1920s brick movie palace with a tall blade sign, arched windows and a marquee edged with bulbs. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="110" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="96" ry="16" opacity=".7"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M200 200 L214 191 V72 L200 81 Z"/>
+  <path class="stone-side ln" d="M50 81 L64 72 H214 L200 81 Z"/>
+  <path class="brick ln" d="M50 200 V81 H200 V200 Z"/>
+  <path class="stone ln" d="M46 90 V79 H204 V90 Z"/>
+  <path class="stone" d="M50 132 h150 v4 h-150 z"/>
+  <path class="ln-thin" d="M50 132 H200 M50 136 H200"/>
+  <!-- tall arched windows -->
+  <g class="stone ln">
+    <path d="M60 128 V106 A9 9 0 0 1 78 106 V128 Z M84 128 V106 A9 9 0 0 1 102 106 V128 Z M148 128 V106 A9 9 0 0 1 166 106 V128 Z M172 128 V106 A9 9 0 0 1 190 106 V128 Z"/>
+  </g>
+  <g class="window">
+    <path d="M63 126 V106 A6 6 0 0 1 75 106 V126 Z M87 126 V106 A6 6 0 0 1 99 106 V126 Z M151 126 V106 A6 6 0 0 1 163 106 V126 Z M175 126 V106 A6 6 0 0 1 187 106 V126 Z"/>
+  </g>
+  <!-- the tall blade sign -->
+  <path class="roof-side ln" d="M134 150 L140 146 V30 L134 34 Z"/>
+  <path class="roof ln" d="M114 150 V34 H134 V150 Z"/>
+  <path class="gold ln" d="M110 38 L124 18 L138 38 Z"/>
+  <path class="gold-dark ln" d="M117 42 h14 v104 h-14 z"/>
+  <g class="light">
+    <circle cx="124" cy="50" r="3"/><circle cx="124" cy="62" r="3"/><circle cx="124" cy="74" r="3"/><circle cx="124" cy="86" r="3"/><circle cx="124" cy="98" r="3"/><circle cx="124" cy="110" r="3"/><circle cx="124" cy="122" r="3"/><circle cx="124" cy="134" r="3"/>
+  </g>
+  <!-- the marquee -->
+  <path class="gold-dark ln" d="M206 150 L216 144 V160 L206 166 Z"/>
+  <path class="gold ln" d="M40 150 L50 144 H216 L206 150 Z"/>
+  <path class="stone ln" d="M40 166 V150 H206 V166 Z"/>
+  <path class="steel-dark" d="M44 166 H202 V170 H44 Z"/>
+  <path class="window" d="M58 154 h130 v8 h-130 z" opacity=".55"/>
+  <g class="light">
+    <circle cx="48" cy="152" r="2"/><circle cx="64" cy="152" r="2"/><circle cx="80" cy="152" r="2"/><circle cx="96" cy="152" r="2"/><circle cx="112" cy="152" r="2"/><circle cx="128" cy="152" r="2"/><circle cx="144" cy="152" r="2"/><circle cx="160" cy="152" r="2"/><circle cx="176" cy="152" r="2"/><circle cx="192" cy="152" r="2"/>
+    <circle cx="48" cy="164" r="2"/><circle cx="64" cy="164" r="2"/><circle cx="80" cy="164" r="2"/><circle cx="96" cy="164" r="2"/><circle cx="112" cy="164" r="2"/><circle cx="128" cy="164" r="2"/><circle cx="144" cy="164" r="2"/><circle cx="160" cy="164" r="2"/><circle cx="176" cy="164" r="2"/><circle cx="192" cy="164" r="2"/>
+  </g>
+  <!-- the glass doors -->
+  <path class="stone ln" d="M80 200 V176 H176 V200 Z"/>
+  <g class="window">
+    <path d="M86 200 V180 H104 V200 Z M110 200 V180 H128 V200 Z M134 200 V180 H152 V200 Z M158 200 V180 H172 V200 Z"/>
+  </g>
+  <path class="ln-thin" d="M95 180 V200 M119 180 V200 M143 180 V200"/>
+  <path class="stone-dark ln" d="M58 200 V176 H74 V200 Z M182 200 V176 H194 V200 Z"/>
+</svg>

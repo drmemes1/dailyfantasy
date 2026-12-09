@@ -166,7 +166,7 @@ export async function landmarksPage(ctx: Ctx, rerender: () => void): Promise<HTM
   const rows = await api.list();
   const edit = can(ctx.perms, 'assets.manage'), pub = can(ctx.perms, 'content.publish');
   const known = new Set(rows.map(r => r.qid));
-  const fresh = found.places.filter(p => !known.has(p.qid));
+  const fresh = found.places.filter(p => p.qid && !known.has(p.qid));   // places from the map tiles (no qid) live in the files only
   const waiting = rows.filter(r => r.status === 'review' && r.draft);
   const toDraw = rows.filter(r => r.status === 'found');
   const progress = h('p', { class: 'muted', role: 'status' });

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Raynham Hall Museum: the old colonial saltbox house with its long sloping roof, joined to a taller Victorian wing with a steep gable, behind a white picket fence. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- the colonial saltbox -->
+  <path class="brick ln" d="M84 96 V70 H96 V96 Z"/>
+  <path class="stone-dark ln" d="M82 72 V66 H98 V72 Z"/>
+  <path class="roof-side ln" d="M28 128 L70 90 H120 L124 128 Z"/>
+  <path class="roof ln" d="M28 128 L70 90 H118 L118 128 Z"/>
+  <path class="stone ln" d="M34 194 V128 H118 V194 Z"/>
+  <path class="ln-thin" d="M34 142 H118 M34 156 H118 M34 170 H118 M34 184 H118"/>
+  <g class="stone-side ln"><path d="M44 158 V136 H60 V158 Z M92 158 V136 H108 V158 Z"/></g>
+  <g class="window"><path d="M46 156 V138 H58 V156 Z M94 156 V138 H106 V156 Z"/></g>
+  <path class="roof ln" d="M66 194 V164 H84 V194 Z"/>
+  <!-- the taller Victorian wing -->
+  <path class="stone-side ln" d="M202 194 L214 186 V106 L202 114 Z"/>
+  <path class="stone ln" d="M118 194 V114 H202 V194 Z"/>
+  <path class="ln-thin" d="M118 140 H202 M118 156 H202 M118 172 H202 M118 186 H202"/>
+  <path class="roof-side ln" d="M160 54 L172 48 L216 108 L204 116 Z"/>
+  <path class="roof ln" d="M114 116 L160 54 L206 116 Z"/>
+  <path class="stone ln" d="M136 110 L160 78 L184 110 Z"/>
+  <path class="window" d="M154 106 V92 A6 6 0 0 1 166 92 V106 Z"/>
+  <g class="stone-side ln"><path d="M130 150 V124 H146 V150 Z M174 150 V124 H190 V150 Z M130 186 V162 H146 V186 Z M174 186 V162 H190 V186 Z"/></g>
+  <g class="window"><path d="M132 148 V126 H144 V148 Z M176 148 V126 H188 V148 Z M132 184 V164 H144 V184 Z M176 184 V164 H188 V184 Z"/></g>
+  <!-- picket fence -->
+  <path class="stone ln" d="M16 206 H240 V210 H16 Z"/>
+  <g class="stone ln"><path d="M22 214 V198 L25 194 L28 198 V214 Z M44 214 V198 L47 194 L50 198 V214 Z M66 214 V198 L69 194 L72 198 V214 Z M88 214 V198 L91 194 L94 198 V214 Z M110 214 V198 L113 194 L116 198 V214 Z M140 214 V198 L143 194 L146 198 V214 Z M162 214 V198 L165 194 L168 198 V214 Z M184 214 V198 L187 194 L190 198 V214 Z M206 214 V198 L209 194 L212 198 V214 Z M228 214 V198 L231 194 L234 198 V214 Z"/></g>
+  <g class="tree ln"><circle cx="228" cy="164" r="12"/></g>
+</svg>

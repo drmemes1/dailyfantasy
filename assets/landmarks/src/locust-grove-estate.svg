@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Locust Grove Estate: Samuel Morse's Italianate villa with its tall octagonal tower and arched windows, and telegraph poles with wires along the lawn. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="26" cy="128" r="16"/><circle cx="232" cy="124" r="16"/></g>
+  <!-- the main house -->
+  <path class="stone-side ln" d="M190 192 L204 184 V108 L190 116 Z"/>
+  <path class="roof ln" d="M50 118 L64 104 H204 L190 118 Z"/>
+  <path class="sand ln" d="M56 192 V118 H190 V192 Z"/>
+  <path class="stone ln" d="M50 122 V116 H194 V122 Z"/>
+  <g class="window ln"><path d="M68 146 V132 A6 6 0 0 1 80 132 V146 Z M154 146 V132 A6 6 0 0 1 166 132 V146 Z M68 180 V164 A6 6 0 0 1 80 164 V180 Z M154 180 V164 A6 6 0 0 1 166 164 V180 Z M128 146 V132 A6 6 0 0 1 140 132 V146 Z"/></g>
+  <!-- the veranda -->
+  <path class="copper-dark ln" d="M54 160 H118 V164 H54 Z"/>
+  <g class="stone ln"><path d="M58 164 h4 v28 h-4 z M84 164 h4 v28 h-4 z M110 164 h4 v28 h-4 z"/></g>
+  <path class="stone-side ln" d="M50 192 H196 V198 H50 Z"/>
+  <!-- the tall octagonal tower -->
+  <path class="stone-side ln" d="M120 192 V70 H132 V192 Z"/>
+  <path class="sand ln" d="M96 192 V70 H120 V192 Z"/>
+  <path class="stone-side ln" d="M132 192 L140 186 V70 L132 70 Z"/>
+  <path class="ln-thin" d="M104 70 V192 M112 70 V192" opacity=".3"/>
+  <path class="roof ln" d="M90 72 L104 54 H132 L146 72 Z"/>
+  <path class="roof-side ln" d="M132 54 L146 72 L140 72 L128 56 Z"/>
+  <path class="stone ln" d="M92 76 V70 H144 V76 Z"/>
+  <g class="window ln"><path d="M102 100 V88 A6 6 0 0 1 114 88 V100 Z M102 136 V124 A6 6 0 0 1 114 124 V136 Z"/></g>
+  <path class="copper ln" d="M100 192 V168 A8 8 0 0 1 116 168 V192 Z"/>
+  <!-- telegraph poles and wires -->
+  <g class="steel-dark ln"><path d="M14.5 214 V150 H17.5 V214 Z M226.5 212 V150 H229.5 V212 Z"/></g>
+  <path class="steel-dark ln" d="M8 154 H24 V158 H8 Z M220 154 H236 V158 H220 Z"/>
+  <path class="ln-thin cable" d="M10 154 Q120 176 222 154 M22 154 Q124 180 234 154"/>
+</svg>

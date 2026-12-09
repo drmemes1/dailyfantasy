@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Tongue Point Light: the little dark cast-iron lighthouse at the end of its rocky breakwater at the mouth of Bridgeport Harbor. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="14"/>
+  <!-- the water -->
+  <ellipse class="water ln" cx="128" cy="204" rx="120" ry="28"/>
+  <path class="light ln-thin" d="M24 204 Q36 200 48 204 M200 214 Q212 210 224 214 M90 224 Q102 220 114 224" opacity=".9"/>
+  <!-- the rocky breakwater -->
+  <path class="stone-dark ln" d="M6 196 Q20 180 60 178 L150 184 Q170 190 164 202 Q120 210 60 204 Q20 204 6 196 Z"/>
+  <g class="stone-side ln">
+    <path d="M24 192 q4 -8 14 -6 q6 4 2 10 q-10 2 -16 -4 z M56 192 q4 -8 14 -6 q6 4 2 10 q-10 2 -16 -4 z M90 194 q4 -8 14 -6 q6 4 2 10 q-10 2 -16 -4 z M124 196 q4 -8 14 -6 q6 4 2 10 q-10 2 -16 -4 z"/>
+  </g>
+  <!-- the lantern's beams -->
+  <path class="flame-glow" d="M134 72 L250 48 L250 96 Z M134 72 L6 52 L6 92 Z" opacity=".6"/>
+  <!-- the tower -->
+  <path class="steel-dark ln" d="M114 192 L120 100 H148 L154 192 Z"/>
+  <path class="steel-side" d="M138 100 H148 L154 192 H142 Z" opacity=".55"/>
+  <path class="stone ln" d="M108 196 V188 H160 V196 Z"/>
+  <path class="ln-thin cable" d="M118 130 H150 M116 160 H152"/>
+  <path class="window" d="M130 112 h8 v10 h-8 z M130 140 h8 v10 h-8 z"/>
+  <path class="steel ln" d="M126 192 V172 A8 8 0 0 1 142 172 V192 Z"/>
+  <!-- the gallery and lantern -->
+  <path class="steel-dark ln" d="M112 100 V94 H156 V100 Z"/>
+  <path class="ln-thin cable" d="M114 94 V86 H154 V94 M124 86 V94 M134 86 V94 M144 86 V94"/>
+  <path class="steel-dark ln" d="M122 86 V66 H146 V86 Z"/>
+  <path class="light ln" d="M125 83 V69 H143 V83 Z"/>
+  <path class="flame-hot" d="M130 79 C130 73 138 73 138 79 Z"/>
+  <path class="steel-dark ln" d="M118 66 Q134 48 150 66 Z"/>
+  <path class="ln" d="M134 52 V44"/>
+</svg>

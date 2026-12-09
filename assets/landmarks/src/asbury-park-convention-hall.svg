@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Asbury Park Convention Hall: the grand old hall on the boardwalk, pale stone walls with big arched windows and green copper roofs, the beach and the waves beside it. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <!-- the ocean behind -->
+  <path class="water ln" d="M4 150 H252 V186 H4 Z"/>
+  <path class="stone" d="M14 160 q10 -6 20 0 M60 170 q10 -6 20 0 M200 162 q10 -6 20 0" opacity=".8"/>
+  <path class="ln-thin" d="M14 160 q10 -6 20 0 M200 162 q10 -6 20 0"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M4 180 Q128 172 252 180 V212 Q128 228 4 212 Z"/>
+  <!-- the boardwalk -->
+  <path class="brick-side ln" d="M4 196 H252 V206 H4 Z"/>
+  <path class="ln-thin" d="M20 196 v10 M44 196 v10 M68 196 v10 M92 196 v10 M116 196 v10 M140 196 v10 M164 196 v10 M188 196 v10 M212 196 v10 M236 196 v10"/>
+  <!-- the main hall -->
+  <path class="stone-side ln" d="M206 196 L218 188 V112 L206 120 Z"/>
+  <path class="stone ln" d="M50 196 V120 H206 V196 Z"/>
+  <path class="stone-side" d="M50 160 h156 v4 h-156 z"/>
+  <path class="ln-thin" d="M50 160 H206"/>
+  <!-- the copper roof -->
+  <path class="copper ln" d="M42 122 L66 92 H190 L214 122 Z"/>
+  <path class="copper-dark ln" d="M214 122 L224 116 L198 88 L190 92 Z"/>
+  <path class="ln-thin" d="M58 112 H198 M66 102 H190"/>
+  <!-- the taller centre pavilion -->
+  <path class="stone ln" d="M100 196 V100 H156 V196 Z"/>
+  <path class="copper ln" d="M94 102 L112 70 H144 L162 102 Z"/>
+  <path class="copper-light" d="M100 100 L114 74 H120 L108 100 Z" opacity=".8"/>
+  <path class="gold ln" d="M124 70 V60 h8 V70 Z"/>
+  <path class="gold ln" d="M128 60 V52"/>
+  <path class="stone ln" d="M98 108 V100 H158 V108 Z"/>
+  <!-- the big arched window and doors -->
+  <path class="stone-side ln" d="M110 156 V130 A18 18 0 0 1 146 130 V156 Z"/>
+  <path class="window" d="M114 154 V130 A14 14 0 0 1 142 130 V154 Z"/>
+  <path class="ln-thin" d="M128 116 V154 M114 138 H142"/>
+  <path class="window" d="M110 196 V170 H124 V196 Z M132 196 V170 H146 V196 Z"/>
+  <!-- side arches -->
+  <g class="stone-side ln"><path d="M60 156 V136 A8 8 0 0 1 76 136 V156 Z M80 156 V136 A8 8 0 0 1 96 136 V156 Z M160 156 V136 A8 8 0 0 1 176 136 V156 Z M180 156 V136 A8 8 0 0 1 196 136 V156 Z"/></g>
+  <g class="window"><path d="M63 154 V136 A5 5 0 0 1 73 136 V154 Z M83 154 V136 A5 5 0 0 1 93 136 V154 Z M163 154 V136 A5 5 0 0 1 173 136 V154 Z M183 154 V136 A5 5 0 0 1 193 136 V154 Z"/></g>
+  <g class="window"><path d="M62 172 h12 v16 h-12 z M82 172 h12 v16 h-12 z M162 172 h12 v16 h-12 z M182 172 h12 v16 h-12 z"/></g>
+</svg>

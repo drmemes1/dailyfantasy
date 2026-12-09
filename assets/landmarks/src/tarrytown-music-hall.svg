@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Tarrytown Music Hall: the tall Victorian brick theatre from the 1880s, with a pointed central gable, rows of round-arched windows, stone trim and a canopy over the doors. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="112" ry="24" opacity=".8"/>
+  <ellipse class="grass" cx="128" cy="214" rx="112" ry="16" opacity=".5"/>
+  <!-- the long hall behind -->
+  <path class="brick-side ln" d="M188 202 L214 186 V84 L188 100 Z"/>
+  <path class="roof-side ln" d="M188 100 L214 84 L194 60 L170 72 Z"/>
+  <!-- the front -->
+  <path class="brick ln" d="M62 202 V100 H188 V202 Z"/>
+  <path class="brick ln" d="M84 100 L125 50 L166 100 Z"/>
+  <path class="stone ln" d="M78 102 L125 46 L172 102 L166 104 L125 56 L84 104 Z"/>
+  <path class="stone ln" d="M58 104 V98 H84 M166 98 H192 V104 H58"/>
+  <path class="stone ln" d="M120 50 V36 H130 V50 Z"/>
+  <path class="roof ln" d="M117 36 L125 26 L133 36 Z"/>
+  <!-- round window in the gable -->
+  <circle class="stone ln" cx="125" cy="80" r="11"/>
+  <circle class="window" cx="125" cy="80" r="7"/>
+  <path class="ln-thin" d="M118 80 H132 M125 73 V87"/>
+  <!-- stone bands -->
+  <path class="stone" d="M62 134 H188 V138 H62 Z M62 164 H188 V168 H62 Z"/>
+  <path class="ln-thin" d="M62 138 H188 M62 168 H188"/>
+  <!-- the round-arched windows -->
+  <g class="stone ln">
+    <path d="M70 132 V116 A8 8 0 0 1 86 116 V132 Z M96 132 V116 A8 8 0 0 1 112 116 V132 Z M138 132 V116 A8 8 0 0 1 154 116 V132 Z M164 132 V116 A8 8 0 0 1 180 116 V132 Z"/>
+    <path d="M70 162 V146 A8 8 0 0 1 86 146 V162 Z M96 162 V146 A8 8 0 0 1 112 146 V162 Z M117 162 V146 A8 8 0 0 1 133 146 V162 Z M138 162 V146 A8 8 0 0 1 154 146 V162 Z M164 162 V146 A8 8 0 0 1 180 146 V162 Z"/>
+  </g>
+  <g class="window">
+    <path d="M73 130 V116 A5 5 0 0 1 83 116 V130 Z M99 130 V116 A5 5 0 0 1 109 116 V130 Z M141 130 V116 A5 5 0 0 1 151 116 V130 Z M167 130 V116 A5 5 0 0 1 177 116 V130 Z"/>
+    <path d="M73 160 V146 A5 5 0 0 1 83 146 V160 Z M99 160 V146 A5 5 0 0 1 109 146 V160 Z M120 160 V146 A5 5 0 0 1 130 146 V160 Z M141 160 V146 A5 5 0 0 1 151 146 V160 Z M167 160 V146 A5 5 0 0 1 177 146 V160 Z"/>
+  </g>
+  <!-- canopy and doors -->
+  <path class="window" d="M84 202 V182 H166 V202 Z"/>
+  <path class="ln-thin" d="M104 182 V202 M125 182 V202 M146 182 V202"/>
+  <path class="steel-side ln" d="M76 180 L174 180 L168 186 H82 Z"/>
+  <path class="copper ln" d="M76 172 H174 V180 H76 Z"/>
+  <path class="stone-dark ln" d="M58 206 V202 H192 V206 Z"/>
+</svg>

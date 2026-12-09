@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Westchester County Center: the 1930s Art Deco arena, a long brick hall with pale stone trim and a tall stepped entrance block lined with narrow vertical windows. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="106" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="118" ry="24" opacity=".8"/>
+  <ellipse class="grass" cx="128" cy="214" rx="118" ry="16" opacity=".5"/>
+  <!-- the arena roof behind -->
+  <path class="steel-side ln" d="M40 120 Q128 86 216 120 Z"/>
+  <!-- the long hall -->
+  <path class="brick-side ln" d="M220 200 L232 192 V112 L220 120 Z"/>
+  <path class="stone-side ln" d="M22 120 L34 112 H232 L220 120 Z"/>
+  <path class="brick ln" d="M22 200 V120 H220 V200 Z"/>
+  <path class="stone ln" d="M20 126 V118 H222 V126 Z"/>
+  <path class="stone" d="M22 186 H220 V192 H22 Z"/>
+  <g class="window">
+    <path d="M30 134 h6 v44 h-6 z M44 134 h6 v44 h-6 z M58 134 h6 v44 h-6 z M72 134 h6 v44 h-6 z M178 134 h6 v44 h-6 z M192 134 h6 v44 h-6 z M206 134 h6 v44 h-6 z"/>
+  </g>
+  <!-- the stepped entrance block -->
+  <path class="stone-side ln" d="M168 200 L176 196 V86 L168 90 Z"/>
+  <path class="stone ln" d="M88 200 V90 H168 V200 Z"/>
+  <path class="stone ln" d="M98 90 V76 H158 V90 Z"/>
+  <path class="stone ln" d="M110 76 V64 H146 V76 Z"/>
+  <path class="stone-side" d="M154 76 h4 v14 h-4 z M142 64 h4 v12 h-4 z" opacity=".9"/>
+  <!-- vertical fins and windows -->
+  <g class="window">
+    <path d="M98 100 h6 v56 h-6 z M110 100 h6 v56 h-6 z M122 100 h6 v56 h-6 z M134 100 h6 v56 h-6 z M146 100 h6 v56 h-6 z M158 100 h4 v56 h-4 z"/>
+  </g>
+  <path class="ln-thin" d="M88 96 H168 M88 160 H168"/>
+  <path class="copper ln" d="M114 72 h28 v-4 h-28 z"/>
+  <!-- the doors -->
+  <path class="window" d="M100 200 V172 H156 V200 Z"/>
+  <path class="ln-thin" d="M114 172 V200 M128 172 V200 M142 172 V200"/>
+  <path class="stone-dark ln" d="M94 172 H162 V166 H94 Z"/>
+  <!-- steps -->
+  <path class="stone-dark ln" d="M84 206 V200 H172 V206 Z"/>
+</svg>

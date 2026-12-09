@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Stamford Center for the Arts: the old Palace Theatre, its brick front with a tall arched window, a bright bulb-lit marquee and a tall blade sign. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="96" ry="18" opacity=".7"/>
+  <!-- the theatre -->
+  <path class="brick-side ln" d="M196 200 L210 192 V50 L196 58 Z"/>
+  <path class="stone-side ln" d="M56 58 L70 50 H210 L196 58 Z"/>
+  <path class="brick ln" d="M56 200 V58 H196 V200 Z"/>
+  <path class="stone ln" d="M52 66 V56 H200 V66 Z"/>
+  <path class="stone ln" d="M56 200 V66 H70 V200 Z M182 200 V66 H196 V200 Z"/>
+  <!-- the tall arched window -->
+  <path class="stone ln" d="M92 140 V98 A34 30 0 0 1 160 98 V140 Z"/>
+  <path class="window" d="M98 138 V100 A28 25 0 0 1 154 100 V138 Z"/>
+  <path class="ln-thin" d="M116 80 V138 M136 80 V138 M98 112 H154"/>
+  <!-- the marquee -->
+  <path class="gold-dark ln" d="M44 168 L60 152 H192 L208 168 Z"/>
+  <path class="gold ln" d="M44 168 H208 V178 H44 Z"/>
+  <g class="light">
+    <circle cx="52" cy="173" r="2.4"/><circle cx="64" cy="173" r="2.4"/><circle cx="76" cy="173" r="2.4"/><circle cx="88" cy="173" r="2.4"/><circle cx="100" cy="173" r="2.4"/><circle cx="112" cy="173" r="2.4"/><circle cx="124" cy="173" r="2.4"/><circle cx="136" cy="173" r="2.4"/><circle cx="148" cy="173" r="2.4"/><circle cx="160" cy="173" r="2.4"/><circle cx="172" cy="173" r="2.4"/><circle cx="184" cy="173" r="2.4"/><circle cx="196" cy="173" r="2.4"/>
+  </g>
+  <!-- the doors -->
+  <path class="window" d="M84 200 V184 H104 V200 Z M116 200 V184 H136 V200 Z M148 200 V184 H168 V200 Z"/>
+  <path class="ln-thin" d="M94 184 V200 M126 184 V200 M158 184 V200"/>
+  <!-- the blade sign -->
+  <path class="roof ln" d="M196 150 V30 H222 V150 Z"/>
+  <path class="roof-side ln" d="M222 150 L228 146 V26 L222 30 Z"/>
+  <g class="light">
+    <circle cx="209" cy="42" r="3"/><circle cx="209" cy="58" r="3"/><circle cx="209" cy="74" r="3"/><circle cx="209" cy="90" r="3"/><circle cx="209" cy="106" r="3"/><circle cx="209" cy="122" r="3"/><circle cx="209" cy="138" r="3"/>
+  </g>
+  <path class="gold ln" d="M194 30 L209 14 L224 30 Z"/>
+</svg>

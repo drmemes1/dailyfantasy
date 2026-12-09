@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Twin Lights: the brownstone lighthouse that looks like a castle on a hill, with two towers (one eight-sided, one square) joined by a long stone building with battlements. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the hill -->
+  <path class="grass ln" d="M4 214 Q20 160 128 154 Q236 160 252 214 Q128 230 4 214 Z"/>
+  <path class="grass-dark" d="M4 214 Q60 194 128 198 Q200 194 252 214 Q128 230 4 214 Z" opacity=".35"/>
+  <!-- the long stone building between the towers -->
+  <path class="stone-side ln" d="M60 186 V130 H196 V186 Z"/>
+  <path class="stone-dark" d="M60 150 h136 v3 h-136 z" opacity=".6"/>
+  <path class="stone-side ln" d="M56 132 V122 h8 v4 h8 v-4 h8 v4 h8 v-4 h8 v4 h8 v-4 h8 v4 h8 v-4 h8 v4 h8 v-4 h8 v4 h8 v-4 h8 v4 h8 v-4 h8 v4 h8 v-4 h8 V132 Z"/>
+  <g class="stone ln"><path d="M90 186 V164 A8 8 0 0 1 106 164 V186 Z M120 186 V164 A8 8 0 0 1 136 164 V186 Z M150 186 V164 A8 8 0 0 1 166 164 V186 Z"/></g>
+  <g class="window"><path d="M93 184 V164 A5 5 0 0 1 103 164 V184 Z M123 184 V164 A5 5 0 0 1 133 164 V184 Z M153 184 V164 A5 5 0 0 1 163 164 V184 Z M96 136 h8 v10 h-8 z M124 136 h8 v10 h-8 z M152 136 h8 v10 h-8 z"/></g>
+  <!-- the eight-sided north tower (left) -->
+  <path class="stone-side ln" d="M30 190 V76 H72 V190 Z"/>
+  <path class="stone-dark" d="M58 76 H72 V190 H58 Z" opacity=".55"/>
+  <path class="ln-thin" d="M42 76 V190 M58 76 V190"/>
+  <path class="stone-side ln" d="M26 80 V68 h7 v4 h7 v-4 h7 v4 h7 v-4 h7 v4 h7 v-4 h7 V80 Z"/>
+  <path class="window" d="M46 100 h6 v12 h-6 z M46 136 h6 v12 h-6 z"/>
+  <path class="steel-dark ln" d="M38 68 V50 H64 V68 Z"/>
+  <path class="light ln" d="M41 66 V53 H61 V66 Z"/>
+  <path class="flame-hot" d="M47 62 C47 56 55 56 55 62 Z"/>
+  <path class="roof-side ln" d="M34 50 L51 36 L68 50 Z"/>
+  <!-- the square south tower (right) -->
+  <path class="stone-dark ln" d="M220 190 L230 184 V88 L220 94 Z"/>
+  <path class="stone-side ln" d="M184 190 V94 H220 V190 Z"/>
+  <path class="stone-side ln" d="M180 98 V86 h7 v4 h7 v-4 h7 v4 h7 v-4 h7 v4 h7 v-4 h3 V98 Z"/>
+  <path class="window" d="M198 116 h8 v12 h-8 z M198 150 h8 v12 h-8 z"/>
+  <path class="steel-dark ln" d="M190 86 V68 H214 V86 Z"/>
+  <path class="light ln" d="M193 84 V71 H211 V84 Z"/>
+  <path class="roof-side ln" d="M186 68 L202 54 L218 68 Z"/>
+  <!-- door -->
+  <path class="roof-side ln" d="M44 190 V172 A7 7 0 0 1 58 172 V190 Z"/>
+</svg>

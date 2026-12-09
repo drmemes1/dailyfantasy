@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jenkinson's Aquarium: the shingled seaside building on the boardwalk with a big round porthole window full of water and fish, and a penguin by the door. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <path class="sand ln" d="M4 196 Q128 186 252 196 V214 Q128 230 4 214 Z"/>
+  <!-- the boardwalk -->
+  <path class="brick-side ln" d="M4 196 H252 V204 H4 Z"/>
+  <path class="ln-thin" d="M28 196 v8 M60 196 v8 M92 196 v8 M124 196 v8 M156 196 v8 M188 196 v8 M220 196 v8"/>
+  <!-- the building -->
+  <path class="stone-side ln" d="M206 196 L220 186 V96 L206 106 Z"/>
+  <path class="stone ln" d="M40 196 V106 H206 V196 Z"/>
+  <path class="ln-thin" d="M40 120 H206 M40 134 H206 M40 148 H206 M40 162 H206 M40 176 H206" opacity=".35"/>
+  <!-- the roof with a wave crest -->
+  <path class="steel-side ln" d="M32 108 L58 72 H192 L222 98 L206 108 Z"/>
+  <path class="steel ln" d="M32 108 L58 72 L84 108 Z"/>
+  <path class="ln" fill="none" d="M58 72 H192 L222 98"/>
+  <path class="water ln" d="M92 72 C100 52 124 48 136 58 C128 58 122 64 126 72 Z"/>
+  <path class="water ln" d="M128 72 C136 52 160 48 172 58 C164 58 158 64 162 72 Z"/>
+  <!-- the big porthole -->
+  <circle class="steel-side ln" cx="124" cy="146" r="36"/>
+  <circle class="water ln" cx="124" cy="146" r="29"/>
+  <path class="water-dark" d="M96 154 A29 29 0 0 0 152 154 Z" opacity=".6"/>
+  <path class="gold ln" d="M104 140 q10 -10 22 0 q-10 10 -22 0 Z M126 140 l7 -6 v12 Z"/>
+  <circle class="steel-dark" cx="110" cy="139" r="1.6"/>
+  <path class="roof ln" d="M120 160 q8 -7 16 0 q-8 7 -16 0 Z M136 160 l5 -4 v8 Z"/>
+  <circle class="stone" cx="140" cy="130" r="2"/><circle class="stone" cx="144" cy="122" r="1.5"/>
+  <g class="stone-dark"><circle cx="124" cy="112" r="2"/><circle cx="158" cy="146" r="2"/><circle cx="124" cy="180" r="2"/><circle cx="90" cy="146" r="2"/></g>
+  <!-- doors -->
+  <path class="glass ln" d="M170 196 V160 H198 V196 Z"/>
+  <path class="ln-thin" d="M184 160 V196"/>
+  <!-- a penguin -->
+  <path class="steel-dark ln" d="M56 192 C50 172 52 156 62 152 C72 156 74 172 68 192 Z"/>
+  <path class="stone" d="M58 190 C56 176 58 164 62 162 C66 164 68 176 66 190 Z"/>
+  <path class="gold ln" d="M66 158 L72 160 L66 162 Z"/>
+  <path class="gold" d="M56 192 h5 v2 h-5 z M63 192 h5 v2 h-5 z"/>
+</svg>

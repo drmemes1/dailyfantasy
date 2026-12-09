@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Capitol Theatre: the grand 1920s theatre on the corner, a pale stone and brick front with tall arched windows, a tall glowing vertical sign blade and a marquee rimmed with light bulbs. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="116" ry="24" opacity=".8"/>
+  <ellipse class="grass" cx="128" cy="214" rx="116" ry="16" opacity=".5"/>
+  <!-- the auditorium behind -->
+  <path class="brick-side ln" d="M206 150 L222 142 V70 L206 78 Z"/>
+  <path class="brick-side ln" d="M134 78 L150 70 H222 L206 78 Z"/>
+  <path class="brick ln" d="M190 150 V78 H206 V150 Z"/>
+  <!-- the front -->
+  <path class="stone-side ln" d="M190 204 L200 198 V82 L190 88 Z"/>
+  <path class="stone-side ln" d="M44 88 L54 82 H200 L190 88 Z"/>
+  <path class="brick ln" d="M44 204 V88 H190 V204 Z"/>
+  <path class="stone ln" d="M40 96 V86 H194 V96 Z"/>
+  <path class="stone" d="M44 96 H58 V204 H44 Z M176 96 H190 V204 H176 Z" opacity=".95"/>
+  <path class="ln-thin" d="M58 96 V150 M176 96 V150"/>
+  <!-- tall arched windows -->
+  <g class="stone ln">
+    <path d="M66 140 V110 A10 10 0 0 1 86 110 V140 Z M96 140 V110 A10 10 0 0 1 116 110 V140 Z M126 140 V110 A10 10 0 0 1 146 110 V140 Z M152 140 V110 A10 10 0 0 1 172 110 V140 Z"/>
+  </g>
+  <g class="window">
+    <path d="M69 138 V110 A7 7 0 0 1 83 110 V138 Z M99 138 V110 A7 7 0 0 1 113 110 V138 Z M129 138 V110 A7 7 0 0 1 143 110 V138 Z M155 138 V110 A7 7 0 0 1 169 110 V138 Z"/>
+  </g>
+  <!-- the marquee with bulbs -->
+  <path class="steel-side ln" d="M38 168 L208 168 L200 176 H46 Z"/>
+  <path class="gold ln" d="M38 150 H208 V168 H38 Z"/>
+  <path class="roof" d="M44 154 H202 V164 H44 Z"/>
+  <g class="window"><circle cx="44" cy="152" r="1.6"/><circle cx="56" cy="152" r="1.6"/><circle cx="68" cy="152" r="1.6"/><circle cx="80" cy="152" r="1.6"/><circle cx="92" cy="152" r="1.6"/><circle cx="104" cy="152" r="1.6"/><circle cx="116" cy="152" r="1.6"/><circle cx="128" cy="152" r="1.6"/><circle cx="140" cy="152" r="1.6"/><circle cx="152" cy="152" r="1.6"/><circle cx="164" cy="152" r="1.6"/><circle cx="176" cy="152" r="1.6"/><circle cx="188" cy="152" r="1.6"/><circle cx="200" cy="152" r="1.6"/><circle cx="44" cy="166" r="1.6"/><circle cx="56" cy="166" r="1.6"/><circle cx="68" cy="166" r="1.6"/><circle cx="80" cy="166" r="1.6"/><circle cx="92" cy="166" r="1.6"/><circle cx="104" cy="166" r="1.6"/><circle cx="116" cy="166" r="1.6"/><circle cx="128" cy="166" r="1.6"/><circle cx="140" cy="166" r="1.6"/><circle cx="152" cy="166" r="1.6"/><circle cx="164" cy="166" r="1.6"/><circle cx="176" cy="166" r="1.6"/><circle cx="188" cy="166" r="1.6"/><circle cx="200" cy="166" r="1.6"/></g>
+  <!-- the doors -->
+  <path class="window" d="M70 204 V184 H94 V204 Z M106 204 V184 H130 V204 Z M142 204 V184 H166 V204 Z"/>
+  <path class="ln-thin" d="M82 184 V204 M118 184 V204 M154 184 V204"/>
+  <!-- the tall vertical sign blade -->
+  <path class="roof-side ln" d="M60 148 L66 144 V40 L60 44 Z"/>
+  <path class="roof ln" d="M46 148 V44 L53 32 L60 44 V148 Z"/>
+  <g class="window"><circle cx="53" cy="56" r="2"/><circle cx="53" cy="70" r="2"/><circle cx="53" cy="84" r="2"/><circle cx="53" cy="98" r="2"/><circle cx="53" cy="112" r="2"/><circle cx="53" cy="126" r="2"/><circle cx="53" cy="140" r="2"/></g>
+  <circle class="gold ln" cx="53" cy="30" r="4"/>
+</svg>

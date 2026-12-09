@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sailors' Snug Harbor: the row of white Greek temple-fronted halls with tall columns, joined in a line on a green lawn with trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="120" ry="24" opacity=".35"/>
+  <!-- the linking wings -->
+  <path class="stone-side ln" d="M14 186 V136 H242 V186 Z"/>
+  <path class="roof-side ln" d="M12 136 L20 128 H236 L244 136 Z"/>
+  <path class="window" d="M22 146 h6 v12 h-6 z M22 166 h6 v12 h-6 z M232 146 h-6 v12 h6 z M232 166 h-6 v12 h6 z"/>
+  <!-- the side halls -->
+  <g>
+    <path class="stone ln" d="M34 192 V128 H82 V192 Z"/>
+    <path class="stone ln" d="M30 128 L58 108 L86 128 Z"/>
+    <path class="stone-side" d="M58 108 L86 128 H78 L58 114 Z" opacity=".7"/>
+    <path class="stone-dark" d="M38 134 h4 v54 h-4 z M50 134 h4 v54 h-4 z M62 134 h4 v54 h-4 z M74 134 h4 v54 h-4 z" opacity=".6"/>
+    <path class="stone ln" d="M174 192 V128 H222 V192 Z"/>
+    <path class="stone ln" d="M170 128 L198 108 L226 128 Z"/>
+    <path class="stone-side" d="M198 108 L226 128 H218 L198 114 Z" opacity=".7"/>
+    <path class="stone-dark" d="M178 134 h4 v54 h-4 z M190 134 h4 v54 h-4 z M202 134 h4 v54 h-4 z M214 134 h4 v54 h-4 z" opacity=".6"/>
+  </g>
+  <!-- the main hall -->
+  <path class="stone-side ln" d="M170 196 L178 190 V96 L170 102 Z"/>
+  <path class="stone ln" d="M86 196 V102 H170 V196 Z"/>
+  <path class="stone ln" d="M80 104 L128 72 L176 104 Z"/>
+  <path class="stone-side" d="M128 72 L176 104 H166 L128 79 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M176 104 L184 98 L136 66 L128 72 Z"/>
+  <path class="ln-thin" d="M96 100 L128 80 L160 100 Z"/>
+  <path class="stone ln" d="M80 112 V104 H176 V112 Z"/>
+  <path class="window" d="M94 116 h68 v74 h-68 z" opacity=".55"/>
+  <g class="stone ln">
+    <path d="M92 190 V114 H100 V190 Z M106 190 V114 H114 V190 Z M120 190 V114 H128 V190 Z M134 190 V114 H142 V190 Z M148 190 V114 H156 V190 Z M160 190 V114 H166 V190 Z"/>
+  </g>
+  <path class="stone ln" d="M82 200 V190 H174 V200 Z"/>
+  <path class="stone-side ln" d="M174 200 L182 194 V184 L174 190 Z"/>
+  <!-- trees -->
+  <circle class="tree ln" cx="18" cy="196" r="12"/>
+  <circle class="tree-dark ln" cx="240" cy="198" r="12"/>
+</svg>

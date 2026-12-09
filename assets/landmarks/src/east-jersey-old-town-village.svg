@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- East Jersey Old Town Village: a little village of old wooden colonial buildings moved here to Johnson Park: a red farmhouse, a white clapboard house with a big chimney, a small schoolhouse-style cottage and a split-rail fence. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="22" opacity=".35"/>
+  <path class="sand" d="M40 210 C80 196 150 196 220 208 L220 214 C150 204 80 204 44 216 Z" opacity=".8"/>
+  <!-- the red house at the back -->
+  <path class="brick-side ln" d="M204 150 L214 144 V110 L204 116 Z"/>
+  <path class="roof-side ln" d="M184 92 L214 110 L204 116 Z"/>
+  <path class="steel-side ln" d="M144 116 L164 92 L184 92 L204 116 Z"/>
+  <path class="brick ln" d="M144 150 V116 H204 V150 Z"/>
+  <path class="ln-thin" d="M144 126 H204 M144 136 H204"/>
+  <path class="window" d="M152 122 h10 v10 h-10 z M186 122 h10 v10 h-10 z"/>
+  <path class="stone ln" d="M168 150 V132 H180 V150 Z"/>
+  <!-- the white clapboard house with its big chimney -->
+  <path class="stone-dark ln" d="M58 86 h14 v-24 h-14 z"/>
+  <path class="stone-side ln" d="M126 176 L138 168 V118 L126 126 Z"/>
+  <path class="steel-side ln" d="M104 88 L138 118 L126 126 Z"/>
+  <path class="steel ln" d="M36 126 L62 88 L104 88 L126 126 Z"/>
+  <path class="stone ln" d="M36 176 V126 H126 V176 Z"/>
+  <path class="ln-thin" d="M36 136 H126 M36 146 H126 M36 156 H126 M36 166 H126"/>
+  <g class="stone ln"><path d="M46 152 h14 v-18 h-14 z M102 152 h14 v-18 h-14 z"/></g>
+  <g class="window"><path d="M48 150 h10 v-14 h-10 z M104 150 h10 v-14 h-10 z"/></g>
+  <path class="roof ln" d="M74 176 V148 H90 V176 Z"/>
+  <path class="ln-thin" d="M53 136 V150 M109 136 V150 M48 143 H58 M104 143 H114"/>
+  <!-- the small cottage at the front right -->
+  <path class="stone-side ln" d="M226 196 L236 190 V164 L226 170 Z"/>
+  <path class="roof-side ln" d="M212 150 L236 164 L226 170 Z"/>
+  <path class="roof ln" d="M166 170 L184 150 L212 150 L226 170 Z"/>
+  <path class="stone ln" d="M166 196 V170 H226 V196 Z"/>
+  <path class="window" d="M174 176 h10 v10 h-10 z M208 176 h10 v10 h-10 z"/>
+  <path class="brick-side ln" d="M190 196 V178 H202 V196 Z"/>
+  <!-- the split-rail fence -->
+  <path class="ln" d="M18 200 L22 184 M44 206 L46 190 M70 210 L70 194 M96 212 L96 196" fill="none"/>
+  <path class="stone-dark ln" d="M18 188 L96 200 L96 203 L18 191 Z M20 196 L96 208 L96 211 L20 199 Z"/>
+  <g class="tree ln"><circle cx="232" cy="130" r="12"/></g>
+  <g class="tree-dark ln"><circle cx="24" cy="140" r="12"/></g>
+</svg>

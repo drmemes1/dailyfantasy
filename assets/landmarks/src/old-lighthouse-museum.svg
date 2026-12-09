@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Old Lighthouse Museum (Stonington Harbor Light): the small granite keeper's house with its pitched roof and the short octagonal stone tower and lantern standing at its front, on the point by the sea. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <path class="water ln" d="M8 196 C40 186 80 190 110 196 L8 214 Z"/>
+  <ellipse class="grass" cx="140" cy="206" rx="108" ry="26"/>
+  <ellipse class="grass-dark" cx="140" cy="212" rx="108" ry="20" opacity=".35"/>
+  <!-- rocks at the shore -->
+  <g class="stone-dark ln"><path d="M20 208 C22 200 34 198 38 206 Z M36 212 C40 204 52 204 54 212 Z"/></g>
+  <!-- the keeper's house -->
+  <path class="stone-side ln" d="M206 196 L222 186 V132 L206 142 Z"/>
+  <path class="roof-side ln" d="M156 108 L172 98 L222 132 L206 142 Z"/>
+  <path class="stone-side ln" d="M108 196 V142 L156 108 L206 142 V196 Z"/>
+  <path class="ln-thin" d="M108 156 H206 M108 170 H206 M108 184 H206" opacity=".45"/>
+  <path class="roof ln" d="M100 146 L156 104 L212 146 L206 146 L156 112 L108 146 Z"/>
+  <path class="stone-dark ln" d="M178 104 V88 h10 v14 Z"/>
+  <g class="window"><path d="M124 156 h12 v16 h-12 z M176 156 h12 v16 h-12 z M150 134 h12 v12 h-12 z"/><path d="M150 172 h14 v24 h-14 z"/></g>
+  <path class="ln-thin" d="M130 156 v16 M182 156 v16"/>
+  <!-- the octagonal tower in front -->
+  <path class="stone-side ln" d="M84 204 L94 200 V92 L84 96 Z"/>
+  <path class="stone ln" d="M58 204 V96 H84 V204 Z"/>
+  <path class="stone-side" d="M76 96 h8 v108 h-8 z" opacity=".7"/>
+  <path class="ln-thin" d="M58 120 H84 M58 144 H84 M58 168 H84 M58 192 H84" opacity=".45"/>
+  <path class="window" d="M66 132 h8 v12 h-8 z M66 166 h8 v12 h-8 z"/>
+  <!-- gallery and lantern -->
+  <path class="steel-dark ln" d="M52 96 H98 L94 90 H56 Z"/>
+  <path class="cable ln-thin" d="M56 90 V82 H94 V90 M64 82 V90 M74 82 V90 M84 82 V90"/>
+  <path class="window ln" d="M62 90 V68 H88 V90 Z"/>
+  <path class="ln-thin" d="M70 68 V90 M80 68 V90"/>
+  <path class="steel-dark ln" d="M58 68 L75 52 L92 68 Z"/>
+  <circle class="steel-dark ln" cx="75" cy="50" r="3"/>
+  <g class="tree ln"><circle cx="236" cy="198" r="10"/></g>
+</svg>

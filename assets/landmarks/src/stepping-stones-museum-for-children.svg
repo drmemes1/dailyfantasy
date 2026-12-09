@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Stepping Stones Museum for Children: a bright, playful museum building with coloured blocks and big windows, and a path of round stepping stones leading to the door. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- the main building -->
+  <path class="steel-side ln" d="M196 192 L210 184 V96 L196 104 Z"/>
+  <path class="steel ln" d="M60 104 L74 96 H210 L196 104 Z"/>
+  <path class="stone ln" d="M60 192 V104 H196 V192 Z"/>
+  <path class="glass ln" d="M110 192 V120 H184 V192 Z"/>
+  <path class="glass-side" d="M162 120 H184 V192 H162 Z" opacity=".6"/>
+  <path class="ln-thin" d="M134 120 V192 M158 120 V192 M110 156 H184"/>
+  <!-- the coloured blocks -->
+  <path class="roof ln" d="M36 192 V140 H72 V192 Z"/>
+  <path class="roof-side ln" d="M72 192 L80 187 V135 L72 140 Z"/>
+  <path class="roof-side ln" d="M36 140 L44 135 H80 L72 140 Z"/>
+  <path class="gold ln" d="M70 120 V80 H110 V120 Z"/>
+  <path class="gold-dark ln" d="M110 120 L118 115 V75 L110 80 Z"/>
+  <path class="gold-dark ln" d="M70 80 L78 75 H118 L110 80 Z"/>
+  <path class="copper ln" d="M160 104 V66 H196 V104 Z"/>
+  <path class="copper-dark ln" d="M196 104 L204 99 V61 L196 66 Z"/>
+  <path class="copper-light ln" d="M160 66 L168 61 H204 L196 66 Z"/>
+  <path class="glass ln" d="M216 192 V156 H240 V192 Z"/>
+  <path class="glass-side ln" d="M216 156 L222 152 H246 L240 156 Z"/>
+  <circle class="light ln" cx="90" cy="100" r="8"/>
+  <circle class="window" cx="54" cy="160" r="7"/>
+  <circle class="window" cx="178" cy="85" r="7"/>
+  <!-- the door -->
+  <path class="roof-side ln" d="M80 192 V160 A12 12 0 0 1 104 160 V192 Z"/>
+  <!-- stepping stones -->
+  <g class="stone ln">
+    <ellipse cx="92" cy="200" rx="9" ry="4"/><ellipse cx="104" cy="210" rx="10" ry="4.5"/><ellipse cx="90" cy="220" rx="11" ry="5"/><ellipse cx="110" cy="228" rx="12" ry="5"/>
+  </g>
+</svg>

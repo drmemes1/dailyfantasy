@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Oyster Bay Railroad Museum: the old 1889 station with its wide overhanging roof and brackets, the platform and rails, and the round turntable that turned engines around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the station -->
+  <path class="roof-side ln" d="M176 150 L188 142 V102 L176 110 Z"/>
+  <path class="brick ln" d="M54 150 V110 H176 V150 Z"/>
+  <g class="stone ln"><path d="M66 140 V118 H82 V140 Z M94 140 V118 H110 V140 Z M146 140 V118 H162 V140 Z"/></g>
+  <g class="window"><path d="M68 138 V120 H80 V138 Z M96 138 V120 H108 V138 Z M148 138 V120 H160 V138 Z"/></g>
+  <path class="steel-dark ln" d="M120 150 V120 H136 V150 Z"/>
+  <!-- the wide overhanging hip roof with brackets -->
+  <path class="roof-side ln" d="M180 114 L198 104 L170 76 L156 84 Z"/>
+  <path class="roof ln" d="M30 114 L70 76 H164 L196 114 Z"/>
+  <path class="roof-side" d="M30 114 H196 L192 110 H34 Z" opacity=".8"/>
+  <path class="ln-thin" d="M60 114 L64 122 M100 114 L104 122 M140 114 L144 122 M174 114 L174 122"/>
+  <path class="brick ln" d="M108 82 V62 H120 V82 Z"/>
+  <path class="stone-dark ln" d="M106 64 V58 H122 V64 Z"/>
+  <!-- the platform -->
+  <path class="stone ln" d="M26 162 L50 150 H200 L180 162 Z"/>
+  <path class="stone-side ln" d="M26 162 H180 V168 H26 Z"/>
+  <!-- the rails -->
+  <path class="steel-dark" d="M14 186 L40 170 H226 L206 186 Z" opacity=".45"/>
+  <path class="ln-thin" d="M30 184 L36 172 M56 184 L62 172 M82 184 L88 172 M108 184 L114 172 M134 184 L140 172 M160 184 L166 172 M186 184 L192 172"/>
+  <path class="ln-thin cable" d="M20 182 L44 172 H222 M14 186 L38 176 H216"/>
+  <!-- the turntable -->
+  <ellipse class="stone-side ln" cx="196" cy="206" rx="44" ry="14"/>
+  <ellipse class="steel-dark" cx="196" cy="204" rx="38" ry="11" opacity=".55"/>
+  <path class="roof-side ln" d="M156 210 L232 198 L236 202 L160 214 Z"/>
+  <path class="ln-thin cable" d="M158 208 L233 196 M160 213 L235 201"/>
+  <circle class="steel ln" cx="196" cy="205" r="4"/>
+  <g class="tree ln"><circle cx="24" cy="140" r="12"/><circle cx="228" cy="150" r="11"/></g>
+</svg>

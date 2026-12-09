@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Nathan Hale, New Haven: the grassy earthworks of the old harbour fort with its ditch, the cannon on the rampart, a flag on the pole and New Haven Harbor behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the harbour -->
+  <path class="water ln" d="M8 112 L248 112 L248 160 L8 160 Z"/>
+  <path class="water-dark" d="M30 128 h40 M120 124 h50 M190 136 h40 M60 146 h50" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path class="tree-dark ln" d="M8 112 C40 98 80 102 110 106 C150 96 210 100 248 108 L248 114 L8 114 Z"/>
+  <!-- the ground -->
+  <path class="grass ln" d="M8 158 L248 158 L248 214 L8 214 Z"/>
+  <path class="grass-dark" d="M8 200 L248 200 L248 214 L8 214 Z" opacity=".35"/>
+  <!-- the star-shaped earthworks -->
+  <path class="grass-dark ln" d="M128 150 L168 160 L214 158 L190 178 L206 202 L160 196 L128 212 L96 196 L50 202 L66 178 L42 158 L88 160 Z"/>
+  <path class="grass ln" d="M128 160 L160 168 L194 166 L176 180 L188 196 L154 192 L128 202 L102 192 L68 196 L80 180 L62 166 L96 168 Z"/>
+  <path class="sand ln" d="M128 170 L150 175 L170 174 L160 182 L166 190 L148 188 L128 194 L108 188 L90 190 L96 182 L86 174 L106 175 Z"/>
+  <!-- the cannon on its carriage -->
+  <path class="steel-dark ln" d="M96 176 L124 166 L126 172 L98 182 Z"/>
+  <circle class="steel-dark ln" cx="124" cy="169" r="3.5"/>
+  <path class="roof-side ln" d="M98 178 L114 178 L112 186 L100 186 Z"/>
+  <circle class="roof ln" cx="102" cy="186" r="5"/><circle class="roof ln" cx="112" cy="186" r="5"/>
+  <!-- cannonballs -->
+  <g class="steel-dark ln"><circle cx="138" cy="186" r="3.2"/><circle cx="145" cy="186" r="3.2"/><circle cx="141.5" cy="181" r="3.2"/></g>
+  <!-- the flagpole and flag -->
+  <path class="ln" d="M166 182 V96" fill="none"/>
+  <circle class="gold ln" cx="166" cy="94" r="2.5"/>
+  <path class="roof ln" d="M166 100 C178 96 186 104 198 100 L198 122 C186 126 178 118 166 122 Z"/>
+  <path class="light" d="M166 107 C178 103 186 111 198 107 L198 110 C186 114 178 106 166 110 Z M166 114 C178 110 186 118 198 114 L198 117 C186 121 178 113 166 117 Z"/>
+  <path class="glass ln-thin" d="M166 100 h12 v10 h-12 z"/>
+  <g class="tree ln"><circle cx="26" cy="182" r="11"/><circle cx="232" cy="186" r="11"/></g>
+  <g class="tree-dark ln"><circle cx="18" cy="196" r="8"/></g>
+</svg>

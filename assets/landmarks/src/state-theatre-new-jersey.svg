@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- State Theatre New Jersey: the old brick movie palace on Livingston Avenue, with its tall vertical blade sign, the glowing marquee over the doors and the cream stone trim. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="26"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="100" ry="16" opacity=".7"/>
+  <!-- the hall behind -->
+  <path class="brick-side ln" d="M212 196 L224 188 V64 L212 72 Z"/>
+  <path class="stone-side ln" d="M44 72 L56 64 H224 L212 72 Z"/>
+  <path class="brick ln" d="M44 196 V72 H212 V196 Z"/>
+  <path class="stone ln" d="M41 80 V71 H215 V80 Z"/>
+  <path class="stone" d="M44 118 h168 v4 h-168 z"/>
+  <path class="ln-thin" d="M44 122 H212"/>
+  <!-- upper windows -->
+  <g class="stone ln"><path d="M60 112 V94 A8 8 0 0 1 76 94 V112 Z M84 112 V94 A8 8 0 0 1 100 94 V112 Z M156 112 V94 A8 8 0 0 1 172 94 V112 Z M180 112 V94 A8 8 0 0 1 196 94 V112 Z"/></g>
+  <g class="window"><path d="M63 110 V94 A5 5 0 0 1 73 94 V110 Z M87 110 V94 A5 5 0 0 1 97 94 V110 Z M159 110 V94 A5 5 0 0 1 169 94 V110 Z M183 110 V94 A5 5 0 0 1 193 94 V110 Z"/></g>
+  <!-- the tall blade sign, standing out from the front -->
+  <path class="roof-side ln" d="M136 150 L142 146 V30 L136 34 Z"/>
+  <path class="roof ln" d="M118 150 V34 H136 V150 Z"/>
+  <path class="gold ln" d="M115 36 L127 22 L139 36 Z"/>
+  <g class="window"><circle cx="127" cy="46" r="3.5"/><circle cx="127" cy="62" r="3.5"/><circle cx="127" cy="78" r="3.5"/><circle cx="127" cy="94" r="3.5"/><circle cx="127" cy="110" r="3.5"/><circle cx="127" cy="126" r="3.5"/><circle cx="127" cy="142" r="3.5"/></g>
+  <!-- the marquee -->
+  <path class="gold-dark ln" d="M208 166 L218 160 V146 L208 152 Z"/>
+  <path class="gold ln" d="M50 166 V152 H208 V166 Z"/>
+  <path class="gold-dark ln" d="M44 152 L58 146 H218 L208 152 Z"/>
+  <path class="light ln" d="M60 162 V156 H198 V162 Z"/>
+  <g class="window"><circle cx="58" cy="164" r="2"/><circle cx="74" cy="164" r="2"/><circle cx="90" cy="164" r="2"/><circle cx="106" cy="164" r="2"/><circle cx="122" cy="164" r="2"/><circle cx="138" cy="164" r="2"/><circle cx="154" cy="164" r="2"/><circle cx="170" cy="164" r="2"/><circle cx="186" cy="164" r="2"/><circle cx="202" cy="164" r="2"/></g>
+  <!-- the doors -->
+  <g class="stone ln"><path d="M64 196 V174 H96 V196 Z M112 196 V174 H144 V196 Z M160 196 V174 H192 V196 Z"/></g>
+  <g class="window"><path d="M68 196 V178 H78 V196 Z M82 196 V178 H92 V196 Z M116 196 V178 H126 V196 Z M130 196 V178 H140 V196 Z M164 196 V178 H174 V196 Z M178 196 V178 H188 V196 Z"/></g>
+</svg>

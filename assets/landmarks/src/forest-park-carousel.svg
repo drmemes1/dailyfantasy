@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Forest Park Carousel: a round carousel with a striped pointed roof and a flag on top, and hand-carved wooden horses on golden poles, among the park's trees. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="26" cy="140" r="16"/><circle cx="232" cy="134" r="16"/></g>
+  <g class="tree ln"><circle cx="42" cy="124" r="14"/><circle cx="216" cy="118" r="13"/></g>
+  <!-- the round platform -->
+  <ellipse class="stone-side ln" cx="128" cy="196" rx="90" ry="20"/>
+  <ellipse class="stone ln" cx="128" cy="190" rx="90" ry="20"/>
+  <!-- the centre drum -->
+  <path class="roof-side ln" d="M104 186 V112 H152 V186 Z"/>
+  <path class="stone-dark" d="M104 112 H152 V122 H104 Z" opacity=".4"/>
+  <!-- the poles -->
+  <path class="gold ln" d="M48 190 V108 H52 V190 Z M78 198 V110 H82 V198 Z M126 202 V112 H130 V202 Z M174 198 V110 H178 V198 Z M204 190 V108 H208 V190 Z"/>
+  <!-- the horses -->
+  <g class="light ln">
+    <path d="M36 160 C38 152 50 150 60 152 L64 144 C66 140 72 140 72 146 L68 156 C68 164 62 168 52 168 L50 176 L46 176 L46 168 L40 168 L38 176 L34 176 Z"/>
+    <path d="M68 168 C70 160 82 158 92 160 L96 152 C98 148 104 148 104 154 L100 164 C100 172 94 176 84 176 L82 184 L78 184 L78 176 L72 176 L70 184 L66 184 Z"/>
+    <path d="M116 172 C118 164 130 162 140 164 L144 156 C146 152 152 152 152 158 L148 168 C148 176 142 180 132 180 L130 188 L126 188 L126 180 L120 180 L118 188 L114 188 Z"/>
+    <path d="M188 168 C186 160 174 158 164 160 L160 152 C158 148 152 148 152 154 L156 164 C156 172 162 176 172 176 L174 184 L178 184 L178 176 L184 176 L186 184 L190 184 Z"/>
+    <path d="M220 160 C218 152 206 150 196 152 L192 144 C190 140 184 140 184 146 L188 156 C188 164 194 168 204 168 L206 176 L210 176 L210 168 L216 168 L218 176 L222 176 Z"/>
+  </g>
+  <g class="roof"><path d="M48 158 h10 v4 h-10 z M80 166 h10 v4 h-10 z M128 170 h10 v4 h-10 z M166 166 h10 v4 h-10 z M198 158 h10 v4 h-10 z"/></g>
+  <!-- the striped roof -->
+  <path class="stone ln" d="M30 108 L128 44 L226 108 C200 118 56 118 30 108 Z"/>
+  <path class="roof" d="M128 44 L48 110 C56 112 64 113 72 114 Z M128 44 L100 116 L118 117 Z M128 44 L148 117 L166 116 Z M128 44 L196 114 L210 111 Z"/>
+  <path class="ln" fill="none" d="M30 108 L128 44 L226 108 C200 118 56 118 30 108 Z"/>
+  <path class="stone-side" d="M128 44 L226 108 C214 112 196 114 180 115 Z" opacity=".5"/>
+  <!-- the scalloped valance -->
+  <path class="gold ln" d="M30 108 C56 118 200 118 226 108 L226 114 Q218 122 210 116 Q200 124 190 118 Q178 126 168 119 Q156 127 146 120 Q134 128 124 120 Q112 127 102 119 Q90 126 80 118 Q68 124 58 116 Q46 122 38 114 Q32 118 30 114 Z"/>
+  <!-- the flag -->
+  <path class="ln cable" d="M128 44 V22"/>
+  <path class="roof ln" d="M128 22 L144 27 L128 32 Z"/>
+</svg>

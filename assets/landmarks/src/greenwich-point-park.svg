@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Greenwich Point Park: a long green point reaching into Long Island Sound, ringed with sandy beach, with its pond, trees and the old stone cottage. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the Sound -->
+  <path class="water ln" d="M6 140 Q6 112 40 112 H216 Q250 112 250 140 V206 Q128 226 6 206 Z"/>
+  <path class="water-dark" d="M6 186 Q128 206 250 186 V206 Q128 226 6 206 Z" opacity=".5"/>
+  <path class="light ln-thin" d="M24 132 Q36 128 48 132 M200 128 Q212 124 224 128 M214 196 Q226 192 238 196" opacity=".9"/>
+  <!-- the point: sand, then grass -->
+  <path class="sand ln" d="M18 200 C30 170 70 150 110 146 C150 142 190 132 222 136 C240 140 238 156 222 162 C190 172 170 184 150 200 C110 214 50 214 18 200 Z"/>
+  <path class="grass ln" d="M34 194 C44 172 78 158 112 154 C148 150 184 142 214 144 C226 146 224 154 214 158 C184 168 162 180 142 194 C108 204 58 206 34 194 Z"/>
+  <path class="grass-dark" d="M40 194 C80 186 120 190 142 194 C108 204 58 206 40 194 Z" opacity=".4"/>
+  <!-- the pond -->
+  <ellipse class="water ln" cx="112" cy="182" rx="20" ry="7"/>
+  <!-- the old stone cottage -->
+  <path class="stone-side ln" d="M80 176 L88 171 V152 L80 157 Z"/>
+  <path class="stone ln" d="M50 176 V157 H80 V176 Z"/>
+  <path class="roof ln" d="M46 158 L58 142 H80 L84 158 Z"/>
+  <path class="roof-side ln" d="M84 158 L92 153 L84 138 L80 142 Z"/>
+  <path class="stone ln" d="M60 144 V134 H66 V144 Z"/>
+  <path class="window" d="M55 162 h6 v7 h-6 z M70 162 h6 v7 h-6 z"/>
+  <!-- trees -->
+  <g class="tree-dark ln">
+    <circle cx="150" cy="168" r="10"/><circle cx="196" cy="150" r="8"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="134" cy="160" r="11"/><circle cx="170" cy="158" r="9"/><circle cx="40" cy="186" r="8"/>
+  </g>
+  <!-- gulls -->
+  <path class="ln-thin" d="M60 92 q5 -5 10 0 q5 -5 10 0 M150 80 q4 -4 8 0 q4 -4 8 0 M196 98 q4 -4 8 0 q4 -4 8 0"/>
+</svg>

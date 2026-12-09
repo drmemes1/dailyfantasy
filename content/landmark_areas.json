@@ -19,7 +19,7 @@
       "radiusKm": 11,
       "minLinks": 6,
       "n": 20,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Brooklyn"
       ]
@@ -32,10 +32,11 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Westfield"
-      ]
+      ],
+      "source": "map tiles"
     },
     {
       "id": "cranford-nj",
@@ -45,10 +46,11 @@
       "radiusKm": 3,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Cranford"
-      ]
+      ],
+      "source": "map tiles"
     },
     {
       "id": "scotch-plains-nj",
@@ -58,11 +60,12 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Scotch Plains",
         "Fanwood"
-      ]
+      ],
+      "source": "map tiles"
     },
     {
       "id": "mountainside-nj",
@@ -72,10 +75,11 @@
       "radiusKm": 3,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Mountainside"
-      ]
+      ],
+      "source": "map tiles"
     },
     {
       "id": "summit-nj",
@@ -85,11 +89,12 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Summit",
         "New Providence"
-      ]
+      ],
+      "source": "map tiles"
     },
     {
       "id": "union-nj",
@@ -99,7 +104,7 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Union Township",
         "Kenilworth",
@@ -114,7 +119,7 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Plainfield",
         "North Plainfield",
@@ -129,7 +134,7 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Clark",
         "Rahway"
@@ -143,7 +148,7 @@
       "radiusKm": 5,
       "minLinks": 3,
       "n": 12,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Elizabeth"
       ]
@@ -156,7 +161,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Millburn",
         "Maplewood",
@@ -171,7 +176,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Berkeley Heights",
         "Watchung"
@@ -185,7 +190,7 @@
       "radiusKm": 6,
       "minLinks": 4,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Newark"
       ]
@@ -198,7 +203,7 @@
       "radiusKm": 5,
       "minLinks": 4,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Jersey City",
         "Hoboken"
@@ -212,7 +217,7 @@
       "radiusKm": 9,
       "minLinks": 4,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Staten Island"
       ]
@@ -225,7 +230,7 @@
       "radiusKm": 10,
       "minLinks": 6,
       "n": 20,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Queens"
       ]
@@ -238,7 +243,7 @@
       "radiusKm": 8,
       "minLinks": 6,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "The Bronx"
       ]
@@ -251,7 +256,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Montclair",
         "East Orange",
@@ -267,7 +272,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Morristown",
         "Morris Township"
@@ -281,7 +286,7 @@
       "radiusKm": 6,
       "minLinks": 3,
       "n": 12,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "New Brunswick",
         "Piscataway"
@@ -295,7 +300,7 @@
       "radiusKm": 6,
       "minLinks": 3,
       "n": 12,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Yonkers"
       ]
@@ -308,12 +313,442 @@
       "radiusKm": 10,
       "minLinks": 3,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Hempstead",
         "North Hempstead",
         "Oyster Bay"
       ]
+    },
+    {
+      "id": "west-orange-nj",
+      "name": "West Orange and Livingston, New Jersey",
+      "lat": 40.7987,
+      "lon": -74.2391,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "West Orange",
+        "Livingston"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "paterson-nj",
+      "name": "Paterson and the Great Falls, New Jersey",
+      "lat": 40.9168,
+      "lon": -74.1718,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Paterson"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "fort-lee-nj",
+      "name": "Fort Lee, Edgewater and the Palisades, New Jersey",
+      "lat": 40.8509,
+      "lon": -73.9701,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Fort Lee",
+        "Edgewater",
+        "Englewood Cliffs"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "hackensack-nj",
+      "name": "Hackensack, Teaneck and Paramus, New Jersey",
+      "lat": 40.8859,
+      "lon": -74.0435,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Hackensack",
+        "Teaneck",
+        "Paramus"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "east-rutherford-nj",
+      "name": "The Meadowlands, New Jersey",
+      "lat": 40.8135,
+      "lon": -74.0745,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 8,
+      "towns": [
+        "East Rutherford",
+        "Rutherford",
+        "Lyndhurst"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "princeton-nj",
+      "name": "Princeton, New Jersey",
+      "lat": 40.3573,
+      "lon": -74.6672,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 12,
+      "towns": [
+        "Princeton"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "red-bank-nj",
+      "name": "Red Bank and Middletown, New Jersey",
+      "lat": 40.3471,
+      "lon": -74.0643,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Red Bank",
+        "Middletown Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "sandy-hook-nj",
+      "name": "Sandy Hook and the Highlands, New Jersey",
+      "lat": 40.4334,
+      "lon": -73.989,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Highlands",
+        "Middletown Township",
+        "Sea Bright"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "asbury-park-nj",
+      "name": "Asbury Park and Long Branch, New Jersey",
+      "lat": 40.2204,
+      "lon": -74.0121,
+      "radiusKm": 6,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Asbury Park",
+        "Long Branch",
+        "Ocean Grove"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "point-pleasant-nj",
+      "name": "Point Pleasant Beach, New Jersey",
+      "lat": 40.0912,
+      "lon": -74.0479,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Point Pleasant Beach",
+        "Point Pleasant"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "seaside-heights-nj",
+      "name": "Seaside Heights and Island Beach, New Jersey",
+      "lat": 39.944,
+      "lon": -74.0729,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Seaside Heights",
+        "Berkeley Township",
+        "Seaside Park"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "trenton-nj",
+      "name": "Trenton, New Jersey",
+      "lat": 40.2206,
+      "lon": -74.7597,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Trenton"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "new-rochelle-ny",
+      "name": "New Rochelle and Mount Vernon, New York",
+      "lat": 40.9115,
+      "lon": -73.7824,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 8,
+      "towns": [
+        "New Rochelle",
+        "Mount Vernon",
+        "Pelham"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "rye-ny",
+      "name": "Rye and Port Chester, New York",
+      "lat": 40.9807,
+      "lon": -73.6837,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Rye",
+        "Port Chester",
+        "Rye Brook"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "white-plains-ny",
+      "name": "White Plains and Scarsdale, New York",
+      "lat": 41.034,
+      "lon": -73.7629,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 8,
+      "towns": [
+        "White Plains",
+        "Scarsdale",
+        "Greenburgh"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "sleepy-hollow-ny",
+      "name": "Tarrytown and Sleepy Hollow, New York",
+      "lat": 41.0762,
+      "lon": -73.8587,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Sleepy Hollow",
+        "Tarrytown",
+        "Irvington"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "nyack-ny",
+      "name": "Nyack and Rockland County, New York",
+      "lat": 41.0907,
+      "lon": -73.9179,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Nyack",
+        "Clarkstown",
+        "Orangetown"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "bear-mountain-ny",
+      "name": "Bear Mountain and West Point, New York",
+      "lat": 41.3415,
+      "lon": -73.987,
+      "radiusKm": 10,
+      "minLinks": 2,
+      "n": 8,
+      "towns": [
+        "Highlands",
+        "Stony Point",
+        "Woodbury"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "beacon-ny",
+      "name": "Beacon and Cold Spring, New York",
+      "lat": 41.5048,
+      "lon": -73.9696,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Beacon",
+        "Cold Spring",
+        "Philipstown",
+        "Fishkill"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "poughkeepsie-ny",
+      "name": "Poughkeepsie and Hyde Park, New York",
+      "lat": 41.7004,
+      "lon": -73.921,
+      "radiusKm": 10,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Poughkeepsie",
+        "Hyde Park",
+        "Lloyd"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "jones-beach-ny",
+      "name": "Jones Beach and the South Shore, Long Island",
+      "lat": 40.6127,
+      "lon": -73.551,
+      "radiusKm": 10,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Hempstead",
+        "Oyster Bay",
+        "Long Beach"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "oyster-bay-ny",
+      "name": "Oyster Bay and Glen Cove, Long Island",
+      "lat": 40.8715,
+      "lon": -73.5318,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Oyster Bay",
+        "Glen Cove"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "huntington-ny",
+      "name": "Huntington and Cold Spring Harbor, Long Island",
+      "lat": 40.8682,
+      "lon": -73.4257,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Huntington"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "port-jefferson-ny",
+      "name": "Stony Brook and Port Jefferson, Long Island",
+      "lat": 40.9465,
+      "lon": -73.0693,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Brookhaven",
+        "Port Jefferson",
+        "Smithtown"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "greenwich-ct",
+      "name": "Greenwich, Connecticut",
+      "lat": 41.0262,
+      "lon": -73.6282,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Greenwich"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "stamford-ct",
+      "name": "Stamford, Connecticut",
+      "lat": 41.0534,
+      "lon": -73.5387,
+      "radiusKm": 7,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Stamford"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "norwalk-ct",
+      "name": "Norwalk and Westport, Connecticut",
+      "lat": 41.1177,
+      "lon": -73.4082,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Norwalk",
+        "Westport"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "bridgeport-ct",
+      "name": "Bridgeport and Fairfield, Connecticut",
+      "lat": 41.1865,
+      "lon": -73.1952,
+      "radiusKm": 7,
+      "minLinks": 2,
+      "n": 10,
+      "towns": [
+        "Bridgeport",
+        "Fairfield"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "new-haven-ct",
+      "name": "New Haven, Connecticut",
+      "lat": 41.3083,
+      "lon": -72.9279,
+      "radiusKm": 6,
+      "minLinks": 3,
+      "n": 12,
+      "towns": [
+        "New Haven"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "mystic-ct",
+      "name": "Mystic, Connecticut",
+      "lat": 41.3543,
+      "lon": -71.9665,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Stonington",
+        "Groton"
+      ],
+      "done": "2026-12-09"
     }
   ]
 }

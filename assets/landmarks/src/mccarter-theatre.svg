@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- McCarter Theatre: the Tudor Gothic brick theatre with cream stone trim, a big pointed window over the entrance, battlements along the top and two tall corner towers. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="96" ry="16" opacity=".7"/>
+  <!-- the long hall behind -->
+  <path class="roof-side ln" d="M40 104 L64 84 H196 L216 104 Z"/>
+  <path class="brick ln" d="M40 196 V104 H216 V196 Z"/>
+  <path class="brick-side ln" d="M216 196 L226 190 V98 L216 104 Z"/>
+  <g class="stone ln"><path d="M50 150 V128 L56 120 L62 128 V150 Z M194 150 V128 L200 120 L206 128 V150 Z"/></g>
+  <g class="window"><path d="M52 148 V129 L56 124 L60 129 V148 Z M196 148 V129 L200 124 L204 129 V148 Z"/></g>
+  <!-- the centre front with battlements -->
+  <path class="brick ln" d="M80 196 V90 H176 V196 Z"/>
+  <path class="stone ln" d="M78 90 V78 h10 v6 h10 v-6 h10 v6 h10 v-6 h10 v6 h10 v-6 h10 v6 h10 v-6 h10 V90 Z"/>
+  <!-- the big pointed window -->
+  <path class="stone ln" d="M102 160 V118 Q128 90 154 118 V160 Z"/>
+  <path class="window" d="M107 156 V120 Q128 98 149 120 V156 Z"/>
+  <path class="ln-thin" d="M118 108 V156 M128 104 V156 M138 108 V156 M107 132 H149"/>
+  <path class="stone" d="M80 166 h96 v4 h-96 z"/>
+  <!-- the entrance arches -->
+  <g class="stone ln"><path d="M92 196 V182 Q100 172 108 182 V196 Z M120 196 V182 Q128 172 136 182 V196 Z M148 196 V182 Q156 172 164 182 V196 Z"/></g>
+  <g class="window"><path d="M95 196 V184 Q100 178 105 184 V196 Z M123 196 V184 Q128 178 133 184 V196 Z M151 196 V184 Q156 178 161 184 V196 Z"/></g>
+  <!-- the two corner towers -->
+  <path class="brick-side ln" d="M90 196 L94 194 V72 L90 74 Z M186 196 L190 194 V72 L186 74 Z"/>
+  <path class="brick ln" d="M70 196 V74 H90 V196 Z M166 196 V74 H186 V196 Z"/>
+  <path class="stone ln" d="M66 74 V62 h6 v5 h6 v-5 h6 v5 h6 v-5 h4 V74 Z M162 74 V62 h6 v5 h6 v-5 h6 v5 h6 v-5 h4 V74 Z"/>
+  <g class="window"><path d="M76 100 h8 v14 h-8 z M76 130 h8 v14 h-8 z M172 100 h8 v14 h-8 z M172 130 h8 v14 h-8 z"/></g>
+  <path class="stone" d="M70 120 h20 v3 h-20 z M166 120 h20 v3 h-20 z"/>
+</svg>

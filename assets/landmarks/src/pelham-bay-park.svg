@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Pelham Bay Park: the big green park by the sea, with the long curved sandy beach (Orchard Beach), the stone pavilion with its colonnade, woods and the calm water of the Sound. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="18"/>
+  <!-- the sea -->
+  <ellipse class="water ln" cx="128" cy="190" rx="124" ry="44"/>
+  <ellipse class="water-dark" cx="140" cy="200" rx="110" ry="30" opacity=".35"/>
+  <path class="light" d="M170 160 h22 M210 176 h18 M196 150 h14" stroke-width="1.6" opacity=".6"/>
+  <path class="ln-thin cable" d="M170 160 h22 M210 176 h18 M196 150 h14" opacity=".25"/>
+  <!-- the land: woods on the left, the beach curving round the bay -->
+  <path class="grass ln" d="M6 196 C4 170 20 150 60 146 C90 144 112 150 118 166 C124 184 150 196 190 200 C214 202 236 200 250 194 C246 214 200 234 128 234 C60 234 8 220 6 196 Z"/>
+  <path class="grass-dark" d="M10 206 C40 222 90 230 128 230 C180 230 230 218 248 200 C240 220 196 234 128 234 C64 234 20 222 10 206 Z" opacity=".35"/>
+  <path class="sand ln" d="M112 156 C120 176 150 190 194 192 C218 193 238 190 252 184 L250 194 C236 200 214 202 190 200 C150 196 124 184 116 168 Z"/>
+  <!-- woods behind the pavilion -->
+  <g class="tree-dark ln"><circle cx="22" cy="150" r="14"/><circle cx="62" cy="138" r="14"/><circle cx="100" cy="146" r="11"/></g>
+  <g class="tree ln"><circle cx="40" cy="140" r="14"/><circle cx="82" cy="140" r="12"/></g>
+  <!-- the stone pavilion with its colonnade -->
+  <path class="stone-side ln" d="M104 200 L114 194 V164 L104 170 Z"/>
+  <path class="stone ln" d="M20 200 V170 H104 V200 Z"/>
+  <path class="stone ln" d="M14 170 H108 L116 164 H22 Z"/>
+  <path class="stone-dark ln" d="M14 170 H108 V176 H14 Z"/>
+  <g class="window"><path d="M25 181 h7 v19 h-7 z M38 181 h7 v19 h-7 z M51 181 h7 v19 h-7 z M64 181 h7 v19 h-7 z M77 181 h7 v19 h-7 z M90 181 h7 v19 h-7 z"/></g>
+  <path class="stone ln" d="M12 200 H110 V206 H12 Z"/>
+  <!-- trees in front -->
+  <g class="tree ln"><circle cx="138" cy="214" r="9"/><circle cx="214" cy="214" r="8"/></g>
+  <!-- little umbrellas on the sand -->
+  <path class="roof ln" d="M160 182 Q168 174 176 182 Z"/>
+  <path class="ln-thin" d="M168 182 V191"/>
+  <path class="gold ln" d="M204 184 Q212 176 220 184 Z"/>
+  <path class="ln-thin" d="M212 184 V193"/>
+</svg>

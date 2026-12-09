@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Port Jefferson station: the end-of-the-line Long Island Rail Road depot, a low station house with deep eaves, the platform canopy and the rails ending at a bumper. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <path class="grass ln" d="M10 150 L246 150 L246 214 L10 214 Z"/>
+  <path class="grass-dark" d="M10 196 L246 196 L246 214 L10 214 Z" opacity=".35"/>
+  <!-- the platform -->
+  <path class="stone-side ln" d="M14 182 L242 182 L242 190 L14 190 Z"/>
+  <path class="stone ln" d="M20 166 L236 166 L242 182 L14 182 Z"/>
+  <!-- the rails, ending at a bumper -->
+  <path class="steel-dark" d="M14 194 L206 194 L206 208 L14 208 Z" opacity=".35"/>
+  <path class="cable ln-thin" d="M14 197 H206 M14 205 H206"/>
+  <path class="ln-thin" d="M24 194 v14 M40 194 v14 M56 194 v14 M72 194 v14 M88 194 v14 M104 194 v14 M120 194 v14 M136 194 v14 M152 194 v14 M168 194 v14 M184 194 v14"/>
+  <path class="roof ln" d="M200 192 h12 v18 h-12 z"/>
+  <!-- the station house -->
+  <path class="brick-side ln" d="M150 170 L162 163 V116 L150 123 Z"/>
+  <path class="brick ln" d="M60 170 V123 H150 V170 Z"/>
+  <path class="stone" d="M60 132 h90 v3 h-90 z"/>
+  <path class="roof-side ln" d="M150 123 L166 113 L174 116 L156 128 Z"/>
+  <path class="roof ln" d="M50 126 L72 96 H146 L162 116 L160 126 Z"/>
+  <path class="roof-side ln" d="M50 126 H160 V130 H50 Z"/>
+  <!-- chimney -->
+  <path class="brick ln" d="M128 102 V88 h8 v12 Z"/>
+  <!-- windows and door -->
+  <g class="window"><path d="M70 140 h12 v16 h-12 z M90 140 h12 v16 h-12 z M128 140 h12 v16 h-12 z"/><path d="M108 140 h14 v30 h-14 z"/></g>
+  <path class="ln-thin" d="M76 140 v16 M96 140 v16 M134 140 v16"/>
+  <!-- the platform canopy on posts -->
+  <path class="ln" d="M178 166 V146 M200 166 V146 M222 166 V146" fill="none"/>
+  <path class="roof-side ln" d="M166 146 L232 146 L232 150 L166 150 Z"/>
+  <path class="roof ln" d="M166 146 L176 134 L226 134 L232 146 Z"/>
+  <!-- old platform lamp and clock post -->
+  <path class="ln" d="M36 166 V138" fill="none"/>
+  <circle class="stone ln" cx="36" cy="134" r="6"/>
+  <path class="ln-thin" d="M36 134 L36 130 M36 134 L39 135"/>
+  <g class="tree ln"><circle cx="232" cy="120" r="11"/><circle cx="24" cy="146" r="10"/></g>
+  <g class="tree-dark ln"><circle cx="40" cy="152" r="8"/></g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Morris Museum: the big red-brick Georgian mansion with white stone trim, a white columned entrance porch, a slate roof with dormers and tall chimneys, on a wide lawn. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M52 104 V70 H64 V104 Z M192 104 V70 H204 V104 Z"/>
+  <path class="stone ln" d="M50 72 V66 H66 V72 Z M190 72 V66 H206 V72 Z"/>
+  <!-- roof -->
+  <path class="steel-side ln" d="M202 116 L220 106 L202 86 L188 92 Z"/>
+  <path class="steel-dark ln" d="M30 116 L52 88 H202 L220 106 L204 116 Z"/>
+  <g class="stone ln"><path d="M80 108 V96 L88 90 L96 96 V108 Z M120 108 V96 L128 90 L136 96 V108 Z M160 108 V96 L168 90 L176 96 V108 Z"/></g>
+  <g class="window"><path d="M84 107 v-8 h8 v8 z M124 107 v-8 h8 v8 z M164 107 v-8 h8 v8 z"/></g>
+  <!-- the house -->
+  <path class="brick-side ln" d="M204 194 L220 184 V106 L204 116 Z"/>
+  <path class="brick ln" d="M30 194 V116 H204 V194 Z"/>
+  <path class="stone ln" d="M27 122 V114 H207 V122 Z"/>
+  <path class="stone" d="M30 154 h174 v3 h-174 z"/>
+  <g class="stone ln"><path d="M40 148 V128 H56 V148 Z M66 148 V128 H82 V148 Z M152 148 V128 H168 V148 Z M178 148 V128 H194 V148 Z M40 186 V164 H56 V186 Z M66 186 V164 H82 V186 Z M152 186 V164 H168 V186 Z M178 186 V164 H194 V186 Z"/></g>
+  <g class="window"><path d="M43 145 V131 H53 V145 Z M69 145 V131 H79 V145 Z M155 145 V131 H165 V145 Z M181 145 V131 H191 V145 Z M43 183 V167 H53 V183 Z M69 183 V167 H79 V183 Z M155 183 V167 H165 V183 Z M181 183 V167 H191 V183 Z"/></g>
+  <!-- the white columned porch -->
+  <path class="stone-side ln" d="M92 132 L117 112 L142 132 Z"/>
+  <path class="stone ln" d="M100 128 L117 116 L134 128 Z"/>
+  <path class="stone ln" d="M90 138 V130 H144 V138 Z"/>
+  <path class="stone-dark" d="M96 138 H138 V194 H96 Z" opacity=".5"/>
+  <path class="window" d="M110 194 V170 A7 7 0 0 1 124 170 V194 Z"/>
+  <g class="stone ln"><path d="M94 194 V138 H101 V194 Z M133 194 V138 H140 V194 Z"/></g>
+  <path class="window" d="M111 158 V148 H123 V158 Z"/>
+  <path class="stone-side ln" d="M86 200 V194 H148 V200 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="18" cy="178" r="12"/><circle cx="238" cy="176" r="12"/></g>
+  <g class="tree ln"><circle cx="28" cy="198" r="10"/><circle cx="228" cy="198" r="10"/></g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Beinecke Rare Book and Manuscript Library, Yale: the floating white marble box with its grid of thin glowing marble panels, lifted on four corner piers above a sunken plaza. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="102" ry="18"/>
+  <!-- the granite plaza -->
+  <path class="stone-side ln" d="M14 196 L242 196 L242 206 L14 206 Z"/>
+  <path class="stone ln" d="M30 170 L226 170 L242 196 L14 196 Z"/>
+  <path class="ln-thin" d="M60 170 L50 196 M100 170 L96 196 M156 170 L160 196 M196 170 L206 196" opacity=".5"/>
+  <!-- the glass ground floor under the box -->
+  <path class="glass ln" d="M74 176 V156 H182 V176 Z"/>
+  <path class="ln-thin" d="M92 156 V176 M110 156 V176 M128 156 V176 M146 156 V176 M164 156 V176"/>
+  <!-- the box's side -->
+  <path class="stone-side ln" d="M196 156 L214 144 V44 L196 56 Z"/>
+  <path class="stone ln" d="M54 56 L72 44 H214 L196 56 Z"/>
+  <path class="stone-dark ln" d="M196 64 L214 52 M196 84 L214 72 M196 104 L214 92 M196 124 L214 112 M196 144 L214 132" fill="none"/>
+  <!-- the front grid -->
+  <path class="stone ln" d="M54 156 V56 H196 V156 Z"/>
+  <g class="gold" opacity=".55">
+    <path d="M60 62 h18 v16 h-18 z M84 62 h18 v16 h-18 z M108 62 h18 v16 h-18 z M132 62 h18 v16 h-18 z M156 62 h18 v16 h-18 z M180 62 h10 v16 h-10 z"/>
+    <path d="M60 84 h18 v16 h-18 z M84 84 h18 v16 h-18 z M108 84 h18 v16 h-18 z M132 84 h18 v16 h-18 z M156 84 h18 v16 h-18 z M180 84 h10 v16 h-10 z"/>
+    <path d="M60 106 h18 v16 h-18 z M84 106 h18 v16 h-18 z M108 106 h18 v16 h-18 z M132 106 h18 v16 h-18 z M156 106 h18 v16 h-18 z M180 106 h10 v16 h-10 z"/>
+    <path d="M60 128 h18 v16 h-18 z M84 128 h18 v16 h-18 z M108 128 h18 v16 h-18 z M132 128 h18 v16 h-18 z M156 128 h18 v16 h-18 z M180 128 h10 v16 h-10 z"/>
+  </g>
+  <path class="ln-thin" d="M54 80 H196 M54 102 H196 M54 124 H196 M54 146 H196 M80 56 V156 M104 56 V156 M128 56 V156 M152 56 V156 M176 56 V156"/>
+  <!-- corner piers -->
+  <path class="stone-dark ln" d="M54 176 L62 156 H72 L64 176 Z M182 176 L190 156 H198 L192 176 Z"/>
+  <!-- sculpture in the courtyard: a little cube on its point -->
+  <path class="stone ln" d="M224 168 L232 156 L240 168 L232 180 Z"/>
+  <path class="stone-side" d="M232 156 L240 168 L232 180 Z"/>
+  <g class="tree ln"><circle cx="24" cy="160" r="11"/></g>
+  <g class="tree-dark ln"><circle cx="36" cy="168" r="8"/></g>
+</svg>

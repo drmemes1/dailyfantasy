@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Harborfront Park, Port Jefferson: the green lawn on the harbour, the brick Village Center with its cupola, the railed waterfront walk and the water beyond. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <!-- the harbour -->
+  <path class="water ln" d="M8 120 C60 112 196 112 248 120 L248 168 L8 168 Z"/>
+  <path class="water-dark" d="M30 136 h40 M110 130 h50 M180 142 h44 M60 154 h50" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path class="ln-thin" d="M30 136 h40 M110 130 h50 M180 142 h44 M60 154 h50" opacity=".4"/>
+  <!-- far shore -->
+  <path class="tree-dark ln" d="M8 120 C30 104 54 110 70 114 C96 100 130 106 150 112 C180 100 220 104 248 116 L248 120 C196 112 60 112 8 120 Z"/>
+  <!-- the waterfront walk with railings -->
+  <path class="stone-side ln" d="M8 166 L248 166 L248 176 L8 176 Z"/>
+  <path class="sand ln" d="M8 160 L248 160 L248 168 L8 168 Z"/>
+  <path class="cable ln-thin" d="M8 152 H248 M8 157 H248"/>
+  <path class="ln-thin" d="M20 152 v8 M44 152 v8 M68 152 v8 M92 152 v8 M116 152 v8 M140 152 v8 M164 152 v8 M188 152 v8 M212 152 v8 M236 152 v8"/>
+  <!-- lawn -->
+  <path class="grass ln" d="M8 176 L248 176 L248 214 L8 214 Z"/>
+  <path class="grass-dark" d="M8 200 L248 200 L248 214 L8 214 Z" opacity=".35"/>
+  <!-- the Village Center: brick with a cupola -->
+  <path class="brick-side ln" d="M182 206 L196 198 V150 L182 158 Z"/>
+  <path class="roof-side ln" d="M110 158 L124 140 H196 L182 158 Z"/>
+  <path class="brick ln" d="M110 206 V158 H182 V206 Z"/>
+  <path class="roof ln" d="M104 160 L124 136 L166 136 L188 160 Z"/>
+  <path class="stone ln" d="M137 136 V122 H153 V136 Z"/>
+  <path class="copper ln" d="M134 123 L145 110 L156 123 Z"/>
+  <path class="window" d="M142 126 h6 v7 h-6 z"/>
+  <path class="stone" d="M110 172 h72 v3 h-72 z"/>
+  <g class="stone ln"><path d="M118 200 V184 A6 6 0 0 1 130 184 V200 Z M140 200 V184 A6 6 0 0 1 152 184 V200 Z M162 200 V184 A6 6 0 0 1 174 184 V200 Z"/></g>
+  <g class="window"><path d="M120 200 V185 A4 4 0 0 1 128 185 V200 Z M142 200 V185 A4 4 0 0 1 150 185 V200 Z M164 200 V185 A4 4 0 0 1 172 185 V200 Z"/>
+  <path d="M120 162 h8 v7 h-8 z M141 162 h8 v7 h-8 z M163 162 h8 v7 h-8 z"/></g>
+  <!-- lamp posts -->
+  <path class="ln" d="M40 196 V170 M222 196 V170" fill="none"/>
+  <circle class="light ln" cx="40" cy="168" r="4"/><circle class="light ln" cx="222" cy="168" r="4"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="70" cy="188" r="12"/><circle cx="226" cy="204" r="9"/></g>
+  <g class="tree ln"><circle cx="84" cy="196" r="11"/><circle cx="24" cy="200" r="10"/><circle cx="208" cy="200" r="10"/></g>
+</svg>

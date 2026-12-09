@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Littel-Lord Farmstead: the old white farmhouse with its stone end and chimney, a red barn beside it, and a split-rail fence round the field. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="200" rx="120" ry="36"/>
+  <ellipse class="grass-dark" cx="128" cy="208" rx="120" ry="28" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="30" cy="120" r="18"/><circle cx="128" cy="96" r="16"/></g>
+  <g class="tree ln"><circle cx="46" cy="138" r="14"/></g>
+  <!-- the red barn on the right -->
+  <path class="brick-side ln" d="M226 180 L238 172 V126 L226 134 Z"/>
+  <path class="roof-side ln" d="M212 98 L238 126 L226 134 Z"/>
+  <path class="steel-dark ln" d="M162 134 L170 110 L187 98 L212 98 L226 134 Z"/>
+  <path class="brick ln" d="M166 180 V134 H226 V180 Z"/>
+  <path class="stone ln" d="M180 180 V150 H212 V180 Z"/>
+  <path class="brick-side" d="M183 177 V153 H209 V177 Z"/>
+  <path class="ln-thin" d="M183 153 L209 177 M209 153 L183 177"/>
+  <path class="stone ln" d="M188 138 h12 v8 h-12 z"/>
+  <!-- the farmhouse -->
+  <path class="brick ln" d="M58 64 h10 v24 h-10 z"/>
+  <path class="stone-side ln" d="M142 190 L154 182 V128 L142 136 Z"/>
+  <path class="roof-side ln" d="M128 98 L154 128 L142 136 Z"/>
+  <path class="roof ln" d="M36 136 L54 98 L128 98 L144 136 Z"/>
+  <!-- stone end on the left -->
+  <path class="stone-dark ln" d="M42 190 V136 H74 V190 Z"/>
+  <g class="stone-side"><path d="M46 142 h10 v6 h-10 z M60 142 h10 v6 h-10 z M50 154 h12 v6 h-12 z M46 166 h10 v6 h-10 z M60 166 h10 v6 h-10 z M50 178 h12 v6 h-12 z"/></g>
+  <!-- white clapboard part -->
+  <path class="stone ln" d="M74 190 V136 H142 V190 Z"/>
+  <path class="ln-thin" d="M74 148 H142 M74 160 H142 M74 172 H142" opacity=".3"/>
+  <g class="window ln"><path d="M84 142 h12 v12 h-12 z M120 142 h12 v12 h-12 z M84 168 h12 v12 h-12 z"/></g>
+  <path class="roof-side ln" d="M116 190 V166 H130 V190 Z"/>
+  <path class="window ln" d="M52 156 h12 v10 h-12 z"/>
+  <!-- split-rail fence in front -->
+  <path class="roof-side ln" d="M10 206 L248 194 L248 198 L10 210 Z M10 214 L248 202 L248 206 L10 218 Z"/>
+  <g class="roof-side ln"><path d="M18 220 h4 v-16 h-4 z M70 217 h4 v-16 h-4 z M122 215 h4 v-16 h-4 z M174 212 h4 v-16 h-4 z M226 210 h4 v-16 h-4 z"/></g>
+</svg>

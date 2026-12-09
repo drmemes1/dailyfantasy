@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jane's Carousel: the old wooden merry-go-round with its striped round canopy and horses on poles, inside a clear glass box pavilion by the river. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="102" ry="18"/>
+  <ellipse class="water" cx="128" cy="214" rx="124" ry="24"/>
+  <ellipse class="grass" cx="128" cy="206" rx="108" ry="24"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="96" ry="18" opacity=".7"/>
+  <!-- the glass box: back faces first -->
+  <path class="glass-side ln" d="M206 198 L222 186 V66 L206 78 Z" opacity=".85"/>
+  <path class="steel ln" d="M34 78 L50 66 H222 L206 78 Z"/>
+  <path class="steel-side ln" d="M34 84 V78 H206 V84 Z"/>
+  <!-- the carousel inside -->
+  <ellipse class="stone-dark ln" cx="120" cy="184" rx="72" ry="12"/>
+  <ellipse class="stone ln" cx="120" cy="180" rx="72" ry="12"/>
+  <path class="gold ln" d="M116 180 V112 h8 V180 Z"/>
+  <!-- poles -->
+  <path class="ln cable" d="M60 182 V124 M84 188 V126 M108 190 V126 M132 190 V126 M156 188 V126 M180 182 V124"/>
+  <!-- horses -->
+  <g class="stone ln">
+    <path d="M50 160 C50 152 56 148 64 150 L70 142 L74 146 L70 152 C72 158 70 164 64 164 L66 172 h-4 L60 164 L56 164 L56 172 h-4 L52 164 Z"/>
+    <path d="M74 166 C74 158 80 154 88 156 L94 148 L98 152 L94 158 C96 164 94 170 88 170 L90 178 h-4 L84 170 L80 170 L80 178 h-4 L76 170 Z"/>
+    <path d="M146 166 C146 158 152 154 160 156 L166 148 L170 152 L166 158 C168 164 166 170 160 170 L162 178 h-4 L156 170 L152 170 L152 178 h-4 L148 170 Z"/>
+    <path d="M170 160 C170 152 176 148 184 150 L190 142 L194 146 L190 152 C192 158 190 164 184 164 L186 172 h-4 L180 164 L176 164 L176 172 h-4 L172 164 Z"/>
+  </g>
+  <path class="roof" d="M98 168 h12 v6 h-12 z M130 168 h12 v6 h-12 z" opacity=".9"/>
+  <!-- the striped round canopy -->
+  <path class="stone ln" d="M44 126 C44 112 196 112 196 126 L196 132 C196 140 44 140 44 132 Z"/>
+  <path class="roof" d="M56 134 L60 118 L74 116 L72 136 Z M92 137 L92 114 L108 114 L108 138 Z M132 138 L132 114 L148 114 L148 137 Z M168 136 L166 116 L180 118 L184 134 Z"/>
+  <path class="ln" fill="none" d="M44 126 C44 112 196 112 196 126 L196 132 C196 140 44 140 44 132 Z"/>
+  <path class="stone ln" d="M60 116 C80 96 160 96 180 116 Z"/>
+  <path class="roof" d="M90 104 L104 98 L106 114 L90 114 Z M134 98 L148 104 L150 114 L134 114 Z"/>
+  <path class="ln" fill="none" d="M60 116 C80 96 160 96 180 116 Z"/>
+  <circle class="gold ln" cx="120" cy="96" r="5"/>
+  <g class="light"><circle cx="54" cy="134" r="2"/><circle cx="80" cy="137" r="2"/><circle cx="120" cy="138" r="2"/><circle cx="160" cy="137" r="2"/><circle cx="186" cy="134" r="2"/></g>
+  <!-- the glass front face, see-through -->
+  <path class="glass" d="M34 198 V84 H206 V198 Z" opacity=".28"/>
+  <path class="ln" fill="none" d="M34 198 V78 H206 V198 Z M206 198 L222 186 V66"/>
+  <path class="ln-thin cable" d="M77 84 V198 M120 84 V198 M163 84 V198"/>
+  <path class="steel-side ln" d="M30 198 H210 V204 H30 Z"/>
+</svg>

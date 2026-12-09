@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Rutgers Geology Museum: old Geology Hall, a brownstone hall with tall arched windows and a pointed gable, and the museum's famous mastodon skeleton standing in front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="22" opacity=".35"/>
+  <!-- Geology Hall -->
+  <path class="brick-side ln" d="M222 176 L234 168 V82 L222 90 Z"/>
+  <path class="roof-side ln" d="M196 56 L234 82 L222 90 Z"/>
+  <path class="roof-side ln" d="M110 90 L148 56 L196 56 L222 90 Z"/>
+  <path class="brick ln" d="M110 176 V90 H222 V176 Z"/>
+  <path class="brick-side ln" d="M144 90 L166 64 L188 90 Z"/>
+  <path class="stone ln" d="M108 92 V88 H224 V92 Z"/>
+  <path class="stone" d="M110 130 h112 v3 h-112 z"/>
+  <g class="stone ln"><path d="M120 126 V106 A7 7 0 0 1 134 106 V126 Z M144 126 V106 A7 7 0 0 1 158 106 V126 Z M174 126 V106 A7 7 0 0 1 188 106 V126 Z M198 126 V106 A7 7 0 0 1 212 106 V126 Z M120 168 V146 A7 7 0 0 1 134 146 V168 Z M198 168 V146 A7 7 0 0 1 212 146 V168 Z"/></g>
+  <g class="window"><path d="M123 124 V106 A4 4 0 0 1 131 106 V124 Z M147 124 V106 A4 4 0 0 1 155 106 V124 Z M177 124 V106 A4 4 0 0 1 185 106 V124 Z M201 124 V106 A4 4 0 0 1 209 106 V124 Z M123 166 V146 A4 4 0 0 1 131 146 V166 Z M201 166 V146 A4 4 0 0 1 209 146 V166 Z"/></g>
+  <circle class="window ln" cx="166" cy="78" r="5"/>
+  <path class="stone ln" d="M152 176 V150 A14 14 0 0 1 180 150 V176 Z"/>
+  <path class="roof-side ln" d="M156 176 V151 A10 10 0 0 1 176 151 V176 Z"/>
+  <!-- the mastodon skeleton on its plinth -->
+  <path class="stone-side ln" d="M18 198 H112 V206 H18 Z"/>
+  <path class="stone ln" d="M14 198 L22 192 H116 L112 198 Z"/>
+  <g class="stone ln">
+    <!-- legs -->
+    <path d="M40 194 L44 152 L52 152 L50 194 Z M58 194 L60 154 L68 154 L66 194 Z M86 194 L88 152 L96 152 L96 194 Z M100 194 L100 150 L106 150 L108 194 Z"/>
+    <!-- spine -->
+    <path d="M36 140 C46 116 86 110 106 128 L104 134 C86 120 52 124 42 144 Z"/>
+    <!-- skull -->
+    <path d="M24 122 C24 108 40 104 46 116 L48 138 C40 142 26 138 24 122 Z"/>
+    <!-- tusk -->
+    <path d="M30 136 C22 158 34 170 50 164 L50 160 C38 162 32 154 36 138 Z"/>
+  </g>
+  <!-- ribs -->
+  <path class="ln" d="M54 124 C50 136 52 148 58 154 M64 120 C60 134 62 148 68 154 M74 118 C70 134 72 148 78 154 M84 118 C80 134 82 148 88 152 M94 122 C90 134 92 146 96 150" fill="none"/>
+  <path class="ln" d="M46 150 C66 160 86 160 104 148" fill="none"/>
+  <circle class="window" cx="36" cy="120" r="2.5"/>
+</svg>

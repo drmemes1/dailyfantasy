@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Westchester Children's Museum: the old Art Deco beach bathhouse at Playland, cream walls with two stepped towers and tall arches, now full of hands-on fun, with bright balls and blocks out front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="18"/>
+  <ellipse class="sand" cx="128" cy="208" rx="120" ry="28"/>
+  <ellipse class="grass" cx="128" cy="212" rx="112" ry="20" opacity=".7"/>
+  <!-- the long hall -->
+  <path class="stone-side ln" d="M214 196 L228 188 V126 L214 134 Z"/>
+  <path class="stone-side ln" d="M28 134 L42 126 H228 L214 134 Z"/>
+  <path class="stone ln" d="M28 196 V134 H214 V196 Z"/>
+  <path class="roof" d="M28 134 H214 V142 H28 Z"/>
+  <path class="ln-thin" d="M28 142 H214"/>
+  <path class="window" d="M70 190 V160 A8 8 0 0 1 86 160 V190 Z M94 190 V160 A8 8 0 0 1 110 160 V190 Z M132 190 V160 A8 8 0 0 1 148 160 V190 Z M156 190 V160 A8 8 0 0 1 172 160 V190 Z"/>
+  <!-- the two stepped towers -->
+  <path class="stone-side ln" d="M66 196 L74 192 V96 L66 100 Z"/>
+  <path class="stone ln" d="M34 196 V100 H66 V196 Z"/>
+  <path class="stone ln" d="M38 100 V84 H62 V100 Z"/>
+  <path class="stone ln" d="M43 84 V72 H57 V84 Z"/>
+  <path class="roof ln" d="M43 72 L50 60 L57 72 Z"/>
+  <path class="window" d="M44 112 h12 v22 h-12 z M44 150 V140 A6 6 0 0 1 56 140 V150 Z"/>
+  <path class="ln-thin" d="M50 112 V134"/>
+  <path class="stone-side ln" d="M208 196 L216 192 V96 L208 100 Z"/>
+  <path class="stone ln" d="M176 196 V100 H208 V196 Z"/>
+  <path class="stone ln" d="M180 100 V84 H204 V100 Z"/>
+  <path class="stone ln" d="M185 84 V72 H199 V84 Z"/>
+  <path class="roof ln" d="M185 72 L192 60 L199 72 Z"/>
+  <path class="window" d="M186 112 h12 v22 h-12 z M186 150 V140 A6 6 0 0 1 198 140 V150 Z"/>
+  <path class="ln-thin" d="M192 112 V134"/>
+  <!-- the middle entrance -->
+  <path class="copper ln" d="M114 196 V164 A7 7 0 0 1 128 164 V196 Z"/>
+  <path class="stone ln" d="M108 150 L121 140 L134 150 Z"/>
+  <!-- bright giant play blocks and balls -->
+  <path class="roof ln" d="M50 214 V202 H62 V214 Z"/>
+  <path class="gold ln" d="M62 214 V204 H72 V214 Z"/>
+  <path class="copper ln" d="M54 202 V194 H64 V202 Z"/>
+  <circle class="glass ln" cx="186" cy="208" r="7"/>
+  <circle class="gold ln" cx="200" cy="212" r="5"/>
+  <circle class="roof ln" cx="172" cy="214" r="5"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Washington's Headquarters (Hasbrouck House): the low fieldstone farmhouse with a huge, steep roof, a flagpole on the lawn and the tall stone Tower of Victory nearby. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the Tower of Victory behind -->
+  <path class="stone-side ln" d="M222 150 L230 145 V64 L222 69 Z"/>
+  <path class="stone ln" d="M196 150 V69 H222 V150 Z"/>
+  <path class="stone ln" d="M192 69 L200 62 H230 L222 69 Z"/>
+  <g class="steel-dark ln"><path d="M201 132 V96 A8 8 0 0 1 217 96 V132 Z"/></g>
+  <path class="stone-dark" d="M196 80 h26 v3 h-26 z" opacity=".6"/>
+  <!-- the house: big steep roof -->
+  <path class="stone-side ln" d="M184 194 L198 186 V136 L184 144 Z"/>
+  <path class="roof-side ln" d="M184 144 L198 136 L176 92 L164 98 Z"/>
+  <path class="roof ln" d="M22 144 L52 96 H176 L198 140 L184 144 Z"/>
+  <path class="roof-side" d="M22 144 H184 L188 136 H27 Z" opacity=".8"/>
+  <!-- chimneys -->
+  <path class="stone-side ln" d="M60 100 V82 H72 V100 Z M150 100 V82 H162 V100 Z"/>
+  <!-- fieldstone walls -->
+  <path class="stone ln" d="M30 194 V144 H184 V194 Z"/>
+  <g class="stone-dark" opacity=".6"><path d="M34 150 h12 v7 h-12 z M52 162 h10 v7 h-10 z M38 176 h14 v7 h-14 z M98 150 h12 v7 h-12 z M150 154 h14 v7 h-14 z M168 172 h10 v7 h-10 z M120 180 h12 v7 h-12 z M84 182 h10 v6 h-10 z"/></g>
+  <g class="window ln"><path d="M60 154 h14 v18 h-14 z M136 154 h14 v18 h-14 z"/></g>
+  <path class="ln-thin" d="M67 154 V172 M60 163 H74 M143 154 V172 M136 163 H150"/>
+  <path class="copper ln" d="M98 194 V158 H118 V194 Z"/>
+  <path class="ln-thin" d="M98 176 H118"/>
+  <path class="stone-side ln" d="M26 194 H188 V200 H26 Z"/>
+  <!-- the flag on the lawn -->
+  <path class="steel-dark ln" d="M222.5 206 V150 H225.5 V206 Z"/>
+  <path class="roof ln" d="M225 150 H252 V168 H225 Z"/>
+  <path class="light" d="M225 156 H252 V159 H225 Z M225 162 H252 V165 H225 Z" opacity=".9"/>
+  <path class="water ln" d="M225 150 H236 V159 H225 Z"/>
+  <g class="tree ln"><circle cx="20" cy="180" r="11"/></g>
+</svg>

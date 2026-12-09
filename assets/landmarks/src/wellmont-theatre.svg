@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wellmont Theatre: the tall brick 1920s theatre front with stone trim, arched windows, a big glowing marquee and a tall blade sign. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="98" ry="18" opacity=".7"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M198 200 L212 191 V62 L198 71 Z"/>
+  <path class="stone-side ln" d="M54 71 L68 62 H212 L198 71 Z"/>
+  <path class="brick ln" d="M54 200 V71 H198 V200 Z"/>
+  <path class="stone ln" d="M50 80 V70 H202 V80 Z"/>
+  <path class="stone ln" d="M110 70 L126 58 L142 70 Z"/>
+  <!-- stone pilasters -->
+  <g class="stone ln"><path d="M60 150 V80 H68 V150 Z M184 150 V80 H192 V150 Z"/></g>
+  <!-- tall arched windows -->
+  <g class="stone ln"><path d="M80 140 V102 A12 12 0 0 1 104 102 V140 Z M114 140 V102 A12 12 0 0 1 138 102 V140 Z M148 140 V102 A12 12 0 0 1 172 102 V140 Z"/></g>
+  <g class="window"><path d="M83 137 V102 A9 9 0 0 1 101 102 V137 Z M117 137 V102 A9 9 0 0 1 135 102 V137 Z M151 137 V102 A9 9 0 0 1 169 102 V137 Z"/></g>
+  <path class="ln-thin" d="M92 112 V137 M126 112 V137 M160 112 V137"/>
+  <!-- the marquee -->
+  <path class="steel-side ln" d="M200 168 L210 162 V148 L200 154 Z"/>
+  <path class="gold ln" d="M44 154 L54 148 H210 L200 154 Z"/>
+  <path class="stone ln" d="M44 168 V154 H200 V168 Z"/>
+  <path class="window" d="M52 158 h140 v6 h-140 z"/>
+  <g class="light"><circle cx="48" cy="161" r="2"/><circle cx="196" cy="161" r="2"/></g>
+  <!-- the doors -->
+  <path class="stone-dark ln" d="M70 200 V172 H182 V200 Z"/>
+  <g class="window"><path d="M78 200 V178 H96 V200 Z M102 200 V178 H120 V200 Z M132 200 V178 H150 V200 Z M156 200 V178 H174 V200 Z"/></g>
+  <!-- the blade sign -->
+  <path class="gold-dark ln" d="M30 142 L36 138 V58 L30 62 Z"/>
+  <path class="gold ln" d="M18 142 V62 H30 V142 Z"/>
+  <path class="ln-thin" d="M30 74 H54 M30 130 H54"/>
+  <g class="window"><circle cx="24" cy="72" r="2.5"/><circle cx="24" cy="86" r="2.5"/><circle cx="24" cy="100" r="2.5"/><circle cx="24" cy="114" r="2.5"/><circle cx="24" cy="128" r="2.5"/></g>
+  <path class="roof ln" d="M16 62 L24 50 L32 62 Z"/>
+</svg>

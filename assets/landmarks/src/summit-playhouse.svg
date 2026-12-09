@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Summit Playhouse: the little stone theatre with its gabled front, arched doorway and a marquee canopy lined with lights. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="90" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="106" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="106" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="80" ry="14" opacity=".7"/>
+  <!-- trees beside -->
+  <g class="tree-dark ln"><circle cx="44" cy="164" r="16"/><circle cx="214" cy="170" r="13"/></g>
+  <g class="tree ln"><circle cx="38" cy="144" r="16"/><circle cx="54" cy="184" r="10"/><circle cx="222" cy="150" r="13"/></g>
+  <!-- the side wall and slate roof -->
+  <path class="stone-side ln" d="M172 198 L188 188 V90 L172 100 Z"/>
+  <path class="window ln" d="M178 120 L183 117 V134 L178 137 Z M178 158 L183 155 V172 L178 175 Z"/>
+  <path class="steel-side ln" d="M176 103 L122 46 L138 36 L192 93 Z"/>
+  <!-- the stone front and gable -->
+  <path class="stone ln" d="M70 198 V102 L122 52 L174 102 V198 Z"/>
+  <path class="stone-side ln" d="M64 106 L122 46 L180 106 L174 106 L122 54 L70 106 Z"/>
+  <g class="stone-dark" opacity=".7">
+    <ellipse cx="84" cy="114" rx="5" ry="3"/><ellipse cx="100" cy="122" rx="4" ry="2.5"/><ellipse cx="150" cy="116" rx="5" ry="3"/><ellipse cx="160" cy="132" rx="4" ry="2.5"/>
+    <ellipse cx="82" cy="140" rx="4" ry="2.5"/><ellipse cx="120" cy="66" rx="4" ry="2.5"/><ellipse cx="106" cy="84" rx="4" ry="2.5"/><ellipse cx="138" cy="86" rx="5" ry="3"/>
+    <ellipse cx="96" cy="176" rx="4" ry="2.5"/><ellipse cx="150" cy="186" rx="5" ry="3"/><ellipse cx="160" cy="166" rx="4" ry="2.5"/><ellipse cx="80" cy="190" rx="4" ry="2.5"/><ellipse cx="122" cy="126" rx="4" ry="2.5"/>
+  </g>
+  <!-- corner quoins -->
+  <g class="stone-side ln"><path d="M70 110 h8 v8 h-8 z M70 126 h12 v8 h-12 z M70 142 h8 v8 h-8 z M70 158 h12 v8 h-12 z M70 174 h8 v8 h-8 z M70 190 h12 v8 h-12 z M166 110 h8 v8 h-8 z M162 126 h12 v8 h-12 z M166 142 h8 v8 h-8 z M162 158 h12 v8 h-12 z M166 174 h8 v8 h-8 z M162 190 h12 v8 h-12 z"/></g>
+  <!-- the round gable window -->
+  <circle class="stone-side ln" cx="122" cy="88" r="10"/>
+  <circle class="window" cx="122" cy="88" r="6.5"/>
+  <path class="ln-thin" d="M122 81.5 V94.5 M115.5 88 H128.5"/>
+  <!-- the arched windows -->
+  <g class="stone-side ln"><path d="M88 138 V116 A8 8 0 0 1 104 116 V138 Z M140 138 V116 A8 8 0 0 1 156 116 V138 Z M86 190 V170 A8 8 0 0 1 102 170 V190 Z M142 190 V170 A8 8 0 0 1 158 170 V190 Z"/></g>
+  <g class="window"><path d="M91 136 V116 A5 5 0 0 1 101 116 V136 Z M143 136 V116 A5 5 0 0 1 153 116 V136 Z M89 188 V170 A5 5 0 0 1 99 170 V188 Z M145 188 V170 A5 5 0 0 1 155 170 V188 Z"/></g>
+  <!-- the arched doorway -->
+  <path class="stone-side ln" d="M104 198 V172 A18 18 0 0 1 140 172 V198 Z"/>
+  <path class="brick-side ln" d="M109 198 V172 A13 13 0 0 1 135 172 V198 Z"/>
+  <path class="window" d="M111 172 A11 11 0 0 1 133 172 Z"/>
+  <path class="ln-thin" d="M109 172 H135 M122 172 V198"/>
+  <!-- the marquee canopy with its lights -->
+  <path class="roof-side ln" d="M90 150 L154 150 L146 142 L98 142 Z"/>
+  <path class="roof ln" d="M88 150 H156 V160 H88 Z"/>
+  <path class="roof-side ln" d="M156 150 L162 146 V156 L156 160 Z"/>
+  <g class="gold"><circle cx="94" cy="155" r="2.2"/><circle cx="102" cy="155" r="2.2"/><circle cx="110" cy="155" r="2.2"/><circle cx="118" cy="155" r="2.2"/><circle cx="126" cy="155" r="2.2"/><circle cx="134" cy="155" r="2.2"/><circle cx="142" cy="155" r="2.2"/><circle cx="150" cy="155" r="2.2"/></g>
+  <path class="ln-thin cable" d="M96 142 L90 132 M148 142 L154 132"/>
+  <!-- the steps -->
+  <path class="stone-side ln" d="M100 198 H144 V203 H100 Z"/>
+  <path class="stone-dark ln" d="M96 203 H148 V208 H96 Z"/>
+</svg>

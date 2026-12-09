@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Frank Melville Memorial Park, Setauket: the quiet mill pond with a small wooden footbridge, ducks, willow and trees, and a little shingled house by the water. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="102" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="190" rx="118" ry="38"/>
+  <ellipse class="grass-dark" cx="128" cy="200" rx="116" ry="26" opacity=".35"/>
+  <!-- the pond -->
+  <path class="water ln" d="M36 190 C40 168 80 158 128 160 C176 160 220 170 222 188 C224 206 180 216 128 216 C80 216 32 210 36 190 Z"/>
+  <path class="water-dark" d="M50 200 C80 212 170 214 206 200 C190 214 70 216 50 200 Z" opacity=".7"/>
+  <!-- the little shingled house -->
+  <path class="stone-side ln" d="M84 166 L94 160 V132 L84 138 Z"/>
+  <path class="roof-side ln" d="M66 122 L76 116 L94 132 L84 138 Z"/>
+  <path class="stone-dark ln" d="M48 166 V138 L66 120 L84 138 V166 Z"/>
+  <path class="ln-thin" d="M48 146 H84 M48 154 H84" opacity=".6"/>
+  <path class="window" d="M58 144 h8 v8 h-8 z M70 152 h8 v14 h-8 z"/>
+  <path class="roof ln" d="M44 140 L66 116 L88 140 L84 140 L66 122 L48 140 Z"/>
+  <!-- the wooden footbridge -->
+  <path class="roof-side ln" d="M112 196 C130 176 160 176 178 196 L178 202 C160 184 130 184 112 202 Z"/>
+  <path class="cable ln-thin" d="M112 188 C130 168 160 168 178 188"/>
+  <path class="ln-thin" d="M118 192 V182 M130 184 V173 M145 181 V171 M160 184 V173 M172 192 V182"/>
+  <!-- ducks -->
+  <g class="stone ln"><path d="M70 196 C72 190 82 190 84 196 Z"/><path d="M194 186 C196 180 206 180 208 186 Z"/></g>
+  <g class="gold"><path d="M84 192 l4 1 -4 1 Z M208 182 l4 1 -4 1 Z"/></g>
+  <g class="stone ln"><circle cx="82" cy="191" r="3"/><circle cx="206" cy="181" r="3"/></g>
+  <!-- willow and trees -->
+  <path class="tree ln" d="M206 160 C190 156 186 132 200 120 C210 104 236 108 240 126 C248 142 238 160 224 162 L226 172 L218 172 L218 162 Z"/>
+  <path class="tree-dark ln-thin" d="M204 132 C206 144 206 152 204 158 M216 126 C218 140 218 150 216 160 M230 128 C232 140 232 150 230 158"/>
+  <g class="tree-dark ln"><circle cx="122" cy="146" r="13"/><circle cx="20" cy="180" r="10"/></g>
+  <g class="tree ln"><circle cx="140" cy="150" r="11"/><circle cx="104" cy="152" r="10"/></g>
+</svg>

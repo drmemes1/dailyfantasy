@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Queens County Farm Museum: the old white farmhouse, a big red barn, rows of crops and a wooden fence, with a sheep in the yard. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="104" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="122" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="22" opacity=".35"/>
+  <!-- crop rows -->
+  <path class="sand ln" d="M10 196 L70 176 L120 188 L62 214 Z"/>
+  <path class="tree-dark" d="M22 196 L72 179 L76 180 L26 198 Z M34 200 L84 182 L88 183 L38 202 Z M46 204 L96 185 L100 186 L50 206 Z M58 208 L108 188 L112 189 L62 210 Z"/>
+  <!-- the white farmhouse -->
+  <path class="stone-side ln" d="M92 166 L106 158 V128 L92 136 Z"/>
+  <path class="stone ln" d="M30 166 V136 H92 V166 Z"/>
+  <path class="roof-side ln" d="M26 138 L40 110 H96 L92 136 Z"/>
+  <path class="steel-dark ln" d="M24 138 L40 110 H84 L96 138 Z"/>
+  <path class="steel-dark ln" d="M92 136 L84 110 L96 110 L108 130 Z"/>
+  <path class="stone-side ln" d="M76 112 V100 H84 V112 Z"/>
+  <path class="window" d="M38 144 h10 v12 h-10 z M72 144 h10 v12 h-10 z"/>
+  <path class="ln-thin" d="M43 144 V156 M77 144 V156"/>
+  <path class="roof-side ln" d="M55 166 V146 H65 V166 Z"/>
+  <!-- the big red barn -->
+  <path class="brick-side ln" d="M222 180 L238 170 V116 L222 126 Z"/>
+  <path class="brick ln" d="M128 180 V126 L148 96 H202 L222 126 V180 Z"/>
+  <path class="steel-dark ln" d="M124 128 L146 92 H206 L226 128 L220 128 L202 100 H150 L130 128 Z"/>
+  <path class="steel-dark ln" d="M206 92 L222 82 L242 116 L226 128 Z"/>
+  <path class="stone ln" d="M150 180 V140 H200 V180 Z"/>
+  <path class="brick-side ln" d="M154 180 V144 H196 V180 Z"/>
+  <path class="stone" d="M154 144 L196 180 L192 180 L154 148 Z M196 144 L154 180 L158 180 L196 148 Z"/>
+  <path class="stone ln" d="M166 126 V112 H184 V126 Z"/>
+  <path class="window" d="M169 123 V115 H181 V123 Z"/>
+  <!-- the fence -->
+  <path class="stone ln" d="M110 210 L246 190 L246 194 L110 214 Z M110 202 L246 182 L246 186 L110 206 Z"/>
+  <path class="stone ln" d="M112 216 V198 H116 V216 Z M150 210 V192 H154 V210 Z M188 204 V186 H192 V204 Z M226 198 V180 H230 V198 Z"/>
+  <!-- a sheep -->
+  <path class="light ln" d="M98 196 C94 188 102 182 110 184 C116 180 124 184 122 192 C124 198 114 202 108 200 C102 202 98 200 98 196 Z"/>
+  <path class="steel-dark ln" d="M120 186 C124 182 130 184 130 190 C128 194 122 194 120 190 Z"/>
+  <path class="ln" d="M104 200 V206 M116 200 V206"/>
+</svg>

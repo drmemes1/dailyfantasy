@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Schuyler: the old five-sided granite fort on the point where the East River meets the Sound; thick stone walls with two rows of arched gun windows, a grassy top and the water all around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="20"/>
+  <ellipse class="water" cx="128" cy="200" rx="124" ry="42"/>
+  <ellipse class="water-dark" cx="128" cy="210" rx="124" ry="32" opacity=".4"/>
+  <path class="light" d="M14 196 h16 M222 220 h18 M30 228 h14" stroke-width="1.6" opacity=".6"/>
+  <!-- the grassy top inside the walls -->
+  <path class="grass ln" d="M40 132 L96 104 L176 104 L224 132 L128 150 Z"/>
+  <path class="grass-dark" d="M70 128 L104 112 L168 112 L196 128 L128 140 Z" opacity=".5"/>
+  <!-- the left face (in shade) -->
+  <path class="stone-side ln" d="M40 132 L128 150 L128 206 L40 186 Z"/>
+  <!-- the right face (in sun) -->
+  <path class="stone ln" d="M128 150 L224 132 L224 186 L128 206 Z"/>
+  <path class="stone-dark ln" d="M38 128 L128 146 L226 128 L226 134 L128 152 L38 134 Z"/>
+  <!-- the arched gun windows -->
+  <g class="window">
+    <path d="M52 160 v-8 a4 4 0 0 1 8 0 v10 z M72 164 v-8 a4 4 0 0 1 8 0 v10 z M92 168 v-8 a4 4 0 0 1 8 0 v10 z M110 172 v-8 a4 4 0 0 1 8 0 v10 z"/>
+    <path d="M52 180 v-8 a4 4 0 0 1 8 0 v10 z M72 184 v-8 a4 4 0 0 1 8 0 v10 z M92 188 v-8 a4 4 0 0 1 8 0 v10 z M110 192 v-8 a4 4 0 0 1 8 0 v10 z"/>
+    <path d="M138 172 v-8 a4 4 0 0 1 8 0 v8 z M158 168 v-8 a4 4 0 0 1 8 0 v8 z M178 164 v-8 a4 4 0 0 1 8 0 v8 z M198 160 v-8 a4 4 0 0 1 8 0 v8 z"/>
+    <path d="M138 192 v-8 a4 4 0 0 1 8 0 v8 z M158 188 v-8 a4 4 0 0 1 8 0 v8 z M178 184 v-8 a4 4 0 0 1 8 0 v8 z M198 180 v-8 a4 4 0 0 1 8 0 v8 z"/>
+  </g>
+  <!-- the main gate in the corner -->
+  <path class="stone ln" d="M120 206 V184 A8 8 0 0 1 136 184 V206 Z"/>
+  <path class="copper-dark ln" d="M123 206 V186 A5 5 0 0 1 133 186 V206 Z"/>
+  <!-- the sea wall along the bottom -->
+  <path class="stone-dark ln" d="M36 186 L128 206 L228 186 L232 192 L128 214 L32 192 Z"/>
+  <!-- the flagpole -->
+  <path class="ln-thin" d="M128 128 V84"/>
+  <path class="roof ln" d="M128 86 H146 L142 92 L146 98 H128 Z"/>
+</svg>

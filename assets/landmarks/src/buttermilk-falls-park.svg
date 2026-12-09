@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Buttermilk Falls Park: a woodland stream tumbling down jagged rocky ledges in foamy white steps into a little pool, with trees all around. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="30"/>
+  <!-- wooded banks -->
+  <path class="grass-dark ln" d="M8 200 L14 80 C40 60 70 60 90 70 L96 200 Z"/>
+  <path class="grass-dark ln" d="M248 200 L242 80 C216 60 186 60 166 70 L160 200 Z"/>
+  <g class="tree-dark ln"><circle cx="30" cy="70" r="18"/><circle cx="226" cy="66" r="18"/><circle cx="128" cy="36" r="14"/></g>
+  <g class="tree ln"><circle cx="64" cy="56" r="16"/><circle cx="194" cy="52" r="16"/><circle cx="22" cy="120" r="14"/><circle cx="236" cy="124" r="14"/><circle cx="40" cy="160" r="12"/><circle cx="218" cy="162" r="12"/></g>
+  <!-- jagged rock ledges beside the falls -->
+  <path class="stone-side ln" d="M70 196 L78 150 L68 130 L80 100 L74 78 L98 62 L104 196 Z"/>
+  <path class="stone-side ln" d="M186 196 L178 150 L190 128 L176 100 L184 78 L158 62 L152 196 Z"/>
+  <path class="stone-dark" d="M80 106 L94 100 L96 126 L82 130 Z M176 108 L164 102 L162 128 L176 132 Z M84 156 L98 150 L100 178 L86 180 Z" opacity=".7"/>
+  <!-- the white water falling down the steps -->
+  <path class="water ln" d="M100 62 C112 56 144 56 158 62 L156 104 L102 104 Z"/>
+  <path class="water ln" d="M100 110 H158 L162 150 H96 Z"/>
+  <path class="water ln" d="M94 156 H164 L168 194 H90 Z"/>
+  <g class="stone" opacity=".95">
+    <path d="M108 64 h5 v38 h-5 z M124 62 h5 v40 h-5 z M140 64 h5 v38 h-5 z"/>
+    <path d="M104 112 h5 v36 h-5 z M120 112 h5 v36 h-5 z M136 112 h5 v36 h-5 z M150 112 h5 v36 h-5 z"/>
+    <path d="M98 158 h5 v34 h-5 z M116 158 h5 v34 h-5 z M134 158 h5 v34 h-5 z M152 158 h5 v34 h-5 z"/>
+  </g>
+  <!-- rock steps and foam -->
+  <path class="stone ln" d="M96 104 L162 104 L164 112 L94 112 Z"/>
+  <path class="stone ln" d="M92 150 L166 150 L168 158 L90 158 Z"/>
+  <!-- the little pool -->
+  <path class="water ln" d="M62 194 H194 C212 198 210 212 188 216 C150 222 104 222 68 216 C46 212 46 198 62 194 Z"/>
+  <path class="water-dark" d="M56 208 C100 216 160 216 206 208 C200 214 150 222 104 220 C80 219 60 216 56 208 Z" opacity=".6"/>
+  <g class="stone ln"><circle cx="100" cy="196" r="6"/><circle cx="128" cy="194" r="7"/><circle cx="156" cy="196" r="6"/></g>
+  <g class="stone-side ln"><ellipse cx="50" cy="208" rx="12" ry="7"/><ellipse cx="208" cy="210" rx="12" ry="7"/></g>
+</svg>

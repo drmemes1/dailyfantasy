@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hudson River Museum: Glenview, the rough grey stone Victorian mansion with its tall square tower and steep roofs, a wide porch, and the museum's low modern wing beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="122" ry="24" opacity=".35"/>
+  <!-- the low modern wing -->
+  <path class="stone-side ln" d="M242 196 L250 191 V160 L242 165 Z"/>
+  <path class="stone ln" d="M176 196 V165 H242 V196 Z"/>
+  <path class="stone-side ln" d="M172 165 H246 L252 160 H178 Z"/>
+  <path class="glass ln" d="M184 188 V172 H234 V188 Z"/>
+  <path class="ln-thin" d="M196 172 V188 M209 172 V188 M222 172 V188"/>
+  <!-- the mansion -->
+  <path class="stone-dark ln" d="M164 196 L176 188 V112 L164 120 Z"/>
+  <path class="stone-side ln" d="M40 196 V120 H164 V196 Z"/>
+  <g class="stone" opacity=".8"><path d="M44 126 h12 v5 h-12 z M66 134 h10 v5 h-10 z M140 128 h14 v5 h-14 z M46 156 h10 v5 h-10 z M150 160 h10 v5 h-10 z M70 180 h12 v5 h-12 z M136 184 h10 v5 h-10 z"/></g>
+  <!-- steep roofs with a gable -->
+  <path class="steel-dark ln" d="M34 122 H170 L150 96 H54 Z"/>
+  <path class="steel-dark ln" d="M170 122 L182 114 L162 90 L150 96 Z"/>
+  <path class="stone ln" d="M120 122 L140 84 L160 122 Z"/>
+  <path class="ln-thin" d="M126 120 L140 92 L154 120"/>
+  <path class="window" d="M136 106 h8 v12 h-8 z"/>
+  <path class="stone-side ln" d="M66 96 V80 H76 V96 Z"/>
+  <!-- the tall square tower -->
+  <path class="stone-dark ln" d="M104 140 L112 135 V62 L104 67 Z"/>
+  <path class="stone-side ln" d="M78 140 V67 H104 V140 Z"/>
+  <path class="steel-dark ln" d="M74 67 H108 L91 32 Z"/>
+  <path class="steel-dark ln" d="M108 67 L116 62 L95 30 L91 32 Z"/>
+  <path class="ln-thin" d="M91 32 V22"/>
+  <g class="window"><path d="M84 74 h6 v14 h-6 z M93 74 h6 v14 h-6 z M85 100 h14 v16 h-14 z"/></g>
+  <path class="ln-thin" d="M92 100 V116"/>
+  <!-- windows -->
+  <g class="window"><path d="M50 130 h12 v18 h-12 z M136 130 h12 v18 h-12 z M50 160 h12 v18 h-12 z"/></g>
+  <!-- the porch -->
+  <path class="steel-side ln" d="M70 168 H166 L160 160 H76 Z"/>
+  <g class="stone ln"><path d="M74 196 V168 h5 v28 z M114 196 V168 h5 v28 z M156 196 V168 h5 v28 z"/></g>
+  <path class="copper-dark ln" d="M128 196 V174 H144 V196 Z"/>
+  <path class="stone ln" d="M68 196 H168 V202 H68 Z"/>
+</svg>

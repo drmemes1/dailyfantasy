@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Queens Zoo: the big geodesic-dome aviary from the 1964 World's Fair, a sea lion pool with a sea lion on its rock, and trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="28" cy="150" r="14"/><circle cx="228" cy="140" r="14"/></g>
+  <g class="tree ln"><circle cx="44" cy="136" r="13"/><circle cx="212" cy="128" r="12"/></g>
+  <!-- the dome aviary -->
+  <ellipse class="stone-side ln" cx="118" cy="172" rx="76" ry="14"/>
+  <path class="glass ln" d="M42 170 A76 76 0 0 1 194 170 Z"/>
+  <path class="glass-side" d="M150 102 A76 76 0 0 1 194 170 L160 170 A60 70 0 0 0 150 102 Z" opacity=".8"/>
+  <g class="ln-thin cable">
+    <path d="M118 94 L88 102 L66 122 L50 146 L42 170 M118 94 L148 102 L170 122 L186 146 L194 170"/>
+    <path d="M118 94 L104 124 L88 102 M118 94 L132 124 L148 102 M66 122 L104 124 L88 150 L50 146 M170 122 L132 124 L148 150 L186 146"/>
+    <path d="M104 124 L132 124 L118 150 Z M88 150 L118 150 L104 170 M148 150 L118 150 L132 170 M50 146 L66 170 L88 150 M186 146 L170 170 L148 150"/>
+    <path d="M66 122 L88 150 M170 122 L148 150"/>
+  </g>
+  <path class="stone ln" d="M100 176 V160 A18 18 0 0 1 136 160 V176 Z"/>
+  <path class="window" d="M106 176 V162 A12 12 0 0 1 130 162 V176 Z"/>
+  <!-- the sea lion pool -->
+  <ellipse class="stone ln" cx="176" cy="200" rx="54" ry="16"/>
+  <ellipse class="water ln" cx="176" cy="199" rx="46" ry="11"/>
+  <path class="water-dark" d="M136 202 C156 210 196 210 216 202 C196 208 156 208 136 202 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M176 200 C176 190 186 184 198 186 C208 188 212 196 208 202 C198 206 184 206 176 200 Z"/>
+  <!-- the sea lion -->
+  <path class="steel-dark ln" d="M184 194 C184 180 188 168 194 162 C198 160 204 162 204 166 L200 170 C198 178 198 188 200 194 C196 198 188 198 184 194 Z"/>
+  <path class="steel-dark ln" d="M200 194 L210 198 L206 190 Z"/>
+  <circle class="water ln" cx="160" cy="198" r="3"/>
+  <circle class="light" cx="152" cy="200" r="1.6"/>
+</svg>

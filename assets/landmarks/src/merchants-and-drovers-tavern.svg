@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Merchants and Drovers Tavern: the tall old four-storey white tavern in Rahway, with rows of shuttered windows, chimneys and a long front porch. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="90" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="110" ry="22" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="38" cy="140" r="18"/><circle cx="220" cy="138" r="18"/></g>
+  <g class="tree ln"><circle cx="50" cy="160" r="14"/><circle cx="208" cy="160" r="14"/></g>
+  <!-- chimneys -->
+  <path class="brick ln" d="M78 50 L88 50 L88 28 L78 28 Z M168 50 L178 50 L178 28 L168 28 Z"/>
+  <!-- the tall house -->
+  <path class="stone-side ln" d="M184 198 L198 189 V62 L184 71 Z"/>
+  <path class="roof-side ln" d="M170 40 L198 62 L184 71 Z"/>
+  <path class="roof ln" d="M64 71 L80 40 L170 40 L184 71 Z"/>
+  <path class="stone ln" d="M70 198 V71 H184 V198 Z"/>
+  <path class="ln-thin" d="M70 84 H184 M70 98 H184 M70 112 H184 M70 126 H184 M70 140 H184 M70 154 H184" opacity=".3"/>
+  <!-- four rows of windows with dark shutters -->
+  <g class="copper-dark ln">
+    <path d="M78 78 h4 v14 h-4 z M98 78 h4 v14 h-4 z M110 78 h4 v14 h-4 z M130 78 h4 v14 h-4 z M140 78 h4 v14 h-4 z M160 78 h4 v14 h-4 z"/>
+    <path d="M78 104 h4 v16 h-4 z M98 104 h4 v16 h-4 z M110 104 h4 v16 h-4 z M130 104 h4 v16 h-4 z M140 104 h4 v16 h-4 z M160 104 h4 v16 h-4 z"/>
+    <path d="M78 132 h4 v16 h-4 z M98 132 h4 v16 h-4 z M110 132 h4 v16 h-4 z M130 132 h4 v16 h-4 z M140 132 h4 v16 h-4 z M160 132 h4 v16 h-4 z"/>
+  </g>
+  <g class="window ln">
+    <path d="M83 78 h14 v14 h-14 z M115 78 h14 v14 h-14 z M145 78 h14 v14 h-14 z"/>
+    <path d="M83 104 h14 v16 h-14 z M115 104 h14 v16 h-14 z M145 104 h14 v16 h-14 z"/>
+    <path d="M83 132 h14 v16 h-14 z M115 132 h14 v16 h-14 z M145 132 h14 v16 h-14 z"/>
+  </g>
+  <!-- the porch roof and ground floor -->
+  <path class="roof-side ln" d="M62 164 L192 164 L196 158 L66 158 Z"/>
+  <path class="stone-side ln" d="M60 166 H194 V160 H60 Z"/>
+  <path class="window ln" d="M82 172 h14 v16 h-14 z M146 172 h14 v16 h-14 z"/>
+  <path class="roof-side ln" d="M118 198 V172 H136 V198 Z"/>
+  <path class="stone ln" d="M114 172 H140 V168 H114 Z"/>
+  <g class="stone ln"><path d="M64 198 h5 v-32 h-5 z M106 198 h5 v-32 h-5 z M143 198 h5 v-32 h-5 z M185 198 h5 v-32 h-5 z"/></g>
+  <path class="stone-side ln" d="M58 198 H198 V204 H58 Z"/>
+</svg>

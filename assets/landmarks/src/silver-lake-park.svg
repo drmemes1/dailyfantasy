@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Silver Lake Park: the long woodland lake shining among the trees, with a little sandy beach, a wooden dock and rocks on the shore. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="110" ry="16"/>
+  <ellipse class="grass" cx="128" cy="190" rx="124" ry="44"/>
+  <ellipse class="grass-dark" cx="128" cy="204" rx="122" ry="30" opacity=".35"/>
+  <!-- woods behind -->
+  <g class="tree-dark ln"><circle cx="24" cy="146" r="18"/><circle cx="62" cy="128" r="22"/><circle cx="110" cy="120" r="22"/><circle cx="156" cy="120" r="22"/><circle cx="200" cy="128" r="22"/><circle cx="236" cy="146" r="18"/></g>
+  <g class="tree ln"><circle cx="42" cy="142" r="14"/><circle cx="86" cy="134" r="14"/><circle cx="134" cy="132" r="14"/><circle cx="180" cy="134" r="14"/><circle cx="220" cy="142" r="14"/></g>
+  <!-- the lake -->
+  <path class="water ln" d="M22 178 C24 156 80 148 128 150 C180 150 236 158 234 180 C232 200 176 206 128 204 C74 204 20 198 22 178 Z"/>
+  <path class="water-dark" d="M30 186 C60 198 190 200 228 186 C220 200 170 206 128 204 C80 204 40 200 30 186 Z" opacity=".6"/>
+  <path class="light" d="M60 170 h30 v2 h-30 z M140 164 h36 v2 h-36 z M100 186 h24 v2 h-24 z" opacity=".7"/>
+  <!-- the little beach -->
+  <path class="sand ln" d="M40 204 C50 192 90 190 110 202 C100 214 56 216 40 204 Z"/>
+  <!-- the wooden dock -->
+  <path class="sand ln" d="M170 210 L176 180 H186 L184 210 Z"/>
+  <path class="ln-thin" d="M171 204 H184 M172 196 H185 M174 188 H185"/>
+  <!-- shore rocks -->
+  <path class="stone-side ln" d="M206 204 Q212 194 222 198 Q228 204 220 208 Z M196 210 Q200 204 206 206 Q208 212 200 212 Z"/>
+</svg>

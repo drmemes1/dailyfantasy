@@ -88,7 +88,15 @@ A scheduled task runs every night and adds one more area, working outward from M
    ```bash
    NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node --no-warnings tools/landmarks.mts area
    ```
-   If a town finds nothing, its name is different on Wikidata. Fix `towns` and run again. When every area is done, add the next ring of neighbouring towns to `content/landmark_areas.json`, nearest first, then go on.
+   If a town finds nothing, its name is different on Wikidata. Fix `towns` and run again.
+   **Small towns** have few Wikidata entries: Westfield's are mostly its train station. For them, list the named parks, museums, gardens, theatres and libraries from the map tiles the game uses, and add the ones a family would know:
+   ```bash
+   NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node --no-warnings tools/osm_places.mjs list <area id>
+   ```
+   ```bash
+   NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node --no-warnings tools/osm_places.mjs add <area id> "<exact name>" <kind>
+   ```
+   Pick 4 to 8: the town's main park, a historic house museum, a nature center, a lake, the old train station, a well-known theatre. Skip tiny pocket parks, sports fields, little free libraries, town offices, memorials and anything private. When every area is done, add the next ring of neighbouring towns to `content/landmark_areas.json`, nearest first, then go on.
 3. **Curate.** Remove drafts that are not a good landmark for a family game:
    - private homes and residential towers;
    - small archives;

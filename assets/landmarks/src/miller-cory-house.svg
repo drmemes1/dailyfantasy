@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Miller-Cory House: the little 1740 white clapboard farmhouse with its shingle roof, big brick chimney, split-rail fence and vegetable garden. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="96" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="116" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="112" ry="24" opacity=".3"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M174 198 L198 186 V102 L186 70 L174 112 Z"/>
+  <path class="stone ln" d="M60 198 V112 H174 V198 Z"/>
+  <path class="ln-thin" d="M60 122 H174 M60 132 H174 M60 142 H174 M60 152 H174 M60 162 H174 M60 172 H174 M60 182 H174 M60 192 H174"/>
+  <path class="ln-thin" d="M174 122 L198 110 M174 132 L198 120 M174 142 L198 130 M174 152 L198 140 M174 162 L198 150 M174 172 L198 160 M174 182 L198 170 M174 192 L198 180"/>
+  <!-- the shingle roof -->
+  <path class="stone-dark ln" d="M52 116 L180 116 L188 66 L74 66 Z"/>
+  <path class="ln-thin" d="M58 104 H182 M62 92 H184 M66 80 H186"/>
+  <path class="roof-side ln" d="M188 64 L203 104 L198 106 L186 72 Z"/>
+  <!-- the big brick chimney -->
+  <path class="brick-side ln" d="M176 80 L183 76 V42 L176 46 Z"/>
+  <path class="brick ln" d="M158 80 V46 H176 V80 Z"/>
+  <path class="brick ln" d="M155 46 V40 H179 V46 Z"/>
+  <path class="ln-thin" d="M158 56 H176 M158 66 H176"/>
+  <!-- small-pane windows -->
+  <g class="stone ln">
+    <path d="M70 124 h16 v16 h-16 z M96 124 h16 v16 h-16 z M126 124 h16 v16 h-16 z M150 124 h16 v16 h-16 z"/>
+    <path d="M68 152 h18 v24 h-18 z M150 152 h18 v24 h-18 z M128 152 h18 v24 h-18 z"/>
+  </g>
+  <g class="window">
+    <path d="M72 126 h12 v12 h-12 z M98 126 h12 v12 h-12 z M128 126 h12 v12 h-12 z M152 126 h12 v12 h-12 z"/>
+    <path d="M70 154 h14 v20 h-14 z M152 154 h14 v20 h-14 z M130 154 h14 v20 h-14 z"/>
+  </g>
+  <path class="ln-thin" d="M78 126 v12 M72 132 h12 M104 126 v12 M98 132 h12 M134 126 v12 M128 132 h12 M158 126 v12 M152 132 h12 M77 154 v20 M70 160 h14 M70 167 h14 M159 154 v20 M152 160 h14 M152 167 h14 M137 154 v20 M130 160 h14 M130 167 h14"/>
+  <path class="roof-side ln" d="M98 198 V156 H118 V198 Z"/>
+  <path class="ln-thin" d="M108 160 V194"/>
+  <circle class="gold" cx="114" cy="178" r="1.6"/>
+  <path class="stone-side ln" d="M94 198 H122 L124 204 H92 Z"/>
+  <!-- the split-rail fence -->
+  <g class="sand ln">
+    <path d="M18 196 L66 214 L66 219 L18 201 Z M18 184 L66 202 L66 207 L18 189 Z"/>
+    <path d="M66 214 L106 226 L106 231 L66 219 Z M66 202 L106 214 L106 219 L66 207 Z"/>
+    <path d="M16 206 V180 h5 V206 Z M64 224 V196 h5 V224 Z M104 234 V208 h5 V234 Z"/>
+  </g>
+  <!-- the vegetable garden -->
+  <path class="sand ln" d="M150 206 L226 200 L236 222 L156 230 Z"/>
+  <path class="ln-thin" d="M153 213 L229 206 M155 221 L233 214"/>
+  <g class="tree ln">
+    <circle cx="164" cy="208" r="4"/><circle cx="182" cy="207" r="4"/><circle cx="200" cy="205" r="4"/><circle cx="218" cy="204" r="4"/>
+  </g>
+  <g class="gold ln">
+    <circle cx="168" cy="224" r="4.5"/><circle cx="190" cy="222" r="4.5"/><circle cx="212" cy="220" r="4.5"/>
+  </g>
+  <g class="tree-dark ln">
+    <circle cx="176" cy="217" r="3.5"/><circle cx="198" cy="215" r="3.5"/><circle cx="220" cy="213" r="3.5"/>
+  </g>
+</svg>

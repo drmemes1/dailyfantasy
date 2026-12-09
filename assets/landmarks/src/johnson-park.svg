@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Johnson Park: the long riverside park on the Raritan, with big shade trees, a winding path, and the fenced animal haven where deer graze. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="16"/>
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M34 100 L222 100 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M26 136 L230 136 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- the Raritan River along the back -->
+  <path class="water ln" d="M30 112 C80 102 170 106 226 114 L230 132 C170 124 90 122 26 130 Z"/>
+  <path class="water-dark" d="M28 124 C90 116 170 118 228 126 L230 132 C170 124 90 122 26 130 Z" opacity=".7"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M30 196 C60 178 100 176 120 166 C140 156 170 150 214 146 L216 152 C176 156 146 162 126 172 C104 184 66 184 40 198 Z"/>
+  <!-- the animal paddock with its fence -->
+  <path class="grass-dark ln" d="M128 176 L224 176 L232 196 L136 196 Z" opacity=".6"/>
+  <path class="ln-thin cable" d="M128 176 L136 196 M152 176 L158 196 M176 176 L182 196 M200 176 L206 196 M224 176 L232 196"/>
+  <path class="ln cable" d="M128 178 H224 M132 186 H228" fill="none"/>
+  <!-- a deer in the paddock -->
+  <g class="brick-side ln">
+    <path d="M160 186 C160 176 168 172 182 172 C192 172 196 176 196 182 L194 186 Z"/>
+    <path d="M164 186 L164 196 L168 196 L168 186 Z M188 186 L188 196 L192 196 L192 186 Z"/>
+    <path d="M190 176 L198 160 L206 162 L204 168 L196 180 Z"/>
+  </g>
+  <path class="ln" d="M200 160 L196 150 M200 160 L206 150 M196 154 L192 152 M204 154 L208 152" fill="none"/>
+  <circle class="light" cx="168" cy="178" r="1.8"/><circle class="light" cx="176" cy="176" r="1.8"/><circle class="light" cx="182" cy="179" r="1.8"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="144" r="13"/><circle cx="96" cy="140" r="12"/><circle cx="218" cy="160" r="10"/></g>
+  <g class="tree ln"><circle cx="58" cy="156" r="14"/><circle cx="110" cy="152" r="11"/><circle cx="150" cy="144" r="10"/><circle cx="24" cy="180" r="10"/><circle cx="100" cy="190" r="9"/></g>
+</svg>

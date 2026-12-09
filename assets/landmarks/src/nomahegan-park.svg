@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Nomahegan Park: a winding river through a grassy park with a little lake, a red canoe, trees and a wooden footbridge. -->
+  <defs><clipPath id="nomahegan-ground"><ellipse cx="128" cy="160" rx="116" ry="64"/></clipPath></defs>
+  <ellipse class="shadow" cx="150" cy="210" rx="104" ry="14"/>
+  <g transform="translate(128 140) scale(1.04) translate(-128 -160)">
+  <ellipse class="grass-dark ln" cx="128" cy="168" rx="116" ry="64"/>
+  <ellipse class="grass ln" cx="128" cy="160" rx="116" ry="64"/>
+  <g clip-path="url(#nomahegan-ground)">
+    <!-- the winding river -->
+    <path class="water ln" d="M54 92 C76 112 96 128 122 132 C146 136 152 150 152 168 C152 188 166 208 184 236 L210 236 C190 206 174 186 174 166 C174 140 156 116 126 112 C102 108 88 96 78 84 Z"/>
+    <path class="water-dark" d="M152 170 C154 192 168 212 186 236 L196 236 C178 212 164 192 162 170 Z" opacity=".6"/>
+    <!-- the path to the bridge -->
+    <path class="sand ln" d="M100 236 C104 210 118 188 136 172 L142 176 C126 192 114 212 112 236 Z"/>
+  </g>
+  <!-- the little lake -->
+  <ellipse class="water ln" cx="78" cy="178" rx="42" ry="20"/>
+  <path class="water-dark" d="M40 182 C52 196 104 198 118 182 C108 200 50 200 40 182 Z" opacity=".7"/>
+  <!-- the red canoe -->
+  <path class="roof ln" d="M56 176 Q78 188 102 176 Q78 170 56 176 Z"/>
+  <path class="roof-side" d="M60 177 Q78 185 98 177 Q78 182 60 177 Z"/>
+  <path class="ln-thin" d="M72 174 V181 M84 174 V181"/>
+  <!-- the wooden footbridge -->
+  <path class="sand ln" d="M130 170 Q163 148 196 170 L196 177 Q163 156 130 177 Z"/>
+  <path class="ln-thin cable" d="M132 158 Q163 136 194 158 M134 169 V158 M144 162 V151 M154 157 V146 M163 156 V144 M172 157 V146 M182 162 V151 M192 168 V158"/>
+  <!-- trees -->
+  <g class="tree-dark ln">
+    <circle cx="40" cy="126" r="14"/><circle cx="206" cy="108" r="14"/><circle cx="120" cy="100" r="11"/><circle cx="226" cy="168" r="12"/><circle cx="30" cy="198" r="9"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="58" cy="110" r="16"/><circle cx="96" cy="104" r="13"/><circle cx="186" cy="114" r="15"/><circle cx="226" cy="134" r="13"/><circle cx="206" cy="196" r="12"/><circle cx="148" cy="108" r="10"/><circle cx="26" cy="154" r="11"/>
+  </g>
+  </g>
+</svg>

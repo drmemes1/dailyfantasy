@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Calf Pasture Beach: Norwalk's sandy beach on Long Island Sound, with striped umbrellas, a lifeguard chair, a beach pavilion and the green Norwalk Islands out in the water. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the Sound and the islands -->
+  <path class="water ln" d="M6 130 Q6 100 36 100 H220 Q250 100 250 130 V170 H6 Z"/>
+  <path class="grass ln" d="M24 118 Q44 104 66 118 Z M150 112 Q176 96 204 112 Z"/>
+  <circle class="tree-dark ln" cx="176" cy="104" r="6"/>
+  <path class="light ln-thin" d="M80 134 Q92 130 104 134 M196 140 Q208 136 220 140 M30 146 Q42 142 54 146" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 214 V156 Q128 144 250 156 V214 Q128 230 6 214 Z"/>
+  <path class="water" d="M6 160 Q128 148 250 160 V164 Q128 152 6 164 Z" opacity=".6"/>
+  <!-- the pavilion -->
+  <path class="stone-side ln" d="M226 196 L236 190 V160 L226 166 Z"/>
+  <path class="stone ln" d="M180 196 V166 H226 V196 Z"/>
+  <path class="roof ln" d="M174 168 L190 148 H226 L232 168 Z"/>
+  <path class="roof-side ln" d="M232 168 L242 162 L234 144 L226 148 Z"/>
+  <path class="window" d="M188 174 h10 v12 h-10 z M206 174 h12 v22 h-12 z"/>
+  <!-- the lifeguard chair -->
+  <path class="ln" d="M132 196 L140 150 M156 196 L148 150 M134 182 H154 M137 166 H151"/>
+  <path class="stone ln" d="M136 150 H152 V144 H136 Z"/>
+  <path class="stone ln" d="M138 144 V132 H150 V144 Z"/>
+  <!-- umbrellas -->
+  <path class="ln" d="M48 196 V160 M96 200 V166"/>
+  <path class="roof ln" d="M26 164 Q48 138 70 164 Z"/>
+  <path class="light" d="M42 164 L46 146 L50 146 L54 164 Z" opacity=".9"/>
+  <path class="gold ln" d="M76 170 Q96 146 116 170 Z"/>
+  <path class="light" d="M90 170 L94 154 L98 154 L102 170 Z" opacity=".9"/>
+  <path class="ln-thin" d="M26 164 Q48 138 70 164 M76 170 Q96 146 116 170"/>
+  <!-- a towel and a pail -->
+  <path class="copper ln" d="M30 204 L70 200 L76 208 L36 212 Z"/>
+  <path class="gold ln" d="M112 206 L124 206 L122 216 L114 216 Z"/>
+</svg>

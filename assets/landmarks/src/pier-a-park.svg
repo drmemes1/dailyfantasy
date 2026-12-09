@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Pier A Park: a green lawn on a pier reaching into the Hudson, with lamps, a railing and trees, and the Manhattan skyline across the river. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="16"/>
+  <!-- the skyline across the river -->
+  <path class="steel-side ln" d="M150 112 V58 L160 50 V112 Z"/>
+  <path class="glass ln" d="M162 112 V40 L172 22 L182 40 V112 Z"/>
+  <path class="glass-side" d="M172 22 L182 40 V112 H174 V40 Z" opacity=".8"/>
+  <path class="ln" d="M172 22 V10"/>
+  <path class="steel ln" d="M184 112 V64 H200 V112 Z"/>
+  <path class="stone ln" d="M202 112 V76 H214 V112 Z"/>
+  <path class="steel ln" d="M122 112 V82 H136 V112 Z"/>
+  <path class="stone ln" d="M138 112 V70 H148 V112 Z"/>
+  <path class="steel-side ln" d="M216 112 V88 H232 V112 Z"/>
+  <path class="window" d="M166 50 h3 v5 h-3 z M175 50 h3 v5 h-3 z M166 66 h3 v5 h-3 z M175 66 h3 v5 h-3 z M166 82 h3 v5 h-3 z M175 82 h3 v5 h-3 z M188 72 h3 v5 h-3 z M194 72 h3 v5 h-3 z M188 88 h3 v5 h-3 z M194 88 h3 v5 h-3 z M126 90 h3 v5 h-3 z M126 100 h3 v5 h-3 z"/>
+  <!-- the river -->
+  <path class="water ln" d="M4 140 Q4 112 36 112 H220 Q252 112 252 140 V214 Q128 230 4 214 Z"/>
+  <path class="water-dark" d="M4 190 Q128 206 252 190 V214 Q128 230 4 214 Z" opacity=".5"/>
+  <path class="light" d="M206 128 h24 M30 124 h20 M220 176 h18" opacity=".6"/>
+  <!-- the pier -->
+  <path class="steel-dark ln" d="M60 192 v12 h5 v-12 z M100 192 v14 h5 v-14 z M140 192 v14 h5 v-14 z M180 192 v12 h5 v-12 z"/>
+  <path class="stone-side ln" d="M28 184 L200 184 L206 192 L22 192 Z"/>
+  <path class="grass ln" d="M28 184 L200 184 L170 128 L64 128 Z"/>
+  <path class="grass-dark" d="M36 170 L192 170 L200 184 L28 184 Z" opacity=".3"/>
+  <path class="sand ln" d="M28 184 L40 184 L72 128 L64 128 Z M188 184 L200 184 L170 128 L162 128 Z"/>
+  <path class="ln-thin cable" d="M24 178 L62 122 M204 178 L172 122 M62 122 H172 M33 165 V171 M43 150 V156 M53 136 V142 M195 165 V171 M186 150 V156 M178 136 V142"/>
+  <!-- lamps -->
+  <path class="steel-dark ln" d="M48 176 V150 M182 176 V150"/>
+  <circle class="light ln" cx="48" cy="147" r="4"/>
+  <circle class="light ln" cx="182" cy="147" r="4"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M84 172 v-14 h5 v14 z M140 172 v-14 h5 v14 z"/>
+  <circle class="tree ln" cx="86" cy="148" r="14"/>
+  <circle class="tree-dark ln" cx="115" cy="140" r="10"/>
+  <circle class="tree ln" cx="143" cy="148" r="14"/>
+  <path class="tree-dark" d="M90 136 A12 12 0 0 1 92 160 A14 14 0 0 0 90 136 Z M147 136 A12 12 0 0 1 149 160 A14 14 0 0 0 147 136 Z" opacity=".9"/>
+</svg>

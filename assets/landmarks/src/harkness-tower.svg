@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Harkness Tower, Yale: the tall Gothic stone bell tower rising in stages, with pinnacles at every corner and a crown of spires, above the college walls. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="92" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="108" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="108" ry="20" opacity=".35"/>
+  <!-- the low college walls -->
+  <path class="stone-side ln" d="M28 206 V170 L40 158 L52 170 V206 Z"/>
+  <path class="stone-side ln" d="M204 206 V170 L216 158 L228 170 V206 Z"/>
+  <path class="stone-dark ln" d="M24 206 V176 H96 V206 Z M160 206 V176 H232 V206 Z"/>
+  <g class="window"><path d="M34 200 V186 a4 4 0 0 1 8 0 V200 Z M56 200 V186 a4 4 0 0 1 8 0 V200 Z M78 200 V186 a4 4 0 0 1 8 0 V200 Z M170 200 V186 a4 4 0 0 1 8 0 V200 Z M192 200 V186 a4 4 0 0 1 8 0 V200 Z M214 200 V186 a4 4 0 0 1 8 0 V200 Z"/></g>
+  <!-- base stage -->
+  <path class="stone-side ln" d="M154 208 L166 201 V112 L154 119 Z"/>
+  <path class="stone ln" d="M100 208 V119 H154 V208 Z"/>
+  <path class="stone ln" d="M110 208 V180 A17 17 0 0 1 144 180 V208 Z"/>
+  <path class="window" d="M114 208 V181 A13 13 0 0 1 140 181 V208 Z"/>
+  <path class="stone-side ln" d="M116 166 V136 A11 11 0 0 1 138 136 V166 Z"/>
+  <path class="window" d="M120 164 V137 A7 7 0 0 1 134 137 V164 Z"/>
+  <path class="ln-thin" d="M127 132 V164"/>
+  <!-- corner pinnacles -->
+  <path class="stone ln" d="M96 124 V106 L100 96 L104 106 V124 Z M150 124 V106 L154 96 L158 106 V124 Z"/>
+  <!-- middle stage -->
+  <path class="stone-side ln" d="M146 118 L156 112 V60 L146 66 Z"/>
+  <path class="stone ln" d="M108 118 V66 H146 V118 Z"/>
+  <path class="stone-side ln" d="M116 112 V80 A6 6 0 0 1 128 80 V112 Z M128 112 V80 A6 6 0 0 1 140 80 V112 Z"/>
+  <path class="window" d="M119 110 V81 A3 3 0 0 1 125 81 V110 Z M131 110 V81 A3 3 0 0 1 137 81 V110 Z"/>
+  <path class="stone ln" d="M104 72 V52 L108 42 L112 52 V72 Z M142 72 V52 L146 42 L150 52 V72 Z"/>
+  <!-- top stage and crown -->
+  <path class="stone-side ln" d="M140 66 L148 61 V34 L140 39 Z"/>
+  <path class="stone ln" d="M114 66 V39 H140 V66 Z"/>
+  <path class="window" d="M120 62 V48 a3 3 0 0 1 6 0 V62 Z M129 62 V48 a3 3 0 0 1 6 0 V62 Z"/>
+  <path class="stone ln" d="M112 40 V26 L115 16 L118 26 V40 Z M136 40 V26 L139 16 L142 26 V40 Z"/>
+  <path class="stone ln" d="M122 40 V22 L127 8 L132 22 V40 Z"/>
+  <path class="stone-side" d="M127 10 L131 22 V40 H127 Z" opacity=".7"/>
+</svg>

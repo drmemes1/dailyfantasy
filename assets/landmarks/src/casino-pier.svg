@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Casino Pier: the amusement pier reaching out over the ocean on tall wooden legs, with a twisting roller coaster and striped ride stands on top. -->
+  <ellipse class="shadow" cx="150" cy="220" rx="106" ry="16"/>
+  <!-- the ocean -->
+  <path class="water ln" d="M4 170 H252 V210 Q128 228 4 210 Z"/>
+  <path class="water-dark" d="M4 196 H252 V210 Q128 228 4 210 Z" opacity=".5"/>
+  <path class="ln-thin" d="M20 184 q8 -5 16 0 M200 190 q8 -5 16 0 M110 204 q8 -5 16 0"/>
+  <!-- the pier legs -->
+  <g class="brick-side ln"><path d="M20 160 h6 v44 h-6 z M56 160 h6 v44 h-6 z M92 160 h6 v44 h-6 z M128 160 h6 v44 h-6 z M164 160 h6 v44 h-6 z M200 160 h6 v44 h-6 z M232 160 h6 v44 h-6 z"/></g>
+  <path class="cable ln-thin" d="M23 168 L59 196 M59 168 L95 196 M95 168 L131 196 M131 168 L167 196 M167 168 L203 196 M203 168 L235 196"/>
+  <!-- the deck -->
+  <path class="brick-side ln" d="M8 154 H248 V162 H8 Z"/>
+  <path class="sand ln" d="M14 146 H242 L248 154 H8 Z"/>
+  <!-- the roller coaster -->
+  <path class="steel-dark cable ln" d="M30 146 V100 M58 146 V60 M92 146 V116 M126 146 V80 M156 146 V122"/>
+  <path class="roof ln" d="M20 122 C30 84 46 52 60 52 C78 52 80 110 94 110 C106 110 112 72 126 72 C140 72 150 116 166 116 L166 124 C150 124 138 80 126 80 C114 80 108 118 94 118 C76 118 74 60 60 60 C48 60 36 92 26 126 Z"/>
+  <path class="cable ln-thin" d="M30 108 L58 76 M58 76 L92 126 M92 126 L126 94 M126 94 L156 134"/>
+  <!-- ride stands -->
+  <path class="stone-side ln" d="M222 146 L230 140 V112 L222 118 Z"/>
+  <path class="stone ln" d="M180 146 V118 H222 V146 Z"/>
+  <path class="window" d="M186 124 H216 V138 H186 Z"/>
+  <path class="stone ln" d="M176 118 L184 106 H226 L232 112 L222 118 Z"/>
+  <path class="roof" d="M176 118 L184 106 H192 L186 118 Z M198 118 L202 106 H210 L208 118 Z"/>
+  <path class="ln" fill="none" d="M176 118 L184 106 H226 L232 112 L222 118 Z"/>
+  <!-- flag -->
+  <path class="steel-dark ln" d="M238 146 V92 h3 V146 Z"/>
+  <path class="gold ln" d="M241 92 L254 97 L241 102 Z"/>
+</svg>

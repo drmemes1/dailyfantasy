@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bergen Performing Arts Center: the old brick movie palace in Englewood, with its tall vertical sign, the lit marquee over the doors and arched windows above. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="96" ry="20"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="108" ry="24" opacity=".8"/>
+  <!-- the hall -->
+  <path class="brick-side ln" d="M198 196 L214 186 V72 L198 82 Z"/>
+  <path class="stone-side ln" d="M54 82 L70 72 H214 L198 82 Z"/>
+  <path class="brick ln" d="M54 196 V82 H198 V196 Z"/>
+  <path class="stone ln" d="M50 92 V80 H202 V92 Z"/>
+  <!-- arched upper windows -->
+  <g class="stone ln"><path d="M68 140 V112 A10 10 0 0 1 88 112 V140 Z M116 140 V112 A12 12 0 0 1 140 112 V140 Z M164 140 V112 A10 10 0 0 1 184 112 V140 Z"/></g>
+  <g class="window"><path d="M72 138 V112 A6 6 0 0 1 84 112 V138 Z M120 138 V112 A8 8 0 0 1 136 112 V138 Z M168 138 V112 A6 6 0 0 1 180 112 V138 Z"/></g>
+  <!-- marquee -->
+  <path class="gold-dark ln" d="M44 160 L212 160 L204 170 L52 170 Z"/>
+  <path class="gold ln" d="M44 148 H212 V160 H44 Z"/>
+  <g class="light"><circle cx="52" cy="154" r="2"/><circle cx="64" cy="154" r="2"/><circle cx="76" cy="154" r="2"/><circle cx="88" cy="154" r="2"/><circle cx="100" cy="154" r="2"/><circle cx="112" cy="154" r="2"/><circle cx="124" cy="154" r="2"/><circle cx="136" cy="154" r="2"/><circle cx="148" cy="154" r="2"/><circle cx="160" cy="154" r="2"/><circle cx="172" cy="154" r="2"/><circle cx="184" cy="154" r="2"/><circle cx="196" cy="154" r="2"/><circle cx="206" cy="154" r="2"/></g>
+  <!-- doors -->
+  <g class="window"><path d="M78 196 V176 H98 V196 Z M106 196 V176 H126 V196 Z M134 196 V176 H154 V196 Z M162 196 V176 H182 V196 Z"/></g>
+  <path class="ln-thin" d="M88 176 V196 M116 176 V196 M144 176 V196 M172 176 V196"/>
+  <!-- the tall vertical sign -->
+  <path class="roof-side ln" d="M220 140 L228 136 V34 L220 38 Z"/>
+  <path class="roof ln" d="M206 140 V38 H220 V140 Z"/>
+  <path class="gold ln" d="M202 40 L213 24 L224 40 Z"/>
+  <g class="light"><circle cx="213" cy="50" r="2.4"/><circle cx="213" cy="64" r="2.4"/><circle cx="213" cy="78" r="2.4"/><circle cx="213" cy="92" r="2.4"/><circle cx="213" cy="106" r="2.4"/><circle cx="213" cy="120" r="2.4"/><circle cx="213" cy="132" r="2.4"/></g>
+</svg>

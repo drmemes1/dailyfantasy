@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Trailside Nature and Science Center: the modern wooden nature center with its sloped roof and big windows, forest behind and a friendly turtle in front. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="96" ry="22"/>
+  <!-- forest behind -->
+  <path class="tree-dark ln" d="M26 160 v-30 h6 v30 z"/>
+  <g class="tree-dark ln">
+    <circle cx="60" cy="100" r="22"/><circle cx="120" cy="74" r="22"/><circle cx="188" cy="62" r="22"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="90" cy="92" r="22"/><circle cx="154" cy="70" r="22"/><circle cx="222" cy="74" r="22"/>
+  </g>
+  <circle class="tree ln" cx="29" cy="118" r="24"/>
+  <path class="tree-dark" d="M34 96 A21 21 0 0 1 36 140 A24 24 0 0 0 34 96 Z M95 72 A19 19 0 0 1 97 112 A22 22 0 0 0 95 72 Z M159 50 A19 19 0 0 1 161 90 A22 22 0 0 0 159 50 Z M227 54 A19 19 0 0 1 229 94 A22 22 0 0 0 227 54 Z" opacity=".9"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="116" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="112" ry="24" opacity=".3"/>
+  <!-- the building -->
+  <path class="stone-dark ln" d="M216 198 L230 189 V90 L216 98 Z"/>
+  <path class="sand ln" d="M80 198 V134 L216 98 V198 Z"/>
+  <path class="ln-thin" d="M96 198 V130 M200 198 V102"/>
+  <path class="roof ln" d="M70 132 L222 92 L238 84 L86 124 Z"/>
+  <path class="roof-side ln" d="M70 132 L222 92 V100 L70 140 Z"/>
+  <!-- big glass windows -->
+  <path class="glass ln" d="M104 186 V130 L194 106 V186 Z"/>
+  <path class="window" d="M104 186 V160 H194 V186 Z"/>
+  <path class="ln-thin" d="M126 186 V124 M150 186 V118 M172 186 V112 M104 160 H194"/>
+  <path class="stone-dark ln" d="M140 198 V166 H160 V198 Z"/>
+  <path class="window" d="M143 196 V169 H157 V196 Z"/>
+  <path class="stone ln" d="M96 198 H204 L208 204 H92 Z"/>
+  <!-- the friendly turtle -->
+  <ellipse class="stone-side ln" cx="62" cy="208" rx="46" ry="10"/>
+  <g class="grass ln">
+    <path d="M26 200 C22 206 24 212 32 212 C38 212 40 206 38 200 Z M80 200 C78 206 80 212 88 212 C94 212 96 206 92 200 Z"/>
+    <path d="M90 186 C98 184 104 178 108 172 L116 176 C112 186 102 194 92 196 Z"/>
+    <path d="M20 192 L10 196 L20 200 Z"/>
+  </g>
+  <path class="copper ln" d="M16 200 C16 166 36 150 58 150 C82 150 100 168 100 200 Z"/>
+  <path class="copper-dark" d="M80 158 C94 168 100 184 100 200 L86 200 C86 182 84 168 80 158 Z" opacity=".8"/>
+  <path class="copper-light ln" d="M46 168 L58 162 L70 168 L70 182 L58 188 L46 182 Z"/>
+  <path class="ln-thin" d="M46 168 L32 170 M70 168 L82 168 M46 182 L30 188 M70 182 L86 186 M58 162 L58 152 M58 188 V200"/>
+  <path class="copper-dark ln" d="M14 200 H102 V204 H14 Z"/>
+  <circle class="grass ln" cx="116" cy="166" r="14"/>
+  <circle class="light ln" cx="120" cy="162" r="4"/>
+  <circle cx="121" cy="162" r="2" class="ln"/>
+  <path class="ln-thin" d="M114 172 Q120 177 126 171"/>
+  <circle class="roof" cx="110" cy="170" r="2.5" opacity=".5"/>
+</svg>
