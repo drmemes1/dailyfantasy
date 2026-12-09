@@ -19,8 +19,10 @@ export type Size = 'quick' | 'big';
 export type Outcome = 'right' | 'wrong' | 'unsure';
 export type Command = 'skip' | 'again' | 'pause' | 'resume' | 'stop';
 
-/** Something Juniper says: the recording's id (also the card text's id), or a few of them in a row ("three", "and", "five"). */
-export type Say = string | readonly string[];
+/** One recording: its id (the card text comes from content), or an item's own line with its words (riddles, tunes). */
+export type Line = string | { clip: string; text: string } | { sound: string };
+/** Something Juniper says: one line, or a few of them in a row ("three", "and", "five"). */
+export type Say = Line | readonly Line[];
 
 /** A rider who plays. Name is shown on the card only; Juniper says it from the names pack on this device (host.sayName). */
 export interface Player { id: string; name: string; level: Level }
@@ -41,18 +43,25 @@ export interface Expect { answer: string; accept?: readonly string[] }
 export interface Round {
   /** The level this round was made for (an easy rider gets an easy round). */
   level: Level;
+  /** Everyone plays this round together (warming the egg, a map clue): no name, no turn. */
+  together?: boolean;
   /** Played before the prompt and again on "again" (sounds, notes, a rattle). */
   before?: () => Promise<void>;
   prompt: Say;
-  /** answer: listen for words; noise: any sound counts; sustain: a meter fills with sustained sound (humming). */
-  mode: 'answer' | 'noise' | 'sustain';
+  /** answer: listen for words; noise: any sound counts; sustain: a meter fills with sustained sound (humming);
+   *  vote: two choices (choices.right and choices.other, read as A and B), the louder cheer picks one. Nobody is wrong. */
+  mode: 'answer' | 'noise' | 'sustain' | 'vote';
   expect?: Expect;
   /** Each miss or "not sure" moves one step down. After the last, the reveal. */
   hints: readonly Say[];
   /** "replay": a miss plays `before` and the prompt again (once) instead of a hint. */
   retry?: 'hint' | 'replay';
+  /** After each hint line (step 1, 2, 3): a few more notes of the tune, say. */
+  afterHint?: (step: number) => Promise<void>;
   /** Said with praise when the answer comes out without a right guess. */
   reveal: Say;
+  /** The reveal is said on its own, without "The answer was…" (a map clue nobody spotted, a story Juniper carries on). */
+  plain?: boolean;
   /** For the two-choice fallback: what Juniper says for the right choice and for the other one. */
   choices?: { right: Say; other: Say };
   listenMs?: number;
@@ -66,7 +75,12 @@ export interface Round {
   quiet?: 'hint' | 'reveal';
 }
 
-export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean }
+export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean; picked?: 'a' | 'b' }
+
+/** A place near the car for the magic compass: its kind (park, cafe…) and which side it is on, when that is known. */
+export interface Nearby { kind: string; side?: 'left' | 'right' | 'ahead' }
+/** A content item as the game gets it (Content.query, or the Studio's simulator). */
+export interface Item { id: string; type: string; text: string; answer?: string | null; accept?: readonly string[]; difficulty?: string | null; data: Record<string, any> }
 
 export interface Ctx {
   rarity: Rarity;
@@ -76,10 +90,18 @@ export interface Ctx {
   saved: MiniSaved;
   /** A sound made on the device (fades in, below Juniper's voice, obeys Silly sounds). */
   sound(name: string): Promise<void>;
+  /** Plays the first `count` notes of a tune from its note data (synthesized on the device, no recordings). */
+  notes(seq: string, count: number, bpm?: number): Promise<void>;
+  /** Published content of a type (riddles, eggs, tunes…). */
+  items(type: string): readonly Item[];
+  /** Places near the car for the magic compass. Empty when the map can't tell. Never kept. */
+  nearby(): readonly Nearby[];
+  /** Changes the car on the map for about a mile (potion bottle). */
+  effect(name: string): void;
 }
 
 /** A prize besides gems: a card, or a set piece (a creature for a set). */
-export type Prize = { kind: 'card' | 'piece'; set: string; id: string; name: string };
+export type Prize = { kind: 'card' | 'piece'; set: string; id: string; name: string; art?: string; line?: Line; of?: number };
 
 export interface GameDef<I = unknown> {
   id: string;
@@ -95,6 +117,8 @@ export interface GameDef<I = unknown> {
   finish(item: I, ctx: Ctx): Say;
   /** A card or set piece, if the game gives one. */
   prize?(item: I, ctx: Ctx): Prize | null;
+  /** Plays this content item (the Studio's simulator opens a chest with any item, even one in review). */
+  from?(it: Item, ctx: Ctx): I | null;
 }
 
 /** Kept on the device (GrooEngine.saved, key `minigames`). */
@@ -109,6 +133,8 @@ export interface Config {
   gems: Record<Rarity, { all: number; none: number }>;
   /** A duplicate set piece turns into this many gems. */
   duplicateGems: number;
+  /** Finishing a set (five creatures from one egg, three map scraps) adds this many gems, once. */
+  setBonus?: number;
 }
 
 export const DEFAULT_CONFIG: Config = {
@@ -119,6 +145,7 @@ export const DEFAULT_CONFIG: Config = {
   },
   gems: { common: { all: 4, none: 1 }, rare: { all: 7, none: 2 }, golden: { all: 12, none: 3 } },
   duplicateGems: 3,
+  setBonus: 10,
 };
 
 /** The engine's own lines (content/minigames.json, recorded by the build). Several of a kind are picked at random. */
@@ -144,6 +171,10 @@ export const LINES = {
   hold: 'mg_hold',              // a sharp turn: "Hold on a moment…"
   gems: 'mg_gems',
   duplicate: 'mg_duplicate',
+  setDone: 'mg_set_done',      // a set is complete: the bonus
+  voteA: 'mg_vote_a',          // "Cheer for…"
+  voteB: 'mg_vote_b',          // "…or cheer for…"
+  votePicked: 'mg_vote_picked',
 } as const;
 
 export interface Card { title: string; art: string; text: string; sub?: string; who?: string; meter?: number | null; listening?: boolean; golden?: boolean }
@@ -153,8 +184,9 @@ export interface Host {
   now(): number;
   /** The riders who play, in order. Never the driver (unless a grown-up said the driver plays along). */
   players(): Player[];
-  /** Says a line (its recording) and shows its text on the card; with `more`, adds it to the text already there. */
-  say(id: string, more?: boolean): Promise<void>;
+  /** Says a line (its recording) and shows its text on the card; with `more`, adds it to the text already there.
+   *  text: an item's own words (otherwise the line's words come from content). */
+  say(id: string, more?: boolean, text?: string): Promise<void>;
   /** Juniper says a rider's name from the names pack on this device, or their callsign. Never sent anywhere. */
   sayName(p: Player): Promise<void>;
   card(c: Card): void;
@@ -172,6 +204,12 @@ export interface Host {
   saved: { get(): MiniSaved; set(v: MiniSaved): void };
   /** A sound made on the device (src/minigames/sfx.ts): fades in, below Juniper's voice, obeys Silly sounds. */
   sound(name: string): Promise<void>;
+  /** Plays notes synthesized on the device (src/minigames/sfx.ts). */
+  notes?(seq: string, count: number, bpm?: number): Promise<void>;
+  /** Published content of a type. */
+  items?(type: string): readonly Item[];
+  nearby?(): readonly Nearby[];
+  effect?(name: string): void;
 }
 
 // ---------------------------------------------------------------- choosing a game
@@ -220,7 +258,22 @@ export function readResult(r: { kind: string; verdict?: string; command?: string
 
 // ---------------------------------------------------------------- playing one
 
-export interface Played { game: string; results: RoundResult[]; gems: number; prize: Prize | null; duplicate: boolean; ended: 'finished' | 'stopped' | 'wrapped' }
+export interface Played { game: string; results: RoundResult[]; gems: number; prize: Prize | null; duplicate: boolean; complete: boolean; ended: 'finished' | 'stopped' | 'wrapped' }
+
+/** The lines of a Say, in order. */
+export const lines = (s: Say): readonly Line[] => typeof s === 'string' || !Array.isArray(s) ? [s as Line] : s as readonly Line[];
+
+/** What a game definition gets from the host. */
+export function ctxOf(h: Host, rarity: Rarity, results: RoundResult[], saved: MiniSaved): Ctx {
+  return {
+    rarity, rand: () => h.rand(), results, saved,
+    sound: n => h.sound(n).catch(() => undefined),
+    notes: (seq, count, bpm) => (h.notes ? h.notes(seq, count, bpm) : Promise.resolve()).catch(() => undefined),
+    items: t => { try { return h.items?.(t) ?? []; } catch { return []; } },
+    nearby: () => { try { return h.nearby?.() ?? []; } catch { return []; } },
+    effect: n => { try { h.effect?.(n); } catch { /* the map isn't there */ } },
+  };
+}
 
 const pickOf = (rand: () => number, a: readonly string[]) => a[Math.floor(rand() * a.length) % a.length];
 /** Every game finishes within this (about two minutes with the opening and the prize): no new round starts after it. */
@@ -232,10 +285,18 @@ const PAUSE_MS = 30_000;     // "pause": wait this long, then ask once whether t
 export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rarity: Rarity; key: string; cfg?: Config }): Promise<Played> {
   const cfg = o.cfg ?? DEFAULT_CONFIG, saved = h.saved.get();
   const results: RoundResult[] = [];
-  const ctx: Ctx = { rarity: o.rarity, rand: () => h.rand(), results, saved, sound: n => h.sound(n).catch(() => undefined) };
+  const ctx = ctxOf(h, o.rarity, results, saved);
   const base: Omit<Card, 'text'> = { title: game.title, art: game.art, golden: o.rarity === 'golden' };
   let words = !!h.listen, failures = 0, held = 0, skips = 0, ended: Played['ended'] = 'finished', turn = 0;
-  const say = async (s: Say) => { const ids = typeof s === 'string' ? [s] : s; for (let i = 0; i < ids.length; i++) await h.say(ids[i], i > 0); };
+  const say = async (s: Say) => {
+    const all = lines(s);
+    for (let i = 0; i < all.length; i++) {
+      const l = all[i];
+      if (typeof l === 'string') await h.say(l, i > 0);
+      else if ('sound' in l) await ctx.sound(l.sound);
+      else await h.say(l.clip, i > 0, l.text);
+    }
+  };
   const card = (text: string, extra: Partial<Card> = {}) => h.card({ ...base, text, ...extra });
 
   /** Waits out sharp turns and stop-and-go. False when it went on too long or the trip is over: wrap up. */
@@ -306,16 +367,31 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     }
     card('Warm!', { meter: 1 });
   }
+  /** A cheer for each choice; the louder one wins. Quiet, a tie or no microphone: Juniper picks. Nobody is wrong. */
+  async function vote(r: Round): Promise<'a' | 'b'> {
+    const c = r.choices!;
+    const cheer = async (line: string, choice: Say) => {
+      await h.say(line); await say(choice);
+      let peak = 0;
+      const any = await h.loud(3000, l => { peak = Math.max(peak, l); card('Cheer!', { listening: true, meter: l }); });
+      return any ? peak : 0;
+    };
+    const a = await cheer(LINES.voteA, c.right), b = await cheer(LINES.voteB, c.other);
+    const picked = a > b * 1.1 ? 'a' : b > a * 1.1 ? 'b' : h.rand() < 0.5 ? 'a' : 'b';
+    await h.say(LINES.votePicked); await say(picked === 'a' ? c.right : c.other);
+    return picked;
+  }
 
   async function playRound(r: Round, p: Player | null): Promise<RoundResult | 'stop' | 'wrap'> {
     const res: RoundResult = { player: p, level: r.level, outcome: 'revealed', tries: 0, fallback: false };
-    card('', { who: p?.name });
-    if (p) { await h.sayName(p); await h.say(LINES.turn); } else await h.say(LINES.everyone);
+    card('', { who: r.together ? undefined : p?.name });
+    if (p && !r.together) { await h.sayName(p); await h.say(LINES.turn); } else await h.say(LINES.everyone);
     let step = 0, replayed = false, again = true;
     while (true) {
       if (!await clear()) return 'wrap';
-      if (again) { if (r.before) await r.before(); card('', { who: p?.name }); await say(r.prompt); again = false; }
+      if (again) { if (r.before) await r.before(); card('', { who: r.together ? undefined : p?.name }); await say(r.prompt); again = false; }
       if (r.mode === 'sustain') { await sustain(r); res.outcome = 'right'; res.tries = 1; if (r.yes) await say(r.yes); return res; }
+      if (r.mode === 'vote') { res.picked = await vote(r); res.outcome = 'right'; res.tries = 1; return res; }
       res.tries++;
       const heard = await hear(r, r.level);
       if (heard.command === 'stop') return 'stop';
@@ -329,14 +405,15 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
         if (heard.outcome === 'silent' && step === 0) await h.say(LINES.quiet);
         const c = await choose(r);
         if (c) { res.outcome = 'right'; await say(r.yes ?? pickOf(h.rand, LINES.right)); return res; }
-        await h.say(pickOf(h.rand, LINES.reveal)); await say(r.reveal); if (r.no) await say(r.no);
+        if (!r.plain) await h.say(pickOf(h.rand, LINES.reveal)); await say(r.reveal); if (r.no) await say(r.no);
         return res;
       }
       // not sure (or quiet) always gets a kind line and a hint; a wrong answer a gentle "not quite" and a hint
       if (r.retry === 'replay' && !replayed) { replayed = true; await h.say(pickOf(h.rand, heard.outcome === 'wrong' ? LINES.miss : LINES.unsure)); again = true; continue; }
-      if (step >= r.hints.length || (heard.outcome === 'silent' && r.quiet === 'reveal')) { await h.say(pickOf(h.rand, LINES.reveal)); await say(r.reveal); if (r.no) await say(r.no); return res; }
+      if (step >= r.hints.length || (heard.outcome === 'silent' && r.quiet === 'reveal')) { if (!r.plain) await h.say(pickOf(h.rand, LINES.reveal)); await say(r.reveal); if (r.no) await say(r.no); return res; }
       await h.say(pickOf(h.rand, heard.outcome === 'wrong' ? LINES.miss : heard.outcome === 'silent' ? [LINES.quiet] : LINES.unsure));
       await say(r.hints[step++]);
+      if (r.afterHint) await r.afterHint(step);
     }
   }
 
@@ -361,16 +438,23 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   // the prize: gems by right answers (a miss still gets the small one), and a card or set piece when the game gives one
   let prize = ended === 'finished' ? game.prize?.(item, ctx) ?? null : null, duplicate = false;
   let n = gemsFor(results, cfg.gems[o.rarity] ?? cfg.gems.common);
+  let complete = false;
   if (prize) {
     const sets = { ...(saved.sets ?? {}) }, have = sets[prize.set] ?? [];
     if (have.includes(prize.id)) { duplicate = true; n += cfg.duplicateGems; }
-    else sets[prize.set] = [...have, prize.id];
+    else {
+      sets[prize.set] = [...have, prize.id];
+      if (prize.of && sets[prize.set].length === prize.of) { complete = true; n += cfg.setBonus ?? 10; }
+    }
     saved.sets = sets;
   }
   const got = h.gems(o.key, n, game.id);
-  card(prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!', { sub: got ? `+${n} gems` : '' });
+  card(prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!',
+    { sub: [prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} gems` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
+  if (prize?.line && !duplicate) await say(prize.line);
   if (prize && duplicate) await h.say(LINES.duplicate);
+  if (complete) await h.say(LINES.setDone);
   if (got) await h.say(LINES.gems);
   h.saved.set({ ...saved, last: game.id, played: (saved.played ?? 0) + 1 });
-  return { game: game.id, results, gems: got ? n : 0, prize, duplicate, ended };
+  return { game: game.id, results, gems: got ? n : 0, prize, duplicate, complete, ended };
 }

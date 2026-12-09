@@ -198,6 +198,36 @@ class Keys(unittest.TestCase):
             pb.http_fetch({})
 
 
+class Chests(unittest.TestCase):
+    """Chest mini-games (docs/MINIGAMES.md): content published from the Studio reaches the build, with its recordings."""
+    def setUp(self):
+        self.items, self.narration, _ = bc.compile_all()
+
+    def test_a_published_riddle_joins_the_game_with_its_lines(self):
+        row = {'id': 'rd-studio-one', 'type': 'riddle', 'level': 'easy', 'origin': 'ai', 'reviewed': ['ai 2026-12-09', 'human 2026-12-09'],
+               'data': {'card': 'What has a face but no eyes?', 'say': 'What has a face but no eyes?', 'answer': 'a clock', 'hints': ['It ticks.', 'It hangs on a wall.', 'It tells the time.']}}
+        m = dict(MANIFEST, items=[q('t-db-cow')], catalog={'library': [row]})
+        items, narration, info = pb.merge(self.items, self.narration, m, bc, log=silent)
+        got = next(i for i in items if i['id'] == 'rd-studio-one')
+        self.assertEqual((got['type'], got['status'], got['difficulty'], got['answer']), ('riddle', 'published', 'easy', 'a clock'))
+        self.assertEqual([narration[k] for k in ('rd-studio-one_h1', 'rd-studio-one_h3', 'rd-studio-one_a')], ['It ticks.', 'It tells the time.', 'a clock'])
+        self.assertEqual(info['library'], 1)
+
+    def test_an_ai_item_without_the_ai_review_or_a_broken_one_is_left_out(self):
+        rows = [{'id': 'rd-unreviewed', 'type': 'riddle', 'origin': 'ai', 'reviewed': [], 'data': {'card': 'A riddle?', 'say': 'A riddle?', 'answer': 'yes', 'hints': ['a', 'b', 'c']}},
+                {'id': 'tn-broken', 'type': 'tune', 'data': {'card': 'Broken', 'say': 'Broken', 'notes': 'C4 X9'}}]
+        m = dict(MANIFEST, items=[q('t-db-cow')], catalog={'library': rows})
+        items, _, info = pb.merge(self.items, self.narration, m, bc, log=silent)
+        self.assertFalse({'rd-unreviewed', 'tn-broken'} & {i['id'] for i in items})
+        self.assertEqual(info['library_skipped'], 2)
+
+    def test_reads_the_studio_settings(self):
+        self.assertEqual(pb.public_config(fetch=lambda *a: {'minigames.config': {'setBonus': 5}}), {'minigames.config': {'setBonus': 5}})
+        self.assertEqual(pb.public_config(fetch=lambda *a: (_ for _ in ()).throw(pb.Unavailable('down'))), {})
+        cfg, bad = bc.minigame_config({'loot': {'common': {'dice': 11}}, 'gems': {}})
+        self.assertTrue(bad)
+
+
 class Load(unittest.TestCase):
     def test_reads_the_manifest_and_flags(self):
         calls = []

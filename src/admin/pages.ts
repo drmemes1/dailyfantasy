@@ -4,6 +4,7 @@ import { can } from './api';
 import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
 import { simulatorPage } from './simulator';
+import { minigamesPage } from './minigames';
 import { landmarksPage } from './landmarks';
 import { library } from './library';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
@@ -366,6 +367,7 @@ export const PAGES: Page[] = [
   { id: 'landmarks', label: 'Landmarks', icon: '⌂', allowed: p => can(p, 'content.read'), render: c => landmarksPage(c, () => void render()) },
   { id: 'garage', label: 'Garage', icon: '▣', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'vehicles', 'The rides children pick. Pictures live in assets/cars/ until the asset library arrives.') },
   { id: 'expeditions', label: 'Expeditions', icon: '⚑', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'expeditions', 'Themed journeys. They stay drafts until the expedition feature is switched on.') },
+  { id: 'minigames', label: 'Mini-games', icon: '✦', allowed: p => can(p, 'config.read') || can(p, 'content.read'), render: minigamesPage },
   { id: 'economy', label: 'Economy', icon: '◇', allowed: p => can(p, 'economy.read') || can(p, 'content.read'), render: economy },
   { id: 'simulator', label: 'Simulator', icon: '▶', allowed: p => can(p, 'content.read'), render: simulatorPage },
   { id: 'families', label: 'Families', icon: '♥', allowed: p => can(p, 'families.read') || can(p, 'privacy.manage'), render: families },

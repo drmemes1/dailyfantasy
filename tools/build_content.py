@@ -252,9 +252,123 @@ def read_minigames(path, where):
         yield f'{where} line {lid}', item(id=lid, type='line', text=b.get('card') or b.get('say', ''), voice={'say': lid}, topic='fun'), {lid: b.get('say', '')}
 
 
-def minigame_config():
-    """The "config" in content/minigames.json (which games are on, loot tables, gems), checked. Returns (config, problems)."""
-    c = json.load(open(P('content', 'minigames.json'), encoding='utf-8')).get('config') or {}
+CHEST_TYPES = tuple(SCHEMA['chestTypes'])
+PLACE_TYPES = {t['id'] for t in json.load(open(P('places.json'), encoding='utf-8'))['types']}
+PACK_SOUNDS = tuple(SCHEMA['packSounds'])
+POTION_EFFECTS = tuple(SCHEMA['potionEffects'])
+NOTE = re.compile(SCHEMA['note'])
+CHEST_FIELDS = ('card', 'say', 'answer', 'accept', 'hints', 'sounds', 'creatures', 'hatch', 'notes', 'bpm', 'clues', 'hint', 'kind', 'ending', 'a', 'b')
+
+
+def chest_clips(iid, typ, d):
+    """An item's recordings (the same names as chestClips in src/content/chests.ts): {clip: words}."""
+    L = lambda v: [str(x).strip() for x in (v if isinstance(v, list) else []) if str(x or '').strip()]
+    out = {iid: str(d['say'])} if d.get('say') else {}
+    if typ == 'riddle':
+        out.update({f'{iid}_h{i + 1}': h for i, h in enumerate(L(d.get('hints')))})
+        if d.get('answer'):
+            out[f'{iid}_a'] = str(d['answer'])
+    if typ == 'soundpack':
+        for i, x in enumerate(L(d.get('sounds'))):
+            name = x.split('=', 1)[1].strip() if '=' in x else ''
+            if name:
+                out[f'{iid}_{i + 1}'] = name
+    if typ == 'egg':
+        out.update({f'{iid}_c{i + 1}': h for i, h in enumerate(L(d.get('hatch')))})
+    if typ == 'scrap':
+        out.update({f'{iid}_{i + 1}': c for i, c in enumerate(L(d.get('clues')))})
+    if typ == 'spy' and d.get('hint'):
+        out[f'{iid}_h'] = str(d['hint'])
+    if typ == 'story' and d.get('ending'):
+        out[f'{iid}_end'] = str(d['ending'])
+    return out
+
+
+def chest_item(row, where):
+    """One chest-game content item from a Library-shaped row ({id, type, level, data, origin, reviewed, status}):
+    (where, item, recordings). Used for content/chests.json and for items published from the Studio Library."""
+    iid, typ, d = row.get('id') or '', row.get('type'), {k: v for k, v in (row.get('data') or {}).items() if k in CHEST_FIELDS}
+    level = row.get('level') if row.get('level') in DIFF_AGES else None
+    reviewed = row.get('reviewed') or []
+    status = {'archived': 'retired', 'approved': 'review'}.get(row.get('status'), row.get('status') or 'draft')
+    voices = chest_clips(iid, typ, d)
+    it = item(id=iid or None, type=typ, text=str(d.get('card') or ''), answer=(str(d['answer']) if d.get('answer') else None),
+              accept=[str(a) for a in d.get('accept') or []], difficulty=level, ages=[DIFF_AGES[level]] if level else ['all'],
+              voice={'say': iid} if iid in voices else {}, data=d, origin=row.get('origin') or 'team', status=status,
+              reviewed=[reviewed] if isinstance(reviewed, str) else list(reviewed),
+              created=row.get('created') or BASELINE, updated=row.get('updated') or BASELINE)
+    return f'{where} {typ} {iid or "?"}', it, voices
+
+
+def read_chests(path, where):
+    """The chest games' content (docs/MINIGAMES.md): riddles, sound packs, eggs, tunes, map scraps, spy things,
+    story stones and potions, each shaped like a Studio Library row."""
+    f = json.load(open(path, encoding='utf-8'))
+    for row in f.get('items', []):
+        yield chest_item(row, where)
+
+
+def chest_problems(it):
+    """What is wrong with a chest-game item, in words (the Studio shows the same)."""
+    t, d, out = it['type'], it['data'], []
+    L = lambda k: [str(x).strip() for x in (d.get(k) if isinstance(d.get(k), list) else []) if str(x or '').strip()]
+    if not str(d.get('say') or '').strip():
+        out.append('needs what Juniper says (say)')
+    if len(it['text']) > 80:
+        out.append('card text is longer than 80 letters')
+    if t == 'riddle':
+        if not it['answer']:
+            out.append('needs an answer')
+        if len(L('hints')) != 3:
+            out.append('needs three hints, each easier than the last')
+    if t == 'soundpack':
+        snd = L('sounds')
+        if len(snd) < 3 or len(snd) > 8:
+            out.append('needs 3 to 8 sounds, each written sound=name (moo=cow)')
+        for x in snd:
+            s, _, n = x.partition('=')
+            if s.strip() not in PACK_SOUNDS or not n.strip():
+                out.append(f'sound "{x}" must be one of {", ".join(PACK_SOUNDS)} with a name after =')
+    if t == 'egg':
+        cr, ha = L('creatures'), L('hatch')
+        if len(cr) != 5 or len(ha) != 5:
+            out.append('needs five creatures (an emoji and a name: "🐉 Ember") and five hatch lines')
+        for c in cr:
+            if len(c.split(None, 1)) != 2:
+                out.append(f'creature "{c}" needs an emoji, a space and a name')
+    if t == 'tune':
+        notes = str(d.get('notes') or '').split()
+        if len(notes) < 6 or len(notes) > 40 or not all(NOTE.match(n) for n in notes):
+            out.append('notes must be 6 to 40 notes like C4 D4 E4:2 (R for a rest)')
+        if d.get('bpm') is not None and not (isinstance(d['bpm'], int) and 60 <= d['bpm'] <= 180):
+            out.append('bpm must be a whole number from 60 to 180')
+    if t == 'scrap' and len(L('clues')) != 3:
+        out.append('needs three clues')
+    if re.search(r'\bdriver\b|steering|unbuckl|seat ?belt|window down|get out', ' '.join(L('clues') + [str(d.get('say') or ''), str(d.get('hint') or '')]), re.I):
+        out.append('spotting is for passengers: never the driver, seat belts, windows or getting out')
+    if t == 'spy':
+        if not str(d.get('hint') or '').strip():
+            out.append('needs a hint')
+        if not re.match(r'[a-z]', it['text'], re.I):
+            out.append('the thing to spy must start with a letter')
+        if d.get('kind') and d['kind'] not in PLACE_TYPES:
+            out.append(f'kind "{d["kind"]}" is not a kind of place on the map (places.json)')
+    if t == 'story' and not str(d.get('ending') or '').strip():
+        out.append('needs an ending')
+    if t == 'potion' and (d.get('a') not in POTION_EFFECTS or d.get('b') not in POTION_EFFECTS or d.get('a') == d.get('b')):
+        out.append(f'a and b must be two different effects: {", ".join(POTION_EFFECTS)}')
+    for k in CHEST_FIELDS:
+        for v in (d.get(k) if isinstance(d.get(k), list) else [d.get(k)]):
+            if isinstance(v, str) and CONTACT.search(v):
+                out.append(f'{k} contains a link, email, phone number or handle')
+    return out
+
+
+def minigame_config(c=None):
+    """The mini-games' settings (which games are on, loot tables, gems): the "config" in content/minigames.json, or the
+    Studio's published minigames.config when given. Checked. Returns (config, problems)."""
+    if c is None:
+        c = json.load(open(P('content', 'minigames.json'), encoding='utf-8')).get('config') or {}
     bad = []
     for r, table in (c.get('loot') or {}).items():
         if r not in ('common', 'rare', 'golden') or not isinstance(table, dict) or any(not isinstance(w, (int, float)) or not 0 <= w <= 10 for w in table.values()):
@@ -262,6 +376,8 @@ def minigame_config():
     for r, g in (c.get('gems') or {}).items():
         if r not in ('common', 'rare', 'golden') or not all(isinstance(g.get(k), int) and 0 <= g.get(k) <= 30 for k in ('all', 'none')) or g['none'] < 1 or g['none'] > g['all']:
             bad.append('config.gems needs whole numbers all and none for each rarity, with none at least 1 (a miss still gets a prize) and at most all')
+    if not (isinstance(c.get('setBonus', 10), int) and 0 <= c.get('setBonus', 10) <= 50):
+        bad.append('config.setBonus must be a whole number of gems from 0 to 50')
     return c, ['content/minigames.json: ' + b for b in bad]
 
 
@@ -296,6 +412,7 @@ SOURCES = [
     ('content/collectibles.json', read_collectibles),
     ('content/surprises.json', read_surprises),
     ('content/minigames.json', read_minigames),
+    ('content/chests.json', read_chests),
     ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
@@ -397,6 +514,9 @@ def check(it, where, problems):
         for k in ('question', 'hint', 'sound'):
             if d.get(k) and CONTACT.search(d[k]):
                 say(f'{k} contains contact details')
+    if it['type'] in CHEST_TYPES:
+        for p in chest_problems(it):
+            say(p)
     if it['type'] == 'beat':
         d = it['data']
         if d.get('kind') not in BEAT_KINDS:
@@ -507,7 +627,7 @@ def treasure_config():
     return c, ['content/surprises.json: ' + b for b in bad]
 
 
-def bundle(items):
+def bundle(items, minigames=None):
     body = json.dumps(items, sort_keys=True, ensure_ascii=False)
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     far = sorted(int(i['id'][4:]) for i in items if i['type'] == 'line' and re.fullmatch(r'far_\d+', i['id']) and i['id'] != 'far_0')
@@ -517,7 +637,7 @@ def bundle(items):
         'version': now[:10] + '-' + slug(body),   # changes whenever the content changes
         'built': now,
         'counts': {t: sum(1 for i in items if i['type'] == t) for t in sorted({i['type'] for i in items})},
-        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0], 'minigames': minigame_config()[0]},
+        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0], 'minigames': minigames or minigame_config()[0]},
         'items': items,
     }
 
@@ -543,6 +663,9 @@ def library_seed(items, narration):
             'archived' if b.get('status') == 'retired' else 'draft' if b.get('status') in ('draft', 'review') else 'published')
     for it in sorted((i for i in items if i['type'] == 'line'), key=lambda i: i['id']):
         row(it['id'], 'line', None, {'say': it['text']})
+    # the chest games' content, as it is written in content/chests.json (items in review included: the Studio reviews them)
+    for r in sorted(json.load(open(P('content', 'chests.json'), encoding='utf-8')).get('items', []), key=lambda r: (r['type'], r['id'])):
+        row(r['id'], r['type'], r.get('level'), r.get('data') or {}, r.get('origin') or 'team', r.get('reviewed') or [], r.get('status') or 'draft')
     return out
 
 
@@ -614,9 +737,18 @@ def main():
         sys.exit(1)
     flags = json.load(open(P('flags.json'), encoding='utf-8'))
     publication = {'source': 'files'}
+    minigames = None
     if published.enabled() and '--check' not in sys.argv:
         items, narration, publication, flags = use_published(items, narration, flags)
-    b = bundle(items)
+        # the Studio's Mini-games page (minigames.config), when it is set and passes the same check as the file
+        c = published.public_config().get('minigames.config')
+        if isinstance(c, dict):
+            cfg, bad = minigame_config(c)
+            if bad:
+                print("  ! the Studio's minigames.config has a problem, so the file's settings are used:", bad[0])
+            else:
+                minigames, publication['minigames'] = cfg, 'studio'
+    b = bundle(items, minigames)
     b['publication'] = publication
     print('Content check passed:', ', '.join(f'{n} {t}' for t, n in b['counts'].items()), '· version', b['version'])
     if '--check' in sys.argv:

@@ -6,6 +6,7 @@
 //   studio, which read its word lists. A unit test fails if that file is out of date.
 // To add a topic, theme or kind of place: add it here, run `node tools/content_schema.mts write`, then use it in content.
 import * as z from 'zod/mini';
+import { CHEST_TYPES, CHEST_TYPE_IDS, PACK_SOUNDS, POTION_EFFECTS, NOTE } from './chests.js';
 
 export const TYPES = {
   trivia: 'A question Juniper asks, with a short answer and a fun fact.',
@@ -15,7 +16,6 @@ export const TYPES = {
   treasure: "A treasure name, said as 'You found the ...!'.",
   callsign: "A callsign a rider can pick at roll call. Juniper says it instead of the child's name.",
   place_fact: 'The fact and spotted line for a kind of place shown as a map icon.',
-  riddle: 'A riddle with an answer (planned).',
   sound: 'A mystery sound with an answer (planned).',
   mystery: 'A mysterious object or ongoing mystery clue (planned).',
   discovery: 'An unexpected discovery that needs no answer (planned).',
@@ -53,6 +53,7 @@ export const ORIGINS = ['team', 'ai', 'community'] as const;
 export const GAME_KINDS = ['ask_each', 'share_moment', 'story_chain', 'would_you_rather', 'memory_chain'] as const;
 export const CATEGORIES = ['wildlife', 'fossil', 'landmark'] as const;
 export { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.js';
+export { CHEST_TYPES, CHEST_TYPE_IDS, PACK_SOUNDS, POTION_EFFECTS, NOTE, chestClips } from './chests.js';
 import { BEAT_KINDS, SOUNDS, RUDE_SOUNDS, EFFECTS, DARE_BANNED } from './beats.js';
 export const UNLOCKS = ['night', 'allCommon', 'found'] as const;
 export const LIMITS = { text: 300, question: 160, answer: 40 } as const;
@@ -65,7 +66,7 @@ const keys = <T extends Record<string, string>>(o: T) => Object.keys(o) as [keyo
 
 const Base = z.object({
   id: z.string().check(z.regex(/^[a-z0-9][a-z0-9_-]{1,48}$/)),
-  type: z.enum(keys(TYPES)),
+  type: z.enum([...keys(TYPES), ...CHEST_TYPE_IDS]),
   ages: z.array(z.enum(AGES)).check(z.minLength(1)),
   difficulty: z.optional(z.nullable(z.enum(DIFFICULTIES))),
   topic: z.nullable(z.enum(TOPICS)),
@@ -171,9 +172,10 @@ export function checkBundle(b: unknown): { ok: boolean; items: Item[]; dropped: 
 export function schemaJson() {
   return {
     about: 'Generated from src/content/schema.ts by `node tools/content_schema.mts write`: edit that file, not this one. The words the content model allows. tools/build_content.py checks every item against these and fails the build on anything else; the build then checks the bundle with the Zod schema too.',
-    types: TYPES, ages: AGES, difficulties: DIFFICULTIES, difficultyAges: DIFFICULTY_AGES, topics: TOPICS, themes: THEMES, placeKinds: PLACE_KINDS, landmarkKinds: LANDMARK_KINDS,
+    types: { ...TYPES, ...CHEST_TYPES }, ages: AGES, difficulties: DIFFICULTIES, difficultyAges: DIFFICULTY_AGES, topics: TOPICS, themes: THEMES, placeKinds: PLACE_KINDS, landmarkKinds: LANDMARK_KINDS,
     rarities: RARITIES, statuses: STATUSES, origins: ORIGINS, gameKinds: GAME_KINDS, categories: CATEGORIES, unlocks: UNLOCKS,
     beatKinds: BEAT_KINDS, sounds: SOUNDS, rudeSounds: RUDE_SOUNDS, effects: EFFECTS, dareBanned: DARE_BANNED,
+    chestTypes: Object.keys(CHEST_TYPES), packSounds: PACK_SOUNDS, potionEffects: POTION_EFFECTS, note: NOTE,
     limits: LIMITS, contactPattern: CONTACT,
   };
 }

@@ -235,7 +235,7 @@ describe("goblin's dice", () => {
     expect(r.results).toHaveLength(5);
     expect(t.sounds.filter(x => x === 'rattle')).toHaveLength(5);
     expect(t.said).toContain('mg_goblin_end_you');
-    const round = dice.round({ rounds: 5 }, kids[0], { rarity: 'common', rand: seq([0.5, 0.5]), results: [], saved: {}, sound: async () => {} })!;
+    const round = dice.round({ rounds: 5 }, kids[0], { rarity: 'common', rand: seq([0.5, 0.5]), results: [], saved: {}, sound: async () => {}, notes: async () => {}, items: () => [], nearby: () => [], effect: () => {} })!;
     expect(round.expect).toEqual({ answer: 'eight', accept: ['8'] });
     expect(round.prompt).toEqual(['mg_dice_roll', 'mg_n_4', 'mg_and', 'mg_n_4', 'mg_dice_add']);
     expect(round.listenMs).toBe(6000);

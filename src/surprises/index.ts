@@ -17,7 +17,7 @@ import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
 import { play, type Sound } from './sounds';
 import { CSS as MAP_CSS, ICON, cfg, scatter, reached, spotted, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
-import { openChest, configFrom, levelOfBand, readResult, sound as mgSound, type Card as GameCard, type Host as GameHost, type MiniSaved, type Rarity } from '../minigames';
+import { openChest, configFrom, levelOfBand, readResult, sound as mgSound, notes as mgNotes, type Card as GameCard, type Host as GameHost, type Item as GameItem, type MiniSaved, type Nearby, type Rarity } from '../minigames';
 
 export { simulate, GAPS, WEIGHTS, CATEGORIES } from '../engine/beats/scheduler';
 export { play as playSound, SOUND_NAMES, CAP, FADE_IN } from './sounds';
@@ -73,9 +73,19 @@ export interface GameEnv {
   chestNow(): string | null;
   /** Grown-ups' "how hard" setting (easier, mixed, harder): explorers step up to medium rounds with harder. */
   level(): string | null;
+  /** Published content of a type (riddles, eggs, tunes…). */
+  items(type: string): readonly GameItem[];
 }
+/** The Studio's simulator opens a chest by setting this on the game's window (same origin only): a game, and the
+ *  content item to play, which may be one still in review. words: false plays the two-choice fallback. */
+export interface StudioChest { rarity: Rarity; game?: string; item?: GameItem; words?: boolean; answers?: Scripted;
+  /** The Library's other items of the same type (in review too), for later rounds and the second of two choices. */
+  pool?: GameItem[] }
+/** How the Studio's pretend riders answer (its frame has no microphone): right, wrong, quiet, or words that can't be
+ *  understood (the two-choice fallback, with a noise after the first choice). */
+type Scripted = 'right' | 'wrong' | 'quiet' | 'fallback';
 declare const Flags: { on(f: string): boolean } | undefined;
-declare const Content: { text(id: string): string | null; config(k: string): unknown } | undefined;
+declare const Content: { text(id: string): string | null; config(k: string): unknown; query(type: string): GameItem[] } | undefined;
 /** The mini-games' saved value, checked here (the engine's schema only checks it is an object). */
 function cleanSaved(v: any): MiniSaved {
   const o: MiniSaved = {}, str = (x: unknown) => typeof x === 'string' && x.length <= 40;
@@ -98,6 +108,7 @@ function gameEnv(): GameEnv | null {
     saved: { get: () => cleanSaved(saved.get('minigames')), set: v => saved.set('minigames', v) },
     chestNow: () => new URLSearchParams(location.search).get('chest'),
     level: () => saved.get('level') ?? null,
+    items: t => Content.query(t),
   };
 }
 
@@ -156,6 +167,8 @@ const CSS = `
 @keyframes sx-bob{0%,100%{margin-top:0}50%{margin-top:-6px}}
 @keyframes sx-wave{0%,100%{rotate:0deg}30%{rotate:-12deg}60%{rotate:12deg}}
 @keyframes sx-hop{0%,70%,100%{margin-top:0}80%{margin-top:-14px}}
+#car.sx-tiny{scale:.55;transition:scale .8s}#car.sx-ghost{opacity:.35;transition:opacity .8s}#car.sx-bouncy{animation:sx-bounce .6s ease-in-out infinite}
+@keyframes sx-bounce{50%{translate:0 -9px}}
 #car.sx-glow{filter:drop-shadow(0 0 10px #F2B544) drop-shadow(0 0 22px #FFE08A)!important;transition:filter 1.2s}
 @media (prefers-reduced-motion:reduce){#beat{transition:opacity .2s}.puff{animation-duration:.8s}#beatfx{display:none}.sx-on{animation:none!important}}
 @media (max-width:700px){#beat{bottom:16px;padding:16px 18px 18px;gap:14px}#beat .art{width:64px;height:64px;font-size:38px}}
@@ -402,15 +415,50 @@ function make(h: Host) {
     try {
       const reach = setting === 'nearby' ? c.nearbyMiles : c.radiusMiles;
       const places = await h.placesNear(at.lat, at.lon, reach * 1609.34);
+      seen = places;
       for (const t of scatter({ at, places, have: treasures, setting, config: c, rand: h.rand })) { treasures.push(t); markerFor(t); }
       scannedAt = at;
     } catch { /* the map pieces are not there yet: try again next time */ }
     scanning = false;
   }
   setInterval(() => { void mapTick(); }, 2000);
+  // The magic compass: public places near the car and which side they are on, from the last two positions. Used at
+  // once and never kept (the list is replaced as the car moves on).
+  let seen: Place[] = [], track: Array<{ lat: number; lon: number }> = [];
+  setInterval(() => { const at = h.position?.(); if (at && (!track.length || between(track[track.length - 1], at) > 0.01)) track = [...track.slice(-1), at]; }, 3000);
+  function nearby(): Nearby[] {
+    const at = h.position?.();
+    if (!at) return [];
+    const bearing = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => {
+      const y = Math.sin((b.lon - a.lon) * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180);
+      const x = Math.cos(a.lat * Math.PI / 180) * Math.sin(b.lat * Math.PI / 180) - Math.sin(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.cos((b.lon - a.lon) * Math.PI / 180);
+      return Math.atan2(y, x) * 180 / Math.PI;
+    };
+    const heading = track.length === 2 ? bearing(track[0], track[1]) : null;
+    const out: Nearby[] = [];
+    for (const p of seen) {
+      if (between(at, p) > 0.25) continue;   // within about 400 metres: something you could see
+      if (heading == null) { out.push({ kind: p.type }); continue; }
+      const rel = ((bearing(at, p) - heading + 540) % 360) - 180;
+      if (Math.abs(rel) > 150) continue;     // behind the car: gone
+      out.push({ kind: p.type, side: Math.abs(rel) < 30 ? 'ahead' : rel < 0 ? 'left' : 'right' });
+    }
+    return out;
+  }
+  /** The potion bottle: the car on the map is tiny, bouncy or see-through for about a mile (or ten minutes at most). */
+  let fx: { name: string; from: number; at: number } | null = null;
+  function effect(name: string) {
+    if (!h.car || !['tiny', 'bouncy', 'ghost'].includes(name)) return;
+    if (fx) h.car.classList.remove('sx-' + fx.name);
+    fx = { name, from: h.miles(), at: Date.now() };
+    h.car.classList.add('sx-' + name);
+  }
+  setInterval(() => { if (fx && (h.miles() - fx.from >= 1 || Date.now() - fx.at > 600_000)) { h.car?.classList.remove('sx-' + fx.name); fx = null; } }, 2000);
 
   /** What finishes now: a map treasure reached, a rare one in view, a streak to cheer, a rider getting off, a box or chase reached. */
   function followUp(now: number): string | null {
+    const studio = (globalThis as { GrooStudioChest?: StudioChest | null }).GrooStudioChest;
+    if (studio && RARITIES.includes(studio.rarity)) { (globalThis as { GrooStudioChest?: StudioChest | null }).GrooStudioChest = null; chestDue = { at: now, ...studio }; }
     if (chestDue && now >= chestDue.at) return 'chest';
     if (mapFind) return 'find';
     if (mapShiny) return 'shiny';
@@ -426,10 +474,10 @@ function make(h: Host) {
   const G = h.games ?? gameEnv();
   const players = () => h.riders().filter(r => !r.away && (!r.driver || r.joins)).map(r => ({ id: r.id, name: r.name, level: levelOfBand(r.band, G?.level()) }));
   const asked = String(G?.chestNow() || '').split(':'), RARITIES: Rarity[] = ['common', 'rare', 'golden'];
-  let chestDue: { at: number; rarity: Rarity; game?: string } | null = RARITIES.includes(asked[0] as Rarity)
+  let chestDue: { at: number; rarity: Rarity; game?: string; item?: GameItem; words?: boolean; answers?: Scripted; pool?: GameItem[] } | null = RARITIES.includes(asked[0] as Rarity)
     ? { at: h.now() + 8000, rarity: asked[0] as Rarity, game: asked[1] || undefined } : null;
   /** A chest opened: play a mini-game in the card. False when games are off or none can be played (the usual prize then). */
-  async function chest(rarity: Rarity, enc: string, e: Played, game?: string): Promise<boolean> {
+  async function chest(rarity: Rarity, enc: string, e: Played, game?: string, item?: GameItem, words = true, answers?: Scripted, pool?: GameItem[]): Promise<boolean> {
     if (!G || !G.on()) return false;
     let text = '';
     const draw = (c: GameCard) => {
@@ -440,15 +488,15 @@ function make(h: Host) {
     };
     const gh: GameHost = {
       rand: h.rand, now: () => Date.now(), players,   // real time: the two-minute cap and the humming meter are about people, not the simulated clock
-      async say(id, more) {
-        const t = G.line(id) ?? '';
+      async say(id, more, own) {
+        const t = own ?? G.line(id) ?? '';
         text = more && t ? (text + ' ' + t).trim() : t || text; q('.txt').textContent = text;
         await h.clip(id);
       },
       sayName: async p => { const r = h.riders().find(x => x.id === p.id); if (r) await h.sayName(r); },
       card: draw,
       // words through the voice engine; "who is listening" stays unknown, so the privacy gate keeps audio on the device
-      listen: h.v ? async o => {
+      listen: h.v && words ? async o => {
         const voice = h.v!(), age = o.level === 'easy' ? '4-6' : o.level === 'medium' ? '7-10' : 'grown-up';
         if (!voice) return { outcome: 'unsure', reliable: false };
         card.classList.add('listening');
@@ -462,8 +510,26 @@ function make(h: Host) {
       gems: (key, n, ref) => h.gems(key, n, 'discovery', 'chest:' + ref),
       saved: G.saved,
       sound: name => mgSound(h.audio(), name, h.silly()),
+      notes: (seq, n, bpm) => mgNotes(h.audio(), seq, n, bpm),
+      items: t => [...G.items(t), ...(pool ?? []).filter(x => x.type === t && !G.items(t).some(i => i.id === x.id))],
+      nearby, effect,
     };
-    const r = await openChest(gh, { rarity, key: 'chest:' + enc, cfg: configFrom(G.config() as any), game });
+    if (answers) {   // the Studio's simulator: pretend riders, in real time, with the level meter moving
+      let n = 0;
+      const ticks = async (ms: number, l?: (x: number) => void, x = 0.6) => { for (let t = 0; t < ms; t += 250) { l?.(x); await wait(250); } };
+      const bars = async <T,>(f: () => Promise<T>) => { card.classList.add('listening'); try { return await f(); } finally { card.classList.remove('listening'); level(0); } };
+      gh.listen = answers === 'fallback' ? null : o => bars(async () => {
+        await ticks(Math.min(o.ms, 1500), level, answers === 'quiet' ? 0 : 0.012);
+        return { outcome: answers === 'right' ? 'right' : answers === 'wrong' ? 'wrong' : 'silent', reliable: true } as const;
+      });
+      gh.loud = (ms, l) => bars(async () => {
+        const loud = answers === 'quiet' ? false : answers === 'fallback' ? n++ % 2 === 0 : answers !== 'wrong' || n++ % 2 === 0;
+        await ticks(loud ? Math.min(ms, 8000) : Math.min(ms, 1500), x => { level(x * 0.02); l?.(x); }, loud ? 0.6 : 0);
+        return loud;
+      });
+    }
+    // a Studio item is played with its own game
+    const r = await openChest(gh, { rarity, key: 'chest:' + enc, cfg: configFrom(G.config() as any), game, content: game ? item : undefined });
     if (!r) return false;
     e.kind = 'chest'; e.id = r.game; e.gems = r.gems;
     await wait(1200);
@@ -474,7 +540,7 @@ function make(h: Host) {
       const c = chestDue!; chestDue = null;
       show('map', 'A chest!', { art: ICON[c.rarity], golden: c.rarity === 'golden' }); e.kind = 'chest';
       await sound('pop');
-      if (!await chest(c.rarity, enc, e, c.game)) { show('map', 'Chest games are off', { sub: 'Turn on the chestGames flag.' }); await wait(1500); }
+      if (!await chest(c.rarity, enc, e, c.game, c.item, c.words !== false && c.answers !== 'fallback', c.answers, c.pool)) { show('map', 'Chest games are off', { sub: 'Turn on the chestGames flag.' }); await wait(1500); }
       return;
     }
     if (what === 'find') {

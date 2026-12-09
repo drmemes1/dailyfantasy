@@ -243,9 +243,10 @@ export async function library(ctx: Ctx): Promise<HTMLElement> {
     if (c.edit === 'select') {
       input = h('select', { 'aria-label': c.label }, ...(c.options ?? []).map(o => h('option', { value: o, selected: show(current) === o },
         c.key === 'status' ? STATUS_LABEL[o] : c.key === 'level' ? (o ? LEVEL_LABEL[o] : 'Any level') : c.key === 'place_kinds' ? (o || 'Anywhere') : o)));
-    } else if (c.edit === 'long') {
-      input = h('textarea', { 'aria-label': c.label, rows: 2 });
-      input.value = initial ?? show(current);
+    } else if (c.edit === 'long' || (c.edit === 'list' && c.lines)) {
+      input = h('textarea', { 'aria-label': c.label, rows: c.lines ? 4 : 2 });
+      input.value = initial ?? (c.lines ? (current ?? []).join('\n') : show(current));
+      if (c.lines) input.placeholder = 'One on each line';
     } else {
       input = h('input', { 'aria-label': c.label, type: c.edit === 'number' ? 'number' : 'text' });
       input.value = initial ?? (c.edit === 'list' ? (current ?? []).join(', ') : show(current));
@@ -274,7 +275,7 @@ export async function library(ctx: Ctx): Promise<HTMLElement> {
       if (save) {
         const raw = input.value;
         let value: any = raw;
-        if (c.edit === 'list') value = parseList(raw);
+        if (c.edit === 'list') value = c.lines ? raw.split('\n').map(x => x.trim()).filter(Boolean) : parseList(raw);
         else if (c.edit === 'number') value = raw.trim() === '' ? null : Number(raw);
         else if (c.edit !== 'select') value = raw.trim();
         if (c.key === 'level' && value === '') value = null;
@@ -290,7 +291,7 @@ export async function library(ctx: Ctx): Promise<HTMLElement> {
     input.addEventListener('keydown', (e: Event) => {
       const k = e as KeyboardEvent;
       if (k.key === 'Escape') { k.preventDefault(); void finish(false); }
-      else if (k.key === 'Enter' && !(c.edit === 'long' && k.shiftKey)) { k.preventDefault(); void finish(true, 'down'); }
+      else if (k.key === 'Enter' && !((c.edit === 'long' || c.lines) && k.shiftKey)) { k.preventDefault(); void finish(true, 'down'); }
       else if (k.key === 'Tab') { k.preventDefault(); void finish(true, k.shiftKey ? 'left' : 'right'); }
     });
     if (c.edit === 'select') input.addEventListener('change', () => void finish(true));
