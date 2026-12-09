@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Newark City Hall: the wide pale-stone Beaux-Arts hall with a columned middle and its shining gold dome on a drum, topped by a little lantern. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="102" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="118" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="118" ry="20" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="104" ry="14" opacity=".7"/>
+  <!-- the drum and gold dome -->
+  <path class="stone-side ln" d="M150 104 L156 100 V76 L150 80 Z"/>
+  <path class="stone ln" d="M106 104 V80 H150 V104 Z"/>
+  <g class="window"><path d="M112 86 h6 v12 h-6 z M125 86 h6 v12 h-6 z M138 86 h6 v12 h-6 z"/></g>
+  <path class="stone ln" d="M102 82 V76 H154 V82 Z"/>
+  <path class="gold ln" d="M104 76 C104 50 116 38 128 38 C140 38 152 50 152 76 Z"/>
+  <path class="gold-dark" d="M140 42 C148 50 152 62 152 76 L142 76 C142 62 140 52 136 42 Z" opacity=".8"/>
+  <path class="ln-thin" d="M116 74 C116 56 120 46 128 40 M140 74 C140 56 136 46 128 40"/>
+  <path class="stone ln" d="M122 40 V30 H134 V40 Z"/>
+  <path class="gold ln" d="M122 30 C122 22 134 22 134 30 Z"/>
+  <path class="gold ln" d="M127 24 V16 h2 V24 Z"/>
+  <!-- the long wings -->
+  <path class="stone-side ln" d="M232 200 L242 194 V120 L232 126 Z"/>
+  <path class="stone-side ln" d="M14 126 L24 120 H242 L232 126 Z"/>
+  <path class="stone ln" d="M14 200 V126 H232 V200 Z"/>
+  <path class="stone-dark ln" d="M12 132 V125 H234 V132 Z"/>
+  <path class="stone-dark" d="M14 168 H232 V172 H14 Z" opacity=".6"/>
+  <g class="window">
+    <path d="M22 140 h9 v20 h-9 z M38 140 h9 v20 h-9 z M54 140 h9 v20 h-9 z M70 140 h9 v20 h-9 z M174 140 h9 v20 h-9 z M190 140 h9 v20 h-9 z M206 140 h9 v20 h-9 z M220 140 h8 v20 h-8 z"/>
+    <path d="M22 178 h9 v16 h-9 z M38 178 h9 v16 h-9 z M54 178 h9 v16 h-9 z M70 178 h9 v16 h-9 z M174 178 h9 v16 h-9 z M190 178 h9 v16 h-9 z M206 178 h9 v16 h-9 z M220 178 h8 v16 h-8 z"/>
+  </g>
+  <!-- the middle pavilion with columns and a pediment -->
+  <path class="stone-side ln" d="M168 200 L176 195 V110 L168 115 Z"/>
+  <path class="stone ln" d="M88 200 V115 H168 V200 Z"/>
+  <path class="stone ln" d="M84 115 L128 100 L172 115 Z"/>
+  <path class="stone-dark" d="M100 112 L128 103 L156 112 Z" opacity=".6"/>
+  <path class="stone-dark ln" d="M84 122 V115 H172 V122 Z"/>
+  <g class="window">
+    <path d="M98 128 h12 v40 h-12 z M122 128 h12 v40 h-12 z M146 128 h12 v40 h-12 z"/>
+  </g>
+  <g class="stone ln">
+    <path d="M90 170 V124 h6 V170 Z M112 170 V124 h6 V170 Z M136 170 V124 h6 V170 Z M160 170 V124 h6 V170 Z"/>
+  </g>
+  <path class="stone-dark ln" d="M86 176 V170 H170 V176 Z"/>
+  <g class="window">
+    <path d="M102 200 V186 A6 6 0 0 1 114 186 V200 Z M122 200 V186 A6 6 0 0 1 134 186 V200 Z M142 200 V186 A6 6 0 0 1 154 186 V200 Z"/>
+  </g>
+  <path class="stone-side ln" d="M96 206 H160 L164 200 H92 Z"/>
+</svg>

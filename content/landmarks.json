@@ -22049,6 +22049,198 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-city-hall",
+      "qid": "Q7016654",
+      "osm": false,
+      "name": "Newark City Hall",
+      "kind": "city_hall",
+      "lat": 40.73178,
+      "lon": -74.1736,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-city-hall-day.png",
+        "night": "assets/landmarks/newark-city-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Newark City Hall has a shiny dome covered in real gold! The grand stone building has been the city's town hall for more than 100 years.",
+        "spot": "Look, a golden dome! That's Newark City Hall."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-public-library",
+      "qid": "Q7016733",
+      "osm": false,
+      "name": "Newark Public Library",
+      "kind": "library",
+      "lat": 40.74458,
+      "lon": -74.17072,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-public-library-day.png",
+        "night": "assets/landmarks/newark-public-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Newark's big library opened in 1901. Its stone front was made to look like an old palace in Florence, Italy, full of books instead of kings!",
+        "spot": "Look, a palace full of books: the Newark Public Library!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-broad-street-station",
+      "qid": "Q7016633",
+      "osm": false,
+      "name": "Newark Broad Street Station",
+      "kind": "station",
+      "lat": 40.74722,
+      "lon": -74.17222,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-broad-street-station-day.png",
+        "night": "assets/landmarks/newark-broad-street-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Newark Broad Street Station is a red brick train station built in 1903. Its tall tower looks like a bell tower from Italy.",
+        "spot": "There's the brick tower of Broad Street Station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-newark-building",
+      "qid": "Q6974579",
+      "osm": false,
+      "name": "National Newark Building",
+      "kind": "skyscraper",
+      "lat": 40.73665,
+      "lon": -74.17103,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-newark-building-day.png",
+        "night": "assets/landmarks/national-newark-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The National Newark Building has been Newark's tallest building since 1931. Its top, with columns and steps, copies an ancient wonder of the world!",
+        "spot": "Look up! Newark's tallest building, the National Newark Building."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "irvington-park",
+      "qid": "Q34838133",
+      "osm": false,
+      "name": "Irvington Park",
+      "kind": "park",
+      "lat": 40.72002,
+      "lon": -74.22816,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hillside-maplewood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/irvington-park-day.png",
+        "night": "assets/landmarks/irvington-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Irvington Park has a big pond in the middle, with grassy slopes and paths all around it. A lovely spot for a walk!",
+        "spot": "There's Irvington Park and its pond!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "maplewood-memorial-park",
+      "qid": null,
+      "osm": true,
+      "name": "Maplewood Memorial Park",
+      "kind": "park",
+      "lat": 40.73044,
+      "lon": -74.27409,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hillside-maplewood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/maplewood-memorial-park-day.png",
+        "night": "assets/landmarks/maplewood-memorial-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Maplewood's Memorial Park has a big green lawn, tall shady trees and a pond. The whole town comes here to celebrate the Fourth of July!",
+        "spot": "Look, Maplewood's big green park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
