@@ -26,6 +26,12 @@ say: Here comes the answer!
 id: star_won
 say: You earned a star!
 
+id: fact_ask
+say: Would you like to hear a fun fact about it? Say yes!
+
+id: fact_skip
+say: Okay! Maybe next time.
+
 id: mile
 say: Wow, five treasures! You are a super explorer.
 

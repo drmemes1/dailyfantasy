@@ -22,7 +22,15 @@ export const SAVED = {
   },
   journalOn: { old: 'tr_journal_on', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
   map: { old: 'tr_map', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
-  nick: { old: 'tr_nick', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  nick: { old: 'tr_nick', json: false, schema: onOff, empty: null as 'on' | 'off' | null },   // retired: storybook names are gone (real places only)
+  // The family's places: real places whose fun fact they have heard (the Garage shows them as a collection; Juniper doesn't
+  // offer the same fact twice). A name and a kind only, never where or when: no location history (RULES.md section 0).
+  // On this device only; syncing it to the family account needs the owner's approval.
+  places: {
+    old: 'groo_places', json: true,
+    schema: z.array(z.object({ key: z.string().check(z.maxLength(300)), name: z.string().check(z.maxLength(200)), type: z.string().check(z.maxLength(40)) })).check(z.maxLength(500)),
+    empty: [] as { key: string; name: string; type: string }[],
+  },
   mapstyle: { old: 'tr_mapstyle', json: false, schema: z.string().check(z.maxLength(20)), empty: null as string | null },
   tileurl: { old: 'tr_tileurl', json: false, schema: z.string().check(z.maxLength(500)), empty: null as string | null },
   ride: {

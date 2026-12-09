@@ -85,7 +85,6 @@ const Front = (() => {
       tester: (t => t || on('accounts') || on('devicePairing') ? t : null)((E.saved.get('tester').until || 0) > Date.now()),   // tester mode
       treasures: on('surprises') ? E.saved.get('surprises').treasures || 'everywhere' : null, onTreasures: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), treasures: v }); drawGrown(); },
       map: mapOn, onMap: v => { mapOn = v; E.saved.set('map', v ? 'on' : 'off'); drawGrown(); },
-      nick: nickOn, onNick: v => { nickOn = v; E.saved.set('nick', v ? 'on' : 'off'); drawGrown(); },
       detail: E.saved.get('mapstyle') || 'auto', onDetail: v => { E.saved.set('mapstyle', v); drawGrown(); },
       level: GrooEngine.levelOf(E.saved.get('level')), onLevel: v => { E.saved.set('level', v); drawGrown(); },
       journal: { on: journalOn, entries: journal.slice(-30).reverse().map(j => j.name + ' (' + j.date + ')') },
@@ -143,5 +142,7 @@ const Front = (() => {
 })();
 // Home's "Let's play" and the garage's "Start the trip" both start the trip (start() in index.html); the garage's Back returns here.
 Front.startWith(start);
-Garage.startWith(() => Front.play());
-Garage.backTo(() => Front.draw());
+// The garage (garage.js) is fetched the first time it opens, never at start-up.
+const Garage = {
+  show: () => GrooEngine.loadGarage().then(G => { G.startWith(() => Front.play()); G.backTo(() => Front.draw()); return G.show(); }),
+};

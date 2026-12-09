@@ -115,11 +115,12 @@ Real geographic names are permitted and encouraged.
 
 Players should be able to recognize the places through which they are traveling.
 
-The world may contain additional fictional layers, including:
+**Places are always real** (owner's decision, December 2026). Groo never gives a real place a made-up name, and never invents a place: every school, river, park, bridge and landmark it names is the real one, with its real name from the map. Discovering real places is part of the game: when the car passes one, Juniper offers its fun fact ("Would you like to hear a fun fact about it?"), never repeats a fact the family has already heard, and places they have heard about become their collection in the Garage (a name and a kind only, kept on the device; never where or when).
+
+The world may contain additional fictional layers on top of real places, never instead of them, including:
 
 * Hidden treasures.
 * Discoverable animals and creatures.
-* Mysterious landmarks.
 * Fossils and gemstones.
 * Traveling merchants.
 * Expedition sites.

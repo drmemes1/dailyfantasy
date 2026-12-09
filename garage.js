@@ -1,8 +1,9 @@
-// garage.js: the "Pick your ride" screen, shown only before the trip while parked. The screen itself is
+// garage.js: the "Pick your ride" screen, shown only before the trip while parked. Not a start-up script: front.js
+// fetches it the first time the garage opens (RULES.md section 2, Start-up code), and it sets window.GrooGarage. The screen itself is
 // src/screens/Garage.tsx, loaded with the other parked screens; this file gives it the rides and keeps the rules.
 // Stars: a ride with a price is bought once from the star shop (shop.js), with a second tap to be sure. Spending stays
 // behind the economy flag until prizes and upgrades are built out; the ride the family already uses is never taken away.
-const Garage = (() => {
+window.GrooGarage = (() => {
   let onStart = () => {}, onBack = null;
   const spendOn = () => Flags.on('economy');
   let shop = null;   // the star shop (shop.js), fetched the first time the garage opens
@@ -15,7 +16,7 @@ const Garage = (() => {
     const ride = Cars.ride();
     ui.garage(document.getElementById('garage'), {
       shapes: Cars.SHAPES.map(s => ({ id: s.id, name: s.name, kind: s.kind, soon: s.status === 'soon', price: s.price || 0, img: Cars.DIR + s.id + '-side.png', locked: !owns(s, ride) })),
-      paints: Cars.PAINTS, ride, hasDrawing: !!Cars.drawing(), stars: E.wallet.balance(), canSpend: spendOn(),
+      paints: Cars.PAINTS, ride, places: E.saved.get('places'), hasDrawing: !!Cars.drawing(), stars: E.wallet.balance(), canSpend: spendOn(),
       paint: Cars.paint,
       onRide: r => { Cars.save(r); draw(); },
       onBuy: id => { const ok = buy(id); draw(); return ok; },

@@ -71,15 +71,15 @@
   "roads_about": "Road classes a treasure can sit on. Treasures follow the road the car is on.",
   "roads": ["motorway", "trunk", "primary", "secondary", "tertiary", "minor"],
 
-  "places_about": "Special spots where a treasure can appear. 'name' is shown on the map; 'say' is what Juniper says when the treasure appears (it becomes an audio clip at build time). A question in trivia.txt with a matching 'place:' line is preferred at that spot.",
+  "places_about": "Kinds of real place where a treasure can appear. Groo uses only real places: the card shows the place's real name from the map. 'say' is what Juniper says when the treasure appears (it becomes an audio clip at build time); it names the kind of place, never a made-up name. A question in trivia.txt with a matching 'place:' line is preferred at that spot.",
   "places": {
-    "bridge": {"name": "Wishing Bridge", "say": "I see a treasure on the Wishing Bridge! Here is your question."},
-    "river": {"name": "Enchanted River", "say": "Treasure by the Enchanted River! Listen carefully."},
-    "lake": {"name": "Moonlight Lake", "say": "A treasure is sparkling by Moonlight Lake! Here is your question."},
-    "park": {"name": "Fairy Meadow", "say": "Treasure in the Fairy Meadow! Listen carefully."},
-    "forest": {"name": "Whispering Woods", "say": "I found a treasure in the Whispering Woods! Here is your question."},
-    "town": {"name": "Cottage Village", "say": "Treasure in Cottage Village! Listen carefully."},
-    "farm": {"name": "Clover Fields", "say": "A treasure is hiding in Clover Fields, by the farm! Here is your question."},
-    "coast": {"name": "Seashell Shore", "say": "A treasure is washing up on Seashell Shore, by the sea! Here is your question."}
+    "bridge": {"say": "I see a treasure on the bridge! Here is your question."},
+    "river": {"say": "Treasure by the river! Listen carefully."},
+    "lake": {"say": "A treasure is sparkling by the lake! Here is your question."},
+    "park": {"say": "Treasure in the park! Listen carefully."},
+    "forest": {"say": "I found a treasure in the woods! Here is your question."},
+    "town": {"say": "Treasure in town! Listen carefully."},
+    "farm": {"say": "A treasure is hiding by the farm fields! Here is your question."},
+    "coast": {"say": "A treasure is washing up by the sea! Here is your question."}
   }
 }

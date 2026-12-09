@@ -60,7 +60,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 .opt{margin-top:14px}.opt select{font:inherit;font-weight:800;border-radius:14px;border:2px solid var(--line);padding:6px 10px;background:#fff;color:var(--ink)}.opt button{flex:none;font:inherit;font-weight:800;border-radius:16px;border:2px solid var(--line);background:#fff;padding:8px 14px;position:relative;overflow:hidden}
 #jhold i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accentPale)}#jhold span{position:relative}
 #journal{max-width:52ch;text-align:left;font-size:15px;color:var(--mute);font-weight:700;margin-top:8px}
-#where2{font-size:15px;font-weight:700;color:var(--mute);margin-top:-2px}#where2:empty{display:none}#card.answered #where2{display:none}
+
 .poi{display:flex;flex-direction:column;align-items:center;gap:3px}
 .poi .pd{width:40px;height:40px;border-radius:50%;background:var(--card);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(10,12,24,.18)}
 .poi .pd svg{width:22px;height:22px;fill:none;stroke:var(--accentInk);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -314,7 +314,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="card">
     <div class="av"><svg><use href="#fox"/></svg></div>
     <div class="txt">
-      <div id="where"></div><div id="where2"></div><div id="q"></div>
+      <div id="where"></div><div id="q"></div>
       <div id="st"><span id="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="sttext"></span></div>
       <div id="ansrow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="var(--good)"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="anstext"></span></div>
       <p id="fact"></p>
@@ -322,7 +322,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
     <div id="reward"><span class="r"><svg class="ico"><use id="rewardicon" href="#i-chest"/></svg></span><div><small id="rewardtop">You found the</small><br><b id="rewardname"></b></div></div>
   </div>
   <div id="poi" role="dialog" aria-labelledby="poiname">
-    <div class="head"><span class="pi"><svg viewBox="0 0 24 24"><path id="poiicon"/></svg></span><div><h2 id="poiname"></h2><small id="poinick"></small><small id="poikind"></small></div><button id="poiclose" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="head"><span class="pi"><svg viewBox="0 0 24 24"><path id="poiicon"/></svg></span><div><h2 id="poiname"></h2><small id="poikind"></small></div><button id="poiclose" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
     <p id="poifact"></p>
     <button id="poihear"><svg><use href="#fox"/></svg>Hear Juniper tell it</button>
     <div class="note">Tap only while parked. This card goes away when the car moves.</div>
@@ -346,7 +346,6 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 <script src="tiles.js"></script>
 <script src="map.js"></script>
 <script src="cars.js"></script>
-<script src="garage.js"></script>
 <script src="engine.js"></script>
 <script>
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>R.lines.chance(.5);
@@ -365,14 +364,14 @@ let ctx,out,ext='mp3',D={questions:[],missions:[],ask:[],far:[],near:{}},W=null,
 // Questions carry a difficulty (easy, medium, hard), kept as the tiers e, b and g; the family's setting is easier, mixed or harder.
 const DT={easy:'e',medium:'b',hard:'g'},TD={e:'easy',b:'medium',g:'hard'};
 const level=()=>GrooEngine.levelOf(E.saved.get('level'));
-let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
+let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,here={kind:null,name:null,town:null},hereTry=0;
 let found=[],asked=[],spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
 let mapOn=true,pos=null,heading=null,spot=null,lastPlace=null,shown='',ride=null;
 // Everything kept on this device goes through the saved-data store (E.saved, docs/ARCHITECTURE.md). It is read once IndexedDB is open.
 function loadSaved(){
   found=E.saved.get('found');asked=E.saved.get('asked');const sc=E.saved.get('score');spotted=sc.spots||0;
   if(sc.hearts||sc.calm)GrooEngine.loadConvert().then(m=>{m.convertOldScore(E.wallet,E.saved);loadSaved()},()=>{});   // hearts and calm points from before stars, once
-  mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');nickOn=E.saved.get('nick')!=='off';
+  mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');
   journalOn=E.saved.get('journalOn')==='on';journal=journalOn?E.saved.get('journal'):[];
   if(typeof Front!=='undefined')Front.draw();
 }
@@ -386,7 +385,6 @@ function remaining(){
   if(spot&&pos)return{rem:miles(pos,{la:spot.lat,lo:spot.lon}),span:Math.max(.05,spot.d0)};
   return{rem:Math.max(0,nextAt-dist),span:Math.max(.01,nextAt-prevAt)};
 }
-const placeName=p=>p&&W&&W.places[p]?W.places[p].name:null;
 // Everything Juniper can say or show comes from the content bundle (content.js). D keeps the shapes the game already uses.
 async function loadContent(){
   await Promise.all([Content.load(),Flags.load()]);
@@ -490,9 +488,9 @@ async function treasure(enc){
   if(mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
   const who=Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
   const q=pick(place,who&&who.tier);
-  // the real name of where the treasure is, or a plain description; the storybook nickname is an optional small line
+  // the real name of where the treasure is (from the map), or a plain description: Groo uses only real places
   const where=(d&&d.name)||(place&&PLAIN[place])||(d&&d.town&&'Near '+d.town)||'Treasure ahead';
-  card('ask',{where,q:q.q,st:'Listen…'});$('#where2').textContent=place&&nickOn?placeName(place):'';
+  card('ask',{where,q:q.q,st:'Listen…'});
   $('#card').classList.add('on');$('#game').classList.add('asking');
   say('Treasure time');
   await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));
@@ -695,22 +693,30 @@ async function discover(p){
   lastSpyT=T();Together.spotted();
   say('Discovered '+plabel(p)+'!');
   await sparkle();await clip(p.lm?p.lm.clips.spot:'poi_'+p.type+'_spot');
+  // A real place: Juniper offers its fun fact, unless the family has heard it already (their places, kept on this device).
+  if(!heardPlace(p)){
+    card('ask',{where:plabel(p),q:'Want to hear a fun fact about it?',st:'Say yes!'});$('#card').classList.add('on');
+    await clip('fact_ask');const r=await hear(5000,{answer:'yes'},null,'fact:'+placeKey(p));$('#card').classList.remove('on');
+    if(r.kind==='answer'?r.verdict==='right':r.kind==='command'?r.command==='more':r.spoke){say('Juniper is telling');await clip(factClip(p));collectPlace(p)}else await clip('fact_skip');
+  }
   spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
   if(journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
   say('Watching for treasure');lastSpyT=T();
 }
+const placeKey=p=>p.lm?'lm|'+p.lm.id:p.type+'|'+(p.name||''),factClip=p=>p.lm?p.lm.clips.fact:'poi_'+p.type+'_fact';
+const heardPlace=p=>E.saved.get('places').some(x=>x.key===placeKey(p));
+function collectPlace(p){const l=E.saved.get('places');if(!heardPlace(p))E.saved.set('places',[...l,{key:placeKey(p),name:plabel(p),type:p.type}].slice(-500))}
 function openPoi(p){
   if(!parked()||S.round()||S.panel()==='ask')return;
   const t=p.lm?{icon:'',plain:'Landmark',fact:p.lm.fact}:ptype(p.type);if(!t)return;
   S.openPanel('poi',p);hush();
   $('#poiicon').setAttribute('d',t.icon);$('#poiname').textContent=plabel(p);
   $('#poikind').textContent=p.name?t.plain:'';
-  $('#poinick').textContent=nickOn&&W&&W.places[p.type]?W.places[p.type].name:'';
   $('#poifact').textContent=t.fact;$('#game').classList.add('poiopen');say('Look what I found');
 }
 function closePoi(){if(S.panel()==='poi')S.closePanel();hush();$('#game').classList.remove('poiopen');if(!S.round())say('Watching for treasure')}
 $('#poiclose').onclick=closePoi;window.lmTap=l=>openPoi({type:'landmark',name:l.name,lm:l});
-$('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling');await clip(p.lm?p.lm.clips.fact:'poi_'+p.type+'_fact');if(S.panel()==='poi')say('Look what I found')};
+$('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling');await clip(factClip(p));collectPlace(p);if(S.panel()==='poi')say('Look what I found')};
 // Explore: only while parked. The map can be dragged and zoomed to find places; moving off locks it and follows the car again.
 function startExplore(){
   if(!parked()||S.round()||S.panel()==='ask'||!mapOn||WorldMap.tier()!=='gl')return;

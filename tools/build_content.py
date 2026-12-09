@@ -148,7 +148,7 @@ def read_world_places(path, where):
     for kind, info in w.get('places', {}).items():
         lid = f'p_{kind}'
         yield f'{where} places.{kind}', item(id=lid, type='line', text=info.get('say', ''), place={'kind': kind}, topic='places',
-                                              voice={'say': lid}, data={'nickname': info.get('name')}), {lid: info.get('say', '')}
+                                              voice={'say': lid}), {lid: info.get('say', '')}
 
 
 def read_places(path, where):

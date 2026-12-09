@@ -38,6 +38,8 @@ export const loadSurprises = (src = 'surprises.js') => load<GrooSurprises>(src, 
 export const loadTesla = (src = 'tesla.js') => load<GrooTesla>(src, 'GrooTesla');
 /** On-device listening's recognizer (hear.js); GrooEngine.onDeviceSpeech() loads it on first use. */
 export const loadHear = (src = 'hear.js') => load<GrooHear>(src, 'GrooHear');
+/** The garage screen's rules (garage.js, a plain script that sets window.GrooGarage); fetched the first time it opens. */
+export const loadGarage = (src = 'garage.js') => load<{ show(): Promise<void>; startWith(f: () => void): void; backTo(f: () => void): void }>(src, 'GrooGarage');
 /** The star shop (shop.js); the garage loads it when it opens. */
 export const loadShop = (src = 'shop.js') => load<GrooShop>(src, 'GrooShop');
 /** The one-off hearts-to-stars move (convert.js); loaded only when old counts exist. */

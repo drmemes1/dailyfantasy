@@ -22,6 +22,8 @@ export type GarageProps = {
   /** Keeps an approved drawing. False if it could not be kept. */
   onDrawing: (url: string) => boolean;
   onStart: () => void;
+  /** The family's places: real places whose fun fact they have heard, newest last (kept on this device). */
+  places: { name: string; type: string }[];
   /** Back to Home, when the garage was opened from there. */
   onBack?: (() => void) | null;
 };
@@ -176,6 +178,11 @@ export function Garage(p: GarageProps) {
           <b id="paintName" style={{ fontSize: 18, marginLeft: 8 }}>{(p.paints.find(x => x.c === paint) || { name: '' }).name}</b>
         </div>
         <span className="note">A grown-up says yes before a drawing goes on the big screen.</span>
+      </div>
+      <div id="places"><span className="label">Places we've learned about · {p.places.length}</span>
+        {p.places.length
+          ? <div className="shapes" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>{p.places.slice().reverse().slice(0, 24).map(x => <span key={x.type + x.name} className="placechip" style={{ background: '#fff', borderRadius: 18, padding: '10px 16px', display: 'flex', flexDirection: 'column', fontSize: 17 }}><b>{x.name}</b><small style={{ opacity: .7 }}>{x.type === 'landmark' ? 'Landmark' : x.type.replace(/_/g, ' ')}</small></span>)}</div>
+          : <div className="sub">When Juniper spots a real place, say yes to its fun fact and it joins your collection here.</div>}
       </div>
     </div>
     {pending && <Gate url={pending}

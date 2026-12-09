@@ -38,7 +38,9 @@ module.exports = [
     // (ANSWER_RIGHT, CALM_LEG), the stars count on Home and in the HUD, and the small handle that loads on-device
     // listening. The star shop (shop.js), the hearts-to-stars move (convert.js) and the recognizer (hear.js) load on demand.
     // Raising this needs the owner's say-so each time, with the reason (RULES.md section 2, Start-up code).
-    c.ok(bytes <= 188469, `the start-up scripts did not grow (${bytes} bytes)`);
+    // Then lowered: the garage (garage.js) moved out of start-up and loads when it opens, which also made room for
+    // offering real places' fun facts on the road (about 0.6 KB). The limit is what start-up actually holds.
+    c.ok(bytes <= 187228, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -143,9 +145,9 @@ module.exports = [
     const text = await p.textContent('#grown');
     for (const w of ['OpenFreeMap, which tells their servers roughly where you are', 'Never where you were or your route', 'Nothing anyone said is recorded', 'never sent', 'Nothing about your children is sent anywhere'])
       c.ok(text.includes(w), 'the privacy wording is kept: "' + w + '"');
-    await p.click('#mapon'); await p.click('#nickon'); await p.click('button[data-v="simple"]'); await p.click('button[data-v="harder"]'); await p.click('#micon'); await p.click('#nameson');
-    const s = await p.evaluate(() => ({ map: Groo.engine.saved.get('map'), nick: Groo.engine.saved.get('nick'), style: Groo.engine.saved.get('mapstyle'), level: Groo.engine.saved.get('level'), mic: Groo.engine.saved.get('mic'), names: Family.namesOn() }));
-    c.ok(JSON.stringify(s) === JSON.stringify({ map: 'off', nick: 'off', style: 'simple', level: 'harder', mic: 'off', names: true }), `each setting is kept (${JSON.stringify(s)})`);
+    await p.click('#mapon'); await p.click('button[data-v="simple"]'); await p.click('button[data-v="harder"]'); await p.click('#micon'); await p.click('#nameson');
+    const s = await p.evaluate(() => ({ map: Groo.engine.saved.get('map'), style: Groo.engine.saved.get('mapstyle'), level: Groo.engine.saved.get('level'), mic: Groo.engine.saved.get('mic'), names: Family.namesOn() }));
+    c.ok(JSON.stringify(s) === JSON.stringify({ map: 'off', style: 'simple', level: 'harder', mic: 'off', names: true }), `each setting is kept (${JSON.stringify(s)})`);
     // The travel journal needs a two-second hold.
     const hold = await p.locator('#jhold').boundingBox();
     await p.mouse.move(hold.x + 20, hold.y + 20); await p.mouse.down(); await p.waitForTimeout(700); await p.mouse.up();
@@ -185,6 +187,29 @@ module.exports = [
     await p.click('#startTrip');
     await p.waitForFunction(() => getComputedStyle(document.querySelector('#game')).display === 'block', null, { timeout: 10000 });
     c.ok(!(await p.isVisible('#garage')), 'Start the trip leaves the garage');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+
+  ['real places: Juniper offers the fun fact once, and places heard join the Garage collection', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
+    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
+    // What the family says is stubbed ("yes" or "no"); the clips Juniper plays are recorded instead of played.
+    const run = (name, answer = 'yes') => p.evaluate(async ([n, a]) => {
+      const said = [], oldClip = window.clip, oldHear = window.hear;
+      window.clip = id => { said.push(id); return Promise.resolve(); };
+      window.hear = async () => ({ kind: 'answer', verdict: a === 'yes' ? 'right' : 'wrong', score: 0, heard: a });
+      try { await discover({ type: PL.types[0].id, name: n, lat: pos.la, lon: pos.lo }); } finally { window.clip = oldClip; window.hear = oldHear; }
+      return said;
+    }, [name, answer]);
+    const first = await run('Lincoln Elementary');
+    c.ok(first.includes('fact_ask') && first.some(x => /_fact$/.test(x)), `passing a real place, Juniper offers the fact and tells it on "yes" (${first})`);
+    c.ok((await p.evaluate(() => Groo.engine.saved.get('places'))).some(x => x.name === 'Lincoln Elementary' && !('lat' in x)), 'the place joins the collection: a name and a kind, never where');
+    const again = await run('Lincoln Elementary');
+    c.ok(!again.includes('fact_ask'), `a place already heard is not offered again (${again})`);
+    const other = await run('Prospect Park', 'no');
+    c.ok(other.includes('fact_ask') && other.includes('fact_skip') && !(await p.evaluate(() => Groo.engine.saved.get('places').some(x => x.name === 'Prospect Park'))), `a "no" skips the fact and collects nothing (${other})`);
+    c.ok(!(await p.evaluate(() => JSON.stringify(Groo.engine.saved.get('places')).includes('Wishing'))) && !(await p.evaluate(() => 'nickOn' in window)), 'no made-up place names anywhere');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
@@ -400,7 +425,7 @@ module.exports = [
     await p.goto(U + 'admin?demo#/world');
     await p.waitForSelector('tbody tr');
     const world = await p.textContent('main');
-    c.ok(/Wishing Bridge/.test(world) && /Seashell Shore/.test(world), 'the world page lists the places the map recognises');
+    c.ok(/bridge/.test(world) && /coast/.test(world) && /Treasure by the river/.test(world) && !/Wishing Bridge/.test(world), 'the world page lists the kinds of real place the map recognises, with no made-up names');
     c.ok(/can't find/.test(world) && /mountain/.test(world), 'it names places questions mention that the map cannot find');
     await p.goto(U + 'admin?demo#/library/coverage');
     await p.waitForSelector('text=Questions by place and difficulty');

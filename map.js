@@ -122,8 +122,7 @@ const WorldMap = (() => {
   // ---------- the treasure pin ----------
   function pinElement(place) {
     const d = document.createElement('div'); d.className = 'pin';
-    d.innerHTML = '<div class="pin-dot"><svg viewBox="0 0 24 24"><use href="#i-chest"/></svg></div>' + (place && world.places[place] ? '<div class="pin-name"></div>' : '');
-    const n = d.querySelector('.pin-name'); if (n) n.textContent = world.places[place].name;
+    d.innerHTML = '<div class="pin-dot"><svg viewBox="0 0 24 24"><use href="#i-chest"/></svg></div>';   // real places only: no made-up name on the pin
     return d;
   }
   function setTreasure(spot) {

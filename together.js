@@ -151,7 +151,7 @@ const Together = (() => {
     if (!pool.length) { list.forEach(p => used.delete(p.id)); pool = list; }
     const p = pickOne(pool); markUsed(p.id); return p;
   }
-  function show(g, q, st) { card('ask', { where: 'Family game · ' + g.text, q, st }); $('#where2').textContent = ''; }
+  function show(g, q, st) { card('ask', { where: 'Family game · ' + g.text, q, st }); }
   async function turn(g, r, line, q, quietName) {
     show(g, q, r ? r.name + "'s turn" : 'Your turn');
     if (r && !quietName) { say(r.name + "'s turn"); await sayName(r); }

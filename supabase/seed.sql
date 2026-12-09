@@ -240,7 +240,7 @@ insert into public.collectibles (id, name, category_id, fact, rarity, habitats, 
 ('c-woodpecker', 'Woodpecker', 'wildlife', 'A woodpecker drums on trees with its beak to find bugs and to talk to other woodpeckers.', 'uncommon', array['forest', 'park']::text[], '{}'::text[], '{}'::jsonb, '🪶', 'What does a woodpecker tap with?', 'Its beak', 'Lives in woods and parks', 'Tap tap tap tap!', 'ai', array['ai 2026-12-08']::text[], 'published')
 on conflict (id) do nothing;
 
--- 581 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
+-- 583 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
 insert into public.content_items (id, type, level, data, origin, reviewed, status) values
 ('place-airport', 'fact', null, '{"fact": "Airports are where airplanes take off and land on long, flat runways. People in the control tower help every plane take turns safely.", "plain": "An airport", "spot": "I spy an airport! Maybe we will see a plane. You discovered an airport."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('place-bridge', 'fact', null, '{"fact": "Bridges let roads and paths cross over rivers, valleys and even other roads. Some bridges hang from strong steel cables, and some stand on big stone arches.", "plain": "A bridge", "spot": "We are going over a bridge! You discovered a bridge."}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -409,6 +409,8 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('dare_done1', 'line', null, '{"say": "And stop! Dare complete. You are all brilliant."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('dare_done2', 'line', null, '{"say": "Time''s up! That was the best dare ever."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('dare_done3', 'line', null, '{"say": "And stop! You can all be normal again. If you want to."}'::jsonb, 'team', '{}'::text[], 'published'),
+('fact_ask', 'line', null, '{"say": "Would you like to hear a fun fact about it? Say yes!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('fact_skip', 'line', null, '{"say": "Okay! Maybe next time."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('far_0', 'line', null, '{"say": "We have only just started! We have gone less than one mile so far."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('far_1', 'line', null, '{"say": "We have driven about 1 mile so far. What great explorers!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('far_10', 'line', null, '{"say": "We have driven about 10 miles so far. What great explorers!"}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -656,14 +658,14 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('near_river', 'line', null, '{"say": "There is a river near us! Rivers carry rain water a long, long way, all the way to the sea."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('near_town', 'line', null, '{"say": "We are in a town! Towns have homes, shops and schools, and lots of people live and work here."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('next_person', 'line', null, '{"say": "Now somebody else!"}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_bridge', 'line', null, '{"say": "I see a treasure on the Wishing Bridge! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_coast', 'line', null, '{"say": "A treasure is washing up on Seashell Shore, by the sea! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_farm', 'line', null, '{"say": "A treasure is hiding in Clover Fields, by the farm! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_forest', 'line', null, '{"say": "I found a treasure in the Whispering Woods! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_lake', 'line', null, '{"say": "A treasure is sparkling by Moonlight Lake! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_park', 'line', null, '{"say": "Treasure in the Fairy Meadow! Listen carefully."}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_river', 'line', null, '{"say": "Treasure by the Enchanted River! Listen carefully."}'::jsonb, 'team', '{}'::text[], 'published'),
-('p_town', 'line', null, '{"say": "Treasure in Cottage Village! Listen carefully."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_bridge', 'line', null, '{"say": "I see a treasure on the bridge! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_coast', 'line', null, '{"say": "A treasure is washing up by the sea! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_farm', 'line', null, '{"say": "A treasure is hiding by the farm fields! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_forest', 'line', null, '{"say": "I found a treasure in the woods! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_lake', 'line', null, '{"say": "A treasure is sparkling by the lake! Here is your question."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_park', 'line', null, '{"say": "Treasure in the park! Listen carefully."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_river', 'line', null, '{"say": "Treasure by the river! Listen carefully."}'::jsonb, 'team', '{}'::text[], 'published'),
+('p_town', 'line', null, '{"say": "Treasure in town! Listen carefully."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('praise1', 'line', null, '{"say": "What a great answer!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('praise2', 'line', null, '{"say": "I love that!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('praise3', 'line', null, '{"say": "Wonderful thinking!"}'::jsonb, 'team', '{}'::text[], 'published'),

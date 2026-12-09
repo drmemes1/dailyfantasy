@@ -47,7 +47,6 @@ export type GrownUpsProps = RiderChoices & {
   treasures: string | null; onTreasures: (v: string) => void;
   tester: boolean | null;
   map: boolean; onMap: (v: boolean) => void;
-  nick: boolean; onNick: (v: boolean) => void;
   detail: string; onDetail: (v: string) => void;
   level: string; onLevel: (v: string) => void;
   journal: { on: boolean; entries: string[] };
@@ -313,8 +312,6 @@ export function GrownUps(p: GrownUpsProps) {
         <h2>Map</h2>
         <div className="fr-row"><span className="t"><b>Show the storybook map</b><small>The map is drawn from OpenStreetMap pieces fetched from OpenFreeMap, which tells their servers roughly where you are. No names or accounts are sent, and your treasures stay on this device. Turn off to play without the map.</small></span>
           <Switch id="mapon" on={p.map} set={p.onMap} label="Show the storybook map" /></div>
-        <div className="fr-row"><span className="t"><b>Storybook names</b><small>Show a storybook nickname, like Wishing Bridge, as a small line under each real place name.</small></span>
-          <Switch id="nickon" on={p.nick} set={p.onNick} label="Storybook names" /></div>
         <div className="fr-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}><span className="t"><b>Map detail</b></span>
           <Seg label="Map detail" value={p.detail} set={p.onDetail} list={[{ id: 'auto', text: 'Automatic' }, { id: 'full', text: 'Full' }, { id: 'simple', text: 'Simple' }]} />
           <p className="fr-small">Automatic uses the simpler map if this screen draws it slowly.</p></div>
