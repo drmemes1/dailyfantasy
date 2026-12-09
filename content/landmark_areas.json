@@ -760,7 +760,8 @@
       "n": 16,
       "towns": [
         "Manhattan"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "midtown-chelsea",
@@ -772,7 +773,8 @@
       "n": 14,
       "towns": [
         "Manhattan"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "central-park-ues-uws",

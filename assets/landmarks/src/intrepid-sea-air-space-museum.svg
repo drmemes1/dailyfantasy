@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Intrepid Sea, Air & Space Museum: the grey aircraft carrier at its Hudson River pier, with its tall island tower and mast, jets parked on the long flight deck, and the white space shuttle pavilion. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <ellipse class="water ln" cx="128" cy="212" rx="122" ry="30"/>
+  <path class="water-dark" d="M22 220 Q128 250 234 220 Q128 240 22 220 Z" opacity=".7"/>
+  <!-- the hull -->
+  <path class="steel-side ln" d="M16 150 L240 150 L224 198 L42 198 Z"/>
+  <path class="steel-dark" d="M28 186 L234 186 L224 198 L42 198 Z" opacity=".55"/>
+  <g class="window"><circle cx="70" cy="168" r="2"/><circle cx="96" cy="168" r="2"/><circle cx="122" cy="168" r="2"/><circle cx="148" cy="168" r="2"/><circle cx="174" cy="168" r="2"/><circle cx="200" cy="168" r="2"/></g>
+  <!-- the flight deck -->
+  <path class="steel-dark ln" d="M8 150 L246 150 L240 140 L18 140 Z"/>
+  <path class="ln-thin" d="M26 145 H236"/>
+  <!-- the island tower and mast -->
+  <path class="steel-side ln" d="M182 140 L190 135 V88 L182 93 Z"/>
+  <path class="steel ln" d="M150 140 V93 H182 V140 Z"/>
+  <path class="steel ln" d="M156 93 V74 H178 V93 Z"/>
+  <path class="steel-side ln" d="M178 93 L184 89 V70 L178 74 Z"/>
+  <path class="steel-dark ln" d="M165 74 V36 h4 v38 Z"/>
+  <path class="cable ln-thin" d="M156 46 H178 M159 56 H175"/>
+  <g class="window"><path d="M154 98 h24 v6 h-24 z M154 112 h6 v6 h-6 z M164 112 h6 v6 h-6 z M174 112 h6 v6 h-6 z M159 79 h14 v5 h-14 z"/></g>
+  <!-- the white shuttle pavilion -->
+  <path class="stone ln" d="M30 140 V122 C30 104 104 104 104 122 V140 Z"/>
+  <path class="stone-side" d="M86 110 C98 112 104 116 104 122 V140 H92 V120 C92 116 90 112 86 110 Z" opacity=".8"/>
+  <path class="ln-thin" d="M48 140 V110 M67 140 V106 M86 140 V110"/>
+  <!-- jets parked on deck -->
+  <g class="steel ln">
+    <path d="M112 140 L144 140 L140 134 L128 134 L122 124 L118 124 L120 134 L114 134 Z"/>
+    <path d="M196 140 L238 140 L234 133 L220 133 L212 122 L207 122 L210 133 L200 133 Z"/>
+  </g>
+</svg>

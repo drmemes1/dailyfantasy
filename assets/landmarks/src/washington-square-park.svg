@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Washington Square Park: the white marble arch, with the round fountain in front and the park's trees around it. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="110" ry="22" opacity=".3"/>
+  <ellipse class="sand" cx="128" cy="204" rx="92" ry="20"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="34" cy="160" r="14"/><circle cx="222" cy="156" r="14"/></g>
+  <g class="tree ln"><circle cx="24" cy="182" r="12"/><circle cx="234" cy="180" r="12"/></g>
+  <!-- the arch -->
+  <path class="stone-side ln" d="M178 178 L190 171 V44 L178 51 Z"/>
+  <path class="stone-side ln" d="M76 51 L88 44 H190 L178 51 Z"/>
+  <path class="stone ln" d="M76 178 V51 H178 V178 H148 V122 A21 21 0 0 0 106 122 V178 Z"/>
+  <path class="stone-dark" d="M106 122 A21 21 0 0 1 148 122 V128 A21 21 0 0 0 106 128 Z" opacity=".6"/>
+  <path class="stone ln" d="M72 60 V51 H182 V60 Z"/>
+  <path class="stone ln" d="M72 90 V82 H182 V90 Z"/>
+  <path class="ln-thin" d="M76 70 H178"/>
+  <!-- carved panels and the spandrel figures, simplified -->
+  <path class="stone-side" d="M84 96 h12 v24 h-12 z M158 96 h12 v24 h-12 z M84 136 h12 v34 h-12 z M158 136 h12 v34 h-12 z" opacity=".8"/>
+  <path class="stone-side" d="M100 98 Q110 100 112 112 L104 116 Z M154 98 Q144 100 142 112 L150 116 Z" opacity=".8"/>
+  <path class="ln-thin" d="M127 101 V93 M120 101 H134"/>
+  <!-- the fountain -->
+  <ellipse class="stone-side ln" cx="128" cy="202" rx="42" ry="11"/>
+  <ellipse class="stone ln" cx="128" cy="198" rx="42" ry="11"/>
+  <ellipse class="water" cx="128" cy="198" rx="35" ry="7.5"/>
+  <path class="light" d="M126 197 C124 186 122 176 128 168 C134 176 132 186 130 197 Z" opacity=".9"/>
+  <path class="water ln-thin" d="M128 170 C120 176 116 186 114 196 M128 170 C136 176 140 186 142 196"/>
+</svg>

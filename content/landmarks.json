@@ -11073,6 +11073,550 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "the-battery",
+      "qid": "Q13689",
+      "osm": false,
+      "name": "The Battery",
+      "kind": "park",
+      "lat": 40.70361,
+      "lon": -74.01611,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/the-battery-day.png",
+        "night": "assets/landmarks/the-battery-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Battery is a big park at the very bottom tip of Manhattan. Its carousel lets you ride inside glowing glass fish!",
+        "spot": "Look, The Battery at the tip of Manhattan!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "south-street-seaport-museum",
+      "qid": "Q16025238",
+      "osm": false,
+      "name": "South Street Seaport Museum",
+      "kind": "museum",
+      "lat": 40.70663,
+      "lon": -74.00368,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/south-street-seaport-museum-day.png",
+        "night": "assets/landmarks/south-street-seaport-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum has real old sailing ships. The tall ship Wavertree is more than 100 years old!",
+        "spot": "Look for the tall ship masts at the Seaport!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "charging-bull",
+      "qid": "Q860129",
+      "osm": false,
+      "name": "Charging Bull",
+      "kind": "statue",
+      "lat": 40.70556,
+      "lon": -74.01344,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/charging-bull-day.png",
+        "night": "assets/landmarks/charging-bull-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Charging Bull is a big bronze bull statue near Wall Street. Lots of visitors line up to take a picture with it!",
+        "spot": "Can you spot the big bronze bull?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "governors-island",
+      "qid": "Q1190547",
+      "osm": false,
+      "name": "Governors Island",
+      "kind": "island",
+      "lat": 40.68899,
+      "lon": -74.01903,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/governors-island-day.png",
+        "night": "assets/landmarks/governors-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Governors Island is an island park you reach by ferry. It has hammocks, bike paths and long slides on a big hill!",
+        "spot": "Look, Governors Island out in the harbor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "washington-square-park",
+      "qid": "Q909592",
+      "osm": false,
+      "name": "Washington Square Park",
+      "kind": "park",
+      "lat": 40.73083,
+      "lon": -73.99778,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/washington-square-park-day.png",
+        "night": "assets/landmarks/washington-square-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Washington Square Park has a giant white marble arch and a big round fountain. Street musicians often play there!",
+        "spot": "Look, the big white arch!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-city-fire-museum",
+      "qid": "Q510422",
+      "osm": false,
+      "name": "New York City Fire Museum",
+      "kind": "museum",
+      "lat": 40.7256,
+      "lon": -74.00693,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-city-fire-museum-day.png",
+        "night": "assets/landmarks/new-york-city-fire-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Fire Museum lives in an old firehouse. Inside are shiny old fire engines, and some were once pulled by horses!",
+        "spot": "Look, the old firehouse museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-museum-of-the-american-indian",
+      "qid": "Q5539979",
+      "osm": false,
+      "name": "National Museum of the American Indian",
+      "kind": "museum",
+      "lat": 40.70403,
+      "lon": -74.01374,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-museum-of-the-american-indian-day.png",
+        "night": "assets/landmarks/national-museum-of-the-american-indian-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand old building with big statues out front is a free museum about the first peoples of the Americas.",
+        "spot": "Look, the grand museum with the big statues!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fraunces-tavern-museum",
+      "qid": "Q139243057",
+      "osm": false,
+      "name": "Fraunces Tavern Museum",
+      "kind": "museum",
+      "lat": 40.70339,
+      "lon": -74.01135,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lower-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fraunces-tavern-museum-day.png",
+        "night": "assets/landmarks/fraunces-tavern-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fraunces Tavern is an old brick inn. George Washington said goodbye to his army officers there in 1783!",
+        "spot": "Look, the old brick Fraunces Tavern!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "high-line",
+      "qid": "Q843869",
+      "osm": false,
+      "name": "High Line",
+      "kind": "park",
+      "lat": 40.7483,
+      "lon": -74.005,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/high-line-day.png",
+        "night": "assets/landmarks/high-line-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The High Line is a park built on an old railway up in the air! People walk among flowers above the streets.",
+        "spot": "Look up, it's the High Line park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "vessel",
+      "qid": "Q27988215",
+      "osm": false,
+      "name": "Vessel",
+      "kind": "landmark_building",
+      "lat": 40.7538,
+      "lon": -74.002,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/vessel-day.png",
+        "night": "assets/landmarks/vessel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Vessel is a giant copper-colored sculpture made of stairs. They criss-cross like a honeycomb!",
+        "spot": "Look, the honeycomb stairs of Vessel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "edge",
+      "qid": "Q118976798",
+      "osm": false,
+      "name": "Edge",
+      "kind": "observation_deck",
+      "lat": 40.75395,
+      "lon": -74.00067,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/edge-day.png",
+        "night": "assets/landmarks/edge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Edge is a sky deck that sticks out from the side of a very tall building. Part of its floor is glass, so you can look straight down!",
+        "spot": "Look up, the pointy sky deck!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "little-island",
+      "qid": "Q106910658",
+      "osm": false,
+      "name": "Little Island",
+      "kind": "park",
+      "lat": 40.74201,
+      "lon": -74.01061,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/little-island-day.png",
+        "night": "assets/landmarks/little-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Little Island is a park that sits above the Hudson River on concrete legs shaped like giant tulips.",
+        "spot": "Look, the park on tulip legs!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "intrepid-sea-air-space-museum",
+      "qid": "Q952270",
+      "osm": false,
+      "name": "Intrepid Sea, Air & Space Museum",
+      "kind": "museum",
+      "lat": 40.7646,
+      "lon": -73.9996,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/intrepid-sea-air-space-museum-day.png",
+        "night": "assets/landmarks/intrepid-sea-air-space-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Intrepid is a real aircraft carrier that became a museum. It has jets on its deck and a space shuttle too!",
+        "spot": "Look, a giant ship with planes on top!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bryant-park",
+      "qid": "Q995174",
+      "osm": false,
+      "name": "Bryant Park",
+      "kind": "park",
+      "lat": 40.75381,
+      "lon": -73.98361,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bryant-park-day.png",
+        "night": "assets/landmarks/bryant-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bryant Park has a big green lawn and a little carousel. In winter it gets an ice-skating rink!",
+        "spot": "Look, Bryant Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-public-library-main-branch",
+      "qid": "Q7013887",
+      "osm": false,
+      "name": "New York Public Library Main Branch",
+      "kind": "library",
+      "lat": 40.75334,
+      "lon": -73.98215,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-public-library-main-branch-day.png",
+        "night": "assets/landmarks/new-york-public-library-main-branch-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Two stone lions named Patience and Fortitude guard the front steps of this great library.",
+        "spot": "Can you spot the library lions?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "radio-city-music-hall",
+      "qid": "Q753437",
+      "osm": false,
+      "name": "Radio City Music Hall",
+      "kind": "concert_hall",
+      "lat": 40.75972,
+      "lon": -73.97917,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/radio-city-music-hall-day.png",
+        "night": "assets/landmarks/radio-city-music-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Radio City Music Hall is a famous theater. The Rockettes dance there in a big holiday show every winter!",
+        "spot": "Look, the bright lights of Radio City!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "moynihan-train-hall",
+      "qid": "Q104536857",
+      "osm": false,
+      "name": "Moynihan Train Hall",
+      "kind": "station",
+      "lat": 40.75131,
+      "lon": -73.99533,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "midtown-chelsea",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/moynihan-train-hall-day.png",
+        "night": "assets/landmarks/moynihan-train-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Moynihan Train Hall was built inside the old main post office. Its giant glass roof lets the daylight in!",
+        "spot": "Look, the train hall with the giant columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

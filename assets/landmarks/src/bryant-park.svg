@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bryant Park: the big flat lawn edged with gravel paths and rows of plane trees, the little striped-roof carousel, and the Midtown towers behind. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="104" ry="16"/>
+  <!-- towers behind -->
+  <path class="glass-side ln" d="M98 110 L106 106 V18 L98 22 Z"/>
+  <path class="glass ln" d="M76 110 V36 L98 22 V110 Z"/>
+  <path class="ln-thin" d="M84 32 V110 M91 27 V110"/>
+  <path class="steel-side ln" d="M154 110 L162 106 V40 L154 44 Z"/>
+  <path class="steel ln" d="M126 110 V44 H154 V110 Z"/>
+  <path class="window" d="M131 52 h5 v6 h-5 z M144 52 h5 v6 h-5 z M131 66 h5 v6 h-5 z M144 66 h5 v6 h-5 z M131 80 h5 v6 h-5 z M144 80 h5 v6 h-5 z M131 94 h5 v6 h-5 z M144 94 h5 v6 h-5 z"/>
+  <path class="stone-side ln" d="M206 110 L214 106 V58 L206 62 Z"/>
+  <path class="stone ln" d="M178 110 V62 H206 V110 Z"/>
+  <path class="window" d="M183 70 h5 v6 h-5 z M196 70 h5 v6 h-5 z M183 84 h5 v6 h-5 z M196 84 h5 v6 h-5 z M183 98 h5 v6 h-5 z M196 98 h5 v6 h-5 z"/>
+  <path class="stone-side ln" d="M34 110 L40 107 V70 L34 73 Z"/>
+  <path class="stone ln" d="M16 110 V73 H34 V110 Z"/>
+  <!-- the park -->
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="sand ln" d="M32 110 L224 110 L246 200 L10 200 Z"/>
+  <path class="grass ln" d="M56 124 L200 124 L214 186 L42 186 Z"/>
+  <path class="grass-dark" d="M50 150 L206 150 L214 186 L42 186 Z" opacity=".2"/>
+  <!-- rows of trees along both sides -->
+  <g class="tree-dark ln"><circle cx="38" cy="118" r="9"/><circle cx="218" cy="118" r="9"/><circle cx="30" cy="140" r="10"/><circle cx="226" cy="140" r="10"/></g>
+  <g class="tree ln"><circle cx="24" cy="164" r="11"/><circle cx="232" cy="164" r="11"/><circle cx="18" cy="188" r="11"/><circle cx="238" cy="188" r="11"/></g>
+  <!-- the carousel -->
+  <path class="stone ln" d="M98 196 V178 h60 v18 Z"/>
+  <path class="stone-side" d="M146 178 h12 v18 h-12 z" opacity=".8"/>
+  <g class="window"><path d="M104 182 h8 v10 h-8 z M118 182 h8 v10 h-8 z M132 182 h8 v10 h-8 z"/></g>
+  <path class="roof ln" d="M92 178 L128 156 L164 178 Z"/>
+  <path class="stone" d="M128 156 L110 178 H120 Z M128 156 L136 178 H146 Z"/>
+  <path class="ln-thin" d="M128 156 L110 178 M128 156 L120 178 M128 156 L136 178 M128 156 L146 178"/>
+  <path class="gold ln" d="M126 156 V148 l6 3 l-6 3"/>
+  <path class="stone-side ln" d="M94 200 V196 h68 v4 Z"/>
+</svg>
