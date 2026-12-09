@@ -185,3 +185,67 @@ def load(env=os.environ, fetch=None):
         raise Unavailable('nothing has been published yet')
     flags = fetch('GET', '/rest/v1/feature_flags?select=key,enabled,rollout_percent', None)
     return manifest, flags if isinstance(flags, list) else []
+
+
+# ---------------------------------------------------------------- landmark art (Stage 2, docs/LANDMARKS.md)
+
+LANDMARK_ID = re.compile(r'[a-z0-9][a-z0-9_-]{1,48}')
+ART_MAX = 600_000   # bytes; approved art is 256 px
+
+
+def check_landmark(l):
+    """A published landmark from current_landmarks(), checked like content: returns the problem, or None."""
+    if not isinstance(l, dict):
+        return 'not a record'
+    lid = l.get('id') or ''
+    if not LANDMARK_ID.fullmatch(lid):
+        return 'bad id'
+    if not isinstance(l.get('name'), str) or not 0 < len(l['name']) <= 80:
+        return 'bad name'
+    if not re.fullmatch(r'[a-z][a-z_]{1,31}', str(l.get('kind') or '')):
+        return 'bad kind'
+    try:
+        lat, lon = float(l['lat']), float(l['lon'])
+    except (KeyError, TypeError, ValueError):
+        return 'no position'
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return 'bad position'
+    for k in ('day', 'night'):
+        if not re.fullmatch(rf'landmarks/{re.escape(lid)}/[a-z0-9-]+\.png', str(l.get(k) or '')):
+            return f'no approved {k} art'
+    return None
+
+
+def load_landmarks(stage, env=os.environ, fetch=None, download=None, log=print):
+    """Published landmarks with their art copied into the build (stage/art/landmarks/), so they work offline.
+    A landmark with a problem, or whose art can't be fetched, is left out; it never stops the build."""
+    fetch = fetch or http_fetch(env)
+    rows = fetch('POST', '/rest/v1/rpc/current_landmarks', {})
+    if not isinstance(rows, list):
+        raise Unavailable('current_landmarks() did not answer with a list')
+    base = env.get('VITE_SUPABASE_URL', '').rstrip('/') + '/storage/v1/object/public/public-assets/'
+    download = download or (lambda path: urllib.request.urlopen(base + path, timeout=TIMEOUT).read(ART_MAX + 1))
+    out = []
+    for l in rows:
+        why = check_landmark(l)
+        if not why:
+            try:
+                files = {}
+                for k in ('day', 'night'):
+                    data = download(l[k])
+                    if len(data) > ART_MAX or not data.startswith(b'\x89PNG'):
+                        raise ValueError(f'{k} art is not a small PNG')
+                    files[k] = data
+            except Exception as e:
+                why = f'art not fetched ({e})'
+        if why:
+            log(f"  ! landmark {l.get('id') if isinstance(l, dict) else '?'} left out: {why}")
+            continue
+        os.makedirs(os.path.join(stage, 'art', 'landmarks'), exist_ok=True)
+        for k, data in files.items():
+            open(os.path.join(stage, 'art', 'landmarks', f"{l['id']}-{k}.png"), 'wb').write(data)
+        anchor = l.get('anchor') if isinstance(l.get('anchor'), list) and len(l['anchor']) == 2 else [0.5, 0.86]
+        out.append({'id': l['id'], 'name': l['name'], 'kind': l['kind'], 'lat': round(float(l['lat']), 5), 'lon': round(float(l['lon']), 5),
+                    'rot': l.get('rot'), 'notability': l.get('notability') or 0, 'anchor': anchor,
+                    'day': f"art/landmarks/{l['id']}-day.png", 'night': f"art/landmarks/{l['id']}-night.png"})
+    return out

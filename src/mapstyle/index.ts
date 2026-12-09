@@ -5,6 +5,7 @@
 // Nothing here talks to a server. Everything is drawn from the map tiles the game already has.
 
 import { bridgesFrom, type Line } from './bridges';
+export { attachLandmarks, loadPack, tierFor } from './landmarks';
 
 type P = Record<string, string | number>;
 export interface Opts { world: any; mode: 'day' | 'night'; simple: boolean; attribution: string; glyphs: string }

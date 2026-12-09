@@ -7,6 +7,7 @@ import type {
   Role, Row, StaffMember, Status,
 } from './api';
 import { AdminError } from './api';
+import { demoLandmarks } from './landmarks';
 import SCHEMA from '../../content/schema.json';
 
 const now = () => new Date().toISOString();
@@ -21,6 +22,8 @@ const ROLES: Role[] = [
 
 export class DemoAdminApi implements AdminApi {
   readonly mode = 'demo' as const;
+  private lm = demoLandmarks();
+  landmarks() { return this.lm; }
   private tables: Record<CatalogTable, Row[]> = {
     questions: [], vehicles: [], collectibles: [], expeditions: [], reward_definitions: [], question_categories: [], collectible_categories: [],
   };

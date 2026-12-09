@@ -43,5 +43,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/landmarks.ts": {
+      "maxDuration": 300
+    }
+  }
 }

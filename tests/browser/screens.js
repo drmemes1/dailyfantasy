@@ -537,4 +537,57 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script or style errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  // Stage 2, landmark art (flag landmark_art): a published landmark's sprite stands on its spot with its name, from the
+  // pack that ships with the build, and nothing is added without the flag. The Studio's Landmarks page reviews drafts.
+  ['landmark art (landmark_art): the sprite is drawn only with the flag; the Studio queue approves and rejects', async (b, U, c) => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+    const pack = { places: [{ id: 'test-bridge', name: 'Test Bridge Tower', kind: 'suspension_bridge', lat: 37.8077, lon: -122.4745, rot: null, notability: 0.9, anchor: [0.5, 0.86],
+      day: 'art/landmarks/test-bridge-day.png', night: 'art/landmarks/test-bridge-night.png' }], kinds: [] };
+    const fake = async p => {
+      await p.route('**/content/landmarks.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(pack) }));
+      await p.route('**/art/landmarks/*.png', r => r.fulfill({ contentType: 'image/png', body: png }));
+    };
+    const off = await open(b, U, '?sim=sample&speed=4&flags=map_style_v2', { before: fake });
+    await startTrip(off);
+    await off.waitForSelector('#map canvas', { timeout: 30000 });
+    await off.waitForTimeout(2500);
+    c.ok(!(await off.evaluate(() => WorldMap.has('landmark-art'))), 'without the flag no landmark layer is added');
+    await off.close();
+
+    const p = await open(b, U, '?sim=sample&speed=4&flags=map_style_v2,landmark_art', { before: fake });
+    await startTrip(p);
+    await p.waitForSelector('#map canvas', { timeout: 30000 });
+    await p.waitForFunction(() => WorldMap.has('landmark-art', 'm2lm-test-bridge-day') || WorldMap.has('landmark-art', 'm2lm-test-bridge-night'), null, { timeout: 20000 });
+    c.ok(true, 'with the flag the landmark sprite is loaded and its layer drawn');
+    const cached = await p.evaluate(async () => !!(await (await caches.open('groo-landmarks-1')).match(new URL('content/landmarks.json', location.href).href)));
+    c.ok(cached, 'the landmark pack is kept for offline drives');
+    c.ok(p.errs.length === 0, 'no script or style errors ' + p.errs.join(' | '));
+    await p.close();
+
+    // The Studio (demo data): load the found places, draw one, reject it with a reason, draw again and approve, publish.
+    const s = await open(b, U, 'admin?demo#/landmarks');
+    await s.waitForSelector('text=Load the 30 found places');
+    await s.click('text=Load the 30 found places');
+    await s.waitForSelector('text=All landmarks (30)');
+    const row = s.locator('tr', { hasText: 'Chrysler Building' });
+    await row.locator('button', { hasText: 'Draw' }).click();
+    await s.waitForSelector('text=Waiting for review (1)');
+    c.ok(await s.isVisible('.lm-map[data-mode=day]') && await s.isVisible('.lm-map[data-mode=night]'), 'the draft is shown on the real map by day and by night');
+    await s.click('button.danger:has-text("Reject")');
+    await s.click('.modal footer button.primary');
+    c.ok(await s.isVisible('.modal'), 'a rejection needs a reason');
+    await s.fill('.modal textarea', 'The crown is the wrong shape');
+    await s.click('.modal footer button.primary');
+    await s.waitForSelector('text=Waiting for review (0)');
+    c.ok(await row.textContent().then(t => t.includes('rejected') && t.includes('The crown is the wrong shape')), 'the reason is kept with the place');
+    await row.locator('button', { hasText: 'Draw' }).click();
+    await s.waitForSelector('text=Waiting for review (1)');
+    await s.click('button.primary:has-text("Approve")');
+    await s.waitForSelector('text=Waiting for review (0)');
+    await row.locator('button', { hasText: 'Publish' }).click();
+    await s.waitForFunction(() => [...document.querySelectorAll('tr')].some(r => r.textContent.includes('Chrysler Building') && r.textContent.includes('published')));
+    c.ok(true, 'approved art is published');
+    c.ok(s.errs.length === 0, 'no Studio errors ' + s.errs.join(' | '));
+    await s.close();
+  }],
 ];

@@ -27,7 +27,7 @@ describe('schema', () => {
                                     where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') order by 1`);
     // The car pairs and syncs without signing in; its device secret is what these check (tests/db/accounts.test.ts).
     // A car's own Tesla link works the same way, with its own secret (tests/db/tesla.test.ts).
-    expect(callable.map(r => r.proname)).toEqual(['current_content_manifest', 'device_call', 'device_unlink', 'get_public_config', 'pair_start', 'pair_status',
+    expect(callable.map(r => r.proname)).toEqual(['current_content_manifest', 'current_landmarks', 'device_call', 'device_unlink', 'get_public_config', 'pair_start', 'pair_status',
       'tesla_car_create', 'tesla_car_forget', 'tesla_car_get', 'tesla_car_save', 'tesla_car_spend']);
   });
 

@@ -2,6 +2,7 @@
 // signed-in staff member's session, so the database (Row Level Security and the admin_* functions) decides what is
 // allowed: the dashboard only hides what it knows will be refused. The demo version (demo.ts) keeps data in memory.
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { liveLandmarks, type LandmarkApi } from './landmarks';
 
 export type Status = 'draft' | 'review' | 'approved' | 'published' | 'archived';
 export const STATUSES: Status[] = ['draft', 'review', 'approved', 'published', 'archived'];
@@ -79,6 +80,8 @@ export interface AdminApi {
   processDeletion(id: string): Promise<void>;
   reconcile(): Promise<WalletCheck[]>;
   adjustWallet(profileId: string, amount: number, reason: string): Promise<void>;
+  /** Landmark art (docs/LANDMARKS.md): its own small API, in src/admin/landmarks.ts. */
+  landmarks(): LandmarkApi;
 }
 
 // A database refusal, shown to staff as it is: the message says which permission or rule refused.
@@ -96,6 +99,8 @@ const SEARCH_COLUMN: Partial<Record<CatalogTable, string>> = { questions: 'promp
 export class LiveAdminApi implements AdminApi {
   readonly mode = 'live' as const;
   constructor(private sb: SupabaseClient) {}
+
+  landmarks() { return liveLandmarks(this.sb); }
 
   async me() {
     const { data } = await this.sb.auth.getUser();

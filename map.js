@@ -4,7 +4,7 @@
 // Nobody touches this map: it has no buttons, and it only moves slowly with the car.
 const WorldMap = (() => {
   let world, el, tier = null, map = null, chest = null, chestEl = null, trail = [];
-  let bear = 0, zoom = 16, why = '', simple = false;
+  let bear = 0, zoom = 16, why = '', simple = false, landmarkPack = null;
   const PITCH = 40;   // a gentle tilt: you can see what is ahead, but shapes stay flat and calm
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const pal = () => world.palette[dark.matches ? 'night' : 'day'];
@@ -31,7 +31,9 @@ const WorldMap = (() => {
     if (!hasWebGL()) { why = 'this screen cannot draw 3D maps'; return (tier = null); }
     try {
       await Promise.all([load('script', { src: 'vendor/maplibre-gl.js' }), load('link', { rel: 'stylesheet', href: 'vendor/maplibre-gl.css' })]);
-      if (typeof Flags !== 'undefined' && Flags.on('map_style_v2')) await load('script', { src: 'mapstyle.js' }).catch(() => {});   // the first map if it fails
+      const art = typeof Flags !== 'undefined' && Flags.on('landmark_art');   // landmark art (docs/LANDMARKS.md) lives in mapstyle.js too
+      if (typeof Flags !== 'undefined' && (Flags.on('map_style_v2') || art)) await load('script', { src: 'mapstyle.js' }).catch(() => {});   // the first map if it fails
+      if (art && window.GrooMapStyle) landmarkPack = GrooMapStyle.loadPack();   // kept for offline drives
       maplibregl.addProtocol('trt', async p => { const [z, x, y] = p.url.slice(6).split('/').map(Number); return { data: await Tiles.raw(z, x, y) }; });
       return (tier = 'gl');
     } catch (e) { why = 'the map did not load'; return (tier = null); }
@@ -117,6 +119,7 @@ const WorldMap = (() => {
       const [kind, mode] = e.id.split('-'); if (kind === 'trees' || kind === 'waves') map.addImage(e.id, patternData(kind, world.palette[mode] || pal())); });
     dark.addEventListener('change', () => map.setStyle(style()));
     if (v2()) GrooMapStyle.attach(map, { world, mode: () => (dark.matches ? 'night' : 'day'), simple: () => simple, game: document.getElementById('game'), car: document.getElementById('car') });
+    if (landmarkPack && window.GrooMapStyle) landmarkPack.then(pack => pack && map && GrooMapStyle.attachLandmarks(map, { pack, mode: () => (dark.matches ? 'night' : 'day') }));
     requestAnimationFrame(countFrames);
   }
   function setLine(id, coords) { if (map && map.getSource(id)) map.getSource(id).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords.length > 1 ? coords : [] } }); }
@@ -233,5 +236,6 @@ const WorldMap = (() => {
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
   const marker = (el, lat, lon) => map ? new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([lon, lat]).addTo(map) : null;
-  return { init, follow, marker, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
+  return { init, follow, marker, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
+    has: (layer, image) => !!(map && map.getLayer(layer) && (!image || map.hasImage(image))) };
 })();
