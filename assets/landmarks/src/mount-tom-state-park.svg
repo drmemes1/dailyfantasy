@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mount Tom State Park: the wooded mountain with its round stone lookout tower on the summit, and the pond with a sandy swimming beach below. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="18"/>
+  <!-- the mountain -->
+  <path class="tree-dark ln" d="M4 196 C30 140 76 76 128 66 C176 74 222 136 252 196 Z"/>
+  <path class="tree" d="M24 186 C48 140 84 92 128 78 C104 108 84 150 76 190 Z" opacity=".8"/>
+  <g class="tree ln"><circle cx="70" cy="132" r="9"/><circle cx="96" cy="104" r="8"/><circle cx="170" cy="112" r="8"/><circle cx="200" cy="150" r="9"/><circle cx="44" cy="170" r="9"/></g>
+  <!-- the stone tower on top -->
+  <g transform="translate(128 72) scale(1.6) translate(-128 -70)">
+  <path class="stone-side ln" d="M138 70 L144 66 V30 L138 34 Z"/>
+  <path class="stone ln" d="M116 70 V34 H138 V70 Z"/>
+  <path class="stone ln" d="M112 34 V24 H142 V34 Z"/>
+  <path class="stone-side ln" d="M142 34 L148 30 V20 L142 24 Z"/>
+  <path class="stone ln" d="M112 24 h6 v-6 h-6 z M124 24 h6 v-6 h-6 z M136 24 h6 v-6 h-6 z"/>
+  <path class="ln-thin" d="M116 46 H138 M116 58 H138 M122 34 V46 M132 46 V58 M124 58 V70" opacity=".5"/>
+  <path class="steel-dark ln" d="M124 70 V58 A3 3 0 0 1 130 58 V70 Z"/>
+  <path class="window" d="M125 38 h4 v6 h-4 z"/>
+  </g>
+  <!-- the pond and beach -->
+  <path class="sand ln" d="M20 214 C24 196 60 184 128 184 C196 184 236 196 236 214 Z"/>
+  <path class="water ln" d="M40 214 C50 200 90 192 128 192 C170 192 216 200 226 214 Z"/>
+  <path class="water-dark" d="M70 214 C90 206 170 206 196 214 Z" opacity=".7"/>
+  <path class="light" d="M96 200 h20 v2 h-20 z M150 204 h16 v2 h-16 z" opacity=".7"/>
+</svg>

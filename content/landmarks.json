@@ -17505,6 +17505,518 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-compounce",
+      "qid": "Q3216454",
+      "osm": false,
+      "name": "Lake Compounce",
+      "kind": "park",
+      "lat": 41.64167,
+      "lon": -72.92333,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-britain-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-compounce-day.png",
+        "night": "assets/landmarks/lake-compounce-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lake Compounce opened way back in 1846. It's the oldest amusement park in America that has never stopped running!",
+        "spot": "Look, the Lake Compounce roller coaster!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-england-carousel-museum",
+      "qid": null,
+      "osm": true,
+      "name": "New England Carousel Museum",
+      "kind": "museum",
+      "lat": 41.67102,
+      "lon": -72.93961,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-britain-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-england-carousel-museum-day.png",
+        "night": "assets/landmarks/new-england-carousel-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is full of old carousel horses, carved from wood and painted by hand a long time ago.",
+        "spot": "There's the carousel museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "american-clock-and-watch-museum",
+      "qid": "Q4743426",
+      "osm": false,
+      "name": "American Clock & Watch Museum",
+      "kind": "museum",
+      "lat": 41.67957,
+      "lon": -72.94078,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-britain-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/american-clock-and-watch-museum-day.png",
+        "night": "assets/landmarks/american-clock-and-watch-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bristol was once a busy clock-making town. This museum is full of clocks, and many of them tick and chime!",
+        "spot": "Look, the clock museum! Tick, tock!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-britain-museum-of-american-art",
+      "qid": "Q7005718",
+      "osm": false,
+      "name": "New Britain Museum of American Art",
+      "kind": "museum",
+      "lat": 41.66432,
+      "lon": -72.7916,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-britain-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-britain-museum-of-american-art-day.png",
+        "night": "assets/landmarks/new-britain-museum-of-american-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is all about art made in America, from old paintings to brand-new works.",
+        "spot": "Look, the art museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "walnut-hill-park",
+      "qid": "Q31823831",
+      "osm": false,
+      "name": "Walnut Hill Park",
+      "kind": "park",
+      "lat": 41.66121,
+      "lon": -72.79038,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-britain-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/walnut-hill-park-day.png",
+        "night": "assets/landmarks/walnut-hill-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Walnut Hill Park was planned by Frederick Law Olmsted, the same designer who helped create Central Park in New York!",
+        "spot": "There's Walnut Hill Park, with its tall stone tower on top!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hill-stead-museum",
+      "qid": "Q1618645",
+      "osm": false,
+      "name": "Hill-Stead Museum",
+      "kind": "museum",
+      "lat": 41.72193,
+      "lon": -72.82027,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-britain-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hill-stead-museum-day.png",
+        "night": "assets/landmarks/hill-stead-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big white house is now a museum, with famous paintings by artists like Claude Monet hanging on its walls.",
+        "spot": "Look, the big white Hill-Stead house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-britain-stadium",
+      "qid": "Q14715022",
+      "osm": false,
+      "name": "New Britain Stadium",
+      "kind": "stadium",
+      "lat": 41.64855,
+      "lon": -72.77513,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-britain-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-britain-stadium-day.png",
+        "night": "assets/landmarks/new-britain-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A baseball park where families cheer, munch snacks and watch for home runs on summer nights.",
+        "spot": "Look, a baseball stadium!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mount-tom-state-park",
+      "qid": "Q14715015",
+      "osm": false,
+      "name": "Mount Tom State Park",
+      "kind": "park",
+      "lat": 41.6925,
+      "lon": -73.27944,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "litchfield-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mount-tom-state-park-day.png",
+        "night": "assets/landmarks/mount-tom-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A stone lookout tower sits on top of Mount Tom. Down below there's a pond where families swim in summer.",
+        "spot": "There's Mount Tom, with its stone tower on top!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "topsmead-state-forest",
+      "qid": "Q7825165",
+      "osm": false,
+      "name": "Topsmead State Forest",
+      "kind": "landmark_building",
+      "lat": 41.747,
+      "lon": -73.16,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "litchfield-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/topsmead-state-forest-day.png",
+        "night": "assets/landmarks/topsmead-state-forest-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Topsmead is a storybook English-style cottage on a hilltop, with meadows and woods all around to explore.",
+        "spot": "Look, the storybook cottage at Topsmead!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "railroad-museum-of-new-england",
+      "qid": "Q7284063",
+      "osm": false,
+      "name": "Railroad Museum of New England",
+      "kind": "museum",
+      "lat": 41.67354,
+      "lon": -73.06794,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "litchfield-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/railroad-museum-of-new-england-day.png",
+        "night": "assets/landmarks/railroad-museum-of-new-england-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At this railroad museum you can ride a real train along the Naugatuck River. All aboard!",
+        "spot": "There's the old train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "warner-theatre",
+      "qid": null,
+      "osm": true,
+      "name": "Warner Theatre",
+      "kind": "theatre",
+      "lat": 41.80196,
+      "lon": -73.12085,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "litchfield-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/warner-theatre-day.png",
+        "night": "assets/landmarks/warner-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Warner Theatre was built long ago as a fancy movie palace. Today it has plays, music and shows.",
+        "spot": "Look, the Warner Theatre's tall sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "thomaston-opera-house",
+      "qid": "Q7795597",
+      "osm": false,
+      "name": "Thomaston Opera House",
+      "kind": "opera_house",
+      "lat": 41.6729,
+      "lon": -73.07528,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "litchfield-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thomaston-opera-house-day.png",
+        "night": "assets/landmarks/thomaston-opera-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This brick building with a tall clock tower holds a real theatre, where people come to see plays and concerts.",
+        "spot": "Look, the clock tower on the opera house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "quassy-amusement-park",
+      "qid": "Q12066678",
+      "osm": false,
+      "name": "Quassy Amusement Park",
+      "kind": "park",
+      "lat": 41.52811,
+      "lon": -73.15034,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "waterbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/quassy-amusement-park-day.png",
+        "night": "assets/landmarks/quassy-amusement-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Quassy is an amusement park right beside a lake, with a wooden roller coaster and a splashy water park.",
+        "spot": "Look, Quassy by the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "waterbury-union-station",
+      "qid": "Q7973922",
+      "osm": false,
+      "name": "Waterbury Union Station",
+      "kind": "station",
+      "lat": 41.5544,
+      "lon": -73.047,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "waterbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/waterbury-union-station-day.png",
+        "night": "assets/landmarks/waterbury-union-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall clock tower was built to look like a famous old tower in Siena, Italy. You can see it from all over Waterbury!",
+        "spot": "There's the tall clock tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mattatuck-museum",
+      "qid": "Q6789613",
+      "osm": false,
+      "name": "Mattatuck Museum",
+      "kind": "museum",
+      "lat": 41.55741,
+      "lon": -73.04323,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "waterbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mattatuck-museum-day.png",
+        "night": "assets/landmarks/mattatuck-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Waterbury was once called the Brass City. This museum shares the city's art and its history.",
+        "spot": "There's the Mattatuck Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "palace-theater",
+      "qid": null,
+      "osm": true,
+      "name": "Palace Theater",
+      "kind": "theatre",
+      "lat": 41.55496,
+      "lon": -73.03928,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "waterbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/palace-theater-day.png",
+        "night": "assets/landmarks/palace-theater-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Palace Theater opened in 1922. Today it hosts big Broadway shows, concerts and family performances.",
+        "spot": "Look, the Palace Theater!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
