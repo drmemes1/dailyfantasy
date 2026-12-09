@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Denison Pequotsepos Nature Center, Mystic: the wooden nature center in the woods, a trail and a little boardwalk over the pond, and an owl watching from its perch. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- woods behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="120" r="22"/><circle cx="84" cy="104" r="22"/><circle cx="176" cy="104" r="20"/><circle cx="222" cy="122" r="22"/></g>
+  <g class="tree ln"><circle cx="62" cy="128" r="20"/><circle cx="198" cy="128" r="20"/><circle cx="130" cy="96" r="18"/></g>
+  <!-- the nature center -->
+  <path class="roof-side ln" d="M176 180 L190 172 V128 L176 136 Z"/>
+  <path class="roof ln" d="M80 180 V136 H176 V180 Z"/>
+  <path class="ln-thin" d="M80 146 H176 M80 156 H176 M80 166 H176" opacity=".45"/>
+  <path class="tree-dark ln" d="M70 140 L96 112 H170 L196 132 L186 140 Z"/>
+  <path class="tree ln" d="M70 140 L96 112 H162 L186 140 Z"/>
+  <g class="window"><path d="M90 148 h16 v18 h-16 z M150 148 h16 v18 h-16 z"/><path d="M118 150 h20 v30 h-20 z"/></g>
+  <path class="ln-thin" d="M98 148 v18 M158 148 v18 M128 150 v30"/>
+  <!-- the pond with a boardwalk -->
+  <path class="water ln" d="M150 210 C150 196 190 190 218 194 C238 198 240 210 226 216 C206 222 160 222 150 210 Z"/>
+  <path class="sand ln" d="M150 200 L232 200 L232 206 L150 206 Z"/>
+  <path class="ln-thin" d="M160 206 v6 M180 206 v8 M200 206 v8 M220 206 v6"/>
+  <!-- trail -->
+  <path class="sand ln" d="M128 182 C124 196 96 204 70 222 L58 222 C84 202 112 194 118 182 Z"/>
+  <!-- the owl on its perch -->
+  <path class="roof-side ln" d="M38 214 V170 h6 v44 Z"/>
+  <path class="roof-side ln" d="M28 172 h28 v4 h-28 z"/>
+  <path class="stone-dark ln" d="M30 172 C28 158 32 146 41 144 C50 146 54 158 52 172 Z"/>
+  <path class="stone ln" d="M34 168 C34 160 37 156 41 156 C45 156 48 160 48 168 Z"/>
+  <circle class="light ln" cx="37" cy="152" r="4"/><circle class="light ln" cx="45" cy="152" r="4"/>
+  <circle class="line" cx="37" cy="152" r="1.6"/><circle class="line" cx="45" cy="152" r="1.6"/>
+  <path class="gold ln" d="M40 156 L41 159 L42 156 Z"/>
+  <path class="stone-dark ln" d="M33 146 L32 140 L37 144 Z M49 146 L50 140 L45 144 Z"/>
+</svg>

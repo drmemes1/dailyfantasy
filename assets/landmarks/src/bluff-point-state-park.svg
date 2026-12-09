@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bluff Point State Park, Groton: the wild wooded point pushing out into the sea, its rocky bluff at the tip and the long sandy beach curving along its side. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the sea -->
+  <path class="water ln" d="M8 118 L248 118 L248 214 L8 214 Z"/>
+  <path class="water-dark" d="M190 196 h40 M200 176 h34 M20 136 h30 M150 132 h40" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <!-- the long beach -->
+  <path class="sand ln" d="M8 214 C30 190 60 172 100 162 C130 156 150 160 170 170 C160 178 130 176 104 184 C70 194 46 206 32 214 Z"/>
+  <!-- the point: woods -->
+  <path class="grass ln" d="M8 214 L8 128 C40 120 90 122 130 128 C164 132 186 140 196 150 C186 160 168 164 150 160 C120 156 90 164 60 182 C40 194 22 206 8 214 Z"/>
+  <g class="tree-dark ln"><circle cx="24" cy="146" r="13"/><circle cx="62" cy="138" r="13"/><circle cx="100" cy="138" r="12"/><circle cx="40" cy="176" r="11"/></g>
+  <g class="tree ln"><circle cx="40" cy="152" r="12"/><circle cx="80" cy="148" r="12"/><circle cx="118" cy="146" r="10"/><circle cx="18" cy="188" r="10"/><circle cx="60" cy="164" r="10"/></g>
+  <!-- the rocky bluff at the tip -->
+  <path class="stone-dark ln" d="M140 148 C150 134 176 132 196 144 L204 152 C196 162 176 166 156 162 Z"/>
+  <path class="stone-side ln" d="M150 146 C160 138 178 138 192 146 L196 152 C186 158 168 158 156 156 Z"/>
+  <path class="stone ln" d="M156 146 C162 142 172 142 180 146 C172 148 164 150 156 150 Z"/>
+  <!-- rocks in the water -->
+  <g class="stone-dark ln"><path d="M212 160 C214 154 222 154 224 160 Z M226 166 C228 162 234 162 236 166 Z"/></g>
+  <!-- a gull -->
+  <path class="ln-thin" d="M196 100 q6 -6 12 0 q6 -6 12 0"/>
+  <!-- waves breaking on the beach -->
+  <path class="light ln-thin" d="M44 206 C60 194 80 184 104 178 M120 172 C134 168 148 168 160 172"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mystic Aquarium: the aquarium building with its curving glass front and wave-shaped roof, and a white beluga whale swimming in the big outdoor pool. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="22" opacity=".35"/>
+  <!-- the building -->
+  <path class="stone-side ln" d="M200 160 L216 150 V92 L200 102 Z"/>
+  <path class="stone ln" d="M40 160 V102 H200 V160 Z"/>
+  <path class="glass ln" d="M70 160 V118 C90 106 150 106 170 118 V160 Z"/>
+  <path class="ln-thin" d="M90 112 V160 M110 109 V160 M130 109 V160 M150 112 V160 M70 136 H170"/>
+  <g class="window"><path d="M48 116 h12 v12 h-12 z M48 138 h12 v12 h-12 z M180 116 h12 v12 h-12 z M180 138 h12 v12 h-12 z"/></g>
+  <!-- the wave roof -->
+  <path class="water-dark ln" d="M200 102 L216 92 C206 84 196 84 188 90 Z"/>
+  <path class="water ln" d="M34 104 C50 84 70 84 84 96 C100 80 124 80 140 96 C156 80 180 80 194 96 C200 90 206 92 206 104 Z"/>
+  <path class="light" d="M60 92 C66 88 74 88 78 92 C72 90 66 90 60 94 Z M114 88 C120 84 128 84 132 88 C126 86 120 86 114 90 Z M168 88 C174 84 182 84 186 88 C180 86 174 86 168 90 Z"/>
+  <!-- the outdoor pool -->
+  <path class="stone-side ln" d="M30 186 C30 172 90 166 128 166 C170 166 226 172 226 186 C226 200 170 208 128 208 C86 208 30 200 30 186 Z"/>
+  <path class="water ln" d="M38 186 C38 176 92 172 128 172 C166 172 218 176 218 186 C218 196 166 202 128 202 C90 202 38 196 38 186 Z"/>
+  <path class="water-dark" d="M60 194 C90 202 170 202 200 192 C180 202 80 204 60 194 Z" opacity=".7"/>
+  <!-- the beluga -->
+  <path class="stone ln" d="M84 186 C90 174 110 170 130 172 C146 172 158 176 166 182 C172 178 180 174 184 176 C182 180 180 184 176 186 C180 188 184 192 184 196 C178 196 172 192 166 190 C154 196 132 198 112 196 C98 195 86 192 84 186 Z"/>
+  <path class="stone-side" d="M96 190 C110 196 140 196 160 190 C150 196 120 198 100 194 Z" opacity=".8"/>
+  <path class="stone ln" d="M90 178 C88 170 96 166 102 172 Z"/>
+  <path class="light ln-thin" d="M186 170 q4 -6 8 0 M190 166 v-6"/>
+  <circle class="line" cx="94" cy="182" r="1.6"/>
+  <path class="ln-thin" d="M86 188 C90 190 94 190 96 188"/>
+  <g class="tree ln"><circle cx="22" cy="170" r="11"/><circle cx="232" cy="168" r="11"/></g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mystic Seaport Museum: the old whaling ship Charles W. Morgan tied up at the wooden wharf of the seaport village, its three tall masts and rigging over the Mystic River, with a little white lighthouse and old shingled shops. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="102" ry="18"/>
+  <!-- the river -->
+  <path class="water ln" d="M8 150 L248 150 L248 194 L8 194 Z"/>
+  <path class="water-dark" d="M20 186 h40 M150 188 h50" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <!-- the rigging (cables) -->
+  <path class="cable ln-thin" d="M24 150 L66 36 L118 24 L170 36 L230 150 M66 36 L50 150 M118 24 L102 150 M118 24 L140 150 M170 36 L190 150"/>
+  <!-- masts and yards -->
+  <path class="roof-side ln" d="M64 152 V36 h4 v116 Z M116 152 V22 h4 v130 Z M168 152 V34 h4 v118 Z"/>
+  <path class="roof-side ln" d="M50 66 h34 v3 h-34 z M54 92 h26 v3 h-26 z M98 52 h40 v3 h-40 z M102 80 h32 v3 h-32 z M152 64 h36 v3 h-36 z M156 92 h28 v3 h-28 z"/>
+  <!-- furled sails -->
+  <g class="stone ln"><path d="M52 69 h30 v4 h-30 z M100 55 h36 v4 h-36 z M154 67 h32 v4 h-32 z"/></g>
+  <!-- the hull -->
+  <path class="steel-dark ln" d="M28 146 L220 146 C214 160 206 170 196 172 L50 172 C40 168 32 158 28 146 Z"/>
+  <path class="stone ln" d="M30 150 L218 150 L216 156 L32 156 Z"/>
+  <g class="steel-dark"><path d="M50 151 h6 v4 h-6 z M70 151 h6 v4 h-6 z M90 151 h6 v4 h-6 z M110 151 h6 v4 h-6 z M130 151 h6 v4 h-6 z M150 151 h6 v4 h-6 z M170 151 h6 v4 h-6 z M190 151 h6 v4 h-6 z"/></g>
+  <path class="roof-side ln" d="M220 146 L240 136 L238 140 L222 150 Z"/>
+  <!-- the wharf -->
+  <path class="roof-side ln" d="M8 194 L248 194 L248 202 L8 202 Z"/>
+  <path class="sand ln" d="M8 180 L248 180 L248 194 L8 194 Z"/>
+  <path class="ln-thin" d="M20 180 v14 M44 180 v14 M68 180 v14 M92 180 v14 M116 180 v14 M140 180 v14 M164 180 v14 M188 180 v14 M212 180 v14 M236 180 v14" opacity=".5"/>
+  <path class="roof-side ln" d="M30 202 v12 M90 202 v12 M150 202 v12 M210 202 v12" fill="none"/>
+  <!-- little lighthouse on the wharf -->
+  <path class="stone-side ln" d="M228 182 L234 182 L232 148 L228 148 Z"/>
+  <path class="stone ln" d="M218 182 L228 182 L228 148 L221 148 Z"/>
+  <path class="window" d="M220 140 h12 v8 h-12 z"/>
+  <path class="roof ln" d="M217 140 L226 130 L235 140 Z"/>
+  <!-- shingled shop -->
+  <path class="stone-dark ln" d="M6 180 V160 L18 150 L30 160 V180 Z"/>
+  <path class="roof ln" d="M4 162 L18 148 L32 162 L30 162 L18 152 L6 162 Z"/>
+  <path class="window" d="M14 166 h8 v8 h-8 z"/>
+</svg>

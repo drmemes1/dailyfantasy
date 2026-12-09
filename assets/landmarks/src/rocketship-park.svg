@@ -9,6 +9,7 @@
   <path class="steel ln" d="M184 156 H210 V160 H184 Z"/>
   <path class="cable ln-thin" d="M192 160 V186 M204 160 V186"/>
   <path class="roof ln" d="M189 186 h7 v3 h-7 z M201 186 h7 v3 h-7 z"/>
+  <g transform="translate(-30 -12) scale(1.25 1.06)">
   <!-- the rocket ship -->
   <path class="roof-side ln" d="M110 196 L92 206 L96 182 L110 176 Z"/>
   <path class="roof-side ln" d="M134 196 L156 206 L150 182 L134 176 Z"/>
@@ -23,6 +24,7 @@
   <path class="roof ln" d="M106 200 H138 L132 210 H112 Z"/>
   <!-- flames of paint at the bottom -->
   <path class="flame ln" d="M114 210 L118 222 L122 212 L126 222 L130 210 Z"/>
+  </g>
   <!-- slide off the side -->
   <path class="gold ln" d="M136 150 L164 196 L170 194 L142 146 Z"/>
   <path class="gold-dark" d="M164 196 L170 194 L172 200 L166 202 Z"/>
