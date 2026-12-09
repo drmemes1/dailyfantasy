@@ -667,7 +667,7 @@
         "Port Jefferson",
         "Smithtown"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "greenwich-ct",
@@ -734,7 +734,7 @@
       "towns": [
         "New Haven"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "mystic-ct",
@@ -748,7 +748,7 @@
         "Stonington",
         "Groton"
       ],
-      "done": null
+      "done": "2026-12-09"
     }
   ]
 }

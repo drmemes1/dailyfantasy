@@ -9825,6 +9825,710 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "harborfront-park",
+      "qid": null,
+      "osm": true,
+      "name": "Harborfront Park",
+      "kind": "park",
+      "lat": 40.94913,
+      "lon": -73.0675,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jefferson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/harborfront-park-day.png",
+        "night": "assets/landmarks/harborfront-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park sits right on Port Jefferson Harbor, where big ferries sail across Long Island Sound to Connecticut.",
+        "spot": "Look, a park right by the harbor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "theatre-three",
+      "qid": "Q7777453",
+      "osm": false,
+      "name": "Theatre Three",
+      "kind": "theatre",
+      "lat": 40.9438,
+      "lon": -73.0679,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jefferson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/theatre-three-day.png",
+        "night": "assets/landmarks/theatre-three-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Every winter this theatre puts on A Christmas Carol, a holiday show families have enjoyed here for many years.",
+        "spot": "Look, Theatre Three, where stories come alive on stage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "port-jefferson-station",
+      "qid": "Q7230719",
+      "osm": false,
+      "name": "Port Jefferson station",
+      "kind": "station",
+      "lat": 40.93472,
+      "lon": -73.05369,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jefferson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/port-jefferson-station-day.png",
+        "night": "assets/landmarks/port-jefferson-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This station is the last stop at the end of a Long Island Rail Road line, where trains start and finish their trips.",
+        "spot": "Look, the train station at the end of the line!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rocketship-park",
+      "qid": null,
+      "osm": true,
+      "name": "Rocketship Park",
+      "kind": "park",
+      "lat": 40.94463,
+      "lon": -73.06973,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jefferson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rocketship-park-day.png",
+        "night": "assets/landmarks/rocketship-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Kids know this playground for its big rocket ship climber, ready for a pretend trip into space!",
+        "spot": "Look, Rocketship Park! Three, two, one, blast off!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "long-island-museum",
+      "qid": "Q263750",
+      "osm": false,
+      "name": "The Long Island Museum",
+      "kind": "museum",
+      "lat": 40.91206,
+      "lon": -73.14166,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jefferson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/long-island-museum-day.png",
+        "night": "assets/landmarks/long-island-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum keeps a big collection of old horse-drawn carriages from the days before there were cars.",
+        "spot": "Look, the Long Island Museum, home of old carriages!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "frank-melville-memorial-park",
+      "qid": "Q5488400",
+      "osm": false,
+      "name": "Frank Melville Memorial Park",
+      "kind": "park",
+      "lat": 40.94644,
+      "lon": -73.11557,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jefferson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/frank-melville-memorial-park-day.png",
+        "night": "assets/landmarks/frank-melville-memorial-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A peaceful park around a pond, where you can watch the ducks swim and walk along shady paths.",
+        "spot": "Look, the pond at Frank Melville Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cedar-beach-port-jefferson-ny",
+      "qid": null,
+      "osm": true,
+      "name": "Cedar Beach",
+      "kind": "beach",
+      "lat": 40.96388,
+      "lon": -73.03453,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jefferson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cedar-beach-port-jefferson-ny-day.png",
+        "night": "assets/landmarks/cedar-beach-port-jefferson-ny-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A sandy beach on Long Island Sound, with a calm harbor on its other side.",
+        "spot": "Look, Cedar Beach by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "yale-peabody-museum",
+      "qid": "Q122945",
+      "osm": false,
+      "name": "Yale Peabody Museum",
+      "kind": "museum",
+      "lat": 41.31575,
+      "lon": -72.92118,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/yale-peabody-museum-day.png",
+        "night": "assets/landmarks/yale-peabody-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is full of dinosaur skeletons, and a giant Torosaurus statue stands outside to greet visitors.",
+        "spot": "Look, the dinosaur museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "east-rock-park",
+      "qid": null,
+      "osm": true,
+      "name": "East Rock Park",
+      "kind": "park",
+      "lat": 41.32998,
+      "lon": -72.90553,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/east-rock-park-day.png",
+        "night": "assets/landmarks/east-rock-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "East Rock is a tall cliff of red rock. At the very top stands a tall monument you can see from all over New Haven.",
+        "spot": "Look up, East Rock with its monument on top!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "harkness-tower",
+      "qid": "Q1585431",
+      "osm": false,
+      "name": "Harkness Tower",
+      "kind": "tower",
+      "lat": 41.3093,
+      "lon": -72.9294,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/harkness-tower-day.png",
+        "night": "assets/landmarks/harkness-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall stone tower has big bells inside, and players ring songs on them that you can hear across the city.",
+        "spot": "Look, Harkness Tower and its bells!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "yale-bowl",
+      "qid": "Q1535796",
+      "osm": false,
+      "name": "Yale Bowl",
+      "kind": "stadium",
+      "lat": 41.31306,
+      "lon": -72.96056,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/yale-bowl-day.png",
+        "night": "assets/landmarks/yale-bowl-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Yale Bowl is a huge round football stadium that opened more than 100 years ago, in 1914.",
+        "spot": "Look, the giant bowl-shaped stadium!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-haven-union-station",
+      "qid": "Q6119589",
+      "osm": false,
+      "name": "Union Station",
+      "kind": "station",
+      "lat": 41.2975,
+      "lon": -72.92694,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-haven-union-station-day.png",
+        "night": "assets/landmarks/new-haven-union-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand old train station has tall arched windows, and trains to New York and Boston stop here.",
+        "spot": "Look, New Haven's grand Union Station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-childrens-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Connecticut Children's Museum",
+      "kind": "museum",
+      "lat": 41.30852,
+      "lon": -72.92157,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-childrens-museum-day.png",
+        "night": "assets/landmarks/connecticut-childrens-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A museum made just for young children, where playing is the best way to learn.",
+        "spot": "Look, a museum just for kids!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-nathan-hale",
+      "qid": "Q5471740",
+      "osm": false,
+      "name": "Fort Nathan Hale",
+      "kind": "fort",
+      "lat": 41.27051,
+      "lon": -72.90354,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-nathan-hale-day.png",
+        "night": "assets/landmarks/fort-nathan-hale-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, soldiers at this fort by the water kept watch over New Haven Harbor to keep the city safe.",
+        "spot": "Look, an old fort by the harbor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "beinecke-rare-book-and-manuscript-library",
+      "qid": "Q814779",
+      "osm": false,
+      "name": "Beinecke Rare Book & Manuscript Library",
+      "kind": "library",
+      "lat": 41.31161,
+      "lon": -72.92722,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/beinecke-rare-book-and-manuscript-library-day.png",
+        "night": "assets/landmarks/beinecke-rare-book-and-manuscript-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Its walls are thin marble, so sunlight glows through them. Inside is one of the first books ever printed, a Gutenberg Bible.",
+        "spot": "Look, the library with glowing stone walls!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ingalls-rink",
+      "qid": "Q13638055",
+      "osm": false,
+      "name": "Ingalls Rink",
+      "kind": "arena",
+      "lat": 41.31655,
+      "lon": -72.92504,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-haven-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ingalls-rink-day.png",
+        "night": "assets/landmarks/ingalls-rink-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Its swoopy roof looks like a whale's back, so people call it the Yale Whale. Inside is an ice hockey rink.",
+        "spot": "Look, the Yale Whale!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mystic-seaport-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Mystic Seaport Museum",
+      "kind": "museum",
+      "lat": 41.36183,
+      "lon": -71.96438,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mystic-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mystic-seaport-museum-day.png",
+        "night": "assets/landmarks/mystic-seaport-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Here you can climb aboard the Charles W. Morgan, the last wooden whaling ship left in the world.",
+        "spot": "Look, the tall ship masts at Mystic Seaport!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mystic-aquarium",
+      "qid": null,
+      "osm": true,
+      "name": "Mystic Aquarium",
+      "kind": "aquarium",
+      "lat": 41.37341,
+      "lon": -71.95193,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mystic-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mystic-aquarium-day.png",
+        "night": "assets/landmarks/mystic-aquarium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Beluga whales live here. They are white whales that chirp and whistle, so people call them sea canaries.",
+        "spot": "Look, Mystic Aquarium, home of the belugas!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-lighthouse-museum",
+      "qid": "Q7619461",
+      "osm": false,
+      "name": "Old Lighthouse Museum",
+      "kind": "lighthouse",
+      "lat": 41.3286,
+      "lon": -71.9056,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mystic-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-lighthouse-museum-day.png",
+        "night": "assets/landmarks/old-lighthouse-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little stone lighthouse is now a museum, and visitors can climb its tower to look out over the sea.",
+        "spot": "Look, the old stone lighthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "denison-pequotsepos-nature-center",
+      "qid": "Q54556132",
+      "osm": false,
+      "name": "Denison Pequotsepos Nature Center",
+      "kind": "park",
+      "lat": 41.36239,
+      "lon": -71.94672,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mystic-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/denison-pequotsepos-nature-center-day.png",
+        "night": "assets/landmarks/denison-pequotsepos-nature-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A nature center in the woods, with trails, ponds and meadows to explore and wild animals to discover.",
+        "spot": "Look, the nature center in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bluff-point-state-park",
+      "qid": null,
+      "osm": true,
+      "name": "Bluff Point State Park",
+      "kind": "park",
+      "lat": 41.32257,
+      "lon": -72.0313,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mystic-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bluff-point-state-park-day.png",
+        "night": "assets/landmarks/bluff-point-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A big wild park on a point of land in the sea, with woods, rocky bluffs and a long sandy beach.",
+        "spot": "Look, Bluff Point reaching out into the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mystic-river-park",
+      "qid": null,
+      "osm": true,
+      "name": "Mystic River Park",
+      "kind": "park",
+      "lat": 41.35403,
+      "lon": -71.9686,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mystic-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mystic-river-park-day.png",
+        "night": "assets/landmarks/mystic-river-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Next to this little park, the old drawbridge lifts its road up high so tall boats can sail by on the Mystic River.",
+        "spot": "Look, the drawbridge by Mystic River Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

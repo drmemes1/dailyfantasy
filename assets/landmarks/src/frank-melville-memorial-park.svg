@@ -1,21 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Frank Melville Memorial Park, Setauket: the quiet mill pond with a small wooden footbridge, ducks, willow and trees, and a little shingled mill house by the water. -->
+  <!-- Frank Melville Memorial Park, Setauket: the quiet mill pond with a small wooden footbridge, ducks, willow and trees, and a little shingled house by the water. -->
   <ellipse class="shadow" cx="150" cy="216" rx="102" ry="20"/>
   <ellipse class="grass ln" cx="128" cy="190" rx="118" ry="38"/>
   <ellipse class="grass-dark" cx="128" cy="200" rx="116" ry="26" opacity=".35"/>
   <!-- the pond -->
   <path class="water ln" d="M36 190 C40 168 80 158 128 160 C176 160 220 170 222 188 C224 206 180 216 128 216 C80 216 32 210 36 190 Z"/>
   <path class="water-dark" d="M50 200 C80 212 170 214 206 200 C190 214 70 216 50 200 Z" opacity=".7"/>
-  <!-- the little mill house -->
+  <!-- the little shingled house -->
   <path class="stone-side ln" d="M84 166 L94 160 V132 L84 138 Z"/>
   <path class="roof-side ln" d="M66 122 L76 116 L94 132 L84 138 Z"/>
   <path class="stone-dark ln" d="M48 166 V138 L66 120 L84 138 V166 Z"/>
   <path class="ln-thin" d="M48 146 H84 M48 154 H84" opacity=".6"/>
   <path class="window" d="M58 144 h8 v8 h-8 z M70 152 h8 v14 h-8 z"/>
   <path class="roof ln" d="M44 140 L66 116 L88 140 L84 140 L66 122 L48 140 Z"/>
-  <!-- waterwheel -->
-  <circle class="stone-side ln" cx="44" cy="164" r="11"/>
-  <path class="ln-thin" d="M44 153 V175 M33 164 H55 M36 156 L52 172 M52 156 L36 172"/>
   <!-- the wooden footbridge -->
   <path class="roof-side ln" d="M112 196 C130 176 160 176 178 196 L178 202 C160 184 130 184 112 202 Z"/>
   <path class="cable ln-thin" d="M112 188 C130 168 160 168 178 188"/>
