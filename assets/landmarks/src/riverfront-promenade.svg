@@ -2,26 +2,27 @@
   <!-- Riverfront Promenade: the long brick riverside walk in Burlington City, with old-fashioned lamp posts, a railing, benches and trees, the wide Delaware River beside it and the Burlington-Bristol lift bridge in the distance. -->
   <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
   <!-- the river -->
-  <path class="water ln" d="M10 78 H246 V156 H10 Z"/>
-  <path class="water-dark" d="M10 132 H246 V156 H10 Z" opacity=".5"/>
+  <path class="water ln" d="M36 80 H220 L240 156 H16 Z"/>
+  <path class="water-dark" d="M22 132 H234 L240 156 H16 Z" opacity=".5"/>
   <path class="light" d="M30 100 h22 v2 h-22 z M90 118 h26 v2 h-26 z M170 104 h22 v2 h-22 z M200 140 h26 v2 h-26 z M50 140 h20 v2 h-20 z" opacity=".7"/>
   <!-- the far shore -->
-  <path class="tree-dark ln" d="M10 82 C30 70 50 72 70 76 C100 66 130 70 160 76 C190 68 220 70 246 78 V84 H10 Z"/>
+  <path class="tree-dark ln" d="M36 82 C50 70 64 72 80 76 C104 66 130 70 160 76 C184 68 206 70 220 78 V84 H36 Z"/>
   <!-- the lift bridge in the distance: two towers and a long low deck -->
-  <path class="steel-side ln" d="M10 96 H246 V100 H10 Z"/>
-  <path class="ln-thin cable" d="M20 100 V106 M44 100 V106 M68 100 V106 M188 100 V106 M212 100 V106 M236 100 V106"/>
+  <path class="steel-side ln" d="M38 96 H224 V100 H38 Z"/>
+  <path class="ln-thin cable" d="M48 100 V106 M68 100 V106 M88 100 V106 M172 100 V106 M192 100 V106 M212 100 V106"/>
   <path class="steel ln" d="M104 98 V56 H112 V98 Z M144 98 V56 H152 V98 Z"/>
   <path class="steel-side ln" d="M112 98 L115 96 V54 L112 56 Z M152 98 L155 96 V54 L152 56 Z"/>
   <path class="steel-dark ln" d="M102 58 H154 V62 H102 Z"/>
   <path class="steel ln" d="M112 90 H144 V96 H112 Z"/>
   <path class="ln-thin cable" d="M112 66 L144 88 M144 66 L112 88"/>
   <!-- the promenade -->
-  <path class="brick ln" d="M10 162 H246 V214 H10 Z"/>
-  <path class="brick-side" d="M10 162 H246 V168 H10 Z"/>
-  <path class="ln-thin" d="M10 178 H246 M10 194 H246" opacity=".4"/>
+  <path class="brick-side ln" d="M6 206 H250 V214 H6 Z"/>
+  <path class="brick ln" d="M16 162 H240 L250 206 H6 Z"/>
+  <path class="brick-side" d="M16 162 H240 L241.5 168 H14.5 Z"/>
+  <path class="ln-thin" d="M12 178 H244 M9 194 H247" opacity=".4"/>
   <!-- the railing -->
-  <path class="ln cable" d="M10 148 H246 M10 156 H246" fill="none"/>
-  <path class="ln-thin cable" d="M24 146 V162 M48 146 V162 M72 146 V162 M96 146 V162 M120 146 V162 M144 146 V162 M168 146 V162 M192 146 V162 M216 146 V162 M240 146 V162"/>
+  <path class="ln cable" d="M16 148 H240 M16 156 H240" fill="none"/>
+  <path class="ln-thin cable" d="M30 146 V162 M48 146 V162 M72 146 V162 M96 146 V162 M120 146 V162 M144 146 V162 M168 146 V162 M192 146 V162 M216 146 V162 M226 146 V162"/>
   <!-- lamp posts -->
   <g>
     <path class="steel-dark ln" d="M58 186 V128 h4 V186 Z"/>

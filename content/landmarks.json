@@ -18721,6 +18721,326 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "mount-tammany",
+      "qid": "Q6924032",
+      "osm": false,
+      "name": "Mount Tammany",
+      "kind": "park",
+      "lat": 40.96806,
+      "lon": -75.11317,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "delaware-water-gap-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mount-tammany-day.png",
+        "night": "assets/landmarks/mount-tammany-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Mount Tammany is a rocky mountain beside the Delaware Water Gap, where the Delaware River squeezes through a notch between two mountains.",
+        "spot": "Look, Mount Tammany by the Water Gap!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "land-of-make-believe",
+      "qid": "Q14705697",
+      "osm": false,
+      "name": "Land of Make Believe",
+      "kind": "park",
+      "lat": 40.90229,
+      "lon": -74.95805,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "delaware-water-gap-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/land-of-make-believe-day.png",
+        "night": "assets/landmarks/land-of-make-believe-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Land of Make Believe is a family amusement park with gentle rides and a splashy water park, just right for little ones!",
+        "spot": "Look, the Land of Make Believe!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "shawnee-playhouse",
+      "qid": "Q8037246",
+      "osm": false,
+      "name": "Shawnee Playhouse",
+      "kind": "theatre",
+      "lat": 41.01205,
+      "lon": -75.11012,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "delaware-water-gap-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/shawnee-playhouse-day.png",
+        "night": "assets/landmarks/shawnee-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Shawnee Playhouse is a theatre built more than 100 years ago. Families still come here to watch plays and musicals.",
+        "spot": "Look, the Shawnee Playhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pequest-trout-hatchery",
+      "qid": null,
+      "osm": true,
+      "name": "Pequest Trout Hatchery",
+      "kind": "museum",
+      "lat": 40.83618,
+      "lon": -74.94537,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackettstown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pequest-trout-hatchery-day.png",
+        "night": "assets/landmarks/pequest-trout-hatchery-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At the Pequest Trout Hatchery, workers raise lots and lots of trout in long pools, then set them free in New Jersey's rivers and lakes.",
+        "spot": "Look, the trout hatchery!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "waterloo-village",
+      "qid": "Q7974297",
+      "osm": false,
+      "name": "Waterloo Village",
+      "kind": "museum",
+      "lat": 40.91617,
+      "lon": -74.75569,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackettstown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/waterloo-village-day.png",
+        "night": "assets/landmarks/waterloo-village-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Waterloo Village is an old village beside the Morris Canal. Long ago, mules walked along the canal pulling boats full of coal.",
+        "spot": "Look, old Waterloo Village!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "palace-theatre",
+      "qid": null,
+      "osm": true,
+      "name": "Palace Theatre",
+      "kind": "theatre",
+      "lat": 40.90055,
+      "lon": -74.70426,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackettstown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/palace-theatre-day.png",
+        "night": "assets/landmarks/palace-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The old Palace Theatre is home to The Growing Stage, a children's theatre where kids watch plays, and some even act in them!",
+        "spot": "Look, the Palace Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "smithville-park",
+      "qid": null,
+      "osm": true,
+      "name": "Smithville Park",
+      "kind": "park",
+      "lat": 39.9832,
+      "lon": -74.75209,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/smithville-park-day.png",
+        "night": "assets/landmarks/smithville-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, a factory village here built the Star bicycle, with a little wheel in front and a giant wheel behind. Now it's a park with a lake and a mansion.",
+        "spot": "Look, Smithville Park and its lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pennsbury-manor",
+      "qid": "Q7163518",
+      "osm": false,
+      "name": "Pennsbury Manor",
+      "kind": "museum",
+      "lat": 40.13284,
+      "lon": -74.76824,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pennsbury-manor-day.png",
+        "night": "assets/landmarks/pennsbury-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "William Penn, who started Pennsylvania, had his country home here by the Delaware River. Today you can visit the rebuilt house and its gardens.",
+        "spot": "Look, William Penn's house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "burlington-county-courthouse",
+      "qid": "Q48790163",
+      "osm": false,
+      "name": "Burlington County Courthouse",
+      "kind": "courthouse",
+      "lat": 39.99614,
+      "lon": -74.78902,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/burlington-county-courthouse-day.png",
+        "night": "assets/landmarks/burlington-county-courthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This handsome brick courthouse was built way back in 1796. Look for the little white tower on top of its roof!",
+        "spot": "Look, the old courthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "riverfront-promenade",
+      "qid": null,
+      "osm": true,
+      "name": "Riverfront Promenade",
+      "kind": "park",
+      "lat": 40.08103,
+      "lon": -74.86144,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/riverfront-promenade-day.png",
+        "night": "assets/landmarks/riverfront-promenade-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This walkway runs right beside the wide Delaware River. Across the water is Pennsylvania, and boats go by.",
+        "spot": "Look, the river walk by the Delaware!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
