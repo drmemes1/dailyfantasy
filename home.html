@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groo: every drive is a discovery</title>
+<meta name="description" content="Groo turns the world outside your window into an adventure. Discover hidden treasures, collect cards, unlock new rides and explore together. No app to install.">
+<style>
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(vendor/fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(vendor/fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(vendor/fonts/figtree-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(vendor/fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(vendor/fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(vendor/fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{--ink:#1F2440;--mute:#5A6078;--accent:#6C5CE7;--accentInk:#4B3FC4;--pale:#EEEAFD;--amber:#F2B544;--amberInk:#B8741A;--cream:#FBF8F2;--line:#E7E3DA;--navy:#1F2440;--navy2:#2A2F52;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.btn,nav a{font-family:Figtree,system-ui,sans-serif}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:24px;text-decoration:none}
+.brand svg{width:32px;height:32px}
+nav{display:flex;align-items:center;gap:28px}
+nav a{text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover{color:var(--accentInk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.primary{background:var(--accentInk);color:#fff}
+.btn.primary:hover{background:#3D33A6}
+.btn.ghost{border-color:var(--accentInk);color:var(--accentInk);background:transparent}
+.btn.ghost:hover{background:var(--pale)}
+.btn.dark{background:var(--navy);color:#fff}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px;color:#fff}
+nav .btn:hover{color:#fff}
+
+/* Hero */
+.hero{padding:40px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.chip{display:inline-block;background:var(--pale);color:var(--accentInk);font:700 14px Figtree,sans-serif;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;font-weight:800;margin:18px 0 16px}
+.hero p.lead{font-size:19px;color:var(--mute);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
+.small{font-size:14px;color:var(--mute)}
+.map{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(31,36,64,.18);border:6px solid var(--navy);background:#DDE6D3;aspect-ratio:5/4}
+.map svg.board{position:absolute;inset:0;width:100%;height:100%}
+.map .car{position:absolute;width:20%;left:38%;top:44%;transform:rotate(-34deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.map .pin{position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 10px rgba(31,36,64,.2);transform:translate(-50%,-50%)}
+.map .tag{position:absolute;background:#fff;border-radius:999px;padding:4px 12px;font:700 13px Figtree,sans-serif;box-shadow:0 4px 10px rgba(31,36,64,.15)}
+.map .found{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 8px 20px rgba(31,36,64,.2)}
+.map .found .ic{width:44px;height:44px;border-radius:12px;background:var(--pale);display:flex;align-items:center;justify-content:center;font-size:24px}
+.map .found small{display:block;font:800 11px Figtree,sans-serif;letter-spacing:.08em;color:var(--accentInk);text-transform:uppercase}
+.map .found b{font:800 16px Figtree,sans-serif}
+.map .gems{position:absolute;right:16px;top:16px;background:#fff;border-radius:999px;padding:6px 14px;font:800 14px Figtree,sans-serif;box-shadow:0 4px 10px rgba(31,36,64,.15)}
+.map .attr{position:absolute;right:8px;bottom:6px;font-size:10px;color:#5A6078;background:rgba(255,255,255,.7);padding:0 6px;border-radius:6px}
+
+/* Section heads */
+.head{max-width:640px;margin-bottom:32px}
+.head h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;font-weight:800;margin-bottom:12px}
+.head p{color:var(--mute)}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* Collection */
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;padding:12px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(31,36,64,.06)}
+.card .pic{aspect-ratio:1/1;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.card .meta{display:flex;justify-content:space-between;margin:12px 4px 2px;font:800 11px Figtree,sans-serif;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.card h3{font-size:18px;margin:0 4px 4px}
+.card p{font-size:14px;line-height:1.45;color:var(--mute);margin:0 4px 4px}
+.r-common .pic{background:#E6EEF9}.r-uncommon .pic{background:#E3F2E6}.r-rare .pic{background:#FBEFD6}
+
+/* Rides */
+.rides{background:#EEEAFD;padding-bottom:0;overflow:hidden}
+.rideline{display:flex;justify-content:center;align-items:flex-end;gap:28px;flex-wrap:wrap;padding:24px 0 0}
+.ride{display:flex;flex-direction:column;align-items:center;gap:6px;width:150px}
+.ride img{width:100%;height:84px;object-fit:contain}
+.ride .price{font:800 13px Figtree,sans-serif;background:#fff;border-radius:999px;padding:4px 12px;box-shadow:0 2px 8px rgba(31,36,64,.12)}
+.road{height:40px;background:#3A3F5C;margin-top:-6px;position:relative}
+.road:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,255,255,.55)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--amber);color:var(--navy);display:flex;align-items:center;justify-content:center;font:800 18px Figtree,sans-serif;margin-bottom:16px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:16px}
+
+/* World */
+.world .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.garage{background:#fff;border-radius:24px;border:6px solid var(--navy);padding:20px;box-shadow:0 24px 60px rgba(31,36,64,.15)}
+.garage .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.garage .top b{font:800 20px Figtree,sans-serif}
+.garage .top span{background:var(--accentInk);color:#fff;border-radius:999px;padding:6px 14px;font:800 13px Figtree,sans-serif}
+.garage .scene{background:linear-gradient(#DCEBFA 0 62%,#CFE3BF 62%);border-radius:16px;aspect-ratio:16/7;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6%}
+.garage .scene img{width:46%}
+.garage .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.garage .row div{border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center;font:700 11px Figtree,sans-serif;color:var(--mute)}
+.garage .row div.on{border-color:var(--accentInk);color:var(--accentInk)}
+.garage .row img{height:28px;width:100%;object-fit:contain;margin-bottom:2px}
+.garage .paints{display:flex;gap:8px;margin-top:12px}
+.garage .paints i{width:22px;height:22px;border-radius:50%;display:block}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.list li{display:grid;grid-template-columns:36px 1fr;gap:12px}
+.list .ic{width:36px;height:36px;border-radius:10px;background:var(--pale);display:flex;align-items:center;justify-content:center;font-size:18px}
+.list b{font-family:Figtree,sans-serif}
+.list p{color:var(--mute);font-size:16px}
+
+/* Safety */
+.safety{background:var(--navy);color:#fff}
+.safety .head p{color:#C3CBDB}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rule{background:var(--navy2);border-radius:18px;padding:20px}
+.rule b{display:block;color:var(--amber);font:800 17px Figtree,sans-serif;margin-bottom:6px}
+.rule p{color:#DDE2EE;font-size:15px}
+.rule.wide{grid-column:1/-1}
+
+/* FAQ */
+.faq{max-width:760px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font:800 17px Figtree,sans-serif;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accentInk);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);padding:0 0 18px}
+
+/* Closing */
+.closing .box{background:var(--amber);border-radius:28px;padding:56px 24px;text-align:center}
+.closing h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:10px}
+.closing p{max-width:30em;margin:0 auto 24px;color:#4A2E05}
+
+footer{padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  nav a:not(.btn){display:none}
+  .hero .wrap,.world .wrap{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps,.rules{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  section{padding:56px 0}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ride{width:120px}
+  .cards .card:nth-child(5){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fox" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#EEEAFD"/><path d="M10 12l8 6h12l8-6-2 16-12 12-12-12z" fill="#E8833A"/><path d="M14 27l10 13 10-13-10 4z" fill="#FFFFFF"/><circle cx="19" cy="24" r="1.8" fill="#1F2440"/><circle cx="29" cy="24" r="1.8" fill="#1F2440"/><circle cx="24" cy="33" r="2" fill="#1F2440"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#fox"/></svg>groo</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#collection">The collection</a>
+      <a href="#safety">Safety</a>
+      <a href="#faq">Questions</a>
+      <a class="btn primary" href="/">Try Groo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="chip">For curious kids and their grown-ups</span>
+        <h1>Every drive is a discovery.</h1>
+        <p class="lead">Turn the world outside your window into an adventure. Discover hidden treasures, collect extraordinary things, unlock new rides and explore together. Every journey is a new story.</p>
+        <div class="cta">
+          <a class="btn primary" href="/">Start an adventure</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <p class="small">No app to install. Plays in a Tesla screen, phone or tablet.</p>
+      </div>
+      <div class="map" role="img" aria-label="A car on Groo's map, with treasures to find along the road">
+        <svg class="board" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="500" height="400" fill="#DDE6D3"/>
+          <path d="M330 0c-20 60 30 100 90 120s80 40 80 40V0z" fill="#BFDDF2"/>
+          <path d="M0 300c60-20 120 10 150 60l10 40H0z" fill="#BFDDF2"/>
+          <ellipse cx="90" cy="110" rx="70" ry="44" fill="#C9DDB8"/>
+          <ellipse cx="400" cy="300" rx="80" ry="52" fill="#C9DDB8"/>
+          <path d="M-10 360C120 300 180 260 250 200S400 60 520 30" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+          <path d="M-10 360C120 300 180 260 250 200S400 60 520 30" fill="none" stroke="#F2B544" stroke-width="3" stroke-dasharray="10 10"/>
+          <path d="M120 -10C150 80 200 140 250 200s110 120 140 210" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+        </svg>
+        <img class="car" src="assets/cars/sedan-top.png" alt="">
+        <span class="pin" style="left:20%;top:22%">💎</span>
+        <span class="pin" style="left:76%;top:62%">🎁</span>
+        <span class="pin" style="left:60%;top:16%">❓</span>
+        <span class="tag" style="left:62%;top:36%">Owl Woods</span>
+        <span class="gems">💎 12</span>
+        <div class="found" id="heroFound"><span class="ic" id="heroIcon">🦉</span><span><small>New card</small><b id="heroName">Owl</b></span></div>
+        <span class="attr">Illustration</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection">
+    <div class="wrap">
+      <div class="head">
+        <h2>Build a collection that's all yours</h2>
+        <p>Every discovery becomes a card to keep: animals, fossils and landmarks, each with a true fact told by Juniper the fox. Find one twice and it turns into gems.</p>
+      </div>
+      <div class="cards" id="cards" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="rides">
+    <div class="wrap">
+      <div class="head center">
+        <h2>Earn gems. Unlock new rides.</h2>
+        <p>Start with a ride that matches the family car. Then save up gems from your discoveries for an ATV, a jet ski or a plane, and paint it any colour you like.</p>
+      </div>
+      <div class="rideline" id="rides"></div>
+    </div>
+    <div class="road" aria-hidden="true"></div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><h2>How an adventure goes</h2></div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Hop in and say who's riding</h3><p>While parked, tap who is in the car and pick a ride. Juniper the fox greets everyone by name.</p></div>
+        <div class="step"><span class="n">2</span><h3>Drive like you always do</h3><p>Groo follows the real map. Gems, creatures and mysteries appear in the world around you, with sounds to guess, questions to answer and games for the whole car.</p></div>
+        <div class="step"><span class="n">3</span><h3>Park and see what you found</h3><p>New cards go into the collection, and gems unlock new rides and paint in the garage.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="world">
+    <div class="wrap">
+      <div class="garage" aria-hidden="true">
+        <div class="top"><b>Pick your ride</b><span>Use this ride</span></div>
+        <div class="scene"><img src="assets/cars/sedan-side.png" alt=""></div>
+        <div class="row" id="garageRow"></div>
+        <div class="paints"><i style="background:#E5484D"></i><i style="background:#6C5CE7"></i><i style="background:#1F2440"></i><i style="background:#F2B544"></i><i style="background:#2E8B57"></i><i style="background:#fff;border:2px solid #E7E3DA"></i></div>
+      </div>
+      <div>
+        <div class="head"><h2>A world that grows with every trip</h2></div>
+        <ul class="list">
+          <li><span class="ic">🗺️</span><div><b>The real map is the board.</b><p>Real roads, real rivers and real place names, with discoveries hidden along the way.</p></div></li>
+          <li><span class="ic">🧭</span><div><b>Expeditions to choose.</b><p>Pick a theme before you leave, like dinosaurs or wildlife, and the discoveries follow it.</p></div></li>
+          <li><span class="ic">🎲</span><div><b>Games for the whole car.</b><p>Story chains, would you rather, and questions to ask each other. Grown-ups get stumped too.</p></div></li>
+          <li><span class="ic">💛</span><div><b>Kindness missions.</b><p>Every few treasures, Juniper asks for something kind, like a thank-you for the driver or a compliment for a brother or sister.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="safety" id="safety">
+    <div class="wrap">
+      <div class="head">
+        <h2>Built by a parent, for the back seat</h2>
+        <p>Groo is made to be heard, not tapped. These rules came first and everything else was designed around them.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><b>Nothing to tap while moving</b><p>Set up while parked. After that, it's voices and sound only. If Groo can't tell whether the car is moving, it treats it as moving.</p></div>
+        <div class="rule"><b>Calm by design</b><p>Slow, soft visuals, quiet stretches and no reward for going faster.</p></div>
+        <div class="rule"><b>No accounts for kids</b><p>Children are nicknames on the device, never accounts. Progress stays on your device.</p></div>
+        <div class="rule wide"><b>Checked for kids</b><p>Every question and fact is checked to be true and right for children before it goes into the game.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="head center"><h2>Questions parents ask</h2></div>
+      <details><summary>Which cars does it work in?</summary><p>Any car, on a phone or tablet. In a Tesla it also runs in the built-in browser on the big screen.</p></details>
+      <details><summary>Will it distract the driver?</summary><p>It's designed not to. Nothing needs a tap once you set off, the screen moves slowly, and there are long quiet stretches between moments.</p></details>
+      <details><summary>Does my child need an account?</summary><p>No. There is nothing for a child to sign up for, and the collection is saved in the browser you play in.</p></details>
+      <details><summary>What does it cost?</summary><p>Groo is free while we try it out with families.</p></details>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="box">
+        <h2>Can we turn on Groo?</h2>
+        <p>Open it before your next trip and see what you find on the way.</p>
+        <a class="btn dark" href="/">Start an adventure</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Groo. Groo is an independent project and is not affiliated with Tesla, Inc.</span>
+  </div>
+</footer>
+
+<script>
+// The cards and rides come from the game's own content, so this page never lists a collectible or a ride itself.
+(function () {
+  const LABEL = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare' };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  fetch('content/bundle.json').then(r => r.json()).then(b => {
+    const all = b.items.filter(i => i.type === 'collectible' && i.status === 'published');
+    // Across the categories and rarities, so the row shows the range.
+    const cats = [...new Set(all.map(i => i.data.category))], WANT = ['rare', 'common', 'uncommon', 'common', 'rare'];
+    const pick = [];
+    WANT.forEach((r, n) => {
+      const c = cats[n % cats.length];
+      const hit = all.find(i => i.data.category === c && i.rarity === r && !pick.includes(i)) || all.find(i => i.data.category === c && !pick.includes(i));
+      if (hit) pick.push(hit);
+    });
+    document.getElementById('cards').innerHTML = pick.map((i, n) =>
+      `<article class="card r-${esc(i.rarity)}"><div class="pic" aria-hidden="true">${esc(i.data.icon)}</div>` +
+      `<div class="meta"><span>${esc(LABEL[i.rarity] || i.rarity)}</span><span>No. ${String(all.indexOf(i) + 1).padStart(3, '0')}</span></div>` +
+      `<h3>${esc(i.text)}</h3><p>${esc(i.fact)}</p></article>`).join('');
+    const star = pick[0];
+    if (star) { document.getElementById('heroIcon').textContent = star.data.icon; document.getElementById('heroName').textContent = star.text; }
+  }).catch(() => {});
+
+  fetch('rides.json').then(r => r.json()).then(d => {
+    const ready = d.rides.filter(r => r.status === 'ready');
+    const show = [ready.find(r => !r.price), ...ready.filter(r => r.price)].filter(Boolean);
+    document.getElementById('rides').innerHTML = show.map(r =>
+      `<div class="ride"><span class="price">${r.price ? '💎 ' + r.price + ' gems' : 'Starter'}</span>` +
+      `<img src="assets/cars/${esc(r.id)}-side.png" alt="${esc(r.name)}, the ${esc(r.kind.toLowerCase())}"></div>`).join('');
+    document.getElementById('garageRow').innerHTML = ready.slice(0, 5).map((r, n) =>
+      `<div class="${n ? '' : 'on'}"><img src="assets/cars/${esc(r.id)}-side.png" alt="">${esc(r.name)}</div>`).join('');
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

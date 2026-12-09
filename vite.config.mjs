@@ -18,6 +18,7 @@ export default defineConfig({
         test: resolve(import.meta.dirname, 'test.html'),
         account: resolve(import.meta.dirname, 'account.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
+        home: resolve(import.meta.dirname, 'home.html'),
       },
     },
   },
