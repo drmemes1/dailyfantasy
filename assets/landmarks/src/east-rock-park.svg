@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- East Rock Park, New Haven: the tall reddish trap-rock cliff with woods at its foot, and the Soldiers and Sailors Monument column with its statue standing on the summit. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- woods at the foot -->
+  <path class="grass ln" d="M8 180 L248 180 L248 214 L8 214 Z"/>
+  <!-- the cliff -->
+  <path class="brick-side ln" d="M168 184 L228 184 L212 120 L196 96 L178 90 Z"/>
+  <path class="brick ln" d="M28 184 L48 136 L72 112 L100 98 L128 92 L178 90 L168 184 Z"/>
+  <path class="brick-side" d="M56 140 L72 132 L68 184 L58 184 Z M100 112 L112 108 L106 184 L96 184 Z M140 100 L150 100 L148 184 L138 184 Z" opacity=".55"/>
+  <path class="ln-thin" d="M72 120 L64 184 M110 104 L102 184 M150 96 L146 184 M196 100 L198 184"/>
+  <!-- trees on the top -->
+  <path class="tree ln" d="M40 140 C44 128 60 120 74 112 C96 98 120 92 140 92 L178 90 C190 90 204 96 212 108 L196 104 C176 98 150 98 130 100 C100 104 70 120 50 144 Z"/>
+  <!-- the monument on the summit -->
+  <path class="stone-side ln" d="M144 96 L156 90 V84 L144 90 Z"/>
+  <path class="stone ln" d="M112 96 V90 H144 V96 Z"/>
+  <path class="stone-side ln" d="M140 90 L148 86 V76 L140 80 Z"/>
+  <path class="stone ln" d="M116 90 V80 H140 V90 Z"/>
+  <path class="stone-side ln" d="M132 80 L136 78 V24 L132 26 Z"/>
+  <path class="stone ln" d="M124 80 V26 H132 V80 Z"/>
+  <path class="stone ln" d="M121 28 V22 H135 V28 Z"/>
+  <path class="stone-dark" d="M124 40 h8 v2 h-8 z M124 60 h8 v2 h-8 z" opacity=".6"/>
+  <!-- the statue on top -->
+  <path class="copper ln" d="M124 22 L126 10 H130 L132 22 Z"/>
+  <circle class="copper ln" cx="128" cy="7" r="3.4"/>
+  <path class="copper-light ln" d="M125 14 L118 18" fill="none"/>
+  <!-- trees along the bottom -->
+  <g class="tree-dark ln"><circle cx="30" cy="186" r="13"/><circle cx="96" cy="190" r="13"/><circle cx="170" cy="188" r="13"/><circle cx="232" cy="190" r="12"/></g>
+  <g class="tree ln"><circle cx="56" cy="194" r="14"/><circle cx="130" cy="196" r="14"/><circle cx="202" cy="198" r="14"/><circle cx="16" cy="202" r="9"/><circle cx="240" cy="204" r="9"/></g>
+</svg>

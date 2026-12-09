@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Yale Peabody Museum: the brick and stone Gothic museum with its central tower, and the big Torosaurus dinosaur statue standing on the lawn out front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- the museum wings -->
+  <path class="brick-side ln" d="M212 182 L224 175 V112 L212 119 Z"/>
+  <path class="stone-side ln" d="M36 119 L48 112 H224 L212 119 Z"/>
+  <path class="brick ln" d="M36 182 V119 H212 V182 Z"/>
+  <path class="stone ln" d="M34 124 V118 H214 V124 Z"/>
+  <path class="stone" d="M36 150 h176 v3 h-176 z"/>
+  <!-- the central tower -->
+  <path class="brick-side ln" d="M150 182 L160 176 V64 L150 70 Z"/>
+  <path class="brick ln" d="M104 182 V70 H150 V182 Z"/>
+  <path class="stone ln" d="M100 76 V68 H154 V76 Z"/>
+  <path class="stone ln" d="M102 68 V56 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v12 Z"/>
+  <path class="stone ln" d="M112 182 V156 A15 15 0 0 1 142 156 V182 Z"/>
+  <path class="window" d="M116 182 V157 A11 11 0 0 1 138 157 V182 Z"/>
+  <g class="window"><path d="M114 120 V96 A5 5 0 0 1 124 96 V120 Z M130 120 V96 A5 5 0 0 1 140 96 V120 Z"/></g>
+  <g class="window"><path d="M46 132 h8 v12 h-8 z M62 132 h8 v12 h-8 z M78 132 h8 v12 h-8 z M168 132 h8 v12 h-8 z M184 132 h8 v12 h-8 z M200 132 h8 v12 h-8 z M46 160 h8 v14 h-8 z M62 160 h8 v14 h-8 z M78 160 h8 v14 h-8 z M168 160 h8 v14 h-8 z M184 160 h8 v14 h-8 z M200 160 h8 v14 h-8 z"/></g>
+  <g transform="translate(-14 -54) scale(1.25)">
+  <!-- the Torosaurus statue on its base -->
+  <path class="stone-side ln" d="M28 212 L94 212 L94 218 L28 218 Z"/>
+  <path class="stone ln" d="M24 206 L98 206 L94 212 L28 212 Z"/>
+  <g class="copper ln">
+    <path d="M38 206 V194 h7 v12 Z M70 206 V194 h7 v12 Z"/>
+    <path d="M30 186 C24 184 18 186 14 192 C22 190 28 192 32 192 Z"/>
+    <path d="M30 192 C30 176 46 170 60 172 C74 172 84 178 84 190 C84 198 78 200 72 198 L36 198 C32 198 30 196 30 192 Z"/>
+    <path d="M78 176 C86 160 104 160 108 170 C110 176 104 186 94 190 L82 190 Z"/>
+  </g>
+  <path class="copper-dark" d="M36 196 C48 200 66 200 82 194 L84 190 C84 196 78 200 72 198 L36 198 Z" opacity=".8"/>
+  <path class="copper-light ln" d="M84 172 C88 160 98 154 106 160 C104 164 98 166 92 170 Z"/>
+  <path class="copper ln" d="M94 190 C102 188 110 186 112 182 C108 180 102 180 98 182 Z"/>
+  <path class="copper-light ln-thin" d="M98 170 L108 160 M94 172 L100 158"/>
+  <path class="ln-thin" d="M100 162 L112 152 M104 168 L116 164"/>
+  <circle class="line" cx="98" cy="178" r="1.4"/>
+  </g>
+  <g class="tree ln"><circle cx="228" cy="200" r="11"/></g>
+  <g class="tree-dark ln"><circle cx="216" cy="206" r="8"/></g>
+</svg>

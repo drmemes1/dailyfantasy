@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Dia Beacon: the huge, low old brick box-printing factory by the river, its roof a long row of sawtooth skylights, now an art museum. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="24" cy="120" r="14"/><circle cx="232" cy="112" r="14"/></g>
+  <!-- the long factory -->
+  <path class="brick-side ln" d="M220 188 L238 176 V124 L220 136 Z"/>
+  <path class="brick ln" d="M20 188 V136 H220 V188 Z"/>
+  <!-- sawtooth roof: glass faces and slopes -->
+  <g class="glass ln">
+    <path d="M24 136 V112 L42 124 V136 Z M58 136 V112 L76 124 V136 Z M92 136 V112 L110 124 V136 Z M126 136 V112 L144 124 V136 Z M160 136 V112 L178 124 V136 Z M194 136 V112 L212 124 V136 Z"/>
+  </g>
+  <g class="roof-side ln">
+    <path d="M24 112 L42 100 L60 112 L58 112 Z"/>
+  </g>
+  <g class="stone-side ln">
+    <path d="M24 112 L44 100 L78 120 L76 124 L58 112 Z M58 112 L78 100 L112 120 L110 124 L92 112 Z M92 112 L112 100 L146 120 L144 124 L126 112 Z M126 112 L146 100 L180 120 L178 124 L160 112 Z M160 112 L180 100 L214 120 L212 124 L194 112 Z M194 112 L214 100 L238 114 L238 124 L220 136 L212 124 Z"/>
+  </g>
+  <path class="stone-side ln" d="M42 124 L58 136 H42 Z M76 124 L92 136 H76 Z M110 124 L126 136 H110 Z M144 124 L160 136 H144 Z M178 124 L194 136 H178 Z M212 124 L220 130 V136 H212 Z"/>
+  <path class="stone ln" d="M16 140 V134 H222 V140 Z"/>
+  <!-- tall factory windows -->
+  <g class="window ln"><path d="M30 148 h14 v26 h-14 z M54 148 h14 v26 h-14 z M78 148 h14 v26 h-14 z M150 148 h14 v26 h-14 z M174 148 h14 v26 h-14 z M198 148 h14 v26 h-14 z"/></g>
+  <path class="ln-thin" d="M37 148 V174 M61 148 V174 M85 148 V174 M157 148 V174 M181 148 V174 M205 148 V174 M30 161 H44 M54 161 H68 M78 161 H92 M150 161 H164 M174 161 H188 M198 161 H212"/>
+  <!-- the entrance -->
+  <path class="stone ln" d="M104 188 V150 H140 V188 Z"/>
+  <path class="window ln" d="M110 188 V158 H134 V188 Z"/>
+  <path class="stone ln" d="M16 188 H226 V194 H16 Z"/>
+  <!-- trees in the parking grove -->
+  <g class="tree ln"><circle cx="40" cy="200" r="8"/><circle cx="76" cy="204" r="8"/><circle cx="180" cy="204" r="8"/><circle cx="216" cy="200" r="8"/></g>
+</svg>

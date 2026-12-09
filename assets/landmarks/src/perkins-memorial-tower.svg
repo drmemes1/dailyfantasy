@@ -20,6 +20,6 @@
   <g class="window ln"><path d="M120 150 V132 A7 7 0 0 1 134 132 V150 Z"/></g>
   <path class="roof ln" d="M118 190 V172 A9 9 0 0 1 136 172 V190 Z"/>
   <!-- the flagpole -->
-  <path class="ln" d="M127 54 V24"/>
+  <path class="steel-dark ln" d="M125.5 54 V24 H128.5 V54 Z"/>
   <path class="roof ln" d="M127 24 L146 28 L127 34 Z"/>
 </svg>

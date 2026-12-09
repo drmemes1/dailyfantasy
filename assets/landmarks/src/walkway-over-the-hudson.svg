@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Walkway Over the Hudson: the old railroad bridge, a long steel truss path held very high above the river on tall steel towers set on stone piers. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <ellipse class="water" cx="128" cy="204" rx="122" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="122" ry="22" opacity=".45"/>
+  <path class="light" d="M60 214 h24 M170 218 h22" stroke="none" opacity=".5"/>
+  <!-- riverbanks -->
+  <path class="grass-dark ln" d="M4 206 V98 C20 100 36 130 48 206 Z"/>
+  <path class="grass-dark ln" d="M252 206 V98 C236 100 220 130 208 206 Z"/>
+  <!-- the tall towers on stone piers -->
+  <g>
+    <path class="stone ln" d="M52 196 H76 V186 H52 Z M116 200 H140 V190 H116 Z M180 196 H204 V186 H180 Z"/>
+    <path class="steel ln" d="M56 186 L60 104 H68 L72 186 Z M120 190 L124 104 H132 L136 190 Z M184 186 L188 104 H196 L200 186 Z"/>
+    <path class="steel-side" d="M66 104 H68 L72 186 H68 Z M130 104 H132 L136 190 H132 Z M194 104 H196 L200 186 H196 Z" opacity=".8"/>
+    <path class="ln-thin cable" d="M58 130 H70 M58 156 H70 M122 130 H134 M122 156 H134 M186 130 H198 M186 156 H198 M59 116 L70 144 M70 116 L59 144 M123 116 L134 144 M134 116 L123 144 M187 116 L198 144 M198 116 L187 144"/>
+  </g>
+  <!-- the long truss deck -->
+  <path class="steel-side ln" d="M4 92 H252 V104 H4 Z"/>
+  <path class="ln-thin cable" d="M4 104 L16 92 L28 104 L40 92 L52 104 L64 92 L76 104 L88 92 L100 104 L112 92 L124 104 L136 92 L148 104 L160 92 L172 104 L184 92 L196 104 L208 92 L220 104 L232 92 L244 104"/>
+  <path class="steel ln" d="M4 84 H252 V92 H4 Z"/>
+  <!-- railings on the walkway -->
+  <path class="ln-thin cable" d="M4 78 H252 M16 78 V84 M40 78 V84 M64 78 V84 M88 78 V84 M112 78 V84 M136 78 V84 M160 78 V84 M184 78 V84 M208 78 V84 M232 78 V84"/>
+  <!-- old-fashioned lamp posts -->
+  <g class="steel-dark ln"><path d="M46.5 84 V64 H49.5 V84 Z M126.5 84 V64 H129.5 V84 Z M206.5 84 V64 H209.5 V84 Z"/></g>
+  <g class="window ln"><circle cx="48" cy="62" r="4"/><circle cx="128" cy="62" r="4"/><circle cx="208" cy="62" r="4"/></g>
+  <!-- trees on the banks -->
+  <g class="tree ln"><circle cx="14" cy="124" r="9"/><circle cx="242" cy="124" r="9"/><circle cx="22" cy="168" r="9"/><circle cx="234" cy="168" r="9"/></g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Connecticut Children's Museum, New Haven: the cheerful brick building on Audubon Street with big bright windows, a coloured awning and building-block toys out front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="110" ry="22" opacity=".35"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M188 200 L204 190 V92 L188 102 Z"/>
+  <path class="stone-side ln" d="M60 102 L76 92 H204 L188 102 Z"/>
+  <path class="brick ln" d="M60 200 V102 H188 V200 Z"/>
+  <path class="stone ln" d="M56 110 V100 H192 V110 Z"/>
+  <path class="stone" d="M60 148 h128 v3 h-128 z"/>
+  <g class="window"><path d="M70 118 h22 v24 h-22 z M102 118 h22 v24 h-22 z M134 118 h22 v24 h-22 z M164 118 h16 v24 h-16 z"/></g>
+  <path class="ln-thin" d="M81 118 v24 M113 118 v24 M145 118 v24 M172 118 v24 M70 130 h110"/>
+  <!-- the striped awning -->
+  <path class="roof ln" d="M64 160 H184 L176 172 H72 Z"/>
+  <path class="gold" d="M80 160 h14 l-2 12 h-12 z M110 160 h14 l-1 12 h-13 z M140 160 h14 l1 12 h-14 z M170 160 h14 l-6 12 h-10 z"/>
+  <path class="ln-thin" d="M64 160 H184 L176 172 H72 Z"/>
+  <g class="window"><path d="M74 200 V178 h26 v22 Z M148 200 V178 h28 v22 Z"/><path d="M112 200 V176 h24 v24 Z"/></g>
+  <path class="ln-thin" d="M124 176 V200"/>
+  <!-- giant building blocks out front -->
+  <path class="roof ln" d="M24 210 V194 h16 v16 Z"/>
+  <path class="glass ln" d="M40 210 V194 h16 v16 Z"/>
+  <path class="gold ln" d="M32 194 V178 h16 v16 Z"/>
+  <path class="copper ln" d="M206 212 V198 h14 v14 Z"/>
+  <path class="gold ln" d="M206 198 L213 186 L220 198 Z"/>
+  <!-- a ball -->
+  <circle class="roof ln" cx="228" cy="208" r="6"/>
+  <path class="light" d="M224 206 a4 4 0 0 1 4 -3 v3 Z"/>
+  <g class="tree ln"><circle cx="36" cy="160" r="13"/></g>
+  <g class="tree-dark ln"><circle cx="24" cy="170" r="9"/></g>
+</svg>

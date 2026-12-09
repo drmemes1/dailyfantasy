@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Long Island Museum, Stony Brook: the long barn-red carriage museum with white trim, a cupola and big barn doors, and a giant wagon wheel by the lawn. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="24" opacity=".35"/>
+  <!-- the long barn -->
+  <path class="brick-side ln" d="M206 198 L222 188 V124 L206 134 Z"/>
+  <path class="roof-side ln" d="M44 134 L70 100 H200 L222 124 L206 134 Z"/>
+  <path class="brick ln" d="M44 198 V134 H206 V198 Z"/>
+  <path class="roof ln" d="M36 138 L64 100 H196 L214 134 L206 138 Z"/>
+  <path class="stone ln" d="M36 138 H206 V142 H36 Z"/>
+  <!-- cupola -->
+  <path class="stone ln" d="M116 104 V88 H140 V104 Z"/>
+  <path class="window" d="M121 92 h5 v8 h-5 z M130 92 h5 v8 h-5 z"/>
+  <path class="roof ln" d="M112 90 L128 74 L144 90 Z"/>
+  <path class="ln-thin" d="M128 74 V64 M123 66 H133"/>
+  <!-- white trim -->
+  <path class="stone ln" d="M44 196 h162 v4 h-162 z"/>
+  <!-- big barn doors -->
+  <path class="stone ln" d="M106 198 V156 H150 V198 Z"/>
+  <path class="brick ln" d="M110 196 V160 H126 V196 Z M130 196 V160 H146 V196 Z"/>
+  <path class="stone" d="M110 160 L126 196 M126 160 L110 196 M130 160 L146 196 M146 160 L130 196" stroke-width="2.4"/>
+  <path class="ln-thin" d="M110 160 L126 196 M126 160 L110 196 M130 160 L146 196 M146 160 L130 196"/>
+  <!-- windows -->
+  <g class="stone ln"><path d="M56 152 h18 v22 h-18 z M80 152 h18 v22 h-18 z M158 152 h18 v22 h-18 z M182 152 h18 v22 h-18 z"/></g>
+  <g class="window"><path d="M59 155 h12 v16 h-12 z M83 155 h12 v16 h-12 z M161 155 h12 v16 h-12 z M185 155 h12 v16 h-12 z"/></g>
+  <path class="ln-thin" d="M65 155 v16 M59 163 h12 M89 155 v16 M83 163 h12 M167 155 v16 M161 163 h12 M191 155 v16 M185 163 h12"/>
+  <!-- the giant wagon wheel on the lawn -->
+  <circle class="roof ln" cx="62" cy="204" r="17"/>
+  <circle class="grass" cx="62" cy="204" r="12"/>
+  <path class="roof-side" d="M62 192 V216 M50 204 H74 M53.5 195.5 L70.5 212.5 M70.5 195.5 L53.5 212.5" stroke-width="3"/>
+  <path class="ln-thin" d="M62 192 V216 M50 204 H74 M53.5 195.5 L70.5 212.5 M70.5 195.5 L53.5 212.5"/>
+  <circle class="roof ln" cx="62" cy="204" r="4"/>
+  <circle class="ln-thin" cx="62" cy="204" r="12"/>
+  <g class="tree ln"><circle cx="226" cy="196" r="12"/><circle cx="30" cy="176" r="12"/></g>
+  <g class="tree-dark ln"><circle cx="236" cy="206" r="8"/></g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Long Dock Park: a grassy point jutting into the Hudson with a winding path, a wooden dock, a red riverside barn and Mount Beacon rising behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- Mount Beacon behind -->
+  <path class="grass-dark ln" d="M8 120 C30 70 70 40 110 42 C150 44 190 76 210 104 C226 96 240 100 248 108 V130 H8 Z"/>
+  <!-- the river -->
+  <path class="water ln" d="M8 124 H248 V212 C180 222 70 222 8 212 Z"/>
+  <path class="water-dark" d="M8 196 C70 204 180 204 248 196 V212 C180 222 70 222 8 212 Z" opacity=".5"/>
+  <path class="light" d="M30 190 h22 M210 150 h22 M200 196 h18" stroke="none" opacity=".5"/>
+  <!-- the grassy point -->
+  <path class="stone-side ln" d="M8 126 C60 130 130 134 182 150 C200 158 196 176 176 180 C130 188 60 186 8 180 Z"/>
+  <path class="grass ln" d="M8 124 C60 126 130 130 180 144 C196 150 194 166 176 170 C130 178 60 178 8 172 Z"/>
+  <path class="sand ln" d="M8 156 C50 150 90 146 130 150 C150 152 168 154 176 158 L174 162 C160 158 144 158 128 156 C90 154 50 158 8 162 Z"/>
+  <!-- the red barn -->
+  <path class="brick-side ln" d="M90 148 L100 142 V120 L90 126 Z"/>
+  <path class="roof-side ln" d="M90 126 L100 120 L88 104 L78 110 Z"/>
+  <path class="brick ln" d="M54 148 V126 L66 110 L78 110 L90 126 V148 Z"/>
+  <path class="roof ln" d="M50 128 L66 108 H80 L92 128 L88 128 L78 114 H68 L56 128 Z"/>
+  <path class="stone ln" d="M66 148 V132 H78 V148 Z"/>
+  <!-- the wooden dock -->
+  <path class="sand ln" d="M176 164 L236 178 L234 186 L172 172 Z"/>
+  <path class="ln-thin" d="M186 168 L184 176 M198 171 L196 179 M210 173 L208 181 M222 176 L220 184" opacity=".6"/>
+  <g class="stone-side ln"><path d="M190 176 h4 v10 h-4 z M214 181 h4 v10 h-4 z M230 185 h4 v8 h-4 z"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="24" cy="140" r="11"/><circle cx="150" cy="148" r="10"/></g>
+  <g class="tree ln"><circle cx="124" cy="140" r="10"/><circle cx="40" cy="162" r="8"/></g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bannerman Castle: the ruined storybook castle with its square towers and empty windows on little rocky, wooded Pollepel Island in the Hudson. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="water" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="122" ry="24" opacity=".45"/>
+  <path class="light" d="M30 210 h22 M200 214 h22" stroke="none" opacity=".5"/>
+  <!-- the rocky island -->
+  <path class="stone-side ln" d="M30 196 C40 168 70 156 128 154 C186 156 220 168 228 196 C190 212 70 212 30 196 Z"/>
+  <path class="grass ln" d="M40 184 C50 164 80 156 128 156 C176 156 208 166 218 184 C180 194 80 194 40 184 Z"/>
+  <g class="stone-dark ln"><ellipse cx="54" cy="198" rx="10" ry="5"/><ellipse cx="206" cy="198" rx="9" ry="5"/></g>
+  <g class="tree-dark ln"><circle cx="52" cy="170" r="12"/><circle cx="208" cy="168" r="12"/></g>
+  <g class="tree ln"><circle cx="70" cy="160" r="10"/><circle cx="190" cy="158" r="10"/></g>
+  <!-- the main ruined keep -->
+  <path class="stone-side ln" d="M150 178 L162 170 V64 L150 72 Z"/>
+  <path class="brick ln" d="M94 178 V72 L100 66 L106 72 L112 64 L118 72 L126 62 L132 72 L138 66 L144 72 L150 72 V178 Z"/>
+  <path class="stone-side ln" d="M94 72 L106 64 H120" fill="none"/>
+  <g class="steel-dark ln"><path d="M104 86 h10 v16 h-10 z M130 86 h10 v16 h-10 z M104 116 h10 v16 h-10 z M130 116 h10 v16 h-10 z M114 146 h16 v32 h-16 z"/></g>
+  <path class="brick-side" d="M94 104 H150 V108 H94 Z M94 138 H150 V142 H94 Z" opacity=".7"/>
+  <!-- the tall corner tower with its crenellations -->
+  <path class="stone-side ln" d="M90 178 L98 172 V40 L90 46 Z"/>
+  <path class="stone ln" d="M66 178 V46 H90 V178 Z"/>
+  <path class="stone ln" d="M62 46 V36 H67 V40 H73 V36 H79 V40 H85 V36 H94 V46 Z"/>
+  <g class="steel-dark ln"><path d="M74 58 h8 v14 h-8 z M74 90 h8 v14 h-8 z M74 122 h8 v14 h-8 z"/></g>
+  <!-- the low wing with a broken roof line -->
+  <path class="stone-side ln" d="M196 180 L206 174 V118 L196 124 Z"/>
+  <path class="stone ln" d="M150 180 V124 L164 116 L172 128 L182 120 L196 124 V180 Z"/>
+  <g class="steel-dark ln"><path d="M158 136 h10 v14 h-10 z M178 136 h10 v14 h-10 z M166 160 h12 v20 h-12 z"/></g>
+</svg>

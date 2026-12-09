@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Rocketship Park, Port Jefferson: the playground with its big rocket ship climber, a slide, swings and shady trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="24" opacity=".35"/>
+  <ellipse class="sand ln" cx="122" cy="206" rx="82" ry="16"/>
+  <!-- swings -->
+  <path class="steel-dark ln" d="M176 204 L186 156 L196 204 M218 204 L208 156 L198 204" fill="none"/>
+  <path class="steel ln" d="M184 156 H210 V160 H184 Z"/>
+  <path class="cable ln-thin" d="M192 160 V186 M204 160 V186"/>
+  <path class="roof ln" d="M189 186 h7 v3 h-7 z M201 186 h7 v3 h-7 z"/>
+  <!-- the rocket ship -->
+  <path class="roof-side ln" d="M110 196 L92 206 L96 182 L110 176 Z"/>
+  <path class="roof-side ln" d="M134 196 L156 206 L150 182 L134 176 Z"/>
+  <path class="steel ln" d="M108 200 V84 C108 62 116 44 122 30 C128 44 136 62 136 84 V200 Z"/>
+  <path class="steel-side" d="M126 40 C132 58 134 70 134 84 V200 H126 Z" opacity=".9"/>
+  <path class="roof ln" d="M110 66 C112 52 116 42 122 30 C128 42 132 52 134 66 Z"/>
+  <path class="roof-side" d="M126 40 C129 48 131 56 133 66 H126 Z" opacity=".9"/>
+  <path class="ln-thin" d="M108 120 H136 M108 160 H136"/>
+  <circle class="stone ln" cx="122" cy="92" r="9"/><circle class="window" cx="122" cy="92" r="5.5"/>
+  <circle class="stone ln" cx="122" cy="138" r="7"/><circle class="window" cx="122" cy="138" r="4"/>
+  <path class="roof ln" d="M120 176 h4 v24 h-4 z"/>
+  <path class="roof ln" d="M106 200 H138 L132 210 H112 Z"/>
+  <!-- flames of paint at the bottom -->
+  <path class="flame ln" d="M114 210 L118 222 L122 212 L126 222 L130 210 Z"/>
+  <!-- slide off the side -->
+  <path class="gold ln" d="M136 150 L164 196 L170 194 L142 146 Z"/>
+  <path class="gold-dark" d="M164 196 L170 194 L172 200 L166 202 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="46" cy="160" r="16"/><circle cx="222" cy="148" r="13"/></g>
+  <g class="tree ln"><circle cx="58" cy="176" r="15"/><circle cx="32" cy="186" r="11"/><circle cx="234" cy="170" r="11"/></g>
+</svg>

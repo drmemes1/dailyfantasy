@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bardavon 1869 Opera House: the old downtown theatre, a pale ornate front with tall arched windows, a bright bulb-lit marquee and its tall brick hall behind. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="110" ry="26"/>
+  <ellipse class="stone-dark" cx="128" cy="214" rx="110" ry="20" opacity=".35"/>
+  <!-- the brick hall behind -->
+  <path class="brick-side ln" d="M206 160 L220 152 V58 L206 66 Z"/>
+  <path class="brick ln" d="M150 160 V66 H206 V160 Z"/>
+  <path class="roof ln" d="M146 66 L160 54 H220 L206 66 Z"/>
+  <!-- the front -->
+  <path class="stone-side ln" d="M168 196 L180 188 V58 L168 66 Z"/>
+  <path class="stone ln" d="M56 196 V66 H168 V196 Z"/>
+  <path class="stone ln" d="M50 66 V56 L112 36 L174 56 V66 Z"/>
+  <path class="stone-side ln" d="M66 58 L112 44 L158 58 Z"/>
+  <circle class="window ln" cx="112" cy="54" r="5"/>
+  <!-- tall arched windows -->
+  <g class="stone-side ln"><path d="M66 128 V86 A10 10 0 0 1 86 86 V128 Z M102 128 V86 A10 10 0 0 1 122 86 V128 Z M138 128 V86 A10 10 0 0 1 158 86 V128 Z"/></g>
+  <g class="window"><path d="M69 126 V86 A7 7 0 0 1 83 86 V126 Z M105 126 V86 A7 7 0 0 1 119 86 V126 Z M141 126 V86 A7 7 0 0 1 155 86 V126 Z"/></g>
+  <path class="ln-thin" d="M76 79 V126 M112 79 V126 M148 79 V126"/>
+  <!-- the marquee with its light bulbs -->
+  <path class="roof ln" d="M46 136 H178 V156 H46 Z"/>
+  <path class="roof-side ln" d="M46 156 H178 L172 162 H52 Z"/>
+  <path class="gold ln" d="M58 140 H166 V152 H58 Z"/>
+  <g class="window"><circle cx="50" cy="146" r="2"/><circle cx="174" cy="146" r="2"/><circle cx="60" cy="159" r="1.8"/><circle cx="76" cy="159" r="1.8"/><circle cx="92" cy="159" r="1.8"/><circle cx="108" cy="159" r="1.8"/><circle cx="124" cy="159" r="1.8"/><circle cx="140" cy="159" r="1.8"/><circle cx="156" cy="159" r="1.8"/></g>
+  <!-- the glass doors -->
+  <path class="glass ln" d="M74 196 V168 H150 V196 Z"/>
+  <path class="ln-thin" d="M93 168 V196 M112 168 V196 M131 168 V196"/>
+  <path class="stone-side ln" d="M52 196 H172 V202 H52 Z"/>
+</svg>

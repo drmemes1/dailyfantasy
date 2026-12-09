@@ -9057,6 +9057,774 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "edward-hopper-house",
+      "qid": "Q141003296",
+      "osm": false,
+      "name": "Edward Hopper House",
+      "kind": "museum",
+      "lat": 41.09328,
+      "lon": -73.91796,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "nyack-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/edward-hopper-house-day.png",
+        "night": "assets/landmarks/edward-hopper-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The famous painter Edward Hopper was born in this house in Nyack. Today it is a small art museum.",
+        "spot": "Look, the Edward Hopper House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "nyack-memorial-park",
+      "qid": null,
+      "osm": true,
+      "name": "Nyack Memorial Park",
+      "kind": "park",
+      "lat": 41.0881,
+      "lon": -73.91659,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "nyack-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/nyack-memorial-park-day.png",
+        "night": "assets/landmarks/nyack-memorial-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park sits right on the edge of the wide Hudson River. From here you can see a very long bridge stretching across the water.",
+        "spot": "Look, Memorial Park by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "nyack-beach-state-park",
+      "qid": "Q7070779",
+      "osm": false,
+      "name": "Nyack Beach State Park",
+      "kind": "park",
+      "lat": 41.12076,
+      "lon": -73.91406,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "nyack-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/nyack-beach-state-park-day.png",
+        "night": "assets/landmarks/nyack-beach-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A flat path runs along the Hudson River here, right under the steep, rocky cliffs of Hook Mountain.",
+        "spot": "Look, Nyack Beach State Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rockland-lake-state-park",
+      "qid": "Q7355451",
+      "osm": false,
+      "name": "Rockland Lake State Park",
+      "kind": "park",
+      "lat": 41.14551,
+      "lon": -73.92233,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "nyack-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rockland-lake-state-park-day.png",
+        "night": "assets/landmarks/rockland-lake-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, people cut big blocks of ice from Rockland Lake in winter and sent them down the river to keep food cold in New York City.",
+        "spot": "Look, Rockland Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "buttermilk-falls-park",
+      "qid": null,
+      "osm": true,
+      "name": "Buttermilk Falls Park",
+      "kind": "waterfall",
+      "lat": 41.08453,
+      "lon": -73.94456,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "nyack-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/buttermilk-falls-park-day.png",
+        "night": "assets/landmarks/buttermilk-falls-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A little waterfall splashes down the rocks in this woodsy park. Its foamy white water looks a bit like buttermilk!",
+        "spot": "Look, Buttermilk Falls!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bear-mountain-bridge",
+      "qid": "Q813002",
+      "osm": false,
+      "name": "Bear Mountain Bridge",
+      "kind": "suspension_bridge",
+      "lat": 41.32,
+      "lon": -73.98028,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bear-mountain-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bear-mountain-bridge-day.png",
+        "night": "assets/landmarks/bear-mountain-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "When it opened in 1924, the Bear Mountain Bridge was the longest suspension bridge in the world.",
+        "spot": "Look, the Bear Mountain Bridge!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "trailside-museums-and-zoo",
+      "qid": null,
+      "osm": true,
+      "name": "Trailside Museums and Zoo",
+      "kind": "zoo",
+      "lat": 41.318,
+      "lon": -73.98953,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bear-mountain-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/trailside-museums-and-zoo-day.png",
+        "night": "assets/landmarks/trailside-museums-and-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little zoo cares for animals that live in New York, like black bears, foxes, owls and turtles. The famous Appalachian Trail goes right through it!",
+        "spot": "Look, the Trailside Zoo!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "perkins-memorial-tower",
+      "qid": null,
+      "osm": true,
+      "name": "Perkins Memorial Tower",
+      "kind": "tower",
+      "lat": 41.3115,
+      "lon": -74.00684,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bear-mountain-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/perkins-memorial-tower-day.png",
+        "night": "assets/landmarks/perkins-memorial-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This stone tower sits on top of Bear Mountain. On a clear day you can spot the skyscrapers of New York City far away.",
+        "spot": "Look, the tower on top of Bear Mountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-montgomery",
+      "qid": "Q1438627",
+      "osm": false,
+      "name": "Fort Montgomery",
+      "kind": "fort",
+      "lat": 41.32397,
+      "lon": -73.98738,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bear-mountain-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-montgomery-day.png",
+        "night": "assets/landmarks/fort-montgomery-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Soldiers built this fort during the American Revolution to guard the Hudson River. Today you can walk among its old stone walls.",
+        "spot": "Look, old Fort Montgomery!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-putnam",
+      "qid": "Q5471878",
+      "osm": false,
+      "name": "Fort Putnam",
+      "kind": "fort",
+      "lat": 41.39005,
+      "lon": -73.96393,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bear-mountain-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-putnam-day.png",
+        "night": "assets/landmarks/fort-putnam-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Putnam sits high on a hill above West Point. It was built during the American Revolution to help guard the Hudson River.",
+        "spot": "Look, Fort Putnam up on the hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "great-chain",
+      "qid": "Q5928837",
+      "osm": false,
+      "name": "The Great Chain",
+      "kind": "monument",
+      "lat": 41.39557,
+      "lon": -73.95569,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bear-mountain-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/great-chain-day.png",
+        "night": "assets/landmarks/great-chain-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "During the American Revolution, a giant iron chain was stretched across the Hudson River to stop British ships. Some of its huge links are kept here.",
+        "spot": "Look, the links of the Great Chain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "boscobel",
+      "qid": "Q4947177",
+      "osm": false,
+      "name": "Boscobel",
+      "kind": "museum",
+      "lat": 41.41165,
+      "lon": -73.93922,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bear-mountain-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/boscobel-day.png",
+        "night": "assets/landmarks/boscobel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Boscobel is a grand old house with pretty gardens above the Hudson River. It was taken apart and moved here piece by piece to save it.",
+        "spot": "Look, Boscobel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bannerman-castle",
+      "qid": "Q124348333",
+      "osm": false,
+      "name": "Bannerman Castle",
+      "kind": "castle",
+      "lat": 41.45603,
+      "lon": -73.98798,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "beacon-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bannerman-castle-day.png",
+        "night": "assets/landmarks/bannerman-castle-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This castle sits on a tiny island in the Hudson River. A man named Frank Bannerman built it over 100 years ago to store the things he sold.",
+        "spot": "Look, a castle on an island!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "dia-beacon",
+      "qid": "Q1207917",
+      "osm": false,
+      "name": "Dia Beacon",
+      "kind": "museum",
+      "lat": 41.50017,
+      "lon": -73.9826,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "beacon-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/dia-beacon-day.png",
+        "night": "assets/landmarks/dia-beacon-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This huge art museum is inside an old factory that used to print boxes for cookies and crackers.",
+        "spot": "Look, Dia Beacon!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "washingtons-headquarters-state-historic-site",
+      "qid": "Q7971579",
+      "osm": false,
+      "name": "Washington's Headquarters State Historic Site",
+      "kind": "museum",
+      "lat": 41.49775,
+      "lon": -74.00951,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "beacon-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/washingtons-headquarters-state-historic-site-day.png",
+        "night": "assets/landmarks/washingtons-headquarters-state-historic-site-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "George Washington lived in this stone house near the end of the American Revolution. It was the first historic site ever saved by a US state.",
+        "spot": "Look, George Washington's headquarters!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "long-dock-park",
+      "qid": null,
+      "osm": true,
+      "name": "Long Dock Park",
+      "kind": "park",
+      "lat": 41.50058,
+      "lon": -73.98443,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "beacon-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/long-dock-park-day.png",
+        "night": "assets/landmarks/long-dock-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long Dock Park is right on the Hudson River. Families come here to fish, paddle kayaks and watch the boats go by.",
+        "spot": "Look, Long Dock Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "beacon-station",
+      "qid": "Q4875902",
+      "osm": false,
+      "name": "Beacon station",
+      "kind": "station",
+      "lat": 41.5064,
+      "lon": -73.9848,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "beacon-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/beacon-station-day.png",
+        "night": "assets/landmarks/beacon-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Trains running along the Hudson River stop here on their way to and from New York City.",
+        "spot": "Look, Beacon station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "madam-brett-homestead",
+      "qid": "Q6726230",
+      "osm": false,
+      "name": "Madam Brett Homestead",
+      "kind": "museum",
+      "lat": 41.5017,
+      "lon": -73.96716,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "beacon-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/madam-brett-homestead-day.png",
+        "night": "assets/landmarks/madam-brett-homestead-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old Dutch-style house was built more than 300 years ago. A brave widow named Catharyna Brett ran a busy farm and mill here.",
+        "spot": "Look, the Madam Brett Homestead!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "walkway-over-the-hudson",
+      "qid": "Q2106712",
+      "osm": false,
+      "name": "Walkway Over the Hudson",
+      "kind": "bridge",
+      "lat": 41.71056,
+      "lon": -73.94444,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "poughkeepsie-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/walkway-over-the-hudson-day.png",
+        "night": "assets/landmarks/walkway-over-the-hudson-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old railroad bridge is now a path just for walking and biking, high above the Hudson River. It is one of the longest footbridges in the world.",
+        "spot": "Look, the Walkway Over the Hudson!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "home-of-franklin-d-roosevelt",
+      "qid": "Q954276",
+      "osm": false,
+      "name": "Home of Franklin D. Roosevelt National Historic Site",
+      "kind": "landmark_building",
+      "lat": 41.76722,
+      "lon": -73.93556,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "poughkeepsie-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/home-of-franklin-d-roosevelt-day.png",
+        "night": "assets/landmarks/home-of-franklin-d-roosevelt-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "President Franklin D. Roosevelt was born and grew up in this big house above the Hudson River. Next door is the very first presidential library.",
+        "spot": "Look, President Roosevelt's home!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mid-hudson-childrens-museum",
+      "qid": "Q14706955",
+      "osm": false,
+      "name": "Mid-Hudson Children's Museum",
+      "kind": "museum",
+      "lat": 41.70881,
+      "lon": -73.9392,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "poughkeepsie-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mid-hudson-childrens-museum-day.png",
+        "night": "assets/landmarks/mid-hudson-childrens-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A museum made just for kids, where you can touch, build and play while you learn about science and the world.",
+        "spot": "Look, the Children's Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "locust-grove-estate",
+      "qid": null,
+      "osm": true,
+      "name": "Locust Grove Estate",
+      "kind": "museum",
+      "lat": 41.6723,
+      "lon": -73.93003,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "poughkeepsie-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/locust-grove-estate-day.png",
+        "night": "assets/landmarks/locust-grove-estate-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Samuel Morse, who helped invent the telegraph and Morse code, lived in this house. Morse code sends messages with dots and dashes!",
+        "spot": "Look, Samuel Morse's house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bardavon-1869-opera-house",
+      "qid": "Q4860094",
+      "osm": false,
+      "name": "Bardavon 1869 Opera House",
+      "kind": "theatre",
+      "lat": 41.70315,
+      "lon": -73.92911,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "poughkeepsie-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bardavon-1869-opera-house-day.png",
+        "night": "assets/landmarks/bardavon-1869-opera-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This theatre opened way back in 1869, and it is still putting on shows, concerts and movies today.",
+        "spot": "Look, the Bardavon Opera House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "poughkeepsie-station",
+      "qid": "Q3097340",
+      "osm": false,
+      "name": "Poughkeepsie station",
+      "kind": "station",
+      "lat": 41.7071,
+      "lon": -73.9382,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "poughkeepsie-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/poughkeepsie-station-day.png",
+        "night": "assets/landmarks/poughkeepsie-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand old train station sits beside the Hudson River. Metro-North trains to New York City start and end their trip here.",
+        "spot": "Look, Poughkeepsie station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
