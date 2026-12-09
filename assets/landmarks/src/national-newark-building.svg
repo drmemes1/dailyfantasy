@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- National Newark Building: Newark's tallest, a tan brick and limestone tower with stepped setbacks, crowned by a ring of columns and a stepped pyramid like the ancient Mausoleum. -->
+  <ellipse class="shadow" cx="146" cy="218" rx="80" ry="16"/>
+  <ellipse class="grass" cx="128" cy="212" rx="92" ry="22"/>
+  <ellipse class="grass-dark" cx="128" cy="217" rx="92" ry="16" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="209" rx="78" ry="11" opacity=".7"/>
+  <!-- lower block -->
+  <path class="stone-side ln" d="M178 206 L190 199 V124 L178 131 Z"/>
+  <path class="sand ln" d="M76 206 V131 H178 V206 Z"/>
+  <path class="stone ln" d="M74 135 V129 H180 V135 Z"/>
+  <path class="stone ln" d="M76 206 V188 H178 V206 Z"/>
+  <!-- main shaft -->
+  <path class="stone-side ln" d="M158 129 L168 123 V62 L158 68 Z"/>
+  <path class="sand ln" d="M96 129 V68 H158 V129 Z"/>
+  <path class="stone ln" d="M94 72 V66 H160 V72 Z"/>
+  <!-- the crown: a colonnade and a stepped pyramid -->
+  <path class="stone-side ln" d="M150 66 L156 62 V42 L150 46 Z"/>
+  <path class="stone ln" d="M104 66 V46 H150 V66 Z"/>
+  <g class="stone-side"><path d="M108 62 V50 h4 V62 Z M118 62 V50 h4 V62 Z M128 62 V50 h4 V62 Z M138 62 V50 h4 V62 Z"/></g>
+  <g class="window" opacity=".85"><path d="M112 62 V50 h6 V62 Z M122 62 V50 h6 V62 Z M132 62 V50 h6 V62 Z M142 62 V50 h6 V62 Z"/></g>
+  <path class="stone-dark ln" d="M102 48 V43 H152 V48 Z"/>
+  <path class="stone ln" d="M106 43 V38 H148 V43 Z"/>
+  <path class="stone ln" d="M111 38 V33 H143 V38 Z"/>
+  <path class="stone ln" d="M116 33 V28 H138 V33 Z"/>
+  <path class="stone ln" d="M121 28 V23 H133 V28 Z"/>
+  <path class="gold ln" d="M125 23 V14 h4 V23 Z"/>
+  <path class="stone-side ln" d="M148 43 L152 40 V36 L148 38 Z M143 38 L147 35 V31 L143 33 Z M138 33 L142 30 V26 L138 28 Z"/>
+  <!-- windows -->
+  <g class="window">
+    <path d="M102 78 h5 v7 h-5 z M112 78 h5 v7 h-5 z M122 78 h5 v7 h-5 z M132 78 h5 v7 h-5 z M142 78 h5 v7 h-5 z M150 78 h4 v7 h-4 z"/>
+    <path d="M102 92 h5 v7 h-5 z M112 92 h5 v7 h-5 z M122 92 h5 v7 h-5 z M132 92 h5 v7 h-5 z M142 92 h5 v7 h-5 z M150 92 h4 v7 h-4 z"/>
+    <path d="M102 106 h5 v7 h-5 z M112 106 h5 v7 h-5 z M122 106 h5 v7 h-5 z M132 106 h5 v7 h-5 z M142 106 h5 v7 h-5 z M150 106 h4 v7 h-4 z"/>
+    <path d="M102 118 h5 v7 h-5 z M112 118 h5 v7 h-5 z M122 118 h5 v7 h-5 z M132 118 h5 v7 h-5 z M142 118 h5 v7 h-5 z M150 118 h4 v7 h-4 z"/>
+    <path d="M84 142 h6 v8 h-6 z M98 142 h6 v8 h-6 z M112 142 h6 v8 h-6 z M126 142 h6 v8 h-6 z M140 142 h6 v8 h-6 z M154 142 h6 v8 h-6 z M166 142 h6 v8 h-6 z"/>
+    <path d="M84 158 h6 v8 h-6 z M98 158 h6 v8 h-6 z M112 158 h6 v8 h-6 z M126 158 h6 v8 h-6 z M140 158 h6 v8 h-6 z M154 158 h6 v8 h-6 z M166 158 h6 v8 h-6 z"/>
+    <path d="M84 172 h6 v8 h-6 z M98 172 h6 v8 h-6 z M112 172 h6 v8 h-6 z M126 172 h6 v8 h-6 z M140 172 h6 v8 h-6 z M154 172 h6 v8 h-6 z M166 172 h6 v8 h-6 z"/>
+    <path d="M116 206 V194 h22 V206 Z"/>
+  </g>
+</svg>

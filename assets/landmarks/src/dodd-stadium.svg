@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Dodd Stadium: the ballpark seen from beyond the outfield, a low grandstand with a long sloping roof, the green diamond and sandy base paths, the outfield fence and a big blank scoreboard on tall legs. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <!-- light poles -->
+  <path class="ln-thin cable" d="M14 150 V52 M242 150 V52"/>
+  <path class="steel ln" d="M4 44 H24 V56 H4 Z M232 44 H252 V56 H232 Z"/>
+  <g class="light"><path d="M7 47 h4 v3 h-4 z M13 47 h4 v3 h-4 z M19 47 h3 v3 h-3 z M235 47 h4 v3 h-4 z M241 47 h4 v3 h-4 z M247 47 h3 v3 h-3 z"/></g>
+  <!-- the grandstand -->
+  <path class="brick-side ln" d="M26 146 V110 L128 92 L230 110 V146 Z"/>
+  <path class="steel ln" d="M36 140 L40 116 L128 100 L216 116 L220 140 Z"/>
+  <path class="ln-thin cable" d="M39 124 L128 108 L217 124 M38 132 L128 116 L218 132"/>
+  <path class="copper ln" d="M20 112 L128 84 L236 112 L230 104 L128 76 L26 104 Z"/>
+  <path class="copper-dark" d="M128 84 L236 112 L230 104 L128 76 Z" opacity=".7"/>
+  <path class="steel-dark ln" d="M60 104 V96 M100 92 V84 M156 92 V84 M196 104 V96"/>
+  <!-- the field -->
+  <path class="grass ln" d="M4 214 L26 146 H230 L252 214 Z"/>
+  <path class="grass-dark" d="M10 196 C80 206 176 206 246 196 L252 214 H4 Z" opacity=".35"/>
+  <!-- the outfield fence -->
+  <path class="copper-dark ln" d="M4 214 C80 196 176 196 252 214 L252 222 C176 204 80 204 4 222 Z"/>
+  <!-- the diamond -->
+  <path class="sand ln" d="M128 148 L80 168 C100 182 156 182 176 168 Z"/>
+  <path class="grass ln" d="M128 154 L100 166 L128 178 L156 166 Z"/>
+  <ellipse class="sand ln" cx="128" cy="165" rx="5" ry="3"/>
+  <path class="light ln" d="M125 149 h6 v3 h-6 z M97 164 h5 v3 h-5 z M154 164 h5 v3 h-5 z M125 177 h6 v3 h-6 z"/>
+  <!-- the scoreboard -->
+  <path class="steel-dark ln" d="M196 206 V180 h4 V206 Z M222 206 V180 h4 V206 Z"/>
+  <path class="steel-side ln" d="M232 182 L238 178 V146 L232 150 Z"/>
+  <path class="steel-dark ln" d="M188 182 V150 H232 V182 Z"/>
+  <g class="window"><path d="M193 155 h7 v6 h-7 z M204 155 h7 v6 h-7 z M215 155 h7 v6 h-7 z M193 166 h7 v6 h-7 z M204 166 h7 v6 h-7 z M215 166 h7 v6 h-7 z"/></g>
+</svg>

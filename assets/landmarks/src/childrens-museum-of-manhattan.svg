@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Children's Museum of Manhattan: a friendly brick museum on a city street, its front hung with bright banners, a big round window, a welcoming door and play blocks on the steps. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="96" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="112" ry="28"/>
+  <ellipse class="stone" cx="128" cy="204" rx="104" ry="24"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M196 196 L210 187 V54 L196 63 Z"/>
+  <path class="stone-side ln" d="M56 63 L70 54 H210 L196 63 Z"/>
+  <path class="brick ln" d="M56 196 V63 H196 V196 Z"/>
+  <path class="stone ln" d="M52 72 V62 H200 V72 Z"/>
+  <path class="stone" d="M56 120 h140 v4 h-140 z"/>
+  <!-- the big round window -->
+  <circle class="stone ln" cx="126" cy="94" r="18"/>
+  <circle class="window" cx="126" cy="94" r="13"/>
+  <path class="ln-thin" d="M126 81 V107 M113 94 H139"/>
+  <path class="window" d="M70 82 h14 v20 h-14 z M168 82 h14 v20 h-14 z"/>
+  <!-- the bright banners -->
+  <path class="roof ln" d="M66 130 h18 v40 l-9 -6 l-9 6 z"/>
+  <path class="gold ln" d="M96 130 h18 v40 l-9 -6 l-9 6 z"/>
+  <path class="copper ln" d="M138 130 h18 v40 l-9 -6 l-9 6 z"/>
+  <path class="glass ln" d="M168 130 h18 v40 l-9 -6 l-9 6 z"/>
+  <circle class="light" cx="75" cy="146" r="4"/><path class="light" d="M101 144 l4 -6 l4 6 z"/><path class="light" d="M143 142 h8 v8 h-8 z"/><circle class="light" cx="177" cy="146" r="4"/>
+  <!-- the door -->
+  <path class="stone ln" d="M112 196 V176 A14 14 0 0 1 140 176 V196 Z"/>
+  <path class="window" d="M116 196 V177 A10 10 0 0 1 136 177 V196 Z"/>
+  <!-- play blocks -->
+  <path class="roof ln" d="M64 206 V192 H78 V206 Z"/>
+  <path class="gold ln" d="M80 206 V192 H94 V206 Z"/>
+  <path class="glass ln" d="M72 192 V178 H86 V192 Z"/>
+  <path class="copper ln" d="M166 206 V194 H180 V206 Z"/>
+  <circle class="roof ln" cx="194" cy="200" r="8"/>
+  <path class="light" d="M190 196 a6 6 0 0 1 6 -2" opacity=".8"/>
+</svg>

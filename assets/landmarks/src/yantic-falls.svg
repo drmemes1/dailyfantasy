@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Yantic Falls: the river tumbling white over dark rock ledges into a deep, narrow gorge, trees on the cliffs and the slim footbridge high across the top. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <!-- trees on the rim -->
+  <g class="tree-dark ln"><circle cx="22" cy="74" r="16"/><circle cx="232" cy="70" r="17"/><circle cx="210" cy="88" r="12"/></g>
+  <g class="tree ln"><circle cx="40" cy="64" r="14"/><circle cx="58" cy="78" r="11"/><circle cx="216" cy="60" r="13"/></g>
+  <!-- the river at the top -->
+  <path class="water ln" d="M70 84 C96 78 160 78 186 84 L176 104 H80 Z"/>
+  <path class="light" d="M92 88 h20 v2 h-20 z M136 86 h24 v2 h-24 z" opacity=".7"/>
+  <!-- left cliff -->
+  <path class="stone-side ln" d="M6 210 L8 86 L70 84 L84 106 L92 150 L80 204 Z"/>
+  <path class="stone-dark" d="M8 120 L60 116 L74 136 L12 140 Z M10 168 L78 160 L84 180 L12 186 Z" opacity=".55"/>
+  <path class="ln-thin" d="M14 104 H62 M12 150 H82 M14 192 H78"/>
+  <!-- right cliff -->
+  <path class="stone-dark ln" d="M250 210 L248 82 L186 84 L172 108 L166 150 L176 204 Z"/>
+  <path class="stone-side" d="M248 82 L186 84 L178 100 L246 98 Z" opacity=".8"/>
+  <path class="ln-thin" d="M190 120 H244 M176 160 H246 M182 192 H246"/>
+  <!-- the falls, in steps -->
+  <path class="water ln" d="M80 104 H176 L170 126 H86 Z"/>
+  <path class="stone ln" d="M86 126 H170 L166 150 H90 Z"/>
+  <path class="water-dark" d="M100 126 h4 v24 h-4 z M120 126 h4 v24 h-4 z M142 126 h4 v24 h-4 z M158 126 h3 v24 h-3 z" opacity=".55"/>
+  <path class="stone-dark ln" d="M88 150 L168 150 L164 158 L92 158 Z"/>
+  <path class="stone ln" d="M94 158 H162 L170 192 H86 Z"/>
+  <path class="water-dark" d="M106 160 h4 v30 h-4 z M126 160 h4 v30 h-4 z M146 160 h4 v30 h-4 z" opacity=".5"/>
+  <!-- the pool below -->
+  <path class="water ln" d="M60 196 C90 188 166 188 196 196 C206 206 176 216 128 216 C80 216 50 206 60 196 Z"/>
+  <path class="stone" d="M84 196 C104 190 152 190 172 196 C152 200 104 200 84 196 Z" opacity=".85"/>
+  <g class="stone ln"><circle cx="92" cy="192" r="7"/><circle cx="110" cy="194" r="8"/><circle cx="128" cy="192" r="7"/><circle cx="146" cy="194" r="8"/><circle cx="164" cy="192" r="7"/></g>
+  <!-- the footbridge high above -->
+  <path class="steel ln" d="M50 62 L206 62 L206 68 L50 68 Z"/>
+  <path class="ln-thin cable" d="M50 52 H206 M60 52 V62 M76 52 V62 M92 52 V62 M108 52 V62 M124 52 V62 M140 52 V62 M156 52 V62 M172 52 V62 M188 52 V62 M204 52 V62"/>
+  <path class="steel-dark ln" d="M70 68 L78 84 M186 68 L178 84"/>
+</svg>

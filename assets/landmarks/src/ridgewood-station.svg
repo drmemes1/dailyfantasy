@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ridgewood station: the old stone station with its wide hipped tile roof and deep eaves, the long platform shelter and the tracks in front. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="128" r="16"/><circle cx="228" cy="124" r="18"/></g>
+  <g class="tree ln"><circle cx="44" cy="112" r="14"/><circle cx="214" cy="106" r="14"/></g>
+  <!-- station building -->
+  <path class="stone-side ln" d="M168 164 L180 157 V108 L168 115 Z"/>
+  <path class="stone ln" d="M60 164 V115 H168 V164 Z"/>
+  <path class="stone-dark" d="M60 152 h108 v3 h-108 z" opacity=".5"/>
+  <g class="window ln">
+    <path d="M70 146 V128 A7 7 0 0 1 84 128 V146 Z M94 146 V128 A7 7 0 0 1 108 128 V146 Z M144 146 V128 A7 7 0 0 1 158 128 V146 Z"/>
+  </g>
+  <path class="brick-side ln" d="M118 164 V130 A7 7 0 0 1 132 130 V164 Z"/>
+  <!-- wide hipped roof with deep eaves -->
+  <path class="roof-side ln" d="M158 84 L170 78 L196 110 L184 118 Z"/>
+  <path class="roof ln" d="M44 118 L72 84 L158 84 L184 118 Z"/>
+  <path class="roof-side" d="M44 118 L184 118 L182 112 L48 112 Z" opacity=".6"/>
+  <path class="ln-thin" d="M78 84 L70 116 M100 84 L98 116 M122 84 L122 116 M144 84 L148 116 M58 102 H170"/>
+  <path class="stone-dark ln" d="M110 84 h10 v-14 h-10 z"/>
+  <!-- platform shelter to the right -->
+  <path class="steel-dark ln" d="M188 164 V128 M228 164 V128"/>
+  <path class="roof ln" d="M180 132 L236 132 L240 124 L186 124 Z"/>
+  <!-- platform -->
+  <path class="stone-side ln" d="M24 170 L236 170 L244 178 L16 178 Z"/>
+  <path class="stone ln" d="M24 164 L236 164 L236 170 L24 170 Z"/>
+  <!-- tracks -->
+  <path class="sand" d="M10 186 H246 L250 204 H6 Z" opacity=".8"/>
+  <path class="ln-thin" d="M20 186 L16 204 M38 186 L34 204 M56 186 L52 204 M74 186 L72 204 M92 186 L90 204 M110 186 L110 204 M128 186 L128 204 M146 186 L146 204 M164 186 L166 204 M182 186 L184 204 M200 186 L204 204 M218 186 L222 204 M236 186 L240 204"/>
+  <path class="ln cable" d="M8 190 H248 M6 200 H250" fill="none"/>
+</svg>

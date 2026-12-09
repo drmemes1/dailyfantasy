@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mansfield Hollow Lake: a wide, calm lake held back by a long grassy dam, with wooded shores, a small island and a wooden fishing dock. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <!-- the wooded far shore -->
+  <path class="grass-dark ln" d="M14 120 C40 96 80 92 112 104 C140 88 190 90 242 116 L242 136 L14 136 Z"/>
+  <g class="tree-dark ln">
+    <circle cx="34" cy="108" r="10"/><circle cx="58" cy="100" r="11"/><circle cx="86" cy="100" r="10"/><circle cx="150" cy="96" r="11"/><circle cx="178" cy="98" r="10"/><circle cx="206" cy="104" r="11"/><circle cx="228" cy="114" r="9"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="46" cy="116" r="9"/><circle cx="72" cy="112" r="9"/><circle cx="164" cy="108" r="9"/><circle cx="192" cy="112" r="9"/><circle cx="218" cy="120" r="8"/>
+  </g>
+  <!-- the long grassy dam on the right -->
+  <path class="grass ln" d="M150 140 L246 124 L250 140 L160 156 Z"/>
+  <path class="stone-side ln" d="M160 156 L250 140 L250 146 L162 162 Z"/>
+  <path class="ln-thin" d="M156 146 L248 131"/>
+  <!-- the lake -->
+  <path class="water ln" d="M12 134 C60 128 110 134 160 140 L176 150 C200 160 232 168 244 186 C216 210 160 216 120 214 C70 212 30 204 12 186 Z"/>
+  <path class="water-dark" d="M30 178 C60 186 100 190 140 188 C110 196 60 194 30 178 Z" opacity=".7"/>
+  <path class="light" d="M60 150 h22 v2 h-22 z M110 164 h28 v2 h-28 z M170 176 h20 v2 h-20 z M70 196 h18 v2 h-18 z" opacity=".6"/>
+  <!-- a little island -->
+  <ellipse class="grass ln" cx="92" cy="152" rx="20" ry="6"/>
+  <circle class="tree-dark ln" cx="86" cy="142" r="8"/>
+  <circle class="tree ln" cx="98" cy="144" r="7"/>
+  <!-- grassy near shore -->
+  <path class="grass ln" d="M6 196 C40 210 90 220 140 220 C180 220 220 212 250 194 L250 212 C210 228 150 232 110 230 C60 228 26 220 6 212 Z"/>
+  <!-- the wooden fishing dock -->
+  <path class="brick-side ln" d="M150 222 L164 222 L176 186 L166 186 Z"/>
+  <path class="roof-side" d="M162 222 L164 222 L176 186 L174 186 Z" opacity=".8"/>
+  <path class="ln-thin" d="M153 214 H166 M156 205 H169 M159 196 H172"/>
+  <path class="ln" d="M166 186 V194 M176 186 V194" fill="none"/>
+  <g class="tree ln"><circle cx="30" cy="206" r="10"/><circle cx="226" cy="206" r="10"/></g>
+</svg>

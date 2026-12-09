@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Monmouth Battlefield State Park: the rolling farm fields and orchards where the 1778 battle was fought, a zig-zag split-rail fence, an old cannon on the hill, and the stone well of the Molly Pitcher story. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- far hill -->
+  <path class="grass-dark ln" d="M10 150 C40 118 100 112 140 122 C180 132 214 112 246 130 L246 170 L10 170 Z"/>
+  <!-- orchard rows on the far hill -->
+  <g class="tree ln"><circle cx="150" cy="124" r="7"/><circle cx="168" cy="122" r="7"/><circle cx="186" cy="120" r="7"/><circle cx="204" cy="120" r="7"/><circle cx="222" cy="124" r="7"/><circle cx="160" cy="138" r="7"/><circle cx="178" cy="136" r="7"/><circle cx="196" cy="134" r="7"/><circle cx="214" cy="136" r="7"/></g>
+  <!-- near field -->
+  <path class="grass ln" d="M10 160 C60 144 190 142 246 156 L246 196 C200 222 56 222 10 196 Z"/>
+  <path class="sand" d="M60 196 C90 186 130 184 160 190 C130 196 100 200 60 196 Z" opacity=".6"/>
+  <!-- the cannon on the hill -->
+  <path class="steel-dark ln" d="M44 142 L88 128 L90 136 L48 150 Z"/>
+  <circle class="steel-dark ln" cx="42" cy="146" r="5"/>
+  <circle class="brick-side ln" cx="62" cy="150" r="11"/>
+  <circle class="brick ln" cx="62" cy="150" r="4"/>
+  <path class="ln-thin" d="M62 139 V161 M51 150 H73"/>
+  <!-- split-rail fence -->
+  <path class="brick-side ln" d="M20 186 L50 176 L80 184 L110 174 L140 182 L170 172 L200 180 L230 170" fill="none" stroke-width="3"/>
+  <path class="brick ln" d="M20 178 L50 168 L80 176 L110 166 L140 174 L170 164 L200 172 L230 162" fill="none" stroke-width="3"/>
+  <path class="ln" d="M50 166 V180 M110 164 V178 M170 162 V176 M80 174 V188 M140 172 V186 M200 170 V184" fill="none"/>
+  <!-- the stone well -->
+  <path class="stone-side ln" d="M178 206 C178 212 210 212 210 206 V194 H178 Z"/>
+  <ellipse class="stone ln" cx="194" cy="194" rx="16" ry="5"/>
+  <ellipse class="water" cx="194" cy="194" rx="11" ry="3"/>
+  <path class="brick-side ln" d="M180 194 V172 M208 194 V172" fill="none"/>
+  <path class="roof ln" d="M174 174 L194 160 L214 174 Z"/>
+  <path class="steel ln" d="M190 182 h8 v6 h-8 z"/>
+  <path class="ln-thin" d="M194 174 V182"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ballard Institute and Museum of Puppetry: a modern brick building with a big puppet-theatre stage in its front, curtains drawn back, and a marionette's wooden bar hanging above on strings. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="94" ry="16" opacity=".7"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M210 198 L224 190 V80 L210 88 Z"/>
+  <path class="steel ln" d="M40 88 L54 80 H224 L210 88 Z"/>
+  <path class="brick ln" d="M40 198 V88 H210 V198 Z"/>
+  <path class="steel ln" d="M37 94 V87 H213 V94 Z"/>
+  <!-- tall modern windows at the sides -->
+  <path class="glass ln" d="M48 104 h24 v80 h-24 z M178 104 h24 v80 h-24 z"/>
+  <path class="ln-thin" d="M60 104 V184 M48 132 H72 M48 158 H72 M190 104 V184 M178 132 H202 M178 158 H202"/>
+  <!-- the puppet stage -->
+  <path class="gold ln" d="M80 198 V112 Q125 96 170 112 V198 H160 V124 Q125 112 90 124 V198 Z"/>
+  <path class="gold-dark" d="M160 124 Q125 112 90 124 V130 Q125 118 160 130 Z" opacity=".7"/>
+  <path class="window" d="M90 130 Q125 118 160 130 V176 H90 Z"/>
+  <!-- curtains drawn back -->
+  <path class="roof ln" d="M90 126 Q125 114 160 126 Q148 136 125 136 Q102 136 90 126 Z"/>
+  <path class="roof ln" d="M90 126 C100 140 104 160 100 176 L90 176 Z"/>
+  <path class="roof ln" d="M160 126 C150 140 146 160 150 176 L160 176 Z"/>
+  <path class="roof-side" d="M94 140 C98 152 99 164 97 176 L92 176 L92 138 Z M156 140 C152 152 151 164 153 176 L158 176 L158 138 Z" opacity=".8"/>
+  <!-- the stage floor -->
+  <path class="stone-dark ln" d="M84 176 H166 V186 H84 Z"/>
+  <path class="stone ln" d="M90 186 H160 V198 H90 Z"/>
+  <!-- marionette control bar hanging on strings above the stage -->
+  <path class="cable ln-thin" d="M110 36 L125 50 L140 36"/>
+  <path class="roof-side ln" d="M94 50 H156 V57 H94 Z"/>
+  <path class="cable ln-thin" d="M98 57 L104 98 M115 57 L117 98 M135 57 L133 98 M152 57 L146 98"/>
+</svg>

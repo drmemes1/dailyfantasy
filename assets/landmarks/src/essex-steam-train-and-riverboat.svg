@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Essex Steam Train and Riverboat: the old wooden Essex station with its wide overhanging roof on brackets, the tall wooden water tank on legs and the tracks in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="22" opacity=".35"/>
+  <!-- gravel and tracks -->
+  <path class="stone-side ln" d="M10 198 H246 V218 H10 Z"/>
+  <g class="steel-dark" opacity=".7"><path d="M18 202 h5 v14 h-5 z M42 202 h5 v14 h-5 z M66 202 h5 v14 h-5 z M90 202 h5 v14 h-5 z M114 202 h5 v14 h-5 z M138 202 h5 v14 h-5 z M162 202 h5 v14 h-5 z M186 202 h5 v14 h-5 z M210 202 h5 v14 h-5 z M234 202 h5 v14 h-5 z"/></g>
+  <path class="cable ln-thin" d="M10 205 H246 M10 213 H246"/>
+  <!-- the water tank -->
+  <path class="steel-dark ln" d="M24 196 L30 130 h4 L30 196 Z M58 196 L54 130 h4 L64 196 Z"/>
+  <path class="cable ln-thin" d="M30 176 L58 150 M30 150 L58 176"/>
+  <path class="brick-side ln" d="M22 132 V96 H66 V132 Z"/>
+  <path class="ln-thin" d="M22 106 H66 M22 120 H66 M33 96 V132 M44 96 V132 M55 96 V132" opacity=".5"/>
+  <path class="roof-side ln" d="M18 98 L44 76 L70 98 Z"/>
+  <path class="steel-dark ln" d="M60 116 L80 124 L78 128 L58 120 Z"/>
+  <!-- the station -->
+  <path class="stone-side ln" d="M206 194 L214 189 V130 L206 135 Z"/>
+  <path class="gold ln" d="M100 194 V134 H206 V194 Z"/>
+  <path class="ln-thin" d="M100 146 H206 M100 158 H206 M100 170 H206 M100 182 H206" opacity=".35"/>
+  <g class="stone ln"><path d="M108 194 V150 h18 v44 Z M174 194 V150 h18 v44 Z"/></g>
+  <g class="window"><path d="M111 194 V170 h12 v24 z M177 194 V170 h12 v24 z M111 166 V154 h12 v12 z M177 166 V154 h12 v12 z M138 168 V150 h24 v18 z"/></g>
+  <path class="ln-thin" d="M150 150 v18"/>
+  <!-- wide eaves on brackets -->
+  <path class="cable ln-thin" d="M100 140 L90 132 M206 140 L216 132"/>
+  <path class="roof ln" d="M80 134 L112 104 H196 L228 134 Z"/>
+  <path class="roof-side" d="M196 104 L228 134 L212 134 Z" opacity=".8"/>
+  <path class="roof ln" d="M138 110 L152 92 L166 110 Z"/>
+  <path class="stone-dark ln" d="M180 108 V92 h8 v16 Z"/>
+  <!-- a little puff of steam from down the line -->
+  <g class="stone ln" opacity=".9"><circle cx="232" cy="88" r="8"/><circle cx="222" cy="76" r="6"/><circle cx="236" cy="66" r="5"/></g>
+</svg>

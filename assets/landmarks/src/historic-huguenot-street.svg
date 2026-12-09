@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Historic Huguenot Street: the old stone houses of New Paltz along their street, the biggest with its huge steep roof. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="28" opacity=".35"/>
+  <!-- the street -->
+  <path class="sand ln" d="M8 210 Q128 198 248 214 L248 226 Q128 210 8 222 Z"/>
+  <!-- the big house with the huge steep roof (centre) -->
+  <path class="stone-side ln" d="M166 192 L182 183 V146 L166 155 Z"/>
+  <path class="stone ln" d="M86 192 V155 H166 V192 Z"/>
+  <path class="stone-side ln" d="M166 155 L182 146 L160 74 L144 82 Z"/>
+  <path class="roof ln" d="M80 157 L114 82 H146 L170 156 Z"/>
+  <path class="roof-side ln" d="M146 82 L170 156 L164 156 L142 88 Z" opacity=".7"/>
+  <path class="stone ln" d="M120 82 V66 H132 V82 Z"/>
+  <path class="steel-dark ln" d="M118 192 V166 H134 V192 Z"/>
+  <path class="ln-thin" d="M118 178 H134"/>
+  <path class="window" d="M96 166 h12 v14 h-12 z M144 166 h12 v14 h-12 z M120 118 h10 v12 h-10 z"/>
+  <g class="stone-side" opacity=".8"><path d="M90 160 h10 v5 h-10 z M150 160 h12 v5 h-12 z M92 184 h12 v5 h-12 z M140 184 h14 v5 h-14 z"/></g>
+  <!-- a smaller stone house on the left -->
+  <path class="stone-side ln" d="M76 196 L86 190 V160 L76 166 Z"/>
+  <path class="stone ln" d="M20 196 V166 H76 V196 Z"/>
+  <path class="roof-side ln" d="M14 168 L36 130 H64 L82 168 Z"/>
+  <path class="ln-thin" d="M24 156 H76 M30 144 H70"/>
+  <path class="brick ln" d="M54 130 V118 H64 V130 Z"/>
+  <path class="steel-dark ln" d="M42 196 V176 H54 V196 Z"/>
+  <path class="window" d="M26 174 h10 v12 h-10 z M60 174 h10 v12 h-10 z"/>
+  <!-- a house with a gable to the street on the right -->
+  <path class="stone-side ln" d="M232 200 L244 194 V156 L232 162 Z"/>
+  <path class="stone ln" d="M186 200 V162 L209 132 L232 162 V200 Z"/>
+  <path class="roof ln" d="M182 164 L209 128 L236 164 L232 164 L209 134 L186 164 Z"/>
+  <path class="roof-side ln" d="M209 128 L236 164 L248 156 L222 122 Z"/>
+  <path class="steel-dark ln" d="M202 200 V178 H216 V200 Z"/>
+  <path class="window" d="M204 148 h10 v10 h-10 z M190 176 h8 v12 h-8 z M220 176 h8 v12 h-8 z"/>
+  <!-- trees -->
+  <g class="tree ln"><circle cx="180" cy="110" r="14"/></g>
+  <g class="tree-dark ln"><circle cx="70" cy="112" r="12"/></g>
+</svg>

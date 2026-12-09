@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Queensboro Bridge: the big grey steel cantilever bridge over the East River, its lattice trusses rising in humps over stone piers topped with pointed steel finials. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="water" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="water-dark" cx="128" cy="210" rx="122" ry="26" opacity=".45"/>
+  <path class="light" d="M40 220 h24 M160 226 h28 M110 214 h16" opacity=".5"/>
+  <!-- the stone piers -->
+  <path class="stone-side ln" d="M92 196 L100 192 V128 L92 132 Z M188 196 L196 192 V128 L188 132 Z"/>
+  <path class="stone ln" d="M68 196 V132 H92 V196 Z M164 196 V132 H188 V196 Z"/>
+  <path class="stone-dark" d="M68 150 h24 v3 h-24 z M164 150 h24 v3 h-24 z" opacity=".6"/>
+  <!-- the deck -->
+  <path class="steel-side ln" d="M2 136 H254 V146 H2 Z"/>
+  <path class="steel ln" d="M2 130 H254 V136 H2 Z"/>
+  <!-- the cantilever trusses: humps over each pier -->
+  <path class="steel ln" fill-rule="evenodd" d="M2 130 C30 124 54 84 80 50 C106 84 120 112 128 116 C136 112 150 84 176 50 C202 84 226 124 254 130 Z M14 128 C34 122 56 96 80 68 C100 94 114 118 124 124 Z M132 124 C142 118 156 94 176 68 C200 96 222 122 242 128 Z"/>
+  <path class="ln-thin cable" d="M24 126 L36 112 L48 126 L60 98 L72 126 L80 70 L88 126 L100 104 L112 126 M144 126 L156 104 L168 126 L176 70 L184 126 L196 98 L208 126 L220 112 L232 126"/>
+  <path class="ln-thin cable" d="M36 112 V128 M60 98 V128 M100 104 V128 M156 104 V128 M196 98 V128 M220 112 V128"/>
+  <!-- the pointed finials -->
+  <g class="steel-dark ln"><path d="M74 52 L80 26 L86 52 Z M170 52 L176 26 L182 52 Z M62 70 L66 52 L70 70 Z M90 70 L94 52 L98 70 Z M158 70 L162 52 L166 70 Z M186 70 L190 52 L194 70 Z"/></g>
+  <!-- a little stretch of island under the middle -->
+  <path class="grass ln" d="M108 200 C116 188 140 188 148 200 C140 206 116 206 108 200 Z"/>
+  <circle class="tree ln" cx="128" cy="192" r="7"/>
+</svg>

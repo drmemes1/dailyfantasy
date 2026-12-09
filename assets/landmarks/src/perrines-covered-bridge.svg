@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Perrine's Covered Bridge: the old wooden covered bridge with its shingled roof on stone abutments over the Wallkill River. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="106" ry="18"/>
+  <ellipse class="water" cx="128" cy="208" rx="112" ry="24"/>
+  <ellipse class="water-dark" cx="128" cy="214" rx="112" ry="18" opacity=".45"/>
+  <!-- banks with trees -->
+  <path class="grass ln" d="M2 212 V156 H44 L54 214 Q20 220 2 212 Z"/>
+  <path class="grass ln" d="M254 212 V156 H212 L202 214 Q236 220 254 212 Z"/>
+  <g class="tree-dark ln"><circle cx="20" cy="120" r="18"/><circle cx="236" cy="118" r="18"/></g>
+  <g class="tree ln"><circle cx="34" cy="138" r="14"/><circle cx="222" cy="140" r="14"/></g>
+  <!-- stone abutments -->
+  <path class="stone ln" d="M30 204 V158 H58 V204 Z"/>
+  <path class="stone ln" d="M198 204 V158 H226 V204 Z"/>
+  <path class="stone-side" d="M30 172 h28 v3 h-28 z M30 188 h28 v3 h-28 z M198 172 h28 v3 h-28 z M198 188 h28 v3 h-28 z"/>
+  <!-- the covered bridge body -->
+  <path class="brick-side ln" d="M38 164 H218 L226 158 H46 Z"/>
+  <path class="brick ln" d="M38 164 V108 H218 V164 Z"/>
+  <path class="ln-thin" d="M50 108 V164 M62 108 V164 M74 108 V164 M86 108 V164 M98 108 V164 M110 108 V164 M122 108 V164 M134 108 V164 M146 108 V164 M158 108 V164 M170 108 V164 M182 108 V164 M194 108 V164 M206 108 V164"/>
+  <!-- the long low arch inside -->
+  <path class="brick-side ln" d="M38 164 Q128 112 218 164 H210 Q128 122 46 164 Z" opacity=".9"/>
+  <!-- the window strip under the eaves -->
+  <path class="window" d="M44 112 h168 v8 h-168 z"/>
+  <path class="ln-thin" d="M44 116 H212"/>
+  <!-- the roof -->
+  <path class="roof-side ln" d="M32 110 L52 88 H232 L224 110 Z"/>
+  <path class="roof ln" d="M32 110 L52 88 H230 L212 110 Z"/>
+  <path class="ln-thin" d="M40 102 H218 M46 95 H224"/>
+  <!-- the dark portal at the end -->
+  <path class="steel-dark ln" d="M218 164 L230 156 V100 L218 108 Z"/>
+</svg>

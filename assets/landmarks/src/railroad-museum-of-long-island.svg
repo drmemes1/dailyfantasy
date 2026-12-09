@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Railroad Museum of Long Island: the museum's old freight-station building by the tracks, a red caboose on the rails, a railroad crossing signal, and the little World's Fair ride-on train circling its loop of track. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the museum building -->
+  <path class="stone-side ln" d="M132 130 L144 122 V86 L132 94 Z"/>
+  <path class="sand ln" d="M30 130 V94 H132 V130 Z"/>
+  <path class="ln-thin" d="M30 104 H132 M30 114 H132" opacity=".35"/>
+  <path class="roof-side ln" d="M132 96 L146 86 L128 66 L116 74 Z"/>
+  <path class="roof ln" d="M20 98 L42 72 H122 L140 98 Z"/>
+  <g class="window"><path d="M42 104 h12 v12 h-12 z M106 104 h12 v12 h-12 z"/></g>
+  <path class="steel-dark ln" d="M68 130 V104 h22 V130 Z"/>
+  <!-- the main rails -->
+  <path class="steel-dark" d="M10 156 L28 140 H244 L232 156 Z" opacity=".4"/>
+  <path class="ln-thin cable" d="M16 154 L32 142 H240 M10 156 L26 146 H234"/>
+  <!-- the caboose -->
+  <path class="roof-side ln" d="M232 142 L240 136 V110 L232 116 Z"/>
+  <path class="roof ln" d="M160 142 V116 H232 V142 Z"/>
+  <path class="roof-side ln" d="M184 116 V102 H208 V116 Z"/>
+  <path class="steel-dark ln" d="M156 118 H236 V112 H156 Z"/>
+  <path class="steel-dark ln" d="M180 104 H212 V98 H180 Z"/>
+  <g class="window"><path d="M170 122 h10 v10 h-10 z M212 122 h10 v10 h-10 z M190 104 h12 v8 h-12 z"/></g>
+  <g class="steel-dark ln"><circle cx="174" cy="146" r="6"/><circle cx="218" cy="146" r="6"/></g>
+  <!-- the crossing signal -->
+  <path class="steel-dark ln" d="M24 150 V96 h3 V150 Z"/>
+  <path class="light ln" d="M15 100 L36 92 M15 92 L36 100" stroke-width="3"/>
+  <g class="roof ln"><circle cx="20" cy="112" r="4"/><circle cx="31" cy="112" r="4"/></g>
+  <!-- the little loop of track and ride-on train -->
+  <ellipse class="ln-thin cable" cx="122" cy="190" rx="84" ry="16"/>
+  <ellipse class="ln-thin cable" cx="122" cy="190" rx="76" ry="12"/>
+  <path class="copper ln" d="M70 196 H96 V180 H86 V172 H78 V180 H70 Z"/>
+  <path class="steel-dark ln" d="M80 172 h4 v-6 h-4 z"/>
+  <path class="gold ln" d="M100 196 H122 V182 H100 Z M126 196 H148 V182 H126 Z"/>
+  <g class="steel-dark"><circle cx="76" cy="198" r="3"/><circle cx="90" cy="198" r="3"/><circle cx="106" cy="198" r="3"/><circle cx="117" cy="198" r="3"/><circle cx="131" cy="198" r="3"/><circle cx="143" cy="198" r="3"/></g>
+</svg>

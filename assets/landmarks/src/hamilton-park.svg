@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hamilton Park: a Victorian square in downtown Jersey City, with a big round gazebo in the middle, crossing paths, old-style lamp posts and shade trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="196" rx="116" ry="40"/>
+  <ellipse class="grass-dark" cx="128" cy="204" rx="116" ry="32" opacity=".35"/>
+  <!-- crossing paths -->
+  <path class="sand ln" d="M20 186 Q70 196 104 196 L108 204 Q60 204 26 198 Z"/>
+  <path class="sand ln" d="M236 186 Q186 196 152 196 L148 204 Q196 204 230 198 Z"/>
+  <path class="sand ln" d="M118 228 L122 204 H134 L138 228 Z" opacity=".95"/>
+  <ellipse class="sand ln" cx="128" cy="198" rx="40" ry="12"/>
+  <!-- trees behind -->
+  <path class="tree-dark ln" d="M44 172 v-16 h5 v16 z M208 172 v-16 h5 v16 z"/>
+  <circle class="tree ln" cx="46" cy="140" r="22"/>
+  <circle class="tree ln" cx="210" cy="140" r="22"/>
+  <path class="tree-dark" d="M52 120 A20 20 0 0 1 54 160 A22 22 0 0 0 52 120 Z M216 120 A20 20 0 0 1 218 160 A22 22 0 0 0 216 120 Z" opacity=".9"/>
+  <!-- the gazebo -->
+  <ellipse class="stone-side ln" cx="128" cy="196" rx="34" ry="9"/>
+  <path class="stone ln" d="M94 196 V190 H162 V196 Z"/>
+  <g class="stone ln">
+    <path d="M98 190 V136 H103 V190 Z M114 192 V138 H119 V192 Z M137 192 V138 H142 V192 Z M153 190 V136 H158 V190 Z"/>
+  </g>
+  <path class="ln-thin" d="M100 172 H156 M100 178 H156 M106 172 V190 M126 174 V192 M146 172 V190"/>
+  <path class="window" d="M104 140 H152 V170 H104 Z" opacity=".25"/>
+  <!-- the roof -->
+  <path class="roof ln" d="M88 138 Q128 146 168 138 L128 98 Z"/>
+  <path class="roof-side" d="M128 98 L168 138 Q150 142 134 143 Z" opacity=".9"/>
+  <path class="stone ln" d="M86 140 Q128 150 170 140 V136 Q128 146 86 136 Z"/>
+  <path class="gold ln" d="M128 98 V88"/>
+  <circle class="gold ln" cx="128" cy="86" r="4"/>
+  <!-- lamp posts -->
+  <path class="steel-dark ln" d="M70 204 V176 M186 204 V176"/>
+  <path class="steel-dark ln" d="M66 176 h8 l-1 -10 h-6 z M182 176 h8 l-1 -10 h-6 z"/>
+  <path class="light" d="M68 174 h4 v-6 h-4 z M184 174 h4 v-6 h-4 z"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Museum of the Moving Image: the old Astoria studio building with its new white wing covered in pale blue triangle panels, a glass entrance, and a big film reel. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="98" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="114" ry="28"/>
+  <ellipse class="stone" cx="128" cy="204" rx="106" ry="24"/>
+  <!-- the old studio building behind -->
+  <path class="brick-side ln" d="M200 150 L212 143 V62 L200 69 Z"/>
+  <path class="stone-side ln" d="M40 69 L52 62 H212 L200 69 Z"/>
+  <path class="brick ln" d="M40 150 V69 H200 V150 Z"/>
+  <g class="window"><path d="M48 78 h12 v14 h-12 z M66 78 h12 v14 h-12 z M84 78 h12 v14 h-12 z M102 78 h12 v14 h-12 z M120 78 h12 v14 h-12 z M138 78 h12 v14 h-12 z M156 78 h12 v14 h-12 z M174 78 h12 v14 h-12 z M48 100 h12 v14 h-12 z M66 100 h12 v14 h-12 z M84 100 h12 v14 h-12 z M156 100 h12 v14 h-12 z M174 100 h12 v14 h-12 z"/></g>
+  <!-- the white wing with triangle panels -->
+  <path class="steel-side ln" d="M204 196 L216 188 V114 L204 122 Z"/>
+  <path class="stone ln" d="M30 196 V122 H204 V196 Z"/>
+  <path class="stone-side ln" d="M30 122 L42 114 H216 L204 122 Z"/>
+  <path class="glass" d="M30 122 L50 158 L70 122 Z M70 122 L90 158 L110 122 Z M110 122 L130 158 L150 122 Z M150 122 L170 158 L190 122 Z M50 158 L70 194 L90 158 Z M130 158 L150 194 L170 158 Z M190 122 L204 148 V122 Z" opacity=".75"/>
+  <path class="ln-thin" d="M30 122 L50 158 L70 122 L90 158 L110 122 L130 158 L150 122 L170 158 L190 122 L204 148 M30 158 H204 M50 158 L70 194 L90 158 M130 158 L150 194 L170 158 M30 194 L50 158 M190 158 L204 182"/>
+  <!-- the glass entrance -->
+  <path class="window ln" d="M92 196 V170 H128 V196 Z"/>
+  <path class="ln-thin" d="M104 170 V196 M116 170 V196"/>
+  <!-- the film reel -->
+  <circle class="steel-dark ln" cx="66" cy="54" r="24"/>
+  <circle class="steel ln" cx="66" cy="54" r="5"/>
+  <g class="stone ln"><circle cx="66" cy="40" r="6"/><circle cx="79" cy="50" r="6"/><circle cx="74" cy="66" r="6"/><circle cx="58" cy="66" r="6"/><circle cx="53" cy="50" r="6"/></g>
+  <path class="steel-dark ln" d="M88 62 C110 68 130 62 150 56 L150 64 C130 70 110 76 88 70 Z"/>
+  <path class="light" d="M98 66 h4 v3 h-4 z M112 66 h4 v3 h-4 z M126 64 h4 v3 h-4 z M140 60 h4 v3 h-4 z"/>
+</svg>

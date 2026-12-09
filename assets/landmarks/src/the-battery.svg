@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Battery: the harbour park at Manhattan's tip, with the round old fort (Castle Clinton), trees, and the glowing SeaGlass Carousel shell with its glass fish. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="98" ry="20"/>
+  <ellipse class="water ln" cx="128" cy="214" rx="114" ry="30"/>
+  <path class="water-dark" d="M30 222 Q128 250 226 222 Q128 240 30 222 Z" opacity=".7"/>
+  <ellipse class="stone-side ln" cx="126" cy="202" rx="104" ry="24"/>
+  <ellipse class="grass ln" cx="126" cy="196" rx="104" ry="24"/>
+  <ellipse class="grass-dark" cx="126" cy="202" rx="100" ry="17" opacity=".3"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln">
+    <circle cx="36" cy="160" r="12"/><circle cx="118" cy="150" r="11"/><circle cx="218" cy="160" r="12"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="24" cy="176" r="10"/><circle cx="104" cy="164" r="10"/><circle cx="230" cy="178" r="10"/>
+  </g>
+  <!-- Castle Clinton, the round sandstone fort -->
+  <path class="brick ln" d="M34 196 V170 A34 11 0 0 1 102 170 V196 A34 11 0 0 1 34 196 Z"/>
+  <path class="brick-side" d="M84 205 A34 11 0 0 0 102 196 V170 A34 11 0 0 1 90 178 Z" opacity=".8"/>
+  <ellipse class="brick-side ln" cx="68" cy="170" rx="34" ry="11"/>
+  <ellipse class="grass" cx="68" cy="171" rx="27" ry="7"/>
+  <g class="window">
+    <path d="M44 194 V186 A3 3 0 0 1 50 186 V194 Z M58 197 V189 A3 3 0 0 1 64 189 V197 Z M72 197 V189 A3 3 0 0 1 78 189 V197 Z M86 194 V186 A3 3 0 0 1 92 186 V194 Z"/>
+  </g>
+  <!-- the SeaGlass Carousel: a glass nautilus shell -->
+  <ellipse class="stone ln" cx="176" cy="196" rx="52" ry="12"/>
+  <path class="glass ln" d="M126 194 C122 150 146 112 182 110 C214 108 234 134 228 168 C226 180 226 188 226 194 Z"/>
+  <path class="glass-side" d="M204 114 C224 124 234 146 228 170 C226 182 226 188 226 194 L206 194 C212 170 212 136 204 114 Z" opacity=".85"/>
+  <path class="ln-thin" d="M176 194 C166 172 168 148 186 140 C202 134 214 148 208 164 C204 174 192 174 190 164 C188 156 196 152 200 158"/>
+  <path class="ln-thin" d="M148 194 C140 162 152 128 182 122"/>
+  <!-- glowing glass fish -->
+  <g class="light ln">
+    <path d="M140 172 q8 -6 16 0 q-8 6 -16 0 Z M156 172 l6 -4 v8 Z"/>
+    <path d="M172 150 q8 -6 16 0 q-8 6 -16 0 Z M188 150 l6 -4 v8 Z"/>
+    <path d="M190 182 q8 -6 16 0 q-8 6 -16 0 Z M206 182 l6 -4 v8 Z"/>
+    <path d="M156 128 q7 -5 14 0 q-7 5 -14 0 Z M170 128 l5 -4 v8 Z"/>
+  </g>
+  <g class="window">
+    <circle cx="144" cy="171" r="1.4"/><circle cx="176" cy="149" r="1.4"/><circle cx="194" cy="181" r="1.4"/><circle cx="159" cy="127" r="1.2"/>
+  </g>
+</svg>

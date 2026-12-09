@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- USS Nautilus: the long dark submarine, now a museum ship, with its tall sail and fins, moored beside the pier on the Thames River in Groton. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="108" ry="16"/>
+  <path class="water ln" d="M4 150 C60 140 196 140 252 150 V222 C196 232 60 232 4 222 Z"/>
+  <path class="water-dark" d="M20 212 C60 206 110 206 140 212 M150 220 C180 216 214 216 236 220" opacity=".6"/>
+  <!-- the pier behind -->
+  <path class="stone-side ln" d="M14 150 H242 V158 H14 Z"/>
+  <path class="stone ln" d="M20 150 L30 140 H232 L242 150 Z"/>
+  <g class="steel-dark ln"><path d="M30 158 v8 h5 v-8 z M90 158 v8 h5 v-8 z M150 158 v8 h5 v-8 z M210 158 v8 h5 v-8 z"/></g>
+  <path class="cable ln-thin" d="M40 140 V128 M80 140 V128 M120 140 V128 M160 140 V128 M200 140 V128 M40 130 H200"/>
+  <!-- the hull -->
+  <path class="steel-dark ln" d="M12 184 C24 168 60 164 128 164 C196 164 228 168 244 178 C234 194 200 198 128 198 C60 198 24 196 12 184 Z"/>
+  <path class="steel-side" d="M24 174 C60 168 120 168 200 168 C222 170 236 174 240 178 C200 174 120 172 24 178 Z" opacity=".7"/>
+  <path class="water ln" d="M10 190 C50 196 200 200 246 186 L248 196 C200 210 50 206 8 200 Z"/>
+  <!-- deck line -->
+  <path class="ln-thin" d="M30 170 C70 166 180 166 226 172" opacity=".6"/>
+  <!-- the sail (fin on top) -->
+  <path class="steel-dark ln" d="M70 166 L76 122 C78 118 110 118 112 122 L116 166 Z"/>
+  <path class="steel-side" d="M102 120 C108 120 111 121 112 122 L116 166 H106 Z" opacity=".7"/>
+  <path class="steel-dark ln" d="M58 140 H76 V146 H58 Z M112 140 H130 V146 H112 Z"/>
+  <path class="cable ln-thin" d="M86 118 V100 M96 118 V106"/>
+  <path class="window" d="M80 128 h8 v4 h-8 z M92 128 h8 v4 h-8 z"/>
+  <!-- tail fins -->
+  <path class="steel-dark ln" d="M222 176 L238 162 L244 164 L234 178 Z"/>
+  <!-- the gangway -->
+  <path class="stone-dark ln" d="M150 150 L160 166 H166 L156 150 Z"/>
+</svg>

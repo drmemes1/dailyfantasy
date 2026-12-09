@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bushnell Park: the green park with its pond and big trees, and the many-sided carousel pavilion with its windows all round and a pointed roof. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="104" ry="18"/>
+  <path class="grass ln" d="M20 150 C60 132 200 130 236 150 L246 200 C200 222 56 222 10 200 Z"/>
+  <path class="grass-dark" d="M16 176 C60 168 200 168 240 176 L246 200 C200 222 56 222 10 200 Z" opacity=".3"/>
+  <!-- the pond -->
+  <path class="water ln" d="M170 184 C186 176 220 176 228 186 C232 196 214 202 194 202 C176 202 162 194 170 184 Z"/>
+  <path class="water-dark" d="M176 194 C190 200 210 200 222 194 C212 204 184 204 176 194 Z" opacity=".7"/>
+  <!-- path -->
+  <path class="sand ln" d="M24 206 C50 196 80 194 104 190 L110 196 C84 200 56 204 32 212 Z"/>
+  <!-- the carousel pavilion -->
+  <path class="stone-side ln" d="M176 176 L186 170 V122 L176 128 Z"/>
+  <path class="stone ln" d="M78 176 V128 H176 V176 Z"/>
+  <path class="stone-dark ln" d="M78 176 H176 V170 H78 Z"/>
+  <g class="window"><path d="M84 164 V138 h14 v26 z M102 164 V138 h14 v26 z M120 164 V138 h14 v26 z M138 164 V138 h14 v26 z M156 164 V138 h14 v26 z"/></g>
+  <path class="ln-thin" d="M91 138 V164 M109 138 V164 M127 138 V164 M145 138 V164 M163 138 V164"/>
+  <!-- painted horses peeking through -->
+  <g class="gold ln"><path d="M86 160 v-8 q4 -5 9 -2 l-2 3 h-3 v7 z M122 160 v-8 q4 -5 9 -2 l-2 3 h-3 v7 z M158 160 v-8 q4 -5 9 -2 l-2 3 h-3 v7 z"/></g>
+  <g class="roof ln"><path d="M104 160 v-8 q4 -5 9 -2 l-2 3 h-3 v7 z M140 160 v-8 q4 -5 9 -2 l-2 3 h-3 v7 z"/></g>
+  <!-- the roof -->
+  <path class="roof-side ln" d="M176 128 L186 122 L136 82 Z"/>
+  <path class="roof ln" d="M70 130 L128 82 L184 130 Z"/>
+  <path class="ln-thin" d="M98 130 L128 82 L158 130"/>
+  <path class="stone ln" d="M120 86 V72 H136 V86 Z"/>
+  <path class="window" d="M124 76 h8 v6 h-8 z"/>
+  <path class="roof ln" d="M116 72 L128 58 L140 72 Z"/>
+  <path class="gold ln" d="M127 58 V48 L136 51 L127 54"/>
+  <!-- the trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="146" r="16"/><circle cx="214" cy="146" r="15"/></g>
+  <g class="tree ln"><circle cx="30" cy="172" r="14"/><circle cx="58" cy="160" r="12"/><circle cx="226" cy="164" r="12"/><circle cx="198" cy="160" r="10"/></g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Long Island Aquarium: the aquarium building by the Peconic River, with its tall glass entrance, a curved wave-shaped roof, and a shark fin and a jumping fish in the pool out front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the building -->
+  <path class="steel-side ln" d="M206 170 L218 162 V104 L206 112 Z"/>
+  <path class="stone ln" d="M40 170 V112 H206 V170 Z"/>
+  <path class="ln-thin" d="M40 126 H206" opacity=".4"/>
+  <!-- the wave-shaped roof -->
+  <path class="copper ln" d="M32 114 Q60 82 92 100 Q124 118 156 92 Q186 70 214 104 L206 114 Z"/>
+  <path class="copper-dark" d="M32 114 Q60 92 92 108 Q124 124 156 102 Q186 84 210 108 L206 114 Z" opacity=".6"/>
+  <!-- the tall glass entrance -->
+  <path class="glass-side ln" d="M146 170 L154 166 V96 L146 100 Z"/>
+  <path class="glass ln" d="M102 170 V100 H146 V170 Z"/>
+  <path class="ln-thin" d="M116 100 V170 M132 100 V170 M102 124 H146 M102 146 H146"/>
+  <path class="steel-dark ln" d="M114 170 V150 h20 V170 Z"/>
+  <g class="glass ln"><path d="M52 134 h30 v22 h-30 z M164 134 h30 v22 h-30 z"/></g>
+  <!-- the pool with a shark fin and a fish -->
+  <ellipse class="water ln" cx="128" cy="196" rx="70" ry="14"/>
+  <path class="water-dark" d="M62 200 Q128 216 194 200 Q180 210 128 210 Q76 210 62 200 Z" opacity=".6"/>
+  <path class="steel-side ln" d="M84 196 L96 174 Q100 186 106 196 Z"/>
+  <path class="gold ln" d="M150 186 Q162 176 172 184 L178 178 L178 192 L172 186 Q162 194 150 186 Z"/>
+  <circle class="steel-dark" cx="155" cy="184" r="1.4"/>
+  <path class="light ln-thin" d="M120 202 q6 -3 12 0 M180 198 q6 -3 12 0"/>
+  <g class="tree ln"><circle cx="24" cy="160" r="12"/><circle cx="234" cy="170" r="11"/></g>
+</svg>

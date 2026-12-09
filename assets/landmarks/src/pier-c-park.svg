@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Pier C Park: a little green park on an old pier out in the Hudson at Hoboken, with a rope-net climbing frame, a boulder to scramble on, trees and a railing all round. -->
+  <ellipse class="shadow" cx="150" cy="220" rx="104" ry="14"/>
+  <!-- the river -->
+  <path class="water ln" d="M4 132 Q4 100 40 100 H216 Q252 100 252 132 V214 Q128 232 4 214 Z"/>
+  <path class="water-dark" d="M4 192 Q128 210 252 192 V214 Q128 232 4 214 Z" opacity=".5"/>
+  <path class="light" d="M24 116 h22 M206 114 h26 M214 172 h20 M18 170 h18" opacity=".6"/>
+  <!-- piles -->
+  <path class="steel-dark ln" d="M62 192 v14 h5 v-14 z M104 196 v14 h5 v-14 z M148 196 v14 h5 v-14 z M190 192 v14 h5 v-14 z"/>
+  <!-- the pier edge -->
+  <path class="stone-side ln" d="M36 186 Q128 204 220 186 L222 196 Q128 214 34 196 Z"/>
+  <!-- the green island on the pier -->
+  <path class="grass ln" d="M36 186 Q128 204 220 186 Q232 150 196 128 Q128 108 60 128 Q24 150 36 186 Z"/>
+  <path class="grass-dark" d="M40 176 Q128 196 216 176 Q220 182 220 186 Q128 204 36 186 Z" opacity=".35"/>
+  <!-- the path around -->
+  <path class="sand ln" d="M50 172 Q128 190 206 172 Q212 166 206 160 Q128 176 50 160 Q44 166 50 172 Z"/>
+  <!-- railing -->
+  <path class="ln-thin cable" d="M38 180 Q128 198 218 180 M48 182 v-6 M78 188 v-6 M108 192 v-6 M148 192 v-6 M178 188 v-6 M208 182 v-6"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M60 150 v-12 h5 v12 z M194 150 v-12 h5 v12 z"/>
+  <circle class="tree ln" cx="62" cy="126" r="16"/>
+  <circle class="tree ln" cx="196" cy="126" r="16"/>
+  <path class="tree-dark" d="M67 112 A14 14 0 0 1 69 140 A16 16 0 0 0 67 112 Z M201 112 A14 14 0 0 1 203 140 A16 16 0 0 0 201 112 Z" opacity=".9"/>
+  <!-- the rope-net climbing frame -->
+  <path class="steel-dark ln" d="M100 162 L128 104 L156 162"/>
+  <path class="ln-thin cable" d="M106 150 H150 M112 138 H144 M118 126 H138 M123 115 H133 M114 162 L128 104 L142 162 M128 104 V162"/>
+  <circle class="roof ln" cx="128" cy="102" r="4"/>
+  <!-- the boulder -->
+  <path class="stone-dark ln" d="M164 166 Q166 146 180 144 Q194 146 194 166 Z"/>
+  <path class="stone-side" d="M180 146 Q192 150 192 164 H182 Z" opacity=".8"/>
+  <!-- step seats -->
+  <path class="stone ln" d="M68 166 H96 V160 H68 Z"/>
+  <path class="stone-side ln" d="M64 172 H98 V166 H64 Z"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Van Vorst Park: a Victorian park in downtown Jersey City, its old cast-iron fountain splashing in a round pool among the lawns, paths and tall trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="198" rx="116" ry="38"/>
+  <ellipse class="grass-dark" cx="128" cy="206" rx="116" ry="30" opacity=".35"/>
+  <ellipse class="sand ln" cx="128" cy="200" rx="66" ry="20"/>
+  <!-- trees behind -->
+  <path class="tree-dark ln" d="M34 176 v-18 h5 v18 z M218 176 v-18 h5 v18 z"/>
+  <circle class="tree ln" cx="36" cy="136" r="26"/>
+  <circle class="tree-dark ln" cx="64" cy="150" r="14"/>
+  <circle class="tree ln" cx="220" cy="136" r="26"/>
+  <circle class="tree-dark ln" cx="192" cy="152" r="13"/>
+  <path class="tree-dark" d="M42 112 A24 24 0 0 1 44 160 A26 26 0 0 0 42 112 Z M226 112 A24 24 0 0 1 228 160 A26 26 0 0 0 226 112 Z" opacity=".9"/>
+  <!-- the pool -->
+  <ellipse class="stone-side ln" cx="128" cy="200" rx="50" ry="14"/>
+  <ellipse class="stone ln" cx="128" cy="196" rx="50" ry="14"/>
+  <ellipse class="water ln" cx="128" cy="196" rx="43" ry="10"/>
+  <path class="light" d="M98 196 h10 M150 198 h12" opacity=".7"/>
+  <!-- the cast-iron fountain -->
+  <path class="steel-side ln" d="M120 198 L124 160 H132 L136 198 Z"/>
+  <ellipse class="steel ln" cx="128" cy="160" rx="28" ry="7"/>
+  <path class="steel-side ln" d="M100 160 Q128 176 156 160 Q128 168 100 160 Z"/>
+  <path class="steel-side ln" d="M124 160 L126 128 H130 L132 160 Z"/>
+  <ellipse class="steel ln" cx="128" cy="128" rx="16" ry="4.5"/>
+  <path class="steel-side ln" d="M112 128 Q128 138 144 128 Q128 133 112 128 Z"/>
+  <path class="steel-side ln" d="M126 128 V110 H130 V128 Z"/>
+  <path class="steel ln" d="M122 110 Q128 98 134 110 Z"/>
+  <!-- the water -->
+  <path class="water" d="M128 98 Q124 86 128 76 Q132 86 128 98 Z" opacity=".9"/>
+  <path class="ln-thin cable" d="M128 96 Q116 100 112 126 M128 96 Q140 100 144 126" opacity=".5"/>
+  <path class="water" d="M102 162 Q96 176 94 192 L98 192 Q100 176 104 163 Z M154 162 Q160 176 162 192 L158 192 Q156 176 152 163 Z M114 130 Q110 144 108 158 L112 158 Q113 144 116 131 Z M142 130 Q146 144 148 158 L144 158 Q143 144 140 131 Z" opacity=".95"/>
+  <!-- lamps -->
+  <path class="steel-dark ln" d="M78 212 V184 M178 212 V184"/>
+  <path class="steel-dark ln" d="M74 184 h8 l-1 -10 h-6 z M174 184 h8 l-1 -10 h-6 z"/>
+  <path class="light" d="M76 182 h4 v-6 h-4 z M176 182 h4 v-6 h-4 z"/>
+</svg>

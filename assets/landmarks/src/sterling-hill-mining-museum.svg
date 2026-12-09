@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sterling Hill Mining Museum: the tall steel headframe with its big wheel over the old zinc mine shaft, the brick mine building, and the tunnel opening in the rocky hill, glowing with bright minerals inside. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the rocky hill with the tunnel -->
+  <path class="grass-dark ln" d="M120 206 Q150 112 210 110 Q244 116 252 206 Z"/>
+  <path class="stone-side ln" d="M170 206 V170 Q170 150 192 150 Q214 150 214 170 V206 Z"/>
+  <path class="steel-dark" d="M178 206 V172 Q178 158 192 158 Q206 158 206 172 V206 Z"/>
+  <g class="ln"><circle class="copper-light" cx="186" cy="176" r="4"/><circle class="flame" cx="198" cy="186" r="4"/><circle class="copper-light" cx="190" cy="196" r="3"/><circle class="gold" cx="200" cy="172" r="3"/></g>
+  <!-- the headframe -->
+  <path class="steel-dark ln" d="M52 196 L72 52 h6 L70 196 Z"/>
+  <path class="steel-dark ln" d="M110 196 L84 52 h-6 L94 196 Z"/>
+  <path class="ln-thin cable" d="M58 170 L100 150 M62 140 L96 122 M66 110 L92 92 M100 170 L58 150 M96 140 L62 122 M92 110 L66 92"/>
+  <path class="steel ln" d="M64 60 h28 v8 h-28 z"/>
+  <circle class="steel ln" cx="78" cy="46" r="16"/>
+  <circle class="steel-side ln" cx="78" cy="46" r="5"/>
+  <path class="ln-thin" d="M78 30 V62 M62 46 H94 M67 35 L89 57 M89 35 L67 57"/>
+  <path class="ln-thin cable" d="M94 46 L136 128"/>
+  <!-- the brick hoist house -->
+  <path class="brick-side ln" d="M166 196 L176 190 V136 L166 142 Z"/>
+  <path class="brick ln" d="M120 196 V142 H166 V196 Z"/>
+  <path class="roof-side ln" d="M116 144 L126 124 H170 L176 136 L170 144 Z"/>
+  <g class="window"><path d="M128 152 h10 v14 h-10 z M148 152 h10 v14 h-10 z"/></g>
+  <path class="steel-dark ln" d="M134 196 V174 h18 V196 Z"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Central Library: the pale Art Deco library shaped like an open book, with two wings swinging back and a tall golden entrance between two great pillars. -->
+  <ellipse class="shadow" cx="154" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="120" ry="22" opacity=".35"/>
+  <!-- the plaza in front, curving -->
+  <path class="stone-side" d="M40 200 Q128 176 216 200 Q128 222 40 200 Z" opacity=".8"/>
+  <!-- left wing, like the left page -->
+  <path class="stone ln" d="M10 174 L10 92 L96 72 L96 186 Z"/>
+  <path class="stone-dark" d="M10 104 L96 86 V90 L10 108 Z" opacity=".45"/>
+  <g class="window">
+    <path d="M18 116 l5 -1 v40 l-5 1 z M30 113 l5 -1 v40 l-5 1 z M42 110 l5 -1 v40 l-5 1 z M54 107 l5 -1 v40 l-5 1 z M66 104 l5 -1 v40 l-5 1 z M78 101 l5 -1 v40 l-5 1 z"/>
+  </g>
+  <!-- right wing, like the right page, a little in shadow -->
+  <path class="stone-side ln" d="M246 174 L246 92 L160 72 L160 186 Z"/>
+  <path class="stone-dark" d="M246 104 L160 86 V90 L246 108 Z" opacity=".45"/>
+  <g class="window">
+    <path d="M238 116 l-5 -1 v40 l5 1 z M226 113 l-5 -1 v40 l5 1 z M214 110 l-5 -1 v40 l5 1 z M202 107 l-5 -1 v40 l5 1 z M190 104 l-5 -1 v40 l5 1 z M178 101 l-5 -1 v40 l5 1 z"/>
+  </g>
+  <!-- the two great pillars -->
+  <path class="stone ln" d="M94 190 V50 H112 V190 Z"/>
+  <path class="stone-side ln" d="M144 190 V50 H162 V190 Z"/>
+  <path class="stone ln" d="M90 50 H166 V42 H90 Z"/>
+  <!-- the tall golden entrance -->
+  <path class="gold-dark ln" d="M112 190 V58 H144 V190 Z"/>
+  <path class="gold ln" d="M116 150 V62 H140 V150 Z"/>
+  <path class="ln-thin" d="M116 84 H140 M116 106 H140 M116 128 H140 M128 62 V150"/>
+  <g class="gold-dark"><circle cx="122" cy="73" r="3"/><circle cx="134" cy="73" r="3"/><circle cx="122" cy="95" r="3"/><circle cx="134" cy="95" r="3"/><circle cx="122" cy="117" r="3"/><circle cx="134" cy="117" r="3"/><circle cx="122" cy="139" r="3"/><circle cx="134" cy="139" r="3"/></g>
+  <path class="window" d="M116 190 V158 H140 V190 Z"/>
+  <path class="ln-thin" d="M124 158 V190 M132 158 V190"/>
+  <!-- steps -->
+  <path class="stone ln" d="M86 190 H170 V196 H86 Z"/>
+  <path class="stone-side ln" d="M80 196 H176 V202 H80 Z"/>
+</svg>

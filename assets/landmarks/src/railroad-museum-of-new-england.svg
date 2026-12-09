@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Railroad Museum of New England: the old Thomaston station, a little wooden depot with a wide-eaved red roof, the platform, the tracks along the river and a railway signal. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the river behind -->
+  <path class="water ln" d="M6 120 C60 112 190 112 250 120 L250 134 C190 126 60 126 6 134 Z"/>
+  <g class="tree-dark ln"><circle cx="20" cy="112" r="12"/><circle cx="44" cy="106" r="10"/><circle cx="236" cy="110" r="12"/></g>
+  <g transform="translate(122 166) scale(1.2) translate(-122 -166)">
+  <!-- the depot -->
+  <path class="stone-side ln" d="M178 166 L190 158 V122 L178 130 Z"/>
+  <path class="sand ln" d="M64 166 V130 H178 V166 Z"/>
+  <path class="ln-thin" d="M64 138 H178 M64 146 H178 M64 154 H178" opacity=".3"/>
+  <g class="window"><path d="M76 138 h12 v18 h-12 z M100 138 h12 v18 h-12 z M150 138 h12 v18 h-12 z"/></g>
+  <path class="steel-dark ln" d="M124 166 V140 H138 V166 Z"/>
+  <path class="roof-side ln" d="M182 132 L200 120 L186 100 L172 108 Z"/>
+  <path class="roof ln" d="M48 134 L74 104 H172 L196 134 Z"/>
+  <path class="roof-side" d="M48 134 H196 V138 H48 Z"/>
+  <path class="stone ln" d="M112 104 L122 90 L132 104 Z"/>
+  <path class="window" d="M118 98 h8 v5 h-8 z"/>
+  <path class="brick ln" d="M150 100 V88 H158 V100 Z"/>
+  </g>
+  <!-- the platform and the tracks -->
+  <path class="stone-side ln" d="M40 176 L52 166 H210 L198 176 Z"/>
+  <path class="steel-dark" d="M10 200 L30 180 H236 L216 200 Z" opacity=".35"/>
+  <path class="ln-thin cable" d="M18 194 L36 182 H232 M10 200 L28 188 H226"/>
+  <path class="ln-thin" d="M40 200 L54 182 M70 200 L84 182 M100 200 L114 182 M130 200 L144 182 M160 200 L174 182 M190 200 L204 182" opacity=".6"/>
+  <!-- the signal -->
+  <path class="steel-dark ln" d="M226 170 V92 H230 V170 Z"/>
+  <path class="roof ln" d="M230 96 L250 90 V100 L230 104 Z"/>
+  <circle class="flame-hot ln" cx="222" cy="104" r="5"/>
+</svg>

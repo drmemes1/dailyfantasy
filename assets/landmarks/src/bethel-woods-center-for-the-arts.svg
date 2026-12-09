@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bethel Woods Center for the Arts: the big open-air concert pavilion with its wide sloping roof at the foot of a grassy lawn on the hills of the old Woodstock farm. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- wooded hills behind -->
+  <path class="tree-dark ln" d="M8 92 C40 66 84 62 116 78 C150 58 204 58 248 84 L248 120 L8 120 Z"/>
+  <!-- the lawn sloping down to the stage -->
+  <path class="grass ln" d="M8 150 C60 138 196 138 248 150 L248 206 C190 220 66 220 8 206 Z"/>
+  <path class="grass-dark" d="M8 180 C60 172 196 172 248 180 L248 206 C190 220 66 220 8 206 Z" opacity=".35"/>
+  <path class="ln-thin" d="M18 170 C70 160 186 160 238 170 M14 192 C70 182 186 182 242 192" opacity=".5"/>
+  <!-- the pavilion: rows of seats under a huge roof on slim posts -->
+  <path class="stone-side ln" d="M30 156 C70 140 186 140 226 156 L226 146 C186 130 70 130 30 146 Z"/>
+  <path class="ln-thin" d="M44 146 C80 134 176 134 212 146 M60 140 C90 130 166 130 196 140"/>
+  <path class="window ln" d="M96 132 L160 132 L160 100 L96 100 Z"/>
+  <path class="stone-dark ln" d="M88 134 L168 134 L168 126 L88 126 Z"/>
+  <path class="steel-dark ln" d="M44 150 h6 v-56 h-6 z M80 140 h6 v-54 h-6 z M170 140 h6 v-54 h-6 z M206 150 h6 v-56 h-6 z"/>
+  <!-- the roof -->
+  <path class="steel ln" d="M18 100 C50 62 206 62 238 100 L238 108 C206 76 50 76 18 108 Z"/>
+  <path class="steel-side ln" d="M128 68 C176 68 222 80 238 100 L238 108 C222 88 176 76 128 76 Z"/>
+  <path class="steel-dark ln" d="M18 108 C50 76 206 76 238 108 L232 112 C200 84 56 84 24 112 Z"/>
+  <!-- trees at the edges -->
+  <g class="tree ln"><circle cx="16" cy="186" r="11"/><circle cx="240" cy="188" r="11"/><circle cx="16" cy="128" r="10"/><circle cx="240" cy="128" r="10"/></g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ramsey station: the small old wooden railroad station with steep pointed gables, board-and-batten walls and pointed windows, a platform and the tracks in front. -->
+  <ellipse class="shadow" cx="150" cy="200" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="176" rx="120" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="184" rx="120" ry="26" opacity=".35"/>
+  <!-- the station building -->
+  <path class="stone-side ln" d="M180 164 L194 155 V118 L180 127 Z"/>
+  <path class="stone ln" d="M64 164 V126 H180 V164 Z"/>
+  <path class="ln-thin" d="M72 128 V162 M80 128 V162 M88 128 V162 M96 128 V162 M104 128 V162 M152 128 V162 M160 128 V162 M168 128 V162 M174 128 V162" opacity=".5"/>
+  <!-- the long steep roof with deep eaves -->
+  <path class="roof-side ln" d="M182 130 L200 118 L176 90 L160 98 Z"/>
+  <path class="roof ln" d="M50 130 L82 96 H166 L188 130 Z"/>
+  <path class="roof-side" d="M50 130 H188 L184 125 H55 Z" opacity=".6"/>
+  <!-- the tall pointed front gable -->
+  <path class="stone ln" d="M100 164 V120 L122 76 L144 120 V164 Z"/>
+  <path class="roof ln" d="M94 124 L122 66 L150 124 L144 124 L122 80 L100 124 Z"/>
+  <path class="ln-thin" d="M108 126 V164 M116 112 V164 M128 112 V164 M136 126 V164" opacity=".5"/>
+  <path class="window" d="M116 108 L122 94 L128 108 Z"/>
+  <!-- pointed windows and the door -->
+  <g class="window"><path d="M72 158 V142 L78 134 L84 142 V158 Z M156 158 V142 L162 134 L168 142 V158 Z"/></g>
+  <path class="steel-dark ln" d="M114 164 V138 L122 128 L130 138 V164 Z"/>
+  <!-- chimney -->
+  <path class="brick ln" d="M150 98 V80 h10 V98 Z"/>
+  <!-- the platform and tracks -->
+  <path class="stone-side ln" d="M24 172 L36 164 H244 L236 172 Z"/>
+  <path class="steel-dark" d="M14 196 L30 182 H246 L236 196 Z" opacity=".35"/>
+  <path class="ln-thin cable" d="M20 194 L34 184 H242 M14 198 L28 188 H236"/>
+  <path class="ln-thin" d="M40 182 l-6 16 M70 182 l-6 16 M100 182 l-6 16 M130 182 l-6 16 M160 182 l-6 16 M190 182 l-6 16 M220 182 l-6 16" opacity=".5"/>
+  <!-- a platform lamp and trees -->
+  <path class="steel-dark ln" d="M214 166 h3 v-32 h-3 z"/>
+  <circle class="light ln" cx="215.5" cy="132" r="5"/>
+  <g class="tree ln"><circle cx="28" cy="140" r="12"/><circle cx="40" cy="120" r="10"/></g>
+  <g class="tree-dark ln"><circle cx="232" cy="132" r="10"/></g>
+</svg>

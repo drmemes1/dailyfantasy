@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Palace Theatre: the old small-town theatre, a brick front with a stepped top, a bright marquee with bulbs over the doors, and posters cases either side. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="112" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="98" ry="16" opacity=".7"/>
+  <!-- the auditorium behind -->
+  <path class="brick-side ln" d="M186 192 L212 176 V92 L186 108 Z"/>
+  <path class="stone-side ln" d="M186 108 L212 92 L172 92 L150 104 Z"/>
+  <!-- the front -->
+  <path class="brick ln" d="M58 196 V84 H90 V70 H154 V84 H186 V196 Z"/>
+  <path class="stone ln" d="M54 90 V82 H90 V68 H154 V82 H190 V90 H158 V76 H86 V90 Z"/>
+  <path class="stone ln" d="M110 70 L122 56 L134 70 Z"/>
+  <!-- upper windows -->
+  <path class="stone ln" d="M74 132 V108 A8 8 0 0 1 90 108 V132 Z M114 132 V104 A8 8 0 0 1 130 104 V132 Z M154 132 V108 A8 8 0 0 1 170 108 V132 Z"/>
+  <path class="window" d="M77 130 V108 A5 5 0 0 1 87 108 V130 Z M117 130 V104 A5 5 0 0 1 127 104 V130 Z M157 130 V108 A5 5 0 0 1 167 108 V130 Z"/>
+  <!-- the marquee -->
+  <path class="steel-side ln" d="M44 160 L200 160 L210 152 L54 152 Z"/>
+  <path class="gold ln" d="M44 160 H200 V176 H44 Z"/>
+  <path class="gold-dark" d="M44 172 H200 V176 H44 Z"/>
+  <path class="light ln" d="M54 163 H190 V170 H54 Z"/>
+  <g class="flame-hot ln-thin"><circle cx="50" cy="168" r="2.4"/><circle cx="194" cy="168" r="2.4"/></g>
+  <g class="window"><circle cx="62" cy="157" r="2"/><circle cx="78" cy="157" r="2"/><circle cx="94" cy="157" r="2"/><circle cx="110" cy="157" r="2"/><circle cx="126" cy="157" r="2"/><circle cx="142" cy="157" r="2"/><circle cx="158" cy="157" r="2"/><circle cx="174" cy="157" r="2"/><circle cx="190" cy="157" r="2"/></g>
+  <!-- doors and poster cases -->
+  <path class="steel-dark ln" d="M96 196 V180 H148 V196 Z"/>
+  <path class="ln-thin" d="M109 180 V196 M122 180 V196 M135 180 V196"/>
+  <path class="stone ln" d="M66 196 V180 H84 V196 Z M160 196 V180 H178 V196 Z"/>
+  <path class="roof" d="M69 183 h12 v10 h-12 z M163 183 h12 v10 h-12 z"/>
+  <path class="stone-side ln" d="M54 196 H190 V202 H54 Z"/>
+</svg>

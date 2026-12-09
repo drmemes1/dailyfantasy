@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- James W. Marshall House: the small old brick house on a Lambertville street where the man who found gold in California grew up, with shuttered windows, a chimney, a little garden and a heap of gold nuggets as a nod to the Gold Rush. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="90" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="104" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="104" ry="20" opacity=".35"/>
+  <path class="stone-side ln" d="M60 206 H200 V212 H60 Z"/>
+  <!-- the house -->
+  <path class="brick-side ln" d="M172 204 L188 194 V108 L172 118 Z"/>
+  <path class="brick ln" d="M84 204 V118 H172 V204 Z"/>
+  <path class="steel-side ln" d="M172 118 L188 108 L166 78 L150 88 Z"/>
+  <path class="steel ln" d="M78 118 L178 118 L150 84 L106 84 Z"/>
+  <path class="brick-side ln" d="M150 86 v-20 h12 v20 z"/>
+  <path class="stone-side ln" d="M148 66 h16 v-4 h-16 z"/>
+  <!-- windows with dark shutters -->
+  <g class="stone ln"><path d="M98 128 h20 v24 h-20 z M138 128 h20 v24 h-20 z M138 166 h20 v24 h-20 z"/></g>
+  <g class="window"><path d="M101 131 h14 v18 h-14 z M141 131 h14 v18 h-14 z M141 169 h14 v18 h-14 z"/></g>
+  <g class="steel-dark ln"><path d="M92 128 h5 v24 h-5 z M119 128 h5 v24 h-5 z M132 128 h5 v24 h-5 z M159 128 h5 v24 h-5 z M132 166 h5 v24 h-5 z M159 166 h5 v24 h-5 z"/></g>
+  <!-- the door with its fanlight -->
+  <path class="stone ln" d="M96 204 V170 A12 12 0 0 1 120 170 V204 Z"/>
+  <path class="copper-dark ln" d="M100 204 V174 h16 v30 z"/>
+  <path class="window" d="M100 170 A8 6 0 0 1 116 170 Z"/>
+  <!-- a little heap of gold -->
+  <g class="gold ln"><path d="M194 210 l6 -8 l8 2 l2 8 z"/><path d="M204 212 l6 -10 l10 4 l-2 8 z"/><path d="M198 206 l5 -9 l7 3 l-2 6 z"/></g>
+  <path class="gold-dark" d="M208 204 l2 6 l-4 0 z M214 208 l3 4 l-4 0 z"/>
+  <g class="tree ln"><circle cx="54" cy="176" r="14"/><circle cx="66" cy="196" r="9"/></g>
+  <path class="ln" d="M54 190 v12" fill="none"/>
+</svg>

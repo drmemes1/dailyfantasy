@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Congress Park: the green town park with its duck pond, the round columned pavilion over the old Congress Spring and big shade trees. -->
+  <ellipse class="shadow" cx="148" cy="218" rx="108" ry="16"/>
+  <!-- the park lawn -->
+  <path class="stone-side ln" d="M8 202 L248 202 L248 210 L8 210 Z"/>
+  <path class="grass ln" d="M34 108 L222 108 L248 202 L8 202 Z"/>
+  <path class="grass-dark" d="M26 140 L230 140 L248 202 L8 202 Z" opacity=".25"/>
+  <!-- trees along the back -->
+  <g class="tree-dark ln"><circle cx="40" cy="96" r="18"/><circle cx="96" cy="90" r="16"/><circle cx="214" cy="94" r="18"/></g>
+  <g class="tree ln"><circle cx="66" cy="100" r="14"/><circle cx="186" cy="98" r="14"/><circle cx="24" cy="150" r="14"/><circle cx="234" cy="156" r="14"/></g>
+  <!-- the pond -->
+  <path class="water ln" d="M110 150 C130 140 180 140 200 152 C214 162 200 176 176 176 C150 178 120 176 108 168 C100 162 102 154 110 150 Z"/>
+  <path class="water-dark" d="M112 166 C130 176 180 176 200 164 C190 178 128 180 112 166 Z" opacity=".7"/>
+  <path class="light" d="M140 152 h20 v2 h-20 z" opacity=".7"/>
+  <!-- a duck on the pond -->
+  <path class="light ln" d="M170 158 c4 -4 10 -4 12 0 c0 3 -3 5 -7 5 c-4 0 -6 -2 -5 -5 z"/>
+  <circle class="light ln" cx="182" cy="155" r="2.5"/>
+  <path class="gold" d="M184 155 l3 1 l-3 1 z"/>
+  <!-- the round spring pavilion with columns and a dome -->
+  <ellipse class="stone-side ln" cx="70" cy="178" rx="34" ry="10"/>
+  <ellipse class="stone ln" cx="70" cy="174" rx="32" ry="9"/>
+  <g class="stone ln"><path d="M42 174 V134 h6 V174 Z M58 178 V136 h6 V178 Z M76 178 V136 h6 V178 Z M92 174 V134 h6 V174 Z"/></g>
+  <path class="stone ln" d="M36 136 H104 V128 H36 Z"/>
+  <path class="copper ln" d="M40 128 C40 106 100 106 100 128 Z"/>
+  <path class="copper-dark" d="M84 112 C96 116 100 122 100 128 H90 C90 122 88 116 84 112 Z" opacity=".8"/>
+  <path class="copper ln" d="M68 110 h4 v-8 h-4 z"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M110 202 C116 190 126 184 140 182 C170 180 196 186 214 202 H206 C190 190 168 186 142 188 C128 190 122 194 118 202 Z"/>
+</svg>

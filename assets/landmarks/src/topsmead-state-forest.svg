@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Topsmead State Forest: the English Tudor-style cottage on its hilltop meadow, pale walls with dark half-timbering, steep gables and tall chimneys, woods around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <path class="grass ln" d="M6 210 C30 168 80 150 128 148 C176 150 226 168 250 210 Z"/>
+  <path class="grass-dark" d="M6 210 C40 196 216 196 250 210 Z" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="22" cy="168" r="14"/><circle cx="40" cy="150" r="12"/><circle cx="234" cy="166" r="14"/><circle cx="218" cy="148" r="11"/></g>
+  <!-- the cottage -->
+  <path class="stone-side ln" d="M196 182 L208 174 V120 L196 128 Z"/>
+  <path class="stone ln" d="M52 182 V128 H196 V182 Z"/>
+  <!-- half-timbering -->
+  <path class="brick-side" d="M52 150 h144 v3 h-144 z M52 128 h144 v3 h-144 z"/>
+  <path class="ln" d="M70 128 V182 M100 128 V182 M150 128 V182 M180 128 V182 M70 150 L100 128 M150 150 L180 128 M70 153 L100 182 M150 153 L180 182"/>
+  <!-- steep roofs and gables -->
+  <path class="steel-side ln" d="M196 128 L208 120 L196 88 L184 96 Z"/>
+  <path class="steel ln" d="M46 130 L76 92 H186 L202 130 Z"/>
+  <path class="stone ln" d="M96 130 L124 78 L152 130 Z"/>
+  <path class="ln-thin" d="M124 84 V130 M110 108 L124 120 L138 108"/>
+  <path class="steel-side ln" d="M90 132 L124 70 L158 132 L152 132 L124 82 L96 132 Z"/>
+  <path class="brick ln" d="M70 100 V70 H82 V100 Z M170 100 V64 H182 V100 Z"/>
+  <path class="stone ln" d="M68 70 h16 v-4 h-16 z M168 64 h16 v-4 h-16 z"/>
+  <g class="window"><path d="M78 136 h14 v10 h-14 z M108 136 h10 v10 h-10 z M130 136 h10 v10 h-10 z M158 136 h14 v10 h-14 z M78 158 h14 v14 h-14 z M158 158 h14 v14 h-14 z"/></g>
+  <path class="steel-dark ln" d="M116 182 V160 A8 8 0 0 1 132 160 V182 Z"/>
+  <path class="sand ln" d="M116 182 L132 182 L144 214 L104 214 Z"/>
+</svg>

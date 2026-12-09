@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wadsworth Mansion at Long Hill: the wide pale mansion with its tall columned porch and pediment, a balustrade along the roof, long wings either side and clipped hedges on the lawn. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="106" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="24" cy="128" r="16"/><circle cx="234" cy="122" r="18"/></g>
+  <g class="tree ln"><circle cx="40" cy="116" r="14"/><circle cx="216" cy="112" r="15"/></g>
+  <!-- the wings -->
+  <path class="stone ln" d="M20 186 V138 H90 V186 Z"/>
+  <path class="stone ln" d="M166 186 V138 H232 V186 Z"/>
+  <path class="stone-side ln" d="M232 186 L244 178 V130 L232 138 Z"/>
+  <path class="stone-side ln" d="M16 138 L26 130 H96 L90 138 Z M162 138 L172 130 H244 L232 138 Z"/>
+  <g class="window">
+    <path d="M28 148 h9 v14 h-9 z M46 148 h9 v14 h-9 z M64 148 h9 v14 h-9 z M28 168 h9 v14 h-9 z M46 168 h9 v14 h-9 z M64 168 h9 v14 h-9 z"/>
+    <path d="M178 148 h9 v14 h-9 z M196 148 h9 v14 h-9 z M214 148 h9 v14 h-9 z M178 168 h9 v14 h-9 z M196 168 h9 v14 h-9 z M214 168 h9 v14 h-9 z"/>
+  </g>
+  <!-- the main block -->
+  <path class="stone-side ln" d="M168 190 L178 184 V102 L168 108 Z"/>
+  <path class="stone ln" d="M84 190 V108 H168 V190 Z"/>
+  <path class="stone ln" d="M80 108 L92 98 H180 L168 108 Z"/>
+  <!-- roof balustrade -->
+  <path class="stone ln" d="M86 98 V90 H176 V98 Z"/>
+  <path class="ln-thin" d="M92 90 V98 M100 90 V98 M108 90 V98 M116 90 V98 M124 90 V98 M132 90 V98 M140 90 V98 M148 90 V98 M156 90 V98 M164 90 V98 M172 90 V98"/>
+  <!-- the portico: pediment and columns -->
+  <path class="stone ln" d="M98 122 L126 100 L154 122 Z"/>
+  <path class="stone-side" d="M108 118 L126 104 L144 118 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M96 126 V122 H156 V126 Z"/>
+  <path class="stone-dark" d="M102 126 h48 v64 h-48 z" opacity=".35"/>
+  <g class="window"><path d="M112 134 h8 v14 h-8 z M132 134 h8 v14 h-8 z M112 158 h8 v14 h-8 z M132 158 h8 v14 h-8 z"/></g>
+  <path class="steel-dark ln" d="M120 190 V170 A6 6 0 0 1 132 170 V190 Z"/>
+  <g class="stone ln"><path d="M100 190 V126 h6 V190 Z M114 190 V126 h6 V190 Z M132 190 V126 h6 V190 Z M146 190 V126 h6 V190 Z"/></g>
+  <path class="stone-side ln" d="M94 190 h64 v6 h-64 z"/>
+  <!-- clipped hedges -->
+  <g class="tree-dark ln"><path d="M24 196 h50 v-10 h-50 z M178 196 h50 v-10 h-50 z"/></g>
+  <g class="tree ln"><circle cx="86" cy="198" r="7"/><circle cx="166" cy="198" r="7"/></g>
+</svg>

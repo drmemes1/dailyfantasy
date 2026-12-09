@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hereford Inlet Lighthouse: the Victorian wooden house with steep roofs and stick-work gables, its square light tower rising from the middle of the roof, and flower gardens all around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="102" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="24" opacity=".35"/>
+  <!-- house side -->
+  <path class="stone-side ln" d="M196 198 L214 188 V138 L196 148 Z"/>
+  <path class="roof-side ln" d="M190 150 L196 148 L214 138 L204 118 L188 128 Z"/>
+  <!-- house front -->
+  <path class="stone ln" d="M60 198 V148 H196 V198 Z"/>
+  <path class="ln-thin" d="M60 160 H196 M60 172 H196 M60 184 H196" opacity=".3"/>
+  <path class="roof ln" d="M52 150 L80 118 H176 L204 150 Z"/>
+  <!-- two front gables with stick-work -->
+  <path class="roof ln" d="M56 152 L82 112 L108 152 Z"/>
+  <path class="stone ln" d="M66 150 L82 126 L98 150 Z"/>
+  <path class="ln-thin" d="M82 126 V150 M74 138 L90 138"/>
+  <path class="roof ln" d="M148 152 L174 112 L200 152 Z"/>
+  <path class="stone ln" d="M158 150 L174 126 L190 150 Z"/>
+  <path class="ln-thin" d="M174 126 V150 M166 138 L182 138"/>
+  <!-- the porch -->
+  <path class="steel-side ln" d="M56 176 H200 L196 170 H60 Z"/>
+  <path class="ln-thin" d="M66 176 V198 M92 176 V198 M118 176 V198 M140 176 V198 M164 176 V198 M190 176 V198"/>
+  <g class="window"><path d="M74 156 h10 v12 h-10 z M100 156 h10 v12 h-10 z M146 156 h10 v12 h-10 z M170 156 h10 v12 h-10 z M76 182 h10 v14 h-10 z M168 182 h10 v14 h-10 z"/></g>
+  <path class="window" d="M122 198 V182 H134 V198 Z"/>
+  <!-- the square light tower in the middle -->
+  <path class="stone-side ln" d="M140 120 L148 116 V64 L140 68 Z"/>
+  <path class="stone ln" d="M116 122 V68 H140 V122 Z"/>
+  <path class="window" d="M124 84 h8 v12 h-8 z"/>
+  <path class="steel-dark ln" d="M110 68 H146 L150 64 H114 Z"/>
+  <path class="steel-dark ln" d="M118 64 V44 H140 V64 Z"/>
+  <path class="window" d="M121 61 V47 H137 V61 Z"/>
+  <path class="ln-thin" d="M129 47 V61"/>
+  <path class="steel-dark ln" d="M114 44 L144 44 L129 30 Z"/>
+  <circle class="steel-dark ln" cx="129" cy="28" r="3"/>
+  <!-- flower gardens -->
+  <g class="tree ln"><circle cx="38" cy="196" r="10"/><circle cx="220" cy="206" r="10"/><circle cx="96" cy="214" r="7"/><circle cx="168" cy="216" r="7"/></g>
+  <g class="roof"><circle cx="34" cy="192" r="2.5"/><circle cx="42" cy="198" r="2.5"/><circle cx="218" cy="202" r="2.5"/><circle cx="94" cy="212" r="2"/></g>
+  <g class="gold"><circle cx="40" cy="190" r="2.5"/><circle cx="224" cy="208" r="2.5"/><circle cx="170" cy="214" r="2"/><circle cx="100" cy="216" r="2"/></g>
+</svg>

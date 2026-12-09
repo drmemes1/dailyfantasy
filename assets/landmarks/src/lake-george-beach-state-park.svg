@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lake George Beach State Park (Million Dollar Beach): a long curve of golden sand along the clear blue lake, with the green Adirondack mountains behind, beach umbrellas, a lifeguard chair and shady trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="16"/>
+  <!-- the mountains -->
+  <path class="grass-dark ln" d="M6 112 C30 80 56 62 86 74 C110 46 150 44 176 70 C200 56 232 66 250 88 V124 H6 Z"/>
+  <path class="tree-dark" d="M40 98 C60 84 80 82 96 92 C120 70 150 72 168 90 C190 80 220 86 236 100 V124 H40 Z" opacity=".35"/>
+  <!-- the lake -->
+  <path class="water ln" d="M6 118 H250 V172 C200 160 120 158 6 172 Z"/>
+  <path class="light" d="M30 132 h30 v2 h-30 z M110 128 h40 v2 h-40 z M190 136 h34 v2 h-34 z M70 150 h24 v2 h-24 z" opacity=".7"/>
+  <path class="water-dark" d="M6 162 C80 154 180 152 250 160 V172 C200 160 120 158 6 172 Z" opacity=".5"/>
+  <!-- the sand -->
+  <path class="sand ln" d="M6 172 C120 158 200 160 250 172 L250 210 C180 224 76 224 6 210 Z"/>
+  <path class="ln-thin" d="M10 175 C110 163 200 165 246 175"/>
+  <!-- umbrellas -->
+  <path class="ln" d="M70 204 V180 M150 200 V176"/>
+  <path class="roof ln" d="M52 182 Q70 166 88 182 Z"/>
+  <path class="light" d="M66 182 Q70 170 74 182 Z"/>
+  <path class="glass ln" d="M132 178 Q150 162 168 178 Z"/>
+  <path class="light" d="M146 178 Q150 166 154 178 Z"/>
+  <!-- towels -->
+  <path class="flame ln" d="M80 204 L100 202 L104 210 L84 212 Z"/>
+  <path class="copper ln" d="M158 202 L178 200 L182 208 L162 210 Z"/>
+  <!-- lifeguard chair -->
+  <path class="stone ln" d="M204 204 L210 172 M222 204 L216 172"/>
+  <path class="stone-side ln" d="M206 192 H220 M205 182 H221"/>
+  <path class="stone ln" d="M206 172 H222 V164 H206 Z"/>
+  <path class="stone ln" d="M208 164 V154 H220 V164"/>
+  <!-- shade trees -->
+  <g class="tree-dark ln"><circle cx="20" cy="166" r="14"/><circle cx="240" cy="160" r="13"/></g>
+  <g class="tree ln"><circle cx="30" cy="182" r="11"/><circle cx="234" cy="178" r="10"/></g>
+  <path class="steel-dark ln" d="M24 196 v-14 h4 v14 Z M236 194 v-14 h4 v14 Z"/>
+</svg>

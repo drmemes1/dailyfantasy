@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Roseland Cottage: the bright pink Gothic Revival summer house, its steep pointed gables trimmed with lacy carved edges, tall pointed windows, tall chimneys, and the boxwood garden of little curled hedges in front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="22" cy="120" r="16"/><circle cx="236" cy="112" r="16"/></g>
+  <!-- chimneys -->
+  <path class="brick-side ln" d="M92 78 V48 h10 V78 Z M162 78 V44 h10 V78 Z"/>
+  <path class="stone-dark ln" d="M90 48 h14 v-4 h-14 z M160 44 h14 v-4 h-14 z"/>
+  <!-- the side wing -->
+  <path class="brick-side ln" d="M200 182 L218 172 V118 L200 128 Z"/>
+  <path class="brick ln" d="M160 182 V128 H200 V182 Z"/>
+  <path class="roof-side ln" d="M156 130 L180 92 L204 130 Z"/>
+  <path class="roof-side ln" d="M180 92 L214 82 L222 118 L204 130 Z"/>
+  <path class="light" d="M160 128 L180 96 L200 128 L195 128 L180 103 L165 128 Z"/>
+  <path class="stone ln" d="M172 168 V146 L180 136 L188 146 V168 Z"/>
+  <path class="window" d="M175 166 V147 L180 141 L185 147 V166 Z"/>
+  <!-- the main house -->
+  <path class="brick ln" d="M40 188 V118 H160 V188 Z"/>
+  <path class="roof-side ln" d="M34 120 L66 66 L98 120 Z"/>
+  <path class="roof-side ln" d="M102 120 L134 66 L166 120 Z"/>
+  <path class="roof-side ln" d="M66 66 L134 66 L118 92 H82 Z"/>
+  <path class="brick ln" d="M40 120 L66 76 L92 120 Z M108 120 L134 76 L160 120 Z"/>
+  <!-- lacy carved trim -->
+  <path class="light ln-thin" d="M42 118 L66 80 L90 118 L85 118 L66 88 L47 118 Z M110 118 L134 80 L158 118 L153 118 L134 88 L115 118 Z"/>
+  <g class="light"><circle cx="50" cy="106" r="2"/><circle cx="58" cy="93" r="2"/><circle cx="74" cy="93" r="2"/><circle cx="82" cy="106" r="2"/><circle cx="118" cy="106" r="2"/><circle cx="126" cy="93" r="2"/><circle cx="142" cy="93" r="2"/><circle cx="150" cy="106" r="2"/></g>
+  <path class="ln-thin" d="M66 76 V66 M134 76 V66"/>
+  <!-- pointed windows in the gables -->
+  <path class="stone ln" d="M58 116 V100 L66 88 L74 100 V116 Z M126 116 V100 L134 88 L142 100 V116 Z"/>
+  <path class="window" d="M61 114 V101 L66 93 L71 101 V114 Z M129 114 V101 L134 93 L139 101 V114 Z"/>
+  <!-- tall windows and the porch -->
+  <g class="stone ln"><path d="M52 160 V134 L58 126 L64 134 V160 Z M136 160 V134 L142 126 L148 134 V160 Z"/></g>
+  <g class="window"><path d="M55 158 V135 L58 130 L61 135 V158 Z M139 158 V135 L142 130 L145 135 V158 Z"/></g>
+  <path class="roof-side ln" d="M76 150 L100 132 L124 150 Z"/>
+  <path class="light" d="M78 149 L100 133 L122 149 L117 149 L100 137 L83 149 Z"/>
+  <path class="brick-side ln" d="M80 188 V150 H120 V188 Z"/>
+  <path class="stone-dark ln" d="M92 188 V164 A8 8 0 0 1 108 164 V188 Z"/>
+  <path class="light ln" d="M80 150 h4 v38 h-4 z M116 150 h4 v38 h-4 z"/>
+  <!-- the boxwood garden -->
+  <g class="tree-dark ln">
+    <path d="M14 212 C14 200 54 198 56 208 C56 216 40 220 30 218 C20 218 14 216 14 212 Z"/>
+    <path d="M62 218 C62 206 100 204 102 214 C102 222 62 224 62 218 Z"/>
+    <path d="M154 218 C154 206 192 204 194 214 C194 222 154 224 154 218 Z"/>
+    <path d="M200 208 C202 198 242 200 242 212 C242 216 236 218 226 218 C216 220 200 216 200 208 Z"/>
+  </g>
+  <g class="tree"><path d="M24 210 C30 204 44 204 46 210 C40 214 30 214 24 210 Z M210 210 C216 204 230 204 232 210 C226 214 216 214 210 210 Z" opacity=".9"/></g>
+  <g class="tree ln"><circle cx="128" cy="208" r="7"/><circle cx="110" cy="214" r="5"/><circle cx="146" cy="214" r="5"/></g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Toms River Seaport Society Maritime Museum: the little shingled carriage house with its cupola on the riverbank, an old wooden catboat on its cradle and another at the dock. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- river at the front -->
+  <path class="water ln" d="M8 186 C60 176 200 176 248 186 L248 206 C200 224 56 224 8 206 Z"/>
+  <path class="grass ln" d="M10 130 C60 118 200 118 246 130 L246 186 C200 178 56 178 10 186 Z"/>
+  <g class="tree-dark ln"><circle cx="26" cy="128" r="16"/><circle cx="234" cy="126" r="16"/></g>
+  <!-- carriage house -->
+  <path class="stone-side ln" d="M150 170 L164 162 V108 L150 116 Z"/>
+  <path class="brick-side ln" d="M60 170 V116 H150 V170 Z"/>
+  <path class="ln-thin" d="M60 126 H150 M60 136 H150 M60 146 H150 M60 156 H150" opacity=".4"/>
+  <path class="roof-side ln" d="M150 118 L166 108 L146 82 L132 86 Z"/>
+  <path class="roof ln" d="M52 118 L80 82 L132 82 L156 118 Z"/>
+  <!-- cupola -->
+  <path class="stone ln" d="M98 84 V70 H114 V84 Z"/>
+  <path class="window" d="M102 74 h8 v6 h-8 z"/>
+  <path class="roof ln" d="M94 70 L106 58 L118 70 Z"/>
+  <path class="ln" d="M106 58 V50" fill="none"/>
+  <!-- big doors and windows -->
+  <path class="stone ln" d="M86 170 V136 H124 V170 Z"/>
+  <path class="ln-thin" d="M105 136 V170 M86 136 L105 170 M105 136 L86 170 M124 136 L105 170 M105 136 L124 170"/>
+  <path class="window ln" d="M66 132 h12 v14 h-12 z M132 132 h12 v14 h-12 z"/>
+  <!-- catboat on its cradle -->
+  <path class="brick-side ln" d="M178 172 L186 164 M222 172 L214 164" fill="none"/>
+  <path class="stone ln" d="M168 160 C176 172 222 172 232 158 Z"/>
+  <path class="copper-dark" d="M170 162 C180 170 220 170 230 160 L228 164 C218 172 182 172 172 166 Z"/>
+  <path class="ln" d="M184 158 V112" fill="none"/>
+  <path class="stone ln" d="M186 114 L186 154 L222 154 Z"/>
+  <!-- dock and second boat -->
+  <path class="brick-side ln" d="M30 186 H110 V192 H30 Z"/>
+  <path class="ln-thin" d="M40 192 V202 M70 192 V202 M100 192 V202"/>
+  <path class="stone ln" d="M120 192 C128 204 164 204 172 190 Z"/>
+  <path class="ln" d="M140 190 V160" fill="none"/>
+  <path class="stone ln" d="M142 162 L142 186 L164 186 Z"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Connecticut Trolley Museum: the little wooden depot with its wide red roof and deep porch, trolley tracks curving past in front, and the overhead wire hanging from tall wooden poles. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="104" r="16"/><circle cx="220" cy="98" r="18"/></g>
+  <g class="tree ln"><circle cx="58" cy="94" r="14"/><circle cx="200" cy="90" r="15"/></g>
+  <!-- the depot -->
+  <path class="stone-side ln" d="M188 176 L200 169 V118 L188 125 Z"/>
+  <path class="stone ln" d="M70 176 V125 H188 V176 Z"/>
+  <path class="ln-thin" d="M70 138 H188 M70 150 H188 M70 162 H188"/>
+  <path class="window" d="M82 134 h16 v22 h-16 z M160 134 h16 v22 h-16 z"/>
+  <path class="ln-thin" d="M90 134 V156 M168 134 V156"/>
+  <path class="steel-dark ln" d="M116 176 V138 H142 V176 Z"/>
+  <path class="window" d="M120 142 h18 v10 h-18 z"/>
+  <!-- the wide roof with deep eaves -->
+  <path class="roof ln" d="M52 130 L84 96 H204 L206 108 L172 130 Z"/>
+  <path class="roof-side ln" d="M172 130 L206 108 L214 118 L186 136 Z"/>
+  <path class="roof ln" d="M48 130 H174 L188 136 H58 Z"/>
+  <path class="stone-dark ln" d="M150 92 h10 v-16 h-10 z"/>
+  <!-- porch posts -->
+  <path class="stone-side ln" d="M62 136 h4 v40 h-4 z M180 136 h4 v40 h-4 z"/>
+  <!-- the tracks curving past -->
+  <path class="sand ln" d="M2 200 C70 186 160 184 254 196 L254 218 C160 206 70 208 2 222 Z" opacity=".95"/>
+  <path class="ln cable" fill="none" d="M2 205 C70 192 160 190 254 201 M2 217 C70 204 160 202 254 213"/>
+  <path class="ln-thin cable" d="M20 202 V218 M44 198 V214 M68 195 V211 M92 193 V209 M116 192 V208 M140 191 V207 M164 192 V207 M188 193 V208 M212 195 V210 M236 197 V212"/>
+  <!-- wooden wire poles and the trolley wire -->
+  <path class="stone-dark ln" d="M18 200 V96 h5 V200 Z M236 196 V92 h5 V196 Z"/>
+  <path class="ln-thin cable" d="M21 104 Q128 124 238 100 M21 112 L60 112 M238 108 L200 108"/>
+</svg>

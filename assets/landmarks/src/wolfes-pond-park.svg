@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wolfe's Pond Park: a quiet freshwater pond ringed by woods, a strip of sandy beach and the open bay just beyond it. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the bay at the back -->
+  <path class="water ln" d="M6 116 Q6 94 34 94 H222 Q250 94 250 116 V150 H6 Z"/>
+  <path class="water-dark" d="M6 104 Q128 94 250 104 V112 Q128 102 6 112 Z" opacity=".4"/>
+  <path class="light ln-thin" d="M24 120 Q36 115 48 120 M120 112 Q132 107 144 112 M196 122 Q208 117 220 122" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 152 Q64 134 128 138 Q196 142 250 132 V170 H6 Z"/>
+  <path class="light" d="M6 156 Q64 138 128 142 Q196 146 250 136 V140 Q196 150 128 146 Q64 142 6 160 Z" opacity=".7"/>
+  <!-- the land and the pond -->
+  <path class="grass ln" d="M6 160 Q70 150 128 154 Q190 158 250 150 V204 Q128 230 6 204 Z"/>
+  <path class="grass-dark" d="M6 190 Q128 214 250 190 V204 Q128 230 6 204 Z" opacity=".35"/>
+  <path class="water-dark ln" d="M66 186 C62 172 86 162 124 164 C162 166 190 172 188 186 C186 200 150 206 122 204 C90 202 70 198 66 186 Z"/>
+  <path class="water" d="M74 184 C72 174 92 168 124 169 C158 171 180 176 180 186 C178 196 150 200 122 199 C94 198 76 194 74 184 Z"/>
+  <path class="light ln-thin" d="M96 180 Q106 176 116 180 M136 188 Q146 184 156 188" opacity=".9"/>
+  <!-- reeds and lily pads -->
+  <path class="grass-dark ln-thin" d="M70 194 l-2 -12 M74 196 l0 -14 M78 196 l2 -12 M178 196 l-2 -12 M182 194 l0 -14"/>
+  <g class="copper ln"><ellipse cx="148" cy="178" rx="6" ry="2.5"/><ellipse cx="104" cy="192" rx="5" ry="2"/></g>
+  <!-- woods around the pond -->
+  <g class="tree-dark ln"><circle cx="28" cy="164" r="16"/><circle cx="224" cy="160" r="14"/><circle cx="208" cy="188" r="12"/></g>
+  <g class="tree ln"><circle cx="44" cy="176" r="15"/><circle cx="20" cy="188" r="12"/><circle cx="236" cy="178" r="15"/><circle cx="200" cy="166" r="11"/><circle cx="56" cy="200" r="10"/></g>
+</svg>

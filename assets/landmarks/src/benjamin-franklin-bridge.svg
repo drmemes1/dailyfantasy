@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Benjamin Franklin Bridge: the big steel suspension bridge over the Delaware River, two tall steel towers with X-bracing, swooping cables and the long deck. -->
+  <ellipse class="shadow" cx="146" cy="214" rx="106" ry="20"/>
+  <ellipse class="water" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="120" ry="24" opacity=".45"/>
+  <path class="ln-thin cable" d="M40 206 h22 M160 222 h26 M196 198 h18" opacity=".3"/>
+  <!-- stone anchorages at each end -->
+  <path class="stone ln" d="M4 140 L28 140 L30 196 L4 196 Z"/>
+  <path class="stone ln" d="M228 140 L252 140 L252 196 L226 196 Z"/>
+  <!-- towers: two steel legs with X-bracing -->
+  <g>
+    <path class="steel-side ln" d="M84 204 L92 200 L92 30 L84 34 Z"/>
+    <path class="steel ln" d="M58 204 V34 H68 V204 Z M74 204 V34 H84 V204 Z"/>
+    <path class="steel ln" d="M54 34 H88 V24 H54 Z"/>
+    <path class="steel-dark ln" d="M68 44 L74 64 M74 44 L68 64 M68 72 L74 92 M74 72 L68 92 M68 100 L74 120 M74 100 L68 120"/>
+    <path class="steel ln" d="M68 40 H74 V44 H68 Z M68 64 H74 V72 H68 Z M68 92 H74 V100 H68 Z M68 120 H74 V128 H68 Z"/>
+  </g>
+  <g>
+    <path class="steel-side ln" d="M198 204 L206 200 L206 30 L198 34 Z"/>
+    <path class="steel ln" d="M172 204 V34 H182 V204 Z M188 204 V34 H198 V204 Z"/>
+    <path class="steel ln" d="M168 34 H202 V24 H168 Z"/>
+    <path class="steel-dark ln" d="M182 44 L188 64 M188 44 L182 64 M182 72 L188 92 M188 72 L182 92 M182 100 L188 120 M188 100 L182 120"/>
+    <path class="steel ln" d="M182 40 H188 V44 H182 Z M182 64 H188 V72 H182 Z M182 92 H188 V100 H182 Z M182 120 H188 V128 H182 Z"/>
+  </g>
+  <!-- main cables and suspenders -->
+  <path class="ln cable" fill="none" d="M71 26 Q128 150 185 26 M71 26 Q42 100 14 138 M185 26 Q214 100 242 138"/>
+  <path class="ln-thin cable" d="M90 82 V134 M104 106 V134 M118 118 V134 M128 120 V134 M138 118 V134 M152 106 V134 M166 82 V134 M52 70 V134 M36 100 V134 M204 70 V134 M220 100 V134"/>
+  <!-- the deck -->
+  <path class="steel ln" d="M6 140 L250 140 L250 134 L6 134 Z"/>
+  <path class="steel-side ln" d="M6 140 L250 140 L250 152 L6 152 Z"/>
+  <path class="ln-thin" d="M6 146 H250"/>
+  <!-- tower legs in front of the deck -->
+  <path class="steel ln" d="M58 152 V204 H68 V152 Z M74 152 V204 H84 V152 Z M172 152 V204 H182 V152 Z M188 152 V204 H198 V152 Z"/>
+  <path class="stone ln" d="M52 204 H90 V196 H52 Z M166 204 H204 V196 H166 Z"/>
+</svg>

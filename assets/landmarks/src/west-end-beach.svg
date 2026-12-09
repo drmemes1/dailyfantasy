@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- West End Beach, Port Jervis: a sandy beach on the wide Delaware River, with rocky wooded mountains rising on the far side, a picnic shelter and tall trees. -->
+  <ellipse class="shadow" cx="148" cy="218" rx="104" ry="16"/>
+  <!-- mountains across the river -->
+  <path class="tree-dark ln" d="M8 112 L40 64 L70 80 L104 44 L140 74 L176 56 L214 82 L248 66 L248 122 L8 122 Z"/>
+  <path class="stone-side ln" d="M88 70 L104 44 L118 60 L108 92 L94 96 Z"/>
+  <path class="stone-side ln" d="M164 72 L176 56 L188 64 L180 90 Z"/>
+  <path class="tree ln" d="M8 112 C40 100 90 104 128 110 C170 102 214 100 248 108 L248 124 L8 124 Z"/>
+  <!-- the river with ripples -->
+  <path class="water ln" d="M8 122 L248 122 L248 168 L8 168 Z"/>
+  <path class="water-dark" d="M8 150 L248 150 L248 168 L8 168 Z" opacity=".4"/>
+  <path class="light" d="M30 134 h28 v2 h-28 z M120 142 h30 v2 h-30 z M190 132 h24 v2 h-24 z M70 156 h22 v2 h-22 z" opacity=".55"/>
+  <path class="stone-side ln" d="M200 160 C204 152 216 152 220 160 Z M40 162 C42 156 50 156 52 162 Z"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M8 166 C70 158 180 158 248 166 L248 210 L8 210 Z"/>
+  <path class="grass ln" d="M8 194 C60 186 180 186 248 194 L248 210 L8 210 Z"/>
+  <!-- picnic shelter -->
+  <path class="brick-side ln" d="M150 200 V178 M196 200 V178 M156 204 V180 M190 204 V180" stroke-width="3"/>
+  <path class="roof ln" d="M140 182 L206 182 L190 164 L156 164 Z"/>
+  <path class="roof-side ln" d="M173 164 L190 164 L206 182 L190 182 Z"/>
+  <path class="brick ln" d="M160 196 h26 v4 h-26 z M164 200 v6 M182 200 v6"/>
+  <!-- beach towel and pail -->
+  <path class="glass ln" d="M70 186 L96 182 L100 190 L74 194 Z"/>
+  <path class="gold ln" d="M112 184 L122 184 L120 194 L114 194 Z"/>
+  <path class="ln-thin" d="M112 184 Q117 176 122 184"/>
+  <!-- tall trees -->
+  <g class="tree-dark ln"><circle cx="22" cy="168" r="14"/><circle cx="234" cy="166" r="14"/></g>
+  <g class="tree ln"><circle cx="34" cy="186" r="11"/><circle cx="224" cy="190" r="10"/></g>
+</svg>

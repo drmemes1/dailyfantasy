@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kingston Point Park: the little sandy beach and grassy point where the Rondout Creek meets the wide Hudson, an open picnic pavilion and shade trees. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the wide river -->
+  <path class="water ln" d="M4 110 C60 102 196 102 252 110 L248 214 C180 226 76 226 8 214 Z"/>
+  <path class="water-dark" d="M110 160 C150 170 210 170 248 160 L248 212 C200 222 150 222 110 214 Z" opacity=".45"/>
+  <path class="light" d="M150 128 h30 v2 h-30 z M200 146 h28 v2 h-28 z M170 186 h22 v2 h-22 z" opacity=".6"/>
+  <!-- far hills -->
+  <path class="grass-dark ln" d="M4 110 C40 90 90 94 130 104 C170 88 220 92 252 106 C196 102 60 102 4 110 Z"/>
+  <!-- the grassy point and its beach -->
+  <path class="grass ln" d="M4 214 V124 C50 126 90 134 120 150 C136 158 136 170 120 178 C90 194 50 206 4 214 Z"/>
+  <path class="sand ln" d="M60 204 C90 194 118 182 132 170 C150 176 150 188 134 196 C110 208 80 214 60 214 Z"/>
+  <path class="light" d="M138 178 c6 2 8 6 4 10" opacity=".7"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="18" cy="116" r="16"/><circle cx="104" cy="130" r="12"/></g>
+  <g class="tree ln"><circle cx="38" cy="128" r="14"/><circle cx="16" cy="170" r="12"/><circle cx="86" cy="138" r="10"/></g>
+  <!-- the open pavilion -->
+  <path class="stone-side ln" d="M28 186 L94 186 L100 182 L34 182 Z"/>
+  <g class="stone ln"><path d="M34 184 V156 h5 V184 Z M58 184 V156 h5 V184 Z M84 184 V156 h5 V184 Z"/></g>
+  <path class="roof ln" d="M26 158 L44 140 H92 L98 158 Z"/>
+  <path class="roof-side ln" d="M98 158 L92 140 L104 150 L102 156 Z"/>
+  <!-- a picnic table under it -->
+  <path class="sand ln" d="M46 176 h28 v3 h-28 z"/>
+  <!-- a buoy on the water -->
+  <circle class="roof ln" cx="196" cy="198" r="4"/>
+</svg>

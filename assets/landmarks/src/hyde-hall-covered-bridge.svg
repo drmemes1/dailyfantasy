@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hyde Hall Covered Bridge: the short old wooden covered bridge with its steep gable roof and open portal, over a little brook in the woods. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <!-- the woods behind -->
+  <g class="tree-dark ln"><circle cx="24" cy="100" r="20"/><circle cx="64" cy="84" r="18"/><circle cx="196" cy="84" r="18"/><circle cx="234" cy="100" r="20"/></g>
+  <g class="tree ln"><circle cx="40" cy="120" r="16"/><circle cx="216" cy="118" r="16"/></g>
+  <!-- the brook -->
+  <path class="water ln" d="M70 206 C90 190 110 184 128 182 C150 180 170 188 188 206 C160 222 100 222 70 206 Z"/>
+  <path class="light" d="M110 200 h20 v2 h-20 z" opacity=".7"/>
+  <!-- banks -->
+  <path class="grass ln" d="M4 214 V140 H90 L76 204 C50 216 20 218 4 214 Z"/>
+  <path class="grass ln" d="M252 214 V140 H170 L182 204 C206 216 236 218 252 214 Z"/>
+  <!-- stone abutments -->
+  <path class="stone ln" d="M56 186 V150 H86 V186 Z M172 186 V150 H202 V186 Z"/>
+  <path class="stone-side" d="M56 162 h30 v3 h-30 z M56 174 h30 v3 h-30 z M172 162 h30 v3 h-30 z M172 174 h30 v3 h-30 z"/>
+  <!-- the side of the bridge running back -->
+  <path class="brick-side ln" d="M140 164 L204 148 V108 L140 118 Z"/>
+  <path class="ln-thin" d="M152 162 V116 M164 159 V114 M176 156 V112 M188 153 V110"/>
+  <path class="roof-side ln" d="M110 88 L182 72 L212 106 L140 118 Z"/>
+  <!-- the gable end facing us -->
+  <path class="brick ln" d="M60 164 V118 L100 86 L140 118 V164 Z"/>
+  <path class="ln-thin" d="M70 164 V110 M80 164 V102 M90 164 V94 M110 164 V94 M120 164 V102 M130 164 V110"/>
+  <path class="steel-dark ln" d="M74 164 V128 L100 108 L126 128 V164 Z"/>
+  <path class="roof ln" d="M52 122 L100 82 L148 122 L142 124 L100 90 L58 124 Z"/>
+  <path class="sand ln" d="M56 164 H144 L150 170 H50 Z"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Old Rhinebeck Aerodrome: the old wooden hangars on a grassy airfield, with the striped windsock flying. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="122" ry="26" opacity=".35"/>
+  <!-- the mown runway -->
+  <path class="grass-dark ln" d="M14 214 L80 186 H250 L214 222 Z" opacity=".7"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="122" r="16"/><circle cx="52" cy="112" r="18"/><circle cx="214" cy="112" r="16"/></g>
+  <!-- the big hangar -->
+  <path class="roof-side ln" d="M174 176 L196 164 V118 L174 128 Z"/>
+  <path class="roof-side ln" d="M174 128 L196 118 L160 86 L138 96 Z"/>
+  <path class="brick ln" d="M54 176 V128 H174 V176 Z"/>
+  <path class="steel-dark ln" d="M48 130 L100 88 L180 130 Z"/>
+  <path class="steel-side ln" d="M100 88 L160 86 L196 118 L180 130 Z"/>
+  <path class="stone ln" d="M100 112 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>
+  <!-- the open hangar doors -->
+  <path class="window" d="M66 176 V136 H160 V176 Z"/>
+  <path class="steel-dark ln" d="M66 176 V136 H160 V176" fill="none"/>
+  <path class="brick-side ln" d="M60 176 V134 H74 V176 Z M152 176 V134 H166 V176 Z"/>
+  <path class="ln-thin" d="M60 148 H74 M60 162 H74 M152 148 H166 M152 162 H166"/>
+  <!-- a small hangar beside it -->
+  <path class="roof-side ln" d="M226 186 L238 179 V150 L226 156 Z"/>
+  <path class="brick ln" d="M196 186 V156 H226 V186 Z"/>
+  <path class="steel-dark ln" d="M192 158 L211 136 L230 158 Z"/>
+  <path class="window" d="M202 186 V166 H220 V186 Z"/>
+  <!-- the windsock -->
+  <path class="steel-dark ln" d="M28 200 V96 h4 V200 Z"/>
+  <path class="flame ln" d="M32 98 L62 102 L60 114 L32 116 Z"/>
+  <path class="light ln" d="M42 99.5 L50 100.6 L50 113.6 L42 114.4 Z"/>
+  <path class="flame ln" d="M62 102 L80 106 L78 112 L60 114 Z"/>
+</svg>

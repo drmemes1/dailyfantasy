@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cooper River Park: the long calm lake where rowing crews race, with lane buoys across the water, the boathouse with its viewing deck, a winding path and leafy trees on the banks. -->
+  <ellipse class="shadow" cx="148" cy="214" rx="110" ry="18"/>
+  <path class="grass ln" d="M10 120 H246 L250 204 Q128 222 6 204 Z"/>
+  <path class="grass-dark" d="M8 170 H248 L250 204 Q128 222 6 204 Z" opacity=".3"/>
+  <!-- the long lake -->
+  <path class="water ln" d="M8 140 C60 132 200 132 248 138 L248 176 C200 170 60 170 8 178 Z"/>
+  <path class="water-dark" d="M8 166 C60 160 200 160 248 166 L248 176 C200 170 60 170 8 178 Z" opacity=".6"/>
+  <!-- racing lanes -->
+  <path class="ln-thin cable" d="M12 148 C70 142 190 142 244 146 M12 158 C70 152 190 152 244 156 M12 168 C70 162 190 162 244 166" stroke-dasharray="2 6"/>
+  <!-- the boathouse -->
+  <path class="stone-side ln" d="M160 132 L170 126 V96 L160 102 Z"/>
+  <path class="brick ln" d="M100 132 V102 H160 V132 Z"/>
+  <path class="roof ln" d="M94 104 L110 84 H156 L166 98 L160 104 Z"/>
+  <path class="roof-side ln" d="M160 104 L166 98 L172 96 L170 100 Z"/>
+  <path class="steel-dark ln" d="M108 132 V116 h16 V132 Z M136 132 V116 h16 V132 Z"/>
+  <path class="window" d="M110 108 h10 v6 h-10 z M126 108 h10 v6 h-10 z M142 108 h10 v6 h-10 z"/>
+  <path class="sand ln" d="M94 138 H172 L166 132 H100 Z"/>
+  <path class="ln-thin cable" d="M96 134 V126 M110 126 H160"/>
+  <!-- the path along the bank -->
+  <path class="sand ln" d="M6 196 C60 184 120 192 170 186 C210 182 230 186 250 190 L250 196 C230 192 210 188 170 192 C120 198 60 190 6 202 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="26" cy="112" r="14"/><circle cx="74" cy="108" r="12"/><circle cx="196" cy="110" r="13"/><circle cx="236" cy="112" r="12"/><circle cx="40" cy="192" r="10"/></g>
+  <g class="tree ln"><circle cx="46" cy="118" r="12"/><circle cx="216" cy="118" r="12"/><circle cx="96" cy="198" r="10"/><circle cx="214" cy="200" r="11"/><circle cx="150" cy="204" r="8"/></g>
+</svg>

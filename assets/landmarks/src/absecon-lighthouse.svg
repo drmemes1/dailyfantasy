@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Absecon Lighthouse: New Jersey's tallest lighthouse, a tall tapering pale tower with a dark middle band, black lantern and gallery, and the keeper's house beside it on the lawn. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="88" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="208" rx="112" ry="22"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="104" ry="14" opacity=".35"/>
+  <!-- keeper's house -->
+  <path class="stone-side ln" d="M206 204 L216 198 V168 L206 174 Z"/>
+  <path class="stone ln" d="M162 204 V174 H206 V204 Z"/>
+  <path class="roof ln" d="M158 176 L170 156 H212 L208 174 L206 176 Z"/>
+  <path class="roof-side ln" d="M208 174 L212 156 L220 168 L216 172 Z"/>
+  <path class="window" d="M170 182 h8 v10 h-8 z M190 182 h8 v10 h-8 z"/>
+  <path class="steel-dark ln" d="M181 204 v-12 h6 v12 z"/>
+  <!-- the tower -->
+  <path class="stone-side ln" d="M134 204 L146 200 L138 40 L132 42 Z"/>
+  <path class="stone ln" d="M100 204 L134 204 L132 42 L110 42 Z"/>
+  <!-- the dark middle band -->
+  <path class="steel-dark ln" d="M104.6 140 L133.2 140 L132.6 102 L106.6 102 Z"/>
+  <path class="steel-dark" d="M133.2 140 L141.6 136 L139.8 100 L132.6 102 Z" opacity=".85"/>
+  <path class="ln" fill="none" d="M133.2 140 L141.6 136 L139.8 100 L132.6 102"/>
+  <path class="ln-thin" d="M121 42 V204"/>
+  <path class="window" d="M118 64 h5 v8 h-5 z M117 116 h5 v8 h-5 z M116 160 h5 v8 h-5 z"/>
+  <path class="steel-dark ln" d="M112 204 v-14 h14 v14 z"/>
+  <!-- gallery, lantern, cap -->
+  <path class="steel-dark ln" d="M102 42 L140 42 L144 38 L106 38 Z"/>
+  <path class="ln-thin cable" d="M104 38 V32 H142 V38 M110 32 V38 M118 32 V38 M126 32 V38 M134 32 V38"/>
+  <path class="steel-dark ln" d="M110 32 V18 H134 V32 Z"/>
+  <path class="window" d="M113 30 V21 H131 V30 Z"/>
+  <path class="ln-thin" d="M122 21 V30"/>
+  <path class="steel-dark ln" d="M106 18 L138 18 L122 4 Z"/>
+</svg>

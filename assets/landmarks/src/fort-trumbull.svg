@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Trumbull: the big pale granite fort on the shore at New London, its thick walls with a row of gun openings, a parapet on top and the harbor in front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <path class="water ln" d="M4 198 C60 188 196 188 252 198 V224 C196 234 60 234 4 224 Z"/>
+  <path class="water-dark" d="M20 216 C60 210 110 210 140 216 M150 222 C180 218 214 218 236 222" opacity=".6"/>
+  <ellipse class="grass" cx="128" cy="196" rx="116" ry="20"/>
+  <!-- the seawall -->
+  <path class="stone-side ln" d="M18 204 H238 V196 H18 Z"/>
+  <!-- the back wall -->
+  <path class="stone-side ln" d="M60 120 L80 106 H200 L214 116 L200 126 Z"/>
+  <!-- the fort's front walls -->
+  <path class="stone-side ln" d="M214 196 L228 186 V116 L214 126 Z"/>
+  <path class="stone ln" d="M34 196 V132 L60 120 H200 L214 126 V196 Z"/>
+  <path class="stone-side ln" d="M34 196 V132 L60 120 V196 Z"/>
+  <path class="ln-thin" d="M60 140 H214 M60 158 H214 M60 176 H214 M34 148 L60 140 M34 166 L60 158 M34 184 L60 176" opacity=".35"/>
+  <path class="ln-thin" d="M80 120 V196 M110 120 V196 M140 120 V196 M170 120 V196 M200 120 V196" opacity=".2"/>
+  <!-- gun openings -->
+  <g class="window"><path d="M70 150 h10 v8 h-10 z M94 150 h10 v8 h-10 z M118 150 h10 v8 h-10 z M142 150 h10 v8 h-10 z M166 150 h10 v8 h-10 z M190 150 h10 v8 h-10 z M42 150 h6 v8 h-6 z"/></g>
+  <!-- the sally port -->
+  <path class="stone-dark ln" d="M120 196 V174 a10 10 0 0 1 20 0 V196 Z"/>
+  <path class="window" d="M124 196 V176 a6 6 0 0 1 12 0 V196 Z"/>
+  <!-- the parapet and grass on top -->
+  <path class="grass ln" d="M58 120 L80 106 H200 L214 116 L200 120 Z"/>
+  <path class="stone ln" d="M60 120 H200 V114 H60 Z"/>
+  <path class="stone-side ln" d="M200 120 L214 116 V110 L200 114 Z"/>
+  <!-- the flagpole -->
+  <path class="cable ln-thin" d="M150 106 V60"/>
+  <path class="roof ln" d="M150 62 H172 V76 H150 Z"/>
+  <path class="light" d="M150 66 h22 v3 h-22 z M150 72 h22 v3 h-22 z"/>
+  <g class="tree ln"><circle cx="232" cy="186" r="10"/><circle cx="22" cy="188" r="9"/></g>
+</svg>

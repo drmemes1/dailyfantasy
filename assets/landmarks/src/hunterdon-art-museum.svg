@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hunterdon Art Museum: the tall old stone mill on the river in Clinton, rows of windows, a gable roof, and the waterfall of the mill dam rushing past in front. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="98" ry="18"/>
+  <!-- the river and dam waterfall -->
+  <path class="water ln" d="M8 196 L248 196 L248 228 L8 228 Z"/>
+  <path class="water-dark" d="M8 212 H248 V228 H8 Z" opacity=".6"/>
+  <path class="stone-side ln" d="M8 190 H248 V198 H8 Z"/>
+  <path class="stone ln" d="M8 198 C30 206 40 206 52 200 C70 210 84 210 96 200 C114 210 128 210 140 200 C158 210 172 210 184 200 C202 210 216 210 228 200 C236 206 242 206 248 202 L248 198 Z"/>
+  <!-- the mill: grey fieldstone -->
+  <path class="stone-side ln" d="M188 190 L204 180 V84 L188 94 Z"/>
+  <path class="stone-dark ln" d="M60 190 V94 H188 V190 Z"/>
+  <path class="stone-side" d="M66 110 h10 v4 h-10 z M150 130 h12 v4 h-12 z M80 160 h12 v4 h-12 z M170 170 h10 v4 h-10 z M100 100 h8 v3 h-8 z" opacity=".8"/>
+  <!-- roof -->
+  <path class="roof-side ln" d="M188 94 L204 84 L186 56 L170 66 Z"/>
+  <path class="roof ln" d="M56 94 L192 94 L170 66 L78 66 Z"/>
+  <path class="stone ln" d="M112 66 v-10 h28 v10"/>
+  <path class="window" d="M118 64 h6 v-6 h-6 z M128 64 h6 v-6 h-6 z"/>
+  <!-- rows of windows with white frames -->
+  <g class="stone ln">
+    <path d="M72 106 h14 v18 h-14 z M98 106 h14 v18 h-14 z M124 106 h14 v18 h-14 z M150 106 h14 v18 h-14 z"/>
+    <path d="M72 138 h14 v18 h-14 z M98 138 h14 v18 h-14 z M124 138 h14 v18 h-14 z M150 138 h14 v18 h-14 z"/>
+    <path d="M72 168 h14 v18 h-14 z M150 168 h14 v18 h-14 z M104 162 h28 v28 h-28 z"/>
+  </g>
+  <g class="window">
+    <path d="M75 109 h8 v12 h-8 z M101 109 h8 v12 h-8 z M127 109 h8 v12 h-8 z M153 109 h8 v12 h-8 z"/>
+    <path d="M75 141 h8 v12 h-8 z M101 141 h8 v12 h-8 z M127 141 h8 v12 h-8 z M153 141 h8 v12 h-8 z"/>
+    <path d="M75 171 h8 v12 h-8 z M153 171 h8 v12 h-8 z M108 166 h20 v24 h-20 z"/>
+  </g>
+  <path class="window" d="M192 110 l6 -4 v12 l-6 4 z M192 144 l6 -4 v12 l-6 4 z"/>
+</svg>

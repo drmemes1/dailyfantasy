@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Radio City Music Hall: the tan Art Deco building with the long glowing marquee wrapping round its corner, and the tall red sign standing up from the corner, edged with lights. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="207" rx="100" ry="16" opacity=".7"/>
+  <!-- the tower behind -->
+  <path class="stone-side ln" d="M176 64 L184 60 V20 L176 24 Z"/>
+  <path class="stone ln" d="M130 64 V24 H176 V64 Z"/>
+  <path class="ln-thin" d="M138 24 V64 M146 24 V64 M154 24 V64 M162 24 V64 M170 24 V64"/>
+  <!-- the building: front, rounded corner, side -->
+  <path class="stone-side ln" d="M150 200 C164 200 168 196 168 190 V72 C168 66 164 62 150 62 Z"/>
+  <path class="stone-side ln" d="M168 190 L232 176 V64 L168 72 Z"/>
+  <path class="stone ln" d="M24 200 V62 H150 V200 Z"/>
+  <path class="stone ln" d="M20 68 V60 H152 C166 60 170 62 170 66 L234 58 V64 L170 72 C168 68 164 68 152 68 Z"/>
+  <path class="ln-thin" d="M44 68 V138 M64 68 V138 M84 68 V138 M104 68 V138 M124 68 V138 M188 70 V136 M208 67 V132"/>
+  <g class="window"><path d="M30 76 h8 v56 h-8 z M50 76 h8 v56 h-8 z M70 76 h8 v56 h-8 z M90 76 h8 v56 h-8 z M110 76 h8 v56 h-8 z M130 76 h8 v56 h-8 z"/></g>
+  <!-- the long marquee wrapping the corner -->
+  <path class="roof ln" d="M18 140 H150 C166 140 172 142 172 146 L236 138 V156 L172 164 C172 160 166 158 150 158 H18 Z"/>
+  <path class="roof-side" d="M172 146 L236 138 V156 L172 164 Z" opacity=".7"/>
+  <path class="light" d="M24 146 h120 v6 h-120 z M178 150 l52 -6 v5 l-52 6 z"/>
+  <g class="gold"><circle cx="22" cy="143" r="1.5"/><circle cx="40" cy="143" r="1.5"/><circle cx="58" cy="143" r="1.5"/><circle cx="76" cy="143" r="1.5"/><circle cx="94" cy="143" r="1.5"/><circle cx="112" cy="143" r="1.5"/><circle cx="130" cy="143" r="1.5"/><circle cx="148" cy="143" r="1.5"/><circle cx="196" cy="143" r="1.5"/><circle cx="214" cy="141" r="1.5"/><circle cx="230" cy="139" r="1.5"/></g>
+  <!-- the doors -->
+  <g class="glass ln"><path d="M34 200 V172 h18 v28 Z M62 200 V172 h18 v28 Z M90 200 V172 h18 v28 Z M118 200 V172 h18 v28 Z"/></g>
+  <!-- the tall corner sign, edged with lights -->
+  <path class="roof-side ln" d="M168 136 L176 132 V22 L168 26 Z"/>
+  <path class="roof ln" d="M148 136 V26 H168 V136 Z"/>
+  <g class="flame-hot"><circle cx="152" cy="32" r="1.6"/><circle cx="152" cy="44" r="1.6"/><circle cx="152" cy="56" r="1.6"/><circle cx="152" cy="68" r="1.6"/><circle cx="152" cy="80" r="1.6"/><circle cx="152" cy="92" r="1.6"/><circle cx="152" cy="104" r="1.6"/><circle cx="152" cy="116" r="1.6"/><circle cx="152" cy="128" r="1.6"/><circle cx="164" cy="32" r="1.6"/><circle cx="164" cy="44" r="1.6"/><circle cx="164" cy="56" r="1.6"/><circle cx="164" cy="68" r="1.6"/><circle cx="164" cy="80" r="1.6"/><circle cx="164" cy="92" r="1.6"/><circle cx="164" cy="104" r="1.6"/><circle cx="164" cy="116" r="1.6"/><circle cx="164" cy="128" r="1.6"/></g>
+  <path class="light" d="M156 36 h4 v88 h-4 z" opacity=".9"/>
+</svg>

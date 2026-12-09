@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Castle Court House: the old red brick colonial court house with its white cupola on top and lower wings on each side, facing the town green. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- wings -->
+  <path class="brick-side ln" d="M220 200 L230 194 V150 L220 156 Z"/>
+  <path class="brick ln" d="M182 200 V156 H220 V200 Z"/>
+  <path class="roof ln" d="M180 156 L222 156 L232 150 L192 144 Z"/>
+  <path class="brick ln" d="M28 200 V156 H74 V200 Z"/>
+  <path class="roof ln" d="M26 156 L76 156 L70 144 L34 144 Z"/>
+  <g class="window"><path d="M36 166 h8 v12 h-8 z M56 166 h8 v12 h-8 z M190 166 h8 v12 h-8 z M206 166 h8 v12 h-8 z M36 184 h8 v12 h-8 z M56 184 h8 v12 h-8 z M190 184 h8 v12 h-8 z M206 184 h8 v12 h-8 z"/></g>
+  <!-- main block -->
+  <path class="brick-side ln" d="M182 200 L192 194 V114 L182 120 Z" opacity="0"/>
+  <path class="brick ln" d="M74 200 V120 H182 V200 Z"/>
+  <path class="stone ln" d="M72 126 V119 H184 V126 Z"/>
+  <path class="roof ln" d="M70 120 L186 120 L168 96 L88 96 Z"/>
+  <path class="roof-side" d="M128 96 L168 96 L186 120 L160 120 Z" opacity=".6"/>
+  <g class="stone ln">
+    <path d="M86 156 V136 A6 6 0 0 1 98 136 V156 Z M106 156 V136 A6 6 0 0 1 118 136 V156 Z M138 156 V136 A6 6 0 0 1 150 136 V156 Z M158 156 V136 A6 6 0 0 1 170 136 V156 Z"/>
+  </g>
+  <g class="window">
+    <path d="M88 154 V137 A4 4 0 0 1 96 137 V154 Z M108 154 V137 A4 4 0 0 1 116 137 V154 Z M140 154 V137 A4 4 0 0 1 148 137 V154 Z M160 154 V137 A4 4 0 0 1 168 137 V154 Z"/>
+    <path d="M88 166 h8 v14 h-8 z M108 166 h8 v14 h-8 z M140 166 h8 v14 h-8 z M160 166 h8 v14 h-8 z"/>
+  </g>
+  <!-- the door -->
+  <path class="stone ln" d="M120 200 V176 A8 8 0 0 1 136 176 V200 Z"/>
+  <path class="window" d="M123 200 V177 A5 5 0 0 1 133 177 V200 Z"/>
+  <path class="stone-side ln" d="M116 200 h24 v4 h-24 z"/>
+  <!-- the cupola -->
+  <path class="stone ln" d="M114 96 V82 H142 V96 Z"/>
+  <path class="stone-side ln" d="M118 82 V60 H138 V82 Z"/>
+  <path class="stone ln" d="M118 82 V60 H134 V82 Z"/>
+  <path class="window" d="M121 78 V66 A2.5 2.5 0 0 1 126 66 V78 Z M128 78 V66 A2.5 2.5 0 0 1 133 66 V78 Z"/>
+  <path class="stone ln" d="M114 60 H142 L138 56 H118 Z"/>
+  <path class="stone ln" d="M120 56 Q128 32 136 56 Z"/>
+  <path class="gold-dark ln" d="M128 40 V24"/>
+  <circle class="gold ln" cx="128" cy="24" r="3"/>
+  <!-- trees on the green -->
+  <g class="tree ln"><circle cx="18" cy="190" r="10"/><circle cx="240" cy="192" r="10"/></g>
+</svg>

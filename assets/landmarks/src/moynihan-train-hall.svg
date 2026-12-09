@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Moynihan Train Hall: the old main post office building, a long granite front with a row of giant columns above wide steps, and the new arched glass skylights of the train hall rising over its roof. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="118" ry="22" opacity=".35"/>
+  <!-- the glass skylight vaults over the roof -->
+  <g class="glass ln">
+    <path d="M60 100 V86 C60 62 100 62 100 86 V100 Z"/>
+    <path d="M108 100 V82 C108 56 148 56 148 82 V100 Z"/>
+    <path d="M156 100 V86 C156 62 196 62 196 86 V100 Z"/>
+  </g>
+  <g class="glass-side"><path d="M88 70 C96 74 100 80 100 86 V100 H90 Z M136 66 C144 70 148 76 148 82 V100 H138 Z M184 70 C192 74 196 80 196 86 V100 H186 Z" opacity=".8"/></g>
+  <path class="ln-thin" d="M70 70 V100 M80 67 V100 M90 70 V100 M118 64 V100 M128 61 V100 M138 64 V100 M166 70 V100 M176 67 V100 M186 70 V100"/>
+  <path class="steel-dark ln" d="M52 100 h152 v4 h-152 z"/>
+  <!-- the building -->
+  <path class="stone-side ln" d="M232 184 L242 178 V100 L232 106 Z"/>
+  <path class="stone-side ln" d="M16 106 L26 100 H242 L232 106 Z"/>
+  <path class="stone ln" d="M16 184 V106 H232 V184 Z"/>
+  <path class="stone ln" d="M12 116 V106 H236 V116 Z"/>
+  <!-- the colonnade -->
+  <path class="stone-dark" d="M34 120 H214 V170 H34 Z"/>
+  <g class="window"><path d="M40 126 h6 v18 h-6 z M58 126 h6 v18 h-6 z M76 126 h6 v18 h-6 z M94 126 h6 v18 h-6 z M112 126 h6 v18 h-6 z M130 126 h6 v18 h-6 z M148 126 h6 v18 h-6 z M166 126 h6 v18 h-6 z M184 126 h6 v18 h-6 z M202 126 h6 v18 h-6 z"/></g>
+  <g class="stone ln">
+    <path d="M28 172 V118 h8 v54 Z M46 172 V118 h8 v54 Z M64 172 V118 h8 v54 Z M82 172 V118 h8 v54 Z M100 172 V118 h8 v54 Z M118 172 V118 h8 v54 Z M136 172 V118 h8 v54 Z M154 172 V118 h8 v54 Z M172 172 V118 h8 v54 Z M190 172 V118 h8 v54 Z M208 172 V118 h8 v54 Z"/>
+  </g>
+  <path class="stone ln" d="M20 176 V170 H228 V176 Z"/>
+  <!-- the wide steps -->
+  <path class="stone ln" d="M24 184 H224 L232 192 H16 Z"/>
+  <path class="stone-side ln" d="M16 192 H232 L238 200 H10 Z"/>
+  <path class="ln-thin" d="M20 188 H228"/>
+</svg>

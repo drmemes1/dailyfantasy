@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Morris-Jumel Mansion: Manhattan's oldest house, a white Georgian mansion on its hilltop lawn, with a tall portico of four white columns and a triangular pediment, dark shutters, a hipped roof with a railing and chimneys. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <path class="grass ln" d="M8 214 C14 176 60 158 128 158 C196 158 242 176 248 214 Z"/>
+  <path class="grass-dark" d="M12 214 C30 198 80 192 128 194 C176 192 226 198 244 214 Z" opacity=".4"/>
+  <g class="tree-dark ln"><circle cx="28" cy="150" r="20"/><circle cx="230" cy="146" r="20"/></g>
+  <g class="tree ln"><circle cx="18" cy="178" r="14"/><circle cx="240" cy="176" r="14"/></g>
+  <!-- the house -->
+  <path class="stone-side ln" d="M200 184 L212 176 V86 L200 94 Z"/>
+  <path class="stone ln" d="M56 184 V94 H200 V184 Z"/>
+  <!-- the roof with its railing and chimneys -->
+  <path class="steel-side ln" d="M48 96 L76 70 H190 L208 96 Z"/>
+  <path class="steel-dark ln" d="M190 70 L214 88 L208 96 Z"/>
+  <path class="stone ln" d="M90 70 V62 H176 V70 Z"/>
+  <path class="ln-thin" d="M98 62 V70 M108 62 V70 M118 62 V70 M128 62 V70 M138 62 V70 M148 62 V70 M158 62 V70 M168 62 V70"/>
+  <path class="brick ln" d="M72 82 V56 H84 V82 Z M178 80 V54 H190 V80 Z"/>
+  <!-- windows with dark shutters -->
+  <g class="steel-dark ln"><path d="M62 104 h5 v22 h-5 z M84 104 h5 v22 h-5 z M166 104 h5 v22 h-5 z M188 104 h5 v22 h-5 z M62 144 h5 v24 h-5 z M84 144 h5 v24 h-5 z M166 144 h5 v24 h-5 z M188 144 h5 v24 h-5 z"/></g>
+  <path class="window ln" d="M67 104 h17 v22 h-17 z M171 104 h17 v22 h-17 z M67 144 h17 v24 h-17 z M171 144 h17 v24 h-17 z"/>
+  <!-- the great portico -->
+  <path class="stone ln" d="M92 98 L128 70 L164 98 Z"/>
+  <path class="stone-side" d="M128 70 L164 98 L154 98 Z" opacity=".8"/>
+  <path class="window" d="M120 90 A8 6 0 0 1 136 90 Z"/>
+  <path class="stone ln" d="M92 98 H164 V106 H92 Z"/>
+  <g class="stone ln"><path d="M96 180 V106 h8 V180 Z M112 180 V106 h8 V180 Z M136 180 V106 h8 V180 Z M152 180 V106 h8 V180 Z"/></g>
+  <path class="stone-side" d="M102 106 h2 v74 h-2 z M118 106 h2 v74 h-2 z M142 106 h2 v74 h-2 z M158 106 h2 v74 h-2 z"/>
+  <path class="window ln" d="M122 180 V152 H134 V180 Z"/>
+  <path class="window" d="M123 120 h10 v16 h-10 z"/>
+  <path class="stone-side ln" d="M86 190 H170 L174 184 H82 Z"/>
+  <path class="sand ln" d="M112 190 H144 L150 214 H106 Z"/>
+</svg>

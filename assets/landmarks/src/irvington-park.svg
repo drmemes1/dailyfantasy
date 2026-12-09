@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Irvington Park: the Olmsted-designed park with its big pond in the middle, grassy terraces with stone steps, a running track and leafy trees. -->
+  <ellipse class="shadow" cx="146" cy="214" rx="106" ry="18"/>
+  <!-- upper terrace with the running track -->
+  <path class="grass-dark ln" d="M30 96 L226 96 L234 118 L22 118 Z"/>
+  <path class="sand ln" d="M80 100 H176 A10 6 0 0 1 176 114 H80 A10 6 0 0 1 80 100 Z"/>
+  <path class="grass" d="M84 104 H172 A4 3 0 0 1 172 110 H84 A4 3 0 0 1 84 104 Z"/>
+  <!-- terrace wall and steps -->
+  <path class="stone-side ln" d="M22 118 H234 V126 H22 Z"/>
+  <path class="stone ln" d="M116 118 H140 L144 132 H112 Z"/>
+  <path class="ln-thin" d="M114 123 H142 M113 128 H143"/>
+  <!-- lower lawn -->
+  <path class="grass ln" d="M22 126 H234 L248 198 H8 Z"/>
+  <path class="stone-side ln" d="M8 198 H248 V206 H8 Z"/>
+  <!-- the pond -->
+  <path class="water ln" d="M70 150 C90 138 160 136 186 146 C206 154 200 176 176 182 C150 188 100 188 76 180 C56 172 54 160 70 150 Z"/>
+  <path class="water-dark" d="M76 172 C100 184 150 184 176 176 C160 186 96 188 76 172 Z" opacity=".7"/>
+  <path class="light" d="M100 154 h22 v2 h-22 z M140 162 h18 v2 h-18 z" opacity=".7"/>
+  <!-- path around -->
+  <path class="sand ln" d="M128 132 C126 138 122 140 112 140 C80 142 50 150 48 164 C46 176 58 190 74 196 L66 198 C46 190 38 178 40 164 C42 146 76 134 110 134 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln">
+    <circle cx="32" cy="104" r="10"/><circle cx="222" cy="104" r="10"/><circle cx="26" cy="150" r="11"/><circle cx="228" cy="140" r="11"/><circle cx="214" cy="186" r="10"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="48" cy="96" r="9"/><circle cx="204" cy="96" r="9"/><circle cx="34" cy="180" r="11"/><circle cx="232" cy="168" r="10"/><circle cx="196" cy="140" r="8"/><circle cx="196" cy="192" r="8"/><circle cx="100" cy="194" r="7"/>
+  </g>
+</svg>

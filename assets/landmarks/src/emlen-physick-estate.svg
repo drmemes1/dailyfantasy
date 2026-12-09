@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Emlen Physick Estate: the big Victorian stick-style house with steep roofs, criss-cross wooden trim in its gables, a wide porch with brackets, and its famous tall chimneys that flare out at the top like upside-down cones. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- the flared chimneys (behind the roof) -->
+  <path class="brick ln" d="M84 108 V70 H94 V108 Z M168 108 V62 H178 V108 Z"/>
+  <path class="brick ln" d="M78 70 L80 56 H98 L100 70 Z M162 62 L164 48 H182 L184 62 Z"/>
+  <path class="brick-side ln" d="M78 58 H100 V52 H78 Z M162 50 H184 V44 H162 Z"/>
+  <!-- house side -->
+  <path class="gold-dark ln" d="M200 200 L216 190 V124 L200 134 Z"/>
+  <path class="roof-side ln" d="M194 136 L200 134 L216 124 L202 98 L188 108 Z"/>
+  <!-- house front -->
+  <path class="gold ln" d="M48 200 V134 H200 V200 Z"/>
+  <path class="ln-thin" d="M48 146 H200 M48 172 H200" opacity=".45"/>
+  <!-- big steep roof -->
+  <path class="roof ln" d="M40 136 L70 100 H186 L208 136 Z"/>
+  <!-- the main gable with stick-work -->
+  <path class="roof ln" d="M100 140 L136 84 L172 140 Z"/>
+  <path class="stone ln" d="M112 138 L136 100 L160 138 Z"/>
+  <path class="ln-thin" d="M136 100 V138 M124 120 L148 120 M118 130 L136 112 L154 130"/>
+  <path class="window" d="M128 140 h16 v18 h-16 z"/>
+  <path class="ln-thin" d="M136 140 v18"/>
+  <!-- small side gable -->
+  <path class="roof ln" d="M44 138 L66 108 L88 138 Z"/>
+  <path class="stone ln" d="M54 136 L66 118 L78 136 Z"/>
+  <path class="ln-thin" d="M66 118 V136 M60 128 H72"/>
+  <!-- upper windows -->
+  <g class="window"><path d="M58 146 h10 v16 h-10 z M80 146 h10 v16 h-10 z M174 146 h10 v16 h-10 z"/></g>
+  <!-- the porch -->
+  <path class="steel-side ln" d="M42 176 H206 L200 168 H48 Z"/>
+  <path class="stone-dark ln" d="M44 200 V196 H204 V200 Z"/>
+  <path class="ln-thin" d="M52 176 V196 M78 176 V196 M104 176 V196 M150 176 V196 M176 176 V196 M200 176 V196"/>
+  <path class="ln-thin" d="M52 180 L58 176 M78 180 L72 176 M78 180 L84 176 M104 180 L98 176 M150 180 L156 176 M176 180 L170 176 M176 180 L182 176 M200 180 L194 176"/>
+  <g class="window"><path d="M60 180 h12 v14 h-12 z M84 180 h12 v14 h-12 z M156 180 h12 v14 h-12 z M182 180 h12 v14 h-12 z"/></g>
+  <path class="brick-side ln" d="M118 196 V178 H138 V196 Z"/>
+  <path class="stone-dark ln" d="M112 206 H144 L140 200 H116 Z"/>
+</svg>

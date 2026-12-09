@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Heights Promenade: a long railed walkway with lamps, benches and trees on top of stacked roadway decks above the harbour, brownstone houses behind. -->
+  <ellipse class="shadow" cx="150" cy="220" rx="104" ry="16"/>
+  <!-- the harbour -->
+  <ellipse class="water ln" cx="128" cy="210" rx="124" ry="26"/>
+  <ellipse class="water-dark" cx="128" cy="218" rx="124" ry="18" opacity=".45"/>
+  <!-- brownstone houses behind -->
+  <g class="brick-side ln">
+    <path d="M14 96 L14 58 L44 58 L44 96 Z M84 96 L84 50 L116 50 L116 96 Z M156 96 L156 56 L186 56 L186 96 Z"/>
+  </g>
+  <g class="brick ln">
+    <path d="M44 96 L44 46 L84 46 L84 96 Z M116 96 L116 40 L156 40 L156 96 Z M186 96 L186 48 L226 48 L226 96 Z"/>
+  </g>
+  <g class="stone ln">
+    <path d="M42 46 H86 V41 H42 Z M114 40 H158 V35 H114 Z M184 48 H228 V43 H184 Z M12 58 H46 V54 H12 Z M82 50 H118 V46 H82 Z M154 56 H188 V52 H154 Z"/>
+  </g>
+  <g class="window">
+    <path d="M50 54 h8 v12 h-8 z M70 54 h8 v12 h-8 z M50 74 h8 v12 h-8 z M70 74 h8 v12 h-8 z"/>
+    <path d="M122 48 h8 v12 h-8 z M142 48 h8 v12 h-8 z M122 68 h8 v12 h-8 z M142 68 h8 v12 h-8 z"/>
+    <path d="M192 56 h8 v12 h-8 z M212 56 h8 v12 h-8 z M192 76 h8 v12 h-8 z M212 76 h8 v12 h-8 z"/>
+    <path d="M22 66 h6 v10 h-6 z M32 66 h6 v10 h-6 z M92 60 h6 v10 h-6 z M104 60 h6 v10 h-6 z M162 64 h6 v10 h-6 z M174 64 h6 v10 h-6 z"/>
+  </g>
+  <!-- garden trees along the back of the walk -->
+  <g class="tree-dark ln"><circle cx="30" cy="98" r="11"/><circle cx="100" cy="96" r="11"/><circle cx="170" cy="98" r="11"/><circle cx="236" cy="96" r="10"/></g>
+  <g class="tree ln"><circle cx="64" cy="100" r="12"/><circle cx="134" cy="100" r="12"/><circle cx="204" cy="100" r="12"/></g>
+  <!-- the promenade deck -->
+  <path class="stone ln" d="M6 104 H250 L250 122 H6 Z"/>
+  <path class="stone-dark" d="M6 116 H250 V122 H6 Z" opacity=".5"/>
+  <!-- benches -->
+  <g class="brick-side ln"><path d="M40 112 h22 v4 h-22 z M110 112 h22 v4 h-22 z M180 112 h22 v4 h-22 z"/></g>
+  <!-- lamp posts -->
+  <g class="steel-dark ln"><path d="M24 120 V96 h3 V120 Z M90 120 V96 h3 V120 Z M156 120 V96 h3 V120 Z M222 120 V96 h3 V120 Z"/></g>
+  <g class="light ln"><circle cx="25.5" cy="93" r="4"/><circle cx="91.5" cy="93" r="4"/><circle cx="157.5" cy="93" r="4"/><circle cx="223.5" cy="93" r="4"/></g>
+  <!-- the iron railing -->
+  <path class="ln cable" fill="none" d="M6 112 H250 M6 120 H250"/>
+  <path class="ln-thin cable" d="M14 112 V122 M34 112 V122 M54 112 V122 M74 112 V122 M104 112 V122 M124 112 V122 M144 112 V122 M174 112 V122 M194 112 V122 M214 112 V122 M240 112 V122"/>
+  <!-- the stacked decks below, stepping out over the water -->
+  <path class="stone-side ln" d="M6 122 H250 V148 H6 Z"/>
+  <path class="steel ln" d="M6 140 H250 V148 H6 Z"/>
+  <path class="stone-side ln" d="M6 148 H250 V174 H6 Z"/>
+  <path class="steel ln" d="M6 166 H250 V174 H6 Z"/>
+  <g class="stone-dark" opacity=".75">
+    <path d="M14 126 h6 v14 h-6 z M64 126 h6 v14 h-6 z M114 126 h6 v14 h-6 z M164 126 h6 v14 h-6 z M214 126 h6 v14 h-6 z"/>
+    <path d="M14 152 h6 v14 h-6 z M64 152 h6 v14 h-6 z M114 152 h6 v14 h-6 z M164 152 h6 v14 h-6 z M214 152 h6 v14 h-6 z"/>
+  </g>
+  <path class="steel-dark" d="M6 122 H250 V127 H6 Z M6 148 H250 V153 H6 Z" opacity=".8"/>
+  <path class="stone ln" d="M6 174 H250 V196 H6 Z"/>
+  <path class="stone-side" d="M6 188 H250 V196 H6 Z" opacity=".8"/>
+</svg>

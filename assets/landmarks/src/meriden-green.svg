@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Meriden Green: the open green park in the middle of the city, a brook winding through it under two small footbridges, lawns, trees and the town's buildings behind. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="106" ry="16"/>
+  <!-- city buildings behind -->
+  <path class="brick-side ln" d="M78 112 L86 107 V64 L78 69 Z"/>
+  <path class="brick ln" d="M36 112 V69 H78 V112 Z"/>
+  <path class="stone-side ln" d="M160 112 L168 107 V52 L160 57 Z"/>
+  <path class="stone ln" d="M120 112 V57 H160 V112 Z"/>
+  <path class="steel-side ln" d="M222 114 L230 109 V76 L222 81 Z"/>
+  <path class="steel ln" d="M186 114 V81 H222 V114 Z"/>
+  <g class="window">
+    <path d="M42 76 h6 v8 h-6 z M54 76 h6 v8 h-6 z M66 76 h6 v8 h-6 z M42 92 h6 v8 h-6 z M54 92 h6 v8 h-6 z M66 92 h6 v8 h-6 z"/>
+    <path d="M126 64 h6 v8 h-6 z M138 64 h6 v8 h-6 z M150 64 h6 v8 h-6 z M126 80 h6 v8 h-6 z M138 80 h6 v8 h-6 z M150 80 h6 v8 h-6 z M126 96 h6 v8 h-6 z M138 96 h6 v8 h-6 z M150 96 h6 v8 h-6 z"/>
+    <path d="M192 88 h6 v8 h-6 z M204 88 h6 v8 h-6 z M192 100 h6 v8 h-6 z M204 100 h6 v8 h-6 z"/>
+  </g>
+  <!-- the green -->
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M30 112 L226 112 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M22 146 L234 146 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- the brook -->
+  <path class="stone-side ln" d="M40 120 C90 126 140 130 150 148 C160 166 110 172 120 186 C126 194 150 198 160 200 L132 200 C112 196 96 188 98 178 C100 164 138 160 128 148 C118 136 72 132 34 128 Z"/>
+  <path class="water ln" d="M42 122 C90 128 136 132 144 148 C152 164 104 170 112 184 C118 192 136 198 146 200 L136 200 C120 196 104 190 104 180 C104 166 142 160 134 148 C126 138 80 132 38 127 Z"/>
+  <!-- two footbridges -->
+  <path class="steel ln" d="M102 146 C112 136 134 136 146 146 L146 150 C134 142 112 142 102 150 Z"/>
+  <path class="ln-thin cable" d="M104 146 V140 M114 140 V136 M124 139 V134 M134 140 V136 M144 146 V140 M104 140 C114 132 134 132 144 140"/>
+  <path class="steel ln" d="M92 180 C102 170 120 170 130 180 L130 184 C120 176 102 176 92 184 Z"/>
+  <path class="ln-thin cable" d="M94 180 V174 M104 174 V170 M114 173 V168 M124 174 V170 M128 180 V174 M94 174 C104 166 120 166 128 174"/>
+  <!-- paths -->
+  <path class="sand ln" d="M160 200 C170 180 196 170 230 164 L232 170 C200 176 178 184 170 200 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="50" cy="150" r="10"/><circle cx="208" cy="126" r="9"/><circle cx="226" cy="186" r="10"/><circle cx="30" cy="186" r="9"/></g>
+  <g class="tree ln"><circle cx="66" cy="166" r="10"/><circle cx="186" cy="140" r="10"/><circle cx="204" cy="188" r="9"/><circle cx="176" cy="122" r="8"/><circle cx="70" cy="132" r="7"/></g>
+</svg>

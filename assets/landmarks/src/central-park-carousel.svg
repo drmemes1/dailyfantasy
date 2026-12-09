@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Central Park Carousel: a big old merry-go-round with a striped round roof, golden poles and painted wooden horses, under the trees of Central Park. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <g class="tree-dark ln"><circle cx="28" cy="156" r="16"/><circle cx="228" cy="152" r="16"/></g>
+  <g class="tree ln"><circle cx="20" cy="180" r="13"/><circle cx="238" cy="178" r="13"/></g>
+  <!-- the platform -->
+  <ellipse class="stone-side ln" cx="128" cy="194" rx="92" ry="18"/>
+  <ellipse class="stone ln" cx="128" cy="188" rx="92" ry="18"/>
+  <!-- centre drum -->
+  <path class="roof ln" d="M104 186 V96 H152 V186 Z"/>
+  <path class="roof-side" d="M140 96 H152 V186 H140 Z" opacity=".8"/>
+  <path class="gold" d="M104 120 h48 v4 h-48 z M104 150 h48 v4 h-48 z"/>
+  <circle class="window" cx="128" cy="108" r="5"/>
+  <!-- golden poles -->
+  <g class="gold ln">
+    <path d="M44 184 V92 h4 V184 Z M74 194 V96 h4 V194 Z M126 200 V98 h4 V200 Z M178 194 V96 h4 V194 Z M208 184 V92 h4 V184 Z"/>
+  </g>
+  <!-- the horses -->
+  <g class="stone ln">
+    <path d="M30 150 C30 140 40 136 50 138 L58 130 C60 126 66 126 66 130 L64 140 C66 146 64 154 58 156 L58 166 H54 L52 158 L40 158 L38 168 H34 L34 156 C30 156 28 154 30 150 Z"/>
+    <path d="M60 158 C60 148 70 144 80 146 L88 138 C90 134 96 134 96 138 L94 148 C96 154 94 162 88 164 L88 174 H84 L82 166 L70 166 L68 176 H64 L64 164 C60 164 58 162 60 158 Z"/>
+    <path d="M112 166 C112 156 122 152 132 154 L140 146 C142 142 148 142 148 146 L146 156 C148 162 146 170 140 172 L140 182 H136 L134 174 L122 174 L120 184 H116 L116 172 C112 172 110 170 112 166 Z"/>
+    <path d="M196 150 C196 140 186 136 176 138 L168 130 C166 126 160 126 160 130 L162 140 C160 146 162 154 168 156 L168 166 H172 L174 158 L186 158 L188 168 H192 L192 156 C196 156 198 154 196 150 Z"/>
+    <path d="M226 142 C226 132 216 128 206 130 L198 122 C196 118 190 118 190 122 L192 132 C190 138 192 146 198 148 L198 158 H202 L204 150 L216 150 L218 160 H222 L222 148 C226 148 228 146 226 142 Z"/>
+  </g>
+  <g class="roof"><path d="M44 144 h12 v4 h-12 z M74 152 h12 v4 h-12 z M126 160 h12 v4 h-12 z M172 144 h12 v4 h-12 z M202 136 h12 v4 h-12 z"/></g>
+  <!-- the striped round roof -->
+  <path class="stone ln" d="M28 96 L128 54 L228 96 Q128 116 28 96 Z"/>
+  <path class="roof" d="M128 54 L48 100 Q66 104 84 106 Z M128 54 L112 108 Q128 109 144 108 Z M128 54 L172 106 Q190 104 208 100 Z"/>
+  <path class="ln" fill="none" d="M28 96 L128 54 L228 96 Q128 116 28 96 Z"/>
+  <path class="gold ln" d="M28 96 Q128 116 228 96 L228 104 Q128 124 28 104 Z"/>
+  <path class="gold ln" d="M122 54 L128 36 L134 54 Z"/>
+  <circle class="roof ln" cx="128" cy="34" r="4"/>
+  <g class="light"><circle cx="48" cy="104" r="2"/><circle cx="78" cy="109" r="2"/><circle cx="108" cy="112" r="2"/><circle cx="148" cy="112" r="2"/><circle cx="178" cy="109" r="2"/><circle cx="208" cy="104" r="2"/></g>
+</svg>

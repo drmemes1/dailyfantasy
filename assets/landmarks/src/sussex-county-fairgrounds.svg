@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sussex County Fairgrounds, home of the New Jersey State Fair: the big Ferris wheel, a red show barn with a white-trimmed roof, and the white fence of the horse show ring. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <!-- the Ferris wheel -->
+  <path class="steel-dark ln" d="M66 186 L86 96 L92 96 L80 186 Z M118 186 L96 96 L90 96 L104 186 Z"/>
+  <circle class="ln-thin cable" cx="90" cy="96" r="58"/>
+  <circle class="ln-thin cable" cx="90" cy="96" r="50"/>
+  <path class="ln-thin cable" d="M90 38 V154 M32 96 H148 M49 55 L131 137 M131 55 L49 137"/>
+  <circle class="steel-side ln" cx="90" cy="96" r="7"/>
+  <g class="ln">
+    <path class="roof" d="M84 34 h12 v10 h-12 z"/><path class="gold" d="M84 148 h12 v10 h-12 z"/>
+    <path class="copper" d="M26 90 h12 v10 h-12 z"/><path class="glass" d="M142 90 h12 v10 h-12 z"/>
+    <path class="gold" d="M43 49 h12 v10 h-12 z"/><path class="copper" d="M125 49 h12 v10 h-12 z"/>
+    <path class="roof" d="M43 131 h12 v10 h-12 z"/><path class="roof" d="M125 131 h12 v10 h-12 z"/>
+  </g>
+  <!-- the red show barn -->
+  <path class="brick-side ln" d="M226 186 L238 178 V138 L226 146 Z"/>
+  <path class="roof ln" d="M150 186 V146 H226 V186 Z"/>
+  <path class="steel-side ln" d="M226 148 L242 138 L226 112 L214 118 Z"/>
+  <path class="steel ln" d="M142 150 L162 118 H214 L234 150 Z"/>
+  <path class="stone ln" d="M174 186 V160 h28 V186 Z"/>
+  <path class="ln-thin" d="M174 160 L202 186 M202 160 L174 186"/>
+  <path class="stone ln" d="M180 132 h16 v10 h-16 z"/>
+  <!-- the white fence of the show ring -->
+  <path class="ln-thin cable" d="M14 200 Q128 186 244 200"/>
+  <path class="ln-thin cable" d="M14 208 Q128 194 244 208"/>
+  <g class="stone ln"><path d="M18 196 h4 v16 h-4 z M60 192 h4 v16 h-4 z M104 190 h4 v16 h-4 z M148 190 h4 v16 h-4 z M192 192 h4 v16 h-4 z M234 196 h4 v16 h-4 z"/></g>
+</svg>

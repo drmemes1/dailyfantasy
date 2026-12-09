@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Drake Hill Flower Bridge: an old iron truss bridge over the Farmington River, now a walking bridge with flower boxes and hanging baskets all along its sides. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="14"/>
+  <!-- the river -->
+  <path class="water ln" d="M10 176 C60 170 110 180 150 174 C190 168 220 176 246 172 L246 214 C200 222 150 212 110 218 C70 224 36 216 10 218 Z"/>
+  <path class="ln-thin" d="M40 198 C70 194 96 202 124 198 M150 204 C176 198 200 206 226 200"/>
+  <!-- banks with stone abutments -->
+  <path class="grass ln" d="M4 156 L44 156 L52 214 C34 220 18 218 4 214 Z"/>
+  <path class="grass ln" d="M212 156 L252 156 L252 212 C232 216 214 214 204 210 Z"/>
+  <path class="stone-side ln" d="M30 156 H48 V190 H30 Z M208 156 H226 V190 H208 Z"/>
+  <path class="stone-dark" d="M42 156 h6 v34 h-6 z M220 156 h6 v34 h-6 z" opacity=".6"/>
+  <!-- the deck -->
+  <path class="stone ln" d="M24 154 L232 154 L226 148 L30 148 Z"/>
+  <path class="steel-side ln" d="M24 154 H232 V162 H24 Z"/>
+  <!-- the iron truss -->
+  <path class="steel ln" d="M36 148 L56 96 H200 L220 148 H210 L194 104 H62 L46 148 Z"/>
+  <path class="steel-dark cable ln-thin" d="M62 104 V148 M86 104 V148 M110 104 V148 M134 104 V148 M158 104 V148 M182 104 V148 M62 104 L86 148 M86 104 L110 148 M110 104 L128 148 M146 104 L128 148 M170 104 L146 148 M194 104 L170 148"/>
+  <path class="steel-dark ln" d="M56 96 H200 V100 H56 Z"/>
+  <!-- flower boxes along the deck -->
+  <path class="brick-side ln" d="M30 140 H226 V148 H30 Z"/>
+  <g class="flame ln"><circle cx="40" cy="138" r="4"/><circle cx="72" cy="138" r="4"/><circle cx="104" cy="138" r="4"/><circle cx="136" cy="138" r="4"/><circle cx="168" cy="138" r="4"/><circle cx="200" cy="138" r="4"/></g>
+  <g class="gold ln"><circle cx="56" cy="137" r="4"/><circle cx="88" cy="137" r="4"/><circle cx="120" cy="137" r="4"/><circle cx="152" cy="137" r="4"/><circle cx="184" cy="137" r="4"/><circle cx="216" cy="137" r="4"/></g>
+  <g class="roof ln"><circle cx="48" cy="134" r="3"/><circle cx="96" cy="133" r="3"/><circle cx="144" cy="133" r="3"/><circle cx="192" cy="133" r="3"/></g>
+  <!-- hanging baskets -->
+  <path class="cable ln-thin" d="M86 100 V112 M128 100 V112 M170 100 V112"/>
+  <g class="tree ln"><circle cx="86" cy="116" r="6"/><circle cx="128" cy="116" r="6"/><circle cx="170" cy="116" r="6"/></g>
+  <g class="flame"><circle cx="84" cy="118" r="2"/><circle cx="130" cy="118" r="2"/><circle cx="168" cy="118" r="2"/></g>
+  <g class="gold"><circle cx="89" cy="114" r="1.8"/><circle cx="125" cy="114" r="1.8"/><circle cx="173" cy="114" r="1.8"/></g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Quassy Amusement Park: the lakeside park, a sandy beach on Lake Quassapaug, a water-park tower with twisting slides and a wooden roller coaster behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <path class="grass ln" d="M6 206 C6 170 30 146 64 144 H192 C226 146 250 170 250 206 Z"/>
+  <g class="tree-dark ln"><circle cx="132" cy="140" r="11"/><circle cx="150" cy="146" r="9"/><circle cx="236" cy="152" r="10"/></g>
+  <!-- the wooden coaster behind -->
+  <path class="stone ln" d="M20 150 L48 72 L76 150 Z"/>
+  <path class="stone ln" d="M76 150 L92 108 L110 150 Z"/>
+  <path class="ln-thin cable" d="M30 124 H66 M38 100 H58 M26 140 L60 96 M70 140 L36 96 M80 138 H104 M82 146 L100 118 M104 146 L86 118"/>
+  <path class="roof ln" d="M14 150 L46 66 C47 63 49 63 50 66 L78 140 C80 144 82 144 84 140 L90 108 C91 104 93 104 94 108 L114 150 L108 150 L92 114 L88 144 C86 152 76 152 72 142 L48 76 L20 150 Z"/>
+  <!-- the slide tower -->
+  <path class="steel-side ln" d="M206 150 L214 146 V60 L206 64 Z"/>
+  <path class="steel ln" d="M186 150 V64 H206 V150 Z"/>
+  <path class="ln-thin cable" d="M186 90 H206 M186 116 H206 M186 64 L206 90 M206 90 L186 116 M186 116 L206 150"/>
+  <path class="roof ln" d="M180 66 L196 48 L216 64 Z"/>
+  <!-- twisting slides -->
+  <path class="water ln" d="M186 70 C150 74 146 98 170 106 C196 114 190 136 160 140 C140 142 130 152 132 172 L142 172 C142 156 150 150 164 148 C202 142 208 108 176 98 C158 92 160 80 188 78 Z"/>
+  <path class="gold ln" d="M206 80 C236 86 240 110 222 124 C208 136 214 156 230 170 L222 176 C202 158 198 136 214 120 C228 108 226 94 206 90 Z"/>
+  <!-- the lake and beach -->
+  <path class="sand ln" d="M8 204 C20 176 80 164 128 164 C180 164 236 176 248 204 Z"/>
+  <path class="water ln" d="M24 210 C40 188 90 180 128 180 C172 180 220 188 234 210 Z"/>
+  <path class="water-dark" d="M60 210 C90 200 170 200 200 210 Z" opacity=".7"/>
+  <path class="light" d="M84 192 h24 v2 h-24 z M150 196 h18 v2 h-18 z" opacity=".7"/>
+</svg>

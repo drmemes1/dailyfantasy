@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hunterdon County Courthouse: the Greek Revival courthouse in Flemington, with tall white columns, a triangular pediment and a small cupola with a dome on top. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="22" opacity=".35"/>
+  <!-- steps -->
+  <path class="stone-side ln" d="M50 206 H206 V212 H50 Z"/>
+  <path class="stone ln" d="M56 200 H200 V206 H56 Z"/>
+  <!-- body -->
+  <path class="stone-side ln" d="M196 200 L212 190 V100 L196 110 Z"/>
+  <path class="stone-dark ln" d="M60 200 V110 H196 V200 Z"/>
+  <path class="window" d="M82 128 h12 v20 h-12 z M114 128 h12 v20 h-12 z M146 128 h12 v20 h-12 z M82 166 h12 v20 h-12 z M146 166 h12 v20 h-12 z"/>
+  <path class="steel-dark ln" d="M114 200 v-30 h28 v30 z"/>
+  <!-- columns -->
+  <path class="stone ln" d="M56 114 H200 V120 H56 Z"/>
+  <g class="stone ln">
+    <path d="M66 200 V120 h10 V200 Z M90 200 V120 h10 V200 Z M114 200 V120 h10 V200 Z M134 200 V120 h10 V200 Z M158 200 V120 h10 V200 Z M182 200 V120 h10 V200 Z"/>
+  </g>
+  <path class="stone-side" d="M73 120 h3 v80 h-3 z M97 120 h3 v80 h-3 z M121 120 h3 v80 h-3 z M141 120 h3 v80 h-3 z M165 120 h3 v80 h-3 z M189 120 h3 v80 h-3 z" opacity=".8"/>
+  <!-- pediment -->
+  <path class="stone-side ln" d="M200 114 L214 104 L192 80 L178 90 Z" opacity=".9"/>
+  <path class="stone ln" d="M52 114 L204 114 L128 76 Z"/>
+  <path class="ln-thin" d="M70 108 L186 108 L128 82 Z"/>
+  <circle class="window" cx="128" cy="98" r="5"/>
+  <!-- cupola -->
+  <path class="stone ln" d="M116 82 V60 H140 V82"/>
+  <path class="window" d="M121 76 V66 h5 v10 z M130 76 V66 h5 v10 z"/>
+  <path class="stone ln" d="M112 60 H144 V55 H112 Z"/>
+  <path class="copper ln" d="M114 55 C114 40 142 40 142 55 Z"/>
+  <path class="ln" d="M128 44 V32" fill="none"/>
+  <circle class="gold ln" cx="128" cy="31" r="2.5"/>
+</svg>

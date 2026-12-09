@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Atlantic City Aquarium: the seaside aquarium building at Gardner's Basin, with shingled walls, big glass windows, a fish on the gable and a wooden dock on the water. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="16"/>
+  <path class="water ln" d="M4 186 H252 V214 Q128 230 4 214 Z"/>
+  <path class="water-dark" d="M4 202 H252 V214 Q128 230 4 214 Z" opacity=".5"/>
+  <path class="ln-thin" d="M150 210 q8 -5 16 0 M210 200 q8 -5 16 0"/>
+  <!-- the dock -->
+  <g class="brick-side ln"><path d="M14 186 h5 v20 h-5 z M44 186 h5 v20 h-5 z M74 186 h5 v20 h-5 z M104 186 h5 v20 h-5 z"/></g>
+  <path class="sand ln" d="M8 180 H116 L120 186 H6 Z"/>
+  <!-- the building -->
+  <path class="stone-side ln" d="M214 184 L228 176 V106 L214 114 Z"/>
+  <path class="steel ln" d="M60 184 V114 H214 V184 Z"/>
+  <path class="ln-thin" d="M60 130 H214 M60 146 H214 M60 168 H214" opacity=".5"/>
+  <!-- gable roof -->
+  <path class="roof-side ln" d="M137 56 L151 48 L236 108 L222 116 Z"/>
+  <path class="roof ln" d="M52 116 L137 56 L222 116 Z"/>
+  <path class="stone ln" d="M72 114 L137 68 L202 114 Z"/>
+  <!-- the fish on the gable -->
+  <path class="copper ln" d="M114 96 C124 84 146 84 156 96 C146 108 124 108 114 96 Z"/>
+  <path class="copper ln" d="M156 96 L168 88 L166 96 L168 104 Z"/>
+  <circle class="steel-dark" cx="124" cy="94" r="2.4"/>
+  <!-- the big glass windows and door -->
+  <path class="glass ln" d="M74 170 V128 H118 V170 Z M156 170 V128 H200 V170 Z"/>
+  <path class="ln-thin" d="M96 128 V170 M178 128 V170 M74 148 H118 M156 148 H200"/>
+  <path class="glass-side ln" d="M126 184 V136 H148 V184 Z"/>
+  <path class="stone ln" d="M122 136 L137 126 L152 136 Z"/>
+  <!-- railings by the water -->
+  <path class="ln-thin cable" d="M58 184 H230 M8 172 H116 M20 172 V180 M50 172 V180 M80 172 V180 M110 172 V180"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Newark Broad Street Station: the 1903 red-brick station on a pale stone base, with tall arched windows and its slim campanile tower at the corner, capped by a little hipped roof. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="102" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="116" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="116" ry="20" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="102" ry="14" opacity=".7"/>
+  <!-- the long station building -->
+  <path class="roof-side ln" d="M20 118 L32 110 H238 L226 118 Z"/>
+  <path class="brick-side ln" d="M226 200 L238 192 V110 L226 118 Z"/>
+  <path class="brick ln" d="M20 200 V118 H226 V200 Z"/>
+  <path class="stone-dark ln" d="M18 124 V117 H228 V124 Z"/>
+  <path class="stone-side ln" d="M20 200 V178 H226 V200 Z"/>
+  <path class="ln-thin" d="M20 189 H226"/>
+  <path class="stone" d="M20 150 h206 v3 h-206 z"/>
+  <g class="window">
+    <path d="M30 146 V134 A5 5 0 0 1 40 134 V146 Z M50 146 V134 A5 5 0 0 1 60 134 V146 Z M70 146 V134 A5 5 0 0 1 80 134 V146 Z M90 146 V134 A5 5 0 0 1 100 134 V146 Z M110 146 V134 A5 5 0 0 1 120 134 V146 Z M130 146 V134 A5 5 0 0 1 140 134 V146 Z"/>
+    <path d="M28 176 V162 A7 7 0 0 1 42 162 V176 Z M50 176 V162 A7 7 0 0 1 64 162 V176 Z M72 176 V162 A7 7 0 0 1 86 162 V176 Z M94 176 V162 A7 7 0 0 1 108 162 V176 Z M116 176 V162 A7 7 0 0 1 130 162 V176 Z M138 176 V162 A7 7 0 0 1 152 162 V176 Z"/>
+    <path d="M40 200 V190 H54 V200 Z M100 200 V190 H114 V200 Z"/>
+  </g>
+  <!-- the corner campanile -->
+  <path class="brick-side ln" d="M200 200 L210 194 V52 L200 58 Z"/>
+  <path class="brick ln" d="M166 200 V58 H200 V200 Z"/>
+  <path class="stone-side ln" d="M166 200 V178 H200 V200 Z"/>
+  <path class="window" d="M176 200 V186 A7 7 0 0 1 190 186 V200 Z"/>
+  <g class="window">
+    <path d="M178 112 h10 v14 h-10 z M178 140 h10 v14 h-10 z M178 162 h10 v10 h-10 z"/>
+  </g>
+  <!-- the belfry with stone medallions and open arches -->
+  <path class="stone ln" d="M164 66 V58 H202 V66 Z"/>
+  <path class="stone ln" d="M168 92 V66 H198 V92 Z"/>
+  <circle class="stone-side ln" cx="183" cy="100" r="6"/>
+  <g class="window"><path d="M172 88 V76 A4 4 0 0 1 180 76 V88 Z M186 88 V76 A4 4 0 0 1 194 76 V88 Z"/></g>
+  <path class="stone-dark ln" d="M164 94 V90 H202 V94 Z"/>
+  <path class="roof ln" d="M162 58 L183 34 L204 58 Z"/>
+  <path class="roof-side" d="M183 34 L204 58 L192 58 Z" opacity=".8"/>
+  <path class="roof-side ln" d="M204 58 L212 52 L183 34 Z"/>
+</svg>

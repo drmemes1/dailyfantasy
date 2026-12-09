@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lake George Historical Association Museum: the old red-brick Warren County Courthouse in Lake George village, with white trim, tall arched windows, a white cupola on top and the barred jail windows down at ground level. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <!-- the cupola -->
+  <path class="stone-side ln" d="M140 74 L146 70 V48 L140 52 Z"/>
+  <path class="stone ln" d="M116 74 V52 H140 V74 Z"/>
+  <path class="window" d="M120 56 V70 h6 V58 A3 3 0 0 0 120 58 Z M130 56 V70 h6 V58 A3 3 0 0 0 130 58 Z"/>
+  <path class="steel-side ln" d="M140 52 L148 46 L136 34 L130 38 Z"/>
+  <path class="steel ln" d="M112 52 L128 34 L144 52 Z"/>
+  <path class="ln" d="M128 34 V22"/>
+  <!-- the roof -->
+  <path class="steel-side ln" d="M50 104 L64 95 L106 72 H150 L206 95 L192 104 L150 80 H106 Z"/>
+  <path class="steel ln" d="M50 104 L106 76 H150 L192 104 Z"/>
+  <!-- the brick building -->
+  <path class="brick-side ln" d="M192 198 L206 189 V95 L192 104 Z"/>
+  <path class="brick ln" d="M50 198 V104 H192 V198 Z"/>
+  <path class="stone ln" d="M46 110 V102 H196 V110 Z"/>
+  <path class="stone" d="M50 166 h142 v5 h-142 z"/>
+  <path class="ln-thin" d="M50 166 H192 M50 171 H192"/>
+  <!-- tall arched windows -->
+  <g class="stone ln"><path d="M62 160 V128 A9 9 0 0 1 80 128 V160 Z M90 160 V128 A9 9 0 0 1 108 128 V160 Z M134 160 V128 A9 9 0 0 1 152 128 V160 Z M162 160 V128 A9 9 0 0 1 180 128 V160 Z"/></g>
+  <g class="window"><path d="M65 158 V128 A6 6 0 0 1 77 128 V158 Z M93 158 V128 A6 6 0 0 1 105 128 V158 Z M137 158 V128 A6 6 0 0 1 149 128 V158 Z M165 158 V128 A6 6 0 0 1 177 128 V158 Z"/></g>
+  <!-- the front door with its white frame -->
+  <path class="stone ln" d="M112 198 V130 A9 9 0 0 1 130 130 V198 Z"/>
+  <path class="stone-dark ln" d="M115 198 V146 A6 6 0 0 1 127 146 V198 Z"/>
+  <path class="window" d="M116 132 A5 5 0 0 1 126 132 V140 H116 Z"/>
+  <!-- the barred jail windows at ground level -->
+  <g class="stone-dark ln"><path d="M64 194 V180 h16 v14 Z M92 194 V180 h16 v14 Z M136 194 V180 h16 v14 Z M164 194 V180 h16 v14 Z"/></g>
+  <path class="ln-thin cable" d="M68 180 v14 M72 180 v14 M76 180 v14 M96 180 v14 M100 180 v14 M104 180 v14 M140 180 v14 M144 180 v14 M148 180 v14 M168 180 v14 M172 180 v14 M176 180 v14"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="26" cy="172" r="15"/><circle cx="232" cy="176" r="14"/></g>
+  <g class="tree ln"><circle cx="34" cy="192" r="10"/><circle cx="224" cy="194" r="10"/></g>
+</svg>

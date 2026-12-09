@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Palace Theater: the grand 1920s theatre on East Main Street, a cream terra-cotta front with three tall arched windows, carved trim and a bright marquee over the doors. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="98" ry="16" opacity=".7"/>
+  <!-- the auditorium behind -->
+  <path class="brick-side ln" d="M200 120 L216 110 V64 L200 74 Z"/>
+  <path class="brick ln" d="M150 74 L166 64 H216 L200 74 Z"/>
+  <!-- the front -->
+  <path class="stone-side ln" d="M200 198 L214 190 V70 L200 78 Z"/>
+  <path class="stone ln" d="M48 198 V78 H200 V198 Z"/>
+  <path class="stone ln" d="M42 80 V68 H206 V80 Z"/>
+  <path class="gold ln" d="M42 80 H206 V86 H42 Z"/>
+  <path class="stone-side ln" d="M48 86 h14 v112 h-14 z M186 86 h14 v112 h-14 z"/>
+  <!-- three tall arched windows -->
+  <g class="stone-side ln"><path d="M72 150 V112 A14 14 0 0 1 100 112 V150 Z M110 150 V106 A14 14 0 0 1 138 106 V150 Z M148 150 V112 A14 14 0 0 1 176 112 V150 Z"/></g>
+  <g class="window"><path d="M76 148 V113 A10 10 0 0 1 96 113 V148 Z M114 148 V107 A10 10 0 0 1 134 107 V148 Z M152 148 V113 A10 10 0 0 1 172 113 V148 Z"/></g>
+  <path class="ln-thin cable" d="M86 104 V148 M124 98 V148 M162 104 V148 M76 128 H96 M114 124 H134 M152 128 H172"/>
+  <!-- the marquee -->
+  <path class="roof-side ln" d="M38 158 L48 152 H210 L200 158 Z"/>
+  <path class="roof ln" d="M36 158 H204 V176 H36 Z"/>
+  <path class="light" d="M42 162 h156 v10 h-156 z" opacity=".85"/>
+  <g class="flame-hot"><circle cx="40" cy="176" r="2"/><circle cx="60" cy="176" r="2"/><circle cx="80" cy="176" r="2"/><circle cx="100" cy="176" r="2"/><circle cx="120" cy="176" r="2"/><circle cx="140" cy="176" r="2"/><circle cx="160" cy="176" r="2"/><circle cx="180" cy="176" r="2"/><circle cx="200" cy="176" r="2"/></g>
+  <g class="glass ln"><path d="M72 198 V182 H96 V198 Z M112 198 V182 H136 V198 Z M152 198 V182 H176 V198 Z"/></g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Robert F. Kennedy Bridge (the Triborough): its suspension span over Hell Gate, with two tall steel towers stepped in art-deco style with arched openings, the cables swooping down to the shore. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="water" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="120" ry="24" opacity=".45"/>
+  <path class="light" d="M120 222 h28 M196 200 h20 M60 216 h18" opacity=".5"/>
+  <path class="grass ln" d="M2 186 C10 170 30 162 48 166 L54 200 C34 206 14 202 2 186 Z"/>
+  <path class="grass ln" d="M254 180 C246 166 228 160 210 164 L206 196 C226 200 244 196 254 180 Z"/>
+  <circle class="tree ln" cx="20" cy="170" r="8"/><circle class="tree-dark ln" cx="234" cy="166" r="8"/>
+  <!-- far tower -->
+  <path class="steel-side ln" d="M196 196 L202 192 V58 L196 62 Z"/>
+  <path class="steel ln" fill-rule="evenodd" d="M166 196 V70 L170 62 H192 L196 70 V196 Z M172 184 V140 A9 9 0 0 1 190 140 V184 Z M172 120 V92 A9 9 0 0 1 190 92 V120 Z"/>
+  <path class="steel-dark ln" d="M168 64 L174 50 H188 L194 64 Z"/>
+  <!-- near tower -->
+  <path class="steel-side ln" d="M92 204 L98 200 V56 L92 60 Z"/>
+  <path class="steel ln" fill-rule="evenodd" d="M62 204 V68 L66 60 H88 L92 68 V204 Z M68 192 V146 A9 9 0 0 1 86 146 V192 Z M68 124 V94 A9 9 0 0 1 86 94 V124 Z"/>
+  <path class="steel-dark ln" d="M64 62 L70 48 H84 L90 62 Z"/>
+  <!-- cables -->
+  <path class="ln cable" fill="none" stroke-width="3.2" d="M77 52 Q128 150 181 54 M77 52 Q46 100 4 136 M181 54 Q212 100 252 132"/>
+  <path class="ln-thin cable" d="M98 86 V136 M112 106 V136 M126 112 V136 M140 112 V136 M154 104 V136 M166 86 V136 M58 82 V136 M42 102 V136 M26 118 V136 M200 82 V136 M216 104 V136 M232 120 V136"/>
+  <!-- the deck -->
+  <path class="steel ln" d="M2 136 H254 V130 H2 Z"/>
+  <path class="steel-side ln" d="M2 136 H254 V146 H2 Z"/>
+</svg>

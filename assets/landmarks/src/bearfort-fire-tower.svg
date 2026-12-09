@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bearfort Fire Tower: the tall steel lookout tower with crossed braces and a zig-zag stair, its little windowed cab on top, standing on the rocky top of Bearfort Mountain above the forest. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <!-- the mountain top -->
+  <path class="grass-dark ln" d="M6 208 Q40 170 90 172 Q130 160 170 170 Q220 168 250 208 Z"/>
+  <path class="stone-side ln" d="M70 196 L86 176 L120 170 L168 176 L186 196 Z"/>
+  <path class="stone ln" d="M84 190 L94 178 L120 174 L150 178 L140 188 Z"/>
+  <!-- the tower legs and braces -->
+  <path class="steel-dark ln" d="M92 186 L118 60 h4 L100 186 Z"/>
+  <path class="steel-dark ln" d="M164 186 L138 60 h-4 L156 186 Z"/>
+  <path class="ln-thin cable" d="M97 162 L159 162 M102 138 L154 138 M107 114 L149 114 M112 90 L144 90 M97 162 L154 138 M159 162 L102 138 M102 138 L149 114 M154 138 L107 114 M107 114 L144 90 M149 114 L112 90"/>
+  <!-- the zig-zag stair -->
+  <path class="ln-thin" d="M118 186 L140 170 L118 154 L138 138 L120 122 L136 106 L122 90 L132 78" stroke-width="2.2"/>
+  <!-- the cab on top -->
+  <path class="steel-side ln" d="M150 78 L160 72 V48 L150 54 Z"/>
+  <path class="steel ln" d="M108 78 V54 H150 V78 Z"/>
+  <path class="window" d="M112 58 h10 v12 h-10 z M126 58 h10 v12 h-10 z M140 58 h8 v12 h-8 z"/>
+  <path class="roof-side ln" d="M150 56 L164 48 L144 30 L132 38 Z"/>
+  <path class="roof ln" d="M102 56 L128 32 L154 56 Z"/>
+  <path class="steel-dark ln" d="M104 80 h50 v4 h-50 z"/>
+  <!-- the forest -->
+  <g class="tree-dark ln"><circle cx="30" cy="190" r="14"/><circle cx="58" cy="178" r="12"/><circle cx="200" cy="180" r="13"/><circle cx="228" cy="192" r="12"/></g>
+  <g class="tree ln"><circle cx="44" cy="200" r="11"/><circle cx="16" cy="204" r="8"/><circle cx="212" cy="202" r="10"/><circle cx="240" cy="206" r="8"/><circle cx="184" cy="198" r="9"/></g>
+</svg>

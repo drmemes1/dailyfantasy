@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fraunces Tavern: the old red-brick Georgian inn on its corner, with a hipped roof, white dormers, tall chimneys, white-trimmed windows and a little porch. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="92" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="106" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="106" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="132" cy="206" rx="90" ry="15" opacity=".7"/>
+  <!-- side wall -->
+  <path class="brick-side ln" d="M180 200 L214 182 V92 L180 110 Z"/>
+  <g class="window"><path d="M188 124 l8 -4 v14 l-8 4 z M202 117 l7 -4 v14 l-7 4 z M188 156 l8 -4 v14 l-8 4 z M202 149 l7 -4 v14 l-7 4 z"/></g>
+  <!-- chimneys -->
+  <path class="brick ln" d="M66 78 V48 h12 v30 Z M168 78 V48 h12 v30 Z"/>
+  <path class="brick-side ln" d="M78 78 V48 l4 -2 v30 Z M180 78 V48 l4 -2 v30 Z"/>
+  <!-- hipped roof -->
+  <path class="roof-side ln" d="M180 110 L214 92 L196 70 L168 80 Z"/>
+  <path class="roof ln" d="M40 110 L66 76 H170 L180 110 Z"/>
+  <!-- dormers -->
+  <g class="stone ln"><path d="M80 104 V90 L90 82 L100 90 V104 Z M114 104 V90 L124 82 L134 90 V104 Z M148 104 V90 L158 82 L168 90 V104 Z"/></g>
+  <g class="window"><path d="M85 103 V92 h10 v11 Z M119 103 V92 h10 v11 Z M153 103 V92 h10 v11 Z"/></g>
+  <!-- the brick front -->
+  <path class="stone ln" d="M36 116 V110 H184 V116 Z"/>
+  <path class="brick ln" d="M40 200 V116 H180 V200 Z"/>
+  <g class="stone ln">
+    <path d="M52 146 V124 h18 v22 Z M82 146 V124 h18 v22 Z M120 146 V124 h18 v22 Z M150 146 V124 h18 v22 Z"/>
+    <path d="M52 180 V158 h18 v22 Z M150 180 V158 h18 v22 Z M82 180 V158 h18 v22 Z"/>
+  </g>
+  <g class="window">
+    <path d="M55 143 V127 h12 v16 Z M85 143 V127 h12 v16 Z M123 143 V127 h12 v16 Z M153 143 V127 h12 v16 Z"/>
+    <path d="M55 177 V161 h12 v16 Z M153 177 V161 h12 v16 Z M85 177 V161 h12 v16 Z"/>
+  </g>
+  <path class="ln-thin" d="M61 127 V143 M55 135 H67 M91 127 V143 M85 135 H97 M129 127 V143 M123 135 H135 M159 127 V143 M153 135 H165 M61 161 V177 M55 169 H67 M159 161 V177 M153 169 H165 M91 161 V177 M85 169 H97"/>
+  <!-- porch and door -->
+  <path class="stone ln" d="M112 200 V170 h4 v30 Z M138 200 V170 h4 v30 Z"/>
+  <path class="stone ln" d="M108 170 L127 158 L146 170 Z"/>
+  <path class="steel-dark ln" d="M120 200 V176 h14 v24 Z"/>
+  <path class="stone-side ln" d="M104 206 V200 h46 v6 Z"/>
+</svg>

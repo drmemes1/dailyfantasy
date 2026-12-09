@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Stratton Brook State Park: a swimming pond with a sandy beach under tall pine woods, the brook running in over a little wooden footbridge. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="196" rx="120" ry="40"/>
+  <ellipse class="grass-dark" cx="128" cy="206" rx="120" ry="30" opacity=".35"/>
+  <!-- tall pines behind -->
+  <g class="tree-dark ln">
+    <path d="M20 168 L34 112 L48 168 Z"/><path d="M48 162 L64 96 L80 162 Z"/><path d="M176 160 L192 94 L208 160 Z"/><path d="M206 168 L222 112 L238 168 Z"/>
+  </g>
+  <g class="tree ln">
+    <path d="M36 170 L48 124 L60 170 Z"/><path d="M196 170 L210 120 L224 170 Z"/><path d="M160 166 L172 124 L184 166 Z"/>
+  </g>
+  <path class="roof-side" d="M33 168 h3 v6 h-3 z M63 162 h3 v6 h-3 z M191 160 h3 v6 h-3 z M221 168 h3 v6 h-3 z"/>
+  <!-- the pond -->
+  <path class="water ln" d="M58 170 C70 150 110 142 150 146 C186 150 206 166 196 184 C186 200 140 206 104 202 C70 198 48 188 58 170 Z"/>
+  <path class="water-dark" d="M70 188 C96 198 150 200 186 188 C170 202 110 206 70 188 Z" opacity=".7"/>
+  <path class="light" d="M96 160 h22 v2 h-22 z M140 172 h24 v2 h-24 z" opacity=".7"/>
+  <!-- the sandy beach -->
+  <path class="sand ln" d="M58 170 C48 188 70 198 104 202 C140 206 150 204 160 202 C140 214 80 216 50 204 C34 196 40 178 58 170 Z"/>
+  <!-- the brook and its footbridge -->
+  <path class="water ln" d="M150 146 C160 130 176 122 196 118 L204 124 C186 128 170 136 164 148 Z"/>
+  <path class="brick-side ln" d="M150 130 Q168 120 186 134 L186 140 Q168 126 150 136 Z"/>
+  <path class="cable ln-thin" d="M150 124 Q168 114 186 128 M154 122 V133 M168 117 V126 M182 124 V136"/>
+  <!-- a swim float -->
+  <path class="stone ln" d="M118 176 h18 v6 h-18 z"/>
+</svg>

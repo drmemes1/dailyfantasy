@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Tilden: the old concrete gun battery half buried in grassy sand dunes, with its dark doorways and a lookout on top, by a wild quiet beach and the ocean. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the ocean behind -->
+  <path class="water ln" d="M24 92 C80 84 180 84 232 92 Q252 112 246 140 H10 Q4 112 24 92 Z"/>
+  <path class="water-dark" d="M24 92 C80 84 180 84 232 92 Q238 98 240 104 C180 98 80 98 14 104 Q18 98 24 92 Z" opacity=".6"/>
+  <path class="light ln" d="M20 120 C32 112 44 114 52 120 M180 116 C192 108 204 110 212 116"/>
+  <!-- the dunes -->
+  <path class="sand ln" d="M4 136 C30 116 60 112 90 126 C120 108 170 104 200 120 C220 112 240 114 252 122 V212 C180 222 70 222 4 212 Z"/>
+  <path class="stone-side" d="M4 196 C70 186 180 186 252 196 V212 C180 222 70 222 4 212 Z" opacity=".5"/>
+  <!-- the battery: a long concrete casemate with grass on its roof -->
+  <path class="stone-side ln" d="M204 190 L216 182 V142 L204 150 Z"/>
+  <path class="stone-dark ln" d="M48 190 V150 H204 V190 Z"/>
+  <path class="stone ln" d="M44 150 L58 140 H216 L204 150 Z"/>
+  <path class="grass ln" d="M50 146 C80 128 140 124 200 140 L196 146 Z"/>
+  <!-- the big dark openings -->
+  <g class="steel-dark ln"><path d="M66 190 V166 A14 14 0 0 1 94 166 V190 Z M112 190 V166 A14 14 0 0 1 140 166 V190 Z M158 190 V166 A14 14 0 0 1 186 166 V190 Z"/></g>
+  <path class="ln-thin" d="M48 160 H204" opacity=".5"/>
+  <!-- the lookout on top -->
+  <path class="stone-side ln" d="M150 130 L158 126 V100 L150 104 Z"/>
+  <path class="stone ln" d="M118 130 V104 H150 V130 Z"/>
+  <path class="stone ln" d="M114 104 H154 L160 100 H120 Z"/>
+  <path class="window" d="M124 112 h20 v6 h-20 z"/>
+  <!-- beach grass tufts -->
+  <path class="grass-dark ln" d="M16 196 l4 -14 l2 14 l4 -12 l2 12 Z M222 200 l4 -14 l2 14 l4 -12 l2 12 Z M30 140 l4 -12 l2 12 l4 -10 l2 10 Z M226 136 l4 -12 l2 12 l4 -10 l2 10 Z"/>
+  <path class="grass" d="M8 206 C40 198 90 200 110 206 C80 214 30 214 8 206 Z" opacity=".8"/>
+</svg>

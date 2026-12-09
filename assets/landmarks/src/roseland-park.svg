@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Roseland Park: green lawns rolling down to the wide blue lake, an open picnic pavilion with a red roof, big shade trees and a little wooden dock on the water. -->
+  <ellipse class="shadow" cx="148" cy="218" rx="106" ry="16"/>
+  <!-- the far shore -->
+  <path class="tree-dark ln" d="M6 92 C40 76 80 84 110 80 C150 74 200 70 250 84 L250 100 H6 Z"/>
+  <g class="tree ln"><circle cx="40" cy="84" r="10"/><circle cx="140" cy="76" r="10"/><circle cx="214" cy="76" r="9"/></g>
+  <!-- the lake -->
+  <path class="water ln" d="M4 100 H252 L248 148 C190 160 60 160 8 146 Z"/>
+  <path class="water-dark" d="M10 136 C70 150 190 150 246 138 L248 148 C190 160 60 160 8 146 Z" opacity=".7"/>
+  <path class="light" d="M40 112 h30 v2 h-30 z M150 108 h40 v2 h-40 z M90 126 h26 v2 h-26 z M196 124 h22 v2 h-22 z" opacity=".7"/>
+  <!-- the little dock -->
+  <path class="stone-side ln" d="M180 162 L196 132 H208 L196 162 Z"/>
+  <path class="stone-dark ln" d="M196 132 h12 v4 h-12 z"/>
+  <path class="ln-thin" d="M186 152 H200 M192 142 H204"/>
+  <!-- the lawn -->
+  <path class="grass ln" d="M4 150 C60 162 190 162 252 150 L252 210 C180 224 76 224 4 210 Z"/>
+  <path class="grass-dark" d="M4 186 C76 198 180 198 252 186 L252 210 C180 224 76 224 4 210 Z" opacity=".35"/>
+  <!-- the picnic pavilion -->
+  <path class="stone-side ln" d="M52 196 h96 v8 h-96 z"/>
+  <path class="stone-dark ln" d="M60 196 V166 h5 V196 Z M96 196 V166 h5 V196 Z M132 196 V166 h5 V196 Z"/>
+  <path class="steel-dark" d="M74 186 h22 v3 h-22 z M106 186 h22 v3 h-22 z" opacity=".8"/>
+  <path class="roof ln" d="M48 168 L74 140 H150 L156 168 Z"/>
+  <path class="roof-side ln" d="M150 140 L170 160 L156 168 Z"/>
+  <path class="ln-thin" d="M60 156 H152 M68 148 H150"/>
+  <!-- big shade trees -->
+  <path class="stone-dark ln" d="M20 200 V164 h6 V200 Z M206 202 V160 h6 V202 Z"/>
+  <g class="tree-dark ln"><circle cx="24" cy="148" r="20"/><circle cx="210" cy="146" r="22"/></g>
+  <g class="tree ln"><circle cx="34" cy="138" r="14"/><circle cx="222" cy="136" r="15"/><circle cx="184" cy="190" r="8"/></g>
+</svg>

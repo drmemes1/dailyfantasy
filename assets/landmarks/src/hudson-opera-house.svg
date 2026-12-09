@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hudson Opera House (Hudson Hall): the 1850s Italianate hall on Warren Street, a tall two-storey front with round-arched windows, a stone cornice and a small belfry on top. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="98" ry="18" opacity=".7"/>
+  <!-- the belfry -->
+  <path class="stone-side ln" d="M144 62 L152 57 V34 L144 39 Z"/>
+  <path class="stone ln" d="M112 62 V39 H144 V62 Z"/>
+  <path class="window" d="M118 58 V46 A4 4 0 0 1 126 46 V58 Z M130 58 V46 A4 4 0 0 1 138 46 V58 Z"/>
+  <path class="copper ln" d="M108 40 L128 22 L148 40 Z"/>
+  <path class="copper-dark" d="M128 22 L148 40 L138 40 Z" opacity=".8"/>
+  <!-- the hall -->
+  <path class="stone-side ln" d="M196 198 L212 188 V64 L196 74 Z"/>
+  <path class="stone ln" d="M60 198 V74 H196 V198 Z"/>
+  <path class="stone-side ln" d="M54 80 V68 H202 V80 Z"/>
+  <path class="stone-dark" d="M60 82 h136 v3 h-136 z M60 136 h136 v4 h-136 z" opacity=".6"/>
+  <path class="ln-thin" d="M60 136 H196 M60 140 H196"/>
+  <!-- the pediment -->
+  <path class="stone ln" d="M86 68 L128 50 L170 68 Z"/>
+  <circle class="window" cx="128" cy="61" r="4"/>
+  <!-- upper arched windows -->
+  <g class="stone-side ln"><path d="M70 130 V102 A9 9 0 0 1 88 102 V130 Z M98 130 V102 A9 9 0 0 1 116 102 V130 Z M140 130 V102 A9 9 0 0 1 158 102 V130 Z M168 130 V102 A9 9 0 0 1 186 102 V130 Z"/></g>
+  <g class="window"><path d="M73 128 V102 A6 6 0 0 1 85 102 V128 Z M101 128 V102 A6 6 0 0 1 113 102 V128 Z M143 128 V102 A6 6 0 0 1 155 102 V128 Z M171 128 V102 A6 6 0 0 1 183 102 V128 Z"/></g>
+  <path class="stone-side ln" d="M122 130 V94 H134 V130 Z"/>
+  <!-- ground floor -->
+  <g class="stone-side ln"><path d="M70 186 V160 A9 9 0 0 1 88 160 V186 Z M168 186 V160 A9 9 0 0 1 186 160 V186 Z"/></g>
+  <g class="window"><path d="M73 184 V160 A6 6 0 0 1 85 160 V184 Z M171 184 V160 A6 6 0 0 1 183 160 V184 Z"/></g>
+  <path class="stone-side ln" d="M102 198 V160 A26 18 0 0 1 154 160 V198 Z"/>
+  <path class="steel-dark" d="M108 198 V162 A20 13 0 0 1 148 162 V198 Z"/>
+  <path class="ln-thin" d="M128 152 V198"/>
+  <path class="ln-thin" d="M98 196 H158" opacity=".5"/>
+  <g class="tree ln"><circle cx="30" cy="186" r="12"/><circle cx="228" cy="196" r="10"/></g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Steel Pier: the amusement pier out over the ocean, with its giant Ferris wheel and little gondolas, and the ride buildings along the deck. -->
+  <ellipse class="shadow" cx="150" cy="220" rx="104" ry="14"/>
+  <path class="water ln" d="M4 176 H252 V212 Q128 228 4 212 Z"/>
+  <path class="water-dark" d="M4 198 H252 V212 Q128 228 4 212 Z" opacity=".5"/>
+  <path class="ln-thin" d="M20 190 q8 -5 16 0 M196 194 q8 -5 16 0 M104 206 q8 -5 16 0"/>
+  <!-- pier legs -->
+  <g class="stone-side ln"><path d="M18 166 h6 v40 h-6 z M54 166 h6 v40 h-6 z M90 166 h6 v40 h-6 z M126 166 h6 v40 h-6 z M162 166 h6 v40 h-6 z M198 166 h6 v40 h-6 z M234 166 h6 v40 h-6 z"/></g>
+  <!-- deck -->
+  <path class="stone-side ln" d="M8 160 H248 V168 H8 Z"/>
+  <path class="sand ln" d="M14 152 H242 L248 160 H8 Z"/>
+  <!-- the Ferris wheel -->
+  <path class="steel-side ln" d="M120 152 L136 88 L152 152 H146 L136 104 L126 152 Z"/>
+  <circle class="ln cable" cx="136" cy="88" r="58" fill="none"/>
+  <circle class="ln-thin cable" cx="136" cy="88" r="50" fill="none"/>
+  <path class="ln-thin cable" d="M136 30 V146 M78 88 H194 M95 47 L177 129 M177 47 L95 129 M114 34 L158 142 M158 34 L114 142 M82 66 L190 110 M190 66 L82 110"/>
+  <circle class="steel-dark ln" cx="136" cy="88" r="7"/>
+  <g class="ln">
+    <rect class="roof" x="130" y="24" width="12" height="11" rx="3"/>
+    <rect class="gold" x="171" y="40" width="12" height="11" rx="3"/>
+    <rect class="glass" x="188" y="82" width="12" height="11" rx="3"/>
+    <rect class="roof" x="171" y="124" width="12" height="11" rx="3"/>
+    <rect class="gold" x="89" y="40" width="12" height="11" rx="3"/>
+    <rect class="glass" x="72" y="82" width="12" height="11" rx="3"/>
+    <rect class="roof" x="89" y="124" width="12" height="11" rx="3"/>
+    <rect class="glass" x="150" y="28" width="12" height="11" rx="3"/>
+    <rect class="glass" x="110" y="28" width="12" height="11" rx="3"/>
+    <rect class="gold" x="184" y="104" width="12" height="11" rx="3"/>
+    <rect class="gold" x="76" y="104" width="12" height="11" rx="3"/>
+    <rect class="roof" x="184" y="60" width="12" height="11" rx="3"/>
+    <rect class="roof" x="76" y="60" width="12" height="11" rx="3"/>
+  </g>
+  <!-- ride buildings along the deck -->
+  <path class="stone-side ln" d="M60 152 L66 148 V124 L60 128 Z"/>
+  <path class="stone ln" d="M20 152 V128 H60 V152 Z"/>
+  <path class="roof ln" d="M16 128 L26 116 H62 L66 124 L60 128 Z"/>
+  <path class="window" d="M26 134 h10 v10 h-10 z M44 134 h10 v10 h-10 z"/>
+  <path class="stone-side ln" d="M236 152 L242 148 V128 L236 132 Z"/>
+  <path class="stone ln" d="M200 152 V132 H236 V152 Z"/>
+  <path class="copper ln" d="M196 132 L218 116 L240 128 L236 132 Z"/>
+  <path class="window" d="M206 138 h10 v8 h-10 z M222 138 h8 v8 h-8 z"/>
+</svg>

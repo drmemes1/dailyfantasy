@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cape May Lighthouse: the tall tapering cream-yellow brick tower with its bright red lantern top and black gallery, the little keeper's house at its foot, in the dunes by the sea. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="90" ry="18"/>
+  <path class="water ln" d="M6 206 C40 196 90 214 128 208 C170 202 210 216 250 206 L250 226 C210 234 160 222 120 228 C80 234 40 224 6 228 Z"/>
+  <path class="sand ln" d="M26 208 C60 186 196 186 230 208 C196 222 60 222 26 208 Z"/>
+  <path class="grass ln" d="M40 204 C60 192 96 190 106 198 C90 208 58 210 40 204 Z M160 198 C176 190 206 192 218 204 C200 210 172 208 160 198 Z"/>
+  <!-- keeper's house -->
+  <path class="stone-side ln" d="M86 202 L92 198 V180 L86 184 Z"/>
+  <path class="stone ln" d="M56 202 V184 H86 V202 Z"/>
+  <path class="roof ln" d="M52 186 L70 170 L90 184 L86 186 Z"/>
+  <path class="window" d="M62 190 h6 v8 h-6 z M74 190 h6 v8 h-6 z"/>
+  <!-- the tower -->
+  <path class="gold-dark ln" d="M144 202 L156 198 L144 56 L137 58 Z"/>
+  <path class="gold ln" d="M108 202 L144 202 L137 58 L117 58 Z" opacity=".55"/>
+  <path class="stone ln" d="M108 202 L144 202 L137 58 L117 58 Z" opacity=".55"/>
+  <path class="ln-thin" d="M126 58 V202"/>
+  <path class="window" d="M123 78 h6 v9 h-6 z M122 112 h6 v9 h-6 z M121 148 h6 v9 h-6 z M120 180 h6 v9 h-6 z"/>
+  <path class="stone-dark ln" d="M104 202 L148 202 L148 194 L104 194 Z"/>
+  <!-- gallery, red lantern, cap -->
+  <path class="steel-dark ln" d="M108 58 L146 58 L150 53 L112 53 Z"/>
+  <path class="cable ln-thin" d="M110 53 V46 H148 V53 M118 46 V53 M128 46 V53 M138 46 V53"/>
+  <path class="roof ln" d="M115 46 V28 H139 V46 Z"/>
+  <path class="window" d="M118 44 V31 H136 V44 Z"/>
+  <path class="ln-thin" d="M127 31 V44"/>
+  <path class="roof ln" d="M110 28 L144 28 L127 12 Z"/>
+  <circle class="steel-dark ln" cx="127" cy="10" r="3"/>
+</svg>

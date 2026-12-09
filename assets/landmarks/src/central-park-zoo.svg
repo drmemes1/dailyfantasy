@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Central Park Zoo: the brick gateway arch with the musical animal clock and its bell on top, and the round sea lion pool in front, with a sea lion on its rock. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <!-- the clock gateway -->
+  <path class="brick-side ln" d="M188 160 L198 154 V70 L188 76 Z"/>
+  <path class="brick ln" fill-rule="evenodd" d="M68 160 V76 H188 V160 Z M100 160 V118 A28 28 0 0 1 156 118 V160 Z"/>
+  <path class="stone ln" d="M64 82 V74 H192 V82 Z"/>
+  <path class="stone-side ln" d="M192 74 L200 68 H74 L64 74 Z"/>
+  <path class="stone" d="M68 132 h32 v4 h-32 z M156 132 h32 v4 h-32 z"/>
+  <path class="ln-thin" d="M100 118 A28 28 0 0 1 156 118"/>
+  <!-- the clock and bell on top -->
+  <path class="brick-side ln" d="M150 74 L158 69 V36 L150 41 Z"/>
+  <path class="brick ln" d="M106 74 V41 H150 V74 Z"/>
+  <path class="stone ln" d="M102 42 L116 26 H146 L154 42 Z"/>
+  <path class="gold ln" d="M122 26 Q128 12 134 26 Z"/>
+  <circle class="light ln" cx="128" cy="58" r="11"/>
+  <path class="ln-thin" d="M128 58 V50 M128 58 L134 61"/>
+  <!-- bronze animals around the clock -->
+  <g class="gold-dark ln">
+    <path d="M84 74 C82 62 90 56 96 62 C100 58 104 62 102 68 L100 74 Z"/>
+    <path d="M160 74 C160 64 166 58 172 62 C176 56 182 60 180 66 L178 74 Z"/>
+  </g>
+  <!-- the sea lion pool -->
+  <ellipse class="stone-side ln" cx="122" cy="192" rx="74" ry="20"/>
+  <ellipse class="water ln" cx="122" cy="188" rx="66" ry="15"/>
+  <path class="water-dark" d="M66 192 C90 202 154 202 180 192 C160 200 84 200 66 192 Z" opacity=".7"/>
+  <path class="stone-dark ln" d="M102 192 C104 178 116 172 130 174 C140 176 144 186 142 192 Z"/>
+  <!-- the sea lion, head up, balancing on its rock -->
+  <path class="steel-dark ln" d="M98 190 C100 178 112 172 124 168 C126 160 124 150 128 144 C132 138 142 138 146 142 L154 144 C156 146 154 150 150 150 L144 150 C142 158 140 166 140 174 C140 182 136 188 132 190 Z"/>
+  <path class="steel-side" d="M106 184 C112 178 120 176 128 176 C126 182 120 186 112 188 Z" opacity=".8"/>
+  <path class="steel-dark ln" d="M124 180 C120 186 114 192 108 194 L120 194 C126 190 130 186 130 182 Z"/>
+  <circle class="light" cx="136" cy="145" r="1.6"/>
+  <!-- penguins on the rocks -->
+  <path class="steel-dark ln" d="M162 186 C158 174 160 162 166 158 C172 162 174 174 170 186 Z M176 188 C172 176 174 166 180 162 C186 166 188 176 184 188 Z"/>
+  <path class="light" d="M163 184 C161 176 162 168 166 164 C168 170 168 178 167 184 Z M177 186 C175 178 176 172 180 168 C182 174 182 180 181 186 Z"/>
+  <path class="gold" d="M168 160 L172 162 L168 163 Z M182 164 L186 166 L182 167 Z"/>
+  <circle class="light" cx="160" cy="184" r="2"/><circle class="light" cx="84" cy="190" r="1.6"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="150" r="14"/><circle cx="220" cy="148" r="13"/></g>
+  <g class="tree ln"><circle cx="28" cy="170" r="13"/><circle cx="232" cy="168" r="12"/><circle cx="54" cy="168" r="10"/></g>
+</svg>

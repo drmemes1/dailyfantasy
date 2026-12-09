@@ -749,6 +749,1376 @@
         "Groton"
       ],
       "done": "2026-12-09"
+    },
+    {
+      "id": "lower-manhattan",
+      "name": "Lower Manhattan",
+      "lat": 40.7075,
+      "lon": -74.0071,
+      "radiusKm": 3.5,
+      "minLinks": 1,
+      "n": 16,
+      "towns": [
+        "Manhattan"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "midtown-chelsea",
+      "name": "Chelsea and the West Side, Manhattan",
+      "lat": 40.748,
+      "lon": -74.003,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 14,
+      "towns": [
+        "Manhattan"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "central-park-ues-uws",
+      "name": "Central Park and the Upper East and West Sides",
+      "lat": 40.7812,
+      "lon": -73.9665,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 16,
+      "towns": [
+        "Manhattan"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "upper-manhattan",
+      "name": "Harlem and Upper Manhattan",
+      "lat": 40.825,
+      "lon": -73.945,
+      "radiusKm": 4.5,
+      "minLinks": 1,
+      "n": 12,
+      "towns": [
+        "Manhattan"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "long-island-city-astoria",
+      "name": "Long Island City and Astoria, Queens",
+      "lat": 40.754,
+      "lon": -73.933,
+      "radiusKm": 3.5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Queens"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "wayne-nj",
+      "name": "Wayne, Paramus and Ridgewood, New Jersey",
+      "lat": 40.96,
+      "lon": -74.12,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Wayne",
+        "Paramus",
+        "Ridgewood",
+        "Totowa"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "somerville-nj",
+      "name": "Somerville and Bridgewater, New Jersey",
+      "lat": 40.574,
+      "lon": -74.61,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Somerville",
+        "Bridgewater Township",
+        "Raritan"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "edison-nj",
+      "name": "Edison, Woodbridge and Perth Amboy, New Jersey",
+      "lat": 40.525,
+      "lon": -74.32,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Edison",
+        "Woodbridge Township",
+        "Perth Amboy",
+        "Metuchen"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "freehold-nj",
+      "name": "Freehold and Holmdel, New Jersey",
+      "lat": 40.29,
+      "lon": -74.25,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Freehold",
+        "Freehold Township",
+        "Holmdel Township",
+        "Manalapan Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "toms-river-nj",
+      "name": "Toms River and Island Beach, New Jersey",
+      "lat": 39.954,
+      "lon": -74.13,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Toms River",
+        "Berkeley Township",
+        "Island Heights"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "peekskill-ny",
+      "name": "Peekskill and Croton, New York",
+      "lat": 41.235,
+      "lon": -73.9,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Peekskill",
+        "Croton-on-Hudson",
+        "Cortlandt",
+        "Ossining"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "danbury-ct",
+      "name": "Danbury and Ridgefield, Connecticut",
+      "lat": 41.35,
+      "lon": -73.47,
+      "radiusKm": 11,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Danbury",
+        "Ridgefield",
+        "Bethel"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "smithtown-ny",
+      "name": "Smithtown and Stony Brook to Islip, New York",
+      "lat": 40.8,
+      "lon": -73.16,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Smithtown",
+        "Islip",
+        "Brookhaven"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "riverhead-ny",
+      "name": "Riverhead and the North Fork, New York",
+      "lat": 40.95,
+      "lon": -72.6,
+      "radiusKm": 16,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Riverhead",
+        "Southold"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "hamptons-ny",
+      "name": "The Hamptons and Montauk, New York",
+      "lat": 40.95,
+      "lon": -72.2,
+      "radiusKm": 25,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Southampton",
+        "East Hampton",
+        "Montauk"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "newburgh-ny",
+      "name": "Newburgh, Cornwall and Storm King, New York",
+      "lat": 41.45,
+      "lon": -74.05,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Newburgh",
+        "Cornwall",
+        "New Windsor",
+        "Woodbury"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "montauk-ny",
+      "name": "Montauk, New York",
+      "lat": 41.04,
+      "lon": -71.93,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Montauk",
+        "East Hampton"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "long-beach-island-nj",
+      "name": "Long Beach Island and Barnegat, New Jersey",
+      "lat": 39.69,
+      "lon": -74.16,
+      "radiusKm": 14,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Long Beach Township",
+        "Barnegat Light",
+        "Ship Bottom",
+        "Beach Haven",
+        "Stafford Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "flemington-nj",
+      "name": "Flemington and Clinton, New Jersey",
+      "lat": 40.56,
+      "lon": -74.87,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Flemington",
+        "Raritan Township",
+        "Clinton",
+        "Readington Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "lambertville-nj",
+      "name": "Lambertville and the Delaware River, New Jersey",
+      "lat": 40.365,
+      "lon": -74.945,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Lambertville",
+        "Stockton",
+        "Hopewell Township",
+        "West Amwell Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "parsippany-nj",
+      "name": "Parsippany, Dover and Lake Hopatcong, New Jersey",
+      "lat": 40.89,
+      "lon": -74.53,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Parsippany-Troy Hills",
+        "Dover",
+        "Rockaway Township",
+        "Hopatcong",
+        "Roxbury Township",
+        "Denville"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "sparta-nj",
+      "name": "Sparta, Newton and the Kittatinny ridge, New Jersey",
+      "lat": 41.05,
+      "lon": -74.7,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Sparta",
+        "Newton",
+        "Vernon Township",
+        "Hamburg",
+        "Andover"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "ringwood-nj",
+      "name": "Ringwood and West Milford, New Jersey",
+      "lat": 41.1,
+      "lon": -74.32,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Ringwood",
+        "West Milford",
+        "Wanaque"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "katonah-ny",
+      "name": "Katonah, Bedford and North Salem, New York",
+      "lat": 41.26,
+      "lon": -73.68,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Bedford",
+        "Katonah",
+        "North Salem",
+        "Lewisboro",
+        "Mount Kisco"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "hartford-ct",
+      "name": "Hartford, Connecticut",
+      "lat": 41.764,
+      "lon": -72.685,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Hartford",
+        "West Hartford",
+        "East Hartford",
+        "Wethersfield"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "essex-ct",
+      "name": "Essex, Old Saybrook and the Connecticut River",
+      "lat": 41.32,
+      "lon": -72.38,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Essex",
+        "Old Saybrook",
+        "Old Lyme",
+        "East Haddam",
+        "Deep River",
+        "Chester"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "new-london-ct",
+      "name": "New London and Waterford, Connecticut",
+      "lat": 41.355,
+      "lon": -72.1,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "New London",
+        "Waterford",
+        "Groton"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "kingston-ny",
+      "name": "Kingston and Saugerties, New York",
+      "lat": 41.98,
+      "lon": -74.0,
+      "radiusKm": 14,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Kingston",
+        "Saugerties",
+        "Ulster",
+        "Rhinebeck"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "new-paltz-ny",
+      "name": "New Paltz and the Shawangunks, New York",
+      "lat": 41.747,
+      "lon": -74.087,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "New Paltz",
+        "Gardiner",
+        "Rosendale",
+        "Highland"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "goshen-ny",
+      "name": "Goshen, Warwick and Middletown, New York",
+      "lat": 41.4,
+      "lon": -74.32,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Goshen",
+        "Warwick",
+        "Middletown",
+        "Chester",
+        "Monroe"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "rockaways-ny",
+      "name": "The Rockaways and Jamaica Bay, Queens",
+      "lat": 40.585,
+      "lon": -73.82,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Queens"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "camden-nj",
+      "name": "Camden and Cherry Hill, New Jersey",
+      "lat": 39.93,
+      "lon": -75.07,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Camden",
+        "Cherry Hill",
+        "Haddonfield",
+        "Collingswood"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "atlantic-city-nj",
+      "name": "Atlantic City and Margate, New Jersey",
+      "lat": 39.36,
+      "lon": -74.46,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Atlantic City",
+        "Margate City",
+        "Ventnor City",
+        "Galloway Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "ocean-city-nj",
+      "name": "Ocean City and Somers Point, New Jersey",
+      "lat": 39.27,
+      "lon": -74.6,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Ocean City",
+        "Somers Point",
+        "Upper Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "wildwood-nj",
+      "name": "The Wildwoods, New Jersey",
+      "lat": 38.99,
+      "lon": -74.82,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Wildwood",
+        "North Wildwood",
+        "Wildwood Crest",
+        "Middle Township"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "cape-may-nj",
+      "name": "Cape May, New Jersey",
+      "lat": 38.935,
+      "lon": -74.91,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Cape May",
+        "Lower Township",
+        "Cape May Point"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "new-britain-ct",
+      "name": "New Britain, Bristol and Farmington, Connecticut",
+      "lat": 41.67,
+      "lon": -72.84,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "New Britain",
+        "Bristol",
+        "Farmington",
+        "Plainville"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "litchfield-ct",
+      "name": "Litchfield Hills, Connecticut",
+      "lat": 41.747,
+      "lon": -73.189,
+      "radiusKm": 16,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Litchfield",
+        "Washington",
+        "Kent",
+        "Goshen"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "waterbury-ct",
+      "name": "Waterbury and the Naugatuck Valley, Connecticut",
+      "lat": 41.558,
+      "lon": -73.051,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Waterbury",
+        "Naugatuck",
+        "Middlebury"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "catskills-ny",
+      "name": "Woodstock, Phoenicia and Hunter, New York",
+      "lat": 42.1,
+      "lon": -74.2,
+      "radiusKm": 20,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Woodstock",
+        "Shandaken",
+        "Hunter",
+        "Catskill"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "hudson-ny",
+      "name": "Hudson, Catskill and Olana, New York",
+      "lat": 42.24,
+      "lon": -73.85,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Hudson",
+        "Catskill",
+        "Greenport",
+        "Germantown"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "millbrook-ny",
+      "name": "Millbrook and Dutchess County, New York",
+      "lat": 41.785,
+      "lon": -73.694,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Millbrook",
+        "Washington",
+        "Pleasant Valley",
+        "Amenia"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "delaware-water-gap-nj",
+      "name": "Delaware Water Gap and Blairstown, New Jersey",
+      "lat": 40.96,
+      "lon": -75.08,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Blairstown",
+        "Columbia",
+        "Hope",
+        "Walpack"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "hackettstown-nj",
+      "name": "Hackettstown and Chester, New Jersey",
+      "lat": 40.853,
+      "lon": -74.829,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Hackettstown",
+        "Chester",
+        "Long Valley",
+        "Washington"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "burlington-nj",
+      "name": "Burlington, Mount Holly and Bordentown, New Jersey",
+      "lat": 40.03,
+      "lon": -74.8,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Burlington",
+        "Mount Holly",
+        "Bordentown",
+        "Medford"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "millville-nj",
+      "name": "Millville, Bridgeton and Vineland, New Jersey",
+      "lat": 39.43,
+      "lon": -75.04,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Millville",
+        "Bridgeton",
+        "Vineland"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "batsto-nj",
+      "name": "Hammonton and Batsto, New Jersey",
+      "lat": 39.64,
+      "lon": -74.72,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Hammonton",
+        "Batsto",
+        "Egg Harbor City",
+        "Smithville"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "fire-island-ny",
+      "name": "Bay Shore, Sayville and Fire Island, New York",
+      "lat": 40.68,
+      "lon": -73.2,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Bay Shore",
+        "Islip",
+        "Sayville",
+        "West Islip"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "windsor-locks-ct",
+      "name": "Windsor Locks and Enfield, Connecticut",
+      "lat": 41.93,
+      "lon": -72.63,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Windsor Locks",
+        "Windsor",
+        "Enfield",
+        "Suffield"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "middletown-ct",
+      "name": "Middletown and Meriden, Connecticut",
+      "lat": 41.55,
+      "lon": -72.7,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Middletown",
+        "Meriden",
+        "Cromwell",
+        "Portland"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "norwich-ct",
+      "name": "Norwich, Connecticut",
+      "lat": 41.524,
+      "lon": -72.076,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Norwich",
+        "Preston",
+        "Lisbon",
+        "Montville"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "putnam-ct",
+      "name": "Putnam and the Quiet Corner, Connecticut",
+      "lat": 41.91,
+      "lon": -71.91,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Putnam",
+        "Woodstock",
+        "Pomfret",
+        "Thompson"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "rhinebeck-ny",
+      "name": "Rhinebeck and Hyde Park, New York",
+      "lat": 41.88,
+      "lon": -73.92,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Rhinebeck",
+        "Hyde Park",
+        "Red Hook",
+        "Staatsburg"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "albany-ny",
+      "name": "Albany, Troy and Schenectady, New York",
+      "lat": 42.68,
+      "lon": -73.8,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Albany",
+        "Troy",
+        "Schenectady",
+        "Rensselaer"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "saratoga-ny",
+      "name": "Saratoga Springs, New York",
+      "lat": 43.08,
+      "lon": -73.78,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Saratoga Springs",
+        "Schuylerville",
+        "Ballston Spa"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "cooperstown-ny",
+      "name": "Cooperstown, New York",
+      "lat": 42.7,
+      "lon": -74.92,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Cooperstown",
+        "Oneonta",
+        "Fly Creek"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "phillipsburg-nj",
+      "name": "Phillipsburg and Easton, New Jersey",
+      "lat": 40.69,
+      "lon": -75.19,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Phillipsburg",
+        "Easton",
+        "Alpha",
+        "Pohatcong"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "high-point-nj",
+      "name": "High Point and Sussex, New Jersey",
+      "lat": 41.27,
+      "lon": -74.66,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Sussex",
+        "Wantage",
+        "Montague",
+        "Branchville"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "vernon-nj",
+      "name": "Vernon and Hamburg, New Jersey",
+      "lat": 41.19,
+      "lon": -74.5,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Vernon",
+        "Hamburg",
+        "Hardyston",
+        "Highland Lakes"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "salem-nj",
+      "name": "Salem and Pennsville, New Jersey",
+      "lat": 39.6,
+      "lon": -75.48,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Salem",
+        "Pennsville",
+        "Hancock's Bridge",
+        "Elsinboro"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "glassboro-nj",
+      "name": "Glassboro and Mullica Hill, New Jersey",
+      "lat": 39.72,
+      "lon": -75.15,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Glassboro",
+        "Mullica Hill",
+        "Pitman",
+        "Swedesboro"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "bethel-ny",
+      "name": "Bethel and Monticello, New York",
+      "lat": 41.67,
+      "lon": -74.8,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Bethel",
+        "Monticello",
+        "White Lake",
+        "Kauneonga Lake"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "port-jervis-ny",
+      "name": "Port Jervis and the Upper Delaware, New York",
+      "lat": 41.38,
+      "lon": -74.7,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Port Jervis",
+        "Milford",
+        "Sparrowbush",
+        "Matamoras"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "carmel-ny",
+      "name": "Carmel and Brewster, New York",
+      "lat": 41.42,
+      "lon": -73.65,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Carmel",
+        "Brewster",
+        "Mahopac",
+        "Patterson"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "lake-george-ny",
+      "name": "Lake George and Glens Falls, New York",
+      "lat": 43.37,
+      "lon": -73.68,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Lake George",
+        "Glens Falls",
+        "Queensbury",
+        "Bolton Landing"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "storrs-ct",
+      "name": "Storrs and Willimantic, Connecticut",
+      "lat": 41.77,
+      "lon": -72.23,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Storrs",
+        "Willimantic",
+        "Coventry",
+        "Mansfield"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "guilford-ct",
+      "name": "Guilford and Madison, Connecticut",
+      "lat": 41.28,
+      "lon": -72.65,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Guilford",
+        "Madison",
+        "Branford",
+        "Clinton"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "simsbury-ct",
+      "name": "Simsbury and Avon, Connecticut",
+      "lat": 41.86,
+      "lon": -72.82,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Simsbury",
+        "Avon",
+        "Canton",
+        "Farmington"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "manchester-ct",
+      "name": "Manchester and Vernon, Connecticut",
+      "lat": 41.79,
+      "lon": -72.5,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Manchester",
+        "Vernon",
+        "Glastonbury",
+        "South Windsor"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "wallingford-ct",
+      "name": "Wallingford and Cheshire, Connecticut",
+      "lat": 41.46,
+      "lon": -72.84,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Wallingford",
+        "Cheshire",
+        "North Haven"
+      ]
+    },
+    {
+      "id": "milford-ct",
+      "name": "Milford and Stratford, Connecticut",
+      "lat": 41.22,
+      "lon": -73.08,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Milford",
+        "Stratford",
+        "Orange"
+      ]
+    },
+    {
+      "id": "long-branch-nj",
+      "name": "Long Branch and Ocean Grove, New Jersey",
+      "lat": 40.27,
+      "lon": -74.01,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Long Branch",
+        "Ocean Grove",
+        "Deal",
+        "West Long Branch"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "spring-lake-nj",
+      "name": "Spring Lake and Belmar, New Jersey",
+      "lat": 40.16,
+      "lon": -74.04,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Spring Lake",
+        "Belmar",
+        "Wall",
+        "Sea Girt"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "mahwah-nj",
+      "name": "Mahwah and Ramsey, New Jersey",
+      "lat": 41.07,
+      "lon": -74.16,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Mahwah",
+        "Ramsey",
+        "Suffern",
+        "Allendale"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "warwick-ny",
+      "name": "Warwick and Greenwood Lake, New York",
+      "lat": 41.26,
+      "lon": -74.36,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Warwick",
+        "Greenwood Lake",
+        "Florida",
+        "Pine Island"
+      ]
+    },
+    {
+      "id": "massapequa-ny",
+      "name": "Massapequa and Farmingdale, New York",
+      "lat": 40.7,
+      "lon": -73.45,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Massapequa",
+        "Farmingdale",
+        "Bethpage",
+        "Amityville"
+      ]
+    },
+    {
+      "id": "linden-roselle-nj",
+      "name": "Linden, Roselle and Kenilworth, New Jersey",
+      "lat": 40.645,
+      "lon": -74.25,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Linden",
+        "Roselle",
+        "Roselle Park",
+        "Kenilworth"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "hillside-maplewood-nj",
+      "name": "Hillside, Irvington, Maplewood and South Orange, New Jersey",
+      "lat": 40.72,
+      "lon": -74.25,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Hillside",
+        "Irvington",
+        "Maplewood",
+        "South Orange"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "newark-downtown-nj",
+      "name": "Downtown Newark and the Ironbound, New Jersey",
+      "lat": 40.737,
+      "lon": -74.17,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Newark",
+        "Ironbound",
+        "Harrison"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "bayonne-nj",
+      "name": "Bayonne, New Jersey",
+      "lat": 40.67,
+      "lon": -74.11,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Bayonne",
+        "Constable Hook"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "jersey-city-downtown-nj",
+      "name": "Downtown Jersey City and Hoboken, New Jersey",
+      "lat": 40.725,
+      "lon": -74.04,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Exchange Place",
+        "Paulus Hook",
+        "Hoboken",
+        "Journal Square"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "woodbridge-perth-amboy-nj",
+      "name": "Woodbridge, Perth Amboy and Carteret, New Jersey",
+      "lat": 40.54,
+      "lon": -74.28,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Woodbridge",
+        "Perth Amboy",
+        "Carteret",
+        "Sewaren"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "staten-island-north",
+      "name": "St. George and the North Shore, Staten Island",
+      "lat": 40.64,
+      "lon": -74.09,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "St. George",
+        "Tompkinsville",
+        "Livingston",
+        "Rosebank"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "staten-island-south",
+      "name": "Tottenville and the South Shore, Staten Island",
+      "lat": 40.53,
+      "lon": -74.19,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Tottenville",
+        "Great Kills",
+        "Huguenot",
+        "Eltingville"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "bay-ridge-sunset-park",
+      "name": "Bay Ridge and Sunset Park, Brooklyn",
+      "lat": 40.64,
+      "lon": -74.02,
+      "radiusKm": 3.5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Bay Ridge",
+        "Sunset Park",
+        "Dyker Heights"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "downtown-brooklyn",
+      "name": "Downtown Brooklyn, Brooklyn Heights and DUMBO",
+      "lat": 40.695,
+      "lon": -73.99,
+      "radiusKm": 2.5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Brooklyn Heights",
+        "DUMBO",
+        "Downtown Brooklyn",
+        "Fort Greene"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "park-slope-grand-army",
+      "name": "Park Slope and Grand Army Plaza, Brooklyn",
+      "lat": 40.672,
+      "lon": -73.975,
+      "radiusKm": 2.5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Park Slope",
+        "Prospect Heights",
+        "Gowanus"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "south-brooklyn",
+      "name": "Coney Island, Sheepshead Bay and Marine Park, Brooklyn",
+      "lat": 40.59,
+      "lon": -73.93,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Coney Island",
+        "Brighton Beach",
+        "Sheepshead Bay",
+        "Marine Park"
+      ],
+      "done": "2026-12-09"
     }
   ]
 }

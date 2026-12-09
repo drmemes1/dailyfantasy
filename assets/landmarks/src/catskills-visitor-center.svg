@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Catskills Visitor Center: the tall steel fire tower with its little lookout cabin on top, standing over the woods beside the low visitor building. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="24" opacity=".35"/>
+  <!-- the visitor building -->
+  <path class="stone-side ln" d="M214 200 L228 192 V166 L214 174 Z"/>
+  <path class="sand ln" d="M150 200 V174 H214 V200 Z"/>
+  <path class="roof ln" d="M144 176 L160 156 H214 L220 176 Z"/>
+  <path class="roof-side ln" d="M220 176 L214 156 L228 150 L234 168 Z"/>
+  <path class="window" d="M158 182 h12 v10 h-12 z M194 182 h12 v10 h-12 z"/>
+  <path class="stone ln" d="M176 200 V182 H188 V200 Z"/>
+  <!-- the fire tower legs -->
+  <path class="ln" d="M66 206 L94 60 M126 206 L106 60 M78 196 L98 62 M114 196 L102 62" fill="none" stroke-width="3.6"/>
+  <path class="cable ln-thin" d="M70 186 L122 186 M74 164 L118 164 M79 142 L114 142 M83 120 L111 120 M88 98 L108 98 M91 78 L106 78"/>
+  <path class="cable ln-thin" d="M70 186 L118 164 L79 142 L111 120 L88 98 L106 78 M122 186 L74 164 L114 142 L83 120 L108 98 L91 78"/>
+  <!-- the stairs zigzag -->
+  <path class="ln-thin cable" d="M90 194 L106 176 L92 156 L104 136 L94 116 L102 96 L96 76" opacity=".8"/>
+  <!-- the lookout cabin -->
+  <path class="steel-side ln" d="M116 62 L124 57 V36 L116 41 Z"/>
+  <path class="steel ln" d="M84 62 V41 H116 V62 Z"/>
+  <path class="window" d="M88 44 h8 v10 h-8 z M100 44 h12 v10 h-12 z"/>
+  <path class="roof ln" d="M80 42 L100 26 L120 42 Z"/>
+  <path class="roof-side ln" d="M120 42 L100 26 L108 22 L128 38 Z"/>
+  <!-- the woods -->
+  <g class="tree-dark ln"><circle cx="28" cy="178" r="13"/><circle cx="46" cy="194" r="11"/><circle cx="140" cy="196" r="10"/></g>
+  <g class="tree ln"><circle cx="40" cy="166" r="11"/><circle cx="234" cy="196" r="10"/><circle cx="146" cy="180" r="9"/></g>
+</svg>

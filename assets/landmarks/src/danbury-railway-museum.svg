@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Danbury Railway Museum: the 1903 Danbury Union Station, a long yellow-brick depot with a red tile roof and wide eaves, the rail yard in front and the big round turntable that turns engines around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <g transform="translate(122 140) scale(1.18) translate(-122 -132)">
+  <!-- the station -->
+  <path class="stone-side ln" d="M206 140 L218 132 V96 L206 104 Z"/>
+  <path class="sand ln" d="M36 140 V104 H206 V140 Z"/>
+  <path class="ln-thin" d="M36 116 H206" opacity=".4"/>
+  <g class="stone ln"><path d="M48 132 V112 A7 7 0 0 1 62 112 V132 Z M74 132 V112 A7 7 0 0 1 88 112 V132 Z M156 132 V112 A7 7 0 0 1 170 112 V132 Z M182 132 V112 A7 7 0 0 1 196 112 V132 Z"/></g>
+  <g class="window"><path d="M51 130 V113 A4 4 0 0 1 59 113 V130 Z M77 130 V113 A4 4 0 0 1 85 113 V130 Z M159 130 V113 A4 4 0 0 1 167 113 V130 Z M185 130 V113 A4 4 0 0 1 193 113 V130 Z"/></g>
+  <!-- the tall centre with arched entrance -->
+  <path class="sand ln" d="M100 140 V88 H144 V140 Z"/>
+  <path class="stone ln" d="M110 140 V116 A12 12 0 0 1 134 116 V140 Z"/>
+  <path class="steel-dark ln" d="M114 140 V117 A8 8 0 0 1 130 117 V140 Z"/>
+  <path class="window" d="M114 94 h16 v12 h-16 z"/>
+  <path class="roof ln" d="M94 90 L122 66 L150 90 Z"/>
+  <!-- the low roof with wide eaves -->
+  <path class="roof-side ln" d="M206 106 L222 96 L210 84 L198 90 Z"/>
+  <path class="roof ln" d="M26 108 L40 90 H100 V108 Z M144 108 V90 H204 L216 108 Z"/>
+  </g>
+  <!-- the yard rails -->
+  <path class="steel-dark" d="M14 166 L34 152 H226 L210 166 Z" opacity=".4"/>
+  <path class="ln-thin cable" d="M20 164 L38 154 H222 M14 166 L32 158 H216"/>
+  <!-- the turntable -->
+  <ellipse class="stone-side ln" cx="128" cy="196" rx="70" ry="18"/>
+  <ellipse class="steel-dark" cx="128" cy="194" rx="62" ry="14" opacity=".5"/>
+  <path class="roof-side ln" d="M64 200 L190 186 L192 190 L66 204 Z"/>
+  <path class="ln-thin cable" d="M66 198 L190 184 M68 203 L193 189"/>
+  <circle class="steel ln" cx="128" cy="195" r="5"/>
+  <path class="ln-thin cable" d="M36 168 L70 196 M222 168 L186 186"/>
+  <g class="tree ln"><circle cx="22" cy="130" r="12"/><circle cx="236" cy="140" r="10"/></g>
+</svg>

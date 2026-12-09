@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Shawnee Playhouse (Worthington Hall): the old village theatre with a big gabled roof, a little cupola, cream walls over a fieldstone base and a long front porch. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="24" opacity=".35"/>
+  <!-- the side of the hall, going back -->
+  <path class="stone-side ln" d="M172 192 L222 166 V112 L172 138 Z"/>
+  <path class="roof-side ln" d="M172 138 L222 112 L190 66 L128 74 Z"/>
+  <g class="window"><path d="M184 152 l8 -4 v14 l-8 4 z M202 143 l8 -4 v14 l-8 4 z"/></g>
+  <path class="stone-dark" d="M172 192 L222 166 V176 L172 202 Z" opacity=".7"/>
+  <!-- the front gable -->
+  <path class="stone ln" d="M44 192 V128 L108 70 L172 128 V192 Z"/>
+  <path class="stone-dark ln" d="M44 192 V176 H172 V192 Z"/>
+  <path class="ln-thin" d="M56 184 h10 M80 182 h14 M110 186 h12 M140 182 h14 M160 186 h8"/>
+  <path class="roof ln" d="M36 132 L108 64 L180 132 L172 136 L108 76 L44 136 Z"/>
+  <!-- the round window in the gable -->
+  <circle class="stone-side ln" cx="108" cy="104" r="11"/>
+  <circle class="window" cx="108" cy="104" r="7"/>
+  <!-- the cupola on the ridge -->
+  <path class="stone ln" d="M146 74 V58 H160 V72 Z"/>
+  <path class="window" d="M150 61 h6 v8 h-6 z"/>
+  <path class="roof ln" d="M142 58 L153 46 L164 58 Z"/>
+  <!-- windows and doors -->
+  <g class="window"><path d="M62 130 h12 v16 h-12 z M142 130 h12 v16 h-12 z M88 128 h12 v18 h-12 z M116 128 h12 v18 h-12 z"/></g>
+  <path class="ln-thin" d="M68 130 v16 M148 130 v16 M94 128 v18 M122 128 v18"/>
+  <!-- the long front porch -->
+  <path class="roof-side ln" d="M34 158 L182 158 L176 150 L40 150 Z"/>
+  <path class="stone ln" d="M34 158 H182 V162 H34 Z"/>
+  <path class="ln-thin" d="M42 162 V192 M70 162 V192 M98 162 V192 M118 162 V192 M146 162 V192 M174 162 V192"/>
+  <path class="steel-dark ln" d="M100 192 V168 H116 V192 Z"/>
+  <path class="window" d="M52 168 h10 v12 h-10 z M80 168 h10 v12 h-10 z M126 168 h10 v12 h-10 z M154 168 h10 v12 h-10 z"/>
+  <path class="stone-side ln" d="M30 192 H186 V198 H30 Z"/>
+  <!-- trees -->
+  <g class="tree ln"><circle cx="24" cy="170" r="12"/><circle cx="234" cy="176" r="12"/></g>
+  <g class="tree-dark ln"><circle cx="232" cy="152" r="10"/><circle cx="18" cy="150" r="9"/></g>
+</svg>

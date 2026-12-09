@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Montauk Point Lighthouse: the white octagonal stone tower with its wide brown band and black lantern, the keeper's house at its foot, on the grassy bluff above the sea. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="92" ry="20"/>
+  <!-- the sea and the rocky bluff -->
+  <path class="water ln" d="M8 206 C40 196 80 214 120 208 C160 202 200 216 248 206 L248 226 C200 232 150 222 110 228 C70 234 36 224 8 228 Z"/>
+  <path class="grass ln" d="M18 206 C50 186 206 186 238 206 C206 218 50 218 18 206 Z"/>
+  <path class="grass-dark" d="M30 210 C70 200 190 200 226 210 C190 216 70 216 30 210 Z" opacity=".45"/>
+  <g class="stone-dark ln"><path d="M24 210 L36 206 L42 214 L30 218 Z"/><path d="M214 212 L228 206 L236 214 L222 220 Z"/></g>
+  <!-- the keeper's house -->
+  <path class="stone-side ln" d="M176 198 L190 190 V158 L176 166 Z"/>
+  <path class="stone ln" d="M128 198 V166 H176 V198 Z"/>
+  <path class="roof-side ln" d="M176 166 L190 158 L178 140 L164 148 Z"/>
+  <path class="roof ln" d="M124 166 L180 166 L164 148 L140 148 Z"/>
+  <path class="stone ln" d="M146 150 h8 v-12 h-8 z"/>
+  <path class="window" d="M136 174 h8 v10 h-8 z M160 174 h8 v10 h-8 z"/>
+  <path class="steel-dark ln" d="M149 198 v-14 h8 v14 z"/>
+  <!-- the tower: white stone, a wide brown band -->
+  <path class="stone-side ln" d="M112 200 L122 196 L118 54 L110 56 Z"/>
+  <path class="stone ln" d="M84 200 L112 200 L110 56 L90 56 Z"/>
+  <path class="brick-side ln" d="M111 140 L120.6 136 L119.4 98 L110.5 100 Z"/>
+  <path class="brick ln" d="M86.4 140 L111 140 L110.5 100 L88 100 Z"/>
+  <path class="ln-thin" d="M100 56 V200"/>
+  <path class="window" d="M96 76 h6 v8 h-6 z M95 116 h6 v8 h-6 z M94 160 h6 v8 h-6 z"/>
+  <!-- gallery, lantern and cap -->
+  <path class="steel-dark ln" d="M84 56 L118 56 L122 52 L88 52 Z"/>
+  <path class="steel-dark ln" d="M84 56 V50 H120 V56"/>
+  <path class="steel-dark ln" d="M92 50 V34 H114 V50 Z"/>
+  <path class="window" d="M95 48 V37 H111 V48 Z"/>
+  <path class="ln-thin" d="M103 37 V48"/>
+  <path class="steel-dark ln" d="M88 34 L118 34 L103 20 Z"/>
+  <circle class="steel-dark ln" cx="103" cy="18" r="3"/>
+</svg>

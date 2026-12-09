@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- FASNY Museum of Firefighting: a red-brick firehouse-style museum with tall engine-house doors, a bell in its little tower and a fire hydrant out front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="18" opacity=".7"/>
+  <!-- the bell tower -->
+  <path class="brick-side ln" d="M140 84 L148 79 V48 L140 53 Z"/>
+  <path class="brick ln" d="M116 84 V53 H140 V84 Z"/>
+  <path class="steel-dark" d="M120 80 V62 A8 8 0 0 1 136 62 V80 Z"/>
+  <path class="gold ln" d="M122 76 C122 66 134 66 134 76 Z"/>
+  <circle class="gold-dark ln" cx="128" cy="78" r="2"/>
+  <path class="roof ln" d="M112 54 L128 36 L144 54 Z"/>
+  <path class="roof-side ln" d="M144 54 L128 36 L136 32 L152 49 Z"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M206 196 L220 187 V95 L206 104 Z"/>
+  <path class="stone ln" d="M44 104 L58 95 H220 L206 104 Z"/>
+  <path class="brick ln" d="M44 196 V104 H206 V196 Z"/>
+  <path class="stone ln" d="M40 112 V102 H210 V112 Z"/>
+  <!-- upper windows -->
+  <g class="stone ln"><path d="M56 140 V122 H74 V140 Z M86 140 V122 H104 V140 Z M146 140 V122 H164 V140 Z M176 140 V122 H194 V140 Z"/></g>
+  <g class="window"><path d="M59 137 V125 H71 V137 Z M89 137 V125 H101 V137 Z M149 137 V125 H161 V137 Z M179 137 V125 H191 V137 Z"/></g>
+  <path class="stone" d="M44 148 h162 v4 h-162 z"/>
+  <!-- the engine doors -->
+  <g class="stone ln"><path d="M54 196 V164 A16 12 0 0 1 86 164 V196 Z M110 196 V158 A18 14 0 0 1 146 158 V196 Z M164 196 V164 A16 12 0 0 1 196 164 V196 Z"/></g>
+  <g class="roof ln"><path d="M58 196 V166 A12 9 0 0 1 82 166 V196 Z M114 196 V160 A14 11 0 0 1 142 160 V196 Z M168 196 V166 A12 9 0 0 1 192 166 V196 Z"/></g>
+  <path class="window" d="M60 174 h20 v6 h-20 z M116 168 h24 v7 h-24 z M170 174 h20 v6 h-20 z"/>
+  <path class="ln-thin" d="M58 184 H82 M114 184 H142 M168 184 H192 M70 166 V196 M128 160 V196 M180 166 V196"/>
+  <!-- the hydrant -->
+  <path class="roof ln" d="M220 210 V196 C220 190 230 190 230 196 V210 Z"/>
+  <path class="roof-side ln" d="M216 198 h18 v4 h-18 z"/>
+  <circle class="gold ln" cx="225" cy="190" r="3"/>
+  <g class="tree ln"><circle cx="26" cy="184" r="12"/></g>
+</svg>

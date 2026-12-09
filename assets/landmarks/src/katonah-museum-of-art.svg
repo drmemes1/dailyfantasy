@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Katonah Museum of Art: the low, simple modern gallery building with flat roofs, a tall glass entrance, and a big bright abstract sculpture standing on the lawn of its sculpture garden. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="30" cy="116" r="16"/><circle cx="228" cy="110" r="16"/><circle cx="56" cy="104" r="12"/></g>
+  <!-- the taller gallery block behind -->
+  <path class="stone-side ln" d="M170 132 L182 124 V96 L170 104 Z"/>
+  <path class="stone ln" d="M96 132 V104 H170 V132 Z"/>
+  <path class="stone-side ln" d="M96 104 L108 96 H182 L170 104 Z"/>
+  <!-- the long low wing -->
+  <path class="stone-side ln" d="M210 184 L224 175 V125 L210 134 Z"/>
+  <path class="stone ln" d="M36 184 V134 H210 V184 Z"/>
+  <path class="stone-side ln" d="M32 134 L46 125 H224 L210 134 Z"/>
+  <path class="stone-dark" d="M36 140 h174 v3 h-174 z" opacity=".5"/>
+  <!-- the tall glass entrance -->
+  <path class="glass ln" d="M102 184 V146 H150 V184 Z"/>
+  <path class="ln-thin" d="M118 146 V184 M134 146 V184 M102 164 H150"/>
+  <g class="window"><path d="M48 156 h36 v12 h-36 z M166 156 h32 v12 h-32 z"/></g>
+  <!-- the sculpture -->
+  <path class="roof ln" d="M190 204 L198 150 L206 150 L200 204 Z"/>
+  <path class="gold ln" d="M176 160 L222 146 L224 154 L178 168 Z"/>
+  <circle class="copper ln" cx="214" cy="138" r="9"/>
+  <path class="stone-side ln" d="M180 206 h34 v-4 h-34 z"/>
+  <path class="sand ln" d="M108 184 H144 L152 206 H100 Z"/>
+  <g class="tree ln"><circle cx="18" cy="174" r="11"/><circle cx="56" cy="196" r="10"/><circle cx="240" cy="182" r="10"/></g>
+</svg>

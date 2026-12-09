@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Forsyth Nature Center: the little wooden nature center among tall trees, its pond with a turtle on a log, and a bird house. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="28" opacity=".35"/>
+  <!-- tall trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="96" r="26"/><circle cx="214" cy="84" r="28"/><circle cx="128" cy="62" r="22"/></g>
+  <g class="tree ln"><circle cx="60" cy="76" r="22"/><circle cx="196" cy="64" r="22"/><circle cx="150" cy="52" r="18"/></g>
+  <!-- the wooden center -->
+  <path class="brick-side ln" d="M170 166 L186 157 V112 L170 121 Z"/>
+  <path class="brick ln" d="M76 166 V121 H170 V166 Z"/>
+  <path class="ln-thin" d="M76 132 H170 M76 144 H170 M76 156 H170"/>
+  <path class="tree-dark ln" d="M68 124 L104 88 L180 88 L192 112 L176 124 Z"/>
+  <path class="roof-side ln" d="M176 124 L192 112 L180 88 Z" opacity=".0"/>
+  <path class="tree ln" d="M68 124 L104 88 L140 124 Z"/>
+  <path class="window" d="M96 116 h16 v-12 h-16 z"/>
+  <path class="steel-dark ln" d="M116 166 V136 H134 V166 Z"/>
+  <path class="window" d="M86 136 h18 v14 h-18 z M144 136 h18 v14 h-18 z"/>
+  <path class="ln-thin" d="M95 136 V150 M153 136 V150"/>
+  <!-- the pond -->
+  <path class="water ln" d="M24 196 C30 178 70 174 92 182 C110 188 106 206 80 210 C52 214 20 210 24 196 Z"/>
+  <path class="water-dark" d="M30 202 C46 212 80 210 96 200 C90 212 40 214 30 202 Z" opacity=".7"/>
+  <!-- a log with a turtle -->
+  <path class="brick-side ln" d="M42 196 L78 190 L80 196 L44 202 Z"/>
+  <path class="copper ln" d="M52 192 Q60 180 70 190 Z"/>
+  <path class="copper-dark ln" d="M69 189 q5 -3 7 1 q-3 2 -7 0 z"/>
+  <path class="ln-thin" d="M56 191 L62 184 L66 190"/>
+  <!-- the bird house on its post -->
+  <path class="stone-dark ln" d="M214 200 V150 h4 V200 Z"/>
+  <path class="gold ln" d="M204 152 V136 H228 V152 Z"/>
+  <path class="roof ln" d="M200 138 L216 124 L232 138 Z"/>
+  <circle class="steel-dark" cx="216" cy="144" r="3"/>
+  <!-- the path -->
+  <path class="sand ln" d="M120 166 H130 L150 214 H124 Z"/>
+</svg>

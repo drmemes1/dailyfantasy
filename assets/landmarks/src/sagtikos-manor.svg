@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sagtikos Manor: the long white wooden colonial house with dark shutters, a grey shingled roof with dormers, brick chimneys and a columned porch, among old trees. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="34" cy="128" r="22"/><circle cx="222" cy="120" r="24"/></g>
+  <g class="tree ln"><circle cx="50" cy="112" r="18"/><circle cx="206" cy="104" r="18"/></g>
+  <!-- chimneys -->
+  <path class="brick ln" d="M82 104 h10 v-26 h-10 z M164 104 h10 v-26 h-10 z"/>
+  <path class="brick-side ln" d="M92 104 l4 -2 v-26 l-4 2 z M174 104 l4 -2 v-26 l-4 2 z"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M206 194 L218 186 V128 L206 136 Z"/>
+  <path class="stone ln" d="M42 194 V136 H206 V194 Z"/>
+  <path class="steel-side ln" d="M36 138 L60 98 H198 L212 138 Z"/>
+  <path class="steel-dark ln" d="M212 138 L198 98 L208 92 L222 130 Z"/>
+  <path class="ln-thin" d="M48 124 H204 M56 110 H200"/>
+  <!-- dormers -->
+  <g class="stone ln"><path d="M74 124 V112 L84 102 L94 112 V124 Z M118 124 V112 L128 102 L138 112 V124 Z M162 124 V112 L172 102 L182 112 V124 Z"/></g>
+  <path class="window" d="M80 122 v-8 h8 v8 z M124 122 v-8 h8 v8 z M168 122 v-8 h8 v8 z"/>
+  <!-- clapboard lines -->
+  <path class="ln-thin" d="M42 150 H206 M42 164 H206" opacity=".35"/>
+  <!-- windows with shutters -->
+  <g class="copper-dark ln"><path d="M52 146 h4 v14 h-4 z M70 146 h4 v14 h-4 z M84 146 h4 v14 h-4 z M102 146 h4 v14 h-4 z M150 146 h4 v14 h-4 z M168 146 h4 v14 h-4 z M182 146 h4 v14 h-4 z M200 146 h4 v14 h-4 z"/></g>
+  <path class="window" d="M57 146 h12 v14 h-12 z M89 146 h12 v14 h-12 z M155 146 h12 v14 h-12 z M187 146 h12 v14 h-12 z"/>
+  <path class="window" d="M57 174 h12 v14 h-12 z M187 174 h12 v14 h-12 z"/>
+  <!-- the columned porch -->
+  <path class="steel-side ln" d="M80 168 H176 L182 162 H86 Z"/>
+  <path class="stone-dark ln" d="M78 194 V168 H178 V194 Z"/>
+  <path class="window" d="M118 194 V176 H138 V194 Z M92 176 h12 v12 h-12 z M152 176 h12 v12 h-12 z"/>
+  <g class="stone ln"><path d="M80 194 h5 v-26 h-5 z M106 194 h5 v-26 h-5 z M145 194 h5 v-26 h-5 z M171 194 h5 v-26 h-5 z"/></g>
+  <path class="stone-side ln" d="M72 194 H184 L188 200 H68 Z"/>
+</svg>

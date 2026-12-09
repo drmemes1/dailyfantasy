@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- D&H Canal Museum: an old stone canal lock with its wooden gates and balance beams, the towpath, and the little museum building beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="28" opacity=".35"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="34" cy="104" r="18"/><circle cx="226" cy="96" r="16"/></g>
+  <g class="tree ln"><circle cx="50" cy="118" r="14"/></g>
+  <!-- the museum building -->
+  <path class="stone-side ln" d="M186 140 L200 132 V94 L186 102 Z"/>
+  <path class="stone ln" d="M100 140 V102 H186 V140 Z"/>
+  <path class="roof ln" d="M94 104 L116 76 H196 L192 104 Z"/>
+  <path class="roof-side ln" d="M192 104 L196 76 L208 94 L200 98 Z"/>
+  <path class="brick ln" d="M176 76 V64 H186 V76 Z"/>
+  <path class="steel-dark ln" d="M134 140 V116 H150 V140 Z"/>
+  <path class="window" d="M110 112 h12 v14 h-12 z M162 112 h12 v14 h-12 z"/>
+  <!-- the towpath -->
+  <path class="sand ln" d="M8 150 H248 L250 160 H6 Z"/>
+  <!-- the lock: two long stone walls with water between, seen from the side -->
+  <path class="stone ln" d="M6 160 H250 V170 H6 Z"/>
+  <path class="water ln" d="M6 170 H250 V194 H6 Z"/>
+  <path class="water-dark" d="M6 184 H250 V194 H6 Z" opacity=".5"/>
+  <path class="stone ln" d="M6 194 H250 V206 H6 Z"/>
+  <path class="stone-side ln" d="M6 206 H250 V214 H6 Z"/>
+  <path class="ln-thin" d="M30 160 V170 M60 160 V170 M90 160 V170 M150 160 V170 M180 160 V170 M210 160 V170 M240 160 V170 M20 194 V206 M50 194 V206 M80 194 V206 M140 194 V206 M170 194 V206 M200 194 V206 M230 194 V206"/>
+  <!-- the wooden gates across the lock (mitred into a V) -->
+  <path class="brick ln" d="M100 166 L116 182 L100 198 L94 198 L94 166 Z"/>
+  <path class="brick-side ln" d="M116 182 L132 166 V198 L116 182 Z"/>
+  <path class="ln-thin" d="M96 174 L108 174 M96 190 L108 190 M120 178 L130 172 M120 186 L130 192"/>
+  <!-- balance beams lying on the towpath -->
+  <path class="brick-side ln" d="M94 166 L56 156 L58 152 L96 162 Z"/>
+  <path class="brick-side ln" d="M132 166 L172 156 L170 152 L130 162 Z"/>
+</svg>

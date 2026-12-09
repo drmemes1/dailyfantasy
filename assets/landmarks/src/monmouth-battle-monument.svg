@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Monmouth Battle Monument, Freehold: the tall granite column on its square base with bronze picture panels, crowned by a statue of Liberty, in its little green park. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="92" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="100" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="100" ry="22" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="44" cy="176" r="16"/><circle cx="214" cy="180" r="14"/></g>
+  <g class="tree ln"><circle cx="58" cy="160" r="14"/><circle cx="202" cy="164" r="12"/></g>
+  <!-- steps -->
+  <path class="stone-side ln" d="M164 210 L176 203 V194 L164 201 Z"/>
+  <path class="stone ln" d="M88 210 V201 H164 V210 Z"/>
+  <path class="stone-side ln" d="M84 201 L96 194 H176 L164 201 Z"/>
+  <!-- square base with bronze panels -->
+  <path class="stone-side ln" d="M154 196 L166 189 V140 L154 147 Z"/>
+  <path class="stone ln" d="M100 196 V147 H154 V196 Z"/>
+  <path class="copper ln" d="M108 186 V158 H146 V186 Z"/>
+  <path class="copper-dark" d="M112 172 c6 -8 12 -8 16 -2 c4 -6 10 -6 14 2 v10 h-30 z" opacity=".8"/>
+  <path class="stone ln" d="M96 148 V140 H158 V148 Z"/>
+  <!-- the column -->
+  <path class="stone-side ln" d="M134 140 L140 136 V52 L134 56 Z"/>
+  <path class="stone ln" d="M118 140 V56 H134 V140 Z"/>
+  <path class="stone-dark" d="M122 60 h2 v78 h-2 z M128 60 h2 v78 h-2 z" opacity=".45"/>
+  <path class="stone ln" d="M112 62 V54 H142 V62 Z"/>
+  <path class="stone ln" d="M116 54 V48 H138 V54 Z"/>
+  <!-- Liberty on top, one arm raised -->
+  <path class="copper ln" d="M120 48 C120 36 122 26 124 22 H132 C134 26 136 36 136 48 Z"/>
+  <path class="copper-dark" d="M130 24 C133 32 134 40 134 48 H130 Z" opacity=".8"/>
+  <circle class="copper ln" cx="128" cy="17" r="5"/>
+  <path class="copper ln" d="M132 26 L142 8 L145 10 L135 28 Z"/>
+  <path class="copper ln" d="M124 28 L116 38 L119 40 L126 32 Z"/>
+</svg>

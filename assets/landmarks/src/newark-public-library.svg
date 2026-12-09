@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Newark Public Library: the four-storey pale limestone palazzo modelled on a Florentine palace: a heavy rusticated base with three big arched doors, rows of arched windows and a deep cornice. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="20" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="14" opacity=".7"/>
+  <!-- side face -->
+  <path class="stone-side ln" d="M210 200 L224 191 V58 L210 67 Z"/>
+  <!-- the cornice -->
+  <path class="stone-side ln" d="M34 60 L50 50 H228 L212 60 Z"/>
+  <path class="stone-dark ln" d="M34 60 H212 V68 H34 Z"/>
+  <!-- the front -->
+  <path class="stone ln" d="M40 200 V68 H210 V200 Z"/>
+  <!-- rusticated base -->
+  <path class="stone-side ln" d="M40 200 V146 H210 V200 Z"/>
+  <path class="ln-thin" d="M40 160 H210 M40 174 H210 M40 188 H210 M60 146 V160 M100 146 V160 M150 146 V160 M190 146 V160 M80 160 V174 M170 160 V174 M60 174 V188 M190 174 V188 M80 188 V200 M170 188 V200"/>
+  <path class="stone-dark ln" d="M38 148 V142 H212 V148 Z"/>
+  <!-- three arched doors -->
+  <g class="stone ln">
+    <path d="M78 200 V176 A13 13 0 0 1 104 176 V200 Z M112 200 V172 A13 13 0 0 1 138 172 V200 Z M146 200 V176 A13 13 0 0 1 172 176 V200 Z"/>
+  </g>
+  <g class="window">
+    <path d="M82 200 V176 A9 9 0 0 1 100 176 V200 Z M116 200 V172 A9 9 0 0 1 134 172 V200 Z M150 200 V176 A9 9 0 0 1 168 176 V200 Z"/>
+  </g>
+  <!-- belt courses -->
+  <path class="stone-dark" d="M40 106 H210 V110 H40 Z" opacity=".7"/>
+  <path class="ln-thin" d="M40 106 H210 M40 110 H210"/>
+  <!-- arched windows, two rows -->
+  <g class="window">
+    <path d="M52 138 V122 A5 5 0 0 1 62 122 V138 Z M76 138 V122 A5 5 0 0 1 86 122 V138 Z M100 138 V122 A5 5 0 0 1 110 122 V138 Z M124 138 V122 A5 5 0 0 1 134 122 V138 Z M148 138 V122 A5 5 0 0 1 158 122 V138 Z M172 138 V122 A5 5 0 0 1 182 122 V138 Z M192 138 V122 A5 5 0 0 1 202 122 V138 Z"/>
+    <path d="M52 100 V84 A5 5 0 0 1 62 84 V100 Z M76 100 V84 A5 5 0 0 1 86 84 V100 Z M100 100 V84 A5 5 0 0 1 110 84 V100 Z M124 100 V84 A5 5 0 0 1 134 84 V100 Z M148 100 V84 A5 5 0 0 1 158 84 V100 Z M172 100 V84 A5 5 0 0 1 182 84 V100 Z M192 100 V84 A5 5 0 0 1 202 84 V100 Z"/>
+  </g>
+  <g class="ln-thin">
+    <path d="M50 122 A7 7 0 0 1 64 122 M74 122 A7 7 0 0 1 88 122 M98 122 A7 7 0 0 1 112 122 M122 122 A7 7 0 0 1 136 122 M146 122 A7 7 0 0 1 160 122 M170 122 A7 7 0 0 1 184 122 M190 122 A7 7 0 0 1 204 122"/>
+    <path d="M50 84 A7 7 0 0 1 64 84 M74 84 A7 7 0 0 1 88 84 M98 84 A7 7 0 0 1 112 84 M122 84 A7 7 0 0 1 136 84 M146 84 A7 7 0 0 1 160 84 M170 84 A7 7 0 0 1 184 84 M190 84 A7 7 0 0 1 204 84"/>
+  </g>
+  <path class="stone-side" d="M40 72 H210 V76 H40 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M72 206 H178 L182 200 H68 Z"/>
+</svg>

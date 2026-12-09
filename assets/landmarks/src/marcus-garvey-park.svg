@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Marcus Garvey Park: the rocky hilltop in Harlem crowned by the old cast-iron Harlem Fire Watchtower, an open iron frame with a spiral stair, a lookout deck and a big bell under its little roof. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <path class="grass ln" d="M6 214 C12 176 60 156 128 156 C196 156 244 176 250 214 Z"/>
+  <path class="grass-dark" d="M10 214 C30 198 80 192 128 194 C176 192 226 198 246 214 Z" opacity=".4"/>
+  <!-- the rocky hill -->
+  <path class="stone-dark ln" d="M52 200 C56 176 76 160 100 156 L160 156 C184 160 200 178 204 200 C170 208 86 208 52 200 Z"/>
+  <path class="stone-side" d="M160 160 C180 166 196 182 200 198 L184 200 C180 184 172 170 160 160 Z" opacity=".8"/>
+  <path class="ln-thin" d="M76 186 L96 178 M130 192 L148 182 M168 176 L180 188"/>
+  <!-- the watchtower: open iron frame -->
+  <path class="steel-dark ln" d="M92 164 L104 56 H110 L100 164 Z"/>
+  <path class="steel-dark ln" d="M164 164 L152 56 H146 L156 164 Z"/>
+  <path class="steel-side ln" d="M124 164 L126 56 H130 L132 164 Z"/>
+  <path class="ln cable" fill="none" d="M98 140 H158 M100 116 H154 M103 92 H151 M96 140 L128 116 L158 140 M100 116 L128 92 L154 116"/>
+  <!-- the spiral stair -->
+  <path class="ln-thin cable" d="M118 160 Q140 154 118 148 Q100 142 122 136 Q142 130 120 124 Q102 118 124 112 Q142 106 122 100 Q106 94 126 88 Q140 82 128 76"/>
+  <!-- the lookout deck -->
+  <path class="steel-dark ln" d="M94 74 H162 V80 H94 Z"/>
+  <path class="ln-thin cable" d="M96 74 V64 H160 V74 M106 64 V74 M118 64 V74 M130 64 V74 M142 64 V74 M152 64 V74"/>
+  <!-- roof and bell -->
+  <path class="steel-dark ln" d="M110 58 L118 44 H138 L146 58 Z"/>
+  <path class="steel-side ln" d="M104 46 L128 26 L152 46 Z"/>
+  <path class="gold ln" d="M120 62 C120 54 124 50 128 50 C132 50 136 54 136 62 L138 64 H118 Z"/>
+  <circle class="gold-dark" cx="128" cy="66" r="2.5"/>
+  <path class="steel-dark ln" d="M127 26 V18 h2 V26 Z"/>
+  <!-- trees around the rock -->
+  <g class="tree-dark ln"><circle cx="34" cy="168" r="18"/><circle cx="222" cy="166" r="18"/></g>
+  <g class="tree ln"><circle cx="22" cy="190" r="14"/><circle cx="236" cy="190" r="14"/><circle cx="60" cy="186" r="12"/><circle cx="200" cy="190" r="12"/></g>
+</svg>

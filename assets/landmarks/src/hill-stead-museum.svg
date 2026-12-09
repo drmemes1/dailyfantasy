@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hill-Stead Museum: the big white Colonial Revival house with its long columned porch, dark roof and chimneys, and the round sunken garden with its little summer house. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="26" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M214 160 L228 152 V84 L214 92 Z"/>
+  <path class="stone ln" d="M30 160 V92 H214 V160 Z"/>
+  <path class="steel-side ln" d="M44 66 H206 L228 84 L214 92 Z"/>
+  <path class="steel ln" d="M22 94 L44 66 H206 L222 94 Z"/>
+  <path class="brick ln" d="M64 72 V54 H74 V72 Z M168 72 V54 H178 V72 Z"/>
+  <path class="stone ln" d="M110 80 h22 v-8 h-22 z"/>
+  <path class="window" d="M114 78 h14 v-4 h-14 z"/>
+  <g class="window"><path d="M40 100 h10 v14 h-10 z M60 100 h10 v14 h-10 z M80 100 h10 v14 h-10 z M154 100 h10 v14 h-10 z M174 100 h10 v14 h-10 z M194 100 h10 v14 h-10 z"/></g>
+  <!-- the long porch with white columns -->
+  <path class="steel ln" d="M26 124 H218 V130 H26 Z"/>
+  <path class="steel-dark" d="M30 130 H214 V160 H30 Z" opacity=".35"/>
+  <g class="stone ln"><path d="M34 130 h5 v30 h-5 z M56 130 h5 v30 h-5 z M78 130 h5 v30 h-5 z M100 130 h5 v30 h-5 z M138 130 h5 v30 h-5 z M160 130 h5 v30 h-5 z M182 130 h5 v30 h-5 z M204 130 h5 v30 h-5 z"/></g>
+  <path class="steel-dark ln" d="M114 160 V136 H130 V160 Z"/>
+  <path class="stone-side ln" d="M24 160 H220 V166 H24 Z"/>
+  <!-- the sunken garden -->
+  <ellipse class="stone-side ln" cx="106" cy="200" rx="58" ry="14"/>
+  <ellipse class="grass-dark ln" cx="106" cy="198" rx="50" ry="11"/>
+  <g class="flame"><circle cx="72" cy="198" r="3"/><circle cx="86" cy="192" r="3"/><circle cx="126" cy="192" r="3"/><circle cx="140" cy="198" r="3"/><circle cx="90" cy="204" r="3"/><circle cx="122" cy="204" r="3"/></g>
+  <path class="stone ln" d="M98 202 V188 H114 V202 Z"/>
+  <path class="roof ln" d="M94 189 L106 178 L118 189 Z"/>
+  <g class="tree ln"><circle cx="18" cy="150" r="12"/><circle cx="238" cy="160" r="11"/><circle cx="214" cy="196" r="10"/></g>
+</svg>

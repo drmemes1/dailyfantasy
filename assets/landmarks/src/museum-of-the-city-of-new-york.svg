@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Museum of the City of New York: the long red-brick Georgian-style museum on Fifth Avenue, with white stone trim, a columned centre and rows of tall windows, facing Central Park. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="98" ry="20" opacity=".8"/>
+  <!-- the long building -->
+  <path class="brick-side ln" d="M220 190 L232 182 V98 L220 106 Z"/>
+  <path class="stone-side ln" d="M24 106 L36 98 H232 L220 106 Z"/>
+  <path class="brick ln" d="M24 190 V106 H220 V190 Z"/>
+  <path class="stone ln" d="M20 114 V104 H224 V114 Z"/>
+  <path class="stone ln" d="M24 152 h196 v5 h-196 z"/>
+  <path class="stone-dark" d="M24 186 h196 v4 h-196 z" opacity=".5"/>
+  <!-- windows -->
+  <g class="stone ln"><path d="M32 146 V122 H48 V146 Z M56 146 V122 H72 V146 Z M174 146 V122 H190 V146 Z M198 146 V122 H214 V146 Z M32 182 V164 H48 V182 Z M56 182 V164 H72 V182 Z M174 182 V164 H190 V182 Z M198 182 V164 H214 V182 Z"/></g>
+  <g class="window"><path d="M35 144 V125 H45 V144 Z M59 144 V125 H69 V144 Z M177 144 V125 H187 V144 Z M201 144 V125 H211 V144 Z M35 180 V167 H45 V180 Z M59 180 V167 H69 V180 Z M177 180 V167 H187 V180 Z M201 180 V167 H211 V180 Z"/></g>
+  <!-- the white columned centre -->
+  <path class="stone ln" d="M84 190 V100 H164 V190 Z"/>
+  <path class="stone ln" d="M78 102 L124 72 L170 102 Z"/>
+  <path class="stone-side" d="M124 72 L170 102 L160 102 Z" opacity=".8"/>
+  <circle class="window" cx="124" cy="90" r="5"/>
+  <g class="stone-side ln"><path d="M90 178 V110 h8 V178 Z M108 178 V110 h8 V178 Z M132 178 V110 h8 V178 Z M150 178 V110 h8 V178 Z"/></g>
+  <path class="window" d="M118 178 V130 A6 6 0 0 1 130 130 V178 Z"/>
+  <path class="stone ln" d="M80 190 V178 H168 V190 Z"/>
+  <path class="stone-dark ln-thin" d="M80 184 H168"/>
+  <!-- the cupola-topped roof line -->
+  <path class="stone ln" d="M116 72 V60 H132 V72 Z"/>
+  <path class="copper ln" d="M114 60 L124 46 L134 60 Z"/>
+  <g class="tree ln"><circle cx="14" cy="194" r="12"/><circle cx="244" cy="192" r="12"/></g>
+</svg>

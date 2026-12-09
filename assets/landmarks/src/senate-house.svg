@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Senate House: the low Dutch stone house with its steep roof, brick gable end and chimneys, under old shade trees in Kingston. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- shade trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="100" r="24"/><circle cx="222" cy="104" r="22"/></g>
+  <g class="tree ln"><circle cx="58" cy="84" r="20"/><circle cx="206" cy="88" r="18"/></g>
+  <path class="stone-dark ln" d="M44 130 h8 v60 h-8 z M214 130 h8 v60 h-8 z"/>
+  <!-- the brick gable end (side) -->
+  <path class="brick-side ln" d="M188 192 L218 176 V136 L188 152 Z"/>
+  <path class="brick-side ln" d="M188 152 L218 136 L196 92 Z"/>
+  <path class="ln-thin" d="M192 170 L214 158 M192 180 L214 168"/>
+  <path class="window" d="M200 150 l8 -4 v10 l-8 4 z"/>
+  <!-- the stone front wall -->
+  <path class="stone ln" d="M46 192 V152 H188 V192 Z"/>
+  <g class="stone-side" opacity=".85">
+    <path d="M52 158 h14 v7 h-14 z M72 160 h12 v6 h-12 z M100 157 h16 v7 h-16 z M150 158 h14 v7 h-14 z M170 160 h12 v6 h-12 z M56 176 h12 v6 h-12 z M90 178 h14 v7 h-14 z M146 176 h16 v6 h-16 z M170 180 h12 v6 h-12 z"/>
+  </g>
+  <!-- the steep roof -->
+  <path class="roof-side ln" d="M38 154 L80 92 H196 L188 152 Z"/>
+  <path class="roof ln" d="M38 154 L80 92 H196 L190 98 L84 98 L46 154 Z" opacity=".9"/>
+  <path class="ln-thin" d="M50 140 H190 M62 124 H192 M72 108 H194"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M86 92 V72 H100 V92 Z"/>
+  <path class="brick ln" d="M168 92 V70 H182 V92 Z"/>
+  <path class="stone-dark ln" d="M84 72 H102 V68 H84 Z M166 70 H184 V66 H166 Z"/>
+  <!-- door and windows -->
+  <path class="steel-dark ln" d="M108 192 V162 H128 V192 Z"/>
+  <path class="ln-thin" d="M108 176 H128"/>
+  <g class="window">
+    <path d="M64 166 h14 v16 h-14 z M146 166 h14 v16 h-14 z"/>
+  </g>
+  <path class="ln-thin" d="M71 166 V182 M64 174 H78 M153 166 V182 M146 174 H160"/>
+  <path class="sand ln" d="M106 192 H130 L138 212 H98 Z"/>
+</svg>

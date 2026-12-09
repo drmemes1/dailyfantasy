@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Big Brook Preserve, Marlboro: the shallow brook winding between steep clay banks under the trees, a pebbly gravel bar, a fossil sifting screen and a big shark tooth. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- woods behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="118" r="18"/><circle cx="90" cy="108" r="18"/><circle cx="160" cy="106" r="18"/><circle cx="226" cy="116" r="18"/></g>
+  <g class="tree ln"><circle cx="58" cy="114" r="16"/><circle cx="124" cy="110" r="16"/><circle cx="194" cy="110" r="16"/></g>
+  <!-- the banks -->
+  <path class="grass ln" d="M10 130 C60 120 200 120 246 130 L246 200 C200 222 56 222 10 200 Z"/>
+  <path class="sand ln" d="M10 140 C40 136 70 150 80 170 L40 176 C30 160 20 150 10 150 Z"/>
+  <path class="brick-side ln" d="M246 140 C210 138 180 148 170 168 L220 176 C230 160 240 152 246 150 Z" opacity=".7"/>
+  <!-- the brook -->
+  <path class="water ln" d="M70 130 C100 136 120 150 110 168 C100 186 150 196 200 194 L230 210 C170 222 90 218 72 196 C60 180 90 160 70 130 Z"/>
+  <path class="water-dark" d="M80 190 C110 208 170 212 222 206 L228 210 C170 222 92 218 80 190 Z" opacity=".7"/>
+  <path class="light" d="M92 150 h14 v2 h-14 z M150 200 h16 v2 h-16 z" opacity=".7"/>
+  <!-- gravel bar with pebbles -->
+  <path class="sand ln" d="M120 160 C140 150 186 152 196 168 C200 180 170 186 140 180 C120 176 112 168 120 160 Z"/>
+  <g class="stone-dark"><circle cx="134" cy="166" r="2.5"/><circle cx="146" cy="172" r="2"/><circle cx="160" cy="164" r="2.5"/><circle cx="176" cy="170" r="2"/><circle cx="184" cy="162" r="2"/><circle cx="152" cy="160" r="2"/></g>
+  <!-- the sifting screen -->
+  <path class="brick ln" d="M150 158 L186 150 L196 164 L160 172 Z"/>
+  <path class="steel ln" d="M154 158 L184 152 L192 163 L162 169 Z"/>
+  <path class="ln-thin" d="M160 156 L168 168 M168 155 L176 166 M176 153 L184 165 M156 162 L188 155"/>
+  <!-- a big shark tooth -->
+  <path class="stone-dark ln" d="M30 176 C40 172 64 172 74 176 L70 186 H34 Z"/>
+  <path class="steel-dark ln" d="M34 184 H70 L54 222 Z"/>
+  <path class="steel-side" d="M40 186 H62 L54 206 Z" opacity=".8"/>
+</svg>

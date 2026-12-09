@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- John Jay Homestead: John Jay's pale clapboard farmhouse with its long front porch on slim white columns, shuttered windows, grey roof and chimneys, on the green lawn of the old farm. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="26" cy="118" r="18"/><circle cx="232" cy="112" r="18"/></g>
+  <!-- chimneys -->
+  <g class="brick-side ln"><path d="M74 94 V70 h10 V94 Z"/><path d="M168 94 V70 h10 V94 Z"/></g>
+  <!-- the house -->
+  <path class="stone-side ln" d="M212 180 L226 171 V112 L212 121 Z"/>
+  <path class="stone ln" d="M44 180 V120 H212 V180 Z"/>
+  <path class="ln-thin" d="M44 128 H212 M44 136 H212 M44 144 H212 M44 152 H212 M44 160 H212 M44 168 H212" opacity=".25"/>
+  <path class="steel-side ln" d="M212 122 L228 112 L208 86 L194 94 Z"/>
+  <path class="steel ln" d="M34 124 L64 88 H198 L222 124 Z"/>
+  <path class="steel-side ln" d="M110 98 h36 v18 h-36 z"/>
+  <path class="window" d="M116 102 h10 v10 h-10 z M130 102 h10 v10 h-10 z"/>
+  <!-- upstairs windows with shutters -->
+  <g class="copper-dark"><path d="M54 128 h4 v14 h-4 z M74 128 h4 v14 h-4 z M90 128 h4 v14 h-4 z M110 128 h4 v14 h-4 z M142 128 h4 v14 h-4 z M162 128 h4 v14 h-4 z M178 128 h4 v14 h-4 z M198 128 h4 v14 h-4 z"/></g>
+  <g class="window"><path d="M59 128 h14 v14 h-14 z M95 128 h14 v14 h-14 z M147 128 h14 v14 h-14 z M183 128 h14 v14 h-14 z"/></g>
+  <!-- the long porch -->
+  <path class="steel-side ln" d="M36 152 L46 144 H210 L220 152 Z"/>
+  <g class="stone ln"><path d="M48 152 h4 v28 h-4 z M78 152 h4 v28 h-4 z M108 152 h4 v28 h-4 z M144 152 h4 v28 h-4 z M174 152 h4 v28 h-4 z M204 152 h4 v28 h-4 z"/></g>
+  <g class="window"><path d="M60 160 h12 v14 h-12 z M88 160 h12 v14 h-12 z M156 160 h12 v14 h-12 z M184 160 h12 v14 h-12 z"/></g>
+  <path class="steel-dark ln" d="M120 180 V158 h16 V180 Z"/>
+  <path class="stone-side ln" d="M38 180 H218 L222 188 H34 Z"/>
+  <g class="tree ln"><circle cx="18" cy="176" r="11"/><circle cx="240" cy="176" r="11"/></g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Pennsbury Manor: William Penn's rebuilt brick country house, with its hipped roof, white trim, two chimneys and a tidy garden path leading down to the river. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="26" opacity=".35"/>
+  <!-- the house -->
+  <path class="brick-side ln" d="M188 150 L210 138 V78 L188 90 Z"/>
+  <path class="brick ln" d="M66 150 V90 H188 V150 Z"/>
+  <path class="roof-side ln" d="M188 90 L210 78 L192 54 L176 62 Z"/>
+  <path class="roof ln" d="M60 92 L86 56 H176 L194 92 Z"/>
+  <path class="roof-side" d="M60 92 H194 L192 88 H63 Z" opacity=".6"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M98 62 V44 H110 V62 Z M150 62 V44 H162 V62 Z"/>
+  <path class="stone ln" d="M96 46 V42 H112 V46 Z M148 46 V42 H164 V46 Z"/>
+  <!-- dormers -->
+  <path class="stone ln" d="M114 80 V70 L122 64 L130 70 V80 Z M136 80 V70 L144 64 L152 70 V80 Z"/>
+  <path class="window" d="M118 72 h8 v7 h-8 z M140 72 h8 v7 h-8 z"/>
+  <!-- the white trim band -->
+  <path class="stone ln" d="M64 120 H190 V124 H64 Z"/>
+  <!-- windows -->
+  <g class="stone ln"><path d="M76 98 h16 v18 h-16 z M100 98 h16 v18 h-16 z M138 98 h16 v18 h-16 z M162 98 h16 v18 h-16 z M76 128 h16 v18 h-16 z M100 128 h16 v18 h-16 z M138 128 h16 v18 h-16 z M162 128 h16 v18 h-16 z M120 98 h14 v18 h-14 z"/></g>
+  <g class="window"><path d="M79 101 h10 v12 h-10 z M103 101 h10 v12 h-10 z M141 101 h10 v12 h-10 z M165 101 h10 v12 h-10 z M79 131 h10 v12 h-10 z M103 131 h10 v12 h-10 z M141 131 h10 v12 h-10 z M165 131 h10 v12 h-10 z M123 101 h8 v12 h-8 z"/></g>
+  <!-- the front door with a little roof -->
+  <path class="stone ln" d="M118 150 V128 H136 V150 Z"/>
+  <path class="steel-dark ln" d="M121 150 V131 H133 V150 Z"/>
+  <path class="stone ln" d="M114 128 L127 120 L140 128 Z"/>
+  <path class="stone-side ln" d="M112 150 H142 V156 H112 Z"/>
+  <!-- the garden path and hedges -->
+  <path class="sand ln" d="M114 156 H140 L156 200 H98 Z"/>
+  <path class="tree-dark ln" d="M60 170 H106 L102 184 H52 Z M148 170 H194 L202 184 H152 Z"/>
+  <path class="tree ln" d="M44 192 H98 L96 200 H36 Z M156 192 H212 L220 200 H158 Z"/>
+  <!-- the river at the bottom -->
+  <path class="water ln" d="M20 206 C70 200 190 200 236 206 C220 216 50 216 20 206 Z"/>
+  <!-- trees -->
+  <g class="tree ln"><circle cx="34" cy="132" r="15"/><circle cx="228" cy="134" r="13"/></g>
+  <g class="tree-dark ln"><circle cx="40" cy="108" r="12"/><circle cx="234" cy="112" r="11"/></g>
+</svg>

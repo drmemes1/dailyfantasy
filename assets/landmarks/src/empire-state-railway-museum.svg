@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Empire State Railway Museum: the old Phoenicia station, a small wooden depot with wide bracketed eaves, rails in front and a green mountain behind. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- the mountain behind -->
+  <path class="tree-dark ln" d="M8 140 C40 84 70 60 108 52 C150 44 190 74 248 132 L248 150 L8 150 Z"/>
+  <path class="tree" d="M108 52 C80 62 54 90 36 128 L60 120 C74 96 92 74 108 52 Z" opacity=".8"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the depot -->
+  <path class="stone-side ln" d="M188 170 L202 162 V120 L188 128 Z"/>
+  <path class="sand ln" d="M64 170 V128 H188 V170 Z"/>
+  <path class="ln-thin" d="M76 128 V170 M88 128 V170 M100 128 V170 M152 128 V170 M164 128 V170 M176 128 V170" opacity=".35"/>
+  <path class="stone ln" d="M112 170 V140 H134 V170 Z"/>
+  <path class="steel-dark" d="M116 170 V144 H130 V170 Z"/>
+  <path class="window" d="M74 140 h14 v16 h-14 z M96 140 h10 v16 h-10 z M142 140 h12 v16 h-12 z M164 140 h14 v16 h-14 z"/>
+  <path class="ln-thin" d="M81 140 V156 M148 140 V156 M171 140 V156"/>
+  <!-- wide eaves on brackets -->
+  <path class="ln-thin" d="M64 132 L54 124 M188 132 L198 124 M100 132 L96 124 M152 132 L156 124"/>
+  <path class="roof ln" d="M42 126 L74 96 H178 L208 126 Z"/>
+  <path class="roof-side ln" d="M208 126 L178 96 L192 88 L220 118 Z"/>
+  <path class="ln-thin" d="M58 112 H194" opacity=".4"/>
+  <path class="stone-side ln" d="M136 96 V84 H146 V96 Z"/>
+  <!-- the platform and rails -->
+  <path class="stone-side ln" d="M30 182 L52 170 H214 L196 182 Z"/>
+  <path class="steel-dark" d="M14 206 L36 190 H236 L216 206 Z" opacity=".35"/>
+  <path class="ln-thin cable" d="M22 200 L42 188 H234 M14 206 L34 194 H226"/>
+  <path class="ln-thin" d="M40 202 L46 190 M70 202 L76 190 M100 202 L106 190 M130 202 L136 190 M160 202 L166 190 M190 202 L196 190" opacity=".6"/>
+  <g class="tree ln"><circle cx="30" cy="160" r="12"/><circle cx="226" cy="160" r="11"/></g>
+</svg>

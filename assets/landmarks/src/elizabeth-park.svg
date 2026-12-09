@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Elizabeth Park: the round rose garden with rings of rose-covered arches on paths leading to the white summerhouse in the middle, big trees behind. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="106" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="170" rx="118" ry="44"/>
+  <ellipse class="grass-dark" cx="128" cy="180" rx="118" ry="34" opacity=".3"/>
+  <!-- trees at the back -->
+  <g class="tree-dark ln"><circle cx="30" cy="132" r="16"/><circle cx="226" cy="132" r="16"/><circle cx="70" cy="112" r="14"/><circle cx="188" cy="112" r="14"/></g>
+  <g class="tree ln"><circle cx="128" cy="104" r="14"/><circle cx="100" cy="108" r="11"/><circle cx="156" cy="108" r="11"/></g>
+  <!-- the paths -->
+  <ellipse class="sand ln" cx="128" cy="172" rx="88" ry="28"/>
+  <ellipse class="grass ln" cx="128" cy="172" rx="76" ry="22"/>
+  <path class="sand ln" d="M120 150 h16 v44 h-16 z M44 168 h168 v8 h-168 z"/>
+  <!-- rose beds -->
+  <g class="roof"><circle cx="66" cy="162" r="4"/><circle cx="80" cy="186" r="4"/><circle cx="176" cy="186" r="4"/><circle cx="190" cy="162" r="4"/><circle cx="94" cy="158" r="3"/><circle cx="162" cy="158" r="3"/></g>
+  <g class="gold"><circle cx="74" cy="160" r="3"/><circle cx="182" cy="160" r="3"/><circle cx="90" cy="188" r="3"/><circle cx="168" cy="188" r="3"/></g>
+  <!-- the rose arches, a ring of them -->
+  <g class="cable ln" fill="none">
+    <path d="M38 176 V160 Q46 148 54 160 V176"/>
+    <path d="M62 196 V180 Q70 168 78 180 V196"/>
+    <path d="M178 196 V180 Q186 168 194 180 V196"/>
+    <path d="M202 176 V160 Q210 148 218 160 V176"/>
+    <path d="M64 150 V138 Q72 128 80 138 V150"/>
+    <path d="M176 150 V138 Q184 128 192 138 V150"/>
+  </g>
+  <g class="roof ln">
+    <circle cx="42" cy="154" r="3.5"/><circle cx="50" cy="154" r="3.5"/><circle cx="66" cy="174" r="3.5"/><circle cx="74" cy="174" r="3.5"/><circle cx="182" cy="174" r="3.5"/><circle cx="190" cy="174" r="3.5"/><circle cx="206" cy="154" r="3.5"/><circle cx="214" cy="154" r="3.5"/><circle cx="68" cy="134" r="3"/><circle cx="76" cy="134" r="3"/><circle cx="180" cy="134" r="3"/><circle cx="188" cy="134" r="3"/>
+  </g>
+  <g class="tree"><circle cx="46" cy="150" r="2.5"/><circle cx="70" cy="170" r="2.5"/><circle cx="186" cy="170" r="2.5"/><circle cx="210" cy="150" r="2.5"/></g>
+  <!-- the summerhouse in the middle -->
+  <ellipse class="stone-side ln" cx="128" cy="176" rx="22" ry="7"/>
+  <path class="stone ln" d="M112 176 V150 h4 v26 Z M126 178 V150 h4 v28 Z M140 176 V150 h4 v26 Z"/>
+  <path class="roof ln" d="M104 152 L128 126 L152 152 Z"/>
+  <path class="roof-side" d="M128 126 L152 152 L140 152 Z" opacity=".8"/>
+  <path class="ln-thin" d="M104 152 L128 126 L152 152"/>
+  <circle class="stone ln" cx="128" cy="124" r="3"/>
+</svg>
