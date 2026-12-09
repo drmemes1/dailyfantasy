@@ -1,7 +1,7 @@
 // The catalog pages (Questions, Garage, Collections, Expeditions, rewards): a list with filters and an editor.
 // Which fields each table has is described here as data; the rules about them (allowed values, review before
 // publishing, who may publish or change prices) are enforced by the database and shown when it refuses.
-import { DIFFICULTIES, fits } from './difficulty';
+import { LEVELS } from './difficulty';
 import { can, STATUSES } from './api';
 import type { AdminApi, CatalogTable, Row, Status } from './api';
 import { attempt, empty, form, h, modal, pill, table as grid, toast, when } from './ui';
@@ -12,7 +12,8 @@ import { cardFace, cardPreview, UNLOCK_HELP, UNLOCK_KINDS, unlockFromForm, unloc
 
 export interface Ctx { api: AdminApi; perms: string[] }
 
-const AGES = '4-6, 7-10, 11-13, 14-17, grown-up or all';
+const AGES = '4-6, 7-10, 11-13, 14-17, grown-up or all';   // expeditions only: questions and the Library use level
+
 const ORIGINS = ['team', 'ai', 'community'];
 const RARITIES = ['common', 'uncommon', 'rare', 'legendary'];
 const status = (row: Row): Field => ({ name: 'status', label: 'Status', type: 'select', options: STATUSES,
@@ -22,15 +23,13 @@ const review: Field[] = [
   { name: 'reviewed', label: 'Reviews', type: 'list', help: 'Like "ai 2026-12-08, human 2026-12-09"' },
 ];
 
-/** The game's level for a question's age bands: easy, medium or hard (Part A). */
-const levelOf = (ages?: string[] | null) => DIFFICULTIES.filter(d => fits(ages, d.id) && !(ages ?? ['all']).includes('all')).map(d => d.label).join(', ') || 'Any';
 
 export const SPECS: Record<CatalogTable, { title: string; singular: string; fields: (row: Row, opts: Record<string, string[]>) => Field[]; columns: Array<{ label: string; cell: (r: Row) => any; class?: string }>; blank: () => Row;
   /** Plain form fields for a value kept as JSON, and back (B4: the Studio never asks for JSON). */
   toForm?: (row: Row) => Row; fromForm?: (data: Row) => Row }> = {
   questions: {
     title: 'Questions', singular: 'question',
-    blank: () => ({ id: '', kind: 'trivia', prompt: '', ages: ['7-10'], difficulty: 2, origin: 'team', reviewed: [], status: 'draft', accepted_answers: [], place_kinds: [] }),
+    blank: () => ({ id: '', kind: 'trivia', prompt: '', level: 'medium', difficulty: 2, origin: 'team', reviewed: [], status: 'draft', accepted_answers: [], place_kinds: [] }),
     fields: (row, o) => [
       { name: 'id', label: 'Id', type: 'text', required: true, readOnlyAfterCreate: true, help: 'Lower-case letters, digits, - and _' },
       { name: 'kind', label: 'Kind', type: 'select', options: ['trivia', 'riddle', 'fun_fact', 'discussion', 'observation', 'story', 'imagination', 'follow_up'] },
@@ -38,15 +37,14 @@ export const SPECS: Record<CatalogTable, { title: string; singular: string; fiel
       { name: 'answer', label: 'Answer', type: 'text' },
       { name: 'accepted_answers', label: 'Other accepted answers', type: 'list' },
       { name: 'explanation', label: 'What Groo says after', type: 'textarea', help: 'Praise first: there are no wrong answers in the car' },
-      { name: 'ages', label: 'Level', type: 'list', help: 'The game asks by level: 4-6 is easy, 7-10 is medium, grown-up is hard' },
-      { name: 'difficulty', label: 'Fine difficulty (1 to 5)', type: 'number', min: 1, max: 5 },
+      { name: 'level', label: 'Level', type: 'select', options: LEVELS, help: 'Easy, medium or hard: the game asks by level' },
       { name: 'category_id', label: 'Category', type: 'select', options: ['', ...(o.question_categories ?? [])] },
       { name: 'place_kinds', label: 'Places it fits', type: 'list', help: 'bridge, lake, farm, town, forest… Empty means anywhere' },
       ...review, status(row),
     ],
     columns: [
       { label: 'Question', cell: r => h('div', {}, h('div', { class: 'strong' }, r.prompt), h('div', { class: 'muted' }, r.answer ?? '')) },
-      { label: 'Level', cell: r => levelOf(r.ages) },
+      { label: 'Level', cell: r => r.level ?? '—' },
       { label: 'Category', cell: r => r.category_id ?? '—' },
       { label: 'Origin', cell: r => r.origin },
       { label: 'Status', cell: r => pill(r.status) },
@@ -142,6 +140,7 @@ export const SPECS: Record<CatalogTable, { title: string; singular: string; fiel
   },
   question_categories: { title: 'Question categories', singular: 'category', blank: () => ({ id: '', name: '', status: 'draft' }), fields: () => [], columns: [] },
   collectible_categories: { title: 'Collectible categories', singular: 'category', blank: () => ({ id: '', name: '', status: 'draft' }), fields: () => [], columns: [] },
+  content_items: { title: 'Library', singular: 'item', blank: () => ({ id: '', type: 'gag', data: {}, status: 'draft' }), fields: () => [], columns: [] },   // edited in library.ts
 };
 
 async function options(api: AdminApi, table: CatalogTable): Promise<Record<string, string[]>> {

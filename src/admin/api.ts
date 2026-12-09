@@ -7,7 +7,7 @@ export type Status = 'draft' | 'review' | 'approved' | 'published' | 'archived';
 export const STATUSES: Status[] = ['draft', 'review', 'approved', 'published', 'archived'];
 
 export type CatalogTable = 'questions' | 'vehicles' | 'collectibles' | 'expeditions' | 'reward_definitions'
-  | 'question_categories' | 'collectible_categories';
+  | 'question_categories' | 'collectible_categories' | 'content_items';
 export type Row = Record<string, any>;
 
 export interface Overview {
@@ -91,7 +91,7 @@ function check<T>(r: { data: T | null; error: { message: string; code?: string }
   return r.data as T;
 }
 
-const SEARCH_COLUMN: Partial<Record<CatalogTable, string>> = { questions: 'prompt' };
+const SEARCH_COLUMN: Partial<Record<CatalogTable, string>> = { questions: 'prompt', content_items: 'id' };
 
 export class LiveAdminApi implements AdminApi {
   readonly mode = 'live' as const;

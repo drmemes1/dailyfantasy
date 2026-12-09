@@ -23,6 +23,7 @@ export class DemoAdminApi implements AdminApi {
   readonly mode = 'demo' as const;
   private tables: Record<CatalogTable, Row[]> = {
     questions: [], vehicles: [], collectibles: [], expeditions: [], reward_definitions: [], question_categories: [], collectible_categories: [],
+    content_items: [],
   };
   private revisions: Array<Revision & { entity: string; entity_id: string }> = [];
   private log: AuditEntry[] = [];
@@ -45,11 +46,13 @@ export class DemoAdminApi implements AdminApi {
 
   private async load() {
     const get = async (url: string) => { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; } };
-    const [bundle, rides, flags] = await Promise.all([get('/content/bundle.json'), get('/rides.json'), get('/flags.json')]);
+    const [bundle, rides, flags, library] = await Promise.all([get('/content/bundle.json'), get('/rides.json'), get('/flags.json'), get('/content/library.json')]);
     const stamp = now();
+    // The Library's facts, surprise beats and Juniper's lines, as the seed puts them in the database (content/library.json).
+    for (const it of library?.items ?? []) this.tables.content_items.push({ ...it, place_kinds: [], sources: [], content_version: 1, updated_at: stamp });
     for (const it of (bundle?.items ?? []).filter((i: any) => i.type === 'trivia')) {
       this.tables.questions.push({ id: it.id, kind: 'trivia', prompt: it.text, answer: it.answer, accepted_answers: it.accept ?? [], explanation: it.fact ?? '',
-        ages: it.ages ?? ['all'], difficulty: 2, category_id: it.topic, place_kinds: it.place?.kind ? [it.place.kind] : [], origin: it.origin ?? 'team',
+        level: it.difficulty ?? 'medium', difficulty: 2, category_id: it.topic, place_kinds: it.place?.kind ? [it.place.kind] : [], origin: it.origin ?? 'team',
         reviewed: it.reviewed ?? [], status: it.status === 'published' ? 'published' : 'draft', content_version: 1, updated_at: stamp });
     }
     (rides?.rides ?? []).forEach((r: any, i: number) => this.tables.vehicles.push({ id: r.id, name: r.name, category: String(r.kind ?? 'other').toLowerCase(),
@@ -84,7 +87,7 @@ export class DemoAdminApi implements AdminApi {
     this.need('analytics.read'); await this.loaded;
     const counts = (t: CatalogTable) => this.tables[t].reduce((a, r) => ({ ...a, [r.status]: (a[r.status as Status] ?? 0) + 1 }), {} as Partial<Record<Status, number>>);
     const p = this.pubs[0];
-    return { catalog: { questions: counts('questions'), vehicles: counts('vehicles'), collectibles: counts('collectibles'), expeditions: counts('expeditions') },
+    return { catalog: { questions: counts('questions'), vehicles: counts('vehicles'), collectibles: counts('collectibles'), expeditions: counts('expeditions'), library: counts('content_items') },
       families: 0, accounts: 0, player_profiles: 0, gems_earned_7d: 0, gems_spent_7d: 0, discoveries_7d: 0,
       deletion_requests_pending: this.deletions.filter(d => d.status === 'pending').length,
       latest_publication: p ? { version: p.version, published_at: p.published_at, item_counts: p.item_counts } : null };
@@ -106,6 +109,11 @@ export class DemoAdminApi implements AdminApi {
     if (isNew && old) throw new AdminError(`${row.id} already exists`, '23505');
     if (!isNew && !old) throw new AdminError(`no ${row.id}`, 'P0002');
     if (!/^[a-z0-9][a-z0-9_-]{1,63}$/.test(row.id)) throw new AdminError('id: lower-case letters, digits, - and _ only', '23514');
+    const key = (r: Row) => String(table === 'questions' ? r.prompt : r.data?.card || r.data?.fact || r.data?.say || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if ((table === 'questions' || (table === 'content_items' && row.type !== 'line')) && row.status !== 'archived'
+        && list.some(r => r.id !== row.id && r.status !== 'archived' && (table === 'questions' || r.type === row.type) && key(r) === key({ ...old, ...row }))) {
+      throw new AdminError('duplicate key value violates unique constraint: the same words are already in the library', '23505');
+    }
     const goingLive = row.status === 'published' || row.status === 'archived' || old?.status === 'published';
     if (goingLive && (row.status !== old?.status || old?.status === 'published')) this.need('content.publish');
     if (row.status === 'published') {
@@ -130,7 +138,7 @@ export class DemoAdminApi implements AdminApi {
   // What publishing would put live now, by section:id, without the bookkeeping fields (as the database compares them).
   private snapshot() {
     const out: Record<string, string> = {};
-    const sections: Array<[string, CatalogTable]> = [['questions', 'questions'], ['collectibles', 'collectibles'], ['vehicles', 'vehicles'], ['expeditions', 'expeditions'], ['rewards', 'reward_definitions']];
+    const sections: Array<[string, CatalogTable]> = [['questions', 'questions'], ['collectibles', 'collectibles'], ['vehicles', 'vehicles'], ['expeditions', 'expeditions'], ['rewards', 'reward_definitions'], ['library', 'content_items']];
     for (const [section, t] of sections) {
       for (const r of this.tables[t].filter(x => x.status === 'published')) {
         const { updated_at: _u, content_version: _v, ...body } = r;
@@ -147,7 +155,7 @@ export class DemoAdminApi implements AdminApi {
   }
   private counts() {
     const live = (t: CatalogTable) => this.tables[t].filter(r => r.status === 'published').length;
-    return { questions: live('questions'), collectibles: live('collectibles'), vehicles: live('vehicles'), accessories: 0, expeditions: live('expeditions') };
+    return { questions: live('questions'), collectibles: live('collectibles'), vehicles: live('vehicles'), accessories: 0, expeditions: live('expeditions'), library: live('content_items') };
   }
 
   async preview(): Promise<Preview> {
