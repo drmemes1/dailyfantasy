@@ -3,6 +3,7 @@
 //                                         id, the first area not done yet) to content/landmarks.json, as drafts tagged
 //                                         with the area. Places already there are never removed or changed. With
 //                                         "towns" (their English names on Wikidata), only places inside those towns.
+//   node tools/landmarks.mts area [id] --dry   the same, printing only
 //   node tools/landmarks.mts find [N]     the first area again: the N most notable places near "home"
 // Places already in the file keep their status, brief, art and facts; new ones arrive as drafts. Needs query.wikidata.org
 // (with the proxy: NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt). The art is drawn by hand
@@ -50,7 +51,7 @@ export function rowsFrom(bindings: Binding[]): WikiRow[] {
   });
 }
 
-const [cmd, nArg] = process.argv.slice(2);
+const [cmd, nArg] = process.argv.slice(2).filter(a => a !== '--dry');
 if (cmd === 'find') {
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
   const { lat, lon, radiusKm } = doc.home;
@@ -87,9 +88,9 @@ if (cmd === 'find') {
   const added = kept.map(l => ({ ...l, id: ids.has(l.id) ? `${l.id}-${a.id}`.slice(0, 49) : l.id, area: a.id,
     status: 'draft', brief: null, art: null, reviewed: [], created: today, updated: today }));
   doc.places = [...have, ...added];
-  fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
+  if (!process.argv.includes('--dry')) fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
   console.log(`${a.name}: ${added.length} new places added as drafts (${left.length} left out)`);
-  for (const l of added) console.log(`  ${l.id}  ${l.name}  (${l.kind}; ${l.facts.description ?? ''})`);
+  for (const l of added) console.log(`  ${l.id}  ${l.name}  (${l.kind}; ${l.qid}; ${l.lat}, ${l.lon}; ${l.facts.description ?? ''})`);
   for (const l of left.slice(0, 15)) console.log(`  left out: ${l.name} (${l.why})`);
 } else {
   console.log('usage: node tools/landmarks.mts area [id] | find [N]');
