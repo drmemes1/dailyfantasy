@@ -22497,6 +22497,262 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "bayonne-public-library",
+      "qid": "Q4874699",
+      "osm": false,
+      "name": "Bayonne Public Library",
+      "kind": "library",
+      "lat": 40.67172,
+      "lon": -74.11566,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bayonne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bayonne-public-library-day.png",
+        "night": "assets/landmarks/bayonne-public-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bayonne's library opened in 1904. Andrew Carnegie, a rich man who loved books, helped pay for it, just like many libraries across America.",
+        "spot": "Look, Bayonne's grand old library with its row of columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stephen-r-gregg-park",
+      "qid": null,
+      "osm": true,
+      "name": "Stephen R. Gregg Park",
+      "kind": "park",
+      "lat": 40.68205,
+      "lon": -74.11405,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bayonne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stephen-r-gregg-park-day.png",
+        "night": "assets/landmarks/stephen-r-gregg-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big park sits right on Newark Bay. People fish from its pier and watch big ships sail by.",
+        "spot": "There's Stephen R. Gregg Park, right by the bay!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "chief-john-t-brennan-fire-museum",
+      "qid": "Q4874700",
+      "osm": false,
+      "name": "Chief John T. Brennan Fire Museum",
+      "kind": "museum",
+      "lat": 40.68102,
+      "lon": -74.10445,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bayonne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/chief-john-t-brennan-fire-museum-day.png",
+        "night": "assets/landmarks/chief-john-t-brennan-fire-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old firehouse was built in 1875. Now it is a fire museum, full of things firefighters used long ago.",
+        "spot": "Look, Bayonne's old firehouse, now a fire museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hamilton-park",
+      "qid": null,
+      "osm": true,
+      "name": "Hamilton Park",
+      "kind": "park",
+      "lat": 40.72767,
+      "lon": -74.04509,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hamilton-park-day.png",
+        "night": "assets/landmarks/hamilton-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hamilton Park is an old-fashioned park from Victorian times, with a big gazebo in the middle, a playground and a dog run.",
+        "spot": "Look, Hamilton Park and its big gazebo!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "van-vorst-park",
+      "qid": null,
+      "osm": true,
+      "name": "Van Vorst Park",
+      "kind": "park",
+      "lat": 40.71807,
+      "lon": -74.04715,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/van-vorst-park-day.png",
+        "night": "assets/landmarks/van-vorst-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Van Vorst Park was planted more than 150 years ago! It has a pretty old iron fountain, a gazebo and a playground.",
+        "spot": "There's Van Vorst Park and its fountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pier-c-park",
+      "qid": null,
+      "osm": true,
+      "name": "Pier C Park",
+      "kind": "park",
+      "lat": 40.74018,
+      "lon": -74.02576,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pier-c-park-day.png",
+        "night": "assets/landmarks/pier-c-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park is built on a pier out in the Hudson River. It has a playground, a rope net to climb and splash fountains for hot days.",
+        "spot": "Look, Pier C Park, out on the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "barron-arts-center",
+      "qid": "Q110820034",
+      "osm": false,
+      "name": "Barron Arts Center",
+      "kind": "museum",
+      "lat": 40.56103,
+      "lon": -74.27358,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "woodbridge-perth-amboy-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/barron-arts-center-day.png",
+        "night": "assets/landmarks/barron-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This brownstone building opened in 1877 as the first free library in Middlesex County. Today it's an arts center with art shows inside.",
+        "spot": "Look, the Barron Arts Center and its pointy tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "perth-amboy-city-hall",
+      "qid": "Q7170811",
+      "osm": false,
+      "name": "Perth Amboy City Hall",
+      "kind": "city_hall",
+      "lat": 40.50638,
+      "lon": -74.26533,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "woodbridge-perth-amboy-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/perth-amboy-city-hall-day.png",
+        "night": "assets/landmarks/perth-amboy-city-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Perth Amboy's City Hall is one of the oldest city halls in America that is still used today. Its story goes back more than 300 years!",
+        "spot": "There's Perth Amboy's old City Hall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

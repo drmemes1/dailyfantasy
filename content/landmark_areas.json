@@ -1991,7 +1991,8 @@
       "towns": [
         "Bayonne",
         "Constable Hook"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "jersey-city-downtown-nj",
@@ -2006,7 +2007,8 @@
         "Paulus Hook",
         "Hoboken",
         "Journal Square"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "woodbridge-perth-amboy-nj",
@@ -2021,7 +2023,8 @@
         "Perth Amboy",
         "Carteret",
         "Sewaren"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "staten-island-north",
