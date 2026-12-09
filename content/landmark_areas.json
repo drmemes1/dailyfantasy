@@ -983,6 +983,220 @@
         "Woodbury"
       ],
       "done": "2026-12-09"
+    },
+    {
+      "id": "montauk-ny",
+      "name": "Montauk, New York",
+      "lat": 41.04,
+      "lon": -71.93,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Montauk",
+        "East Hampton"
+      ]
+    },
+    {
+      "id": "long-beach-island-nj",
+      "name": "Long Beach Island and Barnegat, New Jersey",
+      "lat": 39.69,
+      "lon": -74.16,
+      "radiusKm": 14,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Long Beach Township",
+        "Barnegat Light",
+        "Ship Bottom",
+        "Beach Haven",
+        "Stafford Township"
+      ]
+    },
+    {
+      "id": "flemington-nj",
+      "name": "Flemington and Clinton, New Jersey",
+      "lat": 40.56,
+      "lon": -74.87,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Flemington",
+        "Raritan Township",
+        "Clinton",
+        "Readington Township"
+      ]
+    },
+    {
+      "id": "lambertville-nj",
+      "name": "Lambertville and the Delaware River, New Jersey",
+      "lat": 40.365,
+      "lon": -74.945,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Lambertville",
+        "Stockton",
+        "Hopewell Township",
+        "West Amwell Township"
+      ]
+    },
+    {
+      "id": "parsippany-nj",
+      "name": "Parsippany, Dover and Lake Hopatcong, New Jersey",
+      "lat": 40.89,
+      "lon": -74.53,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Parsippany-Troy Hills",
+        "Dover",
+        "Rockaway Township",
+        "Hopatcong",
+        "Roxbury Township",
+        "Denville"
+      ]
+    },
+    {
+      "id": "sparta-nj",
+      "name": "Sparta, Newton and the Kittatinny ridge, New Jersey",
+      "lat": 41.05,
+      "lon": -74.7,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Sparta",
+        "Newton",
+        "Vernon Township",
+        "Hamburg",
+        "Andover"
+      ]
+    },
+    {
+      "id": "ringwood-nj",
+      "name": "Ringwood and West Milford, New Jersey",
+      "lat": 41.1,
+      "lon": -74.32,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Ringwood",
+        "West Milford",
+        "Wanaque"
+      ]
+    },
+    {
+      "id": "katonah-ny",
+      "name": "Katonah, Bedford and North Salem, New York",
+      "lat": 41.26,
+      "lon": -73.68,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Bedford",
+        "Katonah",
+        "North Salem",
+        "Lewisboro",
+        "Mount Kisco"
+      ]
+    },
+    {
+      "id": "hartford-ct",
+      "name": "Hartford, Connecticut",
+      "lat": 41.764,
+      "lon": -72.685,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Hartford",
+        "West Hartford",
+        "East Hartford",
+        "Wethersfield"
+      ]
+    },
+    {
+      "id": "essex-ct",
+      "name": "Essex, Old Saybrook and the Connecticut River",
+      "lat": 41.32,
+      "lon": -72.38,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Essex",
+        "Old Saybrook",
+        "Old Lyme",
+        "East Haddam",
+        "Deep River",
+        "Chester"
+      ]
+    },
+    {
+      "id": "new-london-ct",
+      "name": "New London and Waterford, Connecticut",
+      "lat": 41.355,
+      "lon": -72.1,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "New London",
+        "Waterford",
+        "Groton"
+      ]
+    },
+    {
+      "id": "kingston-ny",
+      "name": "Kingston and Saugerties, New York",
+      "lat": 41.98,
+      "lon": -74.0,
+      "radiusKm": 14,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Kingston",
+        "Saugerties",
+        "Ulster",
+        "Rhinebeck"
+      ]
+    },
+    {
+      "id": "new-paltz-ny",
+      "name": "New Paltz and the Shawangunks, New York",
+      "lat": 41.747,
+      "lon": -74.087,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "New Paltz",
+        "Gardiner",
+        "Rosendale",
+        "Highland"
+      ]
+    },
+    {
+      "id": "goshen-ny",
+      "name": "Goshen, Warwick and Middletown, New York",
+      "lat": 41.4,
+      "lon": -74.32,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Goshen",
+        "Warwick",
+        "Middletown",
+        "Chester",
+        "Monroe"
+      ]
     }
   ]
 }
