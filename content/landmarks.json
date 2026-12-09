@@ -5377,6 +5377,710 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "count-basie-theatre",
+      "qid": "Q5176643",
+      "osm": false,
+      "name": "Count Basie Theatre",
+      "kind": "theatre",
+      "lat": 40.349,
+      "lon": -74.0701,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/count-basie-theatre-day.png",
+        "night": "assets/landmarks/count-basie-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This theatre is named after Count Basie, a famous jazz piano player and bandleader who grew up right here in Red Bank.",
+        "spot": "Look, the theatre with the tall glowing sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "two-river-theater",
+      "qid": "Q7859180",
+      "osm": false,
+      "name": "Two River Theater",
+      "kind": "theatre",
+      "lat": 40.3495,
+      "lon": -74.0748,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/two-river-theater-day.png",
+        "night": "assets/landmarks/two-river-theater-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Two River Theater is named after the two rivers beside Red Bank, the Navesink and the Shrewsbury. Actors put on plays here.",
+        "spot": "Look, the theatre with the big glass windows!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "red-bank-station",
+      "qid": "Q7303687",
+      "osm": false,
+      "name": "Red Bank station",
+      "kind": "station",
+      "lat": 40.3484,
+      "lon": -74.0744,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/red-bank-station-day.png",
+        "night": "assets/landmarks/red-bank-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Red Bank's train station was built long ago, in the 1800s, and trains still stop here every day.",
+        "spot": "Look, the old train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marine-park-red-bank-nj",
+      "qid": null,
+      "osm": true,
+      "name": "Marine Park",
+      "kind": "park",
+      "lat": 40.35394,
+      "lon": -74.06502,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marine-park-red-bank-nj-day.png",
+        "night": "assets/landmarks/marine-park-red-bank-nj-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Marine Park sits on the bank of the Navesink River. In very cold winters, iceboats with sails zoom across the frozen river.",
+        "spot": "Look, the park by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "poricy-park",
+      "qid": "Q7230100",
+      "osm": false,
+      "name": "Poricy Park",
+      "kind": "park",
+      "lat": 40.36428,
+      "lon": -74.09209,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/poricy-park-day.png",
+        "night": "assets/landmarks/poricy-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long, long ago the sea covered this land. Today families can find tiny fossil sea shells in Poricy Park's brook.",
+        "spot": "Look, Poricy Park, where the fossils hide!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "huber-woods-park",
+      "qid": "Q34836370",
+      "osm": false,
+      "name": "Huber Woods Park",
+      "kind": "park",
+      "lat": 40.38606,
+      "lon": -74.03367,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/huber-woods-park-day.png",
+        "night": "assets/landmarks/huber-woods-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Huber Woods Park has quiet forest trails and a nature center where you can learn about the animals that live in the woods.",
+        "spot": "Look, Huber Woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "allen-house",
+      "qid": "Q4731691",
+      "osm": false,
+      "name": "Allen House",
+      "kind": "museum",
+      "lat": 40.32403,
+      "lon": -74.06174,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/allen-house-day.png",
+        "night": "assets/landmarks/allen-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Allen House is an old colonial house that was once a tavern, a place where travellers stopped to eat. Now it is a museum.",
+        "spot": "Look, the old colonial house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tinton-falls",
+      "qid": null,
+      "osm": true,
+      "name": "Tinton Falls",
+      "kind": "waterfall",
+      "lat": 40.30455,
+      "lon": -74.10032,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "red-bank-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tinton-falls-day.png",
+        "night": "assets/landmarks/tinton-falls-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The town of Tinton Falls is named after this little waterfall, splashing over the rocks.",
+        "spot": "Look, the little waterfall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "twin-lights",
+      "qid": "Q6982276",
+      "osm": false,
+      "name": "Twin Lights",
+      "kind": "lighthouse",
+      "lat": 40.39669,
+      "lon": -73.98597,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sandy-hook-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/twin-lights-day.png",
+        "night": "assets/landmarks/twin-lights-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Twin Lights is a lighthouse with two towers, one square and one with eight sides. It looks like a castle high on a hill above the sea.",
+        "spot": "Look, the lighthouse castle with two towers!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sandy-hook-lighthouse",
+      "qid": "Q7417304",
+      "osm": false,
+      "name": "Sandy Hook Lighthouse",
+      "kind": "lighthouse",
+      "lat": 40.46163,
+      "lon": -74.00217,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sandy-hook-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sandy-hook-lighthouse-day.png",
+        "night": "assets/landmarks/sandy-hook-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sandy Hook Lighthouse was first lit in 1764, before the United States was a country. It is the oldest working lighthouse in America.",
+        "spot": "Look, America's oldest lighthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mount-mitchell-scenic-overlook",
+      "qid": null,
+      "osm": true,
+      "name": "Mount Mitchell Scenic Overlook",
+      "kind": "park",
+      "lat": 40.40757,
+      "lon": -74.00472,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sandy-hook-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mount-mitchell-scenic-overlook-day.png",
+        "night": "assets/landmarks/mount-mitchell-scenic-overlook-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "From this high hilltop you can look across the bay, and on a clear day see the tall buildings of New York City far away.",
+        "spot": "Look, the lookout on the hilltop!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hartshorne-woods-park",
+      "qid": "Q5675287",
+      "osm": false,
+      "name": "Hartshorne Woods Park",
+      "kind": "park",
+      "lat": 40.3939,
+      "lon": -74.00056,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sandy-hook-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hartshorne-woods-park-day.png",
+        "night": "assets/landmarks/hartshorne-woods-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hartshorne Woods Park is a big, hilly forest beside the Navesink River, with trails for hiking and biking.",
+        "spot": "Look, the big woods on the hills!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "asbury-park-convention-hall",
+      "qid": "Q4803747",
+      "osm": false,
+      "name": "Asbury Park Convention Hall",
+      "kind": "concert_hall",
+      "lat": 40.2236,
+      "lon": -73.9989,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "asbury-park-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/asbury-park-convention-hall-day.png",
+        "night": "assets/landmarks/asbury-park-convention-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Convention Hall stands right on the boardwalk, so the beach and the ocean are just outside. Big concerts have been played here for many years.",
+        "spot": "Look, the grand hall on the boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "infoage-science-center",
+      "qid": null,
+      "osm": true,
+      "name": "InfoAge Science Center",
+      "kind": "museum",
+      "lat": 40.18605,
+      "lon": -74.05944,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "asbury-park-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/infoage-science-center-day.png",
+        "night": "assets/landmarks/infoage-science-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Scientists here were the first to bounce a radio signal off the Moon and hear it come back. Now it is a science museum.",
+        "spot": "Look, the giant dish that talked to the Moon!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sunset-park-asbury-park-nj",
+      "qid": null,
+      "osm": true,
+      "name": "Sunset Park",
+      "kind": "park",
+      "lat": 40.22556,
+      "lon": -74.00628,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "asbury-park-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sunset-park-asbury-park-nj-day.png",
+        "night": "assets/landmarks/sunset-park-asbury-park-nj-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sunset Park wraps around Sunset Lake, a calm lake just a few streets from the ocean, where ducks and geese paddle about.",
+        "spot": "Look, the park by the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jenkinsons-boardwalk",
+      "qid": "Q59315410",
+      "osm": false,
+      "name": "Jenkinson's Boardwalk",
+      "kind": "boardwalk",
+      "lat": 40.0937,
+      "lon": -74.0366,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "point-pleasant-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jenkinsons-boardwalk-day.png",
+        "night": "assets/landmarks/jenkinsons-boardwalk-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Jenkinson's Boardwalk runs right beside the beach, with rides, games and the ocean waves rolling in.",
+        "spot": "Look, the boardwalk with the rides!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jenkinsons-aquarium",
+      "qid": null,
+      "osm": true,
+      "name": "Jenkinson's Aquarium",
+      "kind": "aquarium",
+      "lat": 40.09473,
+      "lon": -74.03649,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "point-pleasant-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jenkinsons-aquarium-day.png",
+        "night": "assets/landmarks/jenkinsons-aquarium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Jenkinson's Aquarium is right on the boardwalk. Inside you can watch penguins waddle and sharks glide by.",
+        "spot": "Look, the aquarium on the boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "squan-beach-life-saving-station",
+      "qid": "Q7581959",
+      "osm": false,
+      "name": "Squan Beach Life Saving Station",
+      "kind": "museum",
+      "lat": 40.1157,
+      "lon": -74.03395,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "point-pleasant-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/squan-beach-life-saving-station-day.png",
+        "night": "assets/landmarks/squan-beach-life-saving-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, brave lifesavers lived in this station and rowed out in boats through the waves to rescue sailors from shipwrecks.",
+        "spot": "Look, the old lifesaving station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "casino-pier",
+      "qid": "Q5048868",
+      "osm": false,
+      "name": "Casino Pier",
+      "kind": "pier",
+      "lat": 39.94296,
+      "lon": -74.06944,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "seaside-heights-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/casino-pier-day.png",
+        "night": "assets/landmarks/casino-pier-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Casino Pier is an amusement park built on a long pier by the ocean, with rides and roller coasters near the waves.",
+        "spot": "Look, the roller coaster on the pier!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "seaside-heights-carousel",
+      "qid": "Q141776748",
+      "osm": false,
+      "name": "Seaside Heights Carousel",
+      "kind": "carousel",
+      "lat": 39.94678,
+      "lon": -74.06978,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "seaside-heights-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/seaside-heights-carousel-day.png",
+        "night": "assets/landmarks/seaside-heights-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old carousel has wooden horses and other animals carved by hand more than 100 years ago.",
+        "spot": "Look, the old carousel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cattus-island-park",
+      "qid": "Q5054173",
+      "osm": false,
+      "name": "Cattus Island Park",
+      "kind": "park",
+      "lat": 39.98615,
+      "lon": -74.12093,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "seaside-heights-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cattus-island-park-day.png",
+        "night": "assets/landmarks/cattus-island-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cattus Island Park has salt marshes and pine woods beside the bay, with a nature center and trails. Ospreys build big nests here.",
+        "spot": "Look, the marsh by the bay!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "breakwater-beach",
+      "qid": null,
+      "osm": true,
+      "name": "Breakwater Beach",
+      "kind": "park",
+      "lat": 39.94297,
+      "lon": -74.07228,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "seaside-heights-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/breakwater-beach-day.png",
+        "night": "assets/landmarks/breakwater-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Breakwater Beach is a water park by the boardwalk, with tall twisty water slides that splash down into pools.",
+        "spot": "Look, the water slides!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

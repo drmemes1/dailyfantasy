@@ -8,11 +8,11 @@
   <path class="ln-thin" d="M123 50 V40"/>
   <g class="window"><path d="M110 66 h2 v3 h-2 z M110 76 h2 v3 h-2 z M122 58 h2 v3 h-2 z M122 70 h2 v3 h-2 z M132 72 h2 v3 h-2 z M156 70 h2 v3 h-2 z"/></g>
   <!-- the bay -->
-  <path class="water ln" d="M4 92 H252 V150 H4 Z"/>
+  <path class="water ln" d="M6 140 Q4 96 40 92 H216 Q252 96 250 140 V150 H6 Z"/>
   <path class="water-dark" d="M4 120 H252 V150 H4 Z" opacity=".4"/>
   <path class="stone" d="M30 104 h24 v2 h-24 z M170 100 h30 v2 h-30 z M90 130 h26 v2 h-26 z M200 128 h20 v2 h-20 z" opacity=".8"/>
   <!-- the hilltop -->
-  <path class="grass ln" d="M4 214 V150 Q60 136 128 140 Q200 136 252 150 V214 Q128 232 4 214 Z"/>
+  <path class="grass ln" d="M4 214 Q2 170 6 150 Q60 136 128 140 Q200 136 252 150 Q254 170 252 214 Q128 232 4 214 Z"/>
   <path class="grass-dark" d="M4 196 Q128 214 252 196 V214 Q128 232 4 214 Z" opacity=".35"/>
   <!-- the overlook terrace and railing -->
   <path class="stone-side ln" d="M40 180 H216 V188 H40 Z"/>

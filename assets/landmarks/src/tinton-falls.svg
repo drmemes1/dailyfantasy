@@ -4,8 +4,8 @@
   <!-- the stream above -->
   <path class="water ln" d="M74 84 C100 76 150 76 182 84 L178 112 H78 Z"/>
   <!-- the banks -->
-  <path class="grass ln" d="M4 210 L4 90 Q40 74 76 84 L82 112 L70 200 Z"/>
-  <path class="grass ln" d="M252 210 L252 92 Q216 74 180 84 L176 112 L190 200 Z"/>
+  <path class="grass ln" d="M70 204 Q20 214 8 196 Q0 140 10 96 Q40 74 76 84 L82 112 Z"/>
+  <path class="grass ln" d="M188 204 Q236 214 248 196 Q256 140 246 96 Q216 74 180 84 L176 112 Z"/>
   <!-- the rock ledge -->
   <path class="stone-side ln" d="M66 112 H190 L196 152 H60 Z"/>
   <path class="stone-dark" d="M72 124 L96 120 L100 136 L76 140 Z M150 120 L176 122 L180 140 L154 138 Z" opacity=".6"/>
