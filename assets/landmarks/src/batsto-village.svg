@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Batsto Village: the pale Italianate mansion with its tall square tower and cupola, a lake in front and the tall pines of the Pine Barrens. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <!-- pines -->
+  <g class="tree-dark ln">
+    <path d="M22 160 L36 100 L50 160 Z"/><path d="M220 158 L234 96 L248 158 Z"/><path d="M198 120 L210 70 L222 120 Z"/>
+  </g>
+  <path class="stone-dark ln" d="M34 160 h4 v10 h-4 z M232 158 h4 v10 h-4 z"/>
+  <!-- the lake -->
+  <path class="water ln" d="M150 222 C170 206 222 204 240 214 C232 230 172 234 150 222 Z"/>
+  <!-- the mansion: main block -->
+  <path class="stone-side ln" d="M186 196 L198 188 V118 L186 126 Z"/>
+  <path class="stone ln" d="M54 196 V126 H186 V196 Z"/>
+  <path class="steel-side ln" d="M48 128 L62 114 H192 L190 128 Z"/>
+  <path class="steel-dark ln" d="M190 128 L192 114 L202 108 L200 120 Z"/>
+  <!-- porch -->
+  <path class="steel-side ln" d="M50 172 H190 L196 166 H56 Z"/>
+  <g class="stone ln"><path d="M56 196 h4 v-24 h-4 z M84 196 h4 v-24 h-4 z M152 196 h4 v-24 h-4 z M180 196 h4 v-24 h-4 z"/></g>
+  <!-- windows -->
+  <g class="window"><path d="M64 136 h8 v14 h-8 z M80 136 h8 v14 h-8 z M152 136 h8 v14 h-8 z M168 136 h8 v14 h-8 z M66 178 h8 v12 h-8 z M164 178 h8 v12 h-8 z"/></g>
+  <!-- the tall tower -->
+  <path class="stone-side ln" d="M140 196 L150 190 V56 L140 62 Z"/>
+  <path class="stone ln" d="M104 196 V62 H140 V196 Z"/>
+  <path class="steel-side ln" d="M100 64 L108 56 H150 L144 64 Z"/>
+  <path class="stone ln" d="M100 104 H144 V110 H100 Z"/>
+  <g class="window"><path d="M110 90 V76 A4 4 0 0 1 118 76 V90 Z M126 90 V76 A4 4 0 0 1 134 76 V90 Z M112 130 h8 v14 h-8 z M124 130 h8 v14 h-8 z M114 160 h16 v36 h-16 z"/></g>
+  <!-- the cupola -->
+  <path class="stone-side ln" d="M134 56 L140 52 V36 L134 40 Z"/>
+  <path class="stone ln" d="M110 56 V40 H134 V56 Z"/>
+  <path class="window" d="M114 52 V44 H120 V52 Z M124 52 V44 H130 V52 Z"/>
+  <path class="steel-dark ln" d="M106 40 L122 24 L142 38 L136 40 Z"/>
+  <path class="ln-thin" d="M122 24 V14"/>
+</svg>

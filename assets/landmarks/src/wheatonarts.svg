@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- WheatonArts: the glass studio with its tall chimney and the furnace glowing through the wide door, and giant colourful blown-glass shapes on the lawn in front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="130" r="18"/><circle cx="228" cy="126" r="18"/></g>
+  <!-- the tall chimney -->
+  <path class="brick-side ln" d="M168 104 L176 99 V26 L168 31 Z"/>
+  <path class="brick ln" d="M152 104 V31 H168 V104 Z"/>
+  <path class="stone ln" d="M150 36 V30 L154 27 H178 L170 31 H150 Z"/>
+  <path class="stone-dark" d="M152 48 h16 v3 h-16 z" opacity=".7"/>
+  <!-- the studio -->
+  <path class="stone-side ln" d="M204 186 L216 178 V108 L204 116 Z"/>
+  <path class="stone ln" d="M44 186 V116 H204 V186 Z"/>
+  <path class="roof ln" d="M38 118 L64 84 H190 L210 118 Z"/>
+  <path class="roof-side ln" d="M210 118 L190 84 L202 78 L222 110 Z"/>
+  <!-- the clerestory of windows -->
+  <path class="steel-side ln" d="M84 92 V78 H170 V92 Z"/>
+  <path class="window" d="M90 90 h10 v-9 h-10 z M106 90 h10 v-9 h-10 z M122 90 h10 v-9 h-10 z M138 90 h10 v-9 h-10 z M154 90 h10 v-9 h-10 z"/>
+  <path class="window" d="M56 130 h16 v20 h-16 z M176 130 h16 v20 h-16 z"/>
+  <!-- the wide door with the glowing furnace inside -->
+  <path class="stone-dark ln" d="M88 186 V130 H160 V186 Z"/>
+  <path class="steel-dark" d="M94 186 V136 H154 V186 Z"/>
+  <path class="flame-glow" d="M96 186 V140 H152 V186 Z"/>
+  <path class="brick ln" d="M108 186 V156 A16 14 0 0 1 140 156 V186 Z"/>
+  <path class="flame ln" d="M116 186 V162 A8 8 0 0 1 132 162 V186 Z"/>
+  <path class="flame-hot" d="M120 186 V166 A4 4 0 0 1 128 166 V186 Z"/>
+  <!-- giant blown-glass shapes -->
+  <path class="glass ln" d="M40 214 C30 206 30 190 38 184 C36 176 40 170 46 168 C52 170 56 176 54 184 C62 190 62 206 52 214 Z"/>
+  <path class="light" d="M38 192 C36 198 37 204 40 208" opacity=".7"/>
+  <path class="copper ln" d="M182 216 C172 212 170 198 180 192 L178 182 H194 L192 192 C202 198 200 212 190 216 Z"/>
+  <path class="copper-light" d="M180 200 C178 204 179 208 182 211" opacity=".8"/>
+  <circle class="gold ln" cx="214" cy="204" r="12"/>
+  <circle class="flame" cx="210" cy="200" r="4" opacity=".8"/>
+  <circle class="roof ln" cx="70" cy="206" r="8"/>
+</svg>

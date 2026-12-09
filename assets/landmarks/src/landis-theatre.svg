@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Landis Theatre: the smooth cream Art Deco front, stepped up to a tall central fin with stripes, curved corners, glass-block style panels and a rounded marquee wrapping the entrance. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="112" ry="22"/>
+  <ellipse class="stone" cx="128" cy="204" rx="112" ry="20" opacity=".8"/>
+  <!-- the stepped Deco front -->
+  <path class="stone-side ln" d="M204 200 L216 192 V118 L204 126 Z"/>
+  <path class="stone ln" d="M48 200 V134 Q48 126 56 126 H96 V106 H160 V126 H198 Q204 126 204 132 V200 Z"/>
+  <path class="stone-side ln" d="M160 126 L170 120 V100 L160 106 Z"/>
+  <path class="stone-side ln" d="M96 106 L106 100 H170 L160 106 Z"/>
+  <!-- speed-line bands -->
+  <g class="copper"><path d="M48 140 H96 V144 H48 Z M48 150 H96 V154 H48 Z M160 140 H204 V144 H160 Z M160 150 H204 V154 H160 Z"/></g>
+  <!-- the tall central fin -->
+  <path class="copper-dark ln" d="M136 172 L144 167 V26 L136 31 Z"/>
+  <path class="copper ln" d="M120 172 V38 Q120 30 128 30 Q136 30 136 38 V172 Z"/>
+  <path class="copper-light" d="M123 166 V40 Q123 34 127 34 V166 Z" opacity=".9"/>
+  <g class="window"><circle cx="128" cy="48" r="2.4"/><circle cx="128" cy="62" r="2.4"/><circle cx="128" cy="76" r="2.4"/><circle cx="128" cy="90" r="2.4"/><circle cx="128" cy="104" r="2.4"/><circle cx="128" cy="118" r="2.4"/><circle cx="128" cy="132" r="2.4"/><circle cx="128" cy="146" r="2.4"/></g>
+  <!-- glass-block panels beside the fin -->
+  <g class="window"><path d="M102 156 V114 H114 V156 Z M142 156 V114 H154 V156 Z"/></g>
+  <path class="ln-thin" d="M102 128 H114 M102 142 H114 M142 128 H154 M142 142 H154 M108 114 V156 M148 114 V156"/>
+  <!-- the rounded marquee -->
+  <path class="gold-dark ln" d="M60 178 Q60 168 70 168 H186 Q196 168 196 178 Z"/>
+  <path class="gold ln" d="M58 180 Q58 166 72 166 H184 Q198 166 198 180 V184 H58 Z"/>
+  <path class="stone ln" d="M68 178 H188 V172 H68 Z"/>
+  <g class="window"><circle cx="64" cy="187" r="2"/><circle cx="78" cy="187" r="2"/><circle cx="92" cy="187" r="2"/><circle cx="106" cy="187" r="2"/><circle cx="120" cy="187" r="2"/><circle cx="134" cy="187" r="2"/><circle cx="148" cy="187" r="2"/><circle cx="162" cy="187" r="2"/><circle cx="176" cy="187" r="2"/><circle cx="190" cy="187" r="2"/></g>
+  <!-- doors and side poster cases -->
+  <path class="stone-dark ln" d="M84 200 V190 H172 V200 Z"/>
+  <path class="window" d="M90 200 V192 H108 V200 Z M118 200 V192 H138 V200 Z M148 200 V192 H166 V200 Z"/>
+  <path class="copper-dark ln" d="M56 200 V160 H70 V200 Z M186 200 V160 H200 V200 Z" opacity=".9"/>
+</svg>

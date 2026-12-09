@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Weymouth Furnace: the old stone ruins with their arched openings, broken walls and a tall stone stack, beside the dark river spilling over a little dam, under the pines. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="118" ry="24" opacity=".35"/>
+  <!-- pines -->
+  <g class="tree-dark ln"><path d="M14 168 L30 96 L46 168 Z"/><path d="M206 150 L222 80 L238 150 Z"/></g>
+  <g class="tree ln"><path d="M40 160 L52 108 L64 160 Z"/></g>
+  <!-- the river and the little dam -->
+  <path class="water ln" d="M196 186 C210 182 230 184 238 190 C226 194 214 198 208 204 C200 212 196 222 188 230 C178 232 166 230 160 226 C174 220 184 212 188 204 C192 196 190 190 196 186 Z"/>
+  <path class="stone-dark ln" d="M188 200 L214 196 L216 201 L190 205 Z"/>
+  <path class="stone" d="M192 207 h4 v6 h-4 z M200 206 h4 v6 h-4 z M208 205 h4 v5 h-4 z" opacity=".85"/>
+  <!-- the tall stone stack -->
+  <path class="stone-side ln" d="M126 150 L134 145 V44 L126 49 Z"/>
+  <path class="stone ln" d="M104 150 V52 H126 V150 Z"/>
+  <path class="ln-thin" d="M104 70 L112 66 M118 84 L126 80 M104 104 L114 100 M116 120 L126 116" opacity=".6"/>
+  <path class="stone-dark ln" d="M104 52 L108 44 L114 50 L120 42 L126 49 Z"/>
+  <!-- the broken walls with arches -->
+  <path class="stone-side ln" d="M164 200 L174 194 V136 L164 142 Z"/>
+  <path class="stone ln" d="M64 200 V136 L74 128 L84 138 L96 130 L104 140 L126 138 L140 130 L152 140 L164 142 V200 Z"/>
+  <g class="grass-dark ln"><path d="M74 200 V168 A12 12 0 0 1 98 168 V200 Z M112 200 V168 A12 12 0 0 1 136 168 V200 Z"/></g>
+  <path class="stone-dark" d="M142 152 h12 v8 h-12 z M70 150 h10 v6 h-10 z" opacity=".7"/>
+  <path class="ln-thin" d="M64 156 H74 M98 156 H112 M136 160 H164 M64 182 H74 M140 182 H164" opacity=".5"/>
+  <!-- tumbled stones -->
+  <g class="stone-dark ln"><path d="M44 208 l8 -6 l10 4 l-4 7 z"/><path d="M150 216 l8 -5 l8 4 l-6 6 z"/></g>
+</svg>

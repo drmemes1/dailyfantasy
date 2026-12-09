@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Eagle Theatre: the small brick theatre on the town's main street, with a white stone gable on top, a row of arched upstairs windows and a bright little marquee over the doors. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="20"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="108" ry="22"/>
+  <ellipse class="stone" cx="128" cy="204" rx="108" ry="20" opacity=".8"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M192 200 L208 190 V86 L192 96 Z"/>
+  <path class="brick ln" d="M64 200 V96 H192 V200 Z"/>
+  <!-- the gable on top -->
+  <path class="stone ln" d="M58 98 L128 52 L198 98 Z"/>
+  <path class="stone-side ln" d="M198 98 L128 52 L136 48 L210 90 Z"/>
+  <path class="brick ln" d="M84 92 L128 64 L172 92 Z"/>
+  <circle class="stone ln" cx="128" cy="80" r="8"/>
+  <circle class="window" cx="128" cy="80" r="4.5"/>
+  <path class="stone ln" d="M60 104 V96 H196 V104 Z"/>
+  <!-- arched upstairs windows -->
+  <g class="stone ln"><path d="M76 146 V120 A9 9 0 0 1 94 120 V146 Z M104 146 V120 A9 9 0 0 1 122 120 V146 Z M134 146 V120 A9 9 0 0 1 152 120 V146 Z M162 146 V120 A9 9 0 0 1 180 120 V146 Z"/></g>
+  <g class="window"><path d="M79 144 V120 A6 6 0 0 1 91 120 V144 Z M107 144 V120 A6 6 0 0 1 119 120 V144 Z M137 144 V120 A6 6 0 0 1 149 120 V144 Z M165 144 V120 A6 6 0 0 1 177 120 V144 Z"/></g>
+  <path class="stone" d="M64 152 h128 v4 h-128 z"/>
+  <path class="ln-thin" d="M64 152 H192 M64 156 H192"/>
+  <!-- doors -->
+  <path class="stone-dark ln" d="M84 200 V180 H172 V200 Z"/>
+  <path class="window" d="M90 200 V184 H108 V200 Z M118 200 V184 H138 V200 Z M148 200 V184 H166 V200 Z"/>
+  <!-- the little marquee -->
+  <path class="steel-side ln" d="M70 176 L186 176 L198 168 L82 168 Z"/>
+  <path class="steel ln" d="M70 178 H186 V164 H70 Z"/>
+  <path class="gold ln" d="M76 174 H180 V168 H76 Z"/>
+  <g class="window"><circle cx="74" cy="181" r="2"/><circle cx="88" cy="181" r="2"/><circle cx="102" cy="181" r="2"/><circle cx="116" cy="181" r="2"/><circle cx="130" cy="181" r="2"/><circle cx="144" cy="181" r="2"/><circle cx="158" cy="181" r="2"/><circle cx="172" cy="181" r="2"/><circle cx="184" cy="181" r="2"/></g>
+  <!-- lamps either side -->
+  <path class="stone-dark ln" d="M70 200 v-12 h4 v12 z M182 200 v-12 h4 v12 z"/>
+  <circle class="window ln" cx="72" cy="186" r="3"/><circle class="window ln" cx="184" cy="186" r="3"/>
+</svg>

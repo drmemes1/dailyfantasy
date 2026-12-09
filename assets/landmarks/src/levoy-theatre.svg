@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Levoy Theatre: the old cream main-street theatre with its rounded top, big upstairs windows, a glowing marquee over the doors and a tall red blade sign at the corner. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="112" ry="22"/>
+  <ellipse class="stone" cx="128" cy="204" rx="112" ry="20" opacity=".8"/>
+  <!-- the hall behind -->
+  <path class="brick-side ln" d="M200 200 L216 190 V92 L200 102 Z"/>
+  <path class="brick ln" d="M188 102 L204 92 H216 L200 102 Z"/>
+  <!-- the front, with its rounded top -->
+  <path class="stone ln" d="M52 200 V96 H86 Q128 58 170 96 H200 V200 Z"/>
+  <path class="stone-side ln" d="M86 96 Q128 58 170 96 L166 100 Q128 68 90 100 Z"/>
+  <path class="ln-thin" d="M52 104 H200"/>
+  <!-- the round window in the top -->
+  <circle class="stone-dark ln" cx="128" cy="86" r="9"/>
+  <circle class="window" cx="128" cy="86" r="5.5"/>
+  <!-- big upstairs windows -->
+  <g class="stone-dark ln"><path d="M66 150 V112 H98 V150 Z M112 150 V112 H144 V150 Z M158 150 V112 H190 V150 Z"/></g>
+  <g class="window"><path d="M70 146 V116 H94 V146 Z M116 146 V116 H140 V146 Z M162 146 V116 H186 V146 Z"/></g>
+  <path class="ln-thin" d="M82 116 V146 M128 116 V146 M174 116 V146 M70 128 H94 M116 128 H140 M162 128 H186"/>
+  <!-- doors -->
+  <path class="stone-dark ln" d="M70 200 V178 H186 V200 Z"/>
+  <path class="window" d="M76 200 V182 H96 V200 Z M104 200 V182 H124 V200 Z M132 200 V182 H152 V200 Z M160 200 V182 H180 V200 Z"/>
+  <!-- the marquee -->
+  <path class="gold-dark ln" d="M56 174 L200 174 L212 166 L68 166 Z"/>
+  <path class="roof ln" d="M56 176 H200 V160 H56 Z"/>
+  <path class="stone ln" d="M64 171 H192 V165 H64 Z"/>
+  <g class="gold"><circle cx="60" cy="179" r="2"/><circle cx="74" cy="179" r="2"/><circle cx="88" cy="179" r="2"/><circle cx="102" cy="179" r="2"/><circle cx="116" cy="179" r="2"/><circle cx="130" cy="179" r="2"/><circle cx="144" cy="179" r="2"/><circle cx="158" cy="179" r="2"/><circle cx="172" cy="179" r="2"/><circle cx="186" cy="179" r="2"/><circle cx="200" cy="179" r="2"/></g>
+  <!-- the blade sign at the corner -->
+  <path class="roof-side ln" d="M50 158 L56 154 V40 L50 44 Z"/>
+  <path class="roof ln" d="M34 158 V44 H50 V158 Z"/>
+  <path class="gold ln" d="M30 46 L42 28 L54 46 Z"/>
+  <g class="window"><circle cx="42" cy="56" r="2.4"/><circle cx="42" cy="70" r="2.4"/><circle cx="42" cy="84" r="2.4"/><circle cx="42" cy="98" r="2.4"/><circle cx="42" cy="112" r="2.4"/><circle cx="42" cy="126" r="2.4"/><circle cx="42" cy="140" r="2.4"/></g>
+</svg>

@@ -18401,6 +18401,326 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "wheatonarts",
+      "qid": null,
+      "osm": true,
+      "name": "WheatonArts",
+      "kind": "museum",
+      "lat": 39.4107,
+      "lon": -75.0206,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wheatonarts-day.png",
+        "night": "assets/landmarks/wheatonarts-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At WheatonArts, glassmakers blow hot, glowing glass into vases and shapes. There is a whole museum full of American glass, too!",
+        "spot": "Look, WheatonArts, where glass is made!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "levoy-theatre",
+      "qid": "Q6535828",
+      "osm": false,
+      "name": "Levoy Theatre",
+      "kind": "theatre",
+      "lat": 39.397,
+      "lon": -75.03891,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/levoy-theatre-day.png",
+        "night": "assets/landmarks/levoy-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Levoy Theatre opened more than 100 years ago in Millville. Today people come here for shows, concerts and movies.",
+        "spot": "There's the Levoy Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "landis-theatre",
+      "qid": "Q14705698",
+      "osm": false,
+      "name": "Landis Theatre",
+      "kind": "theatre",
+      "lat": 39.48623,
+      "lon": -75.01704,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/landis-theatre-day.png",
+        "night": "assets/landmarks/landis-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Landis Theatre in Vineland has a smooth, stripy Art Deco front from the 1930s. Now it puts on movies, plays and concerts.",
+        "spot": "Look, the Landis Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "batsto-village",
+      "qid": null,
+      "osm": true,
+      "name": "Batsto Village",
+      "kind": "museum",
+      "lat": 39.64376,
+      "lon": -74.64917,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/batsto-village-day.png",
+        "night": "assets/landmarks/batsto-village-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Batsto is a whole old village in the Pine Barrens, with a big mansion with a tall tower. Long ago, workers here made iron for the American Revolution.",
+        "spot": "Look, Batsto Village and its tall tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hammonton-lake-park",
+      "qid": null,
+      "osm": true,
+      "name": "Hammonton Lake Park",
+      "kind": "park",
+      "lat": 39.62863,
+      "lon": -74.78996,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hammonton-lake-park-day.png",
+        "night": "assets/landmarks/hammonton-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hammonton, the town around this lake park, calls itself the Blueberry Capital of the World. Yum!",
+        "spot": "There's Hammonton Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "weymouth-furnace",
+      "qid": null,
+      "osm": true,
+      "name": "Weymouth Furnace",
+      "kind": "park",
+      "lat": 39.51812,
+      "lon": -74.77904,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/weymouth-furnace-day.png",
+        "night": "assets/landmarks/weymouth-furnace-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "These old stone ruins are all that is left of an ironworks from long, long ago. Now it is a quiet park by the Great Egg Harbor River.",
+        "spot": "Look, the old stone ruins of Weymouth Furnace!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "eagle-theatre",
+      "qid": null,
+      "osm": true,
+      "name": "Eagle Theatre",
+      "kind": "theatre",
+      "lat": 39.6354,
+      "lon": -74.80199,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/eagle-theatre-day.png",
+        "night": "assets/landmarks/eagle-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Eagle Theatre in Hammonton is more than 100 years old. It opened when movies had no sound, and now it puts on plays and musicals.",
+        "spot": "There's the Eagle Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fire-island-lighthouse",
+      "qid": null,
+      "osm": true,
+      "name": "Fire Island Lighthouse",
+      "kind": "lighthouse",
+      "lat": 40.63218,
+      "lon": -73.21918,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fire-island-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fire-island-lighthouse-day.png",
+        "night": "assets/landmarks/fire-island-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall lighthouse wears black and white stripes so sailors can spot it in the daytime. At night its light shines out over the ocean.",
+        "spot": "Look, the stripy Fire Island Lighthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "robert-moses-state-park",
+      "qid": null,
+      "osm": true,
+      "name": "Robert Moses State Park",
+      "kind": "beach",
+      "lat": 40.62642,
+      "lon": -73.24433,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fire-island-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/robert-moses-state-park-day.png",
+        "night": "assets/landmarks/robert-moses-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This sandy beach is on Fire Island, a long, skinny island with a bay on one side and the big Atlantic Ocean on the other.",
+        "spot": "Look, Robert Moses beach and its tall water tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sagtikos-manor",
+      "qid": null,
+      "osm": true,
+      "name": "Sagtikos Manor",
+      "kind": "museum",
+      "lat": 40.70239,
+      "lon": -73.27528,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fire-island-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sagtikos-manor-day.png",
+        "night": "assets/landmarks/sagtikos-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sagtikos Manor is a very old house. George Washington stayed the night here when he toured Long Island in 1790!",
+        "spot": "There's Sagtikos Manor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
