@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bradley International Airport: the slim control tower with its green glass cab, the low curved terminal with its long glass front, and the runway lights. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="122" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="24" opacity=".35"/>
+  <!-- the runway -->
+  <path class="steel-dark ln" d="M30 226 L236 190 L248 198 L50 232 Z"/>
+  <path class="light" d="M66 224 l16 -2.8 l.5 2 l-16 2.8 Z M112 216 l16 -2.8 l.5 2 l-16 2.8 Z M158 208 l16 -2.8 l.5 2 l-16 2.8 Z M204 200 l16 -2.8 l.5 2 l-16 2.8 Z"/>
+  <g class="gold"><circle cx="36" cy="222" r="2"/><circle cx="80" cy="214" r="2"/><circle cx="124" cy="206" r="2"/><circle cx="168" cy="198" r="2"/><circle cx="212" cy="190" r="2"/></g>
+  <!-- the curved terminal -->
+  <path class="steel-side ln" d="M232 186 L244 178 V150 L232 158 Z"/>
+  <path class="glass ln" d="M70 186 V160 C120 150 184 150 232 158 V186 Z"/>
+  <path class="steel ln" d="M64 160 C116 146 186 144 244 150 L232 158 C184 150 120 150 70 160 Z"/>
+  <path class="ln-thin" d="M92 156 V186 M114 153 V186 M136 152 V186 M158 152 V186 M180 152 V186 M202 154 V186 M220 156 V186 M70 172 C120 164 184 164 232 170"/>
+  <path class="steel-dark ln" d="M138 186 V176 H156 V186 Z"/>
+  <!-- the control tower -->
+  <path class="steel-side ln" d="M58 190 L66 185 V72 L58 77 Z"/>
+  <path class="steel ln" d="M40 190 V77 H58 V190 Z"/>
+  <path class="steel-dark" d="M40 110 h18 v3 h-18 z M40 140 h18 v3 h-18 z M40 168 h18 v3 h-18 z" opacity=".6"/>
+  <path class="window" d="M46 84 h6 v18 h-6 z M46 118 h6 v16 h-6 z M46 148 h6 v14 h-6 z"/>
+  <path class="steel ln" d="M32 77 L68 77 L72 71 L36 71 Z"/>
+  <path class="copper ln" d="M30 71 L70 71 L76 48 L24 48 Z"/>
+  <path class="copper-dark" d="M54 71 L70 71 L76 48 L58 48 Z" opacity=".8"/>
+  <path class="window" d="M30 66 L70 66 L72 58 L28 58 Z" opacity=".55"/>
+  <path class="ln-thin" d="M40 71 L37 48 M50 71 L50 48 M60 71 L63 48"/>
+  <path class="steel-dark ln" d="M20 48 L80 48 L74 40 L26 40 Z"/>
+  <path class="ln-thin cable" d="M42 40 V24 M58 40 V30"/>
+  <circle class="roof ln" cx="42" cy="23" r="2.4"/>
+</svg>
