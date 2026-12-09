@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kingston-Port Ewen Suspension Bridge: two tall green steel lattice towers and swooping cables, high over Rondout Creek. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="106" ry="18"/>
+  <ellipse class="water" cx="128" cy="208" rx="96" ry="22"/>
+  <ellipse class="water-dark" cx="128" cy="213" rx="96" ry="16" opacity=".45"/>
+  <!-- the green banks -->
+  <path class="grass ln" d="M4 210 Q4 178 30 168 L54 168 L54 214 Q20 218 4 210 Z"/>
+  <path class="grass ln" d="M252 210 Q252 178 226 168 L202 168 L202 214 Q236 218 252 210 Z"/>
+  <path class="grass-dark" d="M6 206 Q30 214 54 210 V214 Q20 218 6 210 Z M250 206 Q226 214 202 210 V214 Q236 218 250 210 Z" opacity=".6"/>
+  <!-- towers -->
+  <g>
+    <path class="copper-dark ln" d="M70 214 L76 210 V50 L70 54 Z"/>
+    <path class="copper ln" d="M50 214 L54 54 H70 L70 214 Z"/>
+    <path class="ln-thin" d="M54 70 L70 90 M70 70 L54 90 M54 90 L70 110 M70 90 L54 110 M54 110 L70 130 M70 110 L54 130 M53 150 L70 170 M70 150 L53 170 M52 170 L70 192 M70 170 L52 192"/>
+    <path class="copper-dark ln" d="M48 54 H74 L80 50 H54 Z"/>
+    <path class="copper ln" d="M50 54 V44 H72 V54 Z"/>
+  </g>
+  <g>
+    <path class="copper-dark ln" d="M206 214 L212 210 V50 L206 54 Z"/>
+    <path class="copper ln" d="M186 214 L190 54 H206 L206 214 Z"/>
+    <path class="ln-thin" d="M190 70 L206 90 M206 70 L190 90 M190 90 L206 110 M206 90 L190 110 M190 110 L206 130 M206 110 L190 130 M189 150 L206 170 M206 150 L189 170 M188 170 L206 192 M206 170 L188 192"/>
+    <path class="copper-dark ln" d="M184 54 H210 L216 50 H190 Z"/>
+    <path class="copper ln" d="M186 54 V44 H208 V54 Z"/>
+  </g>
+  <!-- main cables and hangers -->
+  <path class="ln cable" fill="none" d="M62 46 Q128 160 198 46 M62 46 Q34 100 8 132 M198 46 Q224 100 250 132"/>
+  <path class="ln-thin cable" d="M84 92 V138 M100 112 V138 M116 122 V138 M130 126 V138 M144 122 V138 M160 112 V138 M176 92 V138 M44 84 V138 M28 108 V138 M216 84 V138 M232 108 V138"/>
+  <!-- the deck with its truss -->
+  <path class="steel ln" d="M6 138 H250 L252 132 H8 Z"/>
+  <path class="copper-dark ln" d="M6 138 H250 V150 H6 Z"/>
+  <path class="ln-thin cable" d="M10 150 L20 138 L30 150 L40 138 L50 150 M74 150 L84 138 L94 150 L104 138 L114 150 L124 138 L134 150 L144 138 L154 150 L164 138 L174 150 L184 138 M210 150 L220 138 L230 150 L240 138 L250 150"/>
+  <!-- tower legs in front of the deck -->
+  <path class="copper ln" d="M50 214 L52 150 H70 V214 Z"/>
+  <path class="copper ln" d="M186 214 L188 150 H206 V214 Z"/>
+  <path class="ln-thin" d="M52 160 L70 182 M70 160 L52 182"/>
+  <path class="ln-thin" d="M188 160 L206 182 M206 160 L188 182"/>
+</svg>
