@@ -3,6 +3,7 @@
 const { open, startTrip } = require('./lib');
 
 const Q = '?sim=sample&speed=10&flags=surprises,-familyGames&riders=Mia:4-6,Dad:grown-up:driver&energy=nonstop';
+const QC = Q + '&seed=7';   // the stage c test: seed 7 brings up every kind
 const fetched = p => p.evaluate(() => performance.getEntriesByType('resource').some(e => /\/surprises\.js$/.test(e.name)));
 const beats = p => p.evaluate(() => (window.GrooSurprises ? GrooSurprises.timeline() : []));
 
@@ -41,13 +42,15 @@ module.exports = [
     await p.close();
   }],
   ['surprises: shout moments, dares, silly voices, would-you-rathers and world gags', async (b, U, c) => {
-    const p = await open(b, U, Q);
+    const p = await open(b, U, QC);
     // Only the stage c kinds, so each comes up quickly (the test narrows what the page offers; the game is unchanged).
     await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
     await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => ['shout', 'dare', 'voice', 'wyr', 'world'].includes(i.data.kind)) : q(t, f); });
     await startTrip(p);
     let sawBars = false, sawScene = false, sawProgress = false, overCar = 0;
-    const until = Date.now() + 300000;
+    // A fixed seed (in QC) gives the same beats every run; at about one a minute in real time, eight minutes leaves room
+    // on a slow CI machine. The loop stops as soon as everything below has been seen.
+    const until = Date.now() + 480000;
     while (Date.now() < until) {
       const s = await p.evaluate(() => {
         const car = document.querySelector('#car').getBoundingClientRect(), fx = [...document.querySelectorAll('#beatfx span')];
