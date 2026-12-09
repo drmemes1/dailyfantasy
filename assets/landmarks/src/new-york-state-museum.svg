@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New York State Museum: the huge pale marble Cultural Education Center with its stepped top and tall stone fins, and the great mastodon skeleton seen through its glass front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="24" opacity=".35"/>
+  <path class="stone-side" d="M14 208 C60 214 196 214 242 208 L242 200 L14 200 Z" opacity=".7"/>
+  <!-- stepped top -->
+  <path class="stone ln" d="M70 80 V58 H186 V80 Z"/>
+  <path class="stone-side ln" d="M186 80 L196 74 V52 L186 58 Z"/>
+  <path class="stone-side ln" d="M70 58 L80 52 H196 L186 58 Z"/>
+  <!-- the main block -->
+  <path class="stone-side ln" d="M226 198 L238 191 V74 L226 81 Z"/>
+  <path class="stone ln" d="M24 198 V81 H226 V198 Z"/>
+  <path class="stone-side ln" d="M18 81 L30 74 H238 L226 81 Z"/>
+  <!-- tall stone fins -->
+  <g class="stone-side">
+    <path d="M36 88 h6 v66 h-6 z M58 88 h6 v66 h-6 z M80 88 h6 v66 h-6 z M170 88 h6 v66 h-6 z M192 88 h6 v66 h-6 z M214 88 h6 v66 h-6 z"/>
+    <path d="M90 66 h5 v12 h-5 z M116 66 h5 v12 h-5 z M136 66 h5 v12 h-5 z M162 66 h5 v12 h-5 z"/>
+  </g>
+  <path class="stone-dark" d="M24 156 h202 v3 h-202 z" opacity=".55"/>
+  <!-- the glass front -->
+  <path class="glass ln" d="M92 198 V112 H164 V198 Z"/>
+  <path class="ln-thin" d="M110 112 V198 M128 112 V198 M146 112 V198 M92 140 H164 M92 170 H164"/>
+  <!-- the mastodon skeleton inside -->
+  <g class="stone ln">
+    <path d="M104 152 C106 140 116 134 130 134 C140 134 146 138 148 146 C152 146 156 150 156 156 L150 156 C150 152 148 150 146 152 L146 158 L142 158 L142 176 h-5 V158 L120 158 V176 h-5 V158 C110 158 106 156 104 152 Z"/>
+  </g>
+  <path class="light ln" d="M152 152 C158 154 160 164 154 170 C152 166 152 160 150 156 Z"/>
+  <path class="ln-thin" d="M118 140 V152 M124 138 V152 M130 136 V152 M136 137 V152"/>
+  <!-- steps -->
+  <path class="stone-side ln" d="M86 198 H170 L176 206 H80 Z"/>
+</svg>

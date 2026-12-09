@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- National Museum of Dance: the long old spa bathhouse with its red tile roof, row of arched windows and a little entrance tower, among the park trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="18" cy="130" r="16"/><circle cx="238" cy="128" r="16"/></g>
+  <g class="tree ln"><circle cx="32" cy="150" r="12"/><circle cx="224" cy="150" r="12"/></g>
+  <!-- the long low building -->
+  <path class="stone-side ln" d="M222 196 L232 190 V128 L222 134 Z"/>
+  <path class="sand ln" d="M34 196 V134 H222 V196 Z"/>
+  <path class="roof ln" d="M26 136 L44 112 H226 L230 136 Z"/>
+  <path class="roof-side ln" d="M230 136 L226 112 L238 124 L234 132 Z"/>
+  <path class="ln-thin" d="M34 126 H226 M40 119 H226"/>
+  <!-- arched windows -->
+  <g class="stone ln">
+    <path d="M44 188 V160 A9 9 0 0 1 62 160 V188 Z M70 188 V160 A9 9 0 0 1 88 160 V188 Z M168 188 V160 A9 9 0 0 1 186 160 V188 Z M194 188 V160 A9 9 0 0 1 212 160 V188 Z"/>
+  </g>
+  <g class="window">
+    <path d="M47 186 V160 A6 6 0 0 1 59 160 V186 Z M73 186 V160 A6 6 0 0 1 85 160 V186 Z M171 186 V160 A6 6 0 0 1 183 160 V186 Z M197 186 V160 A6 6 0 0 1 209 160 V186 Z"/>
+    <path d="M48 140 h10 v8 h-10 z M74 140 h10 v8 h-10 z M172 140 h10 v8 h-10 z M198 140 h10 v8 h-10 z"/>
+  </g>
+  <!-- the entrance block with its tower -->
+  <path class="sand ln" d="M100 196 V100 H156 V196 Z"/>
+  <path class="stone-side ln" d="M156 196 L164 191 V95 L156 100 Z"/>
+  <path class="roof ln" d="M94 102 L128 74 L162 102 Z"/>
+  <path class="roof-side" d="M128 74 L162 102 H152 Z" opacity=".8"/>
+  <path class="stone ln" d="M110 196 V160 A18 18 0 0 1 146 160 V196 Z"/>
+  <path class="window" d="M115 196 V162 A13 13 0 0 1 141 162 V196 Z"/>
+  <path class="ln-thin" d="M128 150 V196"/>
+  <path class="window" d="M116 112 V126 a12 12 0 0 1 24 0 V112 Z"/>
+</svg>

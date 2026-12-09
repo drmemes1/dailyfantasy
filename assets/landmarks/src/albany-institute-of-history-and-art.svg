@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Albany Institute of History & Art: the old brick museum with its pale stone columned entrance and arched windows, home of Albany's history and two Egyptian mummies. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <path class="stone-side" d="M24 208 C70 214 186 214 232 208 L232 200 L24 200 Z" opacity=".7"/>
+  <!-- the main building -->
+  <path class="brick-side ln" d="M218 198 L230 191 V86 L218 93 Z"/>
+  <path class="brick ln" d="M38 198 V93 H218 V198 Z"/>
+  <path class="stone ln" d="M32 93 L44 86 H230 L218 93 Z"/>
+  <path class="stone ln" d="M34 100 V92 H222 V100 Z"/>
+  <path class="stone" d="M38 146 h180 v4 h-180 z"/>
+  <path class="ln-thin" d="M38 146 H218 M38 150 H218"/>
+  <!-- arched windows -->
+  <g class="stone ln">
+    <path d="M48 140 V118 A8 8 0 0 1 64 118 V140 Z M72 140 V118 A8 8 0 0 1 88 118 V140 Z M168 140 V118 A8 8 0 0 1 184 118 V140 Z M192 140 V118 A8 8 0 0 1 208 118 V140 Z"/>
+    <path d="M48 188 V166 A8 8 0 0 1 64 166 V188 Z M72 188 V166 A8 8 0 0 1 88 166 V188 Z M168 188 V166 A8 8 0 0 1 184 166 V188 Z M192 188 V166 A8 8 0 0 1 208 166 V188 Z"/>
+  </g>
+  <g class="window">
+    <path d="M51 138 V118 A5 5 0 0 1 61 118 V138 Z M75 138 V118 A5 5 0 0 1 85 118 V138 Z M171 138 V118 A5 5 0 0 1 181 118 V138 Z M195 138 V118 A5 5 0 0 1 205 118 V138 Z"/>
+    <path d="M51 186 V166 A5 5 0 0 1 61 166 V186 Z M75 186 V166 A5 5 0 0 1 85 166 V186 Z M171 186 V166 A5 5 0 0 1 181 166 V186 Z M195 186 V166 A5 5 0 0 1 205 166 V186 Z"/>
+  </g>
+  <!-- the stone entrance with columns and a pediment -->
+  <path class="stone ln" d="M96 198 V108 H160 V198 Z"/>
+  <path class="stone ln" d="M90 108 L128 82 L166 108 Z"/>
+  <path class="stone-side" d="M128 82 L166 108 H156 L128 89 Z" opacity=".8"/>
+  <circle class="window" cx="128" cy="98" r="5"/>
+  <path class="window" d="M114 198 V160 A14 14 0 0 1 142 160 V198 Z"/>
+  <g class="stone ln"><path d="M98 196 V114 h7 V196 Z M151 196 V114 h7 V196 Z"/></g>
+  <path class="window" d="M116 120 h24 v24 h-24 z"/>
+  <path class="ln-thin" d="M128 120 V144 M116 132 H140"/>
+  <path class="stone-side ln" d="M90 198 H166 L170 206 H86 Z"/>
+</svg>

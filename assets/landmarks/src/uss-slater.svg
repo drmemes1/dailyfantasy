@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- USS Slater: the long grey World War II destroyer escort tied up on the Hudson, with its stepped bridge, tall mast and small gun turrets. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="108" ry="14"/>
+  <ellipse class="water" cx="128" cy="200" rx="124" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="208" rx="124" ry="22" opacity=".45"/>
+  <path class="light" d="M24 208 h26 M200 214 h28" opacity=".6"/>
+  <!-- the hull -->
+  <path class="steel-side ln" d="M14 158 L236 158 L222 196 L40 196 Z"/>
+  <path class="steel ln" d="M10 150 L246 146 L236 158 L14 158 Z"/>
+  <path class="steel-dark" d="M36 188 L226 188 L222 196 L40 196 Z" opacity=".7"/>
+  <path class="ln-thin" d="M18 166 L232 166"/>
+  <!-- deck houses and the bridge -->
+  <path class="steel ln" d="M70 148 V128 H176 V147 Z"/>
+  <path class="steel-side ln" d="M176 147 L184 142 V123 L176 128 Z"/>
+  <path class="steel ln" d="M84 128 V106 H140 V128 Z"/>
+  <path class="steel-side ln" d="M140 128 L148 123 V101 L140 106 Z"/>
+  <path class="steel ln" d="M92 106 V90 H128 V106 Z"/>
+  <path class="window" d="M94 94 h6 v5 h-6 z M104 94 h6 v5 h-6 z M114 94 h6 v5 h-6 z M88 112 h6 v6 h-6 z M100 112 h6 v6 h-6 z M126 112 h6 v6 h-6 z"/>
+  <!-- the funnel -->
+  <path class="steel-dark ln" d="M150 128 L154 104 H170 L168 128 Z"/>
+  <!-- the mast -->
+  <path class="steel-dark ln" d="M108 90 h4 V40 h-4 Z"/>
+  <path class="ln-thin cable" d="M96 56 H124 M100 70 H120 M110 40 L60 148 M110 40 L190 146"/>
+  <!-- the gun turrets fore and aft -->
+  <path class="steel ln" d="M36 150 V140 Q36 134 44 134 H56 Q62 134 62 140 V150 Z"/>
+  <path class="steel-dark ln" d="M38 138 L18 132 L18 136 L38 142 Z"/>
+  <path class="steel ln" d="M194 146 V136 Q194 130 202 130 H214 Q220 130 220 136 V146 Z"/>
+  <path class="steel-dark ln" d="M218 134 L238 128 L238 132 L218 138 Z"/>
+  <!-- portholes -->
+  <g class="window"><circle cx="60" cy="172" r="2.5"/><circle cx="80" cy="172" r="2.5"/><circle cx="100" cy="172" r="2.5"/><circle cx="160" cy="172" r="2.5"/><circle cx="180" cy="172" r="2.5"/></g>
+</svg>

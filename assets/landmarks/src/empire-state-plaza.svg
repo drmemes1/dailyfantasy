@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Empire State Plaza: the tall white Corning Tower, the row of four matching towers, the round "Egg" theatre on its stem and the long reflecting pool. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <!-- the plaza deck -->
+  <path class="stone-side ln" d="M6 204 L250 204 L250 212 L6 212 Z"/>
+  <path class="stone ln" d="M20 170 L236 170 L250 204 L6 204 Z"/>
+  <!-- the four agency towers in a row -->
+  <g>
+    <path class="stone-side ln" d="M186 170 L192 166 V70 L186 74 Z"/>
+    <path class="stone ln" d="M170 170 V74 H186 V170 Z"/>
+    <path class="stone-side ln" d="M222 170 L228 166 V70 L222 74 Z"/>
+    <path class="stone ln" d="M206 170 V74 H222 V170 Z"/>
+  </g>
+  <path class="ln-thin" d="M174 74 V170 M182 74 V170 M210 74 V170 M218 74 V170"/>
+  <!-- the Corning Tower -->
+  <path class="stone-side ln" d="M150 170 L160 164 V18 L150 24 Z"/>
+  <path class="stone ln" d="M116 170 V24 H150 V170 Z"/>
+  <path class="stone ln" d="M112 30 V20 H154 V30 Z"/>
+  <path class="ln-thin" d="M124 30 V170 M133 30 V170 M142 30 V170"/>
+  <g class="window">
+    <path d="M118 40 h4 v6 h-4 z M126 40 h5 v6 h-5 z M135 40 h5 v6 h-5 z M144 40 h4 v6 h-4 z M118 70 h4 v6 h-4 z M126 70 h5 v6 h-5 z M135 70 h5 v6 h-5 z M144 70 h4 v6 h-4 z M118 100 h4 v6 h-4 z M126 100 h5 v6 h-5 z M135 100 h5 v6 h-5 z M144 100 h4 v6 h-4 z M118 130 h4 v6 h-4 z M126 130 h5 v6 h-5 z M135 130 h5 v6 h-5 z M144 130 h4 v6 h-4 z"/>
+  </g>
+  <path class="ln-thin" d="M133 20 V6"/>
+  <!-- the Egg on its stem -->
+  <path class="stone-side ln" d="M54 170 L70 170 L68 130 L56 130 Z"/>
+  <path class="stone ln" d="M20 124 C20 96 104 96 104 124 C104 142 82 148 62 148 C42 148 20 142 20 124 Z"/>
+  <path class="stone-side" d="M88 104 C102 110 106 124 100 134 C94 142 80 146 68 147 C86 140 96 128 88 104 Z" opacity=".8"/>
+  <path class="stone-dark" d="M24 120 C40 126 84 126 100 120 C84 130 40 130 24 120 Z" opacity=".45"/>
+  <!-- the reflecting pool -->
+  <path class="water ln" d="M36 184 L220 184 L228 198 L28 198 Z"/>
+  <path class="light" d="M60 190 h40 v2 h-40 z M150 192 h40 v2 h-40 z" opacity=".6"/>
+</svg>

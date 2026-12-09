@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Saratoga Performing Arts Center: the huge open-air amphitheatre, its wide sloping roof on tall slim posts over the seats and the lit stage, the lawn and pine woods all around. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <!-- the pine woods behind -->
+  <g class="tree-dark ln"><path d="M6 120 L22 60 L38 120 Z M218 118 L234 58 L250 118 Z M40 110 L54 66 L68 110 Z M190 108 L204 62 L218 108 Z"/></g>
+  <!-- the lawn -->
+  <path class="grass ln" d="M4 214 V150 C60 140 196 140 252 150 V214 C180 226 76 226 4 214 Z"/>
+  <path class="grass-dark" d="M4 200 C70 190 186 190 252 200 V214 C180 226 76 226 4 214 Z" opacity=".35"/>
+  <!-- the stage house at the back -->
+  <path class="stone-side ln" d="M168 112 L178 106 V60 L168 66 Z"/>
+  <path class="stone ln" d="M88 112 V66 H168 V112 Z"/>
+  <path class="stone-side ln" d="M84 66 L94 60 H178 L168 66 Z"/>
+  <!-- the lit stage -->
+  <path class="window" d="M98 150 V104 H158 V150 Z"/>
+  <path class="gold" d="M98 150 L158 150 L164 156 L92 156 Z"/>
+  <!-- the seats, rows rising toward us -->
+  <path class="stone-side ln" d="M54 186 L92 156 H164 L202 186 Z"/>
+  <path class="ln-thin" d="M84 162 H172 M76 168 H180 M68 174 H188 M60 180 H196"/>
+  <!-- slim posts -->
+  <g class="steel-dark ln"><path d="M40 190 V98 h4 V190 Z M212 190 V98 h4 V190 Z M84 156 V88 h3 V156 Z M169 156 V88 h3 V156 Z"/></g>
+  <!-- the great sloping roof -->
+  <path class="steel ln" d="M22 104 L80 80 H176 L234 104 L222 110 H34 Z"/>
+  <path class="steel-side ln" d="M34 110 H222 L234 104 L234 110 L222 116 H34 L22 110 L22 104 Z"/>
+  <path class="ln-thin" d="M80 80 L60 110 M128 80 V110 M176 80 L196 110"/>
+</svg>

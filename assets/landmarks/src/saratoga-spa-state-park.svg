@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Saratoga Spa State Park: the fizzy mineral spring spouting up from its rusty orange rock mound in the creek, tall pines, and the columned brick Hall of Springs behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="26" opacity=".35"/>
+  <!-- the Hall of Springs behind -->
+  <path class="brick-side ln" d="M210 128 L220 122 V76 L210 82 Z"/>
+  <path class="brick ln" d="M120 128 V82 H210 V128 Z"/>
+  <path class="stone ln" d="M116 84 V76 H214 V84 Z"/>
+  <path class="stone ln" d="M126 128 V88 H204 V128 Z"/>
+  <g class="window"><path d="M130 92 h70 v34 h-70 z"/></g>
+  <g class="stone ln"><path d="M130 126 V90 h6 V126 Z M146 126 V90 h6 V126 Z M162 126 V90 h6 V126 Z M178 126 V90 h6 V126 Z M194 126 V90 h6 V126 Z"/></g>
+  <path class="stone ln" d="M124 92 V86 H206 V92 Z"/>
+  <!-- pines -->
+  <g class="tree-dark ln">
+    <path d="M30 150 L46 96 L62 150 Z M70 140 L86 78 L102 140 Z M224 150 L238 104 L252 150 Z"/>
+  </g>
+  <g class="tree ln"><path d="M36 136 L46 104 L56 136 Z M76 120 L86 88 L96 120 Z"/></g>
+  <!-- the creek -->
+  <path class="water ln" d="M6 176 C60 164 120 172 160 168 C200 164 230 166 250 170 L250 192 C200 186 160 196 120 194 C70 192 40 198 6 196 Z"/>
+  <path class="light" d="M30 184 h20 v2 h-20 z M190 178 h24 v2 h-24 z" opacity=".6"/>
+  <!-- the orange mineral mound -->
+  <path class="flame ln" d="M86 184 C90 164 102 154 116 152 C130 154 142 164 146 184 C130 190 102 190 86 184 Z"/>
+  <path class="brick-side" d="M120 154 C134 158 144 170 146 184 C138 186 130 188 124 188 C132 176 130 164 120 154 Z" opacity=".8"/>
+  <path class="gold" d="M98 176 c6 -6 14 -8 20 -6 M108 166 c6 -4 12 -4 16 -2" stroke-width="2" opacity=".8"/>
+  <!-- the spouting spring water -->
+  <path class="water ln" d="M112 152 C108 132 106 112 116 90 C126 112 124 132 120 152 Z"/>
+  <path class="light" d="M114 146 C112 130 112 114 116 100 C118 114 118 130 118 146 Z" opacity=".8"/>
+  <g class="water ln"><circle cx="100" cy="104" r="4"/><circle cx="132" cy="98" r="3.5"/><circle cx="96" cy="124" r="3"/><circle cx="136" cy="120" r="3"/></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cohoes Falls: the very wide Mohawk River tumbling down over curving steps of dark layered rock in a broad white curtain, seen from the overlook rail. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <!-- trees on the far bank -->
+  <g class="tree-dark ln"><circle cx="20" cy="80" r="16"/><circle cx="60" cy="72" r="14"/><circle cx="200" cy="70" r="14"/><circle cx="238" cy="78" r="16"/></g>
+  <g class="tree ln"><circle cx="40" cy="84" r="12"/><circle cx="220" cy="84" r="12"/><circle cx="128" cy="76" r="12"/><circle cx="100" cy="80" r="10"/><circle cx="156" cy="80" r="10"/></g>
+  <!-- the river above -->
+  <path class="water ln" d="M6 98 C60 88 196 88 250 98 L246 112 C180 106 76 106 10 112 Z"/>
+  <!-- the layered rock cliff, curving -->
+  <path class="stone-dark ln" d="M10 112 C76 106 180 106 246 112 L250 176 C180 168 76 168 6 176 Z"/>
+  <path class="stone-side" d="M8 130 C76 124 180 124 248 130 L248 136 C180 130 76 130 8 136 Z M8 152 C76 146 180 146 248 152 L248 158 C180 152 76 152 8 158 Z" opacity=".8"/>
+  <!-- the white water curtain over the rock -->
+  <path class="stone" d="M24 110 C30 130 22 150 30 174 L44 172 C38 150 46 128 40 108 Z M64 108 C70 130 62 152 70 172 L86 171 C80 150 88 128 82 107 Z M104 106 C110 128 102 150 110 170 L130 170 C124 150 132 126 126 106 Z M146 106 C152 128 144 150 152 170 L170 170 C164 150 172 128 166 107 Z M188 107 C194 130 186 150 194 171 L210 172 C204 150 212 130 206 108 Z M224 109 C230 130 222 150 230 174 L242 175 C236 152 244 130 238 111 Z" opacity=".9"/>
+  <path class="water" d="M30 120 v40 M72 118 v42 M114 116 v44 M156 116 v44 M198 118 v42 M232 120 v42" stroke-width="2" opacity=".6"/>
+  <!-- the pool and spray below -->
+  <path class="water ln" d="M6 176 C76 168 180 168 250 176 L246 214 C180 226 76 226 10 214 Z"/>
+  <path class="light" d="M20 180 C60 172 196 172 236 180 C196 188 60 188 20 180 Z" opacity=".8"/>
+  <g class="stone-dark ln"><circle cx="60" cy="196" r="6"/><circle cx="170" cy="200" r="7"/><circle cx="210" cy="192" r="5"/></g>
+  <!-- the overlook rail in front -->
+  <path class="cable ln-thin" d="M10 204 C80 212 176 212 246 204 M10 214 C80 222 176 222 246 214"/>
+  <path class="steel-dark ln" d="M20 216 h4 v-14 h-4 z M76 220 h4 v-12 h-4 z M132 221 h4 v-12 h-4 z M188 220 h4 v-12 h-4 z M232 216 h4 v-14 h-4 z"/>
+</svg>
