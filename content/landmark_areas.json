@@ -104,7 +104,7 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Union Township",
         "Kenilworth",
@@ -161,7 +161,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Millburn",
         "Maplewood",
@@ -332,7 +332,7 @@
         "West Orange",
         "Livingston"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "paterson-nj",

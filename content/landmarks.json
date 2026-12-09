@@ -1473,6 +1473,326 @@
         "fact": "The Summit Playhouse is a small theatre where neighbours put on plays, and it has been doing it for about a hundred years!",
         "spot": "We found the Summit Playhouse!"
       }
+    },
+    {
+      "id": "liberty-hall-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Liberty Hall Museum",
+      "kind": "museum",
+      "lat": 40.67709,
+      "lon": -74.22674,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "union-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/liberty-hall-museum-day.png",
+        "night": "assets/landmarks/liberty-hall-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Liberty Hall was the home of William Livingston, New Jersey's first governor, during the American Revolution. Today it's a museum with big gardens!",
+        "spot": "Look, it's Liberty Hall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "elizabeth-river-parkway",
+      "qid": null,
+      "osm": true,
+      "name": "Elizabeth River Parkway",
+      "kind": "park",
+      "lat": 40.70317,
+      "lon": -74.24987,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "union-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/elizabeth-river-parkway-day.png",
+        "night": "assets/landmarks/elizabeth-river-parkway-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Elizabeth River Parkway is a long, skinny park that follows a little river, with trees and paths for walking and biking.",
+        "spot": "There's the Elizabeth River Parkway!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "paper-mill-playhouse",
+      "qid": "Q7132638",
+      "osm": false,
+      "name": "Paper Mill Playhouse",
+      "kind": "theatre",
+      "lat": 40.72804,
+      "lon": -74.30917,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millburn-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/paper-mill-playhouse-day.png",
+        "night": "assets/landmarks/paper-mill-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Paper Mill Playhouse is a theatre built where an old paper mill used to be. Big musicals with singing and dancing are put on there!",
+        "spot": "Look, Paper Mill Playhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "south-mountain-reservation",
+      "qid": null,
+      "osm": true,
+      "name": "South Mountain Reservation",
+      "kind": "park",
+      "lat": 40.75371,
+      "lon": -74.29542,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millburn-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/south-mountain-reservation-day.png",
+        "night": "assets/landmarks/south-mountain-reservation-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "South Mountain Reservation is a big forest on a mountain, with hiking trails and a waterfall called Hemlock Falls.",
+        "spot": "There's South Mountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "greenwood-gardens",
+      "qid": "Q19880642",
+      "osm": false,
+      "name": "Greenwood Gardens",
+      "kind": "garden",
+      "lat": 40.74429,
+      "lon": -74.30743,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millburn-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/greenwood-gardens-day.png",
+        "night": "assets/landmarks/greenwood-gardens-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Greenwood Gardens is a big old garden with stone steps, terraces and pools, all around a grand old house.",
+        "spot": "Look, Greenwood Gardens!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "south-orange-performing-arts-center",
+      "qid": null,
+      "osm": true,
+      "name": "South Orange Performing Arts Center",
+      "kind": "theatre",
+      "lat": 40.74614,
+      "lon": -74.2609,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millburn-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/south-orange-performing-arts-center-day.png",
+        "night": "assets/landmarks/south-orange-performing-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The South Orange Performing Arts Center is a theatre where people come to watch concerts, shows and movies.",
+        "spot": "There's the South Orange arts center!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "south-orange-station",
+      "qid": "Q7568073",
+      "osm": false,
+      "name": "South Orange station",
+      "kind": "station",
+      "lat": 40.74583,
+      "lon": -74.26083,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millburn-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/south-orange-station-day.png",
+        "night": "assets/landmarks/south-orange-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At South Orange station the trains run up high above the street. Trains from here can go all the way to New York City!",
+        "spot": "Look, South Orange station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "turtle-back-zoo",
+      "qid": null,
+      "osm": true,
+      "name": "Turtle Back Zoo",
+      "kind": "zoo",
+      "lat": 40.76735,
+      "lon": -74.28009,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "west-orange-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/turtle-back-zoo-day.png",
+        "night": "assets/landmarks/turtle-back-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Turtle Back Zoo is named after a big rock nearby that looks like a turtle's shell! It has penguins, giraffes and bears.",
+        "spot": "Look, it's Turtle Back Zoo!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "thomas-edison-national-historical-park",
+      "qid": "Q7789244",
+      "osm": false,
+      "name": "Thomas Edison National Historical Park",
+      "kind": "museum",
+      "lat": 40.78361,
+      "lon": -74.23361,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "west-orange-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thomas-edison-national-historical-park-day.png",
+        "night": "assets/landmarks/thomas-edison-national-historical-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Thomas Edison, the famous inventor, had his big laboratory here. His team worked on movies, music records and batteries!",
+        "spot": "There's Thomas Edison's laboratory!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "eagle-rock-reservation",
+      "qid": null,
+      "osm": true,
+      "name": "Eagle Rock Reservation",
+      "kind": "park",
+      "lat": 40.80303,
+      "lon": -74.23809,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "west-orange-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/eagle-rock-reservation-day.png",
+        "night": "assets/landmarks/eagle-rock-reservation-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Eagle Rock is a park on top of a tall cliff. From the lookout you can see all the way to the tall buildings of New York City!",
+        "spot": "Look up at Eagle Rock!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
