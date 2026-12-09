@@ -1932,6 +1932,181 @@
         "Bethpage",
         "Amityville"
       ]
+    },
+    {
+      "id": "linden-roselle-nj",
+      "name": "Linden, Roselle and Kenilworth, New Jersey",
+      "lat": 40.645,
+      "lon": -74.25,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Linden",
+        "Roselle",
+        "Roselle Park",
+        "Kenilworth"
+      ]
+    },
+    {
+      "id": "hillside-maplewood-nj",
+      "name": "Hillside, Irvington, Maplewood and South Orange, New Jersey",
+      "lat": 40.72,
+      "lon": -74.25,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Hillside",
+        "Irvington",
+        "Maplewood",
+        "South Orange"
+      ]
+    },
+    {
+      "id": "newark-downtown-nj",
+      "name": "Downtown Newark and the Ironbound, New Jersey",
+      "lat": 40.737,
+      "lon": -74.17,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Newark",
+        "Ironbound",
+        "Harrison"
+      ]
+    },
+    {
+      "id": "bayonne-nj",
+      "name": "Bayonne, New Jersey",
+      "lat": 40.67,
+      "lon": -74.11,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Bayonne",
+        "Constable Hook"
+      ]
+    },
+    {
+      "id": "jersey-city-downtown-nj",
+      "name": "Downtown Jersey City and Hoboken, New Jersey",
+      "lat": 40.725,
+      "lon": -74.04,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Exchange Place",
+        "Paulus Hook",
+        "Hoboken",
+        "Journal Square"
+      ]
+    },
+    {
+      "id": "woodbridge-perth-amboy-nj",
+      "name": "Woodbridge, Perth Amboy and Carteret, New Jersey",
+      "lat": 40.54,
+      "lon": -74.28,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Woodbridge",
+        "Perth Amboy",
+        "Carteret",
+        "Sewaren"
+      ]
+    },
+    {
+      "id": "staten-island-north",
+      "name": "St. George and the North Shore, Staten Island",
+      "lat": 40.64,
+      "lon": -74.09,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "St. George",
+        "Tompkinsville",
+        "Livingston",
+        "Rosebank"
+      ]
+    },
+    {
+      "id": "staten-island-south",
+      "name": "Tottenville and the South Shore, Staten Island",
+      "lat": 40.53,
+      "lon": -74.19,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Tottenville",
+        "Great Kills",
+        "Huguenot",
+        "Eltingville"
+      ]
+    },
+    {
+      "id": "bay-ridge-sunset-park",
+      "name": "Bay Ridge and Sunset Park, Brooklyn",
+      "lat": 40.64,
+      "lon": -74.02,
+      "radiusKm": 3.5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Bay Ridge",
+        "Sunset Park",
+        "Dyker Heights"
+      ]
+    },
+    {
+      "id": "downtown-brooklyn",
+      "name": "Downtown Brooklyn, Brooklyn Heights and DUMBO",
+      "lat": 40.695,
+      "lon": -73.99,
+      "radiusKm": 2.5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Brooklyn Heights",
+        "DUMBO",
+        "Downtown Brooklyn",
+        "Fort Greene"
+      ]
+    },
+    {
+      "id": "park-slope-grand-army",
+      "name": "Park Slope and Grand Army Plaza, Brooklyn",
+      "lat": 40.672,
+      "lon": -73.975,
+      "radiusKm": 2.5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Park Slope",
+        "Prospect Heights",
+        "Gowanus"
+      ]
+    },
+    {
+      "id": "south-brooklyn",
+      "name": "Coney Island, Sheepshead Bay and Marine Park, Brooklyn",
+      "lat": 40.59,
+      "lon": -73.93,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Coney Island",
+        "Brighton Beach",
+        "Sheepshead Bay",
+        "Marine Park"
+      ]
     }
   ]
 }
