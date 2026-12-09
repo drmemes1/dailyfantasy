@@ -19,18 +19,31 @@ export function troubleFromCode(code: number): LocationTrouble {
   return code === 1 ? 'denied' : code === 3 ? 'timeout' : 'unavailable';
 }
 
-export function browserGPS(clock: Clock): LocationProvider {
-  let id: number | null = null;
+// A still device may report its position once and then go quiet, and an old fix says nothing about now, so it would never
+// count as parked. Starting the watch again every 2 seconds gives fresh fixes from the same spot, which is how stillness
+// is measured. (Asking with getCurrentPosition while a watch runs never answers in Chromium.)
+export function browserGPS(clock: Clock, o: { pollMs?: number } = {}): LocationProvider {
+  let id: number | null = null, again: ReturnType<typeof setInterval> | null = null;
   return {
     kind: 'gps',
     start(onFix, onTrouble = () => {}) {
       if (!('geolocation' in navigator)) return onTrouble(typeof isSecureContext !== 'undefined' && !isSecureContext ? 'insecure' : 'unsupported');
-      id = navigator.geolocation.watchPosition(p => {
+      if (again) return;
+      const got = (p: GeolocationPosition) => {
         const c = p.coords;
         onFix({ lat: c.latitude, lon: c.longitude, accuracy: c.accuracy, speed: c.speed, heading: c.heading, at: clock.now() });
-      }, e => onTrouble(troubleFromCode(e.code)), { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+      };
+      const watch = () => {
+        if (id != null) navigator.geolocation.clearWatch(id);
+        id = navigator.geolocation.watchPosition(got, e => onTrouble(troubleFromCode(e.code)), { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+      };
+      watch(); again = setInterval(watch, o.pollMs ?? 2000);
     },
-    stop() { if (id != null) navigator.geolocation.clearWatch(id); id = null; },
+    stop() {
+      if (again) clearInterval(again);
+      if (id != null) navigator.geolocation.clearWatch(id);
+      id = null; again = null;
+    },
   };
 }
 

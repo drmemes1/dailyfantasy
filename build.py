@@ -9,7 +9,7 @@ shutil.rmtree(S + "/audio", ignore_errors=True)   # no stale recordings from ear
 os.makedirs(S + "/audio", exist_ok=True)
 for f in ("tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "family.js", "together.js", "book.js", "front.js"):
     shutil.copy(f, f"{S}/{f}")
-for d in ("routes", "vendor", "assets"):
+for d in ("routes", "vendor", "assets", ".well-known"):   # .well-known: the Tesla public key (docs/TESLA.md)
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
         shutil.copytree(d, f"{S}/{d}", dirs_exist_ok=True)
 # Juniper's voice (chosen by the owner from the samples, 9 December 2026): Piper's Southern English female voice.

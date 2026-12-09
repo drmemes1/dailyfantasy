@@ -167,7 +167,9 @@ function shell(api: AdminApi, email: string, env: string) {
   const title = h('h1', {});
   const main = h('main', { class: 'content', id: 'content' });
 
+  let shown = 0;   // a page that finishes loading after another was opened is dropped, never drawn over it
   const render = async () => {
+    const mine = ++shown;
     const [raw, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
     const id = ALIASES[raw] ?? raw;
     const allowed = PAGES.filter(p => p.allowed(perms));
@@ -177,9 +179,10 @@ function shell(api: AdminApi, email: string, env: string) {
     title.textContent = page.label;
     main.replaceChildren(h('p', { class: 'loading' }, 'Loading…'));
     try {
-      main.replaceChildren(await page.render({ api, perms }));
+      const el = await page.render({ api, perms });
+      if (mine === shown) main.replaceChildren(el);
     } catch (e: any) {
-      main.replaceChildren(h('div', { class: 'card' }, h('h2', {}, 'This page couldn\'t load'), h('p', { class: 'bad' }, e?.message ?? String(e))));
+      if (mine === shown) main.replaceChildren(h('div', { class: 'card' }, h('h2', {}, 'This page couldn\'t load'), h('p', { class: 'bad' }, e?.message ?? String(e))));
     }
     void rest;
   };

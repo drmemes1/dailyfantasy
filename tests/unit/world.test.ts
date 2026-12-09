@@ -42,6 +42,22 @@ describe('motion', () => {
     expect(m.fix()!.heading).toBeCloseTo(0, 0);
   });
 
+  test('without speed from the browser, a car that stops reads parked within about 7 seconds, not after its driving ages out', () => {
+    const m = createMotion();
+    const fixes = drive(25, 8, undefined, { speed: null, heading: null });
+    for (const f of fixes) m.update(f);
+    const last = fixes[fixes.length - 1];
+    let parkedAt = -1;
+    for (let s = 1; s <= 15; s++) {
+      const now = last.at + s * 1000;
+      m.update({ ...last, at: now });
+      if (m.parked(now)) { parkedAt = s; break; }
+      if (s <= 3) expect(m.parked(now)).toBe(false);   // never straight away
+    }
+    expect(parkedAt).toBeGreaterThan(3);
+    expect(parkedAt).toBeLessThanOrEqual(7);
+  });
+
   test('parked only after 3 seconds still, never with unknown speed or an old fix', () => {
     const m = createMotion();
     for (const f of drive(30, 3)) m.update(f);

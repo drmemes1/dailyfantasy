@@ -29,6 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go{height:64px;padding:0 40px;border-radius:32px;border:0;background:var(--accent);color:#fff;font-size:22px;font-weight:800;white-space:nowrap}
 .quiet{height:52px;padding:0 24px;border-radius:26px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:800}
 
+#parkwait{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(14,30,40,.72)}#parkwait[hidden]{display:none}#parkwait .pw{background:var(--card,#fff);color:var(--ink,#123);border-radius:24px;padding:32px 40px;text-align:center;max-width:min(90vw,520px)}#parkwait h2{font-family:Fredoka,system-ui,sans-serif;font-size:34px;margin:0 0 8px}#parkwait p{font-size:22px;margin:4px 0}#parkwait .pwsmall{font-size:16px;opacity:.75}
 /* ---------- start screen (parked only) ---------- */
 #crewlist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#crewlist .empty{color:var(--mute);font-weight:700}
 .rider{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:22px;border:2px solid #fff;background:#fff;text-align:left;font:inherit}
@@ -287,7 +288,9 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="setupbook" style="display:none"><div class="box"><h2>Card book</h2><div id="setupcards" class="bookcards"></div><button id="setupbookclose" class="soft">Close</button></div></div>
 </div>
 
-<div id="garage"></div>   <!-- src/screens/Garage.tsx, drawn by garage.js when parked -->
+<div id="garage"></div>
+<!-- Covers the front page and the garage until the car is parked (front.js). Nothing under it can be tapped. -->
+<div id="parkwait" hidden><div class="pw"><h2>Park to set up</h2><p>Juniper will wait.</p><p class="pwsmall">She checks that the car is still, using its location.</p><p id="pwwhy" class="pwsmall"></p><p id="pwtesla" class="pwsmall" hidden></p></div></div>   <!-- src/screens/Garage.tsx, drawn by garage.js when parked -->
 
 <div id="game">
   <!-- shown when the map cannot be: waiting for location, map turned off, or a screen without 3D -->
@@ -444,7 +447,9 @@ function listen(max,age){
   return mic.window({waitMs:max,record:false,age,onLevel:showLevel}).then(h=>{if(h.silentMic)micSilent=true;return done(h.spoke)});
 }
 // Who is listening, for the privacy gate: unknown counts as a child (guest mode, or roll call off).
-function audience(who){const rs=(who&&who.who)||(Flags.on('rollCall')?Family.eligible():[]);return{bands:rs.map(r=>r.band),known:rs.length>0}}
+// Who is listening: whoever this turn is for, else everyone riding today (Home's "Who's riding today?"). Nobody set up
+// counts as unknown, and unknown counts as a child, so no clip leaves the car.
+function audience(who){const rs=(who&&who.who)||Family.eligible();return{bands:rs.map(r=>r.band),known:rs.length>0}}
 const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
 let hearAge;
 // One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
@@ -505,7 +510,9 @@ async function treasure(enc){
   let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
   // Words the device could not settle ("the thing that swims and is really really big"): Juniper judges by meaning.
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
-  card('ask',{st:said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!'});
+  // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
+  const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
+  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!')+why});
   await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   const ti=found.length%Math.max(1,D.treasures.length);
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
@@ -789,6 +796,8 @@ async function start(){
   if(Flags.on('economy')&&!E.earning)E.earning=GrooEngine.earnGems(E.bus,E.wallet);
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
+  // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
+  if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     items:()=>Content.query('beat'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
     silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),

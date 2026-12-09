@@ -42,12 +42,26 @@ module.exports = [
   }],
   ['surprises: shout moments, dares, silly voices, would-you-rathers and world gags', async (b, U, c) => {
     const p = await open(b, U, Q);
-    // Only the stage c kinds, so each comes up quickly (the test narrows what the page offers; the game is unchanged).
     await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
-    await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => ['shout', 'dare', 'voice', 'wyr', 'world'].includes(i.data.kind)) : q(t, f); });
+    // Within each category, the kinds not seen yet come first, so each new beat tends to be a new kind. A category is
+    // never emptied: the scheduler keeps a due slot until a beat of that category plays, so an empty one stops them all.
+    await p.evaluate(() => {
+      const q = Content.query, CAT = { world: 'gag', shout: 'shout', dare: 'dare', voice: 'dare', wyr: 'dare' };
+      Content.query = (t, f) => {
+        const all = q(t, f);
+        if (t !== 'beat') return all;
+        const seen = new Set((window.GrooSurprises ? GrooSurprises.timeline() : []).map(x => x.kind));
+        const fresh = i => CAT[i.data.kind] && !seen.has(i.data.kind);
+        const cats = new Set(all.filter(fresh).map(i => CAT[i.data.kind]));
+        const cat = i => CAT[i.data.kind] ?? (i.data.kind === 'gag' ? 'gag' : null);
+        return all.filter(i => !cats.has(cat(i)) || fresh(i));
+      };
+    });
     await startTrip(p);
     let sawBars = false, sawScene = false, sawProgress = false, overCar = 0;
-    const until = Date.now() + 300000;
+    // At about one beat a minute in real time, eight minutes leaves room on a slow CI machine. The loop stops as soon as
+    // everything below has been seen.
+    const until = Date.now() + 480000;
     while (Date.now() < until) {
       const s = await p.evaluate(() => {
         const car = document.querySelector('#car').getBoundingClientRect(), fx = [...document.querySelectorAll('#beatfx span')];

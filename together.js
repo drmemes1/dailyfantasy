@@ -6,7 +6,6 @@
 // It uses the game's own helpers from index.html (clip, listen, say, card, reward, chime and friends)
 // and the engines: S (the session, which decides what may talk) and E (game time and seeded randomness).
 const Together = (() => {
-  const EMOJI = { fox: '🦊', bear: '🐻', owl: '🦉', turtle: '🐢', rabbit: '🐰', dolphin: '🐬', lion: '🦁', panda: '🐼', frog: '🐸', unicorn: '🦄', octopus: '🐙', dino: '🦕' };
   let turns = null, pace = null, pack = null, log = [], t0 = 0, gameTurn = 0, logOn = false;
   const on = f => Flags.on(f);
   const RL = E.rng.fork('family');
@@ -82,7 +81,7 @@ const Together = (() => {
     say('Roll call'); await clip('crew_intro');
     let i = 0;
     for (const r of rs) {
-      say((EMOJI[r.avatar] || '') + ' ' + r.name + (r.driver ? ' · driver' : ''));
+      say(r.name + (r.driver ? ' · driver' : ''));   // no emoji: the Tesla browser has no colour emoji font
       await sayName(r);
       await clip(r.driver ? 'hello_driver' : 'hello' + (i++ % 3 + 1));
       note('roll call', r.name + (r.driver ? ' (driver, ' + (r.joins ? 'plays along' : 'never asked') + ')' : '') + ' · ' + (spoken(r) || 'no name said'));
@@ -251,6 +250,6 @@ const Together = (() => {
 
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, EMOJI, log: () => log, sayName, quiet: () => !!pace && pace.quiet() };
+  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, quiet: () => !!pace && pace.quiet() };
 })();
 Together.init();

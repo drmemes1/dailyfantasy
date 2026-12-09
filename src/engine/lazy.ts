@@ -3,9 +3,11 @@
 import type * as Screens from '../screens/index';
 import type * as Ai from './ai/index';
 import type * as Surprises from '../surprises/index';
+import type * as Tesla from '../tesla/index';
 export type GrooScreens = typeof Screens;
 export type GrooAi = typeof Ai;
 export type GrooSurprises = typeof Surprises;
+export type GrooTesla = typeof Tesla;
 
 const loading = new Map<string, Promise<unknown>>();
 function load<T>(src: string, name: string): Promise<T> {
@@ -27,3 +29,4 @@ function load<T>(src: string, name: string): Promise<T> {
 export const loadScreens = (src = 'screens.js') => load<GrooScreens>(src, 'GrooScreens');
 export const loadAi = (src = 'ai.js') => load<GrooAi>(src, 'GrooAi');
 export const loadSurprises = (src = 'surprises.js') => load<GrooSurprises>(src, 'GrooSurprises');
+export const loadTesla = (src = 'tesla.js') => load<GrooTesla>(src, 'GrooTesla');

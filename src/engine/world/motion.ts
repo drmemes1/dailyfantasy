@@ -35,7 +35,10 @@ export function createMotion(): Motion {
     track.push(here);
     while (track.length && here.at - track[0].at > 10000) track.shift();
     if (sp != null && !isNaN(sp) && sp >= 0) return sp * MPS_TO_MPH;
-    const old = track.find(p => here.at - p.at >= 3000);
+    // The most recent point at least 3 seconds back, so a car that has just stopped reads still after about 3 seconds
+    // rather than after its moving points age out of the 10-second track.
+    let old: (LatLon & { at: number }) | undefined;
+    for (let i = track.length - 1; i >= 0; i--) if (here.at - track[i].at >= 3000) { old = track[i]; break; }
     return old ? miles(old, here) / ((here.at - old.at) / 3600000) : null;
   }
 

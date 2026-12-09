@@ -187,3 +187,13 @@ say: Some dinosaurs had feathers, a bit like birds today.
 
 id: amb_breathe
 say: Let's all take one big slow breath together. In, and out. Lovely.
+
+# ---- arrival moments (the teslaLink flag: from the route set in the car's navigation; never the place's name)
+id: arrive_half
+say: We're halfway there! Keep your eyes open for treasure.
+
+id: arrive_ten
+say: About ten minutes to go! Let's see what else we can find before we get there.
+
+id: arrive_almost
+say: We're almost there! What a great trip, explorers.

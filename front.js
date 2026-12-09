@@ -5,8 +5,8 @@
 const Front = (() => {
   let onStart = () => {}, view = 'home', started = false, ready = false;
   const on = f => Flags.on(f);
-  const emoji = () => Together.EMOJI;
-  const avatars = () => Family.AVATARS.map(a => ({ id: a, emoji: emoji()[a] }));
+  // Bundled pictures, not emoji: the Tesla browser has no colour emoji font (vendor/avatars, Twemoji, CC-BY 4.0).
+  const avatars = () => Family.AVATARS.map(a => ({ id: a, img: 'vendor/avatars/' + a + '.svg' }));
 
   // What every rider form needs: Family decides what a rider may hold, the one-driver rule and the limit of eight.
   function choices() {
@@ -100,14 +100,45 @@ const Front = (() => {
     if (link && spot && link.parentElement !== spot) spot.appendChild(link);
   }
 
+  // RULES section 0: nobody touches the screen while the car is moving, and unknown speed counts as moving. Until the car
+  // has been still for a few seconds (GrooEngine.parkedWatch, its own location watch), the front page and the garage are
+  // covered by "Park to set up" and nothing under it takes a tap or a key. No location (refused, or no fix) stays covered.
+  // Simulated drives (?sim=) are desk tests: their route starts with the trip, so before it there is no location at all.
+  // With the family's Tesla linked (teslaLink flag), tapping the cover asks the car its gear (tesla.js, coverTap): 'P'
+  // opens the page for a minute at a time; real movement covers it again at once.
+  let watch = null, lockTimer = null, gearUntil = 0, car = null;
+  function tesla() {
+    if (!on('teslaLink')) return Promise.resolve(null);
+    const token = () => { const l = window.GrooCloud && GrooCloud.link && GrooCloud.link(); return l && l.token ? 'Device ' + l.token : null; };
+    return GrooEngine.loadTesla().then(X => ({ X, car: car = car || X.teslaCar({ token }) })).catch(() => null);
+  }
+  function lock(on) {
+    $('#parkwait').hidden = !on;
+    for (const id of ['#setup', '#garage']) { const el = $(id); if (el) el.inert = on; }
+  }
+  const unlocked = () => watch.parked() || (Date.now() < gearUntil && !watch.moving());
+  const check = () => {
+    if (started) { stopGuard(); return; }
+    lock(!unlocked());
+    const st = watch.status(), why = $('#pwwhy');   // why it can't lift: location blocked, missing or still on its way
+    if (why) why.textContent = st.source === 'denied' || st.source === 'unavailable' ? st.reason : '';
+  };
+  function guardParked() {
+    if (P.get('sim') || watch) return;
+    watch = GrooEngine.parkedWatch();
+    tesla().then(t => t && t.X.coverTap($('#parkwait'), $('#pwtesla'), t.car, () => { gearUntil = Date.now() + 60000; if (watch) check(); }));
+    check(); lockTimer = setInterval(check, 500);
+  }
+  function stopGuard() { clearInterval(lockTimer); if (watch) watch.stop(); watch = null; lock(false); }
+
   function draw() { if (!ready) return; if (view === 'grown') { drawGrown(); } else { show('home'); drawHome(); } }
   // Called once riders, flags and content are loaded (together.js), so the first visit is never shown by mistake.
-  function init() { ready = true; draw(); }
+  function init() { ready = true; guardParked(); draw(); }
 
   // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
-  function play() { started = true; $('#setup').style.display = 'none'; onStart(); }
+  function play() { if (watch && !unlocked()) return; started = true; stopGuard(); $('#setup').style.display = 'none'; onStart(); }
 
-  return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play };
+  return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play, tesla };
 })();
 // Home's "Let's play" and the garage's "Start the trip" both start the trip (start() in index.html); the garage's Back returns here.
 Front.startWith(start);

@@ -1,5 +1,5 @@
 // Browser checks of the screens: Ask Groo while parked, the map switched off, phone layouts and the diagnostics page.
-const { open, startTrip, home, garage } = require('./lib');
+const { open, startTrip, home, garage, parked, HERE } = require('./lib');
 
 module.exports = [
   // Step F5 (decision D1): the parked screens are React, in screens.js. index.html never lists it; GrooEngine.loadScreens()
@@ -13,17 +13,20 @@ module.exports = [
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() !== 'none', null, { timeout: 20000 }).catch(() => {});
     await p.waitForSelector('#play', { timeout: 20000 });
     // The front page fetches screens.js as soon as it draws, so check index.html's own source, not the live page.
-    c.ok(!/<script[^>]+src="[^"]*(screens|ai|surprises)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js, ai.js or surprises.js: they are fetched when needed');
+    c.ok(!/<script[^>]+src="[^"]*(screens|ai|surprises|tesla)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js, ai.js, surprises.js or tesla.js: they are fetched when needed');
     // Loaded on demand, so not counted.
-    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^surprises\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
+    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^tesla\.js$|^surprises\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
     // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Part A added the front page's glue
     // (front.js, about 6 KB). The surprise layer added its hook (about 2 KB: the beat content rules, the loader and the
     // Silly sounds setting, then the rules for each kind of beat and the map treasures' hooks, about 3.5 KB in all); the layer itself is surprises.js,
     // fetched only with its flag on and not counted here. Cloud speech (serverSpeech in the engine, about 1.2 KB) is
-    // part of every trip that listens.
+    // part of every trip that listens. The front page's parked guard (RULES section 0: "Park to set up" until the car is
+    // still, its own location watch, about 1.6 KB) is part of every visit.
+    // The family Tesla's hooks (loading tesla.js with its flag on, the cover's gear unlock and the arrival moments, about
+    // 0.8 KB); the layer itself is tesla.js, fetched only with teslaLink on and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 182000, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(bytes <= 185000, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -35,11 +38,65 @@ module.exports = [
     await p.close();
   }],
 
+  ['front page: covered while the car moves or its speed is unknown, usable only once parked (RULES section 0)', async (b, U, c) => {
+    const p = await open(b, U, '');
+    await p.waitForSelector('#fvname', { state: 'attached', timeout: 20000 });
+    const covered = () => p.evaluate(() => !document.querySelector('#parkwait').hidden && document.querySelector('#setup').inert);
+    c.ok(await covered(), 'before Juniper knows the speed, the first visit is covered and takes no input');
+    // Drive north at about 25 mph for 8 seconds.
+    let lat = HERE.latitude;
+    for (let i = 0; i < 16; i++) { lat += 0.00005; await p.context().setGeolocation({ ...HERE, latitude: lat }); await p.waitForTimeout(500); if (i === 10) c.ok(await covered(), 'while driving it stays covered'); }
+    c.ok(await covered(), 'still covered at the end of the drive');
+    c.ok(!(await p.click('#fvname', { timeout: 1000, trial: true }).then(() => true, () => false)), 'the name box cannot be tapped while moving');
+    // Stop: once still for a few seconds, the page opens.
+    await parked(p);
+    c.ok(!(await covered()), 'parked: the cover goes away');
+    await p.fill('#fvname', 'Mia');
+    c.ok((await p.inputValue('#fvname')) === 'Mia', 'and the first visit can be filled in');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+    // Location refused: Juniper can never tell it is parked, so the page stays covered.
+    const q = await open(b, U, '', { permissions: [] });
+    await q.waitForSelector('#fvname', { state: 'attached', timeout: 20000 }); await q.waitForTimeout(8000);
+    c.ok(await q.evaluate(() => !document.querySelector('#parkwait').hidden), 'with location refused it stays covered');
+    await q.close();
+  }],
+
+  ['front page with the family Tesla (teslaLink): a tap asks the car once, and only Park opens it', async (b, U, c) => {
+    // No location at all, so only the car can say it is parked. The server is stood in for; the car is "linked".
+    const run = async (gear) => {
+      const p = await open(b, U, '?flags=teslaLink', { permissions: [] });
+      let asks = 0;
+      await p.route('**/api/tesla/car', r => { asks++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ state: 'online', gear, mph: 0, heading: 0, route: null }) }); });
+      await p.evaluate(() => { window.GrooCloud = { link: () => ({ token: 'a'.repeat(64) }) }; });
+      await p.waitForSelector('#parkwait', { state: 'visible', timeout: 20000 });
+      await p.click('#parkwait'); await p.waitForTimeout(1500);
+      const opened = await p.evaluate(() => document.querySelector('#parkwait').hidden);
+      await p.close();
+      return { open: opened, asks };
+    };
+    const P = await run('P'), D = await run('D');
+    c.ok(P.open && P.asks === 1, `in Park, one tap opens the page with one read (${JSON.stringify(P)})`);
+    c.ok(!D.open && D.asks === 1, `in Drive it stays covered (${JSON.stringify(D)})`);
+    const q = await open(b, U, '', { permissions: [] }), got = [];
+    q.on('request', r => got.push(r.url()));
+    await q.waitForSelector('#parkwait', { state: 'visible', timeout: 20000 }); await q.click('#parkwait'); await q.waitForTimeout(1000);
+    c.ok(!got.some(u => /tesla/.test(u)), 'without the flag, tesla.js is never fetched and the car is never asked');
+    await q.close();
+  }],
+
   ['front page: the first visit, then Home with who is riding today', async (b, U, c) => {
     const p = await open(b, U, '');
-    await p.waitForSelector('#fvname', { timeout: 20000 });
+    await p.waitForSelector('#fvname', { timeout: 20000 }); await parked(p);
     c.ok(!(await p.isVisible('#play')), 'a first visit starts with "Add your first explorer"');
     c.ok(await p.isDisabled('#fvnext'), 'a name is needed first');
+    // The Tesla browser has no colour emoji font: avatars are bundled pictures, six to a row, big enough for a fingertip.
+    const av = await p.evaluate(() => { const b = [...document.querySelectorAll('#firstvisit .fr-chips.av button')];
+      return { n: b.length, loaded: b.filter(x => { const i = x.querySelector('img'); return i && i.complete && i.naturalWidth > 0; }).length,
+        rows: new Set(b.map(x => Math.round(x.getBoundingClientRect().top))).size, small: b.filter(x => x.getBoundingClientRect().width < 56).length,
+        text: b.map(x => x.textContent).join('') }; });
+    c.ok(av.n === 12 && av.loaded === 12 && av.text === '', `the 12 avatars are pictures, not emoji (${JSON.stringify(av)})`);
+    c.ok(av.rows === 2 && av.small === 0, 'two rows of six, each at least 56px');
     await p.fill('#fvname', 'Mia'); await p.click('#firstvisit [aria-label="owl"]'); await p.click('#fvnext');
     await p.click('#firstvisit .fr-rides button[data-id="suv"]'); await p.click('#fvdone');
     await p.waitForSelector('#play');
@@ -60,7 +117,7 @@ module.exports = [
     c.ok(JSON.stringify(await p.evaluate(() => Family.eligible().map(r => r.name))) === '["Mia"]', 'only today\'s riders can be asked');
     await p.click('#chatty button[data-v="calm"]');
     c.ok((await p.evaluate(() => Family.energy())) === 'calm', 'how chatty Juniper is, kept');
-    await p.reload(); await p.waitForSelector('#play', { timeout: 20000 });
+    await p.reload(); await p.waitForSelector('#play', { timeout: 20000 }); await parked(p);
     c.ok((await p.getAttribute('#riding .fr-tile:has-text("Leo")', 'aria-pressed')) === 'false', 'today\'s riders are remembered for next time');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
