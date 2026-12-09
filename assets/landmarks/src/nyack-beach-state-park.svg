@@ -1,24 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Nyack Beach State Park: the steep wooded cliffs of Hook Mountain rising over a flat riverside path and a rocky shore on the Hudson. -->
+  <!-- Nyack Beach State Park: the steep rocky face of Hook Mountain rising over a flat riverside path and a rocky shore on the Hudson. -->
   <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
-  <!-- the river on the right -->
-  <path class="water ln" d="M96 140 C150 130 210 128 250 132 V214 C200 222 140 222 110 214 Z"/>
-  <path class="water-dark" d="M120 196 C170 204 220 204 250 196 V214 C200 222 140 222 110 214 Z" opacity=".5"/>
-  <path class="light" d="M170 160 h24 M206 176 h20 M150 184 h18" stroke="none" opacity=".5"/>
-  <!-- Hook Mountain: a tall cliff -->
-  <path class="grass-dark ln" d="M6 210 L6 70 C30 40 66 30 96 44 C122 56 140 82 150 110 L130 150 L60 168 Z"/>
-  <path class="stone-side ln" d="M60 168 L130 150 L150 110 C144 128 138 140 120 150 C110 160 90 162 70 164 Z"/>
-  <path class="stone ln" d="M44 196 L52 120 L80 98 L110 104 L130 150 L60 168 L70 196 Z"/>
-  <path class="stone-dark" d="M58 126 L76 110 L80 140 L62 150 Z M92 112 L106 116 L112 140 L98 144 Z" opacity=".7"/>
-  <path class="ln-thin" d="M66 118 L64 160 M86 106 L88 150 M104 112 L114 146" opacity=".5"/>
-  <!-- trees on top of the mountain -->
-  <g class="tree-dark ln"><circle cx="20" cy="70" r="12"/><circle cx="64" cy="44" r="11"/><circle cx="110" cy="62" r="10"/></g>
-  <g class="tree ln"><circle cx="40" cy="56" r="11"/><circle cx="86" cy="44" r="10"/><circle cx="130" cy="84" r="9"/><circle cx="24" cy="100" r="10"/></g>
+  <!-- the river -->
+  <path class="water ln" d="M8 150 C80 144 180 142 250 146 V212 C180 222 70 222 8 212 Z"/>
+  <path class="water-dark" d="M8 198 C70 206 180 206 250 198 V212 C180 222 70 222 8 212 Z" opacity=".5"/>
+  <path class="light" d="M40 196 h24 M196 192 h20" stroke="none" opacity=".5"/>
+  <!-- Hook Mountain: a wooded hump with a bare rock cliff -->
+  <path class="grass-dark ln" d="M8 140 C20 70 70 34 128 36 C180 38 226 70 248 140 Z"/>
+  <path class="stone-side ln" d="M60 140 L70 92 L100 74 L150 72 L182 90 L196 140 Z"/>
+  <path class="stone ln" d="M66 140 L74 96 L100 80 L134 78 L130 140 Z"/>
+  <path class="ln-thin" d="M84 92 L82 138 M100 84 L102 138 M116 82 L114 138 M150 80 L152 138 M168 90 L172 138" opacity=".5"/>
+  <path class="stone-dark" d="M136 84 L152 82 L156 112 L140 116 Z M170 96 L182 100 L186 126 L174 124 Z" opacity=".7"/>
+  <g class="tree-dark ln"><circle cx="36" cy="96" r="11"/><circle cx="70" cy="58" r="11"/><circle cx="200" cy="64" r="11"/><circle cx="226" cy="104" r="11"/></g>
+  <g class="tree ln"><circle cx="100" cy="46" r="11"/><circle cx="140" cy="44" r="11"/><circle cx="174" cy="52" r="10"/><circle cx="24" cy="126" r="9"/><circle cx="214" cy="128" r="9"/></g>
   <!-- the flat path along the shore -->
-  <path class="grass ln" d="M6 210 L44 196 L70 196 L60 168 L130 150 L110 214 C70 222 30 220 6 210 Z"/>
-  <path class="sand ln" d="M20 210 C50 198 80 186 112 170 C126 162 138 156 148 152 L152 158 C140 164 126 170 116 176 C86 192 58 204 30 214 Z"/>
+  <path class="grass ln" d="M8 138 H248 L248 156 C180 160 80 162 8 160 Z"/>
+  <path class="sand ln" d="M8 146 C80 148 180 146 248 144 V150 C180 152 80 154 8 152 Z"/>
   <!-- rocks along the water -->
-  <g class="stone-side ln"><ellipse cx="128" cy="196" rx="9" ry="5"/><ellipse cx="146" cy="176" rx="8" ry="4"/><ellipse cx="116" cy="210" rx="7" ry="4"/></g>
-  <!-- trees along the path -->
-  <g class="tree ln"><circle cx="30" cy="190" r="9"/><circle cx="84" cy="178" r="8"/></g>
+  <g class="stone-side ln"><ellipse cx="60" cy="168" rx="10" ry="5"/><ellipse cx="128" cy="172" rx="12" ry="5"/><ellipse cx="200" cy="166" rx="9" ry="4"/></g>
 </svg>

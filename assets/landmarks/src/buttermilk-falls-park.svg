@@ -1,33 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Buttermilk Falls Park: a woodland stream tumbling down rocky ledges in foamy white steps into a little pool, with trees all around. -->
+  <!-- Buttermilk Falls Park: a woodland stream tumbling down jagged rocky ledges in foamy white steps into a little pool, with trees all around. -->
   <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
-  <ellipse class="grass" cx="128" cy="208" rx="112" ry="28"/>
-  <!-- the woods behind -->
-  <g class="tree-dark ln"><circle cx="40" cy="70" r="20"/><circle cx="216" cy="66" r="20"/><circle cx="128" cy="40" r="16"/></g>
-  <g class="tree ln"><circle cx="72" cy="52" r="16"/><circle cx="184" cy="48" r="16"/><circle cx="24" cy="104" r="14"/><circle cx="236" cy="102" r="14"/></g>
-  <!-- the rocky ledges: three steps -->
-  <path class="stone-side ln" d="M44 196 L56 70 L104 62 L156 62 L200 70 L212 196 Z"/>
-  <path class="stone ln" d="M56 70 L104 62 L156 62 L200 70 L196 82 L60 82 Z"/>
-  <path class="stone ln" d="M52 116 L204 116 L202 128 L54 128 Z"/>
-  <path class="stone ln" d="M48 156 L208 156 L206 168 L50 168 Z"/>
-  <path class="stone-dark" d="M58 88 L80 86 L78 110 L58 112 Z M178 86 L198 88 L200 112 L180 110 Z M56 132 L76 132 L74 152 L54 152 Z M182 132 L202 132 L204 152 L184 152 Z" opacity=".7"/>
-  <!-- the stream on top -->
-  <path class="water ln" d="M96 66 C110 58 146 58 162 66 L160 74 L98 74 Z"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="30"/>
+  <!-- wooded banks -->
+  <path class="grass-dark ln" d="M8 200 L14 80 C40 60 70 60 90 70 L96 200 Z"/>
+  <path class="grass-dark ln" d="M248 200 L242 80 C216 60 186 60 166 70 L160 200 Z"/>
+  <g class="tree-dark ln"><circle cx="30" cy="70" r="18"/><circle cx="226" cy="66" r="18"/><circle cx="128" cy="36" r="14"/></g>
+  <g class="tree ln"><circle cx="64" cy="56" r="16"/><circle cx="194" cy="52" r="16"/><circle cx="22" cy="120" r="14"/><circle cx="236" cy="124" r="14"/><circle cx="40" cy="160" r="12"/><circle cx="218" cy="162" r="12"/></g>
+  <!-- jagged rock ledges beside the falls -->
+  <path class="stone-side ln" d="M70 196 L78 150 L68 130 L80 100 L74 78 L98 62 L104 196 Z"/>
+  <path class="stone-side ln" d="M186 196 L178 150 L190 128 L176 100 L184 78 L158 62 L152 196 Z"/>
+  <path class="stone-dark" d="M80 106 L94 100 L96 126 L82 130 Z M176 108 L164 102 L162 128 L176 132 Z M84 156 L98 150 L100 178 L86 180 Z" opacity=".7"/>
   <!-- the white water falling down the steps -->
-  <path class="water ln" d="M98 74 H160 L164 116 H94 Z"/>
-  <path class="water ln" d="M90 128 H168 L172 156 H86 Z"/>
-  <path class="water ln" d="M82 168 H176 L180 192 H78 Z"/>
-  <g class="stone" opacity=".9">
-    <path d="M104 76 h4 v38 h-4 z M120 76 h4 v38 h-4 z M136 76 h4 v38 h-4 z M150 76 h4 v38 h-4 z"/>
-    <path d="M98 130 h4 v24 h-4 z M116 130 h4 v24 h-4 z M134 130 h4 v24 h-4 z M152 130 h4 v24 h-4 z"/>
-    <path d="M92 170 h4 v20 h-4 z M112 170 h4 v20 h-4 z M134 170 h4 v20 h-4 z M156 170 h4 v20 h-4 z"/>
+  <path class="water ln" d="M100 62 C112 56 144 56 158 62 L156 104 L102 104 Z"/>
+  <path class="water ln" d="M100 110 H158 L162 150 H96 Z"/>
+  <path class="water ln" d="M94 156 H164 L168 194 H90 Z"/>
+  <g class="stone" opacity=".95">
+    <path d="M108 64 h5 v38 h-5 z M124 62 h5 v40 h-5 z M140 64 h5 v38 h-5 z"/>
+    <path d="M104 112 h5 v36 h-5 z M120 112 h5 v36 h-5 z M136 112 h5 v36 h-5 z M150 112 h5 v36 h-5 z"/>
+    <path d="M98 158 h5 v34 h-5 z M116 158 h5 v34 h-5 z M134 158 h5 v34 h-5 z M152 158 h5 v34 h-5 z"/>
   </g>
-  <g class="stone ln"><ellipse cx="102" cy="118" rx="12" ry="4"/><ellipse cx="128" cy="117" rx="14" ry="4"/><ellipse cx="156" cy="118" rx="12" ry="4"/>
-    <ellipse cx="98" cy="158" rx="12" ry="4"/><ellipse cx="128" cy="157" rx="14" ry="4"/><ellipse cx="160" cy="158" rx="12" ry="4"/></g>
+  <!-- rock steps and foam -->
+  <path class="stone ln" d="M96 104 L162 104 L164 112 L94 112 Z"/>
+  <path class="stone ln" d="M92 150 L166 150 L168 158 L90 158 Z"/>
   <!-- the little pool -->
-  <path class="water ln" d="M60 192 H196 C210 196 212 210 190 214 C150 220 104 220 66 214 C46 210 48 196 60 192 Z"/>
-  <path class="water-dark" d="M58 206 C100 214 160 214 204 206 C200 212 150 220 104 218 C80 217 60 214 58 206 Z" opacity=".6"/>
-  <g class="stone ln"><circle cx="92" cy="194" r="6"/><circle cx="128" cy="192" r="7"/><circle cx="164" cy="194" r="6"/></g>
-  <!-- rocks at the edge -->
-  <g class="stone-side ln"><ellipse cx="40" cy="206" rx="12" ry="7"/><ellipse cx="216" cy="206" rx="12" ry="7"/></g>
+  <path class="water ln" d="M62 194 H194 C212 198 210 212 188 216 C150 222 104 222 68 216 C46 212 46 198 62 194 Z"/>
+  <path class="water-dark" d="M56 208 C100 216 160 216 206 208 C200 214 150 222 104 220 C80 219 60 216 56 208 Z" opacity=".6"/>
+  <g class="stone ln"><circle cx="100" cy="196" r="6"/><circle cx="128" cy="194" r="7"/><circle cx="156" cy="196" r="6"/></g>
+  <g class="stone-side ln"><ellipse cx="50" cy="208" rx="12" ry="7"/><ellipse cx="208" cy="210" rx="12" ry="7"/></g>
 </svg>
