@@ -21121,6 +21121,486 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "thread-city-crossing",
+      "qid": "Q28186651",
+      "osm": false,
+      "name": "Thread City Crossing",
+      "kind": "bridge",
+      "lat": 41.71064,
+      "lon": -72.20929,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thread-city-crossing-day.png",
+        "night": "assets/landmarks/thread-city-crossing-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Giant frogs sit on huge spools of thread at each end of this bridge. Long ago, frogs croaking in the night gave the whole town a fright!",
+        "spot": "Look, the Frog Bridge! Can you see the frogs?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "windham-textile-and-history-museum",
+      "qid": "Q8024200",
+      "osm": false,
+      "name": "Windham Textile and History Museum",
+      "kind": "museum",
+      "lat": 41.71101,
+      "lon": -72.20566,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/windham-textile-and-history-museum-day.png",
+        "night": "assets/landmarks/windham-textile-and-history-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Willimantic was called Thread City because its big mills made thread. This museum shows how mill workers lived and worked long ago.",
+        "spot": "Look, the old thread mill museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-eastern-railroad-museum",
+      "qid": "Q28448554",
+      "osm": false,
+      "name": "Connecticut Eastern Railroad Museum",
+      "kind": "museum",
+      "lat": 41.7149,
+      "lon": -72.2356,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-eastern-railroad-museum-day.png",
+        "night": "assets/landmarks/connecticut-eastern-railroad-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Old trains live here! There is a roundhouse, and a turntable that spins a heavy engine around so it can face the other way.",
+        "spot": "Look, the railroad museum and its roundhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ballard-institute-and-museum-of-puppetry",
+      "qid": "Q24534715",
+      "osm": false,
+      "name": "Ballard Institute and Museum of Puppetry",
+      "kind": "museum",
+      "lat": 41.80479,
+      "lon": -72.24304,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ballard-institute-and-museum-of-puppetry-day.png",
+        "night": "assets/landmarks/ballard-institute-and-museum-of-puppetry-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A whole museum full of puppets! It has thousands of them from all around the world, from little hand puppets to giant ones.",
+        "spot": "Look, the puppet museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mansfield-hollow-lake",
+      "qid": "Q6751654",
+      "osm": false,
+      "name": "Mansfield Hollow Lake",
+      "kind": "park",
+      "lat": 41.76819,
+      "lon": -72.17535,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mansfield-hollow-lake-day.png",
+        "night": "assets/landmarks/mansfield-hollow-lake-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big lake was made by a dam that keeps the rivers from flooding the towns. People fish, paddle and walk in the woods all around it.",
+        "spot": "Look, Mansfield Hollow Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hammonasset-beach-state-park",
+      "qid": "Q3090348",
+      "osm": false,
+      "name": "Hammonasset Beach State Park",
+      "kind": "beach",
+      "lat": 41.26196,
+      "lon": -72.55744,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hammonasset-beach-state-park-day.png",
+        "night": "assets/landmarks/hammonasset-beach-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This is Connecticut's biggest beach park, with more than two miles of sandy shore along the sea. Great for paddling and finding shells!",
+        "spot": "Look, Hammonasset Beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "meigs-point-nature-center",
+      "qid": null,
+      "osm": true,
+      "name": "Meigs Point Nature Center",
+      "kind": "museum",
+      "lat": 41.2525,
+      "lon": -72.54601,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/meigs-point-nature-center-day.png",
+        "night": "assets/landmarks/meigs-point-nature-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At the very tip of Hammonasset Beach, this nature center has a touch tank where you can gently feel crabs and other sea creatures.",
+        "spot": "Look, the nature center by the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "henry-whitfield-state-museum",
+      "qid": "Q14714930",
+      "osm": false,
+      "name": "Henry Whitfield State Museum",
+      "kind": "museum",
+      "lat": 41.27821,
+      "lon": -72.67528,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/henry-whitfield-state-museum-day.png",
+        "night": "assets/landmarks/henry-whitfield-state-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Built way back in 1639, this stone house is the oldest house in Connecticut. Its huge chimney kept the family warm.",
+        "spot": "Look, the oldest house in Connecticut!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "guilford-green",
+      "qid": "Q31816429",
+      "osm": false,
+      "name": "Guilford Green",
+      "kind": "park",
+      "lat": 41.28278,
+      "lon": -72.68167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/guilford-green-day.png",
+        "night": "assets/landmarks/guilford-green-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A big town green with tall trees and paths, where the town has gathered for hundreds of years. In summer there are fairs and concerts.",
+        "spot": "Look, the Guilford Green!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "thimble-islands",
+      "qid": "Q7784200",
+      "osm": false,
+      "name": "Thimble Islands",
+      "kind": "island",
+      "lat": 41.26815,
+      "lon": -72.75204,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thimble-islands-day.png",
+        "night": "assets/landmarks/thimble-islands-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lots of little rocky islands in the sea! Some are so tiny there is only room for one house. People tell stories of pirate treasure here.",
+        "spot": "Look out to sea, the Thimble Islands!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "heublein-tower",
+      "qid": "Q5748144",
+      "osm": false,
+      "name": "Heublein Tower",
+      "kind": "tower",
+      "lat": 41.8259,
+      "lon": -72.7985,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/heublein-tower-day.png",
+        "night": "assets/landmarks/heublein-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This white tower sits on top of Talcott Mountain. From the top you can see for miles and miles over the hills and valleys.",
+        "spot": "Look up on the mountain, the white tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "drake-hill-flower-bridge",
+      "qid": "Q5305602",
+      "osm": false,
+      "name": "Drake Hill Flower Bridge",
+      "kind": "bridge",
+      "lat": 41.86892,
+      "lon": -72.80008,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/drake-hill-flower-bridge-day.png",
+        "night": "assets/landmarks/drake-hill-flower-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old iron bridge over the river is just for walking now. In summer it is covered with flowers from one end to the other!",
+        "spot": "Look, the bridge full of flowers!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "phelps-tavern-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Phelps Tavern Museum",
+      "kind": "museum",
+      "lat": 41.87622,
+      "lon": -72.80101,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/phelps-tavern-museum-day.png",
+        "night": "assets/landmarks/phelps-tavern-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, travellers stopped at this old tavern to eat and rest. Now it is a museum about life in Simsbury long ago.",
+        "spot": "Look, the old tavern museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stratton-brook-state-park",
+      "qid": "Q7622257",
+      "osm": false,
+      "name": "Stratton Brook State Park",
+      "kind": "park",
+      "lat": 41.86371,
+      "lon": -72.83538,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stratton-brook-state-park-day.png",
+        "night": "assets/landmarks/stratton-brook-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A park with a sandy swimming pond in the pine woods, and a flat trail that is great for bikes and walks.",
+        "spot": "Look, Stratton Brook State Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wickham-park",
+      "qid": "Q14715149",
+      "osm": false,
+      "name": "Wickham Park",
+      "kind": "park",
+      "lat": 41.78454,
+      "lon": -72.57703,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "manchester-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wickham-park-day.png",
+        "night": "assets/landmarks/wickham-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big park has gardens in different styles, like a Japanese garden and an English garden, plus ponds and an aviary full of birds.",
+        "spot": "Look, Wickham Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

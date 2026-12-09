@@ -1776,7 +1776,8 @@
         "Willimantic",
         "Coventry",
         "Mansfield"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "guilford-ct",
@@ -1791,7 +1792,8 @@
         "Madison",
         "Branford",
         "Clinton"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "simsbury-ct",
@@ -1806,7 +1808,8 @@
         "Avon",
         "Canton",
         "Farmington"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "manchester-ct",
@@ -1821,7 +1824,8 @@
         "Vernon",
         "Glastonbury",
         "South Windsor"
-      ]
+      ],
+      "done": "2026-12-09"
     }
   ]
 }
