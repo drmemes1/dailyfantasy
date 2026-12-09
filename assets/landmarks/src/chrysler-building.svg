@@ -18,18 +18,20 @@
   <path class="window" opacity=".8" d="M146.4 101.8 L148.8 100.6 L148.8 170.6 L146.4 171.8 Z M153.2 98.4 L155.6 97.2 L155.6 167.2 L153.2 168.4 Z"/>
   <path class="stone-dark" d="M98 140 h44 v3 h-44 z M98 118 h44 v3 h-44 z" opacity=".7"/>
   <path class="steel ln" d="M98 100 L90 104 L98 106 Z M142 100 L150 104 L142 106 Z"/>
-  <g transform="translate(142 92) skewY(-26.57)"><path class="steel-side ln" d="M0 6 V0 A8.8 22 0 0 1 17.6 0 V6 Z"/></g>
-  <path class="steel ln" d="M98 98 V92 A22 22 0 0 1 142 92 V98 Z"/>
-  <g transform="translate(138 80) skewY(-26.57)"><path class="steel-side ln" d="M0 7 V0 A7.2 20 0 0 1 14.4 0 V7 Z"/></g>
-  <path class="steel ln" d="M102 87 V80 A18 20 0 0 1 138 80 V87 Z"/>
-  <g transform="translate(134.5 70) skewY(-26.57)"><path class="steel-side ln" d="M0 8 V0 A5.8 17 0 0 1 11.6 0 V8 Z"/></g>
-  <path class="steel ln" d="M105.5 78 V70 A14.5 17 0 0 1 134.5 70 V78 Z"/>
-  <g transform="translate(131 60) skewY(-26.57)"><path class="steel-side ln" d="M0 9 V0 A4.4 15 0 0 1 8.8 0 V9 Z"/></g>
-  <path class="steel ln" d="M109 69 V60 A11 15 0 0 1 131 60 V69 Z"/>
-  <g transform="translate(128 51) skewY(-26.57)"><path class="steel-side ln" d="M0 10 V0 A3.2 12 0 0 1 6.4 0 V10 Z"/></g>
-  <path class="steel ln" d="M112 61 V51 A8 12 0 0 1 128 51 V61 Z"/>
-  <g transform="translate(125 43) skewY(-26.57)"><path class="steel-side ln" d="M0 11 V0 A2 9 0 0 1 4 0 V11 Z"/></g>
-  <path class="steel ln" d="M115 54 V43 A5 9 0 0 1 125 43 V54 Z"/>
-  <path class="window" d="M99.2 74 L105.7 76.2 L100.1 82.1 Z M103.2 67.5 L109.8 69.2 L104.7 74.9 Z M109.4 63.3 L115.9 64.3 L111.7 70.1 Z M116.8 62.2 L123.2 62.2 L120 68.4 Z M124.1 64.3 L130.6 63.3 L128.3 70.1 Z M130.2 69.2 L136.8 67.5 L135.3 74.9 Z M134.3 76.2 L140.8 74 L139.9 82.1 Z M103 64.7 L108.6 66.7 L103.8 71.2 Z M109 57 L113.8 58.2 L110.2 62.3 Z M117.8 54.5 L122.2 54.5 L120 58.9 Z M126.2 58.2 L131 57 L129.8 62.3 Z M131.4 66.7 L137 64.7 L136.2 71.2 Z M106.1 55.5 L112 57.6 L107 62.3 Z M110.7 48.8 L116.1 50.1 L112.2 54.6 Z M117.4 46.8 L122.6 46.8 L120 51.7 Z M123.9 50.1 L129.3 48.8 L127.8 54.6 Z M128 57.6 L133.9 55.5 L133 62.3 Z M109.4 47.4 L114.5 49.2 L110.2 53.2 Z M118.1 40.3 L121.9 40.3 L120 44 Z M125.5 49.2 L130.6 47.4 L129.8 53.2 Z M112.5 40.3 L116.9 42.1 L113 45.5 Z M118.4 35.1 L121.6 35.1 L120 38.2 Z M123.1 42.1 L127.5 40.3 L127 45.5 Z"/>
-  <path class="steel ln" d="M117.5 36 L120 2 L122.5 36 Z"/>
+  <g transform="translate(127 50) skewY(-26.57)"><path class="steel-side ln" d="M0 50 V0 A2.8 18 0 0 1 5.6 0 V50 Z"/></g>
+  <path class="steel ln" d="M113 100 V50 A7 18 0 0 1 127 50 V100 Z"/>
+  <path class="window" d="M114.6 46.1 L110.2 44.6 L113.9 40.8 Z M122.1 37.6 L117.9 37.6 L120 33.3 Z M129.8 44.6 L125.4 46.1 L126.1 40.8 Z"/>
+  <g transform="translate(130 58) skewY(-26.57)"><path class="steel-side ln" d="M0 42 V0 A4 19 0 0 1 8 0 V42 Z"/></g>
+  <path class="steel ln" d="M110 100 V58 A10 19 0 0 1 130 58 V100 Z"/>
+  <path class="window" d="M112.3 54.7 L107 53 L111.4 48.4 Z M122.4 45.4 L117.6 45.4 L120 40.4 Z M133 53 L127.7 54.7 L128.6 48.4 Z"/>
+  <g transform="translate(133.5 68) skewY(-26.57)"><path class="steel-side ln" d="M0 32 V0 A5.4 21 0 0 1 10.8 0 V32 Z"/></g>
+  <path class="steel ln" d="M106.5 100 V68 A13.5 21 0 0 1 133.5 68 V100 Z"/>
+  <path class="window" d="M109.3 64.2 L103.7 62.2 L108.5 57.4 Z M122.7 54.2 L117.3 54.2 L120 48.6 Z M136.3 62.2 L130.7 64.2 L131.5 57.4 Z"/>
+  <g transform="translate(137.5 78) skewY(-26.57)"><path class="steel-side ln" d="M0 22 V0 A7 22 0 0 1 14 0 V22 Z"/></g>
+  <path class="steel ln" d="M102.5 100 V78 A17.5 22 0 0 1 137.5 78 V100 Z"/>
+  <path class="window" d="M105.9 74.2 L99.9 72 L105.2 66.9 Z M113.4 67 L107.4 65.8 L111.7 60.2 Z M123 64 L117 64 L120 57.8 Z M132.6 65.8 L126.6 67 L128.3 60.2 Z M140.1 72 L134.1 74.2 L134.8 66.9 Z"/>
+  <g transform="translate(142 88) skewY(-26.57)"><path class="steel-side ln" d="M0 12 V0 A8.8 22 0 0 1 17.6 0 V12 Z"/></g>
+  <path class="steel ln" d="M98 100 V88 A22 22 0 0 1 142 88 V100 Z"/>
+  <path class="window" d="M109.7 78.6 L105.5 82.6 L103.4 76.3 Z M115.9 74.8 L110.2 77.1 L110.7 70.1 Z M123.1 74.3 L116.9 74.3 L120 67.9 Z M129.8 77.1 L124.1 74.8 L129.3 70.1 Z M134.5 82.6 L130.3 78.6 L136.6 76.3 Z"/>
+  <path class="steel ln" d="M118 34 L120 2 L122 34 Z"/>
 </svg>
