@@ -12,7 +12,7 @@ id: found2
 say: Ooh, I see a treasure! Listen carefully.
 
 id: heard1
-say: Good thinking! The answer is.
+say: Thanks for answering! The answer is.
 
 id: heard2
 say: I heard you! Let's see. The answer is.
