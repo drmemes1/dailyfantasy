@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Edge: the tall glass Hudson Yards tower with the pointed sky deck sticking out from its side near the top, glass walls and a glass floor; a shorter tower beside it. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="86" ry="18"/>
+  <ellipse class="grass" cx="132" cy="210" rx="100" ry="26"/>
+  <ellipse class="grass-dark" cx="132" cy="216" rx="100" ry="20" opacity=".35"/>
+  <ellipse class="stone-side" cx="134" cy="206" rx="84" ry="14" opacity=".7"/>
+  <!-- the shorter tower behind -->
+  <path class="steel-side ln" d="M206 204 L216 198 V96 L206 102 Z"/>
+  <path class="steel ln" d="M176 204 V102 L186 92 L216 96 L206 102 Z"/>
+  <path class="steel ln" d="M176 204 V102 H206 V204 Z"/>
+  <g class="window"><path d="M181 110 h20 v3 h-20 z M181 122 h20 v3 h-20 z M181 134 h20 v3 h-20 z M181 146 h20 v3 h-20 z M181 158 h20 v3 h-20 z M181 170 h20 v3 h-20 z M181 182 h20 v3 h-20 z"/></g>
+  <!-- the main tower, with its sloping top -->
+  <path class="glass-side ln" d="M164 204 L178 196 V32 L164 40 Z"/>
+  <path class="glass ln" d="M104 204 V24 L164 40 V204 Z"/>
+  <path class="steel-side ln" d="M104 24 L118 18 L178 32 L164 40 Z"/>
+  <path class="glass-side" d="M146 36 L164 40 V204 H146 Z" opacity=".5"/>
+  <path class="ln-thin" d="M124 29 V204 M144 34 V204"/>
+  <g class="window">
+    <path d="M108 54 h12 v3 h-12 z M128 56 h12 v3 h-12 z M148 58 h12 v3 h-12 z"/>
+    <path d="M108 120 h12 v3 h-12 z M128 120 h12 v3 h-12 z M148 120 h12 v3 h-12 z"/>
+    <path d="M108 140 h12 v3 h-12 z M128 140 h12 v3 h-12 z M148 140 h12 v3 h-12 z"/>
+    <path d="M108 160 h12 v3 h-12 z M128 160 h12 v3 h-12 z M148 160 h12 v3 h-12 z"/>
+    <path d="M108 180 h12 v3 h-12 z M128 180 h12 v3 h-12 z M148 180 h12 v3 h-12 z"/>
+  </g>
+  <!-- the pointed sky deck sticking out, with its leaning glass walls -->
+  <path class="steel-dark ln" d="M104 88 L22 90 L104 116 Z"/>
+  <path class="steel ln" d="M104 80 L22 90 L104 96 Z"/>
+  <path class="glass ln" d="M104 64 L18 80 L22 90 L104 80 Z" opacity=".85"/>
+  <path class="glass-side ln" d="M22 90 L104 96 L104 86 L18 82 Z" opacity=".8"/>
+  <path class="ln-thin" d="M46 75 L48 86 M70 71 L72 83 M50 85 L50 92 M76 88 L76 94"/>
+  <path class="window" d="M104 66 h56 v16 h-56 z" opacity=".9"/>
+</svg>

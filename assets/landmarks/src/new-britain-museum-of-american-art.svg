@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Britain Museum of American Art: the long pale stone gallery with a tall glass entrance hall, beside the older brick house it grew from, with Walnut Hill's trees around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <!-- the old brick house on the right -->
+  <path class="brick-side ln" d="M226 190 L236 184 V128 L226 134 Z"/>
+  <path class="brick ln" d="M176 190 V134 H226 V190 Z"/>
+  <path class="steel ln" d="M170 136 L184 116 H228 L238 128 L226 136 Z"/>
+  <g class="window"><path d="M184 144 h10 v14 h-10 z M206 144 h10 v14 h-10 z M184 168 h10 v14 h-10 z M206 168 h10 v14 h-10 z"/></g>
+  <!-- the long stone gallery -->
+  <path class="stone-side ln" d="M20 116 L32 108 H168 L156 116 Z"/>
+  <path class="stone ln" d="M20 196 V116 H156 V196 Z"/>
+  <path class="stone-side ln" d="M156 196 L170 188 V108 L156 116 Z"/>
+  <path class="stone-dark" d="M20 130 h136 v3 h-136 z" opacity=".5"/>
+  <path class="window" d="M30 140 h30 v8 h-30 z M118 140 h30 v8 h-30 z"/>
+  <!-- the tall glass entrance -->
+  <path class="glass-side ln" d="M112 196 L120 190 V92 L112 98 Z"/>
+  <path class="glass ln" d="M70 196 V98 H112 V196 Z"/>
+  <path class="steel ln" d="M66 100 V92 H116 L120 92 V100 Z"/>
+  <path class="ln-thin cable" d="M84 98 V196 M98 98 V196 M70 124 H112 M70 152 H112 M70 176 H112"/>
+  <path class="steel-dark ln" d="M82 196 V178 H100 V196 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="16" cy="170" r="12"/><circle cx="242" cy="196" r="10"/></g>
+  <g class="tree ln"><circle cx="30" cy="190" r="11"/><circle cx="160" cy="200" r="9"/></g>
+</svg>

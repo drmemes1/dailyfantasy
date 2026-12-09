@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Craig House, Monmouth Battlefield: the old wooden farmhouse on the battlefield, a two-storey clapboard house with a lower kitchen wing, chimneys and a big shade tree, beside a split-rail fence. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- big shade tree -->
+  <path class="brick-side ln" d="M210 196 V150 h8 v46 z"/>
+  <g class="tree-dark ln"><circle cx="214" cy="128" r="24"/></g>
+  <g class="tree ln"><circle cx="204" cy="118" r="18"/></g>
+  <!-- the lower kitchen wing on the left -->
+  <path class="brick ln" d="M38 196 V154 H84 V196 Z" opacity="0"/>
+  <path class="stone-side ln" d="M30 196 V152 H84 V196 Z"/>
+  <path class="roof-side ln" d="M24 154 L42 128 L88 128 L88 154 Z"/>
+  <path class="window ln" d="M40 164 h12 v14 h-12 z"/>
+  <path class="brick-side ln" d="M62 196 V168 H74 V196 Z"/>
+  <path class="brick ln" d="M34 132 h10 v-16 h-10 z"/>
+  <!-- the main house -->
+  <path class="stone-side ln" d="M176 196 L190 188 V114 L176 122 Z"/>
+  <path class="stone ln" d="M84 196 V122 H176 V196 Z"/>
+  <path class="ln-thin" d="M84 132 H176 M84 142 H176 M84 152 H176 M84 162 H176 M84 172 H176 M84 182 H176" opacity=".35"/>
+  <path class="roof-side ln" d="M176 124 L192 114 L172 84 L158 88 Z"/>
+  <path class="roof ln" d="M78 124 L104 88 L158 88 L180 124 Z"/>
+  <path class="brick ln" d="M150 92 h12 v-22 h-12 z"/>
+  <g class="window ln"><path d="M96 134 h14 v16 h-14 z M124 134 h14 v16 h-14 z M152 134 h14 v16 h-14 z M96 164 h14 v18 h-14 z M152 164 h14 v18 h-14 z"/></g>
+  <path class="ln-thin" d="M103 134 V150 M131 134 V150 M159 134 V150 M103 164 V182 M159 164 V182"/>
+  <path class="brick-side ln" d="M124 196 V162 H140 V196 Z"/>
+  <path class="stone-side ln" d="M118 196 H146 V202 H118 Z"/>
+  <!-- split-rail fence in front -->
+  <path class="brick ln" d="M20 208 L60 200 L100 208 L140 200 L180 208 L220 200" fill="none" stroke-width="3"/>
+  <path class="ln" d="M60 196 V206 M140 196 V206 M220 196 V206" fill="none"/>
+</svg>

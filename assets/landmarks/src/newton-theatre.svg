@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Newton Theatre: the old brick theatre on the main street, with its stone trim, the lit marquee over the doors and a tall upright sign, between low neighbours. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="24" opacity=".35"/>
+  <path class="stone-side" d="M20 206 H236 L230 196 H26 Z" opacity=".8"/>
+  <!-- neighbouring shops -->
+  <path class="stone ln" d="M20 198 V140 H66 V198 Z"/>
+  <path class="stone-side ln" d="M18 142 V134 H68 V142 Z"/>
+  <g class="window"><path d="M28 152 h12 v12 h-12 z M46 152 h12 v12 h-12 z M28 176 h30 v14 h-30 z"/></g>
+  <path class="brick-side ln" d="M226 198 L236 192 V144 L226 150 Z"/>
+  <path class="brick ln" d="M190 198 V150 H226 V198 Z"/>
+  <g class="window"><path d="M198 160 h10 v12 h-10 z M212 160 h8 v12 h-8 z M198 180 h22 v12 h-22 z"/></g>
+  <!-- the theatre -->
+  <path class="brick ln" d="M66 198 V96 H190 V198 Z"/>
+  <path class="stone ln" d="M62 102 V90 H194 V102 Z"/>
+  <path class="stone ln" d="M110 90 L128 74 L146 90 Z"/>
+  <g class="stone ln"><path d="M80 140 V118 A8 8 0 0 1 96 118 V140 Z M120 140 V118 A8 8 0 0 1 136 118 V140 Z M160 140 V118 A8 8 0 0 1 176 118 V140 Z"/></g>
+  <g class="window"><path d="M83 138 V119 A5 5 0 0 1 93 119 V138 Z M123 138 V119 A5 5 0 0 1 133 119 V138 Z M163 138 V119 A5 5 0 0 1 173 119 V138 Z"/></g>
+  <!-- the marquee -->
+  <path class="stone-side ln" d="M72 166 L184 166 L190 160 L78 160 Z"/>
+  <path class="gold ln" d="M72 166 H184 V150 H72 Z"/>
+  <path class="light" d="M78 154 h100 v8 h-100 z" opacity=".7"/>
+  <g class="flame-hot"><circle cx="80" cy="168" r="2"/><circle cx="96" cy="168" r="2"/><circle cx="112" cy="168" r="2"/><circle cx="128" cy="168" r="2"/><circle cx="144" cy="168" r="2"/><circle cx="160" cy="168" r="2"/><circle cx="176" cy="168" r="2"/></g>
+  <!-- doors -->
+  <path class="window ln" d="M100 198 V176 h56 V198 Z"/>
+  <path class="ln-thin" d="M114 176 V198 M128 176 V198 M142 176 V198"/>
+  <!-- the upright sign -->
+  <path class="roof ln" d="M186 146 V100 h14 V146 Z"/>
+  <g class="flame-hot"><circle cx="193" cy="108" r="2.5"/><circle cx="193" cy="118" r="2.5"/><circle cx="193" cy="128" r="2.5"/><circle cx="193" cy="138" r="2.5"/></g>
+</svg>

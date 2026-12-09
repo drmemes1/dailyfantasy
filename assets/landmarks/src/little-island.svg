@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Little Island: the wavy green park held up above the Hudson River on concrete stems shaped like giant tulips. -->
+  <ellipse class="shadow" cx="150" cy="220" rx="104" ry="18"/>
+  <ellipse class="water ln" cx="128" cy="214" rx="120" ry="30"/>
+  <path class="water-dark" d="M24 222 Q128 250 232 222 Q128 240 24 222 Z" opacity=".7"/>
+  <!-- back row of tulip stems -->
+  <g class="stone-side ln">
+    <path d="M44 196 h6 v-46 h-6 Z M74 196 h6 v-54 h-6 Z M104 196 h6 v-60 h-6 Z M134 196 h6 v-64 h-6 Z M164 196 h6 v-62 h-6 Z M194 196 h6 v-52 h-6 Z"/>
+  </g>
+  <!-- the park on top, rising to hills at the back corners -->
+  <path class="stone-dark ln" d="M24 140 C30 110 44 80 62 72 C78 66 90 90 110 96 C128 100 144 86 160 70 C176 56 196 52 212 62 C226 72 232 104 236 140 C200 148 160 146 128 150 C90 154 54 150 24 140 Z"/>
+  <path class="grass ln" d="M24 134 C30 104 44 74 62 66 C78 60 90 84 110 90 C128 94 144 80 160 64 C176 50 196 46 212 56 C226 66 232 98 236 134 C200 142 160 140 128 144 C90 148 54 144 24 134 Z"/>
+  <path class="grass-dark" d="M40 120 C60 114 90 122 128 126 C170 130 200 118 228 120 C230 126 232 130 236 134 C200 142 160 140 128 144 C90 148 54 144 24 134 C28 128 34 124 40 120 Z" opacity=".5"/>
+  <path class="sand ln" d="M60 132 C80 116 108 110 128 116 C148 122 176 108 200 92 L204 96 C180 114 150 130 126 124 C104 118 84 124 66 136 Z"/>
+  <g class="tree-dark ln"><circle cx="62" cy="68" r="10"/><circle cx="196" cy="52" r="11"/><circle cx="214" cy="64" r="9"/></g>
+  <g class="tree ln"><circle cx="76" cy="84" r="9"/><circle cx="178" cy="64" r="9"/><circle cx="146" cy="98" r="8"/><circle cx="44" cy="108" r="8"/><circle cx="222" cy="104" r="8"/></g>
+  <!-- the front row of tulip pots, flaring up into the park -->
+  <g class="stone ln">
+    <path d="M30 140 L46 156 h6 V204 h6 V156 h6 L80 142 Z"/>
+    <path d="M78 146 L94 162 h6 V208 h6 V162 h6 L128 148 Z"/>
+    <path d="M126 148 L142 164 h6 V210 h6 V164 h6 L176 148 Z"/>
+    <path d="M174 144 L190 160 h6 V206 h6 V160 h6 L226 140 Z"/>
+  </g>
+  <g class="stone-side"><path d="M58 156 h6 L80 142 L72 142 Z M106 162 h6 L128 148 L120 148 Z M154 164 h6 L176 148 L168 148 Z M202 160 h6 L226 140 L218 141 Z"/></g>
+  <g class="ln-thin"><path d="M40 141 L52 154 M70 141 L60 154 M88 147 L100 160 M118 148 L108 160 M136 149 L148 162 M166 149 L156 162 M184 145 L196 158 M216 141 L204 158"/></g>
+</svg>

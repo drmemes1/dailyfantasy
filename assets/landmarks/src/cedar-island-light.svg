@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cedar Island Light: the granite lighthouse house with its square corner tower and little lantern, standing on its rocky base at the end of the sandy spit at Cedar Point, with the bay all round. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the bay -->
+  <path class="water ln" d="M6 214 V150 Q6 134 30 134 H226 Q250 134 250 150 V214 Q128 230 6 214 Z"/>
+  <path class="water-dark" d="M6 198 Q128 214 250 198 V214 Q128 230 6 214 Z" opacity=".6"/>
+  <path class="light ln-thin" d="M200 152 q8 -4 16 0 M30 160 q8 -4 16 0 M206 196 q8 -4 16 0"/>
+  <!-- the sandy spit and rocky base -->
+  <path class="sand ln" d="M6 196 Q60 176 110 180 Q150 184 196 178 L200 190 Q140 200 100 196 Q60 194 6 206 Z"/>
+  <path class="stone-dark ln" d="M70 186 Q70 172 96 168 H184 Q206 170 206 186 Q140 196 70 186 Z"/>
+  <!-- the granite house -->
+  <path class="stone-side ln" d="M180 176 L192 168 V120 L180 128 Z"/>
+  <path class="stone ln" d="M90 176 V128 H180 V176 Z"/>
+  <path class="stone-side" d="M90 140 h90 v2 h-90 z M90 156 h90 v2 h-90 z" opacity=".7"/>
+  <path class="roof-side ln" d="M180 128 L192 120 L178 104 L166 110 Z"/>
+  <path class="steel-dark ln" d="M84 130 L104 110 H170 L186 130 Z"/>
+  <path class="stone-dark ln" d="M150 112 V98 H160 V112 Z"/>
+  <g class="window"><path d="M134 140 h10 v14 h-10 z M156 140 h10 v14 h-10 z M156 160 h10 v12 h-10 z"/></g>
+  <path class="steel-dark ln" d="M134 176 V160 h12 V176 Z"/>
+  <!-- the square tower -->
+  <path class="stone-side ln" d="M124 176 L130 172 V74 L124 78 Z"/>
+  <path class="stone ln" d="M96 176 V78 H124 V176 Z"/>
+  <path class="stone-side" d="M96 100 h28 v2 h-28 z M96 124 h28 v2 h-28 z M96 148 h28 v2 h-28 z" opacity=".7"/>
+  <g class="window"><path d="M106 88 h8 v10 h-8 z M106 112 h8 v10 h-8 z"/></g>
+  <path class="stone-dark ln" d="M92 80 H130 V74 H92 Z"/>
+  <path class="ln-thin" d="M92 74 V66 M130 74 V66 M92 68 H130"/>
+  <path class="window ln" d="M100 74 V56 H122 V74 Z"/>
+  <path class="ln-thin" d="M111 56 V74"/>
+  <path class="steel-dark ln" d="M96 56 L111 44 L126 56 Z"/>
+  <circle class="steel-dark ln" cx="111" cy="42" r="3"/>
+</svg>

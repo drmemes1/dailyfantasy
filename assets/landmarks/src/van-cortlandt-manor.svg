@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Van Cortlandt Manor: the 1700s stone-and-brick manor house with its long two-storey porch, white posts and railings, a hipped roof with chimneys, and its garden lawn. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M200 186 L214 178 V106 L200 114 Z"/>
+  <path class="stone ln" d="M44 186 V114 H200 V186 Z"/>
+  <path class="stone-dark" d="M52 124 h8 v4 h-8 z M84 132 h10 v4 h-10 z M150 124 h8 v4 h-8 z M176 140 h10 v4 h-10 z M60 170 h10 v4 h-10 z M172 172 h8 v4 h-8 z" opacity=".6"/>
+  <!-- brick upper floor -->
+  <path class="brick ln" d="M44 150 V114 H200 V150 Z"/>
+  <!-- the hipped roof -->
+  <path class="roof-side ln" d="M200 114 L214 106 L194 74 L180 80 Z"/>
+  <path class="roof ln" d="M36 116 L72 78 H182 L208 116 Z"/>
+  <path class="brick ln" d="M84 86 V64 H96 V86 Z M150 86 V64 H162 V86 Z"/>
+  <path class="stone-dark ln" d="M82 66 V60 H98 V66 Z M148 66 V60 H164 V66 Z"/>
+  <path class="steel-dark ln" d="M116 96 h20 v10 h-20 z"/>
+  <!-- windows -->
+  <g class="window"><path d="M60 124 h12 v16 h-12 z M92 124 h12 v16 h-12 z M140 124 h12 v16 h-12 z M172 124 h12 v16 h-12 z"/></g>
+  <g class="window"><path d="M60 160 h12 v16 h-12 z M92 160 h12 v16 h-12 z M140 160 h12 v16 h-12 z M172 160 h12 v16 h-12 z"/></g>
+  <path class="steel-dark ln" d="M116 162 h20 v24 h-20 z"/>
+  <!-- the long porch: floor, posts, railing and roof -->
+  <path class="roof-side ln" d="M34 152 H210 L216 148 H40 Z"/>
+  <path class="stone ln" d="M34 152 H210 V156 H34 Z"/>
+  <g class="light ln"><path d="M38 156 h5 v32 h-5 z M70 156 h5 v32 h-5 z M102 156 h5 v32 h-5 z M138 156 h5 v32 h-5 z M170 156 h5 v32 h-5 z M202 156 h5 v32 h-5 z"/></g>
+  <path class="ln-thin" d="M38 176 H207 M38 172 H207"/>
+  <path class="stone ln" d="M30 188 H214 V196 H30 Z"/>
+  <path class="ln-thin" d="M40 142 H200 M40 148 H200" />
+  <path class="stone ln" d="M110 196 h32 v8 h-32 z"/>
+  <g class="tree ln"><circle cx="22" cy="176" r="12"/><circle cx="236" cy="180" r="11"/></g>
+</svg>

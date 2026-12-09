@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Opus 40: swirling terraces and ramps of fitted bluestone in an old quarry, with the tall standing stone on top. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="28" opacity=".35"/>
+  <!-- trees around the quarry -->
+  <g class="tree-dark ln"><circle cx="24" cy="168" r="14"/><circle cx="234" cy="162" r="14"/></g>
+  <g class="tree ln"><circle cx="36" cy="182" r="12"/><circle cx="222" cy="182" r="12"/></g>
+  <!-- the lowest terrace -->
+  <path class="steel-side ln" d="M44 196 Q128 222 212 196 V184 Q128 210 44 184 Z"/>
+  <path class="steel ln" d="M44 184 Q128 210 212 184 Q214 160 128 152 Q42 160 44 184 Z"/>
+  <!-- the middle terrace -->
+  <path class="steel-side ln" d="M70 174 Q128 192 186 174 V160 Q128 178 70 160 Z"/>
+  <path class="steel ln" d="M70 160 Q128 178 186 160 Q186 140 128 134 Q70 140 70 160 Z"/>
+  <!-- the top terrace -->
+  <path class="steel-side ln" d="M96 150 Q128 160 160 150 V136 Q128 146 96 136 Z"/>
+  <path class="steel ln" d="M96 136 Q128 146 160 136 Q160 122 128 118 Q96 122 96 136 Z"/>
+  <!-- a ramp curling up the side -->
+  <path class="stone ln" d="M180 196 Q200 186 194 168 L180 160 L172 164 L182 172 Q186 184 166 194 Z"/>
+  <path class="stone ln" d="M78 172 Q60 160 72 142 L90 132 L96 136 L80 146 Q72 158 88 168 Z"/>
+  <!-- stone courses -->
+  <path class="ln-thin" d="M58 192 Q128 214 198 192 M84 170 Q128 184 172 170 M106 146 Q128 152 150 146"/>
+  <!-- the standing stone (the monolith) -->
+  <path class="steel-dark ln" d="M134 128 L140 124 L138 40 L132 44 Z"/>
+  <path class="steel ln" d="M120 130 L134 128 L132 44 L124 42 Z"/>
+  <path class="steel-side" d="M124 42 L132 44 L134 128 L130 128 L128 46 Z" opacity=".7"/>
+  <path class="steel-dark" d="M122 42 L124 40 L132 42 L138 40 L132 44 Z"/>
+</svg>

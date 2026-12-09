@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Washington Valley Park, Bridgewater: the wooded valley between the Watchung ridges, the reservoir lake, and the rocky cliff of Chimney Rock. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- far ridge -->
+  <path class="grass-dark ln" d="M8 150 C30 110 70 96 110 104 C150 112 190 88 248 118 L248 160 L8 160 Z"/>
+  <!-- the rocky cliff of Chimney Rock -->
+  <path class="stone-side ln" d="M150 150 L156 92 L172 80 L190 86 L196 150 Z"/>
+  <path class="stone ln" d="M156 92 L172 80 L176 150 L150 150 Z"/>
+  <path class="stone-dark" d="M162 110 l6 -2 v18 l-6 2 z M180 104 l6 2 v24 l-6 -2 z" opacity=".6"/>
+  <path class="ln-thin" d="M160 104 L174 100 M158 124 L176 120 M178 96 L190 100 M180 118 L192 122"/>
+  <!-- near hills -->
+  <path class="grass ln" d="M8 160 C40 140 90 150 128 146 C170 142 214 144 248 156 L248 196 C200 220 60 220 8 196 Z"/>
+  <!-- reservoir -->
+  <path class="water ln" d="M40 178 C52 160 120 158 160 164 C200 170 214 182 196 194 C170 208 80 208 56 200 C40 194 34 186 40 178 Z"/>
+  <path class="water-dark" d="M54 192 C90 204 160 204 194 192 C176 206 90 210 54 192 Z" opacity=".7"/>
+  <path class="light" d="M80 178 h22 v2 h-22 z M130 184 h18 v2 h-18 z" opacity=".7"/>
+  <!-- woods -->
+  <g class="tree-dark ln"><circle cx="24" cy="146" r="13"/><circle cx="56" cy="136" r="12"/><circle cx="120" cy="134" r="12"/><circle cx="214" cy="134" r="13"/><circle cx="232" cy="174" r="12"/></g>
+  <g class="tree ln"><circle cx="40" cy="152" r="12"/><circle cx="88" cy="142" r="13"/><circle cx="138" cy="146" r="11"/><circle cx="206" cy="150" r="12"/><circle cx="226" cy="196" r="11"/><circle cx="28" cy="192" r="11"/></g>
+</svg>

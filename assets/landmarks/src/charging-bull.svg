@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Charging Bull: the big bronze bull, head down, horns forward and tail whipped up, on its little cobbled island. -->
+  <ellipse class="shadow" cx="148" cy="212" rx="94" ry="18"/>
+  <ellipse class="stone-side ln" cx="128" cy="206" rx="104" ry="22"/>
+  <ellipse class="stone ln" cx="128" cy="200" rx="104" ry="22"/>
+  <path class="stone-dark" d="M46 200 h10 v4 h-10 z M70 212 h10 v4 h-10 z M172 212 h10 v4 h-10 z M200 200 h10 v4 h-10 z M100 216 h10 v4 h-10 z M140 217 h10 v4 h-10 z" opacity=".5"/>
+  <!-- far legs -->
+  <path class="brick-side ln" d="M116 162 L110 198 L126 198 L132 164 Z"/>
+  <path class="brick-side ln" d="M188 148 L216 186 L228 178 L204 140 Z"/>
+  <path class="steel-dark ln" d="M108 196 h19 v6 h-19 z M214 184 L228 175 L232 181 L218 190 Z"/>
+  <!-- far horn -->
+  <path class="stone-side ln" d="M104 92 C94 84 84 80 76 74 C72 70 72 64 74 58 C64 66 64 78 74 86 C82 92 92 96 98 102 Z"/>
+  <!-- body with the big shoulder hump -->
+  <path class="gold-dark ln" d="M206 128 C208 112 196 100 178 100 C160 100 148 92 132 84 C116 78 98 82 88 96 C82 106 74 114 64 120 C54 126 48 138 50 150 C52 160 60 166 70 164 C80 162 86 158 92 160 C104 166 112 172 124 172 C150 174 180 170 196 162 C206 156 210 144 206 128 Z"/>
+  <path class="gold" d="M100 90 C116 84 132 90 148 100 C162 108 176 106 188 106 C172 114 154 110 140 104 C124 96 110 94 98 102 C92 106 86 112 80 116 C86 104 92 94 100 90 Z" opacity=".9"/>
+  <path class="brick-side" d="M120 168 C146 170 176 166 192 158 C202 152 206 142 206 130 C200 146 186 154 168 158 C150 162 132 162 120 168 Z" opacity=".75"/>
+  <path class="ln-thin" d="M92 112 C98 126 100 142 98 158 M170 112 C178 124 182 138 180 150"/>
+  <!-- near legs -->
+  <path class="gold-dark ln" d="M96 154 L68 186 L82 196 L114 164 Z"/>
+  <path class="gold-dark ln" d="M166 160 L174 198 L190 198 L188 156 Z"/>
+  <path class="steel-dark ln" d="M66 184 L82 196 L78 201 L62 189 Z M172 196 h19 v6 h-19 z"/>
+  <!-- tail whipped up -->
+  <path class="gold-dark ln" d="M204 122 C218 114 224 96 216 84 C212 78 204 82 208 88 C214 96 208 110 198 116 Z"/>
+  <!-- near horn, curving forward -->
+  <path class="stone ln" d="M90 106 C78 98 64 98 54 94 C48 92 46 86 48 80 C40 86 40 98 50 104 C60 110 74 110 84 114 Z"/>
+  <!-- face -->
+  <circle class="steel-dark" cx="72" cy="128" r="3"/>
+  <ellipse class="brick-side" cx="57" cy="154" rx="5" ry="3.5"/>
+</svg>

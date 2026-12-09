@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hudson River Maritime Museum: the white wooden boat-shop buildings on the Rondout waterfront, a big anchor and the wooden dock. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="water" cx="128" cy="210" rx="122" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="216" rx="122" ry="24" opacity=".45"/>
+  <!-- the waterfront lawn -->
+  <path class="grass ln" d="M10 186 Q8 160 40 156 H236 Q250 160 248 186 Z"/>
+  <!-- the wooden dock -->
+  <path class="sand ln" d="M20 192 H236 L246 184 H30 Z"/>
+  <path class="stone-dark ln" d="M20 192 H236 V198 H20 Z"/>
+  <path class="ln-thin" d="M40 198 V214 M80 198 V216 M120 198 V216 M160 198 V216 M200 198 V214 M232 198 V210"/>
+  <!-- the long boat shop -->
+  <path class="stone-side ln" d="M196 178 L210 170 V112 L196 120 Z"/>
+  <path class="stone ln" d="M110 178 V120 H196 V178 Z"/>
+  <path class="steel-dark ln" d="M104 122 L120 94 H200 L214 112 L202 122 Z"/>
+  <path class="steel-side ln" d="M202 122 L214 112 L200 94 Z"/>
+  <path class="window" d="M146 178 V146 H172 V178 Z"/>
+  <path class="ln-thin" d="M159 146 V178"/>
+  <path class="window" d="M120 132 h10 v12 h-10 z M180 132 h10 v12 h-10 z M120 154 h10 v12 h-10 z"/>
+  <path class="stone-dark" d="M110 134 H196 M110 150 H196 M110 166 H196" opacity=".0"/>
+  <path class="ln-thin" d="M110 140 H146 M172 140 H196 M110 128 H196"/>
+  <!-- the gabled front building -->
+  <path class="stone-side ln" d="M104 182 L112 178 V108 L104 112 Z"/>
+  <path class="stone ln" d="M40 182 V112 H104 V182 Z"/>
+  <path class="roof ln" d="M34 114 L72 76 L110 114 Z"/>
+  <path class="roof-side ln" d="M110 114 L72 76 L80 72 L116 108 Z"/>
+  <path class="window" d="M64 104 a8 8 0 0 1 16 0 v6 h-16 z"/>
+  <path class="window" d="M50 124 h12 v16 h-12 z M82 124 h12 v16 h-12 z M50 152 h12 v16 h-12 z"/>
+  <path class="steel-dark ln" d="M78 182 V152 H96 V182 Z"/>
+  <!-- the big anchor on the lawn -->
+  <g class="steel-dark ln">
+    <path d="M222 148 h6 v30 h-6 z"/>
+    <path d="M214 152 h22 v4 h-22 z"/>
+    <path d="M208 170 Q210 186 225 186 Q240 186 242 170 L246 172 L240 166 L236 172 L238 172 Q236 182 225 182 Q214 182 212 172 L214 172 L210 166 L204 172 Z"/>
+  </g>
+  <circle class="steel-dark ln" cx="225" cy="144" r="5"/>
+  <circle class="grass" cx="225" cy="144" r="2"/>
+</svg>

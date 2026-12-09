@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Rockaway Beach: the long sandy city beach with the boardwalk on its posts, a lifeguard chair, striped umbrellas and surf waves rolling in. -->
+  <ellipse class="shadow" cx="148" cy="218" rx="110" ry="14"/>
+  <!-- the ocean and surf -->
+  <path class="water ln" d="M24 74 C80 66 180 66 232 74 Q252 100 252 132 C180 126 80 126 4 132 Q4 100 24 74 Z"/>
+  <path class="water-dark" d="M24 74 C80 66 180 66 232 74 Q238 82 242 92 C180 86 80 86 12 92 Q16 82 24 74 Z" opacity=".6"/>
+  <path class="light ln" d="M14 112 C30 102 44 104 54 112 C66 104 80 104 90 112 M120 106 C134 96 148 98 158 106 C170 98 184 98 194 106 M196 118 C208 110 222 110 232 118"/>
+  <!-- the sand -->
+  <path class="sand ln" d="M4 128 C80 120 180 120 252 128 V176 H4 Z"/>
+  <path class="stone-side" d="M4 126 C80 118 180 118 252 126 V132 C180 124 80 124 4 132 Z" opacity=".5"/>
+  <!-- umbrellas -->
+  <path class="steel-dark ln" d="M60 160 V140 M182 154 V136"/>
+  <path class="roof ln" d="M42 142 Q60 124 78 142 Z"/>
+  <path class="stone" d="M54 141 Q58 132 60 129 Q62 132 66 141 Z"/>
+  <path class="glass ln" d="M164 138 Q182 120 200 138 Z"/>
+  <path class="stone" d="M176 137 Q180 128 182 125 Q184 128 188 137 Z"/>
+  <!-- the lifeguard chair -->
+  <path class="ln cable" d="M114 162 L120 128 M134 162 L128 128 M116 150 H132 M118 140 H130"/>
+  <path class="stone ln" d="M116 128 H132 V122 H116 Z"/>
+  <path class="stone ln" d="M128 122 V110 H133 V122 Z"/>
+  <!-- the boardwalk on posts -->
+  <g class="stone-side ln"><path d="M14 186 h5 v20 h-5 z M54 186 h5 v20 h-5 z M94 186 h5 v20 h-5 z M134 186 h5 v20 h-5 z M174 186 h5 v20 h-5 z M214 186 h5 v20 h-5 z M246 186 h5 v20 h-5 z"/></g>
+  <path class="stone-side ln" d="M4 180 H252 V188 H4 Z"/>
+  <path class="stone ln" d="M4 172 H252 V180 H4 Z"/>
+  <path class="ln-thin" d="M30 172 V180 M60 172 V180 M90 172 V180 M120 172 V180 M150 172 V180 M180 172 V180 M210 172 V180 M240 172 V180"/>
+  <path class="ln-thin cable" d="M4 166 H252 M20 166 V172 M60 166 V172 M100 166 V172 M140 166 V172 M180 166 V172 M220 166 V172"/>
+  <path class="grass" d="M4 206 C60 200 200 200 252 206 V214 C200 220 60 220 4 214 Z" opacity=".6"/>
+</svg>

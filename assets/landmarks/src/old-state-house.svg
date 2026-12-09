@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Old State House, Hartford: the Federal-style red brick hall on a brownstone arcade, with a white pediment, balustrade and tall white cupola. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="96" ry="16" opacity=".7"/>
+  <!-- the hall -->
+  <path class="brick-side ln" d="M192 198 L204 190 V112 L192 120 Z"/>
+  <path class="brick ln" d="M64 198 V120 H192 V198 Z"/>
+  <!-- the brownstone ground floor arcade -->
+  <path class="roof-side ln" d="M64 198 V164 H192 V198 Z"/>
+  <g class="window"><path d="M84 198 V180 a10 10 0 0 1 20 0 V198 Z M118 198 V180 a10 10 0 0 1 20 0 V198 Z M152 198 V180 a10 10 0 0 1 20 0 V198 Z"/></g>
+  <!-- upper windows and white trim -->
+  <path class="stone" d="M64 160 h128 v4 h-128 z"/>
+  <path class="ln-thin" d="M64 164 H192"/>
+  <g class="window"><path d="M72 132 h12 v22 h-12 z M172 132 h12 v22 h-12 z"/></g>
+  <path class="stone ln" d="M96 164 V128 h6 v36 Z M118 164 V128 h6 v36 Z M132 164 V128 h6 v36 Z M154 164 V128 h6 v36 Z"/>
+  <path class="window" d="M104 134 h12 v20 h-12 z M140 134 h12 v20 h-12 z"/>
+  <!-- the pediment and balustrade -->
+  <path class="stone ln" d="M60 122 H196 V116 H60 Z"/>
+  <path class="stone ln" d="M90 116 L128 96 L166 116 Z"/>
+  <circle class="window" cx="128" cy="108" r="4"/>
+  <path class="stone ln" d="M62 116 V108 H90 M166 108 H194 V116"/>
+  <path class="ln-thin" d="M68 108 v8 M76 108 v8 M84 108 v8 M172 108 v8 M180 108 v8 M188 108 v8"/>
+  <!-- the cupola -->
+  <path class="stone-side ln" d="M144 96 L150 92 V70 L144 74 Z"/>
+  <path class="stone ln" d="M112 96 V74 H144 V96 Z"/>
+  <path class="window" d="M118 92 V82 a4 4 0 0 1 8 0 V92 Z M130 92 V82 a4 4 0 0 1 8 0 V92 Z"/>
+  <path class="stone ln" d="M108 74 H148 V68 H108 Z"/>
+  <path class="stone ln" d="M116 68 V52 H140 V68 Z"/>
+  <path class="window" d="M124 64 V56 a4 4 0 0 1 8 0 V64 Z"/>
+  <path class="stone ln" d="M114 52 C114 40 122 34 128 32 C134 34 142 40 142 52 Z"/>
+  <path class="gold ln" d="M127 32 V20 h2 V32 Z"/>
+  <circle class="gold ln" cx="128" cy="18" r="3"/>
+  <g class="tree ln"><circle cx="34" cy="194" r="12"/><circle cx="226" cy="196" r="11"/></g>
+</svg>

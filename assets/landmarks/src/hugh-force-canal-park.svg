@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hugh Force Canal Park: a watered piece of the old Morris Canal, with its stone lock, the big wooden lock gates and their balance beams, and the towpath beside it under the trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <path class="grass ln" d="M8 104 H248 L250 206 Q128 222 6 206 Z"/>
+  <path class="grass-dark" d="M8 150 H248 L250 206 Q128 222 6 206 Z" opacity=".3"/>
+  <!-- the canal running back into the trees -->
+  <path class="water ln" d="M104 106 L140 106 L176 140 L118 140 Z"/>
+  <!-- the stone lock -->
+  <path class="stone-side ln" d="M110 140 L186 140 L212 198 L74 198 Z"/>
+  <path class="water ln" d="M118 144 L176 144 L196 194 L90 194 Z"/>
+  <path class="water-dark" d="M100 180 L192 180 L196 194 L90 194 Z" opacity=".6"/>
+  <path class="stone-dark" d="M110 140 h76 v4 h-76 z" opacity=".6"/>
+  <!-- the wooden lock gates and balance beams -->
+  <path class="roof-side ln" d="M116 146 L176 146 L178 156 L114 156 Z"/>
+  <path class="ln-thin" d="M146 146 V156"/>
+  <path class="roof-side ln" d="M116 148 L80 132 L82 128 L118 144 Z"/>
+  <path class="roof-side ln" d="M176 148 L212 132 L210 128 L174 144 Z"/>
+  <!-- the towpath -->
+  <path class="sand ln" d="M40 206 L92 106 L102 106 L58 208 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="110" r="16"/><circle cx="180" cy="98" r="14"/><circle cx="226" cy="112" r="16"/><circle cx="72" cy="96" r="12"/></g>
+  <g class="tree ln"><circle cx="24" cy="146" r="13"/><circle cx="226" cy="160" r="14"/><circle cx="236" cy="196" r="10"/><circle cx="20" cy="190" r="10"/><circle cx="122" cy="94" r="10"/></g>
+</svg>

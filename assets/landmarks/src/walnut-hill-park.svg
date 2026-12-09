@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Walnut Hill Park: the rolling green hill planned by Frederick Law Olmsted, the tall stone column on its top, the band shell below and big shady trees. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="18"/>
+  <path class="grass ln" d="M6 206 C30 150 78 112 128 108 C178 112 226 150 250 206 Z"/>
+  <path class="grass-dark" d="M134 112 C182 118 226 154 250 206 L190 206 C188 166 164 130 134 112 Z" opacity=".45"/>
+  <!-- winding path up the hill -->
+  <path class="sand ln" d="M70 206 C80 186 120 180 124 162 C126 150 116 140 122 128 L130 128 C124 142 134 152 132 164 C128 186 92 190 82 206 Z"/>
+  <!-- the stone column on the hilltop -->
+  <path class="stone ln" d="M106 126 H150 V116 H106 Z"/>
+  <path class="stone-side ln" d="M150 126 L158 122 V112 L150 116 Z"/>
+  <path class="stone ln" d="M112 116 H144 V104 H112 Z"/>
+  <path class="stone ln" d="M120 104 L122 30 H134 L136 104 Z"/>
+  <path class="stone-side ln" d="M134 30 L139 27 L141 101 L136 104 Z"/>
+  <path class="stone ln" d="M116 30 H140 V22 H116 Z"/>
+  <path class="stone ln" d="M122 22 L128 8 L134 22 Z"/>
+  <path class="ln-thin" d="M124 50 H132 M124 72 H133 M123 92 H134" opacity=".5"/>
+  <!-- the band shell -->
+  <path class="stone-side ln" d="M168 196 H230 V200 H168 Z"/>
+  <path class="stone ln" d="M172 196 C172 164 188 150 200 150 C212 150 228 164 228 196 Z"/>
+  <path class="steel-dark ln" d="M180 196 C180 172 190 160 200 160 C210 160 220 172 220 196 Z"/>
+  <path class="ln-thin" d="M186 196 C186 176 194 166 200 166 C206 166 214 176 214 196" opacity=".5"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="176" r="13"/><circle cx="86" cy="136" r="10"/><circle cx="236" cy="172" r="10"/></g>
+  <g class="tree ln"><circle cx="58" cy="160" r="12"/><circle cx="168" cy="132" r="10"/><circle cx="24" cy="196" r="10"/><circle cx="150" cy="188" r="9"/><circle cx="244" cy="198" r="9"/></g>
+</svg>

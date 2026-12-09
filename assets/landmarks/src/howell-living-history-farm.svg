@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Howell Living History Farm: an old-time farm with a big red barn, a tall silo, a white farmhouse, a split-rail fence and ploughed fields. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <path class="grass ln" d="M8 140 C60 130 196 130 248 140 L248 212 L8 212 Z"/>
+  <path class="stone-side ln" d="M8 212 H248 V220 H8 Z"/>
+  <!-- ploughed field rows -->
+  <path class="sand ln" d="M8 186 C60 178 120 178 160 186 L150 212 L8 212 Z"/>
+  <path class="ln-thin" d="M14 194 C60 188 110 188 152 194 M12 202 C60 196 110 196 150 202"/>
+  <!-- the silo -->
+  <path class="stone-side ln" d="M178 172 V84 H196 V172 Z"/>
+  <path class="stone ln" d="M168 172 V84 H186 V172 Z"/>
+  <path class="ln-thin" d="M168 104 H196 M168 124 H196 M168 144 H196"/>
+  <path class="copper ln" d="M166 86 C166 68 198 68 198 86 Z"/>
+  <!-- the red barn -->
+  <path class="brick-side ln" d="M164 176 L178 168 V122 L164 130 Z"/>
+  <path class="brick ln" d="M84 176 V130 H164 V176 Z"/>
+  <path class="roof-side ln" d="M164 130 L178 122 L156 98 L142 106 Z"/>
+  <path class="steel-dark ln" d="M78 132 L170 132 L142 104 L106 104 Z"/>
+  <path class="stone ln" d="M108 176 V146 H140 V176 Z"/>
+  <path class="ln-thin" d="M108 146 L140 176 M140 146 L108 176"/>
+  <path class="stone ln" d="M118 122 h12 v10 h-12 z"/>
+  <path class="window" d="M121 124 h6 v6 h-6 z M92 140 h8 v8 h-8 z M148 140 h8 v8 h-8 z"/>
+  <!-- the white farmhouse -->
+  <path class="stone-side ln" d="M60 176 L70 170 V138 L60 144 Z"/>
+  <path class="stone ln" d="M22 176 V144 H60 V176 Z"/>
+  <path class="roof ln" d="M18 144 L64 144 L50 126 L32 126 Z"/>
+  <path class="roof-side ln" d="M64 144 L72 138 L58 120 L50 126 Z"/>
+  <path class="window" d="M28 152 h8 v10 h-8 z M46 152 h8 v10 h-8 z"/>
+  <!-- split-rail fence -->
+  <g class="stone-dark ln"><path d="M162 210 v-22 h4 v22 z M192 210 v-22 h4 v22 z M222 210 v-22 h4 v22 z"/></g>
+  <path class="ln cable" d="M164 194 L224 192 M164 202 L224 200" fill="none"/>
+  <g class="tree ln"><circle cx="224" cy="140" r="14"/></g>
+  <path class="ln" d="M224 154 v14" fill="none"/>
+</svg>

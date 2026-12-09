@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Thomas Cole House (Cedar Grove): the painter's yellow Federal-style house with its long front porch, tall chimneys. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="102" ry="20"/>
+    <ellipse class="grass" cx="128" cy="204" rx="120" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-dark ln" d="M200 196 L216 186 V112 L200 122 Z"/>
+  <path class="sand ln" d="M56 196 V122 H200 V196 Z"/>
+  <path class="steel-side ln" d="M48 124 L72 92 H196 L216 112 L204 124 Z"/>
+  <path class="steel-dark ln" d="M204 124 L216 112 L196 92 L206 88 L224 108 Z"/>
+  <path class="brick ln" d="M86 98 V78 H98 V98 Z M160 98 V78 H172 V98 Z"/>
+  <path class="stone" d="M84 78 h16 v4 h-16 z M158 78 h16 v4 h-16 z"/>
+  <!-- upper windows -->
+  <g class="stone ln"><path d="M70 150 V130 H86 V150 Z M100 150 V130 H116 V150 Z M140 150 V130 H156 V150 Z M170 150 V130 H186 V150 Z"/></g>
+  <g class="window"><path d="M73 147 V133 H83 V147 Z M103 147 V133 H113 V147 Z M143 147 V133 H153 V147 Z M173 147 V133 H183 V147 Z"/></g>
+  <!-- the long porch -->
+  <path class="stone-side ln" d="M40 200 L56 188 H212 L200 200 Z"/>
+  <path class="roof ln" d="M44 162 L60 152 H210 L200 162 Z"/>
+  <g class="stone ln"><path d="M50 198 V162 h5 v36 z M80 198 V162 h5 v36 z M110 198 V162 h5 v36 z M140 198 V162 h5 v36 z M170 198 V162 h5 v36 z M194 198 V162 h5 v36 z"/></g>
+  <path class="stone ln" d="M118 196 V172 H138 V196 Z"/>
+  <path class="steel-dark" d="M121 196 V175 H135 V196 Z"/>
+  <path class="window" d="M90 174 h14 v14 h-14 z M152 174 h14 v14 h-14 z"/>
+  <path class="ln-thin" d="M56 186 H200" opacity=".6"/>
+  <g class="tree ln"><circle cx="26" cy="176" r="13"/><circle cx="232" cy="190" r="11"/></g>
+  <g class="tree-dark ln"><circle cx="30" cy="150" r="11"/><circle cx="40" cy="104" r="16"/><circle cx="224" cy="96" r="15"/><circle cx="236" cy="160" r="10"/></g>
+</svg>

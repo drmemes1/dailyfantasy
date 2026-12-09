@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Connecticut River Museum: the white clapboard steamboat dock building with its cupola, standing on the wharf at Essex with the river all round. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <path class="water ln" d="M6 188 C60 178 196 178 250 188 V222 C196 232 60 232 6 222 Z"/>
+  <path class="water-dark" d="M24 214 C70 208 120 208 160 214 M150 222 C180 218 214 218 236 222" opacity=".6"/>
+  <!-- the wharf on its posts -->
+  <path class="stone-dark ln" d="M28 196 H220 L232 188 H40 Z"/>
+  <path class="stone-side ln" d="M28 196 H220 V202 H28 Z"/>
+  <g class="steel-dark ln"><path d="M36 202 v12 h5 v-12 z M80 202 v12 h5 v-12 z M124 202 v12 h5 v-12 z M168 202 v12 h5 v-12 z M210 202 v12 h5 v-12 z"/></g>
+  <!-- the dock building -->
+  <path class="stone-side ln" d="M194 192 L206 184 V110 L194 118 Z"/>
+  <path class="stone ln" d="M60 192 V118 H194 V192 Z"/>
+  <path class="ln-thin" d="M60 128 H194 M60 138 H194 M60 148 H194 M60 158 H194 M60 168 H194 M60 178 H194" opacity=".35"/>
+  <!-- the porch along the water -->
+  <path class="steel-side ln" d="M56 160 H198 L194 152 H60 Z"/>
+  <path class="stone ln" d="M62 192 V160 h4 v32 Z M100 192 V160 h4 v32 Z M150 192 V160 h4 v32 Z M188 192 V160 h4 v32 Z"/>
+  <g class="window"><path d="M72 192 V170 h20 v22 z M112 192 V170 h30 v22 z M160 192 V170 h20 v22 z"/></g>
+  <g class="window"><path d="M70 126 h12 v18 h-12 z M94 126 h12 v18 h-12 z M148 126 h12 v18 h-12 z M172 126 h12 v18 h-12 z"/></g>
+  <path class="ln-thin" d="M76 126 v18 M100 126 v18 M154 126 v18 M178 126 v18 M70 135 h12 M94 135 h12 M148 135 h12 M172 135 h12"/>
+  <!-- the roof -->
+  <path class="steel-dark ln" d="M52 120 L84 92 H178 L206 112 L194 120 Z"/>
+  <path class="steel-side" d="M178 92 L206 112 L194 120 Z" opacity=".6"/>
+  <!-- the cupola -->
+  <path class="stone ln" d="M118 96 V74 H140 V96 Z"/>
+  <path class="window" d="M123 92 V80 h5 v12 z M131 92 V80 h5 v12 z"/>
+  <path class="steel-dark ln" d="M114 76 L129 62 L144 76 Z"/>
+  <path class="gold ln" d="M128 62 V52 h2 V62 Z"/>
+  <path class="gold ln" d="M122 52 L136 50 L134 54 Z"/>
+  <path class="gold ln" d="M134 116 a6 6 0 0 1 -12 0 a6 6 0 0 1 12 0 Z"/>
+</svg>

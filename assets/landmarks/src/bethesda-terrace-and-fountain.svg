@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bethesda Terrace and Fountain: the wide sandstone terrace with its arched arcade and grand stairs, and the round fountain in front topped by the bronze winged Angel of the Waters. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="120" ry="30"/>
+  <ellipse class="sand" cx="128" cy="204" rx="112" ry="26"/>
+  <!-- the terrace wall and arcade behind -->
+  <path class="stone-side ln" d="M226 128 L236 122 V84 L226 90 Z"/>
+  <path class="stone ln" d="M30 128 V90 H226 V128 Z"/>
+  <path class="stone-side ln" d="M26 90 L36 84 H236 L226 90 Z"/>
+  <path class="stone-dark" d="M30 98 h196 v3 h-196 z" opacity=".5"/>
+  <g class="window"><path d="M40 128 V112 A8 8 0 0 1 56 112 V128 Z M64 128 V112 A8 8 0 0 1 80 112 V128 Z M176 128 V112 A8 8 0 0 1 192 112 V128 Z M200 128 V112 A8 8 0 0 1 216 112 V128 Z"/></g>
+  <!-- the grand stairs -->
+  <path class="stone ln" d="M94 128 V90 H162 V128 Z"/>
+  <path class="stone-dark ln-thin" d="M94 96 H162 M94 102 H162 M94 108 H162 M94 114 H162 M94 120 H162"/>
+  <!-- balustrades -->
+  <path class="stone ln" d="M20 88 V80 H100 V88 Z M156 88 V80 H236 V88 Z"/>
+  <path class="ln-thin" d="M30 80 V88 M40 80 V88 M50 80 V88 M60 80 V88 M70 80 V88 M80 80 V88 M90 80 V88 M166 80 V88 M176 80 V88 M186 80 V88 M196 80 V88 M206 80 V88 M216 80 V88 M226 80 V88"/>
+  <!-- trees above the terrace -->
+  <g class="tree ln"><circle cx="36" cy="66" r="14"/><circle cx="222" cy="66" r="14"/><circle cx="60" cy="58" r="10"/></g>
+  <g class="tree-dark ln"><circle cx="198" cy="60" r="10"/></g>
+  <!-- the fountain basin -->
+  <ellipse class="stone-side ln" cx="128" cy="190" rx="80" ry="20"/>
+  <ellipse class="water ln" cx="128" cy="186" rx="72" ry="15"/>
+  <path class="water-dark" d="M60 190 C90 200 166 200 196 190 C170 198 86 198 60 190 Z" opacity=".7"/>
+  <!-- lower tier and stem -->
+  <path class="stone ln" d="M118 186 L138 186 L134 156 L122 156 Z"/>
+  <ellipse class="stone ln" cx="128" cy="156" rx="24" ry="6"/>
+  <path class="ln-thin" d="M106 160 Q100 170 102 182 M150 160 Q156 170 154 182" opacity=".6"/>
+  <path class="stone ln" d="M122 154 L134 154 L132 132 L124 132 Z"/>
+  <ellipse class="stone ln" cx="128" cy="132" rx="14" ry="4"/>
+  <!-- the Angel of the Waters -->
+  <path class="copper ln" d="M122 130 C121 118 123 106 126 98 L131 98 C134 106 135 118 134 130 Z"/>
+  <path class="copper-dark" d="M130 100 C133 110 134 120 133 130 L130 130 C130 120 130 110 129 102 Z" opacity=".8"/>
+  <path class="copper ln" d="M126 104 C114 96 106 84 104 72 C114 78 122 88 127 98 Z"/>
+  <path class="copper-light ln" d="M131 104 C142 96 150 84 152 72 C142 78 134 88 130 98 Z"/>
+  <circle class="copper ln" cx="128.5" cy="92" r="5.5"/>
+  <path class="copper ln" d="M131 100 L140 92 L142 94 L133 103 Z"/>
+  <circle class="light" cx="92" cy="186" r="2"/><circle class="light" cx="170" cy="182" r="1.6"/>
+</svg>

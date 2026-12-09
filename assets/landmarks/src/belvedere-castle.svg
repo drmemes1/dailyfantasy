@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Belvedere Castle: the little grey stone castle on Vista Rock in Central Park, with its square battlemented tower, a small turret with a pointed roof, and Turtle Pond below. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <!-- Turtle Pond -->
+  <path class="water ln" d="M20 210 C40 196 100 194 140 198 C176 202 220 200 238 210 C220 226 60 228 20 210 Z"/>
+  <path class="water-dark" d="M40 216 C80 224 180 224 222 214 C190 228 70 228 40 216 Z" opacity=".6"/>
+  <!-- Vista Rock -->
+  <path class="stone-dark ln" d="M44 200 C48 170 62 150 84 146 L188 146 C206 152 214 176 214 200 C180 206 80 206 44 200 Z"/>
+  <path class="stone-side" d="M176 150 C196 158 206 178 208 198 L190 200 C190 180 184 164 170 152 Z" opacity=".8"/>
+  <path class="ln-thin" d="M70 176 L92 170 M130 186 L150 178 M170 172 L184 182"/>
+  <!-- low wall of the terrace -->
+  <path class="stone-side ln" d="M186 150 L196 144 V128 L186 134 Z"/>
+  <path class="stone ln" d="M60 150 V134 H186 V150 Z"/>
+  <path class="stone ln" d="M60 134 v-6 h8 v6 M76 134 v-6 h8 v6 M92 134 v-6 h8 v6 M168 134 v-6 h8 v6"/>
+  <!-- the main hall -->
+  <path class="stone-side ln" d="M176 134 L186 128 V96 L176 102 Z"/>
+  <path class="stone ln" d="M120 134 V102 H176 V134 Z"/>
+  <path class="stone ln" d="M120 102 v-8 h9 v8 M137 102 v-8 h9 v8 M154 102 v-8 h9 v8 M168 102 v-8 h8 v8"/>
+  <path class="window" d="M130 128 V116 A5 5 0 0 1 140 116 V128 Z M154 128 V116 A5 5 0 0 1 164 116 V128 Z"/>
+  <!-- the tall square tower -->
+  <path class="stone-side ln" d="M120 134 L130 128 V48 L120 54 Z"/>
+  <path class="stone ln" d="M80 134 V54 H120 V134 Z"/>
+  <path class="stone ln" d="M76 56 V44 h10 v6 h8 v-6 h10 v6 h8 v-6 h10 V56 Z"/>
+  <path class="stone-side ln" d="M122 44 L132 38 V50 L122 56 Z"/>
+  <path class="window" d="M92 76 V66 A4 4 0 0 1 100 66 V76 Z M104 76 V66 A4 4 0 0 1 112 66 V76 Z"/>
+  <path class="window" d="M93 110 V96 A7 7 0 0 1 107 96 V110 Z"/>
+  <path class="stone-dark" d="M80 86 h40 v3 h-40 z" opacity=".6"/>
+  <!-- the little turret with its pointed roof -->
+  <path class="stone ln" d="M60 134 V82 H78 V134 Z"/>
+  <path class="roof ln" d="M56 84 L69 56 L82 84 Z"/>
+  <path class="roof-side" d="M69 56 L82 84 L74 84 Z" opacity=".8"/>
+  <path class="window" d="M66 104 V96 A3 3 0 0 1 72 96 V104 Z"/>
+  <!-- flag pole on the tower -->
+  <path class="ln-thin" d="M100 44 V24"/>
+  <path class="roof ln" d="M100 24 L114 28 L100 32 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="178" r="13"/><circle cx="226" cy="176" r="13"/></g>
+  <g class="tree ln"><circle cx="20" cy="194" r="11"/><circle cx="238" cy="192" r="11"/><circle cx="208" cy="160" r="10"/></g>
+</svg>

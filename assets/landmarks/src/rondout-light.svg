@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Rondout Light: the buff brick keeper's house with its square tower and black lantern, standing on a stone pier in the Hudson. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="18"/>
+  <ellipse class="water" cx="128" cy="208" rx="120" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="214" rx="120" ry="24" opacity=".45"/>
+  <path class="light" d="M30 206 h20 M196 222 h24 M206 196 h18" opacity=".5"/>
+  <!-- the stone pier -->
+  <path class="stone-side ln" d="M60 196 L196 196 L210 188 L210 204 L196 214 L60 214 Z"/>
+  <path class="stone ln" d="M60 196 L196 196 L210 188 L74 188 Z"/>
+  <path class="stone-dark" d="M60 204 h136 v2 h-136 z" opacity=".5"/>
+  <!-- the keeper's house -->
+  <path class="stone-side ln" d="M170 192 L186 183 V120 L170 129 Z"/>
+  <path class="stone ln" d="M76 192 V129 H170 V192 Z"/>
+  <path class="stone-dark" d="M76 160 h94 v3 h-94 z" opacity=".5"/>
+  <path class="roof ln" d="M70 130 L92 104 H176 L178 130 Z"/>
+  <path class="roof-side ln" d="M178 130 L176 104 L192 118 L186 124 Z"/>
+  <path class="stone ln" d="M100 104 V94 H110 V104 Z"/>
+  <g class="window">
+    <path d="M86 140 h10 v14 h-10 z M108 140 h10 v14 h-10 z M86 168 h10 v14 h-10 z M108 168 h10 v14 h-10 z"/>
+  </g>
+  <!-- the square tower at the corner -->
+  <path class="stone-side ln" d="M168 192 L176 188 V70 L168 74 Z"/>
+  <path class="stone ln" d="M130 192 V74 H168 V192 Z"/>
+  <path class="stone-dark" d="M130 120 h38 v3 h-38 z" opacity=".5"/>
+  <path class="window" d="M144 86 h10 v16 h-10 z M144 134 h10 v16 h-10 z M144 166 h10 v14 h-10 z"/>
+  <!-- gallery and lantern -->
+  <path class="steel-dark ln" d="M124 74 H174 L180 70 H130 Z"/>
+  <path class="ln-thin cable" d="M126 74 V66 H174 V74 M134 66 V74 M144 66 V74 M154 66 V74 M164 66 V74"/>
+  <path class="steel-dark ln" d="M136 66 V44 H164 V66 Z"/>
+  <path class="window" d="M140 62 V48 H160 V62 Z"/>
+  <path class="ln-thin cable" d="M150 48 V62"/>
+  <path class="steel-dark ln" d="M132 44 Q150 26 168 44 Z"/>
+  <path class="steel-dark ln" d="M148 30 h4 v-8 h-4 z"/>
+</svg>

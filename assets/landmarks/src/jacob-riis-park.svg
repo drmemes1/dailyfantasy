@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jacob Riis Park: the long brick Art Deco bathhouse with its raised middle block and arched arcades, facing the sandy beach and the ocean waves. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <!-- ocean and beach in front -->
+  <path class="water ln" d="M4 200 C60 194 200 194 252 200 V220 C200 228 60 228 4 220 Z"/>
+  <path class="ln-thin cable" d="M30 210 q10 -5 20 0 M120 214 q10 -5 20 0 M200 208 q10 -5 20 0" opacity=".6"/>
+  <path class="sand ln" d="M4 172 H252 V198 C200 192 60 192 4 198 Z"/>
+  <!-- the low wings -->
+  <path class="brick-side ln" d="M240 168 L248 162 V122 L240 128 Z"/>
+  <path class="brick ln" d="M12 168 V128 H240 V168 Z"/>
+  <path class="stone ln" d="M8 130 V122 H244 V130 Z"/>
+  <path class="stone" d="M12 160 h228 v3 h-228 z"/>
+  <!-- the arcades -->
+  <g class="window"><path d="M20 160 V146 A6 6 0 0 1 32 146 V160 Z M40 160 V146 A6 6 0 0 1 52 146 V160 Z M60 160 V146 A6 6 0 0 1 72 146 V160 Z M80 160 V146 A6 6 0 0 1 92 146 V160 Z M164 160 V146 A6 6 0 0 1 176 146 V160 Z M184 160 V146 A6 6 0 0 1 196 146 V160 Z M204 160 V146 A6 6 0 0 1 216 146 V160 Z M224 160 V146 A6 6 0 0 1 236 146 V160 Z"/></g>
+  <!-- the middle block, stepped Art Deco -->
+  <path class="brick-side ln" d="M162 168 L172 162 V74 L162 80 Z"/>
+  <path class="brick ln" d="M94 168 V80 H162 V168 Z"/>
+  <path class="stone ln" d="M90 82 V74 H166 V82 Z"/>
+  <path class="brick ln" d="M110 74 V56 H146 V74 Z"/>
+  <path class="brick-side ln" d="M146 74 L154 70 V52 L146 56 Z"/>
+  <path class="stone ln" d="M106 58 V52 H150 V58 Z"/>
+  <path class="stone ln" d="M122 52 V40 H134 V52 Z"/>
+  <path class="ln-thin" d="M128 40 V28"/>
+  <!-- tall Art Deco windows and the big entrance arches -->
+  <g class="stone ln"><path d="M104 120 V92 h10 V120 Z M123 120 V92 h10 V120 Z M142 120 V92 h10 V120 Z"/></g>
+  <g class="window"><path d="M106 118 V94 h6 V118 Z M125 118 V94 h6 V118 Z M144 118 V94 h6 V118 Z"/></g>
+  <g class="stone ln"><path d="M100 168 V144 A12 12 0 0 1 124 144 V168 Z M132 168 V144 A12 12 0 0 1 156 144 V168 Z"/></g>
+  <g class="window"><path d="M104 168 V144 A8 8 0 0 1 120 144 V168 Z M136 168 V144 A8 8 0 0 1 152 144 V168 Z"/></g>
+  <path class="window" d="M116 62 h6 v8 h-6 z M134 62 h6 v8 h-6 z"/>
+</svg>

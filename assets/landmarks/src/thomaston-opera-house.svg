@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Thomaston Opera House: the Victorian brick town hall and theatre with tall arched windows, and its tall clock tower with a pointed roof on the corner. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="16" opacity=".7"/>
+  <!-- the main hall -->
+  <path class="brick-side ln" d="M212 196 L226 188 V104 L212 112 Z"/>
+  <path class="steel-side ln" d="M90 112 L104 82 H212 L226 104 L212 112 Z"/>
+  <path class="steel ln" d="M80 114 L96 86 H200 L216 114 Z"/>
+  <path class="brick ln" d="M84 196 V112 H212 V196 Z"/>
+  <path class="stone" d="M84 150 h128 v3 h-128 z"/>
+  <g class="stone ln"><path d="M100 146 V126 A8 8 0 0 1 116 126 V146 Z M132 146 V126 A8 8 0 0 1 148 126 V146 Z M164 146 V126 A8 8 0 0 1 180 126 V146 Z M100 190 V168 A8 8 0 0 1 116 168 V190 Z M164 190 V168 A8 8 0 0 1 180 168 V190 Z"/></g>
+  <g class="window"><path d="M103 144 V127 A5 5 0 0 1 113 127 V144 Z M135 144 V127 A5 5 0 0 1 145 127 V144 Z M167 144 V127 A5 5 0 0 1 177 127 V144 Z M103 188 V169 A5 5 0 0 1 113 169 V188 Z M167 188 V169 A5 5 0 0 1 177 169 V188 Z"/></g>
+  <path class="steel-dark ln" d="M130 196 V168 A10 10 0 0 1 150 168 V196 Z"/>
+  <!-- the clock tower -->
+  <path class="brick-side ln" d="M84 196 L94 190 V60 L84 66 Z"/>
+  <path class="brick ln" d="M40 196 V66 H84 V196 Z"/>
+  <path class="stone" d="M40 110 h44 v3 h-44 z M40 150 h44 v3 h-44 z"/>
+  <path class="window" d="M54 120 h16 v24 h-16 z M54 162 h16 v24 h-16 z"/>
+  <path class="stone ln" d="M36 72 V62 H88 V72 Z"/>
+  <circle class="stone ln" cx="62" cy="88" r="13"/>
+  <path class="ln" d="M62 88 V79 M62 88 L69 91"/>
+  <path class="steel ln" d="M34 64 L62 14 L90 64 Z"/>
+  <path class="steel-side" d="M62 14 L90 64 L76 64 Z" opacity=".8"/>
+  <path class="gold ln" d="M60 16 h4 v-8 h-4 z"/>
+  <g class="tree ln"><circle cx="232" cy="194" r="10"/><circle cx="24" cy="196" r="9"/></g>
+</svg>

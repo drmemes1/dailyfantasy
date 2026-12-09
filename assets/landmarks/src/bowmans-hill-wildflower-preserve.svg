@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bowman's Hill Wildflower Preserve: a leafy woodland with a creek, a little wooden footbridge and a winding trail, and colourful wildflowers blooming everywhere. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="104" ry="20"/>
+  <path class="grass ln" d="M8 200 C8 140 248 140 248 200 C248 226 8 226 8 200 Z"/>
+  <path class="grass-dark" d="M18 202 C40 176 216 176 238 202 C216 220 40 220 18 202 Z" opacity=".3"/>
+  <!-- trees at the back -->
+  <g class="tree-dark ln"><circle cx="40" cy="132" r="22"/><circle cx="128" cy="116" r="24"/><circle cx="214" cy="130" r="22"/></g>
+  <g class="tree ln"><circle cx="78" cy="124" r="20"/><circle cx="172" cy="118" r="22"/></g>
+  <path class="ln" d="M40 154 v14 M78 144 v18 M128 140 v18 M172 140 v18 M214 152 v14" fill="none"/>
+  <!-- the creek -->
+  <path class="water ln" d="M150 222 C150 206 174 196 186 184 C196 174 214 168 236 166 L240 172 C220 176 204 182 196 192 C184 206 168 210 168 222 Z"/>
+  <!-- the trail -->
+  <path class="sand ln" d="M24 210 C50 196 90 190 120 188 C150 186 170 184 184 178 L190 184 C172 192 150 194 122 196 C94 198 60 204 40 214 Z"/>
+  <!-- the footbridge -->
+  <path class="stone-dark ln" d="M176 186 L200 172 L206 178 L182 192 Z"/>
+  <path class="ln cable" d="M176 180 L200 166 M182 186 L206 172" fill="none"/>
+  <path class="ln" d="M176 186 v-6 M200 172 v-6 M182 192 v-6 M206 178 v-6" fill="none"/>
+  <!-- wildflowers -->
+  <g class="flame ln-thin"><circle cx="40" cy="190" r="4"/><circle cx="96" cy="206" r="4"/><circle cx="140" cy="176" r="4"/><circle cx="226" cy="196" r="4"/><circle cx="62" cy="176" r="3.5"/></g>
+  <g class="gold ln-thin"><circle cx="52" cy="200" r="4"/><circle cx="118" cy="208" r="4"/><circle cx="104" cy="176" r="3.5"/><circle cx="212" cy="204" r="4"/><circle cx="30" cy="178" r="3.5"/></g>
+  <g class="roof ln-thin"><circle cx="76" cy="212" r="4"/><circle cx="154" cy="168" r="3.5"/><circle cx="236" cy="184" r="3.5"/><circle cx="86" cy="182" r="3.5"/></g>
+  <g class="copper-light ln-thin"><circle cx="132" cy="210" r="4"/><circle cx="20" cy="196" r="3.5"/><circle cx="120" cy="170" r="3.5"/><circle cx="196" cy="208" r="3.5"/></g>
+  <g class="flame-hot"><circle cx="40" cy="190" r="1.4"/><circle cx="52" cy="200" r="1.4"/><circle cx="96" cy="206" r="1.4"/><circle cx="118" cy="208" r="1.4"/><circle cx="76" cy="212" r="1.4"/><circle cx="132" cy="210" r="1.4"/><circle cx="212" cy="204" r="1.4"/><circle cx="226" cy="196" r="1.4"/></g>
+</svg>

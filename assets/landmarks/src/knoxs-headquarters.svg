@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Knox's Headquarters: the solid 1750s fieldstone house where General Henry Knox stayed, with its smaller wooden wing, gable roofs, end chimneys and white-framed windows. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the wooden wing -->
+  <path class="stone ln" d="M24 190 V146 H70 V190 Z"/>
+  <path class="ln-thin" d="M24 156 H70 M24 166 H70 M24 176 H70" opacity=".45"/>
+  <path class="roof ln" d="M18 148 L36 124 H70 V148 Z"/>
+  <path class="window" d="M36 158 h12 v14 h-12 z"/>
+  <!-- the stone house -->
+  <path class="stone-side ln" d="M196 190 L210 182 V112 L196 120 Z"/>
+  <path class="stone-side ln" d="M70 190 V120 H196 V190 Z"/>
+  <g class="stone-dark" opacity=".7">
+    <ellipse cx="80" cy="130" rx="5" ry="3"/><ellipse cx="108" cy="132" rx="4" ry="2.5"/><ellipse cx="146" cy="128" rx="5" ry="3"/><ellipse cx="186" cy="132" rx="4" ry="3"/><ellipse cx="106" cy="164" rx="5" ry="3"/><ellipse cx="142" cy="162" rx="4" ry="2.5"/><ellipse cx="186" cy="164" rx="5" ry="3"/><ellipse cx="78" cy="184" rx="4" ry="2.5"/><ellipse cx="108" cy="182" rx="5" ry="3"/><ellipse cx="150" cy="184" rx="4" ry="2.5"/><ellipse cx="186" cy="184" rx="4" ry="3"/><ellipse cx="136" cy="130" rx="3" ry="2"/>
+  </g>
+  <!-- the roof and chimneys -->
+  <path class="roof-side ln" d="M196 120 L210 112 L188 82 L174 90 Z"/>
+  <path class="roof ln" d="M62 122 L92 88 H178 L204 122 Z"/>
+  <path class="stone-dark ln" d="M84 96 V70 H98 V96 Z M168 96 V70 H182 V96 Z"/>
+  <!-- white-framed windows and door -->
+  <g class="stone ln"><path d="M82 140 h18 v20 h-18 z M114 140 h18 v20 h-18 z M156 140 h18 v20 h-18 z M82 168 h18 v20 h-18 z M156 168 h18 v20 h-18 z"/></g>
+  <g class="window"><path d="M85 143 h12 v14 h-12 z M117 143 h12 v14 h-12 z M159 143 h12 v14 h-12 z M85 171 h12 v14 h-12 z M159 171 h12 v14 h-12 z"/></g>
+  <path class="stone ln" d="M120 190 V166 H140 V190 Z"/>
+  <path class="steel-dark ln" d="M123 190 V170 H137 V190 Z"/>
+  <path class="stone ln" d="M114 190 h32 v6 h-32 z"/>
+  <g class="tree ln"><circle cx="232" cy="176" r="13"/></g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hammond Museum and Japanese Stroll Garden: the quiet Japanese garden with its pond and stepping stones, mossy rocks, a stone lantern and a red maple, with the low museum building behind. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="200" rx="122" ry="36"/>
+  <ellipse class="grass-dark" cx="128" cy="208" rx="122" ry="28" opacity=".35"/>
+  <!-- the museum behind -->
+  <path class="stone-side ln" d="M200 142 L212 134 V100 L200 108 Z"/>
+  <path class="stone ln" d="M100 142 V108 H200 V142 Z"/>
+  <path class="steel-side ln" d="M94 110 L110 92 H206 L212 100 L204 110 Z"/>
+  <g class="window"><path d="M112 118 h16 v14 h-16 z M140 118 h16 v14 h-16 z M168 118 h16 v14 h-16 z"/></g>
+  <g class="tree-dark ln"><circle cx="230" cy="120" r="14"/><circle cx="84" cy="114" r="12"/></g>
+  <!-- the pond -->
+  <path class="water ln" d="M56 176 Q60 154 108 156 Q150 150 186 162 Q214 172 196 188 Q160 204 108 198 Q58 196 56 176 Z"/>
+  <path class="water-dark" d="M66 186 Q110 200 170 194 Q140 204 100 200 Q72 196 66 186 Z" opacity=".6"/>
+  <!-- stepping stones -->
+  <g class="stone-side ln"><ellipse cx="92" cy="178" rx="9" ry="4"/><ellipse cx="116" cy="172" rx="9" ry="4"/><ellipse cx="140" cy="176" rx="9" ry="4"/><ellipse cx="164" cy="172" rx="9" ry="4"/></g>
+  <!-- mossy rocks -->
+  <path class="stone-dark ln" d="M188 196 Q194 180 210 182 Q222 188 218 200 Z"/>
+  <path class="copper" d="M196 186 Q206 180 214 188 Q204 186 198 190 Z"/>
+  <path class="stone-dark ln" d="M40 190 Q44 176 58 178 Q66 186 62 196 Z"/>
+  <!-- the stone lantern -->
+  <path class="stone-side ln" d="M70 160 h14 v-4 h-14 z"/>
+  <path class="stone ln" d="M74 156 V136 h6 V156 Z"/>
+  <path class="stone ln" d="M68 136 h18 v-12 h-18 z"/>
+  <path class="window" d="M72 128 h10 v6 h-10 z"/>
+  <path class="stone-side ln" d="M62 124 L77 112 L92 124 Z"/>
+  <path class="stone ln" d="M75 112 a2 2 0 0 1 4 0 v-4 h-4 z"/>
+  <!-- the red maple -->
+  <path class="ln-thin" d="M30 166 Q32 148 40 138" stroke-width="3"/>
+  <g class="roof ln"><circle cx="34" cy="128" r="16"/><circle cx="52" cy="138" r="12"/><circle cx="18" cy="142" r="10"/></g>
+  <g class="tree ln"><circle cx="226" cy="160" r="12"/><circle cx="238" cy="182" r="9"/></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ocean City Life-Saving Station: the old wooden station with its steep gabled roof, big boat-room doors and the little lookout tower on top, on the sand by the dunes. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <path class="sand ln" d="M18 208 C60 192 196 192 238 208 C196 224 60 224 18 208 Z"/>
+  <path class="grass" d="M24 206 C40 198 60 198 70 204 C56 210 36 210 24 206 Z M190 204 C206 198 224 200 232 206 C218 212 198 210 190 204 Z" opacity=".9"/>
+  <!-- side of the house -->
+  <path class="roof-side ln" d="M190 154 L120 90 L152 72 L222 136 Z"/>
+  <path class="stone-side ln" d="M182 204 L214 186 V140 L182 152 Z"/>
+  <!-- front wall -->
+  <path class="stone ln" d="M58 204 V152 H182 V204 Z"/>
+  <path class="ln-thin" d="M58 164 H182 M58 176 H182 M58 188 H182" opacity=".35"/>
+  <!-- the big gable roof -->
+  <path class="roof ln" d="M50 154 L120 90 L190 154 Z"/>
+  <path class="stone ln" d="M76 152 L120 112 L164 152 Z"/>
+  <path class="ln-thin" d="M120 112 V152 M98 132 V152 M142 132 V152"/>
+  <path class="window" d="M112 132 h16 v12 h-16 z"/>
+  <path class="ln-thin" d="M120 132 v12"/>
+  <!-- the boat-room doors -->
+  <path class="brick ln" d="M74 204 V170 H112 V204 Z M128 204 V170 H166 V204 Z"/>
+  <path class="ln-thin" d="M93 170 V204 M147 170 V204 M74 170 L112 204 M112 170 L74 204 M128 170 L166 204 M166 170 L128 204" opacity=".6"/>
+  <!-- the lookout tower on the roof -->
+  <path class="stone-side ln" d="M130 98 L136 94 V66 L130 70 Z"/>
+  <path class="stone ln" d="M110 104 V70 H130 V104 Z"/>
+  <path class="window" d="M114 74 h12 v10 h-12 z"/>
+  <path class="ln-thin" d="M120 74 v10"/>
+  <path class="roof ln" d="M106 72 L122 54 L140 68 L134 72 Z"/>
+  <path class="ln-thin" d="M122 54 V44"/>
+  <path class="roof" d="M122 44 L132 47 L122 50 Z"/>
+</svg>

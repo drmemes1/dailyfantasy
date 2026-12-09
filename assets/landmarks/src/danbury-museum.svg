@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Danbury Museum and Historical Society: the white 1785 Rider House and the little red Dodd Hat Shop beside it, with a hat over the shop door for the Hat City. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the white Rider House -->
+  <path class="stone-side ln" d="M130 190 L142 182 V112 L130 120 Z"/>
+  <path class="stone ln" d="M26 190 V120 H130 V190 Z"/>
+  <path class="ln-thin" d="M26 132 H130 M26 144 H130 M26 156 H130 M26 168 H130 M26 180 H130" opacity=".35"/>
+  <path class="roof-side ln" d="M130 120 L142 112 L120 82 L108 90 Z"/>
+  <path class="steel-dark ln" d="M18 122 L50 88 H110 L136 122 Z"/>
+  <path class="brick ln" d="M72 96 V74 H86 V96 Z"/>
+  <g class="window"><path d="M36 130 h14 v16 h-14 z M60 130 h14 v16 h-14 z M84 130 h14 v16 h-14 z M108 130 h14 v16 h-14 z M36 162 h14 v16 h-14 z M108 162 h14 v16 h-14 z"/></g>
+  <path class="steel-dark ln" d="M70 190 V160 h18 V190 Z"/>
+  <path class="stone ln" d="M66 162 L79 152 L92 162 Z"/>
+  <!-- the red hat shop -->
+  <path class="brick-side ln" d="M226 192 L236 186 V146 L226 152 Z"/>
+  <path class="brick ln" d="M156 192 V152 H226 V192 Z"/>
+  <path class="roof-side ln" d="M226 152 L236 146 L216 124 L206 130 Z"/>
+  <path class="steel-dark ln" d="M150 154 L170 130 H212 L232 154 Z"/>
+  <g class="window"><path d="M164 162 h12 v14 h-12 z M206 162 h12 v14 h-12 z"/></g>
+  <path class="steel-dark ln" d="M184 192 V172 h14 V192 Z"/>
+  <!-- the big hat sign on the shop roof -->
+  <g transform="translate(191 116) scale(1.7) translate(-191 -152)">
+  <path class="stone-dark ln" stroke-width="1.5" d="M178 160 Q191 152 204 160 Q191 166 178 160 Z"/>
+  <path class="stone-dark ln" stroke-width="1.5" d="M184 158 V142 Q191 138 198 142 V158 Z"/>
+  <path class="roof" d="M184 152 h14 v3 h-14 z"/>
+  </g>
+  <g class="tree ln"><circle cx="146" cy="176" r="10"/></g>
+</svg>

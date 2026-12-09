@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Keeler Tavern: the old white clapboard inn in Ridgefield with its long front porch, red chimneys, and the British cannonball still stuck in the corner post from the 1777 battle. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the inn -->
+  <path class="stone-side ln" d="M200 190 L214 182 V110 L200 118 Z"/>
+  <path class="stone ln" d="M40 190 V118 H200 V190 Z"/>
+  <path class="ln-thin" d="M40 128 H200 M40 138 H200 M40 148 H200 M40 158 H200 M40 168 H200 M40 178 H200" opacity=".35"/>
+  <!-- the roof -->
+  <path class="roof-side ln" d="M200 118 L214 110 L192 78 L178 86 Z"/>
+  <path class="steel-dark ln" d="M32 120 L66 86 H182 L208 120 Z"/>
+  <path class="brick ln" d="M90 94 V70 H104 V94 Z M150 94 V70 H164 V94 Z"/>
+  <!-- windows with shutters -->
+  <g class="steel-dark"><path d="M52 126 h4 v16 h-4 z M72 126 h4 v16 h-4 z M90 126 h4 v16 h-4 z M110 126 h4 v16 h-4 z M134 126 h4 v16 h-4 z M154 126 h4 v16 h-4 z M170 126 h4 v16 h-4 z M190 126 h4 v16 h-4 z"/></g>
+  <g class="window"><path d="M57 126 h14 v16 h-14 z M95 126 h14 v16 h-14 z M139 126 h14 v16 h-14 z M175 126 h14 v16 h-14 z"/></g>
+  <g class="window"><path d="M57 162 h14 v16 h-14 z M95 162 h14 v16 h-14 z M139 162 h14 v16 h-14 z M175 162 h14 v16 h-14 z"/></g>
+  <path class="steel-dark ln" d="M116 190 V164 h16 V190 Z"/>
+  <!-- the porch roof -->
+  <path class="steel-dark ln" d="M34 156 H206 L200 150 H40 Z"/>
+  <g class="stone ln"><path d="M40 156 h4 v34 h-4 z M84 156 h4 v34 h-4 z M160 156 h4 v34 h-4 z M196 156 h4 v34 h-4 z"/></g>
+  <path class="stone-side ln" d="M32 190 H208 V196 H32 Z"/>
+  <!-- the cannonball stuck in the corner post -->
+  <circle class="light" cx="200" cy="140" r="9" opacity=".6"/>
+  <circle class="steel-dark ln" cx="200" cy="140" r="6"/>
+  <circle class="steel" cx="198" cy="138" r="2"/>
+  <g class="tree ln"><circle cx="22" cy="176" r="12"/><circle cx="234" cy="178" r="11"/></g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Marine Parkway-Gil Hodges Memorial Bridge: the vertical-lift bridge over Rockaway Inlet, two tall steel truss towers with the lift span between them and long truss spans either side. -->
+  <ellipse class="shadow" cx="146" cy="214" rx="108" ry="18"/>
+  <ellipse class="water" cx="128" cy="206" rx="122" ry="28"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="122" ry="22" opacity=".45"/>
+  <path class="ln-thin cable" d="M40 206 h22 M160 222 h26 M196 198 h18" opacity=".3"/>
+  <!-- the towers -->
+  <g>
+    <path class="steel-side ln" d="M86 196 L92 192 V36 L86 40 Z"/>
+    <path class="steel ln" fill-rule="evenodd" d="M62 196 V40 H86 V196 Z M68 46 H80 V190 H68 Z"/>
+    <path class="ln-thin cable" d="M68 46 L80 70 L68 94 L80 118 L68 142 L80 166 L68 190 M80 46 L68 70 L80 94 L68 118 L80 142 L68 166 L80 190"/>
+    <path class="steel ln" d="M58 40 H90 V30 H58 Z"/>
+    <path class="steel-dark ln" d="M62 30 H86 V22 H62 Z"/>
+  </g>
+  <g>
+    <path class="steel-side ln" d="M188 196 L194 192 V36 L188 40 Z"/>
+    <path class="steel ln" fill-rule="evenodd" d="M164 196 V40 H188 V196 Z M170 46 H182 V190 H170 Z"/>
+    <path class="ln-thin cable" d="M170 46 L182 70 L170 94 L182 118 L170 142 L182 166 L170 190 M182 46 L170 70 L182 94 L170 118 L182 142 L170 166 L182 190"/>
+    <path class="steel ln" d="M160 40 H192 V30 H160 Z"/>
+    <path class="steel-dark ln" d="M164 30 H188 V22 H164 Z"/>
+  </g>
+  <!-- lifting cables from the tower tops -->
+  <path class="ln-thin cable" d="M74 30 V108 M176 30 V108"/>
+  <!-- the lift span between the towers -->
+  <path class="steel ln" fill-rule="evenodd" d="M86 140 L94 108 H156 L164 140 Z M98 134 L102 114 H148 L152 134 Z"/>
+  <path class="ln-thin cable" d="M102 114 L110 134 L118 114 L126 134 L134 114 L142 134 L148 114"/>
+  <!-- the side truss spans -->
+  <path class="steel ln" d="M4 140 L10 120 H62 V140 Z M188 140 V120 H246 L252 140 Z"/>
+  <path class="ln-thin cable" d="M12 122 L20 138 L28 122 L36 138 L44 122 L52 138 L60 122 M190 122 L198 138 L206 122 L214 138 L222 122 L230 138 L238 122 L246 138"/>
+  <!-- the deck -->
+  <path class="steel-side ln" d="M4 140 H252 V150 H4 Z"/>
+  <!-- piers in the water -->
+  <path class="stone ln" d="M56 196 h38 v8 h-38 z M158 196 h38 v8 h-38 z"/>
+  <path class="stone ln" d="M20 150 h10 v46 h-10 z M226 150 h10 v46 h-10 z"/>
+</svg>

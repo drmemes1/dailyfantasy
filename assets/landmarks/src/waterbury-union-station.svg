@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Waterbury Union Station: the tall slim brick clock tower modelled on the Torre del Mangia in Siena, with its white stone top and battlements, rising beside the long low station. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <!-- the long station -->
+  <path class="stone-side ln" d="M226 196 L238 188 V150 L226 158 Z"/>
+  <path class="brick ln" d="M22 196 V158 H226 V196 Z"/>
+  <path class="roof ln" d="M14 160 L28 142 H226 L238 150 L226 160 Z"/>
+  <path class="stone" d="M22 176 h204 v3 h-204 z"/>
+  <g class="stone ln"><path d="M34 196 V184 A6 6 0 0 1 46 184 V196 Z M58 196 V184 A6 6 0 0 1 70 184 V196 Z M150 196 V184 A6 6 0 0 1 162 184 V196 Z M174 196 V184 A6 6 0 0 1 186 184 V196 Z M198 196 V184 A6 6 0 0 1 210 184 V196 Z"/></g>
+  <g class="window"><path d="M36 164 h8 v8 h-8 z M60 164 h8 v8 h-8 z M152 164 h8 v8 h-8 z M176 164 h8 v8 h-8 z M200 164 h8 v8 h-8 z"/></g>
+  <!-- the tower -->
+  <path class="brick-side ln" d="M134 196 L142 191 V56 L134 61 Z"/>
+  <path class="brick ln" d="M98 196 V61 H134 V196 Z"/>
+  <g class="window"><path d="M112 80 h8 v12 h-8 z M112 110 h8 v12 h-8 z M112 140 h8 v12 h-8 z M112 170 h8 v12 h-8 z"/></g>
+  <path class="ln-thin" d="M98 100 H134 M98 130 H134 M98 160 H134" opacity=".35"/>
+  <!-- the white top with clock and battlements -->
+  <path class="stone ln" d="M92 61 V54 H140 V61 Z"/>
+  <path class="stone ln" d="M100 54 V28 H132 V54 Z"/>
+  <path class="stone-side ln" d="M132 54 L138 50 V24 L132 28 Z"/>
+  <circle class="light ln" cx="116" cy="42" r="9"/>
+  <path class="ln" d="M116 42 V36 M116 42 L120 45"/>
+  <path class="stone ln" d="M94 28 V20 H138 V28 Z"/>
+  <path class="stone ln" d="M94 20 h6 v-6 h-6 z M106 20 h6 v-6 h-6 z M118 20 h6 v-6 h-6 z M130 20 h6 v-6 h-6 z"/>
+  <path class="stone ln" d="M106 14 V4 H126 V14 Z"/>
+</svg>

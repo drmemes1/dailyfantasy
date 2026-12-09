@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Connecticut State Capitol: the white marble Gothic building with pointed corner turrets, and the tall drum carrying the shining gold-leaf dome. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <!-- the long main building -->
+  <path class="stone-side ln" d="M214 200 L226 192 V136 L214 144 Z"/>
+  <path class="steel-dark ln" d="M42 144 L56 128 H210 L226 136 L214 144 Z"/>
+  <path class="stone ln" d="M42 200 V144 H214 V200 Z"/>
+  <path class="stone-side" d="M42 170 h172 v4 h-172 z"/>
+  <path class="ln-thin" d="M42 170 H214"/>
+  <g class="window">
+    <path d="M54 166 V156 L58 150 L62 156 V166 Z M70 166 V156 L74 150 L78 156 V166 Z M178 166 V156 L182 150 L186 156 V166 Z M194 166 V156 L198 150 L202 156 V166 Z"/>
+    <path d="M54 194 V184 L58 178 L62 184 V194 Z M70 194 V184 L74 178 L78 184 V194 Z M178 194 V184 L182 178 L186 184 V194 Z M194 194 V184 L198 178 L202 184 V194 Z"/>
+  </g>
+  <!-- the corner turrets -->
+  <path class="stone ln" d="M34 200 V132 H50 V200 Z"/>
+  <path class="steel-dark ln" d="M32 132 L42 104 L52 132 Z"/>
+  <path class="stone ln" d="M206 200 V132 H222 V200 Z"/>
+  <path class="steel-dark ln" d="M204 132 L214 104 L224 132 Z"/>
+  <path class="window" d="M39 150 h6 v10 h-6 z M211 150 h6 v10 h-6 z M39 176 h6 v10 h-6 z M211 176 h6 v10 h-6 z"/>
+  <!-- the centre with its pointed arches -->
+  <path class="stone ln" d="M94 200 V128 H162 V200 Z"/>
+  <path class="stone-side ln" d="M162 200 L170 195 V124 L162 128 Z"/>
+  <path class="stone ln" d="M90 128 L128 108 L166 128 Z"/>
+  <g class="window">
+    <path d="M102 200 V180 Q110 168 118 180 V200 Z M120 200 V180 Q128 166 136 180 V200 Z M138 200 V180 Q146 168 154 180 V200 Z"/>
+    <path d="M104 160 V146 L110 138 L116 146 V160 Z M122 160 V146 L128 136 L134 146 V160 Z M140 160 V146 L146 138 L152 146 V160 Z"/>
+  </g>
+  <path class="stone ln" d="M86 132 V112 H94 V132 Z M162 132 V112 H170 V132 Z"/>
+  <path class="steel-dark ln" d="M85 112 L90 96 L95 112 Z M161 112 L166 96 L171 112 Z"/>
+  <!-- the tall drum -->
+  <path class="stone-side ln" d="M152 112 L158 108 V70 L152 74 Z"/>
+  <path class="stone ln" d="M104 112 V74 H152 V112 Z"/>
+  <path class="ln-thin" d="M112 74 V112 M120 74 V112 M136 74 V112 M144 74 V112"/>
+  <g class="window"><path d="M114 104 V90 Q116 84 118 90 V104 Z M122 104 V88 Q128 80 134 88 V104 Z M138 104 V90 Q140 84 142 90 V104 Z"/></g>
+  <path class="stone ln" d="M100 76 H156 V70 H100 Z"/>
+  <!-- the gold dome and lantern -->
+  <path class="gold ln" d="M104 70 C104 46 116 34 128 32 C140 34 152 46 152 70 Z"/>
+  <path class="gold-dark" d="M138 36 C146 42 150 54 150 70 L140 70 C140 56 138 44 134 36 Z" opacity=".8"/>
+  <path class="ln-thin" d="M116 70 C116 52 120 40 128 33 M140 70 C140 52 136 40 128 33"/>
+  <path class="gold ln" d="M122 33 V22 H134 V33 Z"/>
+  <path class="gold-dark ln" d="M122 22 L128 10 L134 22 Z"/>
+  <circle class="gold ln" cx="128" cy="8" r="2.5"/>
+  <g class="tree ln"><circle cx="22" cy="196" r="10"/><circle cx="236" cy="198" r="10"/></g>
+</svg>

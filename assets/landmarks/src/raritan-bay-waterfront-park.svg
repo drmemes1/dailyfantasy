@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Raritan Bay Waterfront Park, South Amboy: the grassy shore and sandy beach on Raritan Bay, a long fishing pier out into the water, lamp posts along the walkway and a little lighthouse far off. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- the bay -->
+  <path class="water ln" d="M10 110 C60 100 200 100 246 110 L246 170 L10 170 Z"/>
+  <path class="light" d="M40 124 h20 v2 h-20 z M150 116 h24 v2 h-24 z M200 140 h18 v2 h-18 z" opacity=".7"/>
+  <!-- small lighthouse far off -->
+  <path class="stone ln" d="M212 116 L216 92 H222 L226 116 Z"/>
+  <path class="roof ln" d="M214 92 L219 84 L224 92 Z"/>
+  <path class="flame-hot" d="M217 94 h4 v4 h-4 z"/>
+  <!-- the fishing pier -->
+  <path class="ln-thin" d="M70 168 V178 M96 148 V158 M122 128 V138 M148 112 V122" stroke-width="3"/>
+  <path class="stone-side ln" d="M54 172 L150 110 L156 112 L62 176 Z"/>
+  <path class="stone ln" d="M48 170 L144 108 L150 110 L54 172 Z"/>
+  <path class="ln cable" d="M50 164 L144 102 M58 168 L152 106" fill="none"/>
+  <!-- beach and lawn -->
+  <path class="sand ln" d="M10 166 C60 156 200 156 246 166 L246 184 L10 184 Z"/>
+  <path class="grass ln" d="M10 180 C60 172 200 172 246 180 C246 200 226 212 200 216 C150 224 100 224 56 216 C24 210 10 200 10 180 Z"/>
+  <!-- the walkway with lamp posts -->
+  <path class="stone ln" d="M14 192 C60 184 200 184 242 192 L240 198 C200 190 60 190 16 198 Z"/>
+  <g class="steel-dark ln"><path d="M60 188 V166 M120 186 V164 M180 186 V164 M226 188 V168" fill="none"/></g>
+  <g class="light ln"><circle cx="60" cy="164" r="4"/><circle cx="120" cy="162" r="4"/><circle cx="180" cy="162" r="4"/><circle cx="226" cy="166" r="4"/></g>
+  <!-- trees and benches -->
+  <g class="tree ln"><circle cx="30" cy="204" r="10"/><circle cx="214" cy="208" r="10"/></g>
+  <path class="brick-side ln" d="M90 206 h20 v4 h-20 z M150 206 h20 v4 h-20 z"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Trolley Museum of New York: the long brick car barn with tall arched doors, trolley tracks running out and the overhead wire on its poles. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="118" ry="24" opacity=".35"/>
+  <!-- the car barn -->
+  <path class="brick-side ln" d="M206 186 L222 177 V96 L206 105 Z"/>
+  <path class="brick ln" d="M34 186 V105 H206 V186 Z"/>
+  <path class="steel-dark ln" d="M28 106 L46 80 H214 L228 96 L212 106 Z"/>
+  <path class="steel-side ln" d="M212 106 L228 96 L214 80 Z"/>
+  <path class="stone" d="M34 118 h172 v4 h-172 z"/>
+  <path class="ln-thin" d="M34 118 H206 M34 122 H206"/>
+  <!-- the tall arched doors -->
+  <g class="stone ln">
+    <path d="M48 186 V146 A18 18 0 0 1 84 146 V186 Z M102 186 V146 A18 18 0 0 1 138 146 V186 Z M156 186 V146 A18 18 0 0 1 192 146 V186 Z"/>
+  </g>
+  <g class="window">
+    <path d="M52 186 V147 A14 14 0 0 1 80 147 V186 Z M106 186 V147 A14 14 0 0 1 134 147 V186 Z M160 186 V147 A14 14 0 0 1 188 147 V186 Z"/>
+  </g>
+  <path class="ln-thin" d="M66 133 V186 M120 133 V186 M174 133 V186"/>
+  <!-- small windows under the roof -->
+  <path class="window" d="M46 106 h0 M56 108 h8 v6 h-8 z M90 108 h8 v6 h-8 z M146 108 h8 v6 h-8 z M180 108 h8 v6 h-8 z"/>
+  <!-- the tracks coming out of the doors -->
+  <path class="sand ln" d="M50 186 L36 222 H96 L82 186 Z M104 186 L100 222 H140 L136 186 Z M158 186 L170 222 H218 L190 186 Z" opacity=".9"/>
+  <path class="ln cable" fill="none" d="M56 186 L44 220 M76 186 L86 220 M110 186 L108 220 M130 186 L132 220 M164 186 L178 220 M184 186 L208 220"/>
+  <path class="ln-thin cable" d="M48 206 H84 M104 206 H136 M168 206 H200 M44 216 H90 M104 216 H138 M174 216 H212"/>
+  <!-- trolley wire poles -->
+  <path class="steel-dark ln" d="M236 200 V120 h4 V200 Z"/>
+  <path class="ln-thin cable" d="M238 128 Q200 134 160 132"/>
+  <path class="steel-dark ln" d="M16 196 V120 h4 V196 Z"/>
+  <path class="ln-thin cable" d="M18 128 Q40 132 60 132"/>
+</svg>

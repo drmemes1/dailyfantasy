@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mattatuck Museum: the art and history museum on the Waterbury Green, a pale stone building with tall classical columns and a bright modern glass and brass-coloured wing. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="104" ry="16" opacity=".7"/>
+  <!-- the classical building -->
+  <path class="stone-side ln" d="M150 196 L164 188 V82 L150 90 Z"/>
+  <path class="stone ln" d="M24 196 V96 H150 V196 Z"/>
+  <path class="stone-side ln" d="M18 96 L32 80 H164 L150 96 Z"/>
+  <path class="stone ln" d="M18 104 V94 H156 V104 Z"/>
+  <path class="steel-dark" d="M30 104 H146 V186 H30 Z" opacity=".3"/>
+  <g class="stone ln"><path d="M34 104 h8 v82 h-8 z M58 104 h8 v82 h-8 z M84 104 h8 v82 h-8 z M110 104 h8 v82 h-8 z M134 104 h8 v82 h-8 z"/></g>
+  <path class="stone ln" d="M20 186 H154 V196 H20 Z"/>
+  <path class="steel-dark ln" d="M94 186 V160 H108 V186 Z"/>
+  <!-- the modern wing -->
+  <path class="gold-dark ln" d="M222 196 L234 188 V118 L222 126 Z"/>
+  <path class="gold ln" d="M164 196 V126 H222 V196 Z"/>
+  <path class="glass ln" d="M172 190 V134 H214 V190 Z"/>
+  <path class="ln-thin cable" d="M186 134 V190 M200 134 V190 M172 152 H214 M172 170 H214"/>
+  <path class="gold-dark" d="M164 126 L176 118 H234 L222 126 Z"/>
+  <path class="ln" fill="none" d="M164 126 L176 118 H234 L222 126 Z"/>
+  <g class="tree ln"><circle cx="238" cy="196" r="10"/><circle cx="14" cy="190" r="9"/></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bucks County Playhouse: the famous theatre in New Hope, made from an old stone grist mill - a long fieldstone building with a gable roof, red doors, and a glowing row of marquee lights - beside the water. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <path class="water ln" d="M6 204 C60 196 196 196 250 204 L250 226 C196 232 60 232 6 226 Z"/>
+  <path class="stone-side ln" d="M20 196 H236 V206 H20 Z"/>
+  <!-- the mill -->
+  <path class="stone-side ln" d="M196 196 L212 186 V96 L196 106 Z"/>
+  <path class="stone ln" d="M48 196 V106 H196 V196 Z"/>
+  <path class="stone-side" d="M54 120 h12 v4 h-12 z M150 116 h14 v4 h-14 z M70 176 h12 v4 h-12 z M176 160 h10 v4 h-10 z M110 112 h10 v3 h-10 z" opacity=".9"/>
+  <path class="roof-side ln" d="M196 106 L212 96 L188 66 L172 76 Z"/>
+  <path class="steel-dark ln" d="M42 106 L202 106 L172 74 L72 74 Z"/>
+  <path class="stone-dark ln" d="M84 76 v-14 h12 v14 z"/>
+  <!-- shuttered windows -->
+  <g class="window"><path d="M66 118 h12 v16 h-12 z M98 118 h12 v16 h-12 z M134 118 h12 v16 h-12 z M166 118 h12 v16 h-12 z M66 150 h12 v16 h-12 z M166 150 h12 v16 h-12 z"/></g>
+  <g class="brick ln"><path d="M60 118 h5 v16 h-5 z M79 118 h5 v16 h-5 z M92 118 h5 v16 h-5 z M111 118 h5 v16 h-5 z M128 118 h5 v16 h-5 z M147 118 h5 v16 h-5 z M160 118 h5 v16 h-5 z M179 118 h5 v16 h-5 z M60 150 h5 v16 h-5 z M79 150 h5 v16 h-5 z M160 150 h5 v16 h-5 z M179 150 h5 v16 h-5 z"/></g>
+  <!-- marquee canopy with lights, and red doors -->
+  <path class="steel-dark ln" d="M94 146 H150 L156 158 H88 Z"/>
+  <g class="flame-hot ln-thin"><circle cx="96" cy="156" r="2"/><circle cx="106" cy="156" r="2"/><circle cx="116" cy="156" r="2"/><circle cx="126" cy="156" r="2"/><circle cx="136" cy="156" r="2"/><circle cx="146" cy="156" r="2"/></g>
+  <path class="brick ln" d="M100 196 V166 h18 v30 z M126 196 V166 h18 v30 z"/>
+  <path class="ln-thin" d="M109 166 V196 M135 166 V196"/>
+  <g class="tree ln"><circle cx="28" cy="176" r="14"/><circle cx="228" cy="180" r="12"/></g>
+</svg>

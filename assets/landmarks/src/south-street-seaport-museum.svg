@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- South Street Seaport Museum: the old brick row of shops by the pier, and the tall sailing ship Wavertree with its three masts. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="20"/>
+  <ellipse class="water ln" cx="128" cy="212" rx="116" ry="30"/>
+  <path class="water-dark" d="M28 220 Q128 248 228 220 Q128 238 28 220 Z" opacity=".7"/>
+  <!-- the pier -->
+  <path class="stone-side ln" d="M14 172 L120 172 L120 182 L14 182 Z"/>
+  <path class="sand ln" d="M22 160 L126 160 L120 172 L14 172 Z"/>
+  <!-- the old brick row behind -->
+  <path class="brick-side ln" d="M110 160 L118 155 V96 L110 101 Z"/>
+  <path class="roof-side ln" d="M22 101 L34 84 H106 L118 96 L110 101 Z"/>
+  <path class="brick ln" d="M22 160 V101 H110 V160 Z"/>
+  <path class="stone" d="M22 128 h88 v3 h-88 z"/>
+  <path class="ln-thin" d="M22 128 H110 M51 101 V160 M80 101 V160"/>
+  <g class="stone-side ln"><path d="M44 84 v-8 h6 v8 Z M74 84 v-8 h6 v8 Z M96 84 v-8 h6 v8 Z"/></g>
+  <g class="window">
+    <path d="M28 108 h6 v9 h-6 z M40 108 h6 v9 h-6 z M57 108 h6 v9 h-6 z M69 108 h6 v9 h-6 z M86 108 h6 v9 h-6 z M98 108 h6 v9 h-6 z"/>
+    <path d="M28 136 h6 v9 h-6 z M40 136 h6 v9 h-6 z M57 136 h6 v9 h-6 z M69 136 h6 v9 h-6 z M86 136 h6 v9 h-6 z M98 136 h6 v9 h-6 z"/>
+    <path d="M30 150 h12 v10 h-12 z M59 150 h12 v10 h-12 z M88 150 h12 v10 h-12 z"/>
+  </g>
+  <!-- masts, yards and rigging of the Wavertree -->
+  <g class="cable ln-thin">
+    <path d="M124 186 L150 44 L182 186 M150 44 L214 186 M150 44 L110 190"/>
+    <path d="M182 186 L190 30 L230 182 M190 30 L238 188"/>
+  </g>
+  <g class="steel-dark ln">
+    <path d="M148 186 V40 h4 v146 Z"/>
+    <path d="M188 186 V26 h4 v160 Z"/>
+    <path d="M222 186 V58 h3.5 v128 Z"/>
+  </g>
+  <g class="stone ln">
+    <path d="M134 74 h34 v5 h-34 z M138 100 h26 v5 h-26 z M140 126 h22 v5 h-22 z"/>
+    <path d="M172 62 h36 v5 h-36 z M176 90 h28 v5 h-28 z M178 118 h24 v5 h-24 z"/>
+    <path d="M210 92 h26 v5 h-26 z M212 118 h22 v5 h-22 z"/>
+  </g>
+  <!-- the hull -->
+  <path class="steel-dark ln" d="M104 184 L244 184 L236 210 C200 214 150 214 118 210 Z"/>
+  <path class="stone" d="M108 190 L242 190 L241 194 L110 194 Z"/>
+  <path class="ln-thin" d="M108 190 H242 M110 194 H241"/>
+  <path class="stone-side ln" d="M104 184 L96 176 L112 182 Z"/>
+  <g class="window"><circle cx="134" cy="200" r="2"/><circle cx="160" cy="201" r="2"/><circle cx="186" cy="201" r="2"/><circle cx="212" cy="200" r="2"/></g>
+</svg>

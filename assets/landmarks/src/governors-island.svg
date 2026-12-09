@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Governors Island: the green island in the harbour, with the round red fort (Castle Williams), old yellow houses, trees and the big hill with its long slide. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="20"/>
+  <ellipse class="water ln" cx="128" cy="210" rx="120" ry="34"/>
+  <path class="water-dark" d="M24 220 Q128 252 232 220 Q128 240 24 220 Z" opacity=".7"/>
+  <!-- the island -->
+  <path class="stone-side ln" d="M22 192 C30 176 70 166 128 164 C186 162 228 172 236 190 C238 200 222 210 180 212 C130 216 64 214 36 206 C26 202 20 198 22 192 Z"/>
+  <path class="grass ln" d="M24 186 C32 170 72 160 128 158 C186 156 226 166 234 184 C236 194 220 202 180 204 C130 208 64 206 38 200 C28 196 22 192 24 186 Z"/>
+  <!-- the hills, with the long slide -->
+  <path class="grass-dark ln" d="M132 186 C140 150 158 120 184 108 C204 100 220 120 228 150 C232 166 230 178 226 186 Z"/>
+  <path class="grass ln" d="M150 186 C158 160 172 138 190 128 C204 122 214 138 218 160 C220 172 218 180 216 186 Z"/>
+  <path class="sand ln" d="M186 110 C196 118 196 130 184 138 C172 146 170 156 182 164 C192 170 196 178 188 186 L182 186 C188 178 186 172 176 166 C164 158 166 144 178 136 C188 130 188 120 180 114 Z"/>
+  <!-- old yellow houses -->
+  <path class="stone-side ln" d="M96 176 L104 171 V154 L96 159 Z"/>
+  <path class="roof-side ln" d="M66 159 L74 146 H98 L104 154 L96 159 Z"/>
+  <path class="gold ln" d="M66 176 V159 H96 V176 Z"/>
+  <g class="window"><path d="M70 163 h5 v6 h-5 z M79 163 h5 v6 h-5 z M88 163 h5 v6 h-5 z"/></g>
+  <!-- Castle Williams, the round red fort -->
+  <path class="brick ln" d="M24 194 V172 A26 9 0 0 1 76 172 V194 A26 9 0 0 1 24 194 Z"/>
+  <path class="brick-side" d="M62 202 A26 9 0 0 0 76 194 V172 A26 9 0 0 1 66 179 Z" opacity=".8"/>
+  <ellipse class="brick-side ln" cx="50" cy="172" rx="26" ry="9"/>
+  <ellipse class="grass" cx="50" cy="173" rx="20" ry="5.5"/>
+  <g class="window"><path d="M33 187 h4 v5 h-4 z M43 189 h4 v5 h-4 z M53 189 h4 v5 h-4 z M63 187 h4 v5 h-4 z"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="112" cy="160" r="10"/><circle cx="140" cy="170" r="9"/></g>
+  <g class="tree ln"><circle cx="122" cy="178" r="9"/><circle cx="96" cy="188" r="8"/><circle cx="226" cy="192" r="8"/></g>
+</svg>

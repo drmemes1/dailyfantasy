@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Dover station: the old railroad station with its wide hipped red roof and deep eaves, a long platform canopy on posts, and the tracks running past. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the station building -->
+  <path class="brick-side ln" d="M162 164 L176 155 V112 L162 121 Z"/>
+  <path class="brick ln" d="M60 164 V120 H162 V164 Z"/>
+  <path class="stone" d="M60 132 h102 v4 h-102 z"/>
+  <path class="ln-thin" d="M60 136 H162"/>
+  <g class="window"><path d="M70 142 h12 v16 h-12 z M90 142 h12 v16 h-12 z M136 142 h12 v16 h-12 z"/><path d="M72 122 h8 v8 h-8 z M92 122 h8 v8 h-8 z M138 122 h8 v8 h-8 z"/></g>
+  <path class="steel-dark ln" d="M112 164 V142 h16 V164 Z"/>
+  <!-- the wide hipped roof with deep eaves -->
+  <path class="roof-side ln" d="M168 124 L190 108 L160 80 L146 88 Z"/>
+  <path class="roof ln" d="M40 124 L76 86 H150 L176 124 Z"/>
+  <path class="roof-side" d="M40 124 H176 L172 119 H45 Z" opacity=".6"/>
+  <path class="stone-side ln" d="M104 86 V72 h12 V86 Z"/>
+  <!-- the long platform canopy -->
+  <path class="roof-side ln" d="M176 140 L240 140 L232 130 L182 130 Z"/>
+  <path class="ln-thin" d="M186 140 V170 M206 140 V170 M226 140 V170"/>
+  <!-- the platform and tracks -->
+  <path class="stone-side ln" d="M24 172 L36 164 H244 L236 172 Z"/>
+  <path class="steel-dark" d="M14 196 L30 182 H246 L236 196 Z" opacity=".35"/>
+  <path class="ln-thin cable" d="M20 194 L34 184 H242 M14 198 L28 188 H236"/>
+  <path class="ln-thin" d="M40 182 l-6 16 M70 182 l-6 16 M100 182 l-6 16 M130 182 l-6 16 M160 182 l-6 16 M190 182 l-6 16 M220 182 l-6 16" opacity=".5"/>
+  <g class="tree ln"><circle cx="24" cy="140" r="12"/><circle cx="36" cy="120" r="10"/></g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Muscoot Farm: the big old dairy barn with its gambrel roof and wide doors, a tall round silo, a wooden fence around the pasture, and a spotted cow grazing in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="24" cy="116" r="16"/><circle cx="234" cy="124" r="14"/></g>
+  <!-- the silo -->
+  <path class="stone-side ln" d="M160 166 V70 H190 V166 Z"/>
+  <path class="stone-dark" d="M180 70 H190 V166 H180 Z" opacity=".5"/>
+  <path class="ln-thin" d="M160 90 H190 M160 110 H190 M160 130 H190 M160 150 H190" opacity=".5"/>
+  <path class="copper ln" d="M158 72 Q175 46 192 72 Z"/>
+  <!-- the barn -->
+  <path class="brick-side ln" d="M160 172 L172 164 V118 L160 126 Z"/>
+  <path class="roof ln" d="M40 172 V126 H160 V172 Z"/>
+  <path class="steel-side ln" d="M160 128 L176 118 L170 96 L150 80 L140 86 Z"/>
+  <path class="steel ln" d="M32 128 L46 96 L100 72 L154 96 L168 128 Z"/>
+  <path class="stone ln" d="M60 172 V138 h34 V172 Z"/>
+  <path class="ln-thin" d="M60 138 L94 172 M94 138 L60 172"/>
+  <path class="stone ln" d="M106 172 V138 h34 V172 Z"/>
+  <path class="ln-thin" d="M106 138 L140 172 M140 138 L106 172"/>
+  <path class="stone ln" d="M90 102 h20 v18 h-20 z"/>
+  <path class="window" d="M94 106 h12 v10 h-12 z"/>
+  <!-- the fence -->
+  <path class="ln-thin cable" d="M10 186 H246 M10 194 H246"/>
+  <g class="roof-side ln"><path d="M14 180 h4 v20 h-4 z M60 180 h4 v20 h-4 z M106 180 h4 v20 h-4 z M152 180 h4 v20 h-4 z M198 180 h4 v20 h-4 z M240 180 h4 v20 h-4 z"/></g>
+  <!-- the cow -->
+  <path class="stone ln" d="M178 208 V196 Q178 186 190 186 H214 Q222 186 222 194 V208 h-5 V198 h-30 V208 Z"/>
+  <path class="steel-dark" d="M186 190 q6 -2 8 4 q-4 6 -8 2 z M206 190 q6 0 6 6 q-6 2 -8 -2 z"/>
+  <path class="stone ln" d="M222 188 L232 186 Q238 188 236 196 L226 198 Z"/>
+  <path class="roof" d="M232 192 h4 v4 h-4 z"/>
+</svg>

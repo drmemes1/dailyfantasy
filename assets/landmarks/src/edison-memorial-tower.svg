@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Thomas Edison Memorial Tower, Menlo Park: the tall pale Art Deco tower with stepped corners and long vertical ribs, topped by a giant glowing light bulb, and the little museum beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="104" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="104" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="40" cy="176" r="15"/><circle cx="220" cy="180" r="13"/></g>
+  <g class="tree ln"><circle cx="54" cy="162" r="13"/></g>
+  <!-- the little museum -->
+  <path class="stone-side ln" d="M206 200 L214 195 V164 L206 169 Z"/>
+  <path class="stone ln" d="M156 200 V169 H206 V200 Z"/>
+  <path class="stone-side ln" d="M152 170 L160 164 H214 L206 170 Z"/>
+  <path class="window ln" d="M164 178 h10 v12 h-10 z M188 178 h10 v12 h-10 z"/>
+  <!-- the tower -->
+  <path class="stone-side ln" d="M140 204 L150 198 V64 L140 70 Z"/>
+  <path class="stone ln" d="M104 204 V70 H140 V204 Z"/>
+  <path class="stone-dark" d="M112 76 h3 v124 h-3 z M120.5 76 h3 v124 h-3 z M129 76 h3 v124 h-3 z" opacity=".55"/>
+  <path class="window" d="M115.5 84 h5 v10 h-5 z M124 84 h5 v10 h-5 z"/>
+  <!-- stepped base -->
+  <path class="stone-side ln" d="M150 206 L160 200 V180 L150 186 Z"/>
+  <path class="stone ln" d="M94 206 V186 H150 V206 Z"/>
+  <path class="brick-side ln" d="M116 206 V192 H128 V206 Z"/>
+  <!-- stepped top -->
+  <path class="stone ln" d="M100 72 V62 H144 V72 Z"/>
+  <path class="stone ln" d="M108 62 V54 H136 V62 Z"/>
+  <path class="stone ln" d="M114 54 V48 H130 V54 Z"/>
+  <!-- the giant light bulb -->
+  <path class="flame-glow" d="M122 0 C146 4 150 34 132 46 H112 C94 34 98 4 122 0 Z" opacity=".7"/>
+  <path class="steel ln" d="M115 48 H129 V40 H115 Z"/>
+  <path class="ln-thin" d="M115 44 H129"/>
+  <path class="flame-hot ln" d="M122 6 C138 6 142 26 130 36 L129 40 H115 L114 36 C102 26 106 6 122 6 Z"/>
+  <path class="ln-thin" d="M118 36 L120 22 L122 28 L124 22 L126 36"/>
+  <path class="light" d="M112 16 C114 12 118 10 120 10 C116 14 114 18 114 22 Z" opacity=".8"/>
+</svg>

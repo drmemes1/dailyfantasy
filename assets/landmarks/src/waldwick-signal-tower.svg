@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Erie Railroad Signal Tower, Waldwick: the little two-storey wooden railroad tower, its upstairs ringed with windows under a hipped roof, beside the tracks. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="40" cy="130" r="18"/><circle cx="218" cy="122" r="18"/></g>
+  <g class="tree ln"><circle cx="56" cy="114" r="14"/><circle cx="204" cy="104" r="14"/></g>
+  <!-- tower body -->
+  <path class="brick-side ln" d="M164 182 L180 173 V88 L164 97 Z"/>
+  <path class="brick ln" d="M84 182 V97 H164 V182 Z"/>
+  <path class="ln-thin" d="M84 110 H164 M84 122 H164 M84 160 H164 M84 172 H164"/>
+  <!-- upstairs band of windows -->
+  <path class="stone ln" d="M84 140 V100 H164 V140 Z"/>
+  <g class="window ln"><path d="M90 134 V106 H106 V134 Z M112 134 V106 H128 V134 Z M134 134 V106 H150 V134 Z M154 134 V106 H160 V134 Z"/></g>
+  <path class="ln-thin" d="M98 106 V134 M120 106 V134 M142 106 V134"/>
+  <path class="stone-side ln" d="M164 140 L180 131 V92 L164 101 Z"/>
+  <path class="window" d="M168 130 L176 126 V104 L168 108 Z"/>
+  <!-- hipped roof with deep eaves -->
+  <path class="roof-side ln" d="M168 100 L188 90 L170 66 L156 72 Z"/>
+  <path class="roof ln" d="M74 102 L100 70 L156 70 L172 102 Z"/>
+  <path class="stone-dark ln" d="M134 70 h8 v-12 h-8 z"/>
+  <!-- door and outside stair -->
+  <path class="brick-side ln" d="M100 182 V152 H116 V182 Z"/>
+  <path class="stone-side ln" d="M120 182 L146 146 L152 146 L126 182 Z"/>
+  <path class="window ln" d="M132 156 h18 v12 h-18 z"/>
+  <!-- tracks -->
+  <path class="sand" d="M10 192 H246 L250 208 H6 Z" opacity=".8"/>
+  <path class="ln-thin" d="M24 192 L20 208 M44 192 L42 208 M64 192 L62 208 M84 192 L82 208 M104 192 L104 208 M124 192 L124 208 M144 192 L146 208 M164 192 L166 208 M184 192 L188 208 M204 192 L208 208 M224 192 L228 208"/>
+  <path class="ln cable" d="M8 196 H248 M6 204 H250" fill="none"/>
+  <!-- signal post -->
+  <path class="steel-dark ln" d="M214 188 V140" fill="none"/>
+  <path class="roof ln" d="M214 146 L234 142 L234 150 L214 150 Z"/>
+</svg>

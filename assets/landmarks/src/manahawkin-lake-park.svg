@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Manahawkin Lake Park: a round blue lake ringed by green grass and tall trees, with a wooden fishing dock and a park bench by the shore. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="104" ry="20"/>
+  <path class="grass ln" d="M10 196 C10 136 246 136 246 196 C246 226 10 226 10 196 Z"/>
+  <path class="grass-dark" d="M20 200 C40 176 216 176 236 200 C216 220 40 220 20 200 Z" opacity=".3"/>
+  <!-- the lake -->
+  <path class="water ln" d="M44 182 C44 154 212 152 214 180 C216 204 44 210 44 182 Z"/>
+  <path class="water-dark" d="M56 192 C90 206 180 204 206 190 C190 206 70 208 56 192 Z" opacity=".7"/>
+  <path class="stone ln" d="M90 174 q8 -4 16 0 M150 168 q8 -4 16 0 M120 190 q8 -4 16 0"/>
+  <!-- the fishing dock -->
+  <path class="stone-dark ln" d="M150 210 L160 210 L166 182 L156 182 Z"/>
+  <path class="ln" d="M152 212 v6 M158 212 v6" fill="none"/>
+  <!-- bench -->
+  <path class="stone-dark ln" d="M70 214 h22 v-4 h-22 z M70 208 h22 v-6 h-22 z"/>
+  <path class="ln" d="M72 214 v4 M90 214 v4" fill="none"/>
+  <!-- trees round the lake -->
+  <g class="tree-dark ln">
+    <path d="M24 160 L36 110 L48 160 Z"/><path d="M206 150 L220 96 L234 150 Z"/><path d="M90 146 L100 112 L110 146 Z"/>
+  </g>
+  <path class="ln-thin" d="M36 160 v8 M220 150 v8 M100 146 v6"/>
+  <g class="tree ln">
+    <circle cx="60" cy="138" r="14"/><circle cx="140" cy="132" r="12"/><circle cx="178" cy="136" r="13"/><circle cx="226" cy="188" r="11"/><circle cx="28" cy="196" r="10"/>
+  </g>
+  <path class="ln" d="M60 152 v8 M140 144 v6 M178 149 v6" fill="none"/>
+</svg>

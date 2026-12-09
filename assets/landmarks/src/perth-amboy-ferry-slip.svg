@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Perth Amboy Ferry Slip: the old wooden ferry slip on the water, its V of pilings and the hinged ramp, with the little gabled ferry house on the shore. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- water -->
+  <path class="water ln" d="M10 140 C60 128 200 128 246 140 L246 200 C200 222 56 222 10 200 Z"/>
+  <path class="water-dark" d="M10 186 C60 204 196 204 246 186 L246 200 C200 222 56 222 10 200 Z" opacity=".6"/>
+  <path class="light" d="M30 150 h20 v2 h-20 z M200 152 h22 v2 h-22 z M60 196 h18 v2 h-18 z" opacity=".7"/>
+  <!-- shore with the ferry house -->
+  <path class="sand ln" d="M10 140 C50 128 110 124 150 130 L150 150 L10 160 Z"/>
+  <path class="grass ln" d="M10 128 C50 112 120 110 160 118 L150 132 C110 124 50 128 10 140 Z"/>
+  <path class="brick-side ln" d="M84 142 L94 136 V108 L84 114 Z"/>
+  <path class="stone ln" d="M40 142 V114 H84 V142 Z"/>
+  <path class="roof-side ln" d="M84 116 L96 108 L76 88 L66 92 Z"/>
+  <path class="roof ln" d="M34 116 L62 88 L66 88 L90 116 Z"/>
+  <path class="window ln" d="M48 122 h10 v10 h-10 z M66 122 h10 v10 h-10 z"/>
+  <path class="stone ln" d="M56 106 h12 v-10 h-12 z" opacity="0"/>
+  <!-- the slip: a V of wooden pilings -->
+  <g class="brick-side ln">
+    <path d="M118 148 h6 v30 h-6 z M138 156 h6 v32 h-6 z M158 164 h6 v32 h-6 z M178 172 h6 v30 h-6 z"/>
+    <path d="M196 132 h6 v30 h-6 z M210 142 h6 v32 h-6 z M224 152 h6 v32 h-6 z"/>
+  </g>
+  <path class="brick ln" d="M114 146 L188 168 L188 174 L114 152 Z"/>
+  <path class="brick ln" d="M192 130 L236 150 L236 156 L192 136 Z"/>
+  <!-- hinged ramp from the shore -->
+  <path class="stone-dark ln" d="M126 136 L186 152 L182 160 L122 144 Z"/>
+  <path class="steel ln" d="M126 136 L186 152 L192 132 L132 120 Z"/>
+  <path class="ln cable" d="M136 120 L190 134 M136 128 L188 142" fill="none"/>
+  <path class="steel-dark ln" d="M132 120 V100 M192 132 V108" fill="none"/>
+  <path class="steel-dark ln" d="M128 100 H196 V106 H128 Z"/>
+</svg>

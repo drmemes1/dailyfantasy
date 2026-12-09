@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Woodstock Playhouse: the barn-shaped summer theatre with its gambrel roof, painted board walls, a covered porch and lanterns by the doors. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- the side of the barn -->
+  <path class="brick-side ln" d="M186 194 L228 170 V114 L186 138 Z"/>
+  <path class="roof-side ln" d="M186 138 L172 96 L214 72 L228 114 Z"/>
+  <path class="roof-side ln" d="M172 96 L128 58 L170 34 L214 72 Z"/>
+  <path class="window" d="M196 172 L206 166 V150 L196 156 Z M212 163 L220 158 V142 L212 147 Z"/>
+  <!-- the gambrel front -->
+  <path class="brick ln" d="M70 194 V138 L84 96 L128 58 L172 96 L186 138 V194 Z"/>
+  <path class="ln-thin" d="M84 194 V96 M98 194 V84 M112 194 V72 M144 194 V72 M158 194 V84 M172 194 V96" opacity=".3"/>
+  <path class="stone ln" d="M64 140 L80 94 L128 52 L176 94 L192 140 L184 140 L170 98 L128 62 L86 98 L72 140 Z"/>
+  <!-- the hay door up high -->
+  <path class="stone ln" d="M116 112 V90 H140 V112 Z"/>
+  <path class="window" d="M120 108 V94 H136 V108 Z"/>
+  <!-- the porch roof and doors -->
+  <path class="stone ln" d="M86 194 V164 H170 V194 Z"/>
+  <path class="steel-dark" d="M96 194 V172 H124 V194 Z M132 194 V172 H160 V194 Z"/>
+  <path class="ln-thin" d="M110 172 V194 M146 172 V194"/>
+  <path class="roof ln" d="M76 168 L88 152 H168 L180 168 Z"/>
+  <!-- lanterns -->
+  <circle class="flame-glow" cx="80" cy="176" r="7"/>
+  <circle class="flame-glow" cx="176" cy="176" r="7"/>
+  <circle class="gold ln" cx="80" cy="176" r="3.5"/>
+  <circle class="gold ln" cx="176" cy="176" r="3.5"/>
+  <g class="tree ln"><circle cx="36" cy="180" r="13"/><circle cx="232" cy="194" r="10"/></g>
+  <g class="tree-dark ln"><circle cx="40" cy="152" r="11"/></g>
+</svg>

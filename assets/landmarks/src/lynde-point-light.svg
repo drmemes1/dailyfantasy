@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lynde Point Light: the tall white octagonal stone tower with its black lantern, standing on the point at the mouth of the Connecticut River. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="18"/>
+  <path class="water ln" d="M6 196 C60 186 200 186 250 196 V222 C200 232 60 232 6 222 Z"/>
+  <path class="water-dark" d="M24 216 C64 210 110 210 140 216 M170 222 C196 218 220 218 236 222" opacity=".6"/>
+  <!-- the point -->
+  <path class="grass ln" d="M40 204 C60 186 104 180 140 182 C180 184 210 194 222 206 C180 214 90 214 40 204 Z"/>
+  <path class="grass-dark" d="M60 206 C100 200 180 200 214 206 C180 212 100 212 60 206 Z" opacity=".35"/>
+  <g class="stone-dark ln"><path d="M30 208 C32 198 46 196 50 206 Z M206 210 C210 200 224 200 228 210 Z M46 214 C50 206 62 206 64 214 Z"/></g>
+  <!-- the tapering tower -->
+  <path class="stone-side ln" d="M142 196 L150 192 L144 64 L138 66 Z"/>
+  <path class="stone ln" d="M108 196 L118 66 H138 L142 196 Z"/>
+  <path class="stone-side" d="M132 66 h6 l4 130 h-8 Z" opacity=".55"/>
+  <path class="ln-thin" d="M126 66 L125 196" opacity=".35"/>
+  <g class="window"><path d="M122 96 h7 v10 h-7 z M120 136 h8 v10 h-8 z M118 174 h9 v12 h-9 z"/></g>
+  <!-- gallery and lantern -->
+  <path class="steel-dark ln" d="M108 68 H150 L146 60 H112 Z"/>
+  <path class="cable ln-thin" d="M112 60 V52 H146 V60 M120 52 V60 M129 52 V60 M138 52 V60"/>
+  <path class="window ln" d="M117 60 V38 H141 V60 Z"/>
+  <path class="ln-thin" d="M125 38 V60 M133 38 V60"/>
+  <path class="steel-dark ln" d="M113 38 L129 22 L145 38 Z"/>
+  <circle class="steel-dark ln" cx="129" cy="20" r="3"/>
+  <!-- the little oil house -->
+  <path class="stone-side ln" d="M176 198 V182 H196 V198 Z"/>
+  <path class="roof ln" d="M172 184 L186 172 L200 184 Z"/>
+  <g class="tree ln"><circle cx="72" cy="190" r="10"/><circle cx="88" cy="194" r="8"/></g>
+</svg>

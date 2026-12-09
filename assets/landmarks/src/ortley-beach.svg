@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ortley Beach: the wide sandy ocean beach on the barrier island, grassy dunes with a snow fence and a sand path over them, a lifeguard stand, an umbrella and the waves rolling in. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- ocean at the back -->
+  <path class="water ln" d="M8 100 C60 92 200 92 248 100 L248 150 L8 150 Z"/>
+  <path class="stone ln" d="M8 140 C30 132 50 144 72 136 C94 128 114 142 136 134 C158 126 178 140 200 132 C220 126 236 134 248 132 L248 148 L8 150 Z"/>
+  <path class="light" d="M40 112 h22 v2 h-22 z M150 106 h26 v2 h-26 z M200 120 h20 v2 h-20 z" opacity=".7"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M8 146 C60 140 200 140 248 146 L248 196 C200 222 56 222 8 196 Z"/>
+  <!-- dunes along the front -->
+  <path class="sand ln" d="M8 186 C30 168 60 166 84 180 C110 166 140 166 160 180 C186 166 220 168 248 184 L248 196 C200 222 56 222 8 196 Z"/>
+  <g class="grass-dark ln"><path d="M24 186 l4 -14 l2 14 l4 -12 l2 12 z M54 180 l4 -14 l2 14 l4 -12 l2 12 z M118 180 l4 -14 l2 14 l4 -12 l2 12 z M196 182 l4 -14 l2 14 l4 -12 l2 12 z M226 188 l4 -14 l2 14 l4 -12 l2 12 z"/></g>
+  <!-- the snow fence -->
+  <path class="brick-side" d="M8 200 C60 188 200 188 248 200 L248 204 C200 192 60 192 8 204 Z" opacity=".8"/>
+  <path class="ln-thin" d="M20 202 V190 M30 200 V188 M40 198 V186 M50 196 V184 M60 195 V183 M196 195 V183 M206 196 V184 M216 197 V185 M226 199 V187 M236 200 V188"/>
+  <!-- sand path over the dune -->
+  <path class="stone ln" d="M84 212 L100 176 L116 176 L132 212 Z" opacity=".9"/>
+  <!-- lifeguard stand -->
+  <path class="ln" d="M164 160 L170 126 M190 160 L184 126 M166 146 H188" fill="none" stroke-width="3"/>
+  <path class="stone ln" d="M166 126 H188 V118 H166 Z"/>
+  <path class="roof ln" d="M162 112 Q177 98 192 112 Z"/>
+  <!-- umbrella and towel -->
+  <path class="ln" d="M62 164 V146" fill="none"/>
+  <path class="roof ln" d="M44 148 Q62 128 80 148 Z"/>
+  <path class="gold" d="M53 148 Q62 132 71 148 Z" opacity=".9"/>
+  <path class="copper ln" d="M70 164 L96 160 L100 168 L74 172 Z"/>
+</svg>

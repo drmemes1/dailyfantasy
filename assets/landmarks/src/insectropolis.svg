@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Insectropolis, Toms River: the bug museum, a low building with a giant friendly ladybug on its roof, a glass bug tank in the window and leafy plants out front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="28" cy="170" r="15"/></g>
+  <g class="tree ln"><circle cx="230" cy="172" r="14"/></g>
+  <!-- building -->
+  <path class="stone-side ln" d="M202 198 L216 190 V124 L202 132 Z"/>
+  <path class="stone ln" d="M46 198 V132 H202 V198 Z"/>
+  <path class="stone-side ln" d="M40 134 L54 124 H216 L202 134 Z"/>
+  <path class="grass-dark ln" d="M40 134 H202 V142 H40 Z"/>
+  <!-- big windows, one with a bug tank -->
+  <path class="glass ln" d="M58 190 V152 H108 V190 Z"/>
+  <path class="tree ln" d="M64 190 C64 176 70 168 78 166 C76 176 80 182 86 190 Z"/>
+  <path class="brick-side ln" d="M84 172 c4 -6 12 -6 16 0 c-4 6 -12 6 -16 0 z"/>
+  <path class="ln-thin" d="M86 168 l-4 -4 M98 168 l4 -4 M86 176 l-4 4 M98 176 l4 4"/>
+  <path class="glass ln" d="M150 190 V152 H190 V190 Z"/>
+  <path class="ln-thin" d="M170 152 V190"/>
+  <!-- door -->
+  <path class="glass-side ln" d="M118 198 V156 H140 V198 Z"/>
+  <path class="ln-thin" d="M129 156 V198"/>
+  <!-- the giant ladybug on the roof -->
+  <path class="ln" d="M90 104 L74 96 M92 114 L72 116 M104 122 L94 134 M166 104 L184 96 M164 114 L186 116 M152 122 L162 134" fill="none"/>
+  <path class="roof ln" d="M84 112 C84 80 172 80 172 112 C172 128 84 128 84 112 Z"/>
+  <path class="ln" d="M128 84 V126" fill="none"/>
+  <g class="steel-dark ln"><circle cx="106" cy="102" r="7"/><circle cx="150" cy="102" r="7"/><circle cx="110" cy="118" r="5"/><circle cx="146" cy="118" r="5"/></g>
+  <path class="steel-dark ln" d="M110 86 C110 70 146 70 146 86 Z"/>
+  <g class="light ln"><circle cx="120" cy="78" r="4"/><circle cx="136" cy="78" r="4"/></g>
+  <path class="ln" d="M120 70 C116 60 110 58 106 60 M136 70 C140 60 146 58 150 60" fill="none"/>
+  <!-- leafy plants -->
+  <g class="tree-dark ln"><path d="M50 204 C46 190 54 184 60 184 C60 192 58 198 50 204 Z M200 204 C204 190 196 184 190 184 C190 192 192 198 200 204 Z"/></g>
+</svg>

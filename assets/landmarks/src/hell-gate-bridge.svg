@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hell Gate Bridge: the huge red steel through-arch railway bridge over the East River, the track hung beneath the great arch between two massive stone towers. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="water" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="water-dark" cx="128" cy="210" rx="122" ry="26" opacity=".45"/>
+  <path class="light" d="M60 222 h24 M150 226 h28" opacity=".5"/>
+  <!-- the great arch -->
+  <path class="roof ln" fill-rule="evenodd" d="M40 136 C60 72 92 48 128 46 C164 48 196 72 216 136 L204 136 C186 86 160 66 128 64 C96 66 70 86 52 136 Z"/>
+  <path class="roof ln" fill-rule="evenodd" d="M52 136 C70 98 96 82 128 80 C160 82 186 98 204 136 L196 136 C180 104 156 92 128 90 C100 92 76 104 60 136 Z"/>
+  <path class="ln-thin cable" d="M60 108 L70 90 L80 118 L90 76 L100 110 L110 68 L120 106 L128 64 L136 106 L146 68 L156 110 L166 76 L176 118 L186 90 L196 108"/>
+  <path class="ln-thin cable" d="M70 112 V136 M90 98 V136 M110 92 V136 M128 90 V136 M146 92 V136 M166 98 V136 M186 112 V136"/>
+  <!-- the deck -->
+  <path class="roof-side ln" d="M30 136 H226 V146 H30 Z"/>
+  <path class="steel-dark ln" d="M30 132 H226 V136 H30 Z"/>
+  <!-- the stone towers -->
+  <path class="stone-side ln" d="M50 200 L58 196 V100 L50 104 Z M232 200 L240 196 V100 L232 104 Z"/>
+  <path class="stone ln" fill-rule="evenodd" d="M20 200 V104 H50 V200 Z M28 200 V168 A7 7 0 0 1 42 168 V200 Z"/>
+  <path class="stone ln" fill-rule="evenodd" d="M206 200 V104 H232 V200 Z M212 200 V168 A7 7 0 0 1 226 168 V200 Z"/>
+  <path class="stone ln" d="M16 108 V98 H54 V108 Z M202 108 V98 H236 V108 Z"/>
+  <path class="window" d="M30 118 V110 A5 5 0 0 1 40 110 V118 Z M214 118 V110 A5 5 0 0 1 224 118 V118 Z"/>
+  <path class="stone-dark" d="M20 140 h30 v3 h-30 z M206 140 h26 v3 h-26 z" opacity=".6"/>
+  <!-- tracks running off each side -->
+  <path class="steel-side ln" d="M2 140 H20 V148 H2 Z M236 140 H254 V148 H236 Z"/>
+</svg>

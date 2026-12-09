@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ringwood Manor: the long, rambling manor house of the iron-making families, its many gables, chimneys and windows, a wide front porch, and old trees and a flower bed on the lawn. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="28" cy="110" r="16"/><circle cx="232" cy="116" r="15"/><circle cx="210" cy="98" r="12"/></g>
+  <!-- chimneys -->
+  <g class="brick-side ln"><path d="M60 98 V70 h9 V98 Z"/><path d="M122 92 V60 h9 V92 Z"/><path d="M182 100 V72 h9 V100 Z"/></g>
+  <!-- the long house -->
+  <path class="stone-side ln" d="M224 180 L236 172 V116 L224 124 Z"/>
+  <path class="stone ln" d="M26 180 V118 H224 V180 Z"/>
+  <path class="steel-side ln" d="M18 122 L40 96 H214 L236 122 Z"/>
+  <!-- gables -->
+  <path class="stone ln" d="M36 122 L58 90 L80 122 Z"/>
+  <path class="stone ln" d="M100 122 L126 80 L152 122 Z"/>
+  <path class="stone ln" d="M170 122 L192 92 L214 122 Z"/>
+  <path class="steel-side" d="M58 90 L80 122 L76 122 L58 96 Z M126 80 L152 122 L148 122 L126 86 Z M192 92 L214 122 L210 122 L192 98 Z" opacity=".6"/>
+  <g class="window">
+    <path d="M52 104 h12 v12 h-12 z M120 100 h12 v16 h-12 z M186 106 h12 v12 h-12 z"/>
+    <path d="M36 130 h10 v14 h-10 z M56 130 h10 v14 h-10 z M76 130 h10 v14 h-10 z M96 130 h10 v14 h-10 z M116 130 h10 v14 h-10 z M136 130 h10 v14 h-10 z M156 130 h10 v14 h-10 z M176 130 h10 v14 h-10 z M196 130 h10 v14 h-10 z"/>
+    <path d="M36 158 h10 v14 h-10 z M56 158 h10 v14 h-10 z M150 158 h10 v14 h-10 z M170 158 h10 v14 h-10 z M196 158 h10 v14 h-10 z"/>
+  </g>
+  <!-- the front porch -->
+  <path class="steel-side ln" d="M72 154 L80 146 H140 L148 154 Z"/>
+  <path class="ln-thin" d="M80 154 V180 M100 154 V180 M120 154 V180 M140 154 V180"/>
+  <path class="steel-dark ln" d="M102 180 V160 h16 V180 Z"/>
+  <!-- lawn trees and a flower bed -->
+  <path class="sand ln" d="M98 182 H122 L130 204 H90 Z"/>
+  <ellipse class="grass-dark ln" cx="186" cy="198" rx="26" ry="7"/>
+  <g class="roof ln"><circle cx="172" cy="196" r="3"/><circle cx="186" cy="199" r="3"/><circle cx="200" cy="196" r="3"/></g>
+  <g class="gold ln"><circle cx="179" cy="198" r="3"/><circle cx="193" cy="197" r="3"/></g>
+  <g class="tree ln"><circle cx="40" cy="194" r="12"/><circle cx="62" cy="202" r="9"/><circle cx="238" cy="182" r="10"/></g>
+</svg>

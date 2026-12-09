@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- American Clock & Watch Museum: the old white Federal-style house with its dark roof and chimneys, and a giant tall-case clock standing beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M150 196 L164 188 V120 L150 128 Z"/>
+  <path class="stone ln" d="M20 196 V128 H150 V196 Z"/>
+  <path class="steel-side ln" d="M28 102 H144 L164 120 L150 128 Z"/>
+  <path class="steel ln" d="M14 130 L34 102 H144 L156 130 Z"/>
+  <path class="brick ln" d="M44 106 V88 H54 V106 Z M118 106 V88 H128 V106 Z"/>
+  <path class="ln-thin" d="M20 150 H150 M20 172 H150" opacity=".35"/>
+  <g class="window"><path d="M32 138 h12 v18 h-12 z M58 138 h12 v18 h-12 z M100 138 h12 v18 h-12 z M126 138 h12 v18 h-12 z M32 168 h12 v18 h-12 z M58 168 h12 v18 h-12 z M126 168 h12 v18 h-12 z"/></g>
+  <path class="ln-thin cable" d="M38 138 V156 M64 138 V156 M106 138 V156 M132 138 V156 M32 147 h12 M58 147 h12 M100 147 h12 M126 147 h12"/>
+  <path class="steel-dark ln" d="M78 196 V170 H96 V196 Z"/>
+  <path class="stone ln" d="M74 170 L87 160 L100 170 Z"/>
+  <!-- the giant tall clock -->
+  <path class="roof-side ln" d="M220 204 L228 199 V70 L220 75 Z"/>
+  <path class="roof ln" d="M180 204 V150 H220 V204 Z"/>
+  <path class="roof ln" d="M186 150 V112 H214 V150 Z"/>
+  <path class="gold ln" d="M190 146 V120 H210 V146 Z"/>
+  <path class="ln-thin" d="M200 120 V136"/>
+  <circle class="gold-dark ln" cx="200" cy="138" r="5"/>
+  <path class="roof ln" d="M178 112 V70 H222 V112 Z"/>
+  <circle class="stone ln" cx="200" cy="91" r="16"/>
+  <path class="ln" d="M200 91 V80 M200 91 L208 95"/>
+  <path class="ln-thin" d="M200 77 v2 M200 103 v2 M186 91 h2 M212 91 h2"/>
+  <path class="roof ln" d="M174 72 L184 56 H216 L226 72 Z"/>
+  <path class="gold ln" d="M196 56 L200 44 L204 56 Z"/>
+  <path class="gold ln" d="M178 160 H222 V166 H178 Z"/>
+  <g class="tree ln"><circle cx="18" cy="182" r="10"/><circle cx="240" cy="190" r="9"/></g>
+</svg>

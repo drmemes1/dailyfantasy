@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Gold Star Memorial Bridge: the long steel truss bridge high over the Thames River, with its tall humped middle span on stone piers. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="14"/>
+  <path class="water ln" d="M4 180 C60 172 196 172 252 180 V222 C196 232 60 232 4 222 Z"/>
+  <path class="water-dark" d="M20 212 C60 206 100 206 130 212 M150 218 C180 214 214 214 238 218" opacity=".6"/>
+  <!-- banks -->
+  <path class="grass ln" d="M4 184 C20 176 34 176 46 186 L46 214 L4 214 Z"/>
+  <path class="grass ln" d="M252 184 C236 176 222 176 210 186 L210 214 L252 214 Z"/>
+  <!-- the piers -->
+  <g class="stone-side ln"><path d="M64 206 V146 h12 v60 Z M180 206 V146 h12 v60 Z M28 196 V148 h8 v48 Z M220 196 V148 h8 v48 Z"/></g>
+  <g class="stone ln"><path d="M60 206 V146 h10 v60 Z M176 206 V146 h10 v60 Z"/></g>
+  <!-- the deck -->
+  <path class="steel-side ln" d="M4 148 H252 V156 H4 Z"/>
+  <path class="ln-thin" d="M4 152 H252"/>
+  <!-- the side spans: low trusses -->
+  <path class="steel-dark ln" d="M4 128 H66 V132 H4 Z"/>
+  <path class="steel-dark ln" d="M190 128 H252 V132 H190 Z"/>
+  <path class="cable ln-thin" d="M4 148 L16 128 L28 148 L40 128 L52 148 L64 128 M190 128 L202 148 L214 128 L226 148 L238 128 L250 148"/>
+  <!-- the tall humped main span -->
+  <path class="steel ln" d="M66 148 V128 C90 92 112 80 128 78 C144 80 166 92 190 128 V148 H184 V130 C162 98 144 88 128 86 C112 88 94 98 72 130 V148 Z"/>
+  <path class="steel-dark ln" d="M66 128 H190 V132 H66 Z"/>
+  <path class="cable ln-thin" d="M72 128 L84 108 L96 128 L108 92 L120 128 L128 84 L136 128 L148 92 L160 128 L172 108 L184 128"/>
+  <path class="cable ln-thin" d="M84 108 V148 M108 92 V148 M128 84 V148 M148 92 V148 M172 108 V148"/>
+</svg>

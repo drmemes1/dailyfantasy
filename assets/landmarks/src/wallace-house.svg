@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wallace House, Somerville: the big white clapboard Georgian house where George Washington stayed, with its side-gabled roof, chimneys, rows of shuttered windows and a small front porch. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="28" cy="150" r="18"/><circle cx="230" cy="148" r="18"/></g>
+  <g class="tree ln"><circle cx="40" cy="128" r="16"/><circle cx="220" cy="124" r="16"/></g>
+  <!-- chimneys -->
+  <path class="brick ln" d="M66 92 h12 v-26 h-12 z M178 92 h12 v-26 h-12 z"/>
+  <!-- body -->
+  <path class="stone-side ln" d="M196 196 L212 186 V104 L196 114 Z"/>
+  <path class="stone ln" d="M52 196 V114 H196 V196 Z"/>
+  <path class="ln-thin" d="M52 124 H196 M52 134 H196 M52 144 H196 M52 154 H196 M52 164 H196 M52 174 H196 M52 184 H196" opacity=".35"/>
+  <!-- roof -->
+  <path class="roof-side ln" d="M196 116 L216 104 L194 78 L176 86 Z"/>
+  <path class="roof ln" d="M44 116 L70 82 L178 82 L200 116 Z"/>
+  <path class="stone ln" d="M44 116 H200 V120 H44 Z"/>
+  <!-- dormers -->
+  <g class="stone ln"><path d="M92 106 V96 L100 88 L108 96 V106 Z M140 106 V96 L148 88 L156 96 V106 Z"/></g>
+  <path class="window" d="M96 104 v-7 h8 v7 z M144 104 v-7 h8 v7 z"/>
+  <!-- windows with shutters -->
+  <g class="window ln"><path d="M66 128 h12 v16 h-12 z M98 128 h12 v16 h-12 z M138 128 h12 v16 h-12 z M170 128 h12 v16 h-12 z M66 162 h12 v16 h-12 z M98 162 h12 v16 h-12 z M138 162 h12 v16 h-12 z M170 162 h12 v16 h-12 z"/></g>
+  <g class="copper-dark"><path d="M61 128 h5 v16 h-5 z M78 128 h5 v16 h-5 z M93 128 h5 v16 h-5 z M110 128 h5 v16 h-5 z M133 128 h5 v16 h-5 z M150 128 h5 v16 h-5 z M165 128 h5 v16 h-5 z M182 128 h5 v16 h-5 z M61 162 h5 v16 h-5 z M78 162 h5 v16 h-5 z M93 162 h5 v16 h-5 z M110 162 h5 v16 h-5 z M133 162 h5 v16 h-5 z M150 162 h5 v16 h-5 z M165 162 h5 v16 h-5 z M182 162 h5 v16 h-5 z"/></g>
+  <!-- door with porch -->
+  <path class="brick-side ln" d="M118 196 V164 H130 V196 Z"/>
+  <path class="stone ln" d="M110 196 V158 M138 196 V158" fill="none"/>
+  <path class="roof ln" d="M106 160 L124 146 L142 160 Z"/>
+  <path class="stone-side ln" d="M106 196 H142 V202 H106 Z"/>
+</svg>

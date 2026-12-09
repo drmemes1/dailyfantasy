@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ocean Beach Park: the long sandy beach on Long Island Sound with its wooden boardwalk, beach umbrellas and the long white beach pavilion with its little towers. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="14"/>
+  <!-- the sea at the back -->
+  <path class="water ln" d="M4 150 C60 140 196 140 252 150 V178 H4 Z"/>
+  <path class="water-dark" d="M24 160 C50 156 80 156 100 160 M140 166 C170 162 200 162 226 166" opacity=".6"/>
+  <path class="light ln" d="M4 176 C40 170 80 174 128 170 C176 166 216 172 252 168 V178 H4 Z" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M4 176 C60 170 196 170 252 176 V214 C196 222 60 222 4 214 Z"/>
+  <!-- umbrellas -->
+  <path class="cable ln-thin" d="M50 196 V180 M200 196 V180 M126 194 V180"/>
+  <path class="roof ln" d="M38 182 Q50 168 62 182 Z"/>
+  <path class="gold ln" d="M188 182 Q200 168 212 182 Z"/>
+  <path class="copper ln" d="M114 182 Q126 168 138 182 Z"/>
+  <!-- the boardwalk -->
+  <path class="brick-side ln" d="M4 200 C60 196 196 196 252 200 V210 C196 206 60 206 4 210 Z"/>
+  <path class="ln-thin" d="M30 199 V208 M60 198 V206 M90 197 V206 M120 197 V206 M150 197 V206 M180 197 V206 M210 198 V206 M238 199 V208" opacity=".6"/>
+  <!-- the beach pavilion behind the boardwalk, in front of the sea line drawn above -->
+  <path class="stone-side ln" d="M224 172 L232 168 V124 L224 128 Z"/>
+  <path class="stone ln" d="M30 172 V128 H224 V172 Z"/>
+  <path class="steel-side ln" d="M26 130 L34 120 H226 L232 124 L224 130 Z"/>
+  <g class="window"><path d="M40 160 V146 a6 6 0 0 1 12 0 V160 Z M62 160 V146 a6 6 0 0 1 12 0 V160 Z M84 160 V146 a6 6 0 0 1 12 0 V160 Z M160 160 V146 a6 6 0 0 1 12 0 V160 Z M182 160 V146 a6 6 0 0 1 12 0 V160 Z M204 160 V146 a6 6 0 0 1 12 0 V160 Z"/></g>
+  <!-- centre entrance with towers -->
+  <path class="stone ln" d="M104 172 V110 H152 V172 Z"/>
+  <path class="steel-side ln" d="M100 112 L128 94 L156 112 Z"/>
+  <path class="window" d="M118 172 V146 a10 10 0 0 1 20 0 V172 Z"/>
+  <path class="window" d="M116 118 h24 v12 h-24 z"/>
+  <path class="ln-thin" d="M124 118 v12 M132 118 v12"/>
+  <path class="stone ln" d="M98 172 V104 h8 v68 Z M150 172 V104 h8 v68 Z"/>
+  <path class="copper ln" d="M96 104 L102 92 L108 104 Z M148 104 L154 92 L160 104 Z"/>
+</svg>

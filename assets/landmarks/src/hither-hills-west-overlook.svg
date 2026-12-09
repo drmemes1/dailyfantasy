@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hither Hills West Overlook: a wooden lookout deck on a piney hilltop, with big sand dunes rolling down to the blue ocean. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="98" ry="20"/>
+  <!-- the ocean -->
+  <path class="water ln" d="M14 150 C14 100 242 100 242 150 Z"/>
+  <path class="stone ln" d="M44 124 q8 -4 16 0 M118 114 q8 -4 16 0 M190 122 q8 -4 16 0" fill="none"/>
+  <!-- the dunes -->
+  <path class="sand ln" d="M14 150 C30 128 58 124 84 140 C110 118 150 116 178 136 C200 124 228 128 242 150 C242 190 14 190 14 150 Z"/>
+  <path class="stone-side" d="M84 140 C92 154 96 166 94 178 L108 180 C108 164 100 150 84 140 Z M178 136 C186 150 188 164 186 178 L198 176 C198 160 192 146 178 136 Z" opacity=".6"/>
+  <!-- the piney hill in front -->
+  <path class="grass ln" d="M10 198 C10 168 60 150 120 160 C170 168 246 176 246 204 C246 230 10 230 10 198 Z"/>
+  <path class="grass-dark" d="M20 206 C40 190 200 190 236 206 C210 224 46 224 20 206 Z" opacity=".35"/>
+  <g class="tree-dark ln"><path d="M22 190 L34 146 L46 190 Z"/><path d="M48 184 L62 132 L76 184 Z"/><path d="M200 196 L212 160 L224 196 Z"/></g>
+  <path class="ln" d="M34 190 v8 M62 184 v10 M212 196 v8" fill="none"/>
+  <!-- the wooden overlook deck with rail and steps -->
+  <path class="stone-side ln" d="M180 184 L192 176 V168 L180 176 Z"/>
+  <path class="stone-dark ln" d="M96 176 L180 176 L192 168 L108 168 Z"/>
+  <path class="stone-side ln" d="M96 176 H180 V184 H96 Z"/>
+  <path class="ln" d="M102 184 v16 M174 184 v16 M188 178 v14" fill="none"/>
+  <path class="stone-dark ln" d="M128 184 h20 l4 20 h-28 z"/>
+  <path class="ln-thin" d="M126 190 h24 M126 196 h25"/>
+  <g class="ln cable" fill="none"><path d="M108 168 V148 M128 168 V148 M148 168 V148 M168 168 V148 M190 168 V150 M96 176 V156 M108 148 H190 M96 156 L108 148 M96 164 L108 158 M108 158 H190"/></g>
+</svg>

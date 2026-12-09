@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Old Dutch Parsonage, Somerville: the small brick colonial house with a steep side-gabled roof, chimneys at both ends and a white door with a little stoop. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="108" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="108" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="34" cy="160" r="18"/></g>
+  <g class="tree ln"><circle cx="48" cy="140" r="16"/><circle cx="226" cy="150" r="16"/></g>
+  <!-- end chimneys -->
+  <path class="brick-side ln" d="M60 104 h14 v-40 h-14 z M180 104 h14 v-40 h-14 z"/>
+  <!-- gable end (right side) -->
+  <path class="brick-side ln" d="M194 196 L214 184 V124 L194 136 Z"/>
+  <path class="brick-side ln" d="M194 136 L214 124 L200 92 L190 98 Z"/>
+  <!-- front -->
+  <path class="brick ln" d="M58 196 V134 H194 V196 Z"/>
+  <path class="ln-thin" d="M58 146 H194 M58 160 H194 M58 174 H194 M58 188 H194" opacity=".3"/>
+  <!-- steep roof -->
+  <path class="roof-side ln" d="M50 136 L78 92 L200 92 L198 136 Z"/>
+  <path class="roof ln" d="M50 136 L78 92 L190 92 L196 100 L174 136 Z" opacity="0"/>
+  <path class="ln-thin" d="M58 124 H196 M66 112 H198 M72 102 H199" opacity=".5"/>
+  <!-- windows -->
+  <g class="window ln"><path d="M72 146 h14 v18 h-14 z M98 146 h14 v18 h-14 z M142 146 h14 v18 h-14 z M168 146 h14 v18 h-14 z M72 172 h14 v18 h-14 z M168 172 h14 v18 h-14 z"/></g>
+  <path class="ln-thin" d="M79 146 V164 M72 155 H86 M105 146 V164 M98 155 H112 M149 146 V164 M142 155 H156 M175 146 V164 M168 155 H182 M79 172 V190 M175 172 V190"/>
+  <path class="stone" d="M70 144 h18 v2 h-18 z M96 144 h18 v2 h-18 z M140 144 h18 v2 h-18 z M166 144 h18 v2 h-18 z"/>
+  <!-- door and stoop -->
+  <path class="stone ln" d="M116 196 V164 H136 V196 Z"/>
+  <path class="ln-thin" d="M126 164 V196"/>
+  <path class="window ln" d="M116 164 Q126 154 136 164 Z"/>
+  <path class="stone-side ln" d="M110 196 H142 V204 H110 Z"/>
+</svg>

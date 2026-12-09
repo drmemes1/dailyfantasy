@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Conference House, Staten Island: the old two-storey fieldstone manor house above the water at Ward's Point, with a steep side-gabled roof, a big chimney at each end and small-paned windows. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="22"/>
+  <!-- water behind -->
+  <path class="water ln" d="M8 160 C40 140 216 140 248 160 L248 190 L8 190 Z"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="26" cy="168" r="16"/></g>
+  <g class="tree ln"><circle cx="40" cy="150" r="14"/><circle cx="232" cy="166" r="15"/></g>
+  <!-- end chimneys -->
+  <path class="stone-dark ln" d="M58 100 h16 v-40 h-16 z M180 100 h16 v-40 h-16 z"/>
+  <!-- right gable end -->
+  <path class="stone-dark ln" d="M196 200 L214 190 V122 L196 132 Z"/>
+  <path class="stone-dark ln" d="M196 132 L214 122 L204 98 L194 104 Z"/>
+  <!-- front wall of fieldstone -->
+  <path class="stone-side ln" d="M56 200 V130 H196 V200 Z"/>
+  <g class="stone-dark" opacity=".6"><path d="M64 140 h10 v5 h-10 z M86 148 h12 v5 h-12 z M150 142 h12 v5 h-12 z M176 152 h10 v5 h-10 z M70 172 h12 v5 h-12 z M100 184 h10 v5 h-10 z M160 180 h12 v5 h-12 z M184 190 h8 v5 h-8 z M124 140 h10 v5 h-10 z M136 168 h10 v5 h-10 z"/></g>
+  <!-- steep roof -->
+  <path class="roof-side ln" d="M48 132 L78 90 L198 90 L198 132 Z"/>
+  <path class="ln-thin" d="M56 120 H198 M64 108 H198 M72 98 H198" opacity=".5"/>
+  <!-- windows -->
+  <g class="window ln"><path d="M70 140 h14 v18 h-14 z M104 140 h14 v18 h-14 z M138 140 h14 v18 h-14 z M170 140 h14 v18 h-14 z M70 172 h14 v18 h-14 z M170 172 h14 v18 h-14 z M138 172 h14 v18 h-14 z"/></g>
+  <path class="ln-thin" d="M77 140 V158 M70 149 H84 M111 140 V158 M104 149 H118 M145 140 V158 M138 149 H152 M177 140 V158 M170 149 H184 M77 172 V190 M177 172 V190 M145 172 V190"/>
+  <!-- door -->
+  <path class="brick-side ln" d="M104 200 V170 H122 V200 Z"/>
+  <path class="stone ln" d="M98 200 H128 V206 H98 Z"/>
+</svg>

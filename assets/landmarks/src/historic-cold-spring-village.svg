@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Historic Cold Spring Village: a little 1800s farm village among the trees: a white clapboard house with a chimney, a red barn, a small shop, a sandy lane and a split-rail fence. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="28" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="120" r="18"/><circle cx="214" cy="112" r="20"/><circle cx="128" cy="104" r="16"/></g>
+  <g class="tree ln"><circle cx="60" cy="108" r="16"/><circle cx="196" cy="100" r="16"/><circle cx="234" cy="130" r="14"/></g>
+  <!-- the red barn on the right -->
+  <path class="brick-side ln" d="M222 184 L234 176 V130 L222 138 Z"/>
+  <path class="brick ln" d="M156 184 V138 H222 V184 Z"/>
+  <path class="roof-side ln" d="M150 140 L162 112 L188 100 L214 112 L228 140 Z"/>
+  <path class="steel-side ln" d="M150 140 L162 112 L188 100 L214 112 L228 140 L222 140 L210 116 L188 106 L166 116 L156 140 Z" opacity=".7"/>
+  <path class="stone ln" d="M176 184 V150 H200 V184 Z"/>
+  <path class="ln-thin" d="M176 150 L200 184 M200 150 L176 184 M188 150 V184"/>
+  <path class="window" d="M182 120 h12 v10 h-12 z"/>
+  <!-- the white clapboard house on the left -->
+  <path class="stone-side ln" d="M120 190 L132 182 V140 L120 148 Z"/>
+  <path class="stone ln" d="M40 190 V148 H120 V190 Z"/>
+  <path class="ln-thin" d="M40 158 H120 M40 168 H120 M40 178 H120" opacity=".35"/>
+  <path class="roof-side ln" d="M34 150 L52 120 H118 L136 148 L126 150 Z"/>
+  <path class="steel-side ln" d="M34 150 L52 120 H118 L126 150 Z"/>
+  <path class="brick ln" d="M100 126 V108 H110 V126 Z"/>
+  <g class="window"><path d="M50 156 h10 v14 h-10 z M100 156 h10 v14 h-10 z"/></g>
+  <path class="ln-thin" d="M55 156 v14 M105 156 v14"/>
+  <path class="brick ln" d="M74 190 V164 H88 V190 Z"/>
+  <!-- the small shop in the middle -->
+  <path class="stone-side ln" d="M150 196 L158 190 V166 L150 172 Z"/>
+  <path class="gold ln" d="M120 196 V172 H150 V196 Z"/>
+  <path class="roof ln" d="M114 174 L135 156 L156 172 L152 174 Z"/>
+  <path class="window" d="M126 184 h8 v8 h-8 z"/>
+  <path class="brick-side ln" d="M138 196 V182 H146 V196 Z"/>
+  <!-- sandy lane and split-rail fence -->
+  <path class="sand ln" d="M120 236 C122 222 128 208 136 198 H148 C144 208 142 222 146 236 Z"/>
+  <path class="ln-thin" d="M18 204 L110 214 M18 212 L110 222 M24 200 V218 M54 204 V222 M84 207 V225 M108 210 V228"/>
+  <path class="ln-thin" d="M160 214 L236 204 M160 222 L236 212 M164 210 V228 M192 206 V224 M220 204 V222"/>
+</svg>

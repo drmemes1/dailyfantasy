@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hartford Union Station: the long brownstone Romanesque station with big round-arched windows, a hipped slate roof and the tracks running past. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="18"/>
+  <path class="stone-side ln" d="M10 196 L246 196 L246 222 L10 222 Z"/>
+  <!-- the tracks -->
+  <path class="cable ln-thin" d="M10 204 H246 M10 212 H246"/>
+  <path class="steel-dark" d="M20 202 h4 v12 h-4 z M44 202 h4 v12 h-4 z M68 202 h4 v12 h-4 z M92 202 h4 v12 h-4 z M116 202 h4 v12 h-4 z M140 202 h4 v12 h-4 z M164 202 h4 v12 h-4 z M188 202 h4 v12 h-4 z M212 202 h4 v12 h-4 z M236 202 h4 v12 h-4 z" opacity=".6"/>
+  <!-- the station -->
+  <path class="roof-side ln" d="M214 194 L226 186 V104 L214 112 Z"/>
+  <path class="brick-side ln" d="M30 194 V112 H214 V194 Z"/>
+  <path class="ln-thin" d="M30 134 H214 M30 156 H214" opacity=".45"/>
+  <!-- slate roof -->
+  <path class="steel-dark ln" d="M24 114 L50 86 H206 L230 104 L218 114 Z"/>
+  <path class="steel-side" d="M206 86 L230 104 L218 114 Z" opacity=".6"/>
+  <!-- central gable -->
+  <path class="brick-side ln" d="M100 112 L128 72 L156 112 Z"/>
+  <path class="window" d="M120 104 V94 a8 8 0 0 1 16 0 V104 Z"/>
+  <!-- big round-arched windows below -->
+  <g class="stone ln">
+    <path d="M40 194 V168 a12 12 0 0 1 24 0 V194 Z M72 194 V168 a12 12 0 0 1 24 0 V194 Z M112 194 V164 a16 16 0 0 1 32 0 V194 Z M160 194 V168 a12 12 0 0 1 24 0 V194 Z M190 194 V168 a10 10 0 0 1 20 0 V194 Z"/>
+  </g>
+  <g class="window">
+    <path d="M44 194 V168 a8 8 0 0 1 16 0 V194 Z M76 194 V168 a8 8 0 0 1 16 0 V194 Z M116 194 V164 a12 12 0 0 1 24 0 V194 Z M164 194 V168 a8 8 0 0 1 16 0 V194 Z M194 194 V168 a6 6 0 0 1 12 0 V194 Z"/>
+  </g>
+  <!-- upper windows -->
+  <g class="window"><path d="M42 120 h10 v10 h-10 z M60 120 h10 v10 h-10 z M80 120 h10 v10 h-10 z M166 120 h10 v10 h-10 z M184 120 h10 v10 h-10 z M200 120 h10 v10 h-10 z M42 140 h10 v12 h-10 z M60 140 h10 v12 h-10 z M80 140 h10 v12 h-10 z M114 140 h28 v12 h-28 z M166 140 h10 v12 h-10 z M184 140 h10 v12 h-10 z M200 140 h10 v12 h-10 z"/></g>
+  <path class="ln-thin" d="M123 140 v12 M133 140 v12"/>
+  <!-- chimneys -->
+  <path class="brick-side ln" d="M66 92 V74 h10 v18 Z M178 92 V74 h10 v18 Z"/>
+</svg>
