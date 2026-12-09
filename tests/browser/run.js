@@ -2,7 +2,7 @@
 //   node tests/browser/run.js            everything
 //   node tests/browser/run.js diagnostics    only tests whose name contains the word
 //   node tests/browser/run.js --quick    the screens and the location and safety tests only, no simulated drives
-//                                        (what CI runs on every push while the drives move to fast-forwarded time)
+//                                        (what CI runs on every push; the full suite only when the owner asks)
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
