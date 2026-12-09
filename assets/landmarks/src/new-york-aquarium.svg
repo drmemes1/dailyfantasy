@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New York Aquarium: the shark building with its shimmering wavy blue walls, a big glass window into the tank, and the sea lion pool in front. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="18" opacity=".6"/>
+  <!-- the building: a long box with a rippling skin -->
+  <path class="glass-side ln" d="M214 188 L230 178 V78 L214 88 Z"/>
+  <path class="steel ln" d="M26 88 L42 78 H230 L214 88 Z"/>
+  <path class="glass ln" d="M26 188 V88 H214 V188 Z"/>
+  <!-- the ripples of little panels -->
+  <path class="water-dark" d="M26 104 C46 96 62 112 82 104 C102 96 118 112 138 104 C158 96 174 112 194 104 C202 101 208 102 214 104 V114 C208 112 202 111 194 114 C174 122 158 106 138 114 C118 122 102 106 82 114 C62 122 46 106 26 114 Z" opacity=".55"/>
+  <path class="water-dark" d="M26 132 C46 124 62 140 82 132 C102 124 118 140 138 132 C158 124 174 140 194 132 C202 129 208 130 214 132 V142 C208 140 202 139 194 142 C174 150 158 134 138 142 C118 150 102 134 82 142 C62 150 46 134 26 142 Z" opacity=".55"/>
+  <path class="light" d="M26 120 C46 112 62 128 82 120 C102 112 118 128 138 120 C158 112 174 128 194 120 C202 117 208 118 214 120 V123 C208 121 202 120 194 123 C174 131 158 115 138 123 C118 131 102 115 82 123 C62 131 46 115 26 123 Z" opacity=".6"/>
+  <!-- the big window into the shark tank -->
+  <path class="water-dark ln" d="M120 188 V156 A26 18 0 0 1 172 156 V188 Z"/>
+  <path class="steel-dark" d="M134 168 L156 164 L166 158 L162 168 L170 176 L156 172 L136 174 L128 170 Z"/>
+  <path class="steel-dark" d="M150 165 L154 154 L158 165 Z"/>
+  <!-- the entrance -->
+  <path class="window ln" d="M50 188 V160 H90 V188 Z"/>
+  <path class="steel-dark ln" d="M44 160 H96 V154 H44 Z"/>
+  <!-- the sea lion pool in front -->
+  <ellipse class="stone ln" cx="196" cy="206" rx="40" ry="12"/>
+  <ellipse class="water ln" cx="196" cy="205" rx="32" ry="8"/>
+  <path class="stone-dark ln" d="M186 206 C184 196 190 186 196 184 C200 183 202 186 200 190 C198 196 200 202 206 206 Z"/>
+  <circle class="stone-dark ln" cx="199" cy="183" r="4"/>
+  <circle class="light" cx="172" cy="174" r="4"/>
+  <circle class="light" cx="168" cy="166" r="3"/>
+  <circle class="ln-thin" cx="172" cy="174" r="4"/>
+</svg>

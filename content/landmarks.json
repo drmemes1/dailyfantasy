@@ -10529,6 +10529,550 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-aquarium",
+      "qid": "Q1060884",
+      "osm": false,
+      "name": "New York Aquarium",
+      "kind": "aquarium",
+      "lat": 40.57427,
+      "lon": -73.97525,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-aquarium-day.png",
+        "night": "assets/landmarks/new-york-aquarium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York Aquarium is the oldest aquarium in the country that is still open. Sea lions, sea otters, penguins and sharks all live here.",
+        "spot": "Look, the New York Aquarium!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wonder-wheel",
+      "qid": "Q1465377",
+      "osm": false,
+      "name": "Wonder Wheel",
+      "kind": "landmark_building",
+      "lat": 40.57404,
+      "lon": -73.97914,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wonder-wheel-day.png",
+        "night": "assets/landmarks/wonder-wheel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Wonder Wheel has been turning since 1920. Some of its cars slide along tracks as the wheel goes round, so riders swing and squeal!",
+        "spot": "Can you see the Wonder Wheel?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "coney-island-cyclone",
+      "qid": "Q677558",
+      "osm": false,
+      "name": "Coney Island Cyclone",
+      "kind": "landmark_building",
+      "lat": 40.57449,
+      "lon": -73.97771,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/coney-island-cyclone-day.png",
+        "night": "assets/landmarks/coney-island-cyclone-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Cyclone is a wooden roller coaster that first rolled in 1927. It still rattles and clacks up and down its old wooden hills today.",
+        "spot": "Look, the Cyclone roller coaster!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "coney-island-boardwalk",
+      "qid": "Q4380603",
+      "osm": false,
+      "name": "Coney Island Boardwalk",
+      "kind": "boardwalk",
+      "lat": 40.575,
+      "lon": -73.9825,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/coney-island-boardwalk-day.png",
+        "night": "assets/landmarks/coney-island-boardwalk-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Coney Island Boardwalk is a long wooden path beside a big sandy beach. Families come for the sand, the waves and the rides.",
+        "spot": "Can you spot the boardwalk by the sea?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "prospect-park",
+      "qid": "Q1049632",
+      "osm": false,
+      "name": "Prospect Park",
+      "kind": "park",
+      "lat": 40.66178,
+      "lon": -73.97109,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/prospect-park-day.png",
+        "night": "assets/landmarks/prospect-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Prospect Park was designed by the same two men who made Central Park. It has a big lake, woods and a huge grassy field called the Long Meadow.",
+        "spot": "Look, Prospect Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "prospect-park-zoo",
+      "qid": "Q1058899",
+      "osm": false,
+      "name": "Prospect Park Zoo",
+      "kind": "zoo",
+      "lat": 40.6653,
+      "lon": -73.96502,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/prospect-park-zoo-day.png",
+        "night": "assets/landmarks/prospect-park-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At Prospect Park Zoo you can watch sea lions splash and dive in their pool, and meet animals from all over the world.",
+        "spot": "Can you see Prospect Park Zoo?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-botanic-garden",
+      "qid": "Q1360424",
+      "osm": false,
+      "name": "Brooklyn Botanic Garden",
+      "kind": "garden",
+      "lat": 40.66766,
+      "lon": -73.96362,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-botanic-garden-day.png",
+        "night": "assets/landmarks/brooklyn-botanic-garden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Brooklyn Botanic Garden has a Japanese garden with a red gate standing in its pond. Every spring its cherry trees burst into pink blossom.",
+        "spot": "Look, the Brooklyn Botanic Garden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-childrens-museum",
+      "qid": "Q4974780",
+      "osm": false,
+      "name": "Brooklyn Children's Museum",
+      "kind": "museum",
+      "lat": 40.6744,
+      "lon": -73.94404,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-childrens-museum-day.png",
+        "night": "assets/landmarks/brooklyn-childrens-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Brooklyn Children's Museum was the very first museum in the world made just for children. It opened in 1899!",
+        "spot": "Can you see the bright yellow Children's Museum?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-transit-museum",
+      "qid": "Q1503777",
+      "osm": false,
+      "name": "New York Transit Museum",
+      "kind": "museum",
+      "lat": 40.69052,
+      "lon": -73.98998,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-transit-museum-day.png",
+        "night": "assets/landmarks/new-york-transit-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York Transit Museum is inside a real old subway station underground. You can climb aboard subway trains from long ago!",
+        "spot": "Look, the Transit Museum's subway steps!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "verrazzano-narrows-bridge",
+      "qid": "Q125673",
+      "osm": false,
+      "name": "Verrazzano-Narrows Bridge",
+      "kind": "suspension_bridge",
+      "lat": 40.60639,
+      "lon": -74.04556,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/verrazzano-narrows-bridge-day.png",
+        "night": "assets/landmarks/verrazzano-narrows-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Verrazzano-Narrows Bridge joins Brooklyn and Staten Island. When it opened in 1964, it was the longest suspension bridge in the world.",
+        "spot": "Look, the giant Verrazzano Bridge!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "williamsburg-bridge",
+      "qid": "Q125068",
+      "osm": false,
+      "name": "Williamsburg Bridge",
+      "kind": "suspension_bridge",
+      "lat": 40.713,
+      "lon": -73.97,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/williamsburg-bridge-day.png",
+        "night": "assets/landmarks/williamsburg-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Williamsburg Bridge crosses the East River to Manhattan. Its towers are made of criss-crossing steel, and trains rumble across it too.",
+        "spot": "Can you see the Williamsburg Bridge?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kosciuszko-bridge",
+      "qid": "Q6433023",
+      "osm": false,
+      "name": "Kosciuszko Bridge",
+      "kind": "bridge",
+      "lat": 40.7278,
+      "lon": -73.9292,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kosciuszko-bridge-day.png",
+        "night": "assets/landmarks/kosciuszko-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Kosciuszko Bridge joins Brooklyn and Queens. Fans of cables hang from its tall towers to hold up the road, and it lights up at night.",
+        "spot": "Look, the Kosciuszko Bridge and its cables!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "janes-carousel",
+      "qid": "Q16996543",
+      "osm": false,
+      "name": "Jane's Carousel",
+      "kind": "carousel",
+      "lat": 40.70443,
+      "lon": -73.99238,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/janes-carousel-day.png",
+        "night": "assets/landmarks/janes-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Jane's Carousel is an old wooden merry-go-round from 1922. It lives in a glass box by the river, so it can spin even when it rains.",
+        "spot": "Can you see the carousel in its glass box?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-bridge-park",
+      "qid": "Q929440",
+      "osm": false,
+      "name": "Brooklyn Bridge Park",
+      "kind": "park",
+      "lat": 40.69829,
+      "lon": -73.99993,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-bridge-park-day.png",
+        "night": "assets/landmarks/brooklyn-bridge-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Brooklyn Bridge Park is built on old shipping piers. Now the piers have lawns, playgrounds and great views of the bridges.",
+        "spot": "Look, Brooklyn Bridge Park on the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lefferts-historic-house",
+      "qid": "Q6516654",
+      "osm": false,
+      "name": "Lefferts Historic House",
+      "kind": "museum",
+      "lat": 40.66435,
+      "lon": -73.96378,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lefferts-historic-house-day.png",
+        "night": "assets/landmarks/lefferts-historic-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lefferts Historic House is an old Dutch farmhouse in Prospect Park. Children can try old-time chores and games there.",
+        "spot": "Can you see the old farmhouse?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-stone-house",
+      "qid": "Q7085115",
+      "osm": false,
+      "name": "Old Stone House",
+      "kind": "museum",
+      "lat": 40.67301,
+      "lon": -73.9846,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-stone-house-day.png",
+        "night": "assets/landmarks/old-stone-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Old Stone House is a copy of a Dutch farmhouse from 1699. A big battle of the American Revolution was fought right around it.",
+        "spot": "Look, the Old Stone House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wyckoff-house",
+      "qid": "Q12103268",
+      "osm": false,
+      "name": "Wyckoff House",
+      "kind": "museum",
+      "lat": 40.64436,
+      "lon": -73.92088,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wyckoff-house-day.png",
+        "night": "assets/landmarks/wyckoff-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Wyckoff House is the oldest house in New York City. Dutch farmers built it more than 350 years ago.",
+        "spot": "Can you spot the oldest house in the city?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Children's Museum: the bright yellow tiled building with rounded corners, round windows, a curving front and a green roof on top. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="116" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="16" opacity=".6"/>
+  <!-- the main yellow body with a rounded end -->
+  <path class="gold-dark ln" d="M200 196 C214 192 222 176 222 150 V112 C222 92 214 84 204 84 L196 90 C206 92 210 100 210 116 V154 C210 180 206 192 200 196 Z"/>
+  <path class="gold ln" d="M36 196 V110 C36 96 44 90 58 90 H196 C206 90 210 100 210 116 V154 C210 182 204 196 190 196 Z"/>
+  <!-- tile lines -->
+  <path class="gold-dark" d="M36 120 H210 V122 H36 Z M36 150 H210 V152 H36 Z M36 178 H208 V180 H36 Z" opacity=".55"/>
+  <path class="ln-thin" d="M60 90 V196 M90 90 V196 M120 90 V196 M150 90 V196 M180 90 V196" opacity=".18"/>
+  <!-- the green roof -->
+  <path class="grass ln" d="M40 92 C40 82 50 76 62 76 H190 C202 76 212 80 204 84 L196 90 H58 C46 90 40 94 40 92 Z"/>
+  <g class="tree ln"><circle cx="78" cy="72" r="7"/><circle cx="122" cy="70" r="8"/><circle cx="166" cy="72" r="7"/></g>
+  <!-- round porthole windows -->
+  <g class="stone ln"><circle cx="62" cy="134" r="11"/><circle cx="104" cy="134" r="11"/><circle cx="146" cy="134" r="11"/><circle cx="188" cy="134" r="10"/></g>
+  <g class="window"><circle cx="62" cy="134" r="7"/><circle cx="104" cy="134" r="7"/><circle cx="146" cy="134" r="7"/><circle cx="188" cy="134" r="6"/></g>
+  <!-- the long low window band -->
+  <path class="window ln" d="M50 104 H196 V114 H50 Z"/>
+  <!-- the rounded glass entrance -->
+  <path class="glass ln" d="M92 196 V172 C92 158 140 158 140 172 V196 Z"/>
+  <path class="ln-thin" d="M116 162 V196 M92 178 H140"/>
+  <path class="stone ln" d="M84 168 C84 150 148 150 148 168 L142 168 C142 156 90 156 90 168 Z"/>
+  <!-- a little bench of colour: playful stripes on the end -->
+  <path class="roof ln" d="M160 196 V168 H176 V196 Z"/>
+  <path class="copper ln" d="M180 196 V174 H194 V196 Z"/>
+</svg>

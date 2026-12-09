@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Old Stone House: the two-storey Dutch farmhouse of rough fieldstone with a stepped gable end, a steep roof running back, small shuttered windows and a chimney. -->
+  <ellipse class="shadow" cx="156" cy="218" rx="98" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="226" cy="120" r="16"/><circle cx="30" cy="132" r="14"/></g>
+  <!-- the side wall running back -->
+  <path class="stone-side ln" d="M150 200 L200 170 V76 L150 106 Z"/>
+  <g class="stone-dark" opacity=".55"><path d="M160 130 l8 -5 v5 l-8 5 z M180 150 l8 -5 v5 l-8 5 z M164 176 l8 -5 v5 l-8 5 z M186 112 l8 -5 v5 l-8 5 z"/></g>
+  <g class="window"><path d="M162 146 l10 -6 v14 l-10 6 z M182 134 l10 -6 v14 l-10 6 z"/></g>
+  <!-- the steep roof running back -->
+  <path class="steel-dark ln" d="M105 50 L150 106 L200 76 L155 20 Z"/>
+  <path class="ln-thin" d="M116 64 L166 34 M127 78 L177 48 M138 92 L188 62" opacity=".35"/>
+  <!-- the chimney -->
+  <path class="stone ln" d="M160 44 V26 H172 V40 Z"/>
+  <!-- the stepped gable front -->
+  <path class="stone ln" d="M56 200 V106 H62 V96 H70 V86 H78 V76 H86 V66 H94 V56 H100 V46 H110 V56 H116 V66 H124 V76 H132 V86 H140 V96 H146 V106 H150 V200 Z"/>
+  <g class="stone-dark" opacity=".55">
+    <path d="M62 116 h12 v6 h-12 z M94 108 h12 v6 h-12 z M128 118 h12 v6 h-12 z M66 152 h12 v6 h-12 z M124 158 h12 v6 h-12 z M60 184 h10 v6 h-10 z M130 186 h12 v6 h-12 z M92 78 h10 v6 h-10 z M108 140 h10 v6 h-10 z"/>
+  </g>
+  <!-- windows with shutters -->
+  <g class="window"><path d="M74 128 h14 v18 h-14 z M118 128 h14 v18 h-14 z M96 84 h10 v12 h-10 z"/></g>
+  <g class="copper-dark ln"><path d="M68 128 h6 v18 h-6 z M88 128 h6 v18 h-6 z M112 128 h6 v18 h-6 z M132 128 h6 v18 h-6 z"/></g>
+  <!-- the door -->
+  <path class="copper-dark ln" d="M93 200 V164 H113 V200 Z"/>
+  <path class="ln-thin" d="M93 180 H113"/>
+  <path class="stone-side ln" d="M50 200 H152 L204 170 V176 L154 206 H50 Z"/>
+</svg>

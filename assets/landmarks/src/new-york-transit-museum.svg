@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New York Transit Museum: an old subway entrance on the street, with iron railings, stairs leading down and green globe lamps, in front of a stone building. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="stone" cx="128" cy="204" rx="110" ry="26"/>
+  <!-- the stone building behind -->
+  <path class="stone-side ln" d="M214 150 L226 142 V50 L214 58 Z"/>
+  <path class="stone ln" d="M30 58 L42 50 H226 L214 58 Z"/>
+  <path class="stone ln" d="M30 150 V58 H214 V150 Z"/>
+  <path class="stone-dark" d="M30 70 H214 V73 H30 Z M30 110 H214 V113 H30 Z" opacity=".5"/>
+  <g class="window">
+    <path d="M44 80 h18 v24 h-18 z M76 80 h18 v24 h-18 z M150 80 h18 v24 h-18 z M182 80 h18 v24 h-18 z"/>
+    <path d="M44 120 h18 v24 h-18 z M182 120 h18 v24 h-18 z"/>
+  </g>
+  <path class="stone-dark ln" d="M108 150 V116 A14 14 0 0 1 136 116 V150 Z"/>
+  <path class="window" d="M112 150 V118 A10 10 0 0 1 132 118 V150 Z"/>
+  <!-- the stair opening in the sidewalk -->
+  <path class="steel-dark ln" d="M60 208 L76 166 H180 L196 208 Z"/>
+  <path class="stone-side" d="M78 172 H178 L180 178 H76 Z M74 184 H182 L184 190 H72 Z M70 196 H186 L188 202 H68 Z"/>
+  <!-- the iron railings -->
+  <path class="copper-dark ln" d="M58 208 L74 164 h4 L62 208 Z M194 208 L178 164 h4 L198 208 Z"/>
+  <path class="ln cable" fill="none" d="M58 180 L74 140 H182 L198 180"/>
+  <path class="ln-thin cable" d="M64 166 L80 140 M70 152 L76 164 M88 140 V164 M104 140 V164 M120 140 V164 M136 140 V164 M152 140 V164 M168 140 V164 M192 166 L176 140 M186 152 L180 164"/>
+  <path class="copper-dark ln" d="M74 164 H182 V160 H74 Z"/>
+  <!-- the globe lamps on posts -->
+  <path class="copper-dark ln" d="M70 164 V118 h5 V164 Z M181 164 V118 h5 V164 Z"/>
+  <g class="copper-light ln"><circle cx="72.5" cy="110" r="10"/><circle cx="183.5" cy="110" r="10"/></g>
+  <g class="light" opacity=".7"><circle cx="69" cy="106" r="3"/><circle cx="180" cy="106" r="3"/></g>
+  <path class="copper-dark ln" d="M68 98 h9 v4 h-9 z M179 98 h9 v4 h-9 z"/>
+</svg>

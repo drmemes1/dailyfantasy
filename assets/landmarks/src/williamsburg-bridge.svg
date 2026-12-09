@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Williamsburg Bridge: the suspension bridge with criss-cross steel lattice towers, a deep truss under the deck and straight back cables over the East River. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="water" cx="128" cy="206" rx="122" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="122" ry="24" opacity=".45"/>
+  <path class="light" d="M40 210 h22 M160 224 h26 M196 198 h18" opacity=".5"/>
+  <!-- lattice towers: two legs joined by crossing steel -->
+  <g>
+    <path class="steel-side ln" d="M82 200 L88 196 V36 L82 40 Z"/>
+    <path class="steel ln" d="M48 200 H58 V40 H48 Z M72 200 H82 V40 H72 Z"/>
+    <path class="steel ln" d="M44 42 H86 V34 H44 Z"/>
+    <path class="ln cable" fill="none" d="M58 44 L72 64 L58 84 L72 104 L58 124 L72 144 L58 164 L72 184 M72 44 L58 64 L72 84 L58 104 L72 124 L58 144 L72 164 L58 184"/>
+    <path class="ln-thin cable" d="M58 64 H72 M58 104 H72 M58 144 H72 M58 184 H72"/>
+  </g>
+  <g>
+    <path class="steel-side ln" d="M206 200 L212 196 V36 L206 40 Z"/>
+    <path class="steel ln" d="M172 200 H182 V40 H172 Z M196 200 H206 V40 H196 Z"/>
+    <path class="steel ln" d="M168 42 H210 V34 H168 Z"/>
+    <path class="ln cable" fill="none" d="M182 44 L196 64 L182 84 L196 104 L182 124 L196 144 L182 164 L196 184 M196 44 L182 64 L196 84 L182 104 L196 124 L182 144 L196 164 L182 184"/>
+    <path class="ln-thin cable" d="M182 64 H196 M182 104 H196 M182 144 H196 M182 184 H196"/>
+  </g>
+  <!-- main span cables and straight back cables -->
+  <path class="ln cable" fill="none" stroke-width="3.2" d="M65 36 Q128 150 189 36 M65 36 L4 126 M189 36 L252 126"/>
+  <path class="ln-thin cable" d="M90 82 V120 M104 100 V120 M118 108 V120 M132 110 V120 M146 106 V120 M160 96 V120 M174 78 V120"/>
+  <!-- the deep truss deck -->
+  <path class="steel ln" d="M2 120 L254 120 L254 114 L2 114 Z"/>
+  <path class="steel-side ln" d="M2 120 H254 V138 H2 Z"/>
+  <path class="ln-thin cable" d="M2 138 L10 120 L18 138 L26 120 L34 138 L42 120 L50 138 M82 138 L90 120 L98 138 L106 120 L114 138 L122 120 L130 138 L138 120 L146 138 L154 120 L162 138 L170 120 M206 138 L214 120 L222 138 L230 120 L238 138 L246 120 L254 138"/>
+  <!-- stone piers under the towers -->
+  <path class="stone ln" d="M42 200 H90 V208 H42 Z M166 200 H214 V208 H166 Z"/>
+  <path class="stone-side ln" d="M90 208 L96 204 V196 L90 200 Z M214 208 L220 204 V196 L214 200 Z"/>
+</svg>

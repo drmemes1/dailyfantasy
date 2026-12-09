@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Prospect Park Zoo: the round sea lion pool with rocks and a sea lion, in front of the zoo's old brick buildings with arched doors, among trees. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="104" r="14"/><circle cx="226" cy="100" r="14"/><circle cx="128" cy="62" r="12"/></g>
+  <g class="tree ln"><circle cx="46" cy="90" r="12"/><circle cx="210" cy="86" r="12"/></g>
+  <!-- the brick buildings, curved around the pool -->
+  <path class="brick-side ln" d="M80 140 L88 134 V98 L80 104 Z"/>
+  <path class="stone ln" d="M30 104 L38 98 H88 L80 104 Z"/>
+  <path class="brick ln" d="M30 140 V104 H80 V140 Z"/>
+  <path class="brick-side ln" d="M226 140 L234 134 V98 L226 104 Z"/>
+  <path class="stone ln" d="M176 104 L184 98 H234 L226 104 Z"/>
+  <path class="brick ln" d="M176 140 V104 H226 V140 Z"/>
+  <path class="brick-side ln" d="M170 136 L178 130 V78 L170 84 Z"/>
+  <path class="stone ln" d="M86 84 L94 78 H178 L170 84 Z"/>
+  <path class="brick ln" d="M86 136 V84 H170 V136 Z"/>
+  <path class="stone ln" d="M84 90 V84 H172 V90 Z"/>
+  <g class="stone ln">
+    <path d="M96 136 V114 A8 8 0 0 1 112 114 V136 Z M120 136 V110 A8 10 0 0 1 136 110 V136 Z M144 136 V114 A8 8 0 0 1 160 114 V136 Z"/>
+  </g>
+  <g class="window">
+    <path d="M99 136 V114 A5 5 0 0 1 109 114 V136 Z M123 136 V110 A5 7 0 0 1 133 110 V136 Z M147 136 V114 A5 5 0 0 1 157 114 V136 Z"/>
+    <path d="M38 112 h10 v14 h-10 z M60 112 h10 v14 h-10 z M184 112 h10 v14 h-10 z M206 112 h10 v14 h-10 z"/>
+  </g>
+  <!-- the sea lion pool -->
+  <ellipse class="stone-side ln" cx="128" cy="178" rx="92" ry="30"/>
+  <ellipse class="stone ln" cx="128" cy="174" rx="92" ry="28"/>
+  <ellipse class="water ln" cx="128" cy="174" rx="80" ry="21"/>
+  <path class="water-dark" d="M52 178 C80 196 176 196 204 178 C190 192 70 194 52 178 Z" opacity=".6"/>
+  <path class="light" d="M76 172 h18 M156 178 h20" opacity=".6"/>
+  <!-- rocks in the middle -->
+  <path class="stone-dark ln" d="M104 182 C104 168 116 160 130 162 C146 162 156 172 154 184 C140 188 118 188 104 182 Z"/>
+  <path class="stone-side" d="M132 164 C146 166 154 174 152 184 C146 186 140 186 136 186 C140 178 138 170 132 164 Z" opacity=".7"/>
+  <!-- the sea lion, nose up -->
+  <path class="steel-dark ln" d="M116 170 C112 158 116 144 124 136 C128 132 134 134 132 140 C128 148 128 158 134 170 Z"/>
+  <path class="steel-dark ln" d="M124 136 L120 132 L126 133 Z"/>
+  <circle class="stone" cx="127" cy="139" r="1.6"/>
+  <path class="steel-dark ln" d="M132 166 L142 170 L132 172 Z"/>
+  <!-- a ball on its nose -->
+  <circle class="gold ln" cx="122" cy="124" r="6"/>
+  <path class="roof" d="M117 122 A6 6 0 0 1 127 122 Z"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Bridge Park: green lawns and trees on long old piers reaching into the East River, with wooden pier posts in the water and a stone bridge tower behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <!-- the river -->
+  <ellipse class="water ln" cx="128" cy="196" rx="124" ry="40"/>
+  <ellipse class="water-dark" cx="128" cy="206" rx="124" ry="30" opacity=".45"/>
+  <!-- the bridge tower in the distance -->
+  <path class="stone-side ln" d="M220 168 L226 164 V60 L220 64 Z"/>
+  <path class="stone ln" fill-rule="evenodd" d="M192 168 H220 V64 H192 Z M196 112 V84 Q196 78 200 74 Q204 78 204 84 V112 Z M208 112 V84 Q208 78 212 74 Q216 78 216 84 V112 Z"/>
+  <path class="stone ln" d="M190 64 H222 V58 H190 Z"/>
+  <path class="ln cable" fill="none" d="M206 58 Q170 110 128 130 M206 58 Q230 90 254 110"/>
+  <path class="steel ln" d="M128 128 L254 112 L254 118 L128 134 Z"/>
+  <!-- old pier posts sticking out of the water -->
+  <g class="brick-side ln">
+    <path d="M30 206 h4 v-10 h-4 z M42 210 h4 v-10 h-4 z M54 206 h4 v-10 h-4 z M36 220 h4 v-10 h-4 z M50 222 h4 v-10 h-4 z"/>
+  </g>
+  <!-- pier one, lower -->
+  <path class="steel-side ln" d="M70 196 L200 196 L208 202 L78 202 Z"/>
+  <path class="grass ln" d="M60 170 L190 170 L200 196 L70 196 Z"/>
+  <path class="sand ln" d="M70 190 C100 180 140 186 192 176 L194 180 C142 190 102 186 72 194 Z"/>
+  <!-- pier two, further back -->
+  <path class="steel-side ln" d="M20 160 L150 160 L156 166 L26 166 Z"/>
+  <path class="grass ln" d="M10 138 L140 138 L150 160 L20 160 Z"/>
+  <path class="grass-dark" d="M10 138 L140 138 L146 152 L16 152 Z" opacity=".3"/>
+  <!-- the sloping lawn on the shore -->
+  <path class="grass-dark ln" d="M2 122 C40 108 110 108 160 122 L170 132 H2 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="140" r="9"/><circle cx="122" cy="142" r="8"/><circle cx="86" cy="172" r="9"/><circle cx="18" cy="114" r="9"/><circle cx="100" cy="110" r="9"/></g>
+  <g class="tree ln"><circle cx="48" cy="146" r="8"/><circle cx="104" cy="146" r="8"/><circle cx="174" cy="178" r="9"/><circle cx="62" cy="112" r="10"/><circle cx="140" cy="116" r="8"/></g>
+  <!-- a little playground slide -->
+  <path class="gold ln" d="M130 186 L144 174 L148 178 L136 190 Z"/>
+  <path class="roof ln" d="M144 174 V164 h6 V178 Z"/>
+</svg>

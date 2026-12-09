@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wyckoff House: the low old Dutch farmhouse with white shingled walls, a long sloping roof whose eaves sweep out over the front, a Dutch door split in two and a big chimney, in a little farm garden. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="224" cy="118" r="18"/><circle cx="34" cy="124" r="14"/></g>
+  <g class="tree ln"><circle cx="210" cy="104" r="14"/></g>
+  <!-- the low wing on the left -->
+  <path class="steel-side ln" d="M22 146 L36 120 H80 L82 146 Z"/>
+  <path class="stone ln" d="M26 196 V146 H82 V196 Z"/>
+  <path class="window" d="M40 160 h12 v14 h-12 z"/>
+  <!-- the main house: the side gable end -->
+  <path class="stone-side ln" d="M196 196 L214 186 V142 L170 80 L162 84 Z"/>
+  <!-- the long roof with sweeping eaves -->
+  <path class="steel-dark ln" d="M76 84 H170 L206 136 C210 142 214 146 222 150 H52 C60 146 64 142 66 136 Z"/>
+  <path class="steel-side" d="M66 120 H196 L206 136 C210 142 214 146 222 150 H52 C60 146 64 142 66 136 Z" opacity=".7"/>
+  <path class="ln-thin" d="M72 100 H182 M68 112 H190 M64 124 H198 M60 136 H206" opacity=".35"/>
+  <!-- chimney -->
+  <path class="brick ln" d="M140 84 V64 H154 V84 Z"/>
+  <!-- the white shingled wall -->
+  <path class="stone ln" d="M66 196 V150 H196 V196 Z"/>
+  <path class="ln-thin" d="M66 160 H196 M66 170 H196 M66 180 H196 M66 190 H196" opacity=".3"/>
+  <g class="window"><path d="M80 158 h14 v18 h-14 z M150 158 h14 v18 h-14 z M174 158 h14 v18 h-14 z"/></g>
+  <g class="copper ln"><path d="M74 158 h6 v18 h-6 z M94 158 h6 v18 h-6 z"/></g>
+  <!-- the Dutch door, split in two -->
+  <path class="copper ln" d="M116 196 V156 H136 V196 Z"/>
+  <path class="ln-thin" d="M116 176 H136"/>
+  <path class="stone-side ln" d="M110 196 H142 V202 H110 Z"/>
+  <!-- the garden fence -->
+  <path class="ln cable" fill="none" d="M150 214 H226 M150 220 H226"/>
+  <path class="ln-thin cable" d="M156 210 V224 M170 210 V224 M184 210 V224 M198 210 V224 M212 210 V224"/>
+</svg>
