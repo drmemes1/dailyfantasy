@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kirk Park Beach: a wide sandy ocean beach with rolling waves, a grassy dune, a wooden dune fence, a tall lifeguard chair and a striped umbrella. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="20"/>
+  <!-- the ocean with waves -->
+  <path class="water ln" d="M12 160 C12 104 244 104 244 160 Z"/>
+  <path class="water-dark" d="M24 150 C60 140 196 140 232 150 L244 160 L12 160 Z" opacity=".6"/>
+  <path class="stone ln" d="M40 132 q10 -6 20 0 M110 122 q10 -6 20 0 M180 130 q10 -6 20 0" fill="none"/>
+  <path class="stone ln" d="M12 160 C26 150 40 150 54 158 C68 150 82 150 96 158 C110 150 124 150 138 158 C152 150 166 150 180 158 C194 150 208 150 222 158 C230 152 238 154 244 160 C200 166 56 166 12 160 Z"/>
+  <!-- the sand -->
+  <path class="sand ln" d="M12 162 C56 168 200 168 244 162 C248 204 210 226 128 226 C46 226 8 204 12 162 Z"/>
+  <!-- grassy dune and fence on the left -->
+  <path class="sand ln" d="M16 196 C24 172 60 168 84 196 C70 212 30 212 16 196 Z"/>
+  <path class="stone-side" d="M54 176 C66 182 76 190 80 198 C72 204 64 206 58 206 Z" opacity=".6"/>
+  <g class="grass-dark ln-thin"><path d="M30 182 l-4 -14 M36 180 l1 -15 M42 179 l5 -14 M58 180 l-2 -13 M64 183 l3 -12"/></g>
+  <g class="stone-dark ln"><path d="M90 212 v-24 h5 v24 z M106 214 v-24 h5 v24 z M122 215 v-24 h5 v24 z"/></g>
+  <path class="ln cable" d="M90 196 L127 199 M90 204 L127 207" fill="none"/>
+  <!-- the lifeguard chair -->
+  <path class="ln" d="M180 212 L188 156 M216 212 L208 156 M184 186 H212" fill="none"/>
+  <path class="stone ln" d="M180 156 H216 V146 H180 Z"/>
+  <path class="stone ln" d="M184 146 V120 H212 V146"/>
+  <path class="roof ln" d="M184 124 H212 V132 H184 Z"/>
+  <!-- striped umbrella -->
+  <path class="ln" d="M150 210 V160" fill="none"/>
+  <path class="roof ln" d="M120 166 Q150 132 180 166 Z"/>
+  <path class="stone" d="M136 166 Q140 146 146 140 Q146 152 144 166 Z M156 166 Q156 150 154 140 Q166 150 168 166 Z"/>
+  <path class="ln" d="M120 166 Q150 132 180 166 Z" fill="none"/>
+</svg>

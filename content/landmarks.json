@@ -14273,6 +14273,454 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "montauk-point-lighthouse",
+      "qid": "Q6904488",
+      "osm": false,
+      "name": "Montauk Point Lighthouse",
+      "kind": "lighthouse",
+      "lat": 41.07093,
+      "lon": -71.85725,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montauk-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/montauk-point-lighthouse-day.png",
+        "night": "assets/landmarks/montauk-point-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This lighthouse stands at the very eastern tip of Long Island. It was built long ago, when George Washington was president!",
+        "spot": "Look, a white lighthouse with a brown stripe!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hither-hills-west-overlook",
+      "qid": null,
+      "osm": true,
+      "name": "Hither Hills West Overlook",
+      "kind": "park",
+      "lat": 41.01392,
+      "lon": -72.00701,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montauk-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hither-hills-west-overlook-day.png",
+        "night": "assets/landmarks/hither-hills-west-overlook-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "From this lookout you can see piney hills, sandy dunes and the big blue ocean. Some dunes near here are called the Walking Dunes, because the wind slowly pushes them along.",
+        "spot": "Look, a lookout over the dunes and the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kirk-park-beach",
+      "qid": null,
+      "osm": true,
+      "name": "Kirk Park Beach",
+      "kind": "beach",
+      "lat": 41.03061,
+      "lon": -71.95032,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montauk-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kirk-park-beach-day.png",
+        "night": "assets/landmarks/kirk-park-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Kirk Park Beach is a sandy ocean beach right by the town of Montauk, where waves roll in from the Atlantic Ocean.",
+        "spot": "Look, a beach with a tall lifeguard chair!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "barnegat-lighthouse",
+      "qid": "Q3378177",
+      "osm": false,
+      "name": "Barnegat Lighthouse",
+      "kind": "lighthouse",
+      "lat": 39.76433,
+      "lon": -74.10622,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-beach-island-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/barnegat-lighthouse-day.png",
+        "night": "assets/landmarks/barnegat-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "People call this tall lighthouse Old Barney. It is red on top and white below, and visitors can climb its stairs all the way up!",
+        "spot": "Look, Old Barney, the red and white lighthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "barnegat-national-wildlife-refuge",
+      "qid": null,
+      "osm": true,
+      "name": "Barnegat National Wildlife Refuge",
+      "kind": "park",
+      "lat": 39.71067,
+      "lon": -74.17514,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-beach-island-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/barnegat-national-wildlife-refuge-day.png",
+        "night": "assets/landmarks/barnegat-national-wildlife-refuge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "These marshes by the bay are kept safe for wild animals. Herons, egrets and lots of other birds come here to find food.",
+        "spot": "Look, a marsh full of birds!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "manahawkin-lake-park",
+      "qid": null,
+      "osm": true,
+      "name": "Manahawkin Lake Park",
+      "kind": "park",
+      "lat": 39.69716,
+      "lon": -74.25861,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-beach-island-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/manahawkin-lake-park-day.png",
+        "night": "assets/landmarks/manahawkin-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park wraps around a pretty lake with trees all around. Families come to walk, picnic and fish by the water.",
+        "spot": "Look, a lake in the park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hunterdon-art-museum",
+      "qid": "Q106019310",
+      "osm": false,
+      "name": "Hunterdon Art Museum",
+      "kind": "museum",
+      "lat": 40.63639,
+      "lon": -74.91194,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "flemington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hunterdon-art-museum-day.png",
+        "night": "assets/landmarks/hunterdon-art-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This art museum is inside an old stone mill. Long ago, the river turned the mill's machines; now it is full of art.",
+        "spot": "Look, an art museum in an old stone mill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hunterdon-county-courthouse",
+      "qid": "Q5944689",
+      "osm": false,
+      "name": "Hunterdon County Courthouse",
+      "kind": "courthouse",
+      "lat": 40.5104,
+      "lon": -74.8593,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "flemington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hunterdon-county-courthouse-day.png",
+        "night": "assets/landmarks/hunterdon-county-courthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old courthouse has tall white columns and a little dome on top. It has stood in Flemington for almost two hundred years.",
+        "spot": "Look, a courthouse with tall white columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-hope-lambertville-bridge",
+      "qid": "Q12063838",
+      "osm": false,
+      "name": "New Hope – Lambertville Bridge",
+      "kind": "bridge",
+      "lat": 40.365,
+      "lon": -74.9486,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lambertville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-hope-lambertville-bridge-day.png",
+        "night": "assets/landmarks/new-hope-lambertville-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This long steel bridge crosses the Delaware River. One end is in New Jersey and the other is in Pennsylvania!",
+        "spot": "Look, a bridge from New Jersey to Pennsylvania!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "washington-crossing-state-park",
+      "qid": "Q7971803",
+      "osm": false,
+      "name": "Washington Crossing State Park",
+      "kind": "park",
+      "lat": 40.31111,
+      "lon": -74.86361,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lambertville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/washington-crossing-state-park-day.png",
+        "night": "assets/landmarks/washington-crossing-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "On a snowy Christmas night in 1776, George Washington and his soldiers crossed the icy Delaware River and landed here.",
+        "spot": "Look, where Washington crossed the Delaware!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "howell-living-history-farm",
+      "qid": "Q5921752",
+      "osm": false,
+      "name": "Howell Living History Farm",
+      "kind": "museum",
+      "lat": 40.3408,
+      "lon": -74.9032,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lambertville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/howell-living-history-farm-day.png",
+        "night": "assets/landmarks/howell-living-history-farm-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At this farm, people still work the land the old-fashioned way, with horses pulling the plows, just like farmers did long ago.",
+        "spot": "Look, an old-time farm with a big red barn!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bucks-county-playhouse",
+      "qid": "Q4983466",
+      "osm": false,
+      "name": "Bucks County Playhouse",
+      "kind": "theatre",
+      "lat": 40.36235,
+      "lon": -74.95016,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lambertville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bucks-county-playhouse-day.png",
+        "night": "assets/landmarks/bucks-county-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This famous theater is inside an old stone mill where grain was once ground into flour. Now people come to watch plays and musicals.",
+        "spot": "Look, a theater in an old stone mill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "james-w-marshall-house",
+      "qid": "Q6144844",
+      "osm": false,
+      "name": "James W. Marshall House",
+      "kind": "museum",
+      "lat": 40.3661,
+      "lon": -74.9442,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lambertville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/james-w-marshall-house-day.png",
+        "night": "assets/landmarks/james-w-marshall-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "James Marshall grew up in this house. Later he found gold in California, and that started the famous Gold Rush!",
+        "spot": "Look, the house of the man who found gold!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bowmans-hill-wildflower-preserve",
+      "qid": "Q4951275",
+      "osm": false,
+      "name": "Bowman's Hill Wildflower Preserve",
+      "kind": "garden",
+      "lat": 40.32908,
+      "lon": -74.94194,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lambertville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bowmans-hill-wildflower-preserve-day.png",
+        "night": "assets/landmarks/bowmans-hill-wildflower-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This woodland is full of wildflowers that grow naturally in this part of the country. Trails wind past a creek and little bridges.",
+        "spot": "Look, a forest full of wildflowers!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

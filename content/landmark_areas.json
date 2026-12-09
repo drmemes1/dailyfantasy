@@ -995,7 +995,8 @@
       "towns": [
         "Montauk",
         "East Hampton"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "long-beach-island-nj",
@@ -1011,7 +1012,8 @@
         "Ship Bottom",
         "Beach Haven",
         "Stafford Township"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "flemington-nj",
@@ -1026,7 +1028,8 @@
         "Raritan Township",
         "Clinton",
         "Readington Township"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "lambertville-nj",
@@ -1041,7 +1044,8 @@
         "Stockton",
         "Hopewell Township",
         "West Amwell Township"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "parsippany-nj",

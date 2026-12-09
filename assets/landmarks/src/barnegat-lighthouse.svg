@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Barnegat Lighthouse, "Old Barney": the very tall tapering tower, white below and red above, with its black lantern, on the sandy tip of the island by the inlet and the rock jetty. -->
+  <ellipse class="shadow" cx="148" cy="218" rx="84" ry="18"/>
+  <path class="water ln" d="M6 208 C40 198 90 216 128 210 C170 204 210 218 250 208 L250 228 C210 236 160 224 120 230 C80 236 40 226 6 230 Z"/>
+  <path class="sand ln" d="M28 210 C60 190 196 190 228 210 C196 222 60 222 28 210 Z"/>
+  <path class="grass" d="M40 206 C70 196 110 196 120 202 C100 210 60 212 40 206 Z" opacity=".8"/>
+  <!-- the rock jetty -->
+  <g class="stone-dark ln"><path d="M180 212 L196 206 L204 214 L188 220 Z"/><path d="M200 216 L216 210 L224 218 L208 224 Z"/><path d="M220 220 L234 214 L242 222 L228 228 Z"/></g>
+  <!-- the tower: white lower half, red upper half -->
+  <path class="stone-side ln" d="M138 202 L150 198 L141 44 L134 46 Z"/>
+  <path class="stone ln" d="M106 202 L138 202 L134.5 124 L111.5 124 Z"/>
+  <path class="brick-side ln" d="M134.5 124 L145.5 120 L141 44 L134 46 Z"/>
+  <path class="brick ln" d="M111.5 124 L134.5 124 L134 46 L114 46 Z"/>
+  <path class="ln-thin" d="M122 46 V202"/>
+  <path class="window" d="M120 70 h5 v8 h-5 z M119 104 h5 v8 h-5 z M118 150 h5 v8 h-5 z M117 182 h5 v8 h-5 z"/>
+  <!-- gallery, lantern, cap -->
+  <path class="steel-dark ln" d="M106 46 L142 46 L146 42 L110 42 Z"/>
+  <path class="steel-dark ln" d="M108 46 V38 H144 V46"/>
+  <path class="steel-dark ln" d="M114 38 V22 H136 V38 Z"/>
+  <path class="window" d="M117 36 V25 H133 V36 Z"/>
+  <path class="ln-thin" d="M125 25 V36"/>
+  <path class="steel-dark ln" d="M110 22 L140 22 L125 8 Z"/>
+  <circle class="steel-dark ln" cx="125" cy="7" r="3"/>
+</svg>

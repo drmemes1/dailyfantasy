@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Washington Crossing State Park: the green riverbank where Washington's army landed, the old Johnson Ferry House with its gambrel roof and chimneys, a flag on its pole, and tall trees by the Delaware River. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="98" ry="18"/>
+  <!-- the river behind -->
+  <path class="water ln" d="M6 130 C60 122 196 122 250 130 L250 160 L6 160 Z"/>
+  <path class="stone ln" d="M30 140 q8 -4 16 0 M200 138 q8 -4 16 0"/>
+  <path class="grass-dark ln" d="M6 130 C40 118 80 116 120 124 C140 116 200 114 250 124 L250 130 C196 122 60 122 6 130 Z"/>
+  <!-- the grassy bank -->
+  <path class="grass ln" d="M6 160 C60 150 196 150 250 160 L250 210 L6 210 Z"/>
+  <path class="stone-side ln" d="M6 210 H250 V218 H6 Z"/>
+  <path class="sand ln" d="M30 210 C60 196 90 190 112 186 L120 188 C96 194 70 202 46 210 Z"/>
+  <!-- the ferry house -->
+  <path class="stone-side ln" d="M192 196 L204 188 V150 L192 158 Z"/>
+  <path class="stone ln" d="M112 196 V158 H192 V196 Z"/>
+  <path class="ln-thin" d="M112 168 H192 M112 178 H192 M112 188 H192"/>
+  <path class="roof-side ln" d="M192 158 L204 150 L200 136 L188 132 L176 120 L166 126 L176 138 Z"/>
+  <path class="roof ln" d="M106 158 L198 158 L188 138 L172 122 L132 122 L116 138 Z"/>
+  <path class="stone-dark ln" d="M122 124 v-14 h10 v14 z M168 124 v-14 h10 v14 z"/>
+  <path class="window" d="M122 166 h12 v14 h-12 z M170 166 h12 v14 h-12 z M138 142 h8 v8 h-8 z M158 142 h8 v8 h-8 z"/>
+  <path class="steel-dark ln" d="M146 196 v-24 h14 v24 z"/>
+  <!-- flag on its pole -->
+  <path class="ln" d="M72 200 V96" fill="none"/>
+  <circle class="gold ln" cx="72" cy="94" r="2.5"/>
+  <path class="roof ln" d="M73 98 H104 V118 H73 Z"/>
+  <path class="stone" d="M73 102 H104 V105 H73 Z M73 109 H104 V112 H73 Z"/>
+  <path class="glass ln" d="M73 98 H86 V108 H73 Z"/>
+  <path class="ln" d="M73 98 H104 V118 H73 Z" fill="none"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="28" cy="150" r="16"/><circle cx="230" cy="150" r="14"/></g>
+  <g class="tree ln"><circle cx="40" cy="132" r="14"/><circle cx="222" cy="134" r="12"/><circle cx="216" cy="188" r="10"/></g>
+  <path class="ln" d="M34 166 v14 M230 164 v12" fill="none"/>
+</svg>

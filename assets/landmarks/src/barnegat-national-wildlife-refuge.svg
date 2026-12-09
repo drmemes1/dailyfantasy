@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Barnegat National Wildlife Refuge: green salt marsh with winding water channels, tall reeds, a wooden bird-watching platform and a white egret wading. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="100" ry="20"/>
+  <path class="grass ln" d="M10 206 C20 140 236 140 246 206 C236 222 20 222 10 206 Z"/>
+  <path class="grass-dark" d="M20 200 C40 160 216 160 236 200 C200 214 56 214 20 200 Z" opacity=".35"/>
+  <!-- winding channels -->
+  <path class="water ln" d="M30 196 C60 188 70 176 104 174 C140 172 150 160 186 158 C206 157 222 162 232 168 C218 170 200 166 186 170 C156 176 150 186 110 188 C80 190 70 204 44 208 Z"/>
+  <path class="water ln" d="M150 212 C160 198 186 196 212 198 C200 206 176 206 168 214 Z"/>
+  <!-- tall reeds -->
+  <g class="ln-thin"><path d="M20 196 V170 M26 196 V164 M32 194 V172 M220 204 V176 M226 204 V170 M232 202 V178 M64 170 V150 M70 170 V146 M196 186 V160 M202 186 V156"/></g>
+  <g class="stone-dark ln"><ellipse cx="26" cy="162" rx="2.5" ry="6"/><ellipse cx="70" cy="144" rx="2.5" ry="6"/><ellipse cx="226" cy="168" rx="2.5" ry="6"/><ellipse cx="202" cy="154" rx="2.5" ry="6"/></g>
+  <!-- the wooden bird-watching platform -->
+  <path class="stone-side ln" d="M164 150 L172 146 V136 L164 140 Z"/>
+  <path class="stone-dark ln" d="M120 140 L164 140 L172 136 L128 136 Z"/>
+  <path class="stone-side ln" d="M120 140 H164 V146 H120 Z"/>
+  <path class="ln" d="M124 146 V178 M160 146 V172 M168 142 V166" fill="none"/>
+  <g class="ln-thin cable"><path d="M128 136 V122 M142 136 V122 M156 136 V122 M170 136 V122 M128 122 H170"/></g>
+  <path class="ln" d="M128 122 H170" fill="none"/>
+  <!-- the egret, big and white -->
+  <path class="stone ln" d="M52 184 C40 170 50 152 72 152 C86 152 94 162 90 174 C84 186 66 190 52 184 Z"/>
+  <path class="stone-side" d="M56 182 C66 186 80 184 88 174 C84 184 70 190 56 182 Z" opacity=".8"/>
+  <path class="stone ln" d="M80 156 C84 138 78 124 86 112 C92 104 102 108 100 116 C96 122 90 126 92 154 Z"/>
+  <path class="gold ln" d="M99 110 L120 114 L99 118 Z"/>
+  <circle cx="94" cy="111" r="1.6" class="steel-dark"/>
+  <path class="ln" d="M66 188 V208 M76 186 V206" fill="none"/>
+</svg>

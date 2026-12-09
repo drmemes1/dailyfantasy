@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Hope - Lambertville Bridge: the long steel truss bridge across the wide Delaware River, its criss-cross spans resting on stone piers. -->
+  <ellipse class="shadow" cx="140" cy="214" rx="110" ry="16"/>
+  <path class="water ln" d="M6 176 C60 168 196 168 250 176 L250 214 C196 222 60 222 6 214 Z"/>
+  <path class="water-dark" d="M6 200 C60 194 196 194 250 200 L250 214 C196 222 60 222 6 214 Z" opacity=".6"/>
+  <path class="stone ln" d="M30 186 q8 -4 16 0 M120 190 q8 -4 16 0 M200 184 q8 -4 16 0"/>
+  <!-- banks -->
+  <path class="grass ln" d="M2 150 H30 L36 196 L2 200 Z"/>
+  <path class="grass ln" d="M226 150 H254 V200 L220 196 Z"/>
+  <!-- stone piers -->
+  <g class="stone-side ln"><path d="M70 152 h12 v46 h-12 z"/><path d="M122 152 h12 v48 h-12 z"/><path d="M174 152 h12 v46 h-12 z"/></g>
+  <g class="stone ln"><path d="M68 152 h4 v46 h-4 z"/><path d="M120 152 h4 v48 h-4 z"/><path d="M172 152 h4 v46 h-4 z"/></g>
+  <!-- deck -->
+  <path class="steel-side ln" d="M24 146 H232 V154 H24 Z"/>
+  <!-- truss spans: top chord rounded at each end, criss-cross inside -->
+  <g class="steel ln" fill="none">
+    <path d="M26 146 L34 116 H68 L76 146"/>
+    <path d="M78 146 L86 116 H120 L128 146"/>
+    <path d="M128 146 L136 116 H170 L178 146"/>
+    <path d="M180 146 L188 116 H222 L230 146"/>
+  </g>
+  <g class="steel-dark ln-thin cable">
+    <path d="M34 116 L42 146 M42 116 L34 146 M42 116 L51 146 M51 116 L42 146 M51 116 L60 146 M60 116 L51 146 M60 116 L68 146 M68 116 L60 146 M42 116 V146 M51 116 V146 M60 116 V146"/>
+    <path d="M86 116 L94 146 M94 116 L86 146 M94 116 L103 146 M103 116 L94 146 M103 116 L112 146 M112 116 L103 146 M112 116 L120 146 M120 116 L112 146 M94 116 V146 M103 116 V146 M112 116 V146"/>
+    <path d="M136 116 L144 146 M144 116 L136 146 M144 116 L153 146 M153 116 L144 146 M153 116 L162 146 M162 116 L153 146 M162 116 L170 146 M170 116 L162 146 M144 116 V146 M153 116 V146 M162 116 V146"/>
+    <path d="M188 116 L196 146 M196 116 L188 146 M196 116 L205 146 M205 116 L196 146 M205 116 L214 146 M214 116 L205 146 M214 116 L222 146 M222 116 L214 146 M196 116 V146 M205 116 V146 M214 116 V146"/>
+  </g>
+  <g class="steel-side ln"><path d="M26 146 L34 116 H38 L30 146 Z"/><path d="M78 146 L86 116 H90 L82 146 Z"/><path d="M128 146 L136 116 H140 L132 146 Z"/><path d="M180 146 L188 116 H192 L184 146 Z"/></g>
+  <g class="steel ln"><path d="M34 113 H68 V117 H34 Z"/><path d="M86 113 H120 V117 H86 Z"/><path d="M136 113 H170 V117 H136 Z"/><path d="M188 113 H222 V117 H188 Z"/></g>
+  <g class="tree ln"><circle cx="12" cy="140" r="9"/><circle cx="244" cy="138" r="9"/></g>
+</svg>
