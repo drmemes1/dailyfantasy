@@ -66,4 +66,40 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['pacing: on a normal Lively trip Juniper is never quiet for more than 30 s; tester mode turns the finished layers on and shows the overlay', async (b, U, c) => {
+    // A normal trip: no flags, Lively (the default). Beats are timed from the end of one to the start of the next, at real
+    // speed, since Juniper's lines play in real time.
+    let p = await open(b, U, '?sim=sample');
+    await startTrip(p, { map: false });
+    await p.waitForFunction(() => /Watching for treasure/.test(document.querySelector('#jtext').textContent), null, { timeout: 120000 });   // after the welcome
+    const gaps = await p.evaluate(async () => {
+      const E = Groo.engine, T = () => E.clock.now(), out = [];
+      let end = T(), talking = false;
+      E.bus.on('ENCOUNTER_STARTED', e => { if (!talking) out.push(e.at - end); talking = true; });
+      E.bus.on('CHALLENGE_COMPLETED', e => { talking = false; end = e.at; });
+      const t0 = T(); while (T() - t0 < 90000) await new Promise(r => setTimeout(r, 200));
+      if (!talking) out.push(T() - end);
+      return out;
+    });
+    c.ok(gaps.length >= 2, `beats kept coming: ${gaps.length} in 90 s (${gaps.map(g => Math.round(g / 1000)).join(', ')} s)`);
+    c.ok(Math.max(...gaps) <= 31000, `no gap over 30 s on Lively (longest ${Math.round(Math.max(...gaps) / 1000)} s)`);
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+    // Tester mode: the finished layers are on, the overlay shows the gaps, and cloud speech for children stays off.
+    p = await open(b, U, '?sim=sample&speed=8');
+    await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved, null, { timeout: 20000 });
+    await setTester(p, { uid: 'test-owner', until: Date.now() + 864e5 });
+    await p.reload();
+    const f = await p.evaluate(async () => { await Flags.load(); return Flags.all(); });
+    const want = ['surprises', 'chestGames', 'energy', 'familyGames', 'turnTaking', 'collection', 'economy', 'welcomeTiers', 'onDeviceListening'];
+    c.ok(want.every(k => f[k]), 'tester mode: ' + want.filter(k => !f[k]).join(', ') + (want.every(k => f[k]) ? 'all on: ' + want.join(', ') : ' still off'));
+    c.ok(!f.childVoiceCloud && !f.voiceCloud && !f.childCloudSync, 'tester mode never turns on cloud speech or children\'s cloud sync');
+    await startTrip(p, { map: false });
+    await p.waitForSelector('#tov', { timeout: 120000 });
+    c.ok(/Since last beat/.test(await p.textContent('#tov')) && /Longest gap/.test(await p.textContent('#tov')), 'the tester overlay shows the seconds since the last beat and the longest gap');
+    await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.active(), null, { timeout: 60000 });
+    c.ok(true, 'the surprise layer runs');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];

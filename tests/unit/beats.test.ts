@@ -126,3 +126,19 @@ describe('motion watch', () => {
 });
 
 
+
+describe('pacing from the Studio (gapsFrom)', () => {
+  it('uses the Studio pairs, and the defaults for anything out of range (5 to 600 s, shortest first)', async () => {
+    const { gapsFrom, GAPS } = await import('../../src/engine/beats/scheduler');
+    expect(gapsFrom(undefined)).toEqual(GAPS);
+    expect(GAPS.lively).toEqual([15, 25]);
+    expect(gapsFrom({ lively: [5, 10], calm: [4, 60], nonstop: [20, 10] })).toEqual({ ...GAPS, lively: [5, 10] });
+  });
+  it('a scheduler with Studio gaps keeps inside them', async () => {
+    const { createScheduler } = await import('../../src/engine/beats/scheduler');
+    let r = 0; const rand = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+    const s = createScheduler({ energy: 'lively', now: 0, rand, gaps: { calm: [40, 60], lively: [5, 6], nonstop: [8, 15] } });
+    let t = 0, last = 0;
+    for (let i = 0; i < 20; i++) { while (!s.due(t)) t += 100; const slot = s.due(t)!; s.started(slot.category, t); if (i) expect(t - last).toBeLessThanOrEqual(6100); s.ended(t); last = t; }
+  });
+});

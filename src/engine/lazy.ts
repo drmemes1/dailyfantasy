@@ -43,6 +43,10 @@ export const loadHear = (src = 'hear.js') => load<GrooHear>(src, 'GrooHear');
 /** Greetings by tier and what each rider has seen (welcome.js, welcomeTiers flag). */
 export const loadWelcome = (src = 'welcome.js') => load<GrooWelcome>(src, 'GrooWelcome');
 /** Ask Groo (ask.js, a plain script beside the game page that sets window.GrooAsk); fetched on the first tap. */
+// The family layer (together.js, a plain script): roll call, turns, pacing and family games, fetched when a trip starts.
+export const loadTogether = (src = 'together.js') => load<unknown>(src, 'GrooTogether');
+// The tester overlay (overlay.js): seconds since the last beat, the longest gap, what was heard. Tester mode only.
+export const loadOverlay = (src = 'overlay.js') => load<{ start(o: unknown): void }>(src, 'GrooOverlay');
 export const loadAsk = (src = 'ask.js') => load<{ open(): void; close(): void }>(src, 'GrooAsk');
 /** The garage screen's rules (garage.js, a plain script that sets window.GrooGarage); fetched the first time it opens. */
 export const loadGarage = (src = 'garage.js') => load<{ show(): Promise<void>; startWith(f: () => void): void; backTo(f: (() => void) | null): void; trip(back: () => void): Promise<void>; close(): void }>(src, 'GrooGarage');

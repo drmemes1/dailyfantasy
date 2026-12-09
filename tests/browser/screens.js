@@ -40,9 +40,12 @@ module.exports = [
     // listening. The star shop (shop.js), the hearts-to-stars move (convert.js) and the recognizer (hear.js) load on demand.
     // Raising this needs the owner's say-so each time, with the reason (RULES.md section 2, Start-up code).
     // Then back to the original limit, 186,900: the garage (garage.js) and Ask Groo (ask.js) moved out of start-up and load
-    // when first opened, which made room for real places' fun facts, tapping the map to open the garage, and the hooks for
+    // when first opened, which made room for real places' fun facts, the garage from the map (now the parked menu), and the hooks for
     // greetings by tier (welcome.js). Raising it again needs the owner's say-so (RULES.md section 2, Start-up code).
-    c.ok(bytes <= 186900, `the start-up scripts did not grow (${bytes} bytes)`);
+    // December 2026: the game page's script and front.js are minified at build (186,881 -> 170,000 bytes), and the family
+    // layer (together.js) loads when the trip starts (-> 157,450). The limit follows it down; the pacing hooks and the
+    // tester overlay's hook are inside it. Raising it needs the owner's say-so (RULES.md section 2, Start-up code).
+    c.ok(bytes <= 157500, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -193,7 +196,7 @@ module.exports = [
     await p.close();
   }],
 
-  ['real places: Juniper offers the fun fact once, and places heard join the Garage collection', async (b, U, c) => {
+  ['real places: Juniper tells the fun fact straight away, once; a longer fact ends with "Want to hear more?"; and places heard join the Garage collection', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
     // What the family says is stubbed ("yes" or "no"); the clips Juniper plays are recorded instead of played.
@@ -205,36 +208,52 @@ module.exports = [
       return said;
     }, [name, answer]);
     const first = await run('Lincoln Elementary');
-    c.ok(first.includes('fact_ask') && first.some(x => /_fact$/.test(x)), `passing a real place, Juniper offers the fact and tells it on "yes" (${first})`);
+    c.ok(first.some(x => /_fact$/.test(x)) && !first.includes('fact_more_ask') && !first.includes('fact_ask'), `passing a real place, Juniper tells the fact without asking first (${first})`);
     c.ok((await p.evaluate(() => Groo.engine.saved.get('places'))).some(x => x.name === 'Lincoln Elementary' && !('lat' in x)), 'the place joins the collection: a name and a kind, never where');
     const again = await run('Lincoln Elementary');
-    c.ok(!again.includes('fact_ask'), `a place already heard is not offered again (${again})`);
-    const other = await run('Prospect Park', 'no');
-    c.ok(other.includes('fact_ask') && other.includes('fact_skip') && !(await p.evaluate(() => Groo.engine.saved.get('places').some(x => x.name === 'Prospect Park'))), `a "no" skips the fact and collects nothing (${other})`);
+    c.ok(!again.some(x => /_fact$/.test(x)), `a place already heard is not told again (${again})`);
+    const t = await p.evaluate(() => { const t = PL.types[0]; t.more = 'And here is the rest of it.'; return t.id; });   // a longer fact
+    const long = await run('Prospect Park');
+    c.ok(long.indexOf(`poi_${t}_fact`) < long.indexOf('fact_more_ask') && long.slice(-1)[0] === `poi_${t}_more`, `a longer fact ends with "Want to hear more?", and a yes tells the rest (${long})`);
+    const no = await run('Central Park', 'no');
+    c.ok(no.includes('fact_more_ask') && no.includes('fact_skip') && !no.includes(`poi_${t}_more`), `a "no" skips the rest (${no})`);
+    await p.evaluate(() => { delete PL.types[0].more; });
     c.ok(!(await p.evaluate(() => JSON.stringify(Groo.engine.saved.get('places')).includes('Wishing'))) && !(await p.evaluate(() => 'nickOn' in window)), 'no made-up place names anywhere');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
 
-  ['tapping the map opens the garage, only while parked; moving off closes it (RULES section 0)', async (b, U, c) => {
-    const p = await open(b, U, '?sim=park&speed=4&flags=economy'); await startTrip(p);
+  ['the menu button opens the garage, only while parked; tapping the map never does; moving off closes it (RULES section 0)', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4&flags=economy,collection'); await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
-    c.ok(await p.isVisible('#maphint'), 'parked: a hint says the map opens the garage');
+    const box = await p.locator('#menubtn').boundingBox();
+    c.ok(box && box.width >= 60 && box.height >= 60 && box.y < 120, `parked: a 60 px menu button in the top corner (${box && [box.x, box.y, box.width, box.height]})`);
     const tap = () => p.evaluate(() => document.getElementById('map').dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await tap(); await p.waitForTimeout(1500);
+    c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'tapping the map does not open the garage');
+    await p.click('#menubtn');
+    c.ok(await p.isVisible('#mgarage') && await p.isVisible('#mbook') && await p.isVisible('#mask'), 'the menu holds Garage, Collection and Ask Groo');
     await tap();
+    c.ok(!(await p.isVisible('#menu')), 'tapping the map closes the menu');
+    await p.click('#menubtn'); await p.click('#mask');
+    await p.waitForSelector('#game.askopen', { timeout: 20000 });
+    c.ok((await p.evaluate(() => Groo.engine.session.panel())) === 'ask', 'Ask Groo opens from the menu');
+    await p.click('#askclose');
+    await p.click('#menubtn'); await p.click('#mbook');
+    c.ok((await p.evaluate(() => Groo.engine.session.panel())) === 'book', 'Collection opens from the menu');
+    await p.click('#bookclose');
+    await p.click('#menubtn'); await p.click('#mgarage');
     await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
     c.ok((await p.textContent('#startTrip')) === 'Back to the map' && (await p.evaluate(() => Groo.engine.session.panel())) === 'garage', 'the garage opens over the map, with Back to the map');
     c.ok(await p.isVisible('#places'), 'it shows the places the family has learned about');
     await p.click('#shapes button[data-id="sedan"]');
     await p.click('#startTrip');
     c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'Back to the map closes it');
-    await tap(); await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
+    await p.click('#menubtn'); await p.click('#mgarage'); await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
     await p.evaluate(() => { const s = pos, w = Groo.engine.world; for (let i = 1; i <= 3; i++) w.push({ lat: s.la + i * 0.0001, lon: s.lo, accuracy: 8, speed: 10, heading: 0, at: Groo.engine.clock.now() }); });
     await p.waitForTimeout(300);
     c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'moving off closes the garage at once');
-    c.ok(!(await p.isVisible('#maphint')), 'moving: no hint');
-    await tap(); await p.waitForTimeout(1500);
-    c.ok(!(await p.isVisible('#garage')), 'moving: tapping the map does nothing');
+    c.ok(!(await p.isVisible('#menubtn')) && !(await p.isVisible('#menu')), 'moving: no menu button and no menu');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],

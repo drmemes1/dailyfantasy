@@ -23,7 +23,7 @@ Built in stages. The owner tests each stage in the car before the next.
   super-admin role, whose email is on the allow-list). Any other account is refused.
 - Saved on this device only (`GrooEngine.saved`, key `tester`: the owner's user id and an end date 30 days ahead).
   Each visit by the owner renews it; another account signed in on the page switches it off.
-- In tester mode `onDeviceListening` counts as on (content.js), and the tester page shows the bench and the voice test.
+- In tester mode the finished layers count as on (content.js `TESTER_FLAGS`): `surprises`, `chestGames`, `energy`, `familyGames`, `turnTaking`, `rollCall`, `collection`, `economy`, `welcomeTiers` and `onDeviceListening`. The tester page shows the bench and the voice test, and the game shows the tester overlay (`overlay.js`): seconds since the last beat, the longest gap this trip, and what was heard for each answer (on screen only, never kept).
 - Tester mode never turns on any cloud speech for children: it does not touch the voice gate.
 
 ## The speech bench

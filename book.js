@@ -75,7 +75,7 @@ const Book = (() => {
   async function init() {
     await Promise.all([Flags.load(), Content.load(), E.saved.ready]);
     if (!on()) return;
-    $('#bookbtn').style.display = '';
+    $('#bookbtn').style.display = ''; $('#mbook').style.display = '';   // in Ask Groo and the parked menu
     $('#bookbtn').onclick = open; $('#bookclose').onclick = close;
   }
   // From Home's Collection button (parked, before the trip).

@@ -91,7 +91,7 @@ const Front = (() => {
       journal: { on: journalOn, entries: journal.slice(-30).reverse().map(j => j.name + ' (' + j.date + ')') },
       onJournal: v => { journalOn = v; if (!v) journal = []; saveJournal(); },
       onJournalClear: () => { journal = []; saveJournal(); },
-      moments: on('familyGames') ? Together.moments() : null,
+      moments: on('familyGames') ? E.saved.get('moments') : null,   // the family moment cards (kept by together.js during trips)
       onMomentsClear: () => { E.saved.remove('moments'); drawGrown(); },
       account: on('accounts'),
       onDone: () => { show('home'); drawHome(); },
@@ -133,7 +133,7 @@ const Front = (() => {
   function stopGuard() { clearInterval(lockTimer); if (watch) watch.stop(); watch = null; lock(false); }
 
   function draw() { if (!ready) return; if (view === 'grown') { drawGrown(); } else { show('home'); drawHome(); } }
-  // Called once riders, flags and content are loaded (together.js), so the first visit is never shown by mistake.
+  // Called once riders, flags and content are loaded, so the first visit is never shown by mistake.
   function init() { ready = true; guardParked(); draw(); }
 
   // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
@@ -147,3 +147,7 @@ Front.startWith(start);
 const Garage = {
   show: () => GrooEngine.loadGarage().then(G => { G.startWith(() => Front.play()); G.backTo(() => Front.draw()); return G.show(); }),
 };
+
+// Start the front page (riders, chattiness and the settings) once flags, content and saved data are ready.
+// together.js used to start it; it now loads only when a trip starts.
+Promise.all([Flags.load(), Content.load(), E.saved.ready]).then(() => { Family.load(); Front.init(); });

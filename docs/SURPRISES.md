@@ -19,7 +19,7 @@ The scheduler (`src/engine/beats/scheduler.ts`) is pure logic, unit tested in `t
 simulates trips with the same code.
 
 - **Gaps** are measured from the end of one beat to the start of the next, so time spent answering, laughing or doing a
-  dare never counts as a gap. Calm 40 to 60 seconds, Lively 15 to 25, Non-stop 8 to 15 (the family's energy setting).
+  dare never counts as a gap. Calm 40 to 60 seconds, Lively 15 to 25, Non-stop 8 to 15 (the family's energy setting; the Studio can change them, 5 s at the least, through the content's `pacing`).
 - **Mix.** A question keeps 20 of every 100 beats. The fun categories share the rest by weight: gag 35, shout 25, dare 10
   (dares, silly voices, would-you-rathers), reward 10 (hitchhikers, mystery boxes). Only categories with content take part,
   so with stage b's gags alone a drive is about four gags to one question.

@@ -26,8 +26,8 @@ say: Here comes the answer!
 id: star_won
 say: You earned a star!
 
-id: fact_ask
-say: Would you like to hear a fun fact about it? Say yes!
+id: fact_more_ask
+say: Want to hear more?
 
 id: fact_skip
 say: Okay! Maybe next time.

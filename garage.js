@@ -31,7 +31,7 @@ window.GrooGarage = (() => {
     const g = document.getElementById('garage'); g.style.display = 'block'; g.classList.toggle('ontrip', trip);
     await draw();
   }
-  // During the trip: tapping the map while parked opens the garage (index.html), with "Back to the map" instead of
+  // During the trip: the parked menu opens the garage (index.html), with "Back to the map" instead of
   // "Start the trip". It closes the moment the car moves.
   const close = () => { const g = document.getElementById('garage'); g.style.display = 'none'; g.classList.remove('ontrip'); };
   const trip = back => { onStart = back; onBack = null; return show(true); };

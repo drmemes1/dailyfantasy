@@ -115,7 +115,7 @@ Real geographic names are permitted and encouraged.
 
 Players should be able to recognize the places through which they are traveling.
 
-**Places are always real** (owner's decision, December 2026). Groo never gives a real place a made-up name, and never invents a place: every school, river, park, bridge and landmark it names is the real one, with its real name from the map. Discovering real places is part of the game: when the car passes one, Juniper offers its fun fact ("Would you like to hear a fun fact about it?"), never repeats a fact the family has already heard, and places they have heard about become their collection in the Garage (a name and a kind only, kept on the device; never where or when).
+**Places are always real** (owner's decision, December 2026). Groo never gives a real place a made-up name, and never invents a place: every school, river, park, bridge and landmark it names is the real one, with its real name from the map. Discovering real places is part of the game: when the car passes one, Juniper tells its fun fact straight away (owner's decision, December 2026: no asking first); only a longer fact, one with a `more` part, ends with "Want to hear more?" and waits for a yes. The discovery cooldown keeps places close together from all firing. She never repeats a fact the family has already heard, and places they have heard about become their collection in the Garage (a name and a kind only, kept on the device; never where or when).
 
 The world may contain additional fictional layers on top of real places, never instead of them, including:
 

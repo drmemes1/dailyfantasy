@@ -1,4 +1,4 @@
-// together.js: the family layer of the drive. Roll call while parked, whose turn it is, Juniper's little lines between
+// together.js: the family layer of the drive, loaded when the trip starts. Roll call while parked, whose turn it is, Juniper's little lines between
 // treasures, family games in the quiet gaps, and family moment cards.
 //
 // Everything here stays on this device. Riders' names and moment cards live in this browser's storage. No voice is recorded:
@@ -110,7 +110,6 @@ const Together = (() => {
   function encounterOk(now, dueByRoad, legacy) {
     if (pace && pace.quiet()) return false;
     if (pace && on('familyGames') && pace.game(now)) return false;   // a family game that is due gets this gap
-    if (pace && on('energy')) return pace.encounter(now, dueByRoad);
     return legacy;
   }
   function fired(layer, what) {
@@ -242,14 +241,9 @@ const Together = (() => {
     q.onclick = () => { if (parked()) setQuiet(!(pace && pace.quiet())); };
   }
 
-  async function init() {
-    await Promise.all([Flags.load(), Content.load(), E.saved.ready]);
-    Family.load();
-    Front.init();   // the front page (front.js): riders, chattiness and the settings
-  }
-
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, quiet: () => !!pace && pace.quiet() };
+  return { begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, quiet: () => !!pace && pace.quiet() };
 })();
-Together.init();
+// Fetched when a trip starts (GrooEngine.loadTogether), never at start-up (RULES.md section 2, Start-up code).
+window.GrooTogether = Together;

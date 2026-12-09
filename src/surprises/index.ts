@@ -14,7 +14,7 @@ import type { EventBus } from '../engine/events';
 import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
-import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
+import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
 import { play, type Sound } from './sounds';
 import { CSS as MAP_CSS, ICON, cfg, scatter, reached, spotted, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
 import { emptySeen, heardRules, rulesHeard, type Seen } from '../engine/welcome';
@@ -37,6 +37,8 @@ export interface Host {
   riders: () => Rider[];
   energy: () => Energy;
   quiet: () => boolean;
+  /** The content's "pacing" (seconds between beats for each chattiness, set in the Studio). */
+  pacing?: () => unknown;
   /** Grown-ups' "Silly sounds" setting: off swaps rude sounds for tame ones. */
   silly: () => boolean;
   audio: () => AudioContext | null;
@@ -194,7 +196,7 @@ export function riding() { return api ? api.riding() : null; }
 export function mapTreasures() { return api ? api.treasures() : []; }
 
 function make(h: Host) {
-  const sched = createScheduler({ energy: h.energy(), now: h.now(), rand: h.rand });
+  const sched = createScheduler({ energy: h.energy(), now: h.now(), rand: h.rand, gaps: gapsFrom(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
   const watch = createMotionWatch();

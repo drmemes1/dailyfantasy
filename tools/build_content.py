@@ -165,10 +165,10 @@ def read_places(path, where):
     pl = json.load(open(path, encoding='utf-8'))
     for t in pl.get('types', []):
         tid = t.get('id', '')
-        voice = {'fact': f'poi_{tid}_fact', 'spot': f'poi_{tid}_spot'}
-        data = {k: v for k, v in t.items() if k not in ('fact', 'spot')}
+        voice = {'fact': f'poi_{tid}_fact', 'spot': f'poi_{tid}_spot'} | ({'more': f'poi_{tid}_more'} if t.get('more') else {})   # more: the rest of a longer fact
+        data = {k: v for k, v in t.items() if k not in ('fact', 'spot', 'more')}
         yield f'{where} type {tid}', item(id='place-' + tid.replace('_', '-'), type='place_fact', text=t.get('plain', ''), fact=t.get('fact'),
-                                          topic='places', voice=voice, data=data), {voice['fact']: t.get('fact', ''), voice['spot']: t.get('spot', '')}
+                                          topic='places', voice=voice, data=data), {voice['fact']: t.get('fact', ''), voice['spot']: t.get('spot', '')} | ({voice['more']: t['more']} if t.get('more') else {})
 
 
 def read_callsigns(path, where):
@@ -630,7 +630,23 @@ def treasure_config():
     return c, ['content/surprises.json: ' + b for b in bad]
 
 
-def bundle(items, minigames=None):
+PACING = {'calm': (40, 60), 'lively': (15, 25), 'nonstop': (8, 15)}   # seconds between beats; the database's defaults too
+
+
+def pacing_config(settings=None):
+    """Seconds of quiet between Juniper's beats for each chattiness (owner's decision, December 2026): the Studio's
+    encounters.* settings when the build reads the database, otherwise the defaults. Each pair is checked: 5 to 600
+    seconds, shortest first; a pair that fails falls back to the default."""
+    s, out = settings or {}, {}
+    for e, (lo, hi) in PACING.items():
+        pre = 'encounters.quiet' if e == 'lively' else f'encounters.{e}'
+        a, b = s.get(pre + '_min_seconds', lo), s.get(pre + '_max_seconds', hi)
+        ok = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (a, b)) and 5 <= a <= b <= 600
+        out[e] = [a, b] if ok else [lo, hi]
+    return out
+
+
+def bundle(items, minigames=None, pacing=None):
     body = json.dumps(items, sort_keys=True, ensure_ascii=False)
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     far = sorted(int(i['id'][4:]) for i in items if i['type'] == 'line' and re.fullmatch(r'far_\d+', i['id']) and i['id'] != 'far_0')
@@ -640,7 +656,8 @@ def bundle(items, minigames=None):
         'version': now[:10] + '-' + slug(body),   # changes whenever the content changes
         'built': now,
         'counts': {t: sum(1 for i in items if i['type'] == t) for t in sorted({i['type'] for i in items})},
-        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0], 'minigames': minigames or minigame_config()[0]},
+        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0], 'minigames': minigames or minigame_config()[0],
+                   'pacing': pacing or pacing_config()},
         'items': items,
     }
 
@@ -702,7 +719,8 @@ def landmark_clip(lid, part):
 def landmark_words(p):
     """A landmark's fact and its discovered line, and the recordings Juniper says them with."""
     kid = p.get('kid') or {}
-    return {'fact': kid.get('fact', ''), 'spot': kid.get('spot', ''), 'clips': {k: landmark_clip(p['id'], k) for k in ('fact', 'spot') if kid.get(k)}}
+    return {'fact': kid.get('fact', ''), 'spot': kid.get('spot', ''), 'more': kid.get('more', ''),   # more: the rest of a longer fact, after "Want to hear more?"
+            'clips': {k: landmark_clip(p['id'], k) for k in ('fact', 'spot', 'more') if kid.get(k)}}
 
 
 def landmark_narration():
@@ -740,18 +758,20 @@ def main():
         sys.exit(1)
     flags = json.load(open(P('flags.json'), encoding='utf-8'))
     publication = {'source': 'files'}
-    minigames = None
+    minigames, pacing = None, None
     if published.enabled() and '--check' not in sys.argv:
         items, narration, publication, flags = use_published(items, narration, flags)
         # the Studio's Mini-games page (minigames.config), when it is set and passes the same check as the file
-        c = published.public_config().get('minigames.config')
+        settings = published.public_config()
+        pacing = pacing_config(settings)   # the Studio's pacing (encounters.*), checked
+        c = settings.get('minigames.config')
         if isinstance(c, dict):
             cfg, bad = minigame_config(c)
             if bad:
                 print("  ! the Studio's minigames.config has a problem, so the file's settings are used:", bad[0])
             else:
                 minigames, publication['minigames'] = cfg, 'studio'
-    b = bundle(items, minigames)
+    b = bundle(items, minigames, pacing)
     b['publication'] = publication
     print('Content check passed:', ', '.join(f'{n} {t}' for t, n in b['counts'].items()), '· version', b['version'])
     if '--check' in sys.argv:

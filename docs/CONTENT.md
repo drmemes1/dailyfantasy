@@ -15,6 +15,7 @@ Everything Juniper can say or show is one kind of thing: a **content item**. Tri
 | `text` | What is shown or asked |
 | `answer`, `accept` | Short answer shown on screen, and other answers that count (for voice understanding later) |
 | `fact` | The fun fact (for trivia, the full line Juniper says after the answer) |
+| `more` | Places and landmarks only, optional: the rest of a longer fact. Juniper says `fact` straight away, then asks "Want to hear more?" and says `more` on a yes. A landmark keeps it in `kid.more` |
 | `rarity` | `common`, `uncommon`, `rare`, `legendary` |
 | `status` | `draft`, `review`, `published`, `retired`. Only `published` reaches the game. |
 | `credit`, `source` | Who wrote it, and where the fact can be checked |

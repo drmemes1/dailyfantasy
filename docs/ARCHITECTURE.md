@@ -208,7 +208,7 @@ Built in F2a (`src/engine/session.ts`): the phases `idle → starting → watchi
 
 ```ts
 interface Session {
-  busy(): boolean; round(): boolean; panel(): 'ask' | 'poi' | 'book' | 'garage' | null; exploring(): boolean; free(): boolean;   // 'garage': opened by tapping the map while parked
+  busy(): boolean; round(): boolean; panel(): 'ask' | 'poi' | 'book' | 'garage' | null; exploring(): boolean; free(): boolean;   // 'garage': opened from the menu button while parked
   begin(mode, seed): void; ready(): void;
   startEncounter(kind): string | null;   // null if something else is on; the id is the base for reward keys
   endEncounter(id, outcome?): void;
