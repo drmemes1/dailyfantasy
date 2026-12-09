@@ -906,7 +906,8 @@
         "Croton-on-Hudson",
         "Cortlandt",
         "Ossining"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "danbury-ct",
@@ -920,7 +921,8 @@
         "Danbury",
         "Ridgefield",
         "Bethel"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "smithtown-ny",
@@ -934,7 +936,8 @@
         "Smithtown",
         "Islip",
         "Brookhaven"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "riverhead-ny",
@@ -947,7 +950,8 @@
       "towns": [
         "Riverhead",
         "Southold"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "hamptons-ny",
@@ -961,7 +965,8 @@
         "Southampton",
         "East Hampton",
         "Montauk"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "newburgh-ny",
@@ -976,7 +981,8 @@
         "Cornwall",
         "New Windsor",
         "Woodbury"
-      ]
+      ],
+      "done": "2026-12-09"
     }
   ]
 }

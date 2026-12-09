@@ -13249,6 +13249,1030 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "croton-gorge-park",
+      "qid": null,
+      "osm": true,
+      "name": "Croton Gorge Park",
+      "kind": "park",
+      "lat": 41.2218,
+      "lon": -73.85312,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "peekskill-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/croton-gorge-park-day.png",
+        "night": "assets/landmarks/croton-gorge-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Below the giant stone New Croton Dam, water tumbles down a huge rocky staircase. The lake behind the dam gives New York City water to drink!",
+        "spot": "Look, a giant stone dam with a waterfall staircase!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "croton-point-park",
+      "qid": null,
+      "osm": true,
+      "name": "Croton Point Park",
+      "kind": "park",
+      "lat": 41.17997,
+      "lon": -73.89381,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "peekskill-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/croton-point-park-day.png",
+        "night": "assets/landmarks/croton-point-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Croton Point Park is a long point of land that pokes far out into the wide Hudson River, with water on three sides.",
+        "spot": "There's Croton Point, reaching out into the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "van-cortlandt-manor",
+      "qid": null,
+      "osm": true,
+      "name": "Van Cortlandt Manor",
+      "kind": "museum",
+      "lat": 41.19165,
+      "lon": -73.8765,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "peekskill-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/van-cortlandt-manor-day.png",
+        "night": "assets/landmarks/van-cortlandt-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Van Cortlandt Manor is a family home from the 1700s. Visitors can see how people cooked, gardened and lived long ago.",
+        "spot": "Spot the old manor house with its long porch!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stony-point-battlefield",
+      "qid": null,
+      "osm": true,
+      "name": "Stony Point Battlefield",
+      "kind": "lighthouse",
+      "lat": 41.24154,
+      "lon": -73.97309,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "peekskill-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stony-point-battlefield-day.png",
+        "night": "assets/landmarks/stony-point-battlefield-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Soldiers fought a famous night battle at Stony Point during the American Revolution. A little old lighthouse stands on the rocky hill.",
+        "spot": "Can you see the little lighthouse on the rocky hill?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lincoln-depot-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Lincoln Depot Museum",
+      "kind": "museum",
+      "lat": 41.2877,
+      "lon": -73.92982,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "peekskill-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lincoln-depot-museum-day.png",
+        "night": "assets/landmarks/lincoln-depot-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Abraham Lincoln's train stopped in Peekskill on his way to become president, and he spoke to the crowd. This museum tells that story.",
+        "spot": "There's the old train depot where Lincoln stopped!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ossining-double-arch",
+      "qid": null,
+      "osm": true,
+      "name": "Ossining Double Arch",
+      "kind": "arch_bridge",
+      "lat": 41.16282,
+      "lon": -73.86325,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "peekskill-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ossining-double-arch-day.png",
+        "night": "assets/landmarks/ossining-double-arch-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big stone arch carried the Old Croton Aqueduct, a long tunnel that brought fresh water all the way to New York City.",
+        "spot": "Look for the big stone arch over the stream!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "storm-king-art-center",
+      "qid": null,
+      "osm": true,
+      "name": "Storm King Art Center",
+      "kind": "park",
+      "lat": 41.42347,
+      "lon": -74.06256,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newburgh-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/storm-king-art-center-day.png",
+        "night": "assets/landmarks/storm-king-art-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Storm King is an outdoor museum where giant sculptures stand in grassy fields and on hills. Some are taller than a house!",
+        "spot": "Can you spot a giant sculpture in the fields?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-windsor-cantonment",
+      "qid": null,
+      "osm": true,
+      "name": "New Windsor Cantonment",
+      "kind": "park",
+      "lat": 41.47521,
+      "lon": -74.06597,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newburgh-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-windsor-cantonment-day.png",
+        "night": "assets/landmarks/new-windsor-cantonment-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Thousands of George Washington's soldiers camped here in log huts during the last winter of the American Revolution.",
+        "spot": "There's the soldiers' old winter camp!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hudson-highlands-nature-center",
+      "qid": null,
+      "osm": true,
+      "name": "Hudson Highlands Nature Center",
+      "kind": "museum",
+      "lat": 41.43709,
+      "lon": -74.01626,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newburgh-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hudson-highlands-nature-center-day.png",
+        "night": "assets/landmarks/hudson-highlands-nature-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At this nature center you can meet animals that can't live in the wild, like owls, and walk trails through the woods.",
+        "spot": "Who-who! That's the nature center in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "downing-park",
+      "qid": null,
+      "osm": true,
+      "name": "Downing Park",
+      "kind": "park",
+      "lat": 41.50593,
+      "lon": -74.01792,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newburgh-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/downing-park-day.png",
+        "night": "assets/landmarks/downing-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Downing Park was planned by the same two men who designed Central Park in New York City. It has a pond and big shady trees.",
+        "spot": "There's Downing Park and its pond!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "knoxs-headquarters",
+      "qid": null,
+      "osm": true,
+      "name": "Knox's Headquarters",
+      "kind": "museum",
+      "lat": 41.45301,
+      "lon": -74.04776,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newburgh-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/knoxs-headquarters-day.png",
+        "night": "assets/landmarks/knoxs-headquarters-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "General Henry Knox, who was in charge of the army's cannons in the American Revolution, stayed in this old stone house.",
+        "spot": "Spot the old stone house where General Knox stayed!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "danbury-railway-museum",
+      "qid": "Q5214967",
+      "osm": false,
+      "name": "Danbury Railway Museum",
+      "kind": "museum",
+      "lat": 41.39784,
+      "lon": -73.45046,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "danbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/danbury-railway-museum-day.png",
+        "night": "assets/landmarks/danbury-railway-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is in an old train station, with real old trains in the yard and a turntable that spins engines around!",
+        "spot": "Look, the old train station full of trains!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "keeler-tavern",
+      "qid": "Q6382775",
+      "osm": false,
+      "name": "Keeler Tavern",
+      "kind": "museum",
+      "lat": 41.27278,
+      "lon": -73.49722,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "danbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/keeler-tavern-day.png",
+        "night": "assets/landmarks/keeler-tavern-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "During a battle in 1777, a cannonball hit this old inn, and it's still stuck in the wall today!",
+        "spot": "There's the old inn with a cannonball in its wall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "weir-farm-national-historical-park",
+      "qid": "Q7980288",
+      "osm": false,
+      "name": "Weir Farm National Historical Park",
+      "kind": "park",
+      "lat": 41.2581,
+      "lon": -73.4547,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "danbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/weir-farm-national-historical-park-day.png",
+        "night": "assets/landmarks/weir-farm-national-historical-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Weir Farm was the home of an artist who loved to paint its fields, ponds and stone walls. Visitors still come to paint outdoors!",
+        "spot": "There's the painter's farm with the red barn!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "putnam-memorial-state-park",
+      "qid": null,
+      "osm": true,
+      "name": "Putnam Memorial State Park",
+      "kind": "park",
+      "lat": 41.34093,
+      "lon": -73.38241,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "danbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/putnam-memorial-state-park-day.png",
+        "night": "assets/landmarks/putnam-memorial-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Soldiers of the American Revolution spent a cold winter camped here. You can still see the stone piles from their huts' chimneys.",
+        "spot": "Look for the tall stone monument at the old camp!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "danbury-museum",
+      "qid": "Q5214968",
+      "osm": false,
+      "name": "Danbury Museum and Historical Society",
+      "kind": "museum",
+      "lat": 41.3886,
+      "lon": -73.4467,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "danbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/danbury-museum-day.png",
+        "night": "assets/landmarks/danbury-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Danbury was once called the Hat City, because its factories made so many hats! This museum tells the town's story.",
+        "spot": "There's the museum of the Hat City!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-ronkonkoma-county-park",
+      "qid": null,
+      "osm": true,
+      "name": "Lake Ronkonkoma County Park",
+      "kind": "park",
+      "lat": 40.8313,
+      "lon": -73.13004,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "smithtown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-ronkonkoma-county-park-day.png",
+        "night": "assets/landmarks/lake-ronkonkoma-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lake Ronkonkoma is the biggest freshwater lake on Long Island. A giant glacier helped make it long, long ago!",
+        "spot": "There's Lake Ronkonkoma, the biggest lake on Long Island!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connetquot-river-state-park-preserve",
+      "qid": "Q5161790",
+      "osm": false,
+      "name": "Connetquot River State Park Preserve",
+      "kind": "park",
+      "lat": 40.7503,
+      "lon": -73.1505,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "smithtown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connetquot-river-state-park-preserve-day.png",
+        "night": "assets/landmarks/connetquot-river-state-park-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big woodland park has an old grist mill and a fish hatchery where baby trout grow, and deer often wander by.",
+        "spot": "Keep watch for deer in the woods by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bayard-cutting-arboretum",
+      "qid": null,
+      "osm": true,
+      "name": "Bayard Cutting Arboretum",
+      "kind": "garden",
+      "lat": 40.7333,
+      "lon": -73.16772,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "smithtown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bayard-cutting-arboretum-day.png",
+        "night": "assets/landmarks/bayard-cutting-arboretum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bayard Cutting Arboretum is a garden full of giant trees and flowers, around a big old mansion by the Connetquot River.",
+        "spot": "Look at the big old trees and the mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "heckscher-state-park",
+      "qid": null,
+      "osm": true,
+      "name": "Heckscher State Park",
+      "kind": "beach",
+      "lat": 40.70883,
+      "lon": -73.16578,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "smithtown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/heckscher-state-park-day.png",
+        "night": "assets/landmarks/heckscher-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Heckscher State Park sits on the Great South Bay, with a beach, picnic fields and woods where deer like to roam.",
+        "spot": "There's Heckscher Park, by the bay!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "long-island-maritime-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Long Island Maritime Museum",
+      "kind": "museum",
+      "lat": 40.72284,
+      "lon": -73.09528,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "smithtown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/long-island-maritime-museum-day.png",
+        "night": "assets/landmarks/long-island-maritime-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum by the bay shows old boats, like oyster boats, and tells how people fished and sailed on the Great South Bay.",
+        "spot": "Spot the sailboat by the boat museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "long-island-aquarium",
+      "qid": "Q28817",
+      "osm": false,
+      "name": "Long Island Aquarium",
+      "kind": "aquarium",
+      "lat": 40.91787,
+      "lon": -72.65641,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "riverhead-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/long-island-aquarium-day.png",
+        "night": "assets/landmarks/long-island-aquarium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At the Long Island Aquarium you can see sharks, penguins and seals, and a big tank full of colourful coral reef fish.",
+        "spot": "There's the aquarium, home of sharks and penguins!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "big-duck",
+      "qid": null,
+      "osm": true,
+      "name": "The Big Duck",
+      "kind": "landmark_building",
+      "lat": 40.9072,
+      "lon": -72.62239,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "riverhead-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/big-duck-day.png",
+        "night": "assets/landmarks/big-duck-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Big Duck is a building shaped like a giant white duck! A duck farmer built it long ago as a shop to sell ducks and eggs.",
+        "spot": "Quack! Can you see the giant duck building?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "splish-splash",
+      "qid": null,
+      "osm": true,
+      "name": "Splish Splash",
+      "kind": "park",
+      "lat": 40.92212,
+      "lon": -72.731,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "riverhead-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/splish-splash-day.png",
+        "night": "assets/landmarks/splish-splash-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Splish Splash is a big water park with twisty slides to zoom down and a lazy river to float along.",
+        "spot": "Look, twisty water slides!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "railroad-museum-of-long-island",
+      "qid": null,
+      "osm": true,
+      "name": "Railroad Museum of Long Island",
+      "kind": "museum",
+      "lat": 40.9202,
+      "lon": -72.66604,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "riverhead-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/railroad-museum-of-long-island-day.png",
+        "night": "assets/landmarks/railroad-museum-of-long-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This railroad museum has old trains and a bright red caboose, plus a little train that once gave rides at the 1964 World's Fair.",
+        "spot": "There's the train museum and its red caboose!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hallock-state-park-preserve",
+      "qid": "Q28209406",
+      "osm": false,
+      "name": "Hallock State Park Preserve",
+      "kind": "beach",
+      "lat": 40.9831,
+      "lon": -72.5889,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "riverhead-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hallock-state-park-preserve-day.png",
+        "night": "assets/landmarks/hallock-state-park-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hallock State Park has a long, stony beach on Long Island Sound, below tall sandy cliffs covered in woods.",
+        "spot": "Look for the tall sandy cliffs by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cedar-island-light",
+      "qid": "Q15208218",
+      "osm": false,
+      "name": "Cedar Island Light",
+      "kind": "lighthouse",
+      "lat": 41.04081,
+      "lon": -72.26097,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hamptons-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cedar-island-light-day.png",
+        "night": "assets/landmarks/cedar-island-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This stone lighthouse was built on its own little island. A big hurricane long ago piled up sand and joined it to the land!",
+        "spot": "Can you see the stone lighthouse by the bay?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sag-harbor-whaling-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Sag Harbor Whaling Museum",
+      "kind": "museum",
+      "lat": 40.99766,
+      "lon": -72.29724,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hamptons-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sag-harbor-whaling-museum-day.png",
+        "night": "assets/landmarks/sag-harbor-whaling-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The front door of this museum is framed by giant whale jawbones! Inside, learn about the sailors who went whaling long ago.",
+        "spot": "Look for the big white house with whale-bone doors!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "home-sweet-home-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Home Sweet Home Museum",
+      "kind": "museum",
+      "lat": 40.95666,
+      "lon": -72.19105,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hamptons-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/home-sweet-home-museum-day.png",
+        "night": "assets/landmarks/home-sweet-home-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old saltbox house is named after the famous song \"Home! Sweet Home!\" A big old windmill stands in the field behind it.",
+        "spot": "Spot the old windmill behind the little house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "water-mill-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Water Mill Museum",
+      "kind": "museum",
+      "lat": 40.90922,
+      "lon": -72.35658,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hamptons-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/water-mill-museum-day.png",
+        "night": "assets/landmarks/water-mill-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old mill uses flowing water to turn its big wheel, which turns stones that grind corn into flour, just like long ago.",
+        "spot": "There's the old mill with its big water wheel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "childrens-museum-of-the-east-end",
+      "qid": null,
+      "osm": true,
+      "name": "Children's Museum of the East End",
+      "kind": "museum",
+      "lat": 40.94807,
+      "lon": -72.30106,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hamptons-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/childrens-museum-of-the-east-end-day.png",
+        "night": "assets/landmarks/childrens-museum-of-the-east-end-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is made just for kids, with places to climb, build, pretend and play.",
+        "spot": "There's the children's museum, a place made for play!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mitchell-park",
+      "qid": null,
+      "osm": true,
+      "name": "Mitchell Park",
+      "kind": "carousel",
+      "lat": 41.10133,
+      "lon": -72.36114,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hamptons-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mitchell-park-day.png",
+        "night": "assets/landmarks/mitchell-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Mitchell Park by Greenport's harbour has an old carousel that spins inside a round glass house, and an ice rink in winter.",
+        "spot": "Look, a carousel in a glass house by the harbour!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
