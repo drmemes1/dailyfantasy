@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Britain Stadium: the ballpark seen from the outfield, the green diamond with its sandy infield in front of a curved grandstand with a red roof, and tall light towers. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="18"/>
+  <!-- light towers -->
+  <path class="ln-thin cable" d="M22 160 V40 M234 160 V40"/>
+  <path class="steel ln" d="M10 30 H34 V44 H10 Z M222 30 H246 V44 H222 Z"/>
+  <g class="light"><path d="M13 33 h5 v3 h-5 z M20 33 h5 v3 h-5 z M27 33 h5 v3 h-5 z M13 39 h5 v3 h-5 z M20 39 h5 v3 h-5 z M27 39 h5 v3 h-5 z M225 33 h5 v3 h-5 z M232 33 h5 v3 h-5 z M239 33 h5 v3 h-5 z M225 39 h5 v3 h-5 z M232 39 h5 v3 h-5 z M239 39 h5 v3 h-5 z"/></g>
+  <!-- the grandstand behind home plate -->
+  <path class="steel-side ln" d="M30 150 L36 92 C80 76 176 76 220 92 L226 150 Z"/>
+  <path class="steel ln" d="M42 150 L46 104 C88 90 168 90 210 104 L214 150 Z"/>
+  <path class="ln-thin cable" d="M45 116 C88 102 168 102 211 116 M44 128 C88 114 168 114 212 128 M43 140 C88 126 168 126 213 140"/>
+  <path class="roof ln" d="M28 96 L34 80 C78 64 178 64 222 80 L228 96 C184 82 72 82 28 96 Z"/>
+  <path class="roof-side" d="M28 96 C72 82 184 82 228 96 L228 100 C184 86 72 86 28 100 Z" opacity=".8"/>
+  <!-- the field -->
+  <path class="grass ln" d="M6 214 L36 150 H220 L250 214 Z"/>
+  <path class="grass-dark" d="M6 214 L20 184 C80 196 176 196 236 184 L250 214 Z" opacity=".35"/>
+  <path class="stone-side ln" d="M6 214 H250 V220 H6 Z"/>
+  <!-- the diamond -->
+  <path class="sand ln" d="M128 154 L64 186 C96 202 160 202 192 186 Z"/>
+  <path class="grass ln" d="M128 162 L92 180 L128 194 L164 180 Z"/>
+  <ellipse class="sand ln" cx="128" cy="178" rx="6" ry="4"/>
+  <path class="light ln" d="M125 156 h6 v4 h-6 z M88 178 h6 v4 h-6 z M162 178 h6 v4 h-6 z M125 192 h6 v4 h-6 z"/>
+  <path class="ln-thin cable" d="M128 158 L40 206 M128 158 L216 206"/>
+</svg>
