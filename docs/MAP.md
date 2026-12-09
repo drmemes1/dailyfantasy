@@ -19,8 +19,8 @@ matches `docs/reference/sharper-map/` (the owner's drawings of the bridge by day
 | Tilt | 40 degrees while driving. Flat while exploring (panning or zooming, parked only) and on the simple map. |
 | Water | Flat colour, a soft lighter band at the shore and a few sparse highlights that drift slowly (one picture, moved a pixel at a time). At night, one soft moon reflection, shown only while there is water under it. |
 | Parks | Soft clusters of trees, not a flat fill. |
-| Bridges | Drawn from the map's own bridge lines: a shadow on the water, a deck, cables along both sides and towers across it. Steel grey, unless an entry in `bridges` in `world.json` gives the true colour for bridges inside its area (the Golden Gate is International Orange). Landmark records (Stage 2) will add entries. |
-| Buildings | Slightly raised at driving zoom, from the map's real heights where it has them, with a 1 px edge. At night, a few warm lit windows. |
+| Bridges | Drawn from the map's own bridge lines: a shadow on the water, a deck, cables along both sides, lamps at night and towers across it. Where a bridge is two carriageways side by side (within about 40 m), `src/mapstyle/bridges.ts` joins them on the device into one deck as wide as both, with one set of cables and lamps on the outer edges. A bridge at least 300 m long gets one pair of towers, a quarter and three quarters of the way along; shorter bridges (overpasses) get none. Steel grey, unless an entry in `bridges` in `world.json` gives the true colour for bridges inside its area (the Golden Gate is International Orange). Landmark records (Stage 2) will add entries and the real tower positions. |
+| Buildings | Slightly raised at driving zoom, from the map's real heights where it has them, with a 1 px edge (by day `#E6DCC6` with `#C9BBA0`, so they stand apart from the cream roads). At night, a few warm lit windows. |
 | Lamps | At night, along bridges and motorways. |
 | Labels | Place names on a pill (white by day, dark by night). A road name never lies across a bridge deck. A marker label that the card would cover moves above its dot. |
 | Cards | The question card keeps its size. The answer and fact card is compact (at most 40% of the screen's width, lower centre) on screens 900 px wide or more. Phones keep the full-width card. |
@@ -32,8 +32,7 @@ Nothing in the sharper map talks to a server. All of it is drawn from the tiles 
 
 ### Not done yet
 
-- Towers are placed at the middle of each piece of a bridge's line, not at the real towers. Where a bridge is two
-  roads side by side (the Golden Gate), each road gets its own tower. Real tower positions can come from landmark
-  records in Stage 2.
+- Towers are placed a quarter and three quarters of the way along, not at the real towers. Landmark records in Stage 2
+  will set the real positions.
 - Map labels drawn by MapLibre (town and road names) cannot be kept out from under the card; only the game's own
   markers move. The compact answer card covers much less of the map.

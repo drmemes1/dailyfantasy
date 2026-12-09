@@ -26,7 +26,7 @@
     "day": {
       "water": "#BFDDEA", "shore": "#DDEEF3", "land": "#E3EBD8", "meadow": "#DCE6CF", "park": "#CCDABF", "tree": "#A9C79B", "treeDark": "#8FB680", "sand": "#EFE8D2",
       "road": "#FBF6E8", "casing": "#CFC4A4", "centre": "#D9CFB2", "minor": "#FBF6E8", "minorCasing": "#D8CFB4", "path": "#E2D8BE", "rail": "#C9C0A8",
-      "building": "#F1E9DA", "buildingEdge": "#D8CDB8", "tall": "#E6E1F0", "glint": "#FFFFFF", "shadow": "#0B1226", "shadowOpacity": 0.14, "steel": "#8C97A8",
+      "building": "#E6DCC6", "buildingEdge": "#C9BBA0", "tall": "#E6E1F0", "glint": "#FFFFFF", "shadow": "#0B1226", "shadowOpacity": 0.14, "steel": "#8C97A8",
       "lamp": "#FFD98A", "window": "#FFD98A", "label": "#1F2440", "pill": "#FFFFFF", "pillEdge": "#E3E1DA", "waterLabel": "#4F7890", "halo": "#F4F7EF", "sky": "#E4EFF4"
     },
     "night": {

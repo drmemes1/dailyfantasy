@@ -4,6 +4,8 @@
 // style cannot: water highlights that drift, one moon reflection, the headlight beam and labels kept clear of the card.
 // Nothing here talks to a server. Everything is drawn from the map tiles the game already has.
 
+import { bridgesFrom, type Line } from './bridges';
+
 type P = Record<string, string | number>;
 export interface Opts { world: any; mode: 'day' | 'night'; simple: boolean; attribution: string; glyphs: string }
 type Expr = unknown[];
@@ -20,6 +22,7 @@ const zoomed = (stops: number[], k = 1, add = 0): Expr => ['interpolate', ['expo
 // One zoom curve whose value at each stop depends on the road's class (MapLibre allows only one zoom curve per value).
 const byClass = (add = 0): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...W.major.flatMap((v, i): unknown[] => (i % 2 ? [['match', ['get', 'class'], MAJOR, v + add, MINOR, W.minor[i] + add, W.service[i] + add]] : [v]))];
 const MAJOR = ['motorway', 'trunk', 'primary'], MINOR = ['secondary', 'tertiary', 'minor'], SERVICE = ['service'];
+const ROADS = new Set([...MAJOR, ...MINOR, ...SERVICE]);
 const cls = (list: string[]): Expr => ['in', ['get', 'class'], ['literal', list]];
 const bridge: Expr = ['==', ['get', 'brunnel'], 'bridge'], notBridge: Expr = ['!=', ['get', 'brunnel'], 'bridge'], notTunnel: Expr = ['!=', ['get', 'brunnel'], 'tunnel'];
 
@@ -72,20 +75,36 @@ export function style(o: Opts) {
   road('major', onLand(MAJOR), zoomed(W.major), c(p, 'road'));
   road('centre', onLand(MAJOR), ['interpolate', ['linear'], ['zoom'], 15, 1, 17, 2.5], c(p, 'centre'), { 'line-dasharray': [5, 6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 15.6, 1] });
 
-  // Bridges drawn as bridges, from the map's own bridge lines: a shadow on the water, a deck in the bridge's colour,
-  // cables along both sides and towers across it. The towers and lamps are placed along the line, not from photos.
+  // Bridges drawn as bridges: a shadow on the water, a deck in the bridge's colour, cables along both sides, towers
+  // across it and lamps at night. The deck comes from bridges.ts (source m2bridges), which joins a bridge drawn as two
+  // carriageways into one deck as wide as both; the road surfaces are the map's own lines, drawn on top of it.
   const isBridge = (list: string[]): Expr => ['all', cls(list), bridge];
   const allRoads = [...MAJOR, ...MINOR, ...SERVICE];
-  road('bridge-shadow', isBridge(allRoads), byClass(16), c(p, 'shadow'), { 'line-opacity': Number(p.shadowOpacity) || 0.2, 'line-translate': [14, 10], 'line-translate-anchor': 'viewport', 'line-blur': 3 });
-  road('bridge-deck', isBridge(allRoads), byClass(16), bc as any, {});
+  // The deck's width at each zoom: the road's width, plus the gap between two carriageways, plus `add` pixels.
+  const deckW = (k = 1, add = 16): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...W.major.flatMap((v, i): unknown[] => (i % 2 ? [['*', k,
+    ['+', ['match', ['get', 'class'], MAJOR, v, MINOR, W.minor[i], W.service[i]], add, ['*', ['get', 'sep17'], 2 ** (W.major[i - 1] - 17)]]]] : [v]))];
+  const deckLine = (id: string, filter: Expr, width: Expr, color: unknown, paint: any = {}) =>
+    L.push({ id, source: 'm2bridges', type: 'line', filter, layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width, ...paint } });
+  const line: Expr = ['==', ['geometry-type'], 'LineString'], any: Expr = line, big: Expr = ['all', line, ['any', cls(MAJOR), ['get', 'merged']]];
+  road('bridge-deck', isBridge(allRoads), byClass(16), bc as any, {});   // until the joined decks are ready
+  deckLine('bridge-shadow', any, deckW(), c(p, 'shadow'), { 'line-opacity': Number(p.shadowOpacity) || 0.2, 'line-translate': [14, 10], 'line-translate-anchor': 'viewport', 'line-blur': 3 });
+  deckLine('bridge-deck2', any, deckW(), bc);
   if (!simple) for (const side of [-1, 1])
-    road('bridge-cable' + (side < 0 ? 'L' : 'R'), isBridge(MAJOR), ['interpolate', ['linear'], ['zoom'], 14, 0.6, 17, 2.5], bridgeColour(world, p, 0.72) as any,
-      { 'line-offset': zoomed(W.major, side * 0.5, side * 12), 'line-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0, 15.5, 0.9] });
+    deckLine('bridge-cable' + (side < 0 ? 'L' : 'R'), big, ['interpolate', ['linear'], ['zoom'], 14, 0.6, 17, 2.5], bridgeColour(world, p, 0.72),
+      { 'line-offset': deckW(side * 0.5, 10), 'line-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0, 15.5, 0.9] });
   road('bridge-road', isBridge(allRoads), byClass() as any, c(p, 'road'));
   road('bridge-centre', isBridge(MAJOR), ['interpolate', ['linear'], ['zoom'], 15, 1, 17, 2.5], c(p, 'centre'), { 'line-dasharray': [5, 6] });
-  if (!simple) src('transportation', isBridge(MAJOR), { id: 'bridge-towers', type: 'symbol', minzoom: 14.5, layout: {
-    'symbol-placement': 'line-center', 'icon-image': 'm2tower', 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map',
-    'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': zoomed(W.major, 1 / 100, 36 / 100) }, paint: { 'icon-color': bc } });
+  // One pair of towers on a long bridge (see bridges.ts), each square across the whole deck.
+  if (!simple) L.push({ id: 'bridge-towers', source: 'm2bridges', type: 'symbol', filter: ['==', ['get', 'tower'], true], minzoom: 14.5, layout: {
+    'icon-image': 'm2tower', 'icon-rotate': ['get', 'rot'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map',
+    'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': deckW(1 / 100, 36) }, paint: { 'icon-color': bc } });
+  // Lamps along both edges of a bridge at night: round dots on a dashed line, with a soft glow.
+  if (night && !simple) for (const side of [-1, 1]) {
+    deckLine('bridge-glow' + side, big, ['interpolate', ['linear'], ['zoom'], 15, 8, 17, 18], c(p, 'lamp'), { 'line-offset': deckW(side * 0.5, 2), 'line-dasharray': [0, 5], 'line-opacity': 0.18 });
+    L[L.length - 1].layout['line-cap'] = 'round';
+    deckLine('bridge-lamps' + side, big, ['interpolate', ['linear'], ['zoom'], 15, 3, 17, 6.5], c(p, 'lamp'), { 'line-offset': deckW(side * 0.5, 2), 'line-dasharray': [0, 14] });
+    L[L.length - 1].layout['line-cap'] = 'round';
+  }
 
   // Buildings: slightly raised at driving zoom, using the map's real heights where it has them, with a 1 px edge.
   // The simple map (and slow screens) keeps them flat.
@@ -99,9 +118,9 @@ export function style(o: Opts) {
       'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true } });
   }
 
-  // Lamps along bridges and main roads at night.
+  // Lamps along motorways at night (a bridge's own lamps are drawn with its deck).
   if (night && !simple) {
-    for (const [id, filter, spacing, off] of [['lamps-bridge', isBridge(MAJOR), 96, 8], ['lamps-road', onLand(['motorway', 'trunk']), 110, 3]] as [string, Expr, number, number][])
+    for (const [id, filter, spacing, off] of [['lamps-road', onLand(['motorway', 'trunk']), 110, 3]] as [string, Expr, number, number][])
       for (const side of [-1, 1]) src('transportation', filter, { id: id + side, type: 'symbol', minzoom: 15, layout: {
         'symbol-placement': 'line', 'symbol-spacing': spacing, 'icon-image': 'm2lamp', 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'viewport',
         'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-offset': ['interpolate', ['exponential', 1.6], ['zoom'], ...W.major.flatMap((v, i): unknown[] => (i % 2 ? [['literal', [0, side * (v / 2 + off)]]] : [v]))] } });
@@ -125,7 +144,7 @@ export function style(o: Opts) {
   });
   return {
     version: 8, glyphs: o.glyphs,
-    sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: o.attribution } },
+    sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: o.attribution }, m2bridges: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
     sky: { 'sky-color': c(p, 'sky'), 'horizon-color': c(p, 'sky'), 'fog-color': c(p, 'sky'), 'sky-horizon-blend': 0.8, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 },
     layers: L,
   };
@@ -238,6 +257,27 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
     moon.classList.toggle('on', !!wet);
   };
   timers.push(window.setInterval(look, 3000));
+  // Bridges: join each bridge's lines from the tiles loaded now (a bridge drawn as two carriageways becomes one deck).
+  let lastSig = '';
+  const joinBridges = () => {
+    const src = map.getSource && map.getSource('m2bridges'); if (!src) return;
+    let feats: any[] = [];
+    try { feats = map.querySourceFeatures('osm', { sourceLayer: 'transportation', filter: ['==', ['get', 'brunnel'], 'bridge'] }); } catch (e) { return; }
+    const lines: Line[] = [];
+    for (const f of feats) {
+      const g = f.geometry, cl = String(f.properties && f.properties.class || '');
+      if (!ROADS.has(cl)) continue;
+      if (g.type === 'LineString') lines.push({ coords: g.coordinates, cls: cl });
+      else if (g.type === 'MultiLineString') for (const c of g.coordinates) lines.push({ coords: c, cls: cl });
+    }
+    const sig = lines.length + ':' + lines.reduce((n, l) => n + l.coords.length, 0) + ':' + (lines[0] ? lines[0].coords[0].join() : '');
+    if (sig === lastSig && src._m2) return;
+    lastSig = sig; src._m2 = true;
+    src.setData({ type: 'FeatureCollection', features: bridgesFrom(lines, map.getCenter().lat) });
+  };
+  map.on('styledata', () => { lastSig = ''; });
+  map.on('idle', joinBridges);
+  timers.push(window.setInterval(joinBridges, 2000));
   // Highlights drift slowly: the picture moves a pixel at a time.
   let shift = 0;
   timers.push(window.setInterval(() => {
