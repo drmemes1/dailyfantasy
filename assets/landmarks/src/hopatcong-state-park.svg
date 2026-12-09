@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hopatcong State Park: the wide blue lake under wooded hills, the sandy swimming beach with a line of floats, a stone bathhouse with a red roof, and the old stone canal lock with its wooden gates. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- wooded hills across the lake -->
+  <path class="grass-dark ln" d="M6 120 Q40 70 84 96 Q120 60 164 90 Q206 64 250 112 L250 130 L6 130 Z"/>
+  <g class="tree-dark ln"><circle cx="40" cy="104" r="10"/><circle cx="100" cy="92" r="10"/><circle cx="150" cy="96" r="9"/><circle cx="204" cy="90" r="10"/><circle cx="232" cy="108" r="8"/></g>
+  <!-- the lake -->
+  <path class="water ln" d="M4 124 H252 L246 176 Q128 168 10 178 Z"/>
+  <path class="water-dark" d="M10 160 Q128 150 246 158 L246 176 Q128 168 10 178 Z" opacity=".55"/>
+  <path class="light ln-thin" d="M40 140 q8 -4 16 0 M120 134 q8 -4 16 0 M200 142 q8 -4 16 0" opacity=".9"/>
+  <!-- the line of swim floats -->
+  <path class="ln-thin cable" d="M60 166 Q120 150 196 160"/>
+  <g class="roof ln"><circle cx="78" cy="161" r="3"/><circle cx="108" cy="156" r="3"/><circle cx="140" cy="154" r="3"/><circle cx="172" cy="157" r="3"/></g>
+  <!-- the sandy beach -->
+  <path class="sand ln" d="M10 178 Q128 166 246 176 L250 206 Q128 222 6 206 Z"/>
+  <!-- the stone bathhouse -->
+  <path class="stone-side ln" d="M218 200 L228 194 V172 L218 178 Z"/>
+  <path class="stone ln" d="M168 200 V178 H218 V200 Z"/>
+  <path class="roof-side ln" d="M218 180 L230 172 L222 158 L210 164 Z"/>
+  <path class="roof ln" d="M162 180 L176 162 H214 L224 180 Z"/>
+  <g class="window"><path d="M176 184 h8 v8 h-8 z M202 184 h8 v8 h-8 z"/></g>
+  <path class="steel-dark ln" d="M188 200 V184 h10 V200 Z"/>
+  <!-- the old canal lock: stone walls and wooden gates -->
+  <path class="stone-side ln" d="M28 214 L36 186 H96 L90 214 Z"/>
+  <path class="water ln" d="M42 210 L48 190 H84 L80 210 Z"/>
+  <path class="roof-side ln" d="M44 200 L84 200 L83 205 L43 205 Z"/>
+  <path class="ln-thin" d="M50 192 L30 182 M78 192 L100 184"/>
+  <g class="tree ln"><circle cx="20" cy="176" r="10"/><circle cx="242" cy="168" r="9"/><circle cx="114" cy="190" r="7"/></g>
+</svg>

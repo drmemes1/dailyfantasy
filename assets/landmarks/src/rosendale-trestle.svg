@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Rosendale Trestle: the long steel truss carrying the rail trail on tall lattice towers, high above Rondout Creek and its wooded valley. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="106" ry="18"/>
+  <!-- the valley sides -->
+  <path class="grass ln" d="M2 214 V96 Q30 100 46 130 Q70 180 100 206 Z"/>
+  <path class="grass ln" d="M254 214 V96 Q226 100 210 130 Q186 180 156 206 Z"/>
+  <g class="tree-dark ln"><circle cx="16" cy="118" r="10"/><circle cx="30" cy="150" r="10"/><circle cx="240" cy="118" r="10"/><circle cx="226" cy="150" r="10"/></g>
+  <g class="tree ln"><circle cx="50" cy="178" r="10"/><circle cx="206" cy="178" r="10"/></g>
+  <!-- the creek -->
+  <path class="water ln" d="M70 210 Q128 196 186 210 Q128 226 70 210 Z"/>
+  <!-- tall lattice towers -->
+  <g>
+    <path class="steel-side ln" d="M98 206 L104 202 V96 L98 100 Z"/>
+    <path class="steel ln" d="M78 206 L84 100 H98 V206 Z"/>
+    <path class="ln-thin" d="M84 110 L98 130 M98 110 L83 130 M83 130 L98 152 M98 130 L82 152 M82 152 L98 176 M98 152 L81 176 M81 176 L98 204 M98 176 L80 204"/>
+  </g>
+  <g>
+    <path class="steel-side ln" d="M178 206 L184 202 V96 L178 100 Z"/>
+    <path class="steel ln" d="M158 206 L164 100 H178 V206 Z"/>
+    <path class="ln-thin" d="M164 110 L178 130 M178 110 L163 130 M163 130 L178 152 M178 130 L162 152 M162 152 L178 176 M178 152 L161 176 M161 176 L178 204 M178 176 L160 204"/>
+  </g>
+  <!-- the long truss on top -->
+  <path class="steel-side ln" d="M2 100 H254 V106 H2 Z"/>
+  <path class="steel ln" d="M2 100 V76 H254 V100 Z"/>
+  <path class="ln-thin cable" d="M2 76 L18 100 L34 76 L50 100 L66 76 L82 100 L98 76 L114 100 L130 76 L146 100 L162 76 L178 100 L194 76 L210 100 L226 76 L242 100 L254 82"/>
+  <path class="steel-dark ln" d="M2 76 H254 V72 H2 Z"/>
+  <path class="ln-thin cable" d="M2 66 H254 M10 66 V72 M40 66 V72 M70 66 V72 M100 66 V72 M130 66 V72 M160 66 V72 M190 66 V72 M220 66 V72 M250 66 V72"/>
+</svg>

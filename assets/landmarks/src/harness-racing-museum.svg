@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Harness Racing Museum & Hall of Fame: the half-timbered stable building with its cupola and trotting-horse weathervane, beside the white-railed track. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="122" ry="26" opacity=".35"/>
+  <!-- the track in front -->
+  <path class="sand ln" d="M6 206 Q128 186 250 206 L250 220 Q128 202 6 222 Z"/>
+  <path class="ln cable" fill="none" d="M6 200 Q128 180 250 200"/>
+  <path class="ln-thin cable" d="M20 199 V206 M50 194 V201 M80 190 V197 M110 188 V195 M140 188 V195 M170 189 V196 M200 192 V199 M230 196 V203"/>
+  <!-- the building -->
+  <path class="stone-side ln" d="M210 184 L224 176 V110 L210 118 Z"/>
+  <path class="stone ln" d="M46 184 V118 H210 V184 Z"/>
+  <!-- half-timbering -->
+  <path class="ln" fill="none" d="M46 150 H210 M70 118 V184 M110 118 V184 M146 118 V184 M186 118 V184 M70 150 L90 118 M110 150 L90 118 M146 150 L166 118 M186 150 L166 118"/>
+  <path class="steel-dark" d="M46 150 h164 v3 h-164 z M68 118 h3 v66 h-3 z M108 118 h3 v66 h-3 z M144 118 h3 v66 h-3 z M184 118 h3 v66 h-3 z"/>
+  <!-- the roof -->
+  <path class="roof ln" d="M38 120 L72 84 H196 L218 120 Z"/>
+  <path class="roof-side ln" d="M218 120 L196 84 L212 76 L232 112 Z"/>
+  <!-- the cupola and weathervane -->
+  <path class="stone ln" d="M120 84 V64 H146 V84 Z"/>
+  <path class="window" d="M126 68 h14 v12 h-14 z"/>
+  <path class="copper ln" d="M114 66 L133 48 L152 66 Z"/>
+  <path class="ln-thin" d="M133 48 V36"/>
+  <path class="steel-dark ln" d="M122 32 h10 l3 -4 h6 l2 2 l-4 1 v3 l3 5 h-3 l-3 -4 h-6 l-3 4 h-3 l2 -5 z"/>
+  <!-- doors and windows -->
+  <path class="window" d="M84 158 h14 v16 h-14 z M156 158 h14 v16 h-14 z M52 126 h12 v16 h-12 z M194 126 h12 v16 h-12 z M118 126 h20 v16 h-20 z"/>
+  <path class="brick-side ln" d="M116 184 V160 A12 12 0 0 1 140 160 V184 Z"/>
+  <path class="ln-thin" d="M128 148 V184"/>
+</svg>

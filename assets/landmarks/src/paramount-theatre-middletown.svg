@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Paramount Theatre, Middletown: the old brick movie palace with its tall blade sign and the bright marquee ringed with bulbs. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="18" opacity=".7"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M196 196 L210 188 V74 L196 82 Z"/>
+  <path class="brick ln" d="M60 196 V82 H196 V196 Z"/>
+  <path class="stone ln" d="M56 88 V80 H200 V88 Z"/>
+  <path class="stone-side ln" d="M200 88 L212 80 V74 L200 80 Z"/>
+  <path class="stone" d="M60 104 h136 v3 h-136 z"/>
+  <!-- upper windows -->
+  <g class="stone ln">
+    <path d="M72 140 V116 A8 8 0 0 1 88 116 V140 Z M168 140 V116 A8 8 0 0 1 184 116 V140 Z"/>
+  </g>
+  <g class="window">
+    <path d="M75 138 V117 A5 5 0 0 1 85 117 V138 Z M171 138 V117 A5 5 0 0 1 181 117 V138 Z"/>
+  </g>
+  <!-- the tall blade sign -->
+  <path class="roof-side ln" d="M140 150 L148 146 V30 L140 34 Z"/>
+  <path class="roof ln" d="M116 150 V34 H140 V150 Z"/>
+  <path class="gold ln" d="M120 146 V38 H136 V146 Z"/>
+  <g class="window">
+    <circle cx="128" cy="48" r="4"/><circle cx="128" cy="62" r="4"/><circle cx="128" cy="76" r="4"/><circle cx="128" cy="90" r="4"/><circle cx="128" cy="104" r="4"/><circle cx="128" cy="118" r="4"/><circle cx="128" cy="132" r="4"/>
+  </g>
+  <path class="roof ln" d="M114 34 L128 18 L142 34 Z"/>
+  <path class="flame-cup ln" d="M124 18 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/>
+  <!-- the marquee -->
+  <path class="steel-side ln" d="M206 172 L216 164 V146 L206 154 Z"/>
+  <path class="steel ln" d="M50 172 V154 H206 V172 Z"/>
+  <path class="steel-dark ln" d="M46 154 L60 146 H216 L206 154 Z"/>
+  <path class="light ln" d="M58 158 h140 v10 h-140 z"/>
+  <g class="window">
+    <circle cx="54" cy="163" r="2"/><circle cx="202" cy="163" r="2"/>
+    <path d="M60 152 h4 v2 h-4 z M76 152 h4 v2 h-4 z M92 152 h4 v2 h-4 z M108 152 h4 v2 h-4 z M124 152 h4 v2 h-4 z M140 152 h4 v2 h-4 z M156 152 h4 v2 h-4 z M172 152 h4 v2 h-4 z M188 152 h4 v2 h-4 z"/>
+  </g>
+  <!-- the entrance doors -->
+  <path class="window" d="M84 196 V176 H172 V196 Z"/>
+  <path class="ln-thin" d="M84 176 H172 M106 176 V196 M128 176 V196 M150 176 V196"/>
+</svg>

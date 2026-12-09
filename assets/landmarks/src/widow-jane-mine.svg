@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Widow Jane Mine: the great dark openings of the old cement mine in the limestone hillside, its stone pillars, and the still pool inside. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="122" ry="28"/>
+  <!-- the hillside with trees on top -->
+  <path class="grass ln" d="M6 120 Q40 70 100 66 Q170 60 210 78 Q246 96 250 124 Z"/>
+  <g class="tree-dark ln"><circle cx="54" cy="84" r="14"/><circle cx="150" cy="64" r="16"/><circle cx="214" cy="86" r="14"/></g>
+  <g class="tree ln"><circle cx="92" cy="70" r="14"/><circle cx="182" cy="70" r="12"/></g>
+  <!-- the limestone face -->
+  <path class="stone-side ln" d="M6 200 V120 H250 V200 Z"/>
+  <path class="ln-thin" d="M6 134 H250 M6 150 H40 M216 150 H250 M6 170 H30 M226 172 H250"/>
+  <!-- the openings, split by stone pillars -->
+  <path class="steel-dark ln" d="M34 202 V170 Q34 142 60 140 H196 Q222 142 222 170 V202 Z"/>
+  <path class="window" d="M40 202 V174 Q42 152 62 150 H194 Q214 152 216 174 V202 Z" opacity=".45"/>
+  <g class="stone-side ln">
+    <path d="M78 202 V156 Q78 146 88 146 H96 Q106 146 106 156 V202 Z"/>
+    <path d="M150 202 V156 Q150 146 160 146 H168 Q178 146 178 156 V202 Z"/>
+  </g>
+  <g class="stone-dark" opacity=".6"><path d="M98 148 h8 v54 h-8 z M170 148 h8 v54 h-8 z"/></g>
+  <!-- the still pool inside -->
+  <path class="water ln" d="M36 202 Q128 186 220 202 Q128 216 36 202 Z"/>
+  <path class="water-dark" d="M50 204 Q128 196 206 204 Q128 212 50 204 Z" opacity=".7"/>
+</svg>

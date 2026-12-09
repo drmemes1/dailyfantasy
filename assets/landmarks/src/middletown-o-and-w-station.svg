@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Middletown O&W station: the old brick railway station with its wide sheltering eaves and corner tower, now Middletown's library, with the old rails in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="122" ry="26" opacity=".35"/>
+  <!-- the station -->
+  <path class="brick-side ln" d="M204 182 L218 174 V124 L204 132 Z"/>
+  <path class="brick ln" d="M40 182 V132 H204 V182 Z"/>
+  <path class="stone" d="M40 150 h164 v3 h-164 z"/>
+  <!-- arched windows and doors -->
+  <g class="stone ln">
+    <path d="M54 172 V160 A7 7 0 0 1 68 160 V172 Z M80 182 V158 A9 9 0 0 1 98 158 V182 Z M146 172 V160 A7 7 0 0 1 160 160 V172 Z M172 172 V160 A7 7 0 0 1 186 160 V172 Z"/>
+  </g>
+  <g class="window">
+    <path d="M57 170 V161 A4 4 0 0 1 65 161 V170 Z M83 182 V159 A6 6 0 0 1 95 159 V182 Z M149 170 V161 A4 4 0 0 1 157 161 V170 Z M175 170 V161 A4 4 0 0 1 183 161 V170 Z"/>
+    <path d="M52 136 h12 v10 h-12 z M78 136 h12 v10 h-12 z M152 136 h12 v10 h-12 z M178 136 h12 v10 h-12 z"/>
+  </g>
+  <!-- the wide hipped roof with deep eaves on brackets -->
+  <path class="roof ln" d="M24 136 L56 106 H200 L226 128 L214 136 Z"/>
+  <path class="roof-side ln" d="M214 136 L226 128 L200 106 Z"/>
+  <path class="ln-thin" d="M40 136 L46 144 M80 136 L80 144 M180 136 L180 144 M206 136 L202 144"/>
+  <!-- the corner tower -->
+  <path class="brick-side ln" d="M134 182 L144 176 V86 L134 92 Z"/>
+  <path class="brick ln" d="M106 182 V92 H134 V182 Z"/>
+  <path class="stone" d="M106 120 h28 v3 h-28 z"/>
+  <path class="window" d="M114 100 V112 H126 V100 Z M114 130 V146 H126 V130 Z"/>
+  <path class="steel-dark ln" d="M110 182 V160 A10 10 0 0 1 130 160 V182 Z"/>
+  <path class="roof ln" d="M100 92 L120 50 L140 92 Z"/>
+  <path class="roof-side ln" d="M140 92 L120 50 L150 86 Z"/>
+  <path class="ln-thin" d="M120 50 V40"/>
+  <!-- the platform and old rails -->
+  <path class="stone-side ln" d="M14 184 H232 L240 192 H22 Z"/>
+  <path class="ln cable" fill="none" d="M8 204 H248 M8 214 H248"/>
+  <path class="ln-thin cable" d="M16 200 V218 M36 200 V218 M56 200 V218 M76 200 V218 M96 200 V218 M116 200 V218 M136 200 V218 M156 200 V218 M176 200 V218 M196 200 V218 M216 200 V218 M236 200 V218"/>
+</svg>
