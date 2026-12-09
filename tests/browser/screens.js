@@ -506,4 +506,35 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  // Stage 1 of the sharper map (flag map_style_v2): fetched only with the flag, sharp on sharp screens, the answer card
+  // compact so the car and the place stay visible, and the map credit always on screen.
+  ['sharper map (map_style_v2): only with its flag, drawn at the screen pixels, compact answer card, credit visible', async (b, U, c) => {
+    const loaded = p => p.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.endsWith('/mapstyle.js')));
+    const off = await open(b, U, '?sim=sample&speed=4');
+    await startTrip(off);
+    await off.waitForSelector('#map canvas', { timeout: 30000 });
+    await off.waitForTimeout(1500);
+    c.ok(!(await loaded(off)) && !(await off.$eval('#game', g => g.classList.contains('mapv2'))), 'without the flag the first map is drawn and mapstyle.js is never fetched');
+    await off.close();
+
+    const p = await open(b, U, '?sim=sample&speed=4&flags=map_style_v2', { deviceScaleFactor: 3 });
+    await startTrip(p);
+    await p.waitForSelector('#map canvas', { timeout: 30000 });
+    await p.waitForFunction(() => document.querySelector('#game').classList.contains('mapv2'), null, { timeout: 20000 });
+    await p.waitForTimeout(3000);
+    c.ok(await loaded(p), 'with the flag mapstyle.js is fetched and the sharper map is on');
+    const px = await p.$eval('#map canvas', cv => cv.width / cv.clientWidth);
+    c.ok(Math.abs(px - 2) < 0.05, `drawn at the device's pixels, capped at 2 (${px.toFixed(2)})`);
+    const attr = await p.$eval('.maplibregl-ctrl-attrib', e => { const r = e.getBoundingClientRect(); return { r: r.right, vis: r.width > 0 && getComputedStyle(e).visibility !== 'hidden', text: e.textContent }; });
+    c.ok(attr.vis && attr.r <= 1280 && /OpenStreetMap/.test(attr.text), 'the full map credit is on screen, inside the right edge');
+    // The answer card is compact (at most 40% of the screen's width); the question card keeps its size.
+    const w = await p.evaluate(() => { card('answer', { a: 'Water', fact: 'Bridges help us cross rivers and bays.' }); const k = document.querySelector('#card'); k.classList.add('on'); return k.getBoundingClientRect().width; });
+    c.ok(w <= 1280 * 0.4 + 1, `the answer card is compact (${Math.round(w)} px of 1280)`);
+    const q = await p.evaluate(() => { card('ask', { q: 'What is under the bridge?' }); return document.querySelector('#card').getBoundingClientRect().width; });
+    c.ok(q > 1280 * 0.6, 'the question card keeps its size');
+    const car = await p.$eval('#car', e => { const r = e.getBoundingClientRect(); return (r.top + r.height / 2) / innerHeight; });
+    c.ok(car > 0.6 && car < 0.75, `the car sits in the lower third (${car.toFixed(2)} of the height)`);
+    c.ok(p.errs.length === 0, 'no script or style errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];

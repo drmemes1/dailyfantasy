@@ -15,6 +15,7 @@ npx --no-install vite build --config vite.screens.config.mjs   # the parked scre
 npx --no-install vite build --config vite.ai.config.mjs   # Juniper's AI layer, loaded only with the voiceAi flag on
 npx --no-install vite build --config vite.surprises.config.mjs   # the surprise layer, loaded only with the surprises flag on
 npx --no-install vite build --config vite.tesla.config.mjs   # the Tesla layer, loaded only with the teslaLink flag on
+npx --no-install vite build --config vite.mapstyle.config.mjs   # the sharper map, loaded only with the map_style_v2 flag on
 npx --no-install vite build
 ls public public/audio | head -20
 du -sh public

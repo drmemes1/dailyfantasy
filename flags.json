@@ -19,6 +19,9 @@
     "childVoiceCloud": false,
     "voiceAi": false,
     "surprises": false,
-    "teslaLink": false
+    "teslaLink": false,
+    "map_style_v2": false,
+    "landmark_art": false,
+    "place_counts": false
   }
 }

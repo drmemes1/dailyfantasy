@@ -21,6 +21,25 @@
     }
   },
 
+  "map2_about": "The sharper map (flag map_style_v2). palette2 is its colours by day and by night (nothing darker than #10182C at night). bridges gives a bridge its true colour: a bridge inside the area (a ring of [lon, lat]) is drawn in that colour; other bridges are steel grey. Landmark records (Stage 2) add to this list.",
+  "palette2": {
+    "day": {
+      "water": "#BFDDEA", "shore": "#DDEEF3", "land": "#E3EBD8", "meadow": "#DCE6CF", "park": "#CCDABF", "tree": "#A9C79B", "treeDark": "#8FB680", "sand": "#EFE8D2",
+      "road": "#FBF6E8", "casing": "#CFC4A4", "centre": "#D9CFB2", "minor": "#FBF6E8", "minorCasing": "#D8CFB4", "path": "#E2D8BE", "rail": "#C9C0A8",
+      "building": "#F1E9DA", "buildingEdge": "#D8CDB8", "tall": "#E6E1F0", "glint": "#FFFFFF", "shadow": "#0B1226", "shadowOpacity": 0.14, "steel": "#8C97A8",
+      "lamp": "#FFD98A", "window": "#FFD98A", "label": "#1F2440", "pill": "#FFFFFF", "pillEdge": "#E3E1DA", "waterLabel": "#4F7890", "halo": "#F4F7EF", "sky": "#E4EFF4"
+    },
+    "night": {
+      "water": "#16284A", "shore": "#22386A", "land": "#1E2F45", "meadow": "#1F3245", "park": "#1F3A3A", "tree": "#27484A", "treeDark": "#2E5456", "sand": "#263548",
+      "road": "#4A5878", "casing": "#33405E", "centre": "#8C9BBE", "minor": "#435170", "minorCasing": "#2F3B58", "path": "#34445E", "rail": "#3A4866",
+      "building": "#2A3A58", "buildingEdge": "#3A4C70", "tall": "#33446A", "glint": "#7F93C4", "shadow": "#0B1226", "shadowOpacity": 0.3, "steel": "#7D8AA3",
+      "lamp": "#FFD98A", "window": "#FFD98A", "label": "#EEF1FA", "pill": "#1A2540", "pillEdge": "#2C3A5E", "waterLabel": "#9FB8DA", "halo": "#16284A", "sky": "#16284A"
+    }
+  },
+  "bridges": [
+    { "name": "Golden Gate Bridge", "colour": "#C0362C", "area": [[-122.4815, 37.8055], [-122.4745, 37.8055], [-122.4745, 37.8335], [-122.4815, 37.8335], [-122.4815, 37.8055]] }
+  ],
+
   "looks_about": "Each look takes real map things from one OpenStreetMap layer (and optionally only some classes) and draws them as a story thing from the palette. Later looks are drawn on top. 'line' means it is drawn as a line; 'width' scales line thickness. Real names are never shown.",
   "looks": [
     {"real": "farmland and grass", "layer": "landcover", "classes": ["grass", "farmland", "wetland"], "becomes": "meadow"},
