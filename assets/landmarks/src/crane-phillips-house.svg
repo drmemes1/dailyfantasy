@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Crane-Phillips House: a tall cream Victorian cottage with steep gables, gingerbread trim and a wrap-around porch. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="88" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="106" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="106" ry="22" opacity=".35"/>
+  <!-- bushes and a tree -->
+  <g class="tree-dark ln"><circle cx="44" cy="150" r="16"/><circle cx="210" cy="156" r="14"/></g>
+  <g class="tree ln"><circle cx="38" cy="128" r="18"/><circle cx="54" cy="168" r="12"/><circle cx="218" cy="176" r="12"/></g>
+  <!-- the chimney -->
+  <path class="brick-side ln" d="M154 76 L160 72 V40 L154 44 Z"/>
+  <path class="brick ln" d="M144 80 V44 H154 V76 Z"/>
+  <!-- the side wall -->
+  <path class="stone-side ln" d="M150 196 L168 185 V93 L150 104 Z"/>
+  <path class="window ln" d="M156 116 L162 112 V130 L156 134 Z"/>
+  <!-- the steep dark roof -->
+  <path class="steel-dark ln" d="M154 106 L118 46 L136 35 L172 95 Z"/>
+  <!-- the front wall and gable -->
+  <path class="stone ln" d="M86 196 V104 L118 52 L150 104 V196 Z"/>
+  <path class="ln-thin" d="M86 112 H150 M86 120 H150 M86 128 H150 M86 136 H150" opacity=".25"/>
+  <!-- the bargeboard and gingerbread trim -->
+  <path class="copper ln" d="M78 110 L118 43 L158 110 L151 110 L118 54 L85 110 Z"/>
+  <path class="ln-thin" d="M90 100 q4 6 8 0 M96 90 q4 6 8 0 M102 80 q4 6 8 0 M108 70 q4 6 8 0 M120 70 q4 6 8 0 M126 80 q4 6 8 0 M132 90 q4 6 8 0 M138 100 q4 6 8 0"/>
+  <path class="ln-thin cable" d="M118 43 V30"/>
+  <circle class="copper ln" cx="118" cy="30" r="2.5"/>
+  <!-- the pointed attic window -->
+  <path class="copper ln" d="M108 96 V80 L118 68 L128 80 V96 Z"/>
+  <path class="window" d="M111 94 V81 L118 72 L125 81 V94 Z"/>
+  <!-- upstairs windows with sage shutters -->
+  <g class="grass-dark ln"><path d="M89 108 h5 v24 h-5 z M110 108 h5 v24 h-5 z M121 108 h5 v24 h-5 z M142 108 h5 v24 h-5 z"/></g>
+  <g class="window ln"><path d="M95 108 h14 v24 h-14 z M127 108 h14 v24 h-14 z"/></g>
+  <path class="ln-thin" d="M95 120 H109 M127 120 H141"/>
+  <!-- downstairs, behind the porch -->
+  <path class="window ln" d="M92 156 h14 v24 h-14 z M134 156 h12 v24 h-12 z"/>
+  <path class="copper-dark ln" d="M111 196 V156 H125 V196 Z"/>
+  <path class="window" d="M114 160 h8 v10 h-8 z"/>
+  <!-- the wrap-around porch roof -->
+  <path class="steel-dark ln" d="M70 146 L160 146 L186 130 L176 126 L152 140 L150 138 L86 138 L80 140 Z"/>
+  <path class="copper ln" d="M70 146 H160 V152 H70 Z"/>
+  <path class="copper-dark ln" d="M160 146 L186 130 V136 L160 152 Z"/>
+  <path class="copper ln" d="M102 146 L118 132 L134 146 Z"/>
+  <path class="stone" d="M110 144 L118 137 L126 144 Z"/>
+  <!-- porch posts, railing and floor -->
+  <g class="copper ln"><path d="M72 152 h4 v44 h-4 z M98 152 h4 v44 h-4 z M134 152 h4 v44 h-4 z M156 152 h4 v44 h-4 z M171 143 h4 v43 h-4 z M182 136 h4 v44 h-4 z"/></g>
+  <path class="ln-thin" d="M76 176 H98 M76 182 H98 M138 176 H156 M138 182 H156 M160 176 L171 169 M160 182 L171 175 M175 167 L182 162 M175 173 L182 168 M80 176 V196 M86 176 V196 M92 176 V196 M142 176 V196 M148 176 V196 M152 176 V196"/>
+  <path class="stone-side ln" d="M68 196 L160 196 L188 179 L188 184 L160 202 L68 202 Z"/>
+  <path class="stone-dark ln" d="M106 202 H130 V208 H106 Z"/>
+</svg>

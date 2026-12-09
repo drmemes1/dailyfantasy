@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Deacon Andrew Hetfield House: a small 1700s shingled farmhouse with a red door, a stone end chimney, a low stone wall and an old tree. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="92" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="112" ry="24" opacity=".35"/>
+  <!-- the old tree behind the left end -->
+  <path class="brick-side ln" d="M34 202 C38 180 40 160 36 136 L46 134 C50 160 50 182 48 202 Z"/>
+  <g class="tree-dark ln"><circle cx="24" cy="116" r="16"/><circle cx="62" cy="112" r="18"/><circle cx="40" cy="138" r="16"/></g>
+  <g class="tree ln"><circle cx="30" cy="96" r="18"/><circle cx="54" cy="86" r="20"/><circle cx="42" cy="118" r="14"/></g>
+  <!-- the gable end -->
+  <path class="stone-dark ln" d="M170 198 L184 189 V109 L177 80 L170 118 Z"/>
+  <path class="shadow" d="M170 198 L184 189 V109 L177 80 L170 118 Z"/>
+  <path class="ln-thin" d="M171 128 L184 119 M171 140 L184 131 M171 152 L184 143 M171 164 L184 155 M171 176 L184 167 M171 188 L184 179" opacity=".5"/>
+  <path class="window ln" d="M174 140 L180 136 V150 L174 154 Z"/>
+  <!-- the shingled front -->
+  <path class="stone-dark ln" d="M58 198 V118 H170 V198 Z"/>
+  <path class="ln-thin" d="M58 128 H170 M58 138 H170 M58 148 H170 M58 158 H170 M58 168 H170 M58 178 H170 M58 188 H170" opacity=".5"/>
+  <!-- the roof -->
+  <path class="steel-dark ln" d="M52 121 L174 121 L179 78 L61 78 Z"/>
+  <path class="steel-side ln" d="M174 121 L179 78 L189 108 L185 110 L179 88 L177 121 Z"/>
+  <path class="ln-thin" d="M56 106 H176 M58 92 H178" opacity=".45"/>
+  <!-- the stone chimney at the gable end -->
+  <path class="stone-side ln" d="M168 98 L176 93 V54 L168 59 Z"/>
+  <path class="stone ln" d="M152 98 V59 H168 V98 Z"/>
+  <path class="stone ln" d="M150 59 L170 59 L178 54 L158 54 Z"/>
+  <path class="stone-dark" d="M154 64 h6 v4 h-6 z M162 66 h5 v4 h-5 z M155 74 h5 v4 h-5 z M161 80 h6 v4 h-6 z M154 86 h6 v4 h-6 z M162 92 h4 v4 h-4 z"/>
+  <!-- small-paned windows -->
+  <g class="stone ln"><path d="M66 126 h16 v22 h-16 z M90 126 h16 v22 h-16 z M126 126 h16 v22 h-16 z M150 126 h14 v22 h-14 z M66 158 h16 v24 h-16 z M86 158 h16 v24 h-16 z M134 158 h16 v24 h-16 z M154 158 h12 v24 h-12 z"/></g>
+  <g class="window"><path d="M69 129 h10 v16 h-10 z M93 129 h10 v16 h-10 z M129 129 h10 v16 h-10 z M153 129 h8 v16 h-8 z M69 161 h10 v18 h-10 z M89 161 h10 v18 h-10 z M137 161 h10 v18 h-10 z M157 161 h6 v18 h-6 z"/></g>
+  <path class="ln-thin" d="M74 129 V145 M69 137 H79 M98 129 V145 M93 137 H103 M134 129 V145 M129 137 H139 M157 129 V145 M153 137 H161 M74 161 V179 M69 170 H79 M94 161 V179 M89 170 H99 M142 161 V179 M137 170 H147 M160 161 V179 M157 170 H163"/>
+  <!-- the red door with its frame -->
+  <path class="stone ln" d="M104 198 V152 H128 V198 Z"/>
+  <path class="roof ln" d="M108 198 V158 H124 V198 Z"/>
+  <path class="roof-side" d="M118 158 h6 v40 h-6 z" opacity=".7"/>
+  <path class="ln-thin" d="M108 178 H124"/>
+  <circle class="gold" cx="121" cy="180" r="1.6"/>
+  <path class="stone-side ln" d="M100 198 H132 V204 H100 Z"/>
+  <!-- the path and the low stone walls -->
+  <path class="sand ln" d="M102 204 H130 L138 232 H96 Z"/>
+  <path class="stone-side ln" d="M20 210 H92 V219 H20 Z"/>
+  <path class="stone ln" d="M20 210 L92 210 L96 205 L24 205 Z"/>
+  <path class="stone-side ln" d="M144 210 H232 V219 H144 Z"/>
+  <path class="stone ln" d="M144 210 L232 210 L236 205 L148 205 Z"/>
+  <path class="ln-thin" d="M32 210 V219 M46 210 V219 M60 210 V219 M76 210 V219 M156 210 V219 M172 210 V219 M188 210 V219 M204 210 V219 M220 210 V219 M20 214.5 H92 M144 214.5 H232" opacity=".6"/>
+</svg>

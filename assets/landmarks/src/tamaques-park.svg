@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Tamaques Park: the wide green field with a baseball diamond, a bright playground climbing frame and woods at the back. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <!-- woods at the back -->
+  <g class="tree-dark ln">
+    <circle cx="30" cy="128" r="20"/><circle cx="78" cy="110" r="22"/><circle cx="128" cy="104" r="22"/><circle cx="178" cy="108" r="22"/><circle cx="226" cy="124" r="20"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="52" cy="124" r="20"/><circle cx="102" cy="116" r="20"/><circle cx="154" cy="116" r="20"/><circle cx="202" cy="122" r="20"/>
+  </g>
+  <path class="tree-dark" d="M57 105 A17 17 0 0 1 59 143 A20 20 0 0 0 57 105 Z M107 97 A17 17 0 0 1 109 135 A20 20 0 0 0 107 97 Z M159 97 A17 17 0 0 1 161 135 A20 20 0 0 0 159 97 Z M207 103 A17 17 0 0 1 209 141 A20 20 0 0 0 207 103 Z" opacity=".9"/>
+  <!-- the field -->
+  <ellipse class="grass ln" cx="128" cy="184" rx="118" ry="44"/>
+  <ellipse class="grass-dark" cx="128" cy="194" rx="114" ry="32" opacity=".3"/>
+  <path class="grass-dark" d="M40 170 H216 M30 186 H226" opacity=".4"/>
+  <!-- the baseball diamond -->
+  <path class="sand ln" d="M72 222 L120 196 Q76 156 24 196 Z"/>
+  <path class="grass" d="M72 210 L100 196 L72 182 L44 196 Z"/>
+  <path class="ln-thin" d="M72 210 L100 196 L72 182 L44 196 Z"/>
+  <ellipse class="sand ln" cx="72" cy="196" rx="5" ry="2.5"/>
+  <g class="light ln">
+    <path d="M68 210 L72 208 L76 210 L72 213 Z M96 196 L100 194 L104 196 L100 198 Z M68 182 L72 180 L76 182 L72 184 Z M40 196 L44 194 L48 196 L44 198 Z"/>
+  </g>
+  <!-- the playground climbing frame -->
+  <ellipse class="sand" cx="176" cy="200" rx="52" ry="12"/>
+  <g class="steel ln">
+    <path d="M144 202 V128 h5 V202 Z M182 202 V128 h5 V202 Z"/>
+  </g>
+  <path class="glass-side ln" d="M188 160 L196 154 V150 L188 156 Z"/>
+  <path class="glass ln" d="M140 160 V154 H188 V160 Z"/>
+  <path class="glass-side ln" d="M140 154 L148 148 H196 L188 154 Z"/>
+  <path class="roof-side ln" d="M164 104 L200 128 L192 134 Z"/>
+  <path class="roof ln" d="M138 134 L192 134 L164 104 Z"/>
+  <path class="gold ln" d="M154 134 L178 134 L166 120 Z" opacity=".9"/>
+  <!-- the ladder -->
+  <path class="roof ln" d="M120 202 L132 160 h4 L124 202 Z M132 202 L144 160 h4 L136 202 Z"/>
+  <path class="ln" d="M124 192 h12 M127 182 h12 M130 172 h12"/>
+  <!-- the slide -->
+  <path class="gold-dark ln" d="M188 156 C206 158 210 186 230 198 L230 204 C206 192 202 166 188 164 Z"/>
+  <path class="gold ln" d="M188 152 C208 154 212 182 232 194 L230 200 C208 188 204 162 188 160 Z"/>
+  <!-- the climbing wall -->
+  <path class="copper ln" d="M149 200 V164 H182 V200 Z"/>
+  <g class="roof ln"><circle cx="157" cy="172" r="2.5"/><circle cx="174" cy="178" r="2.5"/></g>
+  <g class="gold ln"><circle cx="164" cy="186" r="2.5"/><circle cx="158" cy="194" r="2.5"/></g>
+  <g class="glass ln"><circle cx="176" cy="192" r="2.5"/><circle cx="168" cy="172" r="2.5"/></g>
+</svg>
