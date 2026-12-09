@@ -1211,6 +1211,180 @@
         "Monroe"
       ],
       "done": "2026-12-09"
+    },
+    {
+      "id": "rockaways-ny",
+      "name": "The Rockaways and Jamaica Bay, Queens",
+      "lat": 40.585,
+      "lon": -73.82,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Queens"
+      ]
+    },
+    {
+      "id": "camden-nj",
+      "name": "Camden and Cherry Hill, New Jersey",
+      "lat": 39.93,
+      "lon": -75.07,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Camden",
+        "Cherry Hill",
+        "Haddonfield",
+        "Collingswood"
+      ]
+    },
+    {
+      "id": "atlantic-city-nj",
+      "name": "Atlantic City and Margate, New Jersey",
+      "lat": 39.36,
+      "lon": -74.46,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Atlantic City",
+        "Margate City",
+        "Ventnor City",
+        "Galloway Township"
+      ]
+    },
+    {
+      "id": "ocean-city-nj",
+      "name": "Ocean City and Somers Point, New Jersey",
+      "lat": 39.27,
+      "lon": -74.6,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Ocean City",
+        "Somers Point",
+        "Upper Township"
+      ]
+    },
+    {
+      "id": "wildwood-nj",
+      "name": "The Wildwoods, New Jersey",
+      "lat": 38.99,
+      "lon": -74.82,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Wildwood",
+        "North Wildwood",
+        "Wildwood Crest",
+        "Middle Township"
+      ]
+    },
+    {
+      "id": "cape-may-nj",
+      "name": "Cape May, New Jersey",
+      "lat": 38.935,
+      "lon": -74.91,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Cape May",
+        "Lower Township",
+        "Cape May Point"
+      ]
+    },
+    {
+      "id": "new-britain-ct",
+      "name": "New Britain, Bristol and Farmington, Connecticut",
+      "lat": 41.67,
+      "lon": -72.84,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "New Britain",
+        "Bristol",
+        "Farmington",
+        "Plainville"
+      ]
+    },
+    {
+      "id": "litchfield-ct",
+      "name": "Litchfield Hills, Connecticut",
+      "lat": 41.747,
+      "lon": -73.189,
+      "radiusKm": 16,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Litchfield",
+        "Washington",
+        "Kent",
+        "Goshen"
+      ]
+    },
+    {
+      "id": "waterbury-ct",
+      "name": "Waterbury and the Naugatuck Valley, Connecticut",
+      "lat": 41.558,
+      "lon": -73.051,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Waterbury",
+        "Naugatuck",
+        "Middlebury"
+      ]
+    },
+    {
+      "id": "catskills-ny",
+      "name": "Woodstock, Phoenicia and Hunter, New York",
+      "lat": 42.1,
+      "lon": -74.2,
+      "radiusKm": 20,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Woodstock",
+        "Shandaken",
+        "Hunter",
+        "Catskill"
+      ]
+    },
+    {
+      "id": "hudson-ny",
+      "name": "Hudson, Catskill and Olana, New York",
+      "lat": 42.24,
+      "lon": -73.85,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Hudson",
+        "Catskill",
+        "Greenport",
+        "Germantown"
+      ]
+    },
+    {
+      "id": "millbrook-ny",
+      "name": "Millbrook and Dutchess County, New York",
+      "lat": 41.785,
+      "lon": -73.694,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Millbrook",
+        "Washington",
+        "Pleasant Valley",
+        "Amenia"
+      ]
     }
   ]
 }
