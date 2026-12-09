@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Union County Performing Arts Center: the old 1920s movie palace in Rahway, a brick front with a tall lit sign, a glowing marquee and doors underneath. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="112" ry="22"/>
+  <!-- the auditorium behind -->
+  <path class="brick-side ln" d="M206 120 L222 110 V60 L206 70 Z"/>
+  <path class="stone-side ln" d="M150 70 L166 60 H222 L206 70 Z"/>
+  <path class="brick-side ln" d="M150 120 V70 H206 V120 Z"/>
+  <!-- the front building -->
+  <path class="brick-side ln" d="M188 200 L202 192 V86 L188 94 Z"/>
+  <path class="stone ln" d="M56 94 L70 86 H202 L188 94 Z"/>
+  <path class="brick ln" d="M60 200 V94 H188 V200 Z"/>
+  <path class="stone ln" d="M56 100 V92 H192 V100 Z"/>
+  <path class="stone ln" d="M100 94 L124 74 L148 94 Z"/>
+  <!-- upper windows -->
+  <g class="stone ln"><path d="M70 136 V114 A8 8 0 0 1 86 114 V136 Z M162 136 V114 A8 8 0 0 1 178 114 V136 Z"/></g>
+  <g class="window"><path d="M73 134 V114 A5 5 0 0 1 83 114 V134 Z M165 134 V114 A5 5 0 0 1 175 114 V134 Z"/></g>
+  <!-- the tall blade sign with bulbs -->
+  <path class="gold-dark ln" d="M128 42 L136 38 V146 L128 150 Z"/>
+  <path class="roof ln" d="M112 42 H128 V150 H112 Z"/>
+  <path class="gold ln" d="M110 36 L120 26 L130 36 Z"/>
+  <g class="light"><circle cx="116" cy="50" r="2"/><circle cx="124" cy="50" r="2"/><circle cx="116" cy="62" r="2"/><circle cx="124" cy="62" r="2"/><circle cx="116" cy="74" r="2"/><circle cx="124" cy="74" r="2"/><circle cx="116" cy="86" r="2"/><circle cx="124" cy="86" r="2"/><circle cx="116" cy="98" r="2"/><circle cx="124" cy="98" r="2"/><circle cx="116" cy="110" r="2"/><circle cx="124" cy="110" r="2"/><circle cx="116" cy="122" r="2"/><circle cx="124" cy="122" r="2"/><circle cx="116" cy="134" r="2"/><circle cx="124" cy="134" r="2"/></g>
+  <!-- the marquee -->
+  <path class="gold-dark ln" d="M192 150 L204 144 V164 L192 170 Z"/>
+  <path class="gold ln" d="M52 150 L66 144 H204 L192 150 Z"/>
+  <path class="stone ln" d="M52 150 H192 V170 H52 Z"/>
+  <path class="roof" d="M52 150 H192 V154 H52 Z M52 166 H192 V170 H52 Z"/>
+  <g class="light"><circle cx="60" cy="160" r="2"/><circle cx="72" cy="160" r="2"/><circle cx="84" cy="160" r="2"/><circle cx="96" cy="160" r="2"/><circle cx="108" cy="160" r="2"/><circle cx="120" cy="160" r="2"/><circle cx="132" cy="160" r="2"/><circle cx="144" cy="160" r="2"/><circle cx="156" cy="160" r="2"/><circle cx="168" cy="160" r="2"/><circle cx="180" cy="160" r="2"/></g>
+  <!-- the doors -->
+  <g class="window ln"><path d="M76 200 V178 H94 V200 Z M100 200 V178 H118 V200 Z M130 200 V178 H148 V200 Z M154 200 V178 H172 V200 Z"/></g>
+  <path class="ln-thin" d="M85 178 V200 M109 178 V200 M139 178 V200 M163 178 V200"/>
+  <path class="stone-side ln" d="M54 200 H196 V206 H54 Z"/>
+</svg>

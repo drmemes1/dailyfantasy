@@ -148,7 +148,7 @@
       "radiusKm": 5,
       "minLinks": 3,
       "n": 12,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Elizabeth"
       ]
@@ -190,7 +190,7 @@
       "radiusKm": 6,
       "minLinks": 4,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Newark"
       ]

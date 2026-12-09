@@ -1793,6 +1793,486 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "boxwood-hall",
+      "qid": "Q14705450",
+      "osm": false,
+      "name": "Boxwood Hall",
+      "kind": "museum",
+      "lat": 40.66409,
+      "lon": -74.20989,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "elizabeth-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/boxwood-hall-day.png",
+        "night": "assets/landmarks/boxwood-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "George Washington visited this old house in 1789, on his way to become the very first President!",
+        "spot": "Look, Boxwood Hall, a house from long ago!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "warinanco-park",
+      "qid": "Q49576772",
+      "osm": false,
+      "name": "Warinanco Park",
+      "kind": "park",
+      "lat": 40.65523,
+      "lon": -74.24083,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "elizabeth-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/warinanco-park-day.png",
+        "night": "assets/landmarks/warinanco-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big park has a lake where ducks and geese swim, and an ice skating rink for chilly days.",
+        "spot": "Look, Warinanco Park and its lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "goethals-bridge",
+      "qid": "Q1534090",
+      "osm": false,
+      "name": "Goethals Bridge",
+      "kind": "bridge",
+      "lat": 40.63556,
+      "lon": -74.19722,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "elizabeth-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/goethals-bridge-day.png",
+        "night": "assets/landmarks/goethals-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This bridge crosses the water between New Jersey and Staten Island. Its two roads hang from cables on tall towers.",
+        "spot": "Look, the Goethals Bridge and all its cables!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ritz-theatre",
+      "qid": "Q18390506",
+      "osm": false,
+      "name": "Ritz Theatre",
+      "kind": "theatre",
+      "lat": 40.66471,
+      "lon": -74.21342,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "elizabeth-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ritz-theatre-day.png",
+        "night": "assets/landmarks/ritz-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Ritz opened long ago as a movie theatre. Now people come here to see concerts and shows.",
+        "spot": "Look, the Ritz Theatre and its tall sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-museum-of-art",
+      "qid": "Q4328346",
+      "osm": false,
+      "name": "The Newark Museum of Art",
+      "kind": "museum",
+      "lat": 40.74316,
+      "lon": -74.17176,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-museum-of-art-day.png",
+        "night": "assets/landmarks/newark-museum-of-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This is the biggest museum in New Jersey! It even has a planetarium, where you can see the stars indoors.",
+        "spot": "Look, the Newark Museum of Art!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "branch-brook-park",
+      "qid": "Q4956346",
+      "osm": false,
+      "name": "Branch Brook Park",
+      "kind": "park",
+      "lat": 40.77136,
+      "lon": -74.17564,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/branch-brook-park-day.png",
+        "night": "assets/landmarks/branch-brook-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In spring, thousands of cherry trees bloom pink here, even more than in Washington, D.C.!",
+        "spot": "Look, Branch Brook Park, home of the cherry blossoms!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "prudential-center",
+      "qid": "Q849027",
+      "osm": false,
+      "name": "Prudential Center",
+      "kind": "arena",
+      "lat": 40.73361,
+      "lon": -74.17111,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/prudential-center-day.png",
+        "night": "assets/landmarks/prudential-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big arena is home to the New Jersey Devils hockey team. People call it The Rock!",
+        "spot": "Look, the Prudential Center!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-penn-station",
+      "qid": "Q1745642",
+      "osm": false,
+      "name": "Newark Penn Station",
+      "kind": "station",
+      "lat": 40.73472,
+      "lon": -74.16417,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-penn-station-day.png",
+        "night": "assets/landmarks/newark-penn-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand old train station opened in 1935. Trains, light rail and buses all meet here.",
+        "spot": "Look, Newark Penn Station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "military-park",
+      "qid": "Q6852113",
+      "osm": false,
+      "name": "Military Park",
+      "kind": "park",
+      "lat": 40.7389,
+      "lon": -74.16958,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/military-park-day.png",
+        "night": "assets/landmarks/military-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This green park in the middle of the city is very old. Long ago soldiers trained here; now families enjoy its lawns and trees.",
+        "spot": "Look, Military Park in the middle of the city!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-jersey-performing-arts-center",
+      "qid": "Q7009294",
+      "osm": false,
+      "name": "New Jersey Performing Arts Center",
+      "kind": "concert_hall",
+      "lat": 40.74021,
+      "lon": -74.16739,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-jersey-performing-arts-center-day.png",
+        "night": "assets/landmarks/new-jersey-performing-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Music, dancing and shows from all over the world come to this big arts center. It is home to the New Jersey Symphony.",
+        "spot": "Look, the Performing Arts Center and its big glass front!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "weequahic-park",
+      "qid": "Q7979595",
+      "osm": false,
+      "name": "Weequahic Park",
+      "kind": "park",
+      "lat": 40.70229,
+      "lon": -74.20115,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/weequahic-park-day.png",
+        "night": "assets/landmarks/weequahic-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park has a big lake with a path that goes all the way around it, and a golf course too.",
+        "spot": "Look, Weequahic Park and its big lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-liberty-international-airport",
+      "qid": "Q466786",
+      "osm": false,
+      "name": "Newark Liberty International Airport",
+      "kind": "airport",
+      "lat": 40.6925,
+      "lon": -74.1686,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-liberty-international-airport-day.png",
+        "night": "assets/landmarks/newark-liberty-international-airport-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Big jets take off from this airport to cities all around the world. Look up, you might spot one!",
+        "spot": "Look, the airport's tall control tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-riverfront-park",
+      "qid": "Q52430652",
+      "osm": false,
+      "name": "Newark Riverfront Park",
+      "kind": "park",
+      "lat": 40.73765,
+      "lon": -74.16367,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-riverfront-park-day.png",
+        "night": "assets/landmarks/newark-riverfront-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park runs along the Passaic River and has a bright orange boardwalk to walk on!",
+        "spot": "Look, the orange boardwalk by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sports-illustrated-stadium",
+      "qid": "Q761682",
+      "osm": false,
+      "name": "Sports Illustrated Stadium",
+      "kind": "stadium",
+      "lat": 40.73686,
+      "lon": -74.15029,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sports-illustrated-stadium-day.png",
+        "night": "assets/landmarks/sports-illustrated-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This soccer stadium is home to the New York Red Bulls. Its roof stretches over the seats to keep the fans dry.",
+        "spot": "Look, the soccer stadium!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "seated-lincoln",
+      "qid": "Q7441987",
+      "osm": false,
+      "name": "Seated Lincoln",
+      "kind": "statue",
+      "lat": 40.73709,
+      "lon": -74.17792,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/seated-lincoln-day.png",
+        "night": "assets/landmarks/seated-lincoln-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Abraham Lincoln sits on a long bench here, with room beside him. The same artist later carved Mount Rushmore!",
+        "spot": "Look, Abraham Lincoln sitting on his bench!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

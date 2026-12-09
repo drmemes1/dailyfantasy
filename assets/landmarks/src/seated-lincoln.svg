@@ -37,7 +37,10 @@
   <path class="copper-light ln" d="M160 92 L171 102 L182 92 Z"/>
   <path class="copper ln" d="M165 92 V84 H177 V92 Z"/>
   <ellipse class="copper ln" cx="171" cy="72" rx="11" ry="13"/>
-  <path class="copper-dark ln" d="M160 74 Q160 90 171 92 Q182 90 182 74 Q178 84 171 84 Q164 84 160 74 Z"/>
+  <path class="copper-dark ln" d="M161 76 Q162 92 171 93 Q180 92 181 76 Q177 86 171 86 Q165 86 161 76 Z"/>
+  <path class="copper-light" d="M165 80 Q171 83 177 80" opacity=".9"/>
+  <path class="ln-thin" d="M168 79 Q171 81 174 79"/>
   <path class="copper-dark ln" d="M160 70 Q160 56 171 57 Q182 56 182 70 Q178 62 171 63 Q164 62 160 70 Z"/>
-  <path class="copper-light" d="M164 68 q2 -3 4 0 z M174 68 q2 -3 4 0 z"/>
+  <path class="copper-dark" d="M164 70 h4 v2 h-4 z M174 70 h4 v2 h-4 z"/>
+  <path class="copper-light" d="M163 64 q8 -4 16 0 v2 q-8 -3 -16 0 z" opacity=".8"/>
 </svg>
