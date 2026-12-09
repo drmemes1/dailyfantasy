@@ -1031,6 +1031,344 @@
         "fact": "Lincoln Center is where ballet dancers, opera singers and orchestras perform, and its big fountain dances with water!",
         "spot": "We found Lincoln Center!"
       }
+    },
+    {
+      "id": "mindowaskin-park",
+      "qid": null,
+      "osm": true,
+      "name": "Mindowaskin Park",
+      "kind": "park",
+      "lat": 40.6557,
+      "lon": -74.34785,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "park in Westfield, New Jersey"
+      },
+      "area": "westfield-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Mindowaskin Park has a pond right in the middle of downtown Westfield, where ducks and geese paddle around.",
+        "spot": "There's Mindowaskin Park and its duck pond!"
+      }
+    },
+    {
+      "id": "miller-cory-house",
+      "qid": null,
+      "osm": true,
+      "name": "Miller-Cory House",
+      "kind": "museum",
+      "lat": 40.66265,
+      "lon": -74.34998,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "museum in Westfield, New Jersey"
+      },
+      "area": "westfield-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Miller-Cory House is a farmhouse built around 1740, before America was even a country! Volunteers show how families cooked over an open fire long ago.",
+        "spot": "Look, the Miller-Cory House, a farmhouse from long ago!"
+      }
+    },
+    {
+      "id": "echo-lake-park",
+      "qid": null,
+      "osm": true,
+      "name": "Echo Lake Park",
+      "kind": "park",
+      "lat": 40.67732,
+      "lon": -74.34182,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "park in Westfield, New Jersey"
+      },
+      "area": "westfield-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Echo Lake Park has a lake where families go fishing and walk along the water, and lots of ducks and geese live there too.",
+        "spot": "We found Echo Lake Park!"
+      }
+    },
+    {
+      "id": "tamaques-park",
+      "qid": null,
+      "osm": true,
+      "name": "Tamaques Park",
+      "kind": "park",
+      "lat": 40.6295,
+      "lon": -74.33874,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "park in Westfield, New Jersey"
+      },
+      "area": "westfield-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Tamaques Park is one of the biggest parks in Westfield, with fields, playgrounds and woods to explore.",
+        "spot": "There's Tamaques Park!"
+      }
+    },
+    {
+      "id": "westfield-memorial-library",
+      "qid": null,
+      "osm": true,
+      "name": "Westfield Memorial Library",
+      "kind": "library",
+      "lat": 40.65643,
+      "lon": -74.3424,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "library in Westfield, New Jersey"
+      },
+      "area": "westfield-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Westfield Memorial Library has thousands and thousands of books, and anyone with a library card can borrow them for free!",
+        "spot": "There's the Westfield library, full of books!"
+      }
+    },
+    {
+      "id": "trailside-nature-and-science-center",
+      "qid": null,
+      "osm": true,
+      "name": "Trailside Nature and Science Center",
+      "kind": "museum",
+      "lat": 40.68399,
+      "lon": -74.37273,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "museum in Mountainside, New Jersey"
+      },
+      "area": "mountainside-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Trailside was the very first nature center in New Jersey. Inside you can meet live animals, like turtles and snakes, up close!",
+        "spot": "We found Trailside Nature Center!"
+      }
+    },
+    {
+      "id": "watchung-reservation",
+      "qid": null,
+      "osm": true,
+      "name": "Watchung Reservation",
+      "kind": "park",
+      "lat": 40.68329,
+      "lon": -74.38074,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "park in Mountainside, New Jersey"
+      },
+      "area": "mountainside-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Watchung Reservation is a huge forest with a lake called Lake Surprise, and an old village in the woods that people left long ago!",
+        "spot": "Look, the Watchung Reservation, a giant forest!"
+      }
+    },
+    {
+      "id": "deacon-andrew-hetfield-house",
+      "qid": null,
+      "osm": true,
+      "name": "Deacon Andrew Hetfield House",
+      "kind": "museum",
+      "lat": 40.67243,
+      "lon": -74.35791,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "museum in Mountainside, New Jersey"
+      },
+      "area": "mountainside-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Deacon Andrew Hetfield House is a farmhouse from the 1700s that is now a little museum about how families lived long ago.",
+        "spot": "There's the old Hetfield House!"
+      }
+    },
+    {
+      "id": "nomahegan-park",
+      "qid": null,
+      "osm": true,
+      "name": "Nomahegan Park",
+      "kind": "park",
+      "lat": 40.66955,
+      "lon": -74.31404,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "park in Cranford, New Jersey"
+      },
+      "area": "cranford-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Nomahegan Park sits beside the Rahway River. Cranford is nicknamed the Venice of New Jersey because people paddle canoes along the river!",
+        "spot": "We found Nomahegan Park, by the river!"
+      }
+    },
+    {
+      "id": "crane-phillips-house",
+      "qid": null,
+      "osm": true,
+      "name": "Crane-Phillips House",
+      "kind": "museum",
+      "lat": 40.65797,
+      "lon": -74.30189,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "museum in Cranford, New Jersey"
+      },
+      "area": "cranford-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Crane-Phillips House is a museum that shows how a family lived more than 150 years ago, with furniture and clothes from long ago.",
+        "spot": "There's the Crane-Phillips House!"
+      }
+    },
+    {
+      "id": "historic-fanwood-train-station-park",
+      "qid": null,
+      "osm": true,
+      "name": "Fanwood Train Station",
+      "kind": "station",
+      "lat": 40.64133,
+      "lon": -74.3859,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "park in Scotch Plains and Fanwood, New Jersey"
+      },
+      "area": "scotch-plains-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Fanwood's train station was built in the 1870s, back when trains puffed steam, and trains still stop there today!",
+        "spot": "Look, the old Fanwood train station!"
+      }
+    },
+    {
+      "id": "reeves-reed-arboretum",
+      "qid": null,
+      "osm": true,
+      "name": "Reeves-Reed Arboretum",
+      "kind": "garden",
+      "lat": 40.72599,
+      "lon": -74.34963,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "garden in Summit and New Providence, New Jersey"
+      },
+      "area": "summit-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Reeves-Reed Arboretum has a hillside bowl that fills with thousands of yellow daffodils every spring!",
+        "spot": "There's Reeves-Reed Arboretum!"
+      }
+    },
+    {
+      "id": "summit-playhouse",
+      "qid": null,
+      "osm": true,
+      "name": "Summit Playhouse",
+      "kind": "theatre",
+      "lat": 40.71514,
+      "lon": -74.36527,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {
+        "description": "theatre in Summit and New Providence, New Jersey"
+      },
+      "area": "summit-nj",
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Summit Playhouse is a small theatre where neighbours put on plays, and it has been doing it for about a hundred years!",
+        "spot": "We found the Summit Playhouse!"
+      }
     }
   ],
   "found": {
