@@ -1,14 +1,12 @@
 # Every push and pull request: the content, logic and database tests, then a build and the quick browser tests
-# (the screens, the location and safety tests). The full browser suite with the simulated drives takes about
-# 40 minutes, so until the drives run on fast-forwarded time it runs nightly and on demand ("Run workflow").
+# (the screens, the location and safety tests). The full browser suite with the simulated drives (about 40 minutes)
+# runs only when the owner asks for it: Actions, tests, "Run workflow".
 # Nothing here deploys; Vercel deploys main on its own.
 name: tests
 on:
   push:
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '17 7 * * *'
 permissions:
   contents: read
 concurrency:
@@ -53,5 +51,5 @@ jobs:
           restore-keys: voice-
       - run: bash build.sh
       - run: npx playwright install --with-deps chromium
-      # Quick on pushes and pull requests; everything (with the simulated drives) nightly and on demand.
+      # Quick on pushes and pull requests; everything (with the simulated drives) only from "Run workflow".
       - run: node tests/browser/run.js ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && '--quick' || '' }}
