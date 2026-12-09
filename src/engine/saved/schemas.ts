@@ -78,6 +78,15 @@ export const SAVED = {
     schema: z.object({ silly: z.optional(onOff), treasures: z.optional(z.enum(['off', 'nearby', 'everywhere'])) }),
     empty: {} as { silly?: 'on' | 'off'; treasures?: 'off' | 'nearby' | 'everywhere' },
   },
+  // Owner tester mode (docs/LISTENING.md): switched on from the tester page by the owner's account (an admin with every
+  // permission), on this device only, until the date given; the page checks the account again on every visit. It makes
+  // on-device features and the test tools available; it never turns on any cloud speech for children. New key, no old
+  // data, so it needs no migration.
+  tester: {
+    old: 'groo_tester', json: true,
+    schema: z.object({ uid: z.optional(z.string()), until: z.optional(z.number()) }),
+    empty: {} as { uid?: string; until?: number },
+  },
 } as const;
 
 export type SavedName = keyof typeof SAVED;

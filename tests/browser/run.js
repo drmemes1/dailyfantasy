@@ -9,7 +9,7 @@ const { serve, ARGS, checker, PUBLIC } = require('./lib');
 (async () => {
   if (!fs.existsSync(path.join(PUBLIC, 'index.html'))) { console.error('public/ is missing: run `bash build.sh` first'); process.exit(2); }
   const only = process.argv[2] || '';
-  const tests = [...require('./screens'), ...require('./location'), ...require('./surprises'), ...require('./saved'), ...require('./cloud'), ...require('../simulated-drives/drives'), ...require('../simulated-drives/cards'), ...require('../simulated-drives/voice')].filter(([name]) => name.includes(only));
+  const tests = [...require('./screens'), ...require('./location'), ...require('./surprises'), ...require('./saved'), ...require('./cloud'), ...require('./listening'), ...require('../simulated-drives/drives'), ...require('../simulated-drives/cards'), ...require('../simulated-drives/voice')].filter(([name]) => name.includes(only));
   const server = await serve();
   const browser = await chromium.launch({ args: ARGS });
   const c = checker();

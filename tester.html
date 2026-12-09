@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Groo · Tester tools</title>
+  <style>
+    :root { --bg: #0f141b; --panel: #1a222c; --line: #2a3441; --text: #e8edf2; --muted: #9aa7b4; --accent: #b8e986; --accent-ink: #18210f; --bad: #ff9b8a; }
+    @media (prefers-color-scheme: light) { :root { --bg: #f4f6f8; --panel: #fff; --line: #dde3ea; --text: #17202a; --muted: #5b6875; --accent: #5f9e1f; --accent-ink: #fff; --bad: #b3261e; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 28px; margin: 0 0 4px; } h1 b { color: var(--accent); }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    p.muted, .muted { color: var(--muted); }
+    section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 16px 0; }
+    label { display: block; font-size: 15px; color: var(--muted); margin: 12px 0 4px; }
+    input, select { width: 100%; font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; margin-top: 14px; min-height: 48px; }
+    button.quiet { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    ul { list-style: none; padding: 0; margin: 0; } li { padding: 10px 0; border-top: 1px solid var(--line); } li:first-child { border-top: 0; }
+    .msg { margin-top: 12px; } .msg.bad { color: var(--bad); }
+    h3 { font-size: 16px; margin: 18px 0 6px; color: var(--muted); font-weight: 600; }
+    .fam { padding: 16px 0; } .fam > strong { font-size: 20px; }
+    .tick { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; color: var(--text); font-size: 17px; }
+    .tick input { width: 22px; height: 22px; margin-top: 3px; flex: none; }
+    .tick small { display: block; color: var(--muted); font-size: 14px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+    .item button { margin-top: 0; }
+    #pair-code { font: 700 26px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; text-transform: uppercase; }
+    [hidden] { display: none !important; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 10px; }
+    th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+    td.n, th.n { text-align: right; white-space: nowrap; }
+    .pass { color: var(--accent); font-weight: 700; } .fail { color: var(--bad); font-weight: 700; }
+    .bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin-top: 8px; } .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+    .cover { position: fixed; inset: 0; background: var(--bg); display: grid; place-items: center; text-align: center; padding: 24px; z-index: 9; }
+    .cover p { max-width: 420px; }
+    pre { white-space: pre-wrap; font-size: 13px; background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+<div class="cover" id="parkwait" hidden><div><h2>Park to use the tester tools</h2><p class="muted">Nobody touches the screen while the car is moving. This page opens once the car has been still for a few seconds.</p><p class="muted" id="pwwhy"></p></div></div>
+<main id="page">
+  <h1><b>groo.</b> Tester tools</h1>
+  <p class="muted">For the owner, while parked. Nothing here records or sends anyone's voice.</p>
+
+  <section id="mode">
+    <h2>Tester mode</h2>
+    <p id="mode-state" class="muted">Checking…</p>
+    <div id="mode-signin" hidden>
+      <p class="muted">Sign in with the owner's account to switch tester mode on for this device.</p>
+      <form id="email-form"><label for="email">Owner email</label><input id="email" type="email" autocomplete="email" required><button>Email me a code</button></form>
+      <form id="code-form" hidden><label for="code">Code from the email</label><input id="code" inputmode="numeric" autocomplete="one-time-code" required><button>Sign in</button></form>
+    </div>
+    <button id="mode-on" hidden>Turn tester mode on for this device</button>
+    <button id="mode-off" class="quiet" hidden>Turn tester mode off</button>
+    <p class="msg" id="mode-msg" role="status"></p>
+  </section>
+
+  <section id="bench" hidden>
+    <h2>Speech bench</h2>
+    <p class="muted">Downloads each model once (then it is kept on this device), recognizes 12 three-second clips of synthetic voices, clean and with road noise, and checks the limits: a result within 1.5 seconds (3 seconds at most) and a smooth screen while it works.</p>
+    <div id="env"></div>
+    <div id="models"></div>
+    <label class="tick"><input type="checkbox" id="noise" checked><span>Also run each clip with road noise mixed in</span></label>
+    <button id="run">Download and run the bench</button>
+    <div id="progress" hidden><p id="progress-text" class="muted"></p><div class="bar"><i id="progress-bar"></i></div></div>
+    <div id="results"></div>
+    <button id="copy" class="quiet" hidden>Copy the results</button>
+    <p class="msg" id="bench-msg" role="status"></p>
+  </section>
+
+  <section id="try" hidden>
+    <h2>Try your own voice</h2>
+    <p class="muted">Grown-ups only. Records three seconds into memory, recognizes it here on this device, shows the words, then forgets both. Nothing is saved or sent.</p>
+    <button id="try-go" class="quiet">Record 3 seconds</button>
+    <p id="try-out" class="msg" role="status"></p>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script type="module" src="/src/tester/main.ts"></script>
+</body>
+</html>

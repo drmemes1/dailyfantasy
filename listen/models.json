@@ -1,0 +1,9 @@
+{
+  "about": "On-device speech recognition models (docs/LISTENING.md). The build downloads each from Hugging Face once, into .cache/models, and serves them from our own domain at /models/<id>/. The game never fetches a model from anywhere else.",
+  "files": ["config.json", "generation_config.json", "preprocessor_config.json", "tokenizer.json", "tokenizer_config.json", "onnx/encoder_model_quantized.onnx", "onnx/decoder_model_merged_quantized.onnx"],
+  "models": [
+    {"id": "moonshine-tiny", "repo": "onnx-community/moonshine-tiny-ONNX", "name": "Moonshine tiny", "dtype": "q8"},
+    {"id": "moonshine-base", "repo": "onnx-community/moonshine-base-ONNX", "name": "Moonshine base", "dtype": "q8"},
+    {"id": "whisper-tiny", "repo": "onnx-community/whisper-tiny.en", "name": "Whisper tiny (English)", "dtype": "q8"}
+  ]
+}

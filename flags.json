@@ -19,6 +19,7 @@
     "childVoiceCloud": false,
     "voiceAi": false,
     "surprises": false,
-    "teslaLink": false
+    "teslaLink": false,
+    "onDeviceListening": false
   }
 }

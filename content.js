@@ -76,6 +76,7 @@ const Flags = (() => {
     try { flags = (await (await fetch('flags.json', { cache: 'no-cache' })).json()).flags || {}; } catch (e) { flags = {}; }
     const q = new URLSearchParams(location.search).get('flags');
     if (q) for (const f of q.split(',')) { const n = f.trim(); if (n) flags[n.replace(/^-/, '')] = !n.startsWith('-'); }
+    try { if (GrooEngine.saved.get("tester").until > Date.now()) flags.onDeviceListening = true } catch (e) { }   // tester mode
     return flags;
   }
   return { load, on: name => !!flags[name], all: () => ({ ...flags }), _set: f => { flags = f; } };

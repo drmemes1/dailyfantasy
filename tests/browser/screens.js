@@ -25,8 +25,10 @@ module.exports = [
     // still, its own location watch, about 1.6 KB) is part of every visit.
     // The family Tesla's hooks (loading tesla.js with its flag on, the cover's gear unlock and the arrival moments, about
     // 0.8 KB); the layer itself is tesla.js, fetched only with teslaLink on and not counted here.
+    // Owner tester mode's hooks (onDeviceListening on in tester mode, the Grown-ups row, about 0.35 KB); the speech worker
+    // and the tester page are fetched only when used and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 185000, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(bytes <= 185400, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });

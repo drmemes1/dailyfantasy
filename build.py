@@ -9,9 +9,14 @@ shutil.rmtree(S + "/audio", ignore_errors=True)   # no stale recordings from ear
 os.makedirs(S + "/audio", exist_ok=True)
 for f in ("tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.json", "places.json", "content.js", "family.js", "together.js", "book.js", "front.js"):
     shutil.copy(f, f"{S}/{f}")
-for d in ("routes", "vendor", "assets", ".well-known"):   # .well-known: the Tesla public key (docs/TESLA.md)
+for d in ("routes", "vendor", "assets", ".well-known", "bench"):   # .well-known: the Tesla public key (docs/TESLA.md)
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
         shutil.copytree(d, f"{S}/{d}", dirs_exist_ok=True)
+# On-device listening (docs/LISTENING.md): the speech models and the browser runtime, served from our own domain.
+subprocess.check_call([sys.executable, "tools/fetch_models.py"])
+os.makedirs(S + "/vendor/ort", exist_ok=True)
+for f in ("ort-wasm-simd-threaded.asyncify.mjs", "ort-wasm-simd-threaded.asyncify.wasm"):
+    shutil.copy("node_modules/onnxruntime-web/dist/" + f, S + "/vendor/ort/" + f)
 # Juniper's voice (chosen by the owner from the samples, 9 December 2026): Piper's Southern English female voice.
 NAME, PACE = "en-gb-southern_english_female-low", 1.05
 URL = f"https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-{NAME}.tar.gz"
