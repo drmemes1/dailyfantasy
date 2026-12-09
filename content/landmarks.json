@@ -19041,6 +19041,454 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "new-england-air-museum",
+      "qid": null,
+      "osm": true,
+      "name": "New England Air Museum",
+      "kind": "museum",
+      "lat": 41.94756,
+      "lon": -72.69144,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "windsor-locks-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-england-air-museum-day.png",
+        "night": "assets/landmarks/new-england-air-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is full of real airplanes and helicopters, from very old ones to big jets. Some have cockpits you can climb into!",
+        "spot": "Look, the New England Air Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-trolley-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Connecticut Trolley Museum",
+      "kind": "museum",
+      "lat": 41.93139,
+      "lon": -72.59472,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "windsor-locks-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-trolley-museum-day.png",
+        "night": "assets/landmarks/connecticut-trolley-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At this museum you can ride real old trolleys, the electric streetcars people rode around town long ago.",
+        "spot": "Look, the trolley museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bradley-international-airport",
+      "qid": "Q1420233",
+      "osm": false,
+      "name": "Bradley International Airport",
+      "kind": "airport",
+      "lat": 41.93917,
+      "lon": -72.68333,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "windsor-locks-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bradley-international-airport-day.png",
+        "night": "assets/landmarks/bradley-international-airport-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bradley is the biggest airport in Connecticut. Planes take off from here every day to cities all over the country.",
+        "spot": "Look up, maybe a plane from Bradley Airport!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wadsworth-mansion-at-long-hill",
+      "qid": "Q7959348",
+      "osm": false,
+      "name": "Wadsworth Mansion at Long Hill",
+      "kind": "landmark_building",
+      "lat": 41.53545,
+      "lon": -72.676,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "middletown-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wadsworth-mansion-at-long-hill-day.png",
+        "night": "assets/landmarks/wadsworth-mansion-at-long-hill-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand mansion with tall white columns is more than 100 years old, and the woods around it have trails to explore.",
+        "spot": "Look, the Wadsworth Mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "meriden-green",
+      "qid": "Q139740363",
+      "osm": false,
+      "name": "Meriden Green",
+      "kind": "park",
+      "lat": 41.53917,
+      "lon": -72.79907,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "middletown-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/meriden-green-day.png",
+        "night": "assets/landmarks/meriden-green-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Meriden Green is a big park in the middle of the city, with a winding brook, little bridges and lawns that help keep floods away.",
+        "spot": "Look, Meriden Green!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "slater-memorial-museum",
+      "qid": "Q7538903",
+      "osm": false,
+      "name": "Slater Memorial Museum",
+      "kind": "museum",
+      "lat": 41.53645,
+      "lon": -72.08113,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/slater-memorial-museum-day.png",
+        "night": "assets/landmarks/slater-memorial-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big stone museum is filled with copies of famous statues from long ago, like ones from ancient Greece and Rome.",
+        "spot": "Look, the Slater Museum and its tall tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "leffingwell-house-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Leffingwell House Museum",
+      "kind": "museum",
+      "lat": 41.54489,
+      "lon": -72.08859,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/leffingwell-house-museum-day.png",
+        "night": "assets/landmarks/leffingwell-house-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This wooden house is more than 300 years old and was once a busy inn. Today it is a museum about life long ago.",
+        "spot": "Look, the old Leffingwell House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "yantic-falls",
+      "qid": null,
+      "osm": true,
+      "name": "Yantic Falls",
+      "kind": "waterfall",
+      "lat": 41.53417,
+      "lon": -72.08987,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/yantic-falls-day.png",
+        "night": "assets/landmarks/yantic-falls-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Here the Yantic River crashes down a rocky waterfall into a deep, narrow gorge, with a footbridge high above it.",
+        "spot": "Look, Yantic Falls!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "dodd-stadium",
+      "qid": null,
+      "osm": true,
+      "name": "Dodd Stadium",
+      "kind": "stadium",
+      "lat": 41.57452,
+      "lon": -72.10611,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/dodd-stadium-day.png",
+        "night": "assets/landmarks/dodd-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Dodd Stadium is a baseball park where families come to cheer at summer games under the lights.",
+        "spot": "Look, Dodd Stadium, the ballpark!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tantaquidgeon-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Tantaquidgeon Museum",
+      "kind": "museum",
+      "lat": 41.47431,
+      "lon": -72.09954,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tantaquidgeon-museum-day.png",
+        "night": "assets/landmarks/tantaquidgeon-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This is the oldest museum in America owned and run by Native Americans. It shares the story of the Mohegan people.",
+        "spot": "Look, the Tantaquidgeon Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "roseland-cottage",
+      "qid": "Q7368220",
+      "osm": false,
+      "name": "Roseland Cottage",
+      "kind": "landmark_building",
+      "lat": 41.94909,
+      "lon": -71.97684,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/roseland-cottage-day.png",
+        "night": "assets/landmarks/roseland-cottage-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This bright pink house with pointy roofs was a summer home long ago. Its barn holds one of the oldest indoor bowling alleys in America!",
+        "spot": "Look, the pink Roseland Cottage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cargill-falls",
+      "qid": null,
+      "osm": true,
+      "name": "Cargill Falls",
+      "kind": "waterfall",
+      "lat": 41.915,
+      "lon": -71.91167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cargill-falls-day.png",
+        "night": "assets/landmarks/cargill-falls-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Right in the middle of Putnam, the Quinebaug River pours over Cargill Falls, which once powered a big mill.",
+        "spot": "Look, Cargill Falls!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bradley-playhouse",
+      "qid": null,
+      "osm": true,
+      "name": "Bradley Playhouse",
+      "kind": "theatre",
+      "lat": 41.91552,
+      "lon": -71.90873,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bradley-playhouse-day.png",
+        "night": "assets/landmarks/bradley-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old theatre has been putting on plays and shows for more than 100 years.",
+        "spot": "Look, the Bradley Playhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "roseland-park",
+      "qid": null,
+      "osm": true,
+      "name": "Roseland Park",
+      "kind": "park",
+      "lat": 41.95514,
+      "lon": -71.96206,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/roseland-park-day.png",
+        "night": "assets/landmarks/roseland-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Roseland Park has green lawns and big shade trees beside Roseland Lake, a lovely spot for a picnic.",
+        "spot": "Look, Roseland Park and the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
