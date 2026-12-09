@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Heritage Glass Museum: a small brick museum in Glassboro, with big shining glass bottles, a jug and a vase on display in front of it. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="22" opacity=".35"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M200 168 L214 160 V84 L200 92 Z"/>
+  <path class="brick ln" d="M56 168 V92 H200 V168 Z"/>
+  <path class="roof ln" d="M50 94 L206 94 L218 84 L64 72 Z" opacity="0"/>
+  <path class="roof ln" d="M52 92 L204 92 L190 64 L66 64 Z"/>
+  <path class="roof-side ln" d="M204 92 L218 84 L204 58 L190 64 Z"/>
+  <path class="stone ln" d="M52 98 V91 H204 V98 Z"/>
+  <path class="window" d="M70 108 h20 v22 h-20 z M166 108 h20 v22 h-20 z"/>
+  <path class="ln-thin" d="M80 108 V130 M70 119 H90 M176 108 V130 M166 119 H186"/>
+  <path class="stone ln" d="M114 168 V122 A14 14 0 0 1 142 122 V168 Z"/>
+  <path class="window" d="M118 168 V123 A10 10 0 0 1 138 123 V168 Z"/>
+  <!-- big glass pieces in front -->
+  <path class="glass ln" d="M58 206 C48 206 46 196 48 186 C50 176 58 172 58 160 V146 H70 V160 C70 172 78 176 80 186 C82 196 80 206 70 206 Z"/>
+  <path class="light" d="M54 186 C54 178 58 176 60 170 L62 172 C60 178 57 180 57 188 Z" opacity=".8"/>
+  <path class="glass-side ln" d="M56 146 H72 V140 H56 Z"/>
+  <path class="copper ln" d="M96 210 C86 210 84 200 86 192 C88 184 96 182 96 172 V166 H106 V172 C106 182 114 184 116 192 C118 200 116 210 106 210 Z"/>
+  <path class="copper-light" d="M91 194 C92 188 95 186 97 182 L99 184 C97 188 94 190 94 196 Z" opacity=".9"/>
+  <path class="gold ln" d="M160 210 C150 210 146 196 150 186 C154 176 164 176 168 186 C172 196 170 210 160 210 Z"/>
+  <path class="gold ln" d="M154 182 L156 172 H166 L168 182 Z"/>
+  <path class="gold-dark ln" d="M168 188 C178 186 180 196 170 200" fill="none"/>
+  <path class="glass ln" d="M194 210 C186 210 182 202 184 194 L190 168 H198 L204 194 C206 202 202 210 194 210 Z"/>
+  <path class="glass-side" d="M196 170 L202 194 C203 202 200 208 196 209 Z" opacity=".8"/>
+  <path class="glass-side ln" d="M188 168 h12 v-5 h-12 z"/>
+</svg>

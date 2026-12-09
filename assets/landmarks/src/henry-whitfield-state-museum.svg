@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Henry Whitfield State Museum: the old grey fieldstone house from the 1600s, with a very steep roof, a huge stone chimney at one end and small leaded windows. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="24" opacity=".35"/>
+  <!-- the main stone house -->
+  <path class="stone-side ln" d="M178 196 L194 186 V126 L178 136 Z"/>
+  <path class="stone-dark ln" d="M42 196 V136 H178 V196 Z"/>
+  <!-- fieldstones -->
+  <g class="stone-side ln">
+    <path d="M48 150 h14 v8 h-14 z M70 144 h18 v9 h-18 z M96 152 h16 v8 h-16 z M120 144 h14 v8 h-14 z M146 150 h18 v8 h-18 z"/>
+    <path d="M54 176 h18 v8 h-18 z M84 172 h14 v8 h-14 z M136 176 h16 v8 h-16 z M160 170 h12 v8 h-12 z"/>
+  </g>
+  <!-- the very steep roof -->
+  <path class="steel-dark ln" d="M34 138 L96 62 L186 62 L186 70 L178 136 L34 138 Z"/>
+  <path class="steel-dark ln" d="M34 138 L96 62 L158 138 Z"/>
+  <path class="steel-side ln" d="M96 62 L176 62 L196 128 L178 138 L158 138 Z"/>
+  <path class="ln-thin" d="M50 118 L146 118 M66 98 L130 98 M80 80 L114 80"/>
+  <!-- the huge stone chimney -->
+  <path class="stone-side ln" d="M168 136 L178 130 V44 L168 50 Z"/>
+  <path class="stone-dark ln" d="M146 136 V50 H168 V136 Z"/>
+  <path class="stone-side ln" d="M144 50 L156 43 H180 L168 50 Z"/>
+  <path class="ln-thin" d="M146 70 H168 M146 92 H168 M146 114 H168"/>
+  <!-- small leaded windows and the door -->
+  <path class="stone ln" d="M56 158 h20 v18 h-20 z M110 158 h20 v18 h-20 z M146 156 h20 v18 h-20 z"/>
+  <path class="window" d="M58 160 h16 v14 h-16 z M112 160 h16 v14 h-16 z M148 158 h16 v14 h-16 z"/>
+  <path class="ln-thin" d="M66 160 V174 M58 167 H74 M120 160 V174 M112 167 H128 M156 158 V172 M148 165 H164"/>
+  <path class="roof-side ln" d="M84 196 V166 H102 V196 Z"/>
+  <circle class="gold" cx="98" cy="182" r="1.6"/>
+  <path class="stone ln" d="M80 126 h16 v10 h-16 z"/>
+  <path class="window" d="M82 128 h12 v7 h-12 z"/>
+</svg>

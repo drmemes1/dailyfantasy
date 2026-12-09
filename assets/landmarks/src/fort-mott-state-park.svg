@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Mott State Park: the long grassy-topped concrete gun batteries by the Delaware River, with the square lookout tower and shady trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <path class="water ln" d="M10 104 L246 104 L246 132 L10 132 Z"/>
+  <path class="water-dark" d="M10 120 L246 120 L246 132 L10 132 Z" opacity=".5"/>
+  <ellipse class="grass" cx="128" cy="196" rx="118" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="204" rx="118" ry="26" opacity=".35"/>
+  <!-- grassy earth bank on top of the battery -->
+  <path class="grass ln" d="M22 150 C40 120 80 112 128 112 C176 112 216 120 234 150 Z"/>
+  <path class="grass-dark" d="M150 116 C190 118 220 128 234 150 L200 150 C196 134 176 124 150 120 Z" opacity=".6"/>
+  <!-- the concrete battery wall with openings -->
+  <path class="stone-side ln" d="M226 196 L238 188 L238 146 L226 152 Z"/>
+  <path class="stone ln" d="M26 196 L226 196 L226 152 L26 152 Z"/>
+  <path class="stone-dark ln" d="M18 152 L234 152 L238 146 L22 146 Z"/>
+  <g class="window ln">
+    <path d="M42 196 V172 A9 9 0 0 1 60 172 V196 Z M90 196 V172 A9 9 0 0 1 108 172 V196 Z M146 196 V172 A9 9 0 0 1 164 172 V196 Z M194 196 V172 A9 9 0 0 1 212 172 V196 Z"/>
+  </g>
+  <path class="stone-side ln" d="M116 196 L116 168 L138 168 L138 196 Z"/>
+  <path class="stone-dark ln" d="M118 196 L120 168 M136 196 L134 168 M118 186 H136 M118 177 H136"/>
+  <!-- the lookout tower -->
+  <path class="stone-side ln" d="M182 126 L190 121 V66 L182 71 Z"/>
+  <path class="stone ln" d="M156 126 V71 H182 V126 Z"/>
+  <path class="stone-dark ln" d="M152 71 L156 64 H190 L186 71 Z"/>
+  <path class="window" d="M162 78 h14 v8 h-14 z M164 100 h4 v10 h-4 z M171 100 h4 v10 h-4 z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="34" cy="120" r="13"/><circle cx="226" cy="114" r="12"/></g>
+  <g class="tree ln"><circle cx="48" cy="112" r="12"/><circle cx="212" cy="106" r="11"/><circle cx="20" cy="190" r="9"/><circle cx="240" cy="196" r="9"/></g>
+</svg>

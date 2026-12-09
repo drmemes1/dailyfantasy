@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Guilford Green: the big, old New England town green, crossed by footpaths under tall shade trees, with white wooden houses and shops all around it. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="104" ry="16"/>
+  <!-- white clapboard buildings along the far side -->
+  <path class="stone-side ln" d="M64 112 L72 107 V78 L64 83 Z"/>
+  <path class="stone ln" d="M22 112 V83 H64 V112 Z"/>
+  <path class="roof ln" d="M18 84 L43 62 L68 84 Z"/>
+  <path class="window" d="M28 90 h6 v8 h-6 z M40 90 h6 v8 h-6 z M52 90 h6 v8 h-6 z"/>
+  <path class="stone-side ln" d="M130 112 L138 107 V74 L130 79 Z"/>
+  <path class="stone ln" d="M82 112 V79 H130 V112 Z"/>
+  <path class="steel-dark ln" d="M78 80 L106 56 L134 80 Z"/>
+  <path class="window" d="M88 86 h6 v8 h-6 z M101 86 h6 v8 h-6 z M114 86 h6 v8 h-6 z M88 99 h6 v8 h-6 z M114 99 h6 v8 h-6 z"/>
+  <path class="stone-side ln" d="M196 112 L204 107 V80 L196 85 Z"/>
+  <path class="stone ln" d="M148 112 V85 H196 V112 Z"/>
+  <path class="roof ln" d="M144 86 L172 64 L200 86 Z"/>
+  <path class="window" d="M154 92 h6 v8 h-6 z M168 92 h6 v8 h-6 z M182 92 h6 v8 h-6 z"/>
+  <path class="stone ln" d="M210 112 V90 H238 V112 Z"/>
+  <path class="steel-dark ln" d="M206 91 L224 76 L242 91 Z"/>
+  <path class="window" d="M216 96 h6 v8 h-6 z M228 96 h6 v8 h-6 z"/>
+  <!-- the green -->
+  <path class="stone-side ln" d="M10 200 L246 200 L246 206 L10 206 Z"/>
+  <path class="grass ln" d="M32 112 L224 112 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M24 150 L232 150 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- crossing paths -->
+  <path class="sand ln" d="M30 196 L120 150 L214 114 L222 116 L128 154 L42 198 Z"/>
+  <path class="sand ln" d="M42 114 L130 152 L222 196 L210 198 L120 156 L34 116 Z"/>
+  <ellipse class="sand ln" cx="125" cy="153" rx="16" ry="6"/>
+  <!-- the white picket fence along the front -->
+  <path class="cable ln-thin" d="M14 192 H242"/>
+  <path class="cable ln-thin" d="M20 186 V200 M36 186 V200 M52 186 V200 M68 186 V200 M84 186 V200 M100 186 V200 M116 186 V200 M132 186 V200 M148 186 V200 M164 186 V200 M180 186 V200 M196 186 V200 M212 186 V200 M228 186 V200"/>
+  <!-- tall shade trees -->
+  <path class="ln" d="M70 160 V140 M188 164 V142 M120 132 V118" fill="none"/>
+  <g class="tree-dark ln"><circle cx="70" cy="128" r="16"/><circle cx="188" cy="130" r="16"/><circle cx="40" cy="130" r="10"/><circle cx="218" cy="128" r="10"/></g>
+  <g class="tree ln"><circle cx="62" cy="134" r="11"/><circle cx="180" cy="136" r="11"/><circle cx="120" cy="112" r="12"/></g>
+</svg>

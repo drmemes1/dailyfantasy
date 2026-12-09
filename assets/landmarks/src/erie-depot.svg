@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Erie Depot, Port Jervis: the long old brick railroad station with its tall slate roof, deep overhanging eaves on brackets, chimneys, and the railroad tracks along the platform. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="118" ry="28"/>
+  <!-- tracks in front -->
+  <path class="stone-dark" d="M8 212 L248 204 L248 220 L8 228 Z" opacity=".55"/>
+  <path class="cable ln-thin" d="M8 216 L248 208 M8 224 L248 216" stroke-width="2"/>
+  <path class="brick-side ln-thin" d="M20 212 l2 14 M44 211 l2 14 M68 210 l2 14 M92 209 l2 14 M116 208 l2 14 M140 208 l2 14 M164 207 l2 14 M188 206 l2 14 M212 205 l2 14 M236 204 l2 14" opacity=".8"/>
+  <!-- the platform -->
+  <path class="stone ln" d="M14 196 L242 192 L242 200 L14 204 Z"/>
+  <!-- the station -->
+  <path class="brick-side ln" d="M214 194 L228 186 V136 L214 142 Z"/>
+  <path class="brick ln" d="M40 194 V142 H214 V194 Z"/>
+  <path class="stone" d="M40 160 h174 v3 h-174 z"/>
+  <g class="window"><path d="M52 150 h10 v30 h-10 z M74 150 h10 v30 h-10 z M170 150 h10 v30 h-10 z M192 150 h10 v30 h-10 z"/></g>
+  <path class="stone ln" d="M104 194 V164 A12 12 0 0 1 128 164 V194 Z M132 194 V164 A12 12 0 0 1 156 164 V194 Z"/>
+  <path class="window" d="M108 194 V165 A8 8 0 0 1 124 165 V194 Z M136 194 V165 A8 8 0 0 1 152 165 V194 Z"/>
+  <!-- the overhanging roof with brackets -->
+  <path class="ln-thin" d="M46 142 l-8 -8 M70 142 l-6 -8 M96 142 l-4 -8 M160 142 l4 -8 M186 142 l6 -8 M208 142 l8 -8"/>
+  <path class="steel-dark ln" d="M22 136 L232 136 L240 130 L216 92 L52 92 Z"/>
+  <path class="steel-side" d="M140 92 L216 92 L240 130 L232 136 L180 136 Z" opacity=".6"/>
+  <path class="stone ln" d="M20 140 L234 140 L234 136 L20 136 Z"/>
+  <!-- a dormer and chimneys -->
+  <path class="stone ln" d="M114 112 V100 L128 88 L142 100 V112 Z"/>
+  <path class="window" d="M122 110 V102 h12 v8 z"/>
+  <path class="brick ln" d="M74 96 V76 H84 V96 Z M178 96 V76 H188 V96 Z"/>
+  <path class="stone-dark ln" d="M72 78 V74 H86 V78 Z M176 78 V74 H190 V78 Z"/>
+  <!-- trees -->
+  <g class="tree ln"><circle cx="16" cy="178" r="10"/><circle cx="242" cy="176" r="10"/></g>
+</svg>

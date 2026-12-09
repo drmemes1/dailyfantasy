@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lake Superior State Park: a small, quiet woodland lake in the Catskill hills, with a sandy swimming beach, a rope of floats and a lifeguard chair. -->
+  <ellipse class="shadow" cx="148" cy="218" rx="104" ry="16"/>
+  <!-- wooded hills -->
+  <path class="tree-dark ln" d="M8 96 C40 70 90 66 120 84 C150 64 210 62 248 90 L248 120 L8 120 Z"/>
+  <path class="tree ln" d="M8 108 C50 92 90 92 128 104 C170 92 214 94 248 106 L248 126 L8 126 Z"/>
+  <!-- the lake -->
+  <path class="water ln" d="M8 122 L248 122 L248 172 L8 172 Z"/>
+  <path class="water-dark" d="M8 156 L248 156 L248 172 L8 172 Z" opacity=".4"/>
+  <path class="light" d="M30 136 h22 v2 h-22 z M190 132 h26 v2 h-26 z" opacity=".5"/>
+  <!-- the rope of floats -->
+  <path class="cable ln-thin" d="M30 160 C80 144 176 144 226 160"/>
+  <g class="roof ln-thin"><circle cx="54" cy="154" r="3"/><circle cx="90" cy="149" r="3"/><circle cx="128" cy="147" r="3"/><circle cx="166" cy="149" r="3"/><circle cx="202" cy="154" r="3"/></g>
+  <!-- the sandy beach -->
+  <path class="sand ln" d="M8 170 C60 162 196 162 248 170 L248 210 L8 210 Z"/>
+  <path class="stone-dark" d="M8 196 L248 196 L248 210 L8 210 Z" opacity=".25"/>
+  <!-- lifeguard chair -->
+  <path class="light ln" d="M150 204 L160 158 M178 204 L170 158 M154 186 H174 M156 172 H172" fill="none"/>
+  <path class="light ln" d="M156 162 H176 V156 H156 Z"/>
+  <path class="light ln" d="M172 156 V140 H176 V156 Z"/>
+  <!-- beach umbrella and towel -->
+  <path class="cable ln-thin" d="M82 200 V176"/>
+  <path class="roof ln" d="M60 178 C64 162 100 162 104 178 Z"/>
+  <path class="gold" d="M74 164 C78 168 80 172 80 178 L86 178 C86 172 88 166 90 164 Z" opacity=".8"/>
+  <path class="glass ln" d="M98 200 L122 196 L126 204 L102 208 Z"/>
+  <!-- trees at the sides -->
+  <g class="tree-dark ln"><circle cx="18" cy="180" r="11"/><circle cx="238" cy="182" r="11"/></g>
+  <g class="tree ln"><circle cx="30" cy="196" r="9"/><circle cx="226" cy="198" r="9"/></g>
+</svg>

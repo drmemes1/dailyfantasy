@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Scotland Run Park: the quiet lake in the South Jersey pine woods, with a wooden fishing pier, a sandy shore and tall pine trees. -->
+  <ellipse class="shadow" cx="148" cy="218" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="196" rx="120" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="204" rx="118" ry="26" opacity=".35"/>
+  <!-- the lake -->
+  <path class="sand ln" d="M20 170 C30 120 80 104 132 104 C190 104 238 122 238 166 C238 196 190 210 128 210 C66 210 16 198 20 170 Z"/>
+  <path class="water ln" d="M32 168 C40 126 86 112 132 112 C184 112 228 128 226 164 C224 190 184 200 128 200 C72 200 28 192 32 168 Z"/>
+  <path class="water-dark" d="M36 176 C50 194 90 198 128 198 C176 198 216 190 224 172 C214 196 176 202 128 202 C80 202 46 194 36 176 Z" opacity=".7"/>
+  <path class="light" d="M70 150 h20 v2 h-20 z M150 170 h24 v2 h-24 z M110 182 h14 v2 h-14 z" opacity=".5"/>
+  <!-- the fishing pier -->
+  <path class="brick-side ln" d="M150 210 L156 206 L156 140 L150 144 Z" opacity="0"/>
+  <path class="roof-side ln" d="M148 214 L166 214 L150 146 L140 146 Z"/>
+  <path class="brick ln" d="M146 214 L164 214 L148 146 L140 146 Z"/>
+  <path class="ln-thin" d="M146 200 H162 M144 186 H159 M143 172 H156 M141 158 H152"/>
+  <path class="brick-side ln" d="M126 146 L160 146 L160 136 L126 136 Z"/>
+  <path class="brick ln" d="M124 136 L158 136 L162 132 L128 132 Z"/>
+  <path class="cable ln-thin" d="M126 132 V124 H160 V132 M142 124 V132"/>
+  <path class="stone-dark ln-thin" d="M128 146 V152 M158 146 V152 M146 160 V166 M150 180 V186"/>
+  <!-- pine trees -->
+  <g class="ln">
+    <path class="tree-dark" d="M30 132 L44 92 L58 132 Z M34 112 L44 80 L54 112 Z"/>
+    <path class="tree" d="M196 120 L212 76 L228 120 Z M200 98 L212 64 L224 98 Z"/>
+    <path class="tree-dark" d="M224 140 L236 108 L248 140 Z"/>
+    <path class="tree" d="M8 170 L20 136 L32 170 Z"/>
+    <path class="tree" d="M76 112 L88 80 L100 112 Z"/>
+  </g>
+  <path class="brick-side ln" d="M42 132 h4 v8 h-4 z M210 120 h4 v8 h-4 z M234 140 h4 v6 h-4 z M18 170 h4 v6 h-4 z M86 112 h4 v6 h-4 z"/>
+</svg>
