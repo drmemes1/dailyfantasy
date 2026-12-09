@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Home Sweet Home Museum: the grey-shingled saltbox house in East Hampton with its long sloping back roof and big chimney, and the old Pantigo windmill with its four sails standing in the field behind. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the windmill -->
+  <path class="stone-side ln" d="M206 170 L214 166 L206 92 L200 92 Z"/>
+  <path class="stone-dark ln" d="M164 170 L206 170 L200 92 L174 92 Z"/>
+  <path class="ln-thin" d="M168 130 H204 M166 150 H206 M171 110 H202" opacity=".45"/>
+  <path class="steel-dark ln" d="M180 170 V152 h12 V170 Z"/>
+  <path class="steel-dark ln" d="M170 94 Q187 72 204 94 Z"/>
+  <!-- the sails -->
+  <g class="stone ln">
+    <path d="M186 84 L158 36 L168 30 L192 78 Z"/>
+    <path d="M190 82 L236 56 L242 66 L196 90 Z"/>
+    <path d="M186 88 L214 136 L204 142 L180 94 Z"/>
+    <path d="M182 86 L136 112 L130 102 L176 78 Z"/>
+  </g>
+  <path class="ln-thin" d="M163 46 l8 -5 M169 56 l8 -5 M176 68 l8 -5 M226 64 l4 8 M214 70 l4 8 M202 77 l4 8 M209 126 l-8 5 M202 115 l-8 5 M195 104 l-8 5 M146 104 l-4 -8 M158 97 l-4 -8 M170 90 l-4 -8"/>
+  <circle class="steel-dark ln" cx="186" cy="86" r="5"/>
+  <!-- the saltbox house -->
+  <path class="stone-dark ln" d="M30 192 V140 H140 V192 Z"/>
+  <path class="ln-thin" d="M30 150 H140 M30 160 H140 M30 170 H140 M30 180 H140" opacity=".45"/>
+  <path class="stone-side ln" d="M140 192 L150 186 V142 L140 140 Z"/>
+  <!-- long sloping saltbox roof: short at front, long at back -->
+  <path class="roof-side ln" d="M140 142 L150 140 L120 98 L110 104 Z"/>
+  <path class="steel-dark ln" d="M24 142 L60 104 H118 L146 142 Z"/>
+  <path class="brick ln" d="M78 110 V84 H94 V110 Z"/>
+  <path class="stone-dark ln" d="M76 86 V80 H96 V86 Z"/>
+  <g class="stone ln"><path d="M42 152 h14 v16 h-14 z M110 152 h14 v16 h-14 z"/></g>
+  <g class="window"><path d="M44 154 h10 v12 h-10 z M112 154 h10 v12 h-10 z"/></g>
+  <path class="stone ln" d="M76 192 V158 h20 V192 Z"/>
+  <path class="steel-dark ln" d="M79 192 V161 h14 V192 Z"/>
+  <path class="ln-thin" d="M20 196 H160" opacity=".5"/>
+  <g class="tree ln"><circle cx="20" cy="170" r="12"/></g>
+</svg>

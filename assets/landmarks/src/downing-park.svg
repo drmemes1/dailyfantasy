@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Downing Park: Olmsted and Vaux's rolling city park with its pond, a little stone shelter house with a red roof, a winding path and big shade trees. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <path class="grass ln" d="M6 206 Q4 120 60 112 Q128 98 196 112 Q252 120 250 206 Q128 226 6 206 Z"/>
+  <path class="grass-dark" d="M6 190 Q128 212 250 190 V206 Q128 226 6 206 Z" opacity=".35"/>
+  <!-- the pond -->
+  <path class="water ln" d="M60 160 C70 138 120 134 150 142 C180 150 190 170 168 182 C144 194 90 192 70 184 C56 178 54 168 60 160 Z"/>
+  <path class="water-dark" d="M72 180 C96 190 140 190 164 180 C140 194 90 194 72 180 Z" opacity=".7"/>
+  <path class="light ln-thin" d="M96 156 q8 -4 16 0 M130 168 q8 -4 16 0"/>
+  <!-- a little island with a tree in the pond -->
+  <ellipse class="grass ln" cx="118" cy="166" rx="12" ry="4"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M20 200 C40 188 50 176 46 160 C42 146 50 132 72 126 L76 130 C56 136 50 148 54 160 C58 178 46 192 30 204 Z"/>
+  <path class="sand ln" d="M200 204 C196 190 200 180 214 170 C226 162 228 146 220 132 L226 130 C234 146 232 166 218 176 C206 186 204 194 208 204 Z"/>
+  <!-- the stone shelter house -->
+  <path class="stone-side ln" d="M206 136 L214 132 V108 L206 112 Z"/>
+  <path class="stone ln" d="M166 136 V112 H206 V136 Z"/>
+  <g class="stone-dark ln"><path d="M174 136 V122 A6 6 0 0 1 186 122 V136 Z M190 136 V122 A6 6 0 0 1 202 122 V136 Z"/></g>
+  <path class="roof-side ln" d="M206 114 L216 108 L198 86 L190 92 Z"/>
+  <path class="roof ln" d="M160 114 L180 90 H196 L212 114 Z"/>
+  <!-- big shade trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="128" r="14"/><circle cx="236" cy="150" r="12"/><circle cx="150" cy="120" r="10"/></g>
+  <g class="tree ln"><circle cx="24" cy="160" r="12"/><circle cx="98" cy="120" r="12"/><circle cx="190" cy="190" r="10"/><circle cx="232" cy="182" r="10"/><circle cx="118" cy="160" r="6"/><circle cx="70" cy="200" r="8"/></g>
+</svg>

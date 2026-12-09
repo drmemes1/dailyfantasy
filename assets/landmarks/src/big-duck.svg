@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Big Duck: the famous building shaped like a giant white duck, with its orange bill, round eye, tail up in the air and a little door in its chest, sitting on the grass. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="24" opacity=".35"/>
+  <!-- the body -->
+  <path class="stone ln" d="M36 150 Q30 118 60 110 Q100 100 150 116 Q184 128 200 150 Q206 178 180 192 Q120 206 70 194 Q40 186 36 150 Z"/>
+  <!-- the tail -->
+  <path class="stone ln" d="M44 136 Q30 116 26 92 Q44 106 66 116 Z"/>
+  <!-- the wing -->
+  <path class="stone-side ln" d="M76 140 Q110 126 150 140 Q140 168 100 170 Q78 166 76 140 Z"/>
+  <path class="ln-thin" d="M92 150 Q110 146 130 150 M96 160 Q112 156 128 158"/>
+  <path class="stone-side" d="M60 188 Q120 204 180 190 Q200 180 202 160 Q206 182 180 194 Q120 208 66 194 Z" opacity=".8"/>
+  <!-- the neck and head -->
+  <path class="stone ln" d="M162 124 Q158 92 166 74 Q176 54 196 56 Q216 60 216 80 Q214 96 196 102 Q186 108 190 132 Z"/>
+  <!-- the bill -->
+  <path class="flame ln" d="M210 72 Q232 70 244 80 Q232 88 212 88 Z"/>
+  <path class="ln-thin" d="M212 80 Q228 80 240 80"/>
+  <!-- the eye -->
+  <circle class="steel-dark ln" cx="198" cy="72" r="4.5"/>
+  <circle class="light" cx="197" cy="71" r="1.5"/>
+  <!-- the door -->
+  <path class="steel-dark ln" d="M170 194 V166 A8 8 0 0 1 186 166 V190 Z"/>
+  <!-- feet on the grass -->
+  <path class="flame ln" d="M112 200 l-10 6 h22 z M146 200 l-10 6 h22 z"/>
+</svg>

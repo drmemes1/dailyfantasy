@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bayard Cutting Arboretum: the big Tudor-style mansion with dark timber beams, tall chimneys and gables, surrounded by giant trees, a tall evergreen and bright flower beds on the lawn. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the mansion -->
+  <path class="brick-side ln" d="M192 176 L204 168 V112 L192 120 Z"/>
+  <path class="brick ln" d="M64 176 V120 H192 V176 Z"/>
+  <!-- half-timbered upper floor -->
+  <path class="stone ln" d="M64 146 V120 H192 V146 Z"/>
+  <path class="ln" d="M64 146 V120 M80 146 V120 M96 146 V120 M112 146 V120 M144 146 V120 M160 146 V120 M176 146 V120 M64 133 H192" stroke-width="3" fill="none"/>
+  <!-- the gables -->
+  <path class="stone ln" d="M60 122 L84 92 L108 122 Z"/>
+  <path class="ln" d="M84 92 V122 M72 108 H96" fill="none"/>
+  <path class="stone ln" d="M144 122 L168 92 L192 122 Z"/>
+  <path class="ln" d="M168 92 V122 M156 108 H180" fill="none"/>
+  <path class="roof-side ln" d="M108 122 L116 100 H136 L144 122 Z"/>
+  <path class="roof-side ln" d="M192 120 L204 112 L176 86 L168 92 Z"/>
+  <path class="brick ln" d="M120 104 V72 H130 V104 Z M184 100 V74 H192 V108 Z"/>
+  <path class="stone-dark ln" d="M118 74 V68 H132 V74 Z M182 76 V70 H194 V76 Z"/>
+  <g class="window"><path d="M86 124 h8 v8 h-8 z M120 124 h16 v8 h-16 z M164 124 h8 v8 h-8 z"/></g>
+  <g class="window"><path d="M74 154 h14 v14 h-14 z M98 154 h14 v14 h-14 z M146 154 h14 v14 h-14 z M170 154 h14 v14 h-14 z"/></g>
+  <path class="steel-dark ln" d="M120 176 V154 A8 8 0 0 1 136 154 V176 Z"/>
+  <!-- giant trees -->
+  <path class="tree-dark ln" d="M220 182 L234 96 L248 182 Z"/>
+  <path class="roof-side ln" d="M232 182 h4 v10 h-4 z"/>
+  <g class="tree-dark ln"><circle cx="34" cy="112" r="24"/></g>
+  <g class="tree ln"><circle cx="24" cy="148" r="18"/><circle cx="50" cy="140" r="16"/></g>
+  <path class="roof-side ln" d="M34 160 h6 v24 h-6 z"/>
+  <!-- flower beds -->
+  <ellipse class="grass-dark ln" cx="90" cy="198" rx="26" ry="6"/>
+  <ellipse class="grass-dark ln" cx="170" cy="198" rx="26" ry="6"/>
+  <g class="roof"><circle cx="78" cy="196" r="3"/><circle cx="90" cy="199" r="3"/><circle cx="102" cy="196" r="3"/><circle cx="158" cy="196" r="3"/><circle cx="170" cy="199" r="3"/><circle cx="182" cy="196" r="3"/></g>
+  <g class="gold"><circle cx="84" cy="194" r="2.5"/><circle cx="96" cy="194" r="2.5"/><circle cx="164" cy="194" r="2.5"/><circle cx="176" cy="194" r="2.5"/></g>
+</svg>

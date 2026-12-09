@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Putnam Memorial State Park: the Revolutionary War winter camp, with the tall stone obelisk monument, rebuilt log huts, a line of old stone chimney piles in the grass and the woods around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="30" cy="132" r="18"/><circle cx="60" cy="118" r="16"/><circle cx="214" cy="120" r="18"/><circle cx="240" cy="138" r="14"/></g>
+  <!-- the obelisk -->
+  <path class="stone-side ln" d="M138 176 L146 172 L140 46 L134 48 Z"/>
+  <path class="stone ln" d="M116 176 L138 176 L134 48 L120 48 Z"/>
+  <path class="stone ln" d="M120 48 L127 30 L134 48 Z"/>
+  <path class="stone-side ln" d="M134 48 L127 30 L140 46 Z"/>
+  <path class="stone ln" d="M108 186 V176 H152 V186 Z"/>
+  <path class="stone-side ln" d="M152 186 L160 180 V172 L152 176 Z"/>
+  <path class="stone ln" d="M102 194 V186 H158 V194 Z"/>
+  <!-- a log hut -->
+  <path class="stone-dark ln" d="M30 196 V164 H84 V196 Z"/>
+  <path class="ln-thin" d="M30 172 H84 M30 180 H84 M30 188 H84"/>
+  <path class="roof-side ln" d="M24 166 L57 144 L90 166 Z"/>
+  <path class="stone-side ln" d="M70 156 V138 H80 V162 Z"/>
+  <path class="steel-dark ln" d="M50 196 V178 h12 V196 Z"/>
+  <!-- the stone chimney piles -->
+  <g class="stone-side ln"><path d="M172 196 q8 -14 16 0 z M196 190 q8 -14 16 0 z M220 196 q8 -14 16 0 z M184 178 q7 -12 14 0 z M208 176 q7 -12 14 0 z"/></g>
+  <g class="tree ln"><circle cx="96" cy="150" r="10"/><circle cx="182" cy="150" r="10"/></g>
+</svg>

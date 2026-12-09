@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Water Mill Museum: the old grey-shingled mill by the mill pond, with its big wooden water wheel turning in the stream that powers the millstones inside. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <!-- the mill pond and stream -->
+  <path class="water ln" d="M150 220 Q160 196 188 186 Q230 172 250 176 V206 Q200 222 150 220 Z"/>
+  <path class="water ln" d="M8 160 Q40 150 80 156 L84 176 Q40 172 8 182 Z"/>
+  <path class="light ln-thin" d="M200 198 q8 -4 16 0 M26 168 q8 -4 16 0"/>
+  <!-- the mill -->
+  <path class="stone-side ln" d="M166 190 L180 182 V100 L166 108 Z"/>
+  <path class="stone-dark ln" d="M60 190 V108 H166 V190 Z"/>
+  <path class="ln-thin" d="M60 120 H166 M60 132 H166 M60 144 H166 M60 156 H166 M60 168 H166 M60 180 H166" opacity=".45"/>
+  <path class="roof-side ln" d="M166 108 L180 100 L148 62 L134 70 Z"/>
+  <path class="steel-dark ln" d="M52 110 L113 56 L174 110 Z"/>
+  <path class="stone-dark ln" d="M70 110 L113 72 L156 110 Z"/>
+  <path class="ln-thin" d="M80 100 H146 M92 90 H134" opacity=".45"/>
+  <g class="stone ln"><path d="M104 82 h18 v16 h-18 z M74 124 h16 v18 h-16 z M136 124 h16 v18 h-16 z M74 156 h16 v18 h-16 z"/></g>
+  <g class="window"><path d="M107 85 h12 v10 h-12 z M77 127 h10 v12 h-10 z M139 127 h10 v12 h-10 z M77 159 h10 v12 h-10 z"/></g>
+  <path class="stone ln" d="M104 190 V154 h24 V190 Z"/>
+  <path class="steel-dark ln" d="M107 190 V157 h18 V190 Z"/>
+  <!-- the water wheel -->
+  <circle class="roof-side ln" cx="194" cy="168" r="34"/>
+  <circle class="stone-side ln" cx="194" cy="168" r="26"/>
+  <circle class="roof-side ln" cx="194" cy="168" r="7"/>
+  <path class="ln" d="M194 142 V194 M168 168 H220 M176 150 L212 186 M212 150 L176 186" fill="none"/>
+  <path class="ln-thin" d="M194 134 v8 M194 194 v8 M160 168 h8 M220 168 h8 M170 144 l6 6 M212 186 l6 6 M218 144 l-6 6 M176 186 l-6 6"/>
+  <path class="water" d="M164 190 Q194 214 226 188 L230 196 Q194 222 160 198 Z" opacity=".85"/>
+  <g class="tree ln"><circle cx="30" cy="132" r="14"/><circle cx="232" cy="122" r="12"/></g>
+</svg>

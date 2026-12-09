@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Windsor Cantonment: the soldiers' last winter camp of the Revolution, with a row of small log huts with stone chimneys, the long white Temple building and a flag pole on the parade ground. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the long Temple building behind -->
+  <path class="stone-side ln" d="M222 140 L232 134 V96 L222 102 Z"/>
+  <path class="stone ln" d="M104 140 V102 H222 V140 Z"/>
+  <path class="ln-thin" d="M104 112 H222 M104 122 H222 M104 132 H222" opacity=".4"/>
+  <path class="roof-side ln" d="M222 102 L232 96 L218 78 L208 84 Z"/>
+  <path class="roof ln" d="M96 104 L118 80 H212 L230 104 Z"/>
+  <g class="window"><path d="M116 114 h8 v12 h-8 z M140 114 h8 v12 h-8 z M182 114 h8 v12 h-8 z M204 114 h8 v12 h-8 z"/></g>
+  <path class="steel-dark ln" d="M158 140 V116 h12 V140 Z"/>
+  <!-- the flag pole -->
+  <path class="steel-dark ln" d="M80 150 V46 h3 V150 Z"/>
+  <path class="roof ln" d="M83 48 H108 V64 H83 Z"/>
+  <path class="light" d="M83 52 H108 V55 H83 Z M83 58 H108 V61 H83 Z"/>
+  <path class="glass ln" d="M83 48 H94 V57 H83 Z"/>
+  <!-- the log huts -->
+  <g>
+    <path class="stone-dark ln" d="M24 196 V164 H74 V196 Z"/>
+    <path class="ln-thin" d="M24 172 H74 M24 180 H74 M24 188 H74"/>
+    <path class="roof-side ln" d="M18 166 L49 146 L80 166 Z"/>
+    <path class="stone-side ln" d="M62 156 V140 H72 V162 Z"/>
+    <path class="steel-dark ln" d="M42 196 V178 h12 V196 Z"/>
+  </g>
+  <g>
+    <path class="stone-dark ln" d="M96 204 V170 H150 V204 Z"/>
+    <path class="ln-thin" d="M96 178 H150 M96 186 H150 M96 194 H150"/>
+    <path class="roof-side ln" d="M90 172 L123 150 L156 172 Z"/>
+    <path class="stone-side ln" d="M136 162 V144 H146 V168 Z"/>
+    <path class="steel-dark ln" d="M116 204 V184 h14 V204 Z"/>
+  </g>
+  <g>
+    <path class="stone-dark ln" d="M172 200 V168 H222 V200 Z"/>
+    <path class="ln-thin" d="M172 176 H222 M172 184 H222 M172 192 H222"/>
+    <path class="roof-side ln" d="M166 170 L197 150 L228 170 Z"/>
+    <path class="stone-side ln" d="M210 160 V144 H220 V166 Z"/>
+    <path class="steel-dark ln" d="M190 200 V182 h12 V200 Z"/>
+  </g>
+  <g class="tree ln"><circle cx="22" cy="132" r="13"/><circle cx="242" cy="150" r="10"/></g>
+</svg>

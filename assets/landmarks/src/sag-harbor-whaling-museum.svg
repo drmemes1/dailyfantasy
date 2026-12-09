@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sag Harbor Whaling Museum: the white Greek Revival mansion with four tall columns under a big triangular pediment, a carved roof railing, and the arch of giant whale jawbones framing the front door. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M196 188 L210 180 V92 L196 100 Z"/>
+  <path class="stone ln" d="M60 188 V100 H196 V188 Z"/>
+  <path class="stone-side ln" d="M196 100 L210 92 L192 60 L178 66 Z"/>
+  <!-- the pediment and roof railing -->
+  <path class="stone ln" d="M48 102 L128 58 L208 102 Z"/>
+  <path class="stone-side ln" d="M66 96 L128 64 L190 96 Z"/>
+  <path class="ln-thin" d="M48 102 H208"/>
+  <path class="stone ln" d="M108 58 V48 H148 V58 Z"/>
+  <path class="ln-thin" d="M112 48 v10 M118 48 v10 M124 48 v10 M130 48 v10 M136 48 v10 M142 48 v10"/>
+  <path class="window" d="M118 84 h20 v8 h-20 z"/>
+  <!-- the four tall columns -->
+  <g class="stone ln"><path d="M68 186 V106 h12 V186 Z M100 186 V106 h12 V186 Z M144 186 V106 h12 V186 Z M176 186 V106 h12 V186 Z"/></g>
+  <g class="stone-side"><path d="M76 186 V106 h4 V186 Z M108 186 V106 h4 V186 Z M152 186 V106 h4 V186 Z M184 186 V106 h4 V186 Z"/></g>
+  <path class="stone ln" d="M64 108 H192 V102 H64 Z"/>
+  <!-- windows behind the columns -->
+  <g class="window"><path d="M84 116 h12 v18 h-12 z M160 116 h12 v18 h-12 z M84 150 h12 v18 h-12 z M160 150 h12 v18 h-12 z"/></g>
+  <!-- the door framed by whale jawbones -->
+  <path class="steel-dark ln" d="M118 188 V150 h20 V188 Z"/>
+  <path class="stone ln" d="M112 190 C110 160 116 136 128 128 C140 136 146 160 144 190 L138 190 C140 162 136 144 128 136 C120 144 116 162 118 190 Z"/>
+  <path class="stone ln" d="M54 188 H202 V196 H54 Z"/>
+  <g class="tree ln"><circle cx="30" cy="176" r="13"/><circle cx="230" cy="180" r="11"/></g>
+</svg>
