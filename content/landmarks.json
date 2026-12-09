@@ -18017,6 +18017,390 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "empire-state-railway-museum",
+      "qid": "Q5374152",
+      "osm": false,
+      "name": "Empire State Railway Museum",
+      "kind": "museum",
+      "lat": 42.08038,
+      "lon": -74.30824,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "catskills-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/empire-state-railway-museum-day.png",
+        "night": "assets/landmarks/empire-state-railway-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little museum lives in Phoenicia's old train station, where steam trains once stopped on their way into the mountains.",
+        "spot": "Look, the old Phoenicia train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "catskills-visitor-center",
+      "qid": null,
+      "osm": true,
+      "name": "Catskills Visitor Center",
+      "kind": "tower",
+      "lat": 42.02798,
+      "lon": -74.26983,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "catskills-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/catskills-visitor-center-day.png",
+        "night": "assets/landmarks/catskills-visitor-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Here stands a real fire tower. Long ago, watchers sat in the little cabin on top to look out over the forest for smoke.",
+        "spot": "Look, the fire tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "maverick-concert-hall",
+      "qid": "Q6794164",
+      "osm": false,
+      "name": "Maverick Concert Hall",
+      "kind": "concert_hall",
+      "lat": 42.01443,
+      "lon": -74.11794,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "catskills-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/maverick-concert-hall-day.png",
+        "night": "assets/landmarks/maverick-concert-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This wooden music hall was built by hand in the woods more than 100 years ago. Summer concerts still play there today.",
+        "spot": "Look, the wooden music hall in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "woodstock-playhouse",
+      "qid": "Q80100635",
+      "osm": false,
+      "name": "Woodstock Playhouse",
+      "kind": "theatre",
+      "lat": 42.03843,
+      "lon": -74.11116,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "catskills-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/woodstock-playhouse-day.png",
+        "night": "assets/landmarks/woodstock-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Woodstock Playhouse is a summer theatre shaped like a big barn, where actors put on plays and musicals.",
+        "spot": "Look, the barn-shaped theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rip-van-winkle-lake-park",
+      "qid": null,
+      "osm": true,
+      "name": "Rip Van Winkle Lake Park",
+      "kind": "park",
+      "lat": 42.19149,
+      "lon": -74.13287,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "catskills-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rip-van-winkle-lake-park-day.png",
+        "night": "assets/landmarks/rip-van-winkle-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This lake park is named after Rip Van Winkle, the man in the old story who fell asleep in the Catskill Mountains for twenty years!",
+        "spot": "Look, Rip Van Winkle Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "olana",
+      "qid": "Q2018138",
+      "osm": false,
+      "name": "Olana State Historic Site",
+      "kind": "museum",
+      "lat": 42.21714,
+      "lon": -73.82927,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hudson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/olana-day.png",
+        "night": "assets/landmarks/olana-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Olana was the hilltop home of the painter Frederic Church. With its tall tower and bright patterns, it looks like a palace from a storybook.",
+        "spot": "Look, Olana up on the hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "thomas-cole-house",
+      "qid": "Q7788530",
+      "osm": false,
+      "name": "Thomas Cole House",
+      "kind": "museum",
+      "lat": 42.22576,
+      "lon": -73.86155,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hudson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thomas-cole-house-day.png",
+        "night": "assets/landmarks/thomas-cole-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The painter Thomas Cole lived here. He loved painting the Catskill Mountains and the Hudson River.",
+        "spot": "Look, Thomas Cole's yellow house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fasny-museum-of-firefighting",
+      "qid": null,
+      "osm": true,
+      "name": "FASNY Museum of Firefighting",
+      "kind": "museum",
+      "lat": 42.25646,
+      "lon": -73.77939,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hudson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fasny-museum-of-firefighting-day.png",
+        "night": "assets/landmarks/fasny-museum-of-firefighting-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is full of old fire engines, from pumps that people pulled by hand to big shiny fire trucks.",
+        "spot": "Look, the firefighting museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hudson-opera-house",
+      "qid": null,
+      "osm": true,
+      "name": "Hudson Opera House",
+      "kind": "opera_house",
+      "lat": 42.25213,
+      "lon": -73.79053,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hudson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hudson-opera-house-day.png",
+        "night": "assets/landmarks/hudson-opera-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hudson's old opera house was built over 150 years ago. Today it is called Hudson Hall and has music, shows and art.",
+        "spot": "Look, the old opera house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hudson-station",
+      "qid": "Q3096647",
+      "osm": false,
+      "name": "Hudson station",
+      "kind": "station",
+      "lat": 42.2541,
+      "lon": -73.7977,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hudson-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hudson-station-day.png",
+        "night": "assets/landmarks/hudson-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hudson's old brick train station sits right beside the Hudson River. Trains from here go all the way to New York City.",
+        "spot": "Look, Hudson's train station by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "innisfree-garden",
+      "qid": "Q6035874",
+      "osm": false,
+      "name": "Innisfree Garden",
+      "kind": "garden",
+      "lat": 41.75904,
+      "lon": -73.74937,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millbrook-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/innisfree-garden-day.png",
+        "night": "assets/landmarks/innisfree-garden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Innisfree is a garden all around a quiet lake, with big rocks, little waterfalls and winding paths, made in the style of Chinese gardens.",
+        "spot": "Look, Innisfree Garden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "dover-stone-church",
+      "qid": null,
+      "osm": true,
+      "name": "Dover Stone Church",
+      "kind": "waterfall",
+      "lat": 41.73809,
+      "lon": -73.58894,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millbrook-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/dover-stone-church-day.png",
+        "night": "assets/landmarks/dover-stone-church-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Dover Stone Church is not a real church. It is a big rocky cave with an opening shaped like a pointed church door, and a waterfall inside!",
+        "spot": "Look, the Stone Church cave!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

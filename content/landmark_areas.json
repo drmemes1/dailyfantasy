@@ -1363,7 +1363,8 @@
         "Shandaken",
         "Hunter",
         "Catskill"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "hudson-ny",
@@ -1378,7 +1379,8 @@
         "Catskill",
         "Greenport",
         "Germantown"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "millbrook-ny",
@@ -1393,7 +1395,8 @@
         "Washington",
         "Pleasant Valley",
         "Amenia"
-      ]
+      ],
+      "done": "2026-12-09"
     }
   ]
 }
