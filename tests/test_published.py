@@ -235,3 +235,39 @@ class SharedRules(unittest.TestCase):
                  'accept': [], 'fact': r['explanation'], 'origin': r['origin'], 'reviewed': r['reviewed'], 'source': None, 'version': 1}
             items, _, info = pb.merge([], {}, {'version': 'v', 'built': '2026-12-08T00:00:00Z', 'items': [q]}, bc, log=silent)
             self.assertEqual(info['questions'] == 1, case['playable'], case['name'])
+
+
+class Landmarks(unittest.TestCase):
+    """Published landmark art (Stage 2): checked, copied into the build for offline use, never stopping the build."""
+    PNG = b'\x89PNG\r\n\x1a\n' + b'0' * 100
+
+    def row(self, id='chrysler-building', **kw):
+        base = {'id': id, 'qid': 'Q11274', 'name': 'Chrysler Building', 'kind': 'skyscraper', 'lat': 40.751434, 'lon': -73.975719,
+                'rot': None, 'notability': 0.75, 'anchor': [0.5, 0.86], 'day': f'landmarks/{id}/abc-day.png', 'night': f'landmarks/{id}/abc-night.png'}
+        base.update(kw)
+        return base
+
+    def test_copies_art_and_leaves_out_bad_records(self):
+        import tempfile
+        rows = [self.row(), self.row('elsewhere', day='landmarks/other/x.png'), self.row('no-name', name=''), self.row('big-art'), self.row('lost-art')]
+        def download(path):
+            if 'big-art' in path: return self.PNG + b'0' * pb.ART_MAX
+            if 'lost-art' in path: raise OSError('404')
+            return self.PNG
+        with tempfile.TemporaryDirectory() as stage:
+            out = pb.load_landmarks(stage, env={'VITE_SUPABASE_URL': 'https://x.supabase.co'}, fetch=lambda m, p, b: rows, download=download, log=silent)
+            self.assertEqual([l['id'] for l in out], ['chrysler-building'])
+            self.assertEqual(out[0]['day'], 'art/landmarks/chrysler-building-day.png')
+            self.assertEqual(out[0]['lat'], 40.75143)
+            self.assertTrue(os.path.exists(os.path.join(stage, 'art', 'landmarks', 'chrysler-building-night.png')))
+            self.assertFalse(os.path.exists(os.path.join(stage, 'art', 'landmarks', 'big-art-day.png')))
+
+    def test_checks(self):
+        self.assertIsNone(pb.check_landmark(self.row()))
+        self.assertEqual(pb.check_landmark(self.row(id='../x')), 'bad id')
+        self.assertEqual(pb.check_landmark(self.row(lat=95)), 'bad position')
+        self.assertEqual(pb.check_landmark(self.row(night=None)), 'no approved night art')
+
+    def test_the_pack_from_files_holds_only_approved_art(self):
+        pack = bc.landmark_pack() if not pb.enabled() else {'places': []}
+        self.assertTrue(all(p.get('day') and p.get('night') for p in pack['places']))

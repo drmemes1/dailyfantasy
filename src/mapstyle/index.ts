@@ -1,0 +1,321 @@
+// The sharper map (flag map_style_v2), built into mapstyle.js and fetched by map.js only when the flag is on, so the
+// first map and the start-up scripts are unchanged without it. It builds a MapLibre style from world.json (palette2 and
+// bridges), draws its small pictures on the device at twice the screen's pixels, and runs the few slow touches the
+// style cannot: water highlights that drift, one moon reflection, the headlight beam and labels kept clear of the card.
+// Nothing here talks to a server. Everything is drawn from the map tiles the game already has.
+
+import { bridgesFrom, type Line } from './bridges';
+import { attachLandmarks, loadPack } from './landmarks';
+export { attachLandmarks, loadPack, tierFor } from './landmarks';
+
+declare const Flags: { on(k: string): boolean } | undefined;
+const flag = (k: string) => typeof Flags !== 'undefined' && !!Flags?.on(k);
+/** Is the sharper map on (flag map_style_v2)? map.js asks this, so the flag check lives here, not in the start-up scripts. */
+export const on = () => flag('map_style_v2');
+
+type P = Record<string, string | number>;
+export interface Opts { world: any; mode: 'day' | 'night'; simple: boolean; attribution: string; glyphs?: string }
+type Expr = unknown[];
+
+const c = (p: P, k: string) => String(p[k]);
+// Widths in screen pixels by zoom. At driving zoom (16 to 17) a big road is about one and a half times the car's
+// width (the car is about 42 pixels across), a street a little under one car, so roads read as roads.
+const W = {
+  major: [14, 12, 15, 30, 16, 58, 17, 64, 18, 110],
+  minor: [14, 5, 15, 14, 16, 32, 17, 38, 18, 70],
+  service: [14, 1.5, 15, 5, 16, 14, 17, 20, 18, 34],
+};
+const zoomed = (stops: number[], k = 1, add = 0): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...stops.flatMap((v, i) => (i % 2 ? [v * k + add] : [v]))];
+// One zoom curve whose value at each stop depends on the road's class (MapLibre allows only one zoom curve per value).
+const byClass = (add = 0): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...W.major.flatMap((v, i): unknown[] => (i % 2 ? [['match', ['get', 'class'], MAJOR, v + add, MINOR, W.minor[i] + add, W.service[i] + add]] : [v]))];
+const MAJOR = ['motorway', 'trunk', 'primary'], MINOR = ['secondary', 'tertiary', 'minor'], SERVICE = ['service'];
+const ROADS = new Set([...MAJOR, ...MINOR, ...SERVICE]);
+const cls = (list: string[]): Expr => ['in', ['get', 'class'], ['literal', list]];
+const bridge: Expr = ['==', ['get', 'brunnel'], 'bridge'], notBridge: Expr = ['!=', ['get', 'brunnel'], 'bridge'], notTunnel: Expr = ['!=', ['get', 'brunnel'], 'tunnel'];
+
+/** A bridge's colour: its landmark record's if it lies inside one, else steel grey. */
+function bridgeColour(world: any, p: P, k = 1): Expr | string {
+  const tone = (hex: string) => (k === 1 ? hex : darker(hex, k));
+  const list = (world.bridges || []).filter((b: any) => Array.isArray(b.area) && b.area.length > 3 && /^#[0-9a-f]{6}$/i.test(b.colour));
+  if (!list.length) return tone(c(p, 'steel'));
+  return ['case', ...list.flatMap((b: any) => [['within', { type: 'Polygon', coordinates: [b.area] }], tone(b.colour)]), tone(c(p, 'steel'))];
+}
+const darker = (hex: string, k = 0.75) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+
+export function style(o: Opts) {
+  const { world, mode, simple } = o, p: P = world.palette2[mode], night = mode === 'night';
+  const L: any[] = [];
+  const src = (layer: string, filter: Expr, extra: any) => L.push({ source: 'osm', 'source-layer': layer, filter, ...extra });
+  const road = (id: string, filter: Expr, width: Expr, color: string | Expr, extra: any = {}) =>
+    src('transportation', filter, { id, type: 'line', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width, ...extra } });
+  const bc = bridgeColour(world, p);
+
+  L.push({ id: 'land', type: 'background', paint: { 'background-color': c(p, 'land') } });
+  src('landcover', cls(['grass', 'farmland', 'wetland']), { id: 'meadow', type: 'fill', paint: { 'fill-color': c(p, 'meadow') } });
+  src('landcover', cls(['sand']), { id: 'sand', type: 'fill', paint: { 'fill-color': c(p, 'sand') } });
+  src('landcover', cls(['wood', 'forest']), { id: 'wood', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
+  src('park', ['all'], { id: 'park', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
+  // Trees: soft clusters of dots, not a flat fill.
+  if (!simple) for (const layer of ['park', 'landcover'])
+    src(layer, layer === 'park' ? ['all'] : cls(['wood', 'forest']), { id: 'trees-' + layer, type: 'fill', minzoom: 13, paint: { 'fill-pattern': 'm2trees-' + mode } });
+  src('water', ['all'], { id: 'water', type: 'fill', paint: { 'fill-color': c(p, 'water') } });
+  // A soft lighter band where land meets water.
+  src('water', ['all'], { id: 'shore', type: 'line', paint: { 'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 3, 15, 7, 17, 8], 'line-blur': 2 } });
+  src('waterway', ['all'], { id: 'river', type: 'line', layout: { 'line-cap': 'round' }, paint: { 'line-color': c(p, 'water'), 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, 1, 17, 10] } });
+  // A few sparse highlights on open water (the picture drifts slowly; see attach()).
+  if (!simple) src('water', ['all'], { id: 'glints', type: 'fill', minzoom: 12, paint: { 'fill-pattern': 'm2glint-' + mode } });
+
+  if (!simple) {
+    road('pier', cls(['pier']), zoomed(W.service), c(p, 'sand'));
+    road('path', ['all', cls(['path', 'track']), notTunnel], ['interpolate', ['linear'], ['zoom'], 14, 0.6, 17, 2.5], c(p, 'path'), { 'line-dasharray': [2, 1.5] });
+    road('rail', ['all', cls(['rail', 'transit']), notTunnel], ['interpolate', ['linear'], ['zoom'], 14, 0.8, 17, 2.5], c(p, 'rail'));
+    road('tunnel', ['all', cls([...MAJOR, ...MINOR]), ['==', ['get', 'brunnel'], 'tunnel']], zoomed(W.minor, 0.6), c(p, 'casing'), { 'line-opacity': 0.35 });
+  }
+
+  // Roads on land: a darker casing and a lighter centre.
+  const onLand = (list: string[]): Expr => ['all', cls(list), notBridge, notTunnel];
+  road('service-case', onLand(SERVICE), zoomed(W.service, 1, 2), c(p, 'minorCasing'), { 'line-opacity': simple ? 0 : 1 });
+  road('minor-case', onLand(MINOR), zoomed(W.minor, 1, 6), c(p, 'minorCasing'));
+  road('major-case', onLand(MAJOR), zoomed(W.major, 1, 5), c(p, 'casing'));
+  road('service', onLand(SERVICE), zoomed(W.service), c(p, 'minor'), { 'line-opacity': simple ? 0 : 1 });
+  road('minor', onLand(MINOR), zoomed(W.minor), c(p, 'minor'));
+  road('major', onLand(MAJOR), zoomed(W.major), c(p, 'road'));
+  road('centre', onLand(MAJOR), ['interpolate', ['linear'], ['zoom'], 15, 1, 17, 2.5], c(p, 'centre'), { 'line-dasharray': [5, 6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 15.6, 1] });
+
+  // Bridges drawn as bridges: a shadow on the water, a deck in the bridge's colour, cables along both sides, towers
+  // across it and lamps at night. The deck comes from bridges.ts (source m2bridges), which joins a bridge drawn as two
+  // carriageways into one deck as wide as both; the road surfaces are the map's own lines, drawn on top of it.
+  const isBridge = (list: string[]): Expr => ['all', cls(list), bridge];
+  const allRoads = [...MAJOR, ...MINOR, ...SERVICE];
+  // The deck's width at each zoom: the road's width, plus the gap between two carriageways, plus `add` pixels.
+  const deckW = (k = 1, add = 16): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...W.major.flatMap((v, i): unknown[] => (i % 2 ? [['*', k,
+    ['+', ['match', ['get', 'class'], MAJOR, v, MINOR, W.minor[i], W.service[i]], add, ['*', ['get', 'sep17'], 2 ** (W.major[i - 1] - 17)]]]] : [v]))];
+  const deckLine = (id: string, filter: Expr, width: Expr, color: unknown, paint: any = {}) =>
+    L.push({ id, source: 'm2bridges', type: 'line', filter, layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width, ...paint } });
+  const line: Expr = ['==', ['geometry-type'], 'LineString'], any: Expr = line, big: Expr = ['all', line, ['any', cls(MAJOR), ['get', 'merged']]];
+  road('bridge-deck', isBridge(allRoads), byClass(16), bc as any, {});   // until the joined decks are ready
+  deckLine('bridge-shadow', any, deckW(), c(p, 'shadow'), { 'line-opacity': Number(p.shadowOpacity) || 0.2, 'line-translate': [14, 10], 'line-translate-anchor': 'viewport', 'line-blur': 3 });
+  deckLine('bridge-deck2', any, deckW(), bc);
+  if (!simple) for (const side of [-1, 1])
+    deckLine('bridge-cable' + (side < 0 ? 'L' : 'R'), big, ['interpolate', ['linear'], ['zoom'], 14, 0.6, 17, 2.5], bridgeColour(world, p, 0.72),
+      { 'line-offset': deckW(side * 0.5, 10), 'line-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0, 15.5, 0.9] });
+  road('bridge-road', isBridge(allRoads), byClass() as any, c(p, 'road'));
+  road('bridge-centre', isBridge(MAJOR), ['interpolate', ['linear'], ['zoom'], 15, 1, 17, 2.5], c(p, 'centre'), { 'line-dasharray': [5, 6] });
+  // One pair of towers on a long bridge (see bridges.ts), each square across the whole deck.
+  if (!simple) L.push({ id: 'bridge-towers', source: 'm2bridges', type: 'symbol', filter: ['==', ['get', 'tower'], true], minzoom: 14.5, layout: {
+    'icon-image': 'm2tower', 'icon-rotate': ['get', 'rot'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map',
+    'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': deckW(1 / 100, 36) }, paint: { 'icon-color': bc } });
+  // Lamps along both edges of a bridge at night: round dots on a dashed line, with a soft glow.
+  if (night && !simple) for (const side of [-1, 1]) {
+    deckLine('bridge-glow' + side, big, ['interpolate', ['linear'], ['zoom'], 15, 8, 17, 18], c(p, 'lamp'), { 'line-offset': deckW(side * 0.5, 2), 'line-dasharray': [0, 5], 'line-opacity': 0.18 });
+    L[L.length - 1].layout['line-cap'] = 'round';
+    deckLine('bridge-lamps' + side, big, ['interpolate', ['linear'], ['zoom'], 15, 3, 17, 6.5], c(p, 'lamp'), { 'line-offset': deckW(side * 0.5, 2), 'line-dasharray': [0, 14] });
+    L[L.length - 1].layout['line-cap'] = 'round';
+  }
+
+  // Buildings: slightly raised at driving zoom, using the map's real heights where it has them, with a 1 px edge.
+  // The simple map (and slow screens) keeps them flat.
+  const h: Expr = ['coalesce', ['get', 'render_height'], 6];
+  if (simple) src('building', ['all'], { id: 'building', type: 'fill', minzoom: 14, paint: { 'fill-color': c(p, 'building'), 'fill-outline-color': c(p, 'buildingEdge') } });
+  else {
+    src('building', ['all'], { id: 'building-edge', type: 'line', minzoom: 15, paint: { 'line-color': c(p, 'buildingEdge'), 'line-width': 1 } });
+    src('building', ['all'], { id: 'building', type: 'fill-extrusion', minzoom: 15, paint: {
+      ...(night ? { 'fill-extrusion-pattern': 'm2windows-night' } : { 'fill-extrusion-color': ['case', ['>=', h, 30], c(p, 'tall'), c(p, 'building')] }),
+      'fill-extrusion-height': ['*', ['min', h, 60], 0.3], 'fill-extrusion-base': ['*', ['min', ['coalesce', ['get', 'render_min_height'], 0], 60], 0.3],
+      'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true } });
+  }
+
+  // Lamps along motorways at night (a bridge's own lamps are drawn with its deck).
+  if (night && !simple) {
+    for (const [id, filter, spacing, off] of [['lamps-road', onLand(['motorway', 'trunk']), 110, 3]] as [string, Expr, number, number][])
+      for (const side of [-1, 1]) src('transportation', filter, { id: id + side, type: 'symbol', minzoom: 15, layout: {
+        'symbol-placement': 'line', 'symbol-spacing': spacing, 'icon-image': 'm2lamp', 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'viewport',
+        'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-offset': ['interpolate', ['exponential', 1.6], ['zoom'], ...W.major.flatMap((v, i): unknown[] => (i % 2 ? [['literal', [0, side * (v / 2 + off)]]] : [v]))] } });
+  }
+
+  // Place names on a pill: white with dark text by day, dark with light text by night. Road and water names keep a halo.
+  (world.labels || []).forEach((lab: any, n: number) => {
+    if (simple && !lab.simple) return;
+    const filter: Expr = ['all', ['has', 'name']];
+    if (lab.classes) filter.push(cls(lab.classes));
+    if (lab.layer === 'transportation_name') filter.push(notBridge, ['!', ['in', 'Bridge', ['get', 'name']]]);   // a name never lies across a bridge's deck (the map merges names across bridges)
+    const pill = lab.layer === 'place';
+    const layout: any = { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']], 'text-font': ['Nunito Bold'], 'text-size': lab.size || 14,
+      'text-max-width': 9, 'text-padding': 24, 'text-pitch-alignment': 'viewport', 'text-letter-spacing': 0.02 };
+    if (lab.along) Object.assign(layout, { 'symbol-placement': 'line', 'symbol-spacing': 600, 'text-rotation-alignment': 'map', 'text-keep-upright': true });
+    else layout['text-rotation-alignment'] = 'viewport';
+    if (pill) Object.assign(layout, { 'icon-image': 'm2pill-' + mode, 'icon-text-fit': 'both', 'icon-text-fit-padding': [5, 12, 5, 12], 'icon-rotation-alignment': 'viewport', 'icon-pitch-alignment': 'viewport' });
+    const colour = lab.layer === 'water_name' || lab.layer === 'waterway' ? c(p, 'waterLabel') : c(p, 'label');
+    L.push({ id: 'label' + n, type: 'symbol', source: 'osm', 'source-layer': lab.layer, filter, minzoom: lab.minzoom || 0, layout,
+      paint: pill ? { 'text-color': colour } : { 'text-color': colour, 'text-halo-color': c(p, 'halo'), 'text-halo-width': 2, 'text-halo-blur': 0.5 } });
+  });
+  return {
+    version: 8, glyphs: o.glyphs ?? new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
+    sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: o.attribution }, m2bridges: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
+    sky: { 'sky-color': c(p, 'sky'), 'horizon-color': c(p, 'sky'), 'fog-color': c(p, 'sky'), 'sky-horizon-blend': 0.8, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 },
+    layers: L,
+  };
+}
+
+// ------------------------------------------------------------------ the small pictures, drawn at twice the pixels
+const PR = 2;
+function canvas(w: number, h: number) { const el = document.createElement('canvas'); el.width = w * PR; el.height = h * PR; const g = el.getContext('2d')!; g.scale(PR, PR); return { el, g }; }
+const data = (k: { el: HTMLCanvasElement; g: CanvasRenderingContext2D }) => k.g.getImageData(0, 0, k.el.width, k.el.height);
+// A tiny seeded generator so the pictures look the same every time (the game's own seeded randomness is for play).
+const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+
+/** One small picture for the style, by its id, or null if the id is not one of ours. */
+export function image(id: string, world: any, shift = 0): { data: ImageData; pixelRatio: number; sdf?: boolean; stretchX?: any; stretchY?: any; content?: any } | null {
+  const [kind, mode] = id.split('-'), p: P = world.palette2[mode === 'night' ? 'night' : 'day'];
+  if (kind === 'm2trees') {   // clusters of soft round trees with a darker heart, on a clear background
+    const S = 160, k = canvas(S, S), r = seeded(7);
+    for (let n = 0; n < 5; n++) {
+      const cx = r() * S, cy = r() * S;
+      for (let t = 0; t < 4; t++) {
+        const x = cx + (r() - 0.5) * 30, y = cy + (r() - 0.5) * 24, rad = 7 + r() * 7;
+        for (const [dx, dy] of [[0, 0], [S, 0], [-S, 0], [0, S], [0, -S]]) {
+          k.g.fillStyle = c(p, 'tree'); k.g.beginPath(); k.g.arc(x + dx, y + dy, rad, 0, 7); k.g.fill();
+          k.g.fillStyle = c(p, 'treeDark'); k.g.beginPath(); k.g.arc(x + dx + 2, y + dy + 2, rad * 0.45, 0, 7); k.g.fill();
+        }
+      }
+    }
+    return { data: data(k), pixelRatio: PR };
+  }
+  if (kind === 'm2glint') {   // two short wave strokes in a large clear tile: sparse, not a repeating squiggle
+    const S = 440, k = canvas(S, S); k.g.strokeStyle = c(p, 'glint'); k.g.globalAlpha = mode === 'night' ? 0.6 : 0.85; k.g.lineWidth = 3; k.g.lineCap = 'round';
+    for (const [x0, y] of [[60, 90], [290, 320]]) {
+      const x = (x0 + shift) % S;
+      for (const dx of [0, -S]) { k.g.beginPath(); k.g.moveTo(x + dx, y); k.g.quadraticCurveTo(x + dx + 6, y - 6, x + dx + 12, y); k.g.quadraticCurveTo(x + dx + 18, y + 6, x + dx + 24, y); k.g.stroke(); }
+    }
+    return { data: data(k), pixelRatio: PR };
+  }
+  if (kind === 'm2tower') {   // a tower across the deck: two posts and a beam (coloured by the style, so drawn as a mask)
+    const w = 40, h = 100, k = canvas(w, h); k.g.fillStyle = '#000';
+    const rr = (x: number, y: number, ww: number, hh: number, r: number) => { k.g.beginPath(); k.g.roundRect(x, y, ww, hh, r); k.g.fill(); };
+    rr(8, 8, 22, 84, 5); rr(2, 0, 34, 24, 7); rr(2, 76, 34, 24, 7);
+    return { data: data(k), pixelRatio: PR, sdf: true };
+  }
+  if (kind === 'm2lamp') {
+    const S = 20, k = canvas(S, S), g = k.g.createRadialGradient(10, 10, 0, 10, 10, 10);
+    g.addColorStop(0, 'rgba(255,217,138,1)'); g.addColorStop(0.32, 'rgba(255,217,138,1)'); g.addColorStop(0.36, 'rgba(255,217,138,.22)'); g.addColorStop(1, 'rgba(255,217,138,0)');
+    k.g.fillStyle = g; k.g.fillRect(0, 0, S, S);
+    return { data: data(k), pixelRatio: PR };
+  }
+  if (kind === 'm2windows') {   // the night buildings: the building colour with a few warm lit windows
+    const S = 64, k = canvas(S, S), r = seeded(11); k.g.fillStyle = c(p, 'building'); k.g.fillRect(0, 0, S, S);
+    for (let y = 6; y < S; y += 16) for (let x = 6; x < S; x += 14) { const lit = r() < 0.15; k.g.fillStyle = c(p, 'window'); k.g.globalAlpha = lit ? 0.9 : 0.07; k.g.fillRect(x, y, 5, 5); }
+    return { data: data(k), pixelRatio: PR };
+  }
+  if (kind === 'm2pill') {   // a rounded label background that stretches around the text
+    const w = 40, h = 28, k = canvas(w, h); k.g.fillStyle = c(p, 'pill'); k.g.strokeStyle = c(p, 'pillEdge'); k.g.lineWidth = 1;
+    k.g.beginPath(); k.g.roundRect(0.5, 0.5, w - 1, h - 1, 13.5); k.g.fill(); k.g.stroke();
+    return { data: data(k), pixelRatio: PR, stretchX: [[14 * PR, 26 * PR]], stretchY: [[13 * PR, 15 * PR]], content: [8 * PR, 4 * PR, 32 * PR, 24 * PR] };
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------ what moves: highlights, the moon, the beam, labels
+const CSS = `
+#game.mapv2 #car{top:68%;filter:drop-shadow(-8px 7px 7px rgba(11,18,38,.32)) drop-shadow(0 0 2px rgba(11,18,38,.15))}
+.m2beam{position:absolute;left:50%;top:68%;width:110px;height:170px;transform-origin:50% 100%;pointer-events:none;opacity:0;transition:opacity 1s,transform 1s linear;
+ background:linear-gradient(to top,rgba(255,233,168,.30),rgba(255,233,168,0));clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);z-index:0}
+#game.mapv2.night .m2beam{opacity:1}
+.m2moon{position:absolute;left:24%;top:46%;width:340px;height:120px;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 2s;
+ background:radial-gradient(closest-side,rgba(244,247,255,.42) 0 12%,rgba(220,230,255,.16) 13% 48%,rgba(220,230,255,.07) 49% 100%,transparent)}
+#game.mapv2.night .m2moon.on{opacity:1}
+.poi.m2up .pn{order:-1}
+@media (min-width:900px){
+ #game.mapv2 #card.answered{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:40%;padding:18px 24px;gap:16px;bottom:36px;border-radius:26px}
+ #game.mapv2 #card.answered .av{width:64px;height:64px;border-width:3px}#game.mapv2 #card.answered .av svg{width:48px;height:48px}
+ #game.mapv2 #card.answered .txt{gap:4px}#game.mapv2 #card.answered #q{font-size:15px}
+ #game.mapv2 #card.answered #anstext{font-size:28px}#game.mapv2 #card.answered #ansrow svg{width:28px;height:28px}
+ #game.mapv2 #card.answered #fact{font-size:17px}
+ #game.mapv2 #card.answered #reward{width:130px;padding:12px;gap:4px}#game.mapv2 #card.answered #reward b{font-size:16px}#game.mapv2 #card.answered #reward .r{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.m2beam,.m2moon{transition:none}}`;
+
+/** Starts the moving touches on a map. Returns a stop function. */
+export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; simple: () => boolean; game: HTMLElement | null; car: HTMLElement | null }) {
+  const timers: number[] = [];
+  if (!document.getElementById('m2css')) { const s = document.createElement('style'); s.id = 'm2css'; s.textContent = CSS; document.head.appendChild(s); }
+  const game = h.game, mapEl = map.getContainer() as HTMLElement;
+  game?.classList.add('mapv2');
+  const night = () => { game?.classList.toggle('night', h.mode() === 'night'); };
+  night();
+  // The headlight beam follows the car's own turn.
+  let beam: HTMLElement | null = null;
+  if (h.car && h.car.parentNode) {
+    beam = document.createElement('div'); beam.className = 'm2beam'; h.car.parentNode.insertBefore(beam, h.car);
+    const sync = () => {
+      const m = /rotate\((-?[\d.]+)deg\)/.exec(h.car!.style.transform || ''), base = h.car!.classList.contains('drawn') ? 0 : -90;
+      const turn = m ? Number(m[1]) - base : 0;
+      beam!.style.transform = `translate(-50%,-100%) rotate(${turn}deg)`;
+      beam!.style.display = getComputedStyle(h.car!).display === 'none' ? 'none' : '';
+    };
+    new MutationObserver(sync).observe(h.car, { attributes: true, attributeFilter: ['style', 'class'] }); sync();
+  }
+  // One soft moon reflection, shown only while there is water under it.
+  const moon = document.createElement('div'); moon.className = 'm2moon'; mapEl.appendChild(moon);
+  const look = () => {
+    night();
+    if (h.mode() !== 'night' || h.simple()) { moon.classList.remove('on'); return; }
+    const r = mapEl.getBoundingClientRect(), x = r.width * 0.24, y = r.height * 0.46;
+    let wet = false; try { wet = map.getLayer('water') && map.queryRenderedFeatures([[x - 30, y - 10], [x + 30, y + 10]], { layers: ['water'] }).length > 0; } catch (e) {}
+    moon.classList.toggle('on', !!wet);
+  };
+  timers.push(window.setInterval(look, 3000));
+  // Bridges: join each bridge's lines from the tiles loaded now (a bridge drawn as two carriageways becomes one deck).
+  let lastSig = '';
+  const joinBridges = () => {
+    const src = map.getSource && map.getSource('m2bridges'); if (!src) return;
+    let feats: any[] = [];
+    try { feats = map.querySourceFeatures('osm', { sourceLayer: 'transportation', filter: ['==', ['get', 'brunnel'], 'bridge'] }); } catch (e) { return; }
+    const lines: Line[] = [];
+    for (const f of feats) {
+      const g = f.geometry, cl = String(f.properties && f.properties.class || '');
+      if (!ROADS.has(cl)) continue;
+      if (g.type === 'LineString') lines.push({ coords: g.coordinates, cls: cl });
+      else if (g.type === 'MultiLineString') for (const c of g.coordinates) lines.push({ coords: c, cls: cl });
+    }
+    const sig = lines.length + ':' + lines.reduce((n, l) => n + l.coords.length, 0) + ':' + (lines[0] ? lines[0].coords[0].join() : '');
+    if (sig === lastSig && src._m2) return;
+    lastSig = sig; src._m2 = true;
+    src.setData({ type: 'FeatureCollection', features: bridgesFrom(lines, map.getCenter().lat) });
+  };
+  map.on('styledata', () => { lastSig = ''; });
+  map.on('idle', joinBridges);
+  timers.push(window.setInterval(joinBridges, 2000));
+  // Highlights drift slowly: the picture moves a pixel at a time.
+  let shift = 0;
+  timers.push(window.setInterval(() => {
+    if (h.simple() || document.hidden) return;
+    const id = 'm2glint-' + h.mode();
+    if (!map.hasImage || !map.hasImage(id)) return;
+    shift = (shift + 1) % 440;
+    const im = image(id, h.world, shift); if (im) try { map.updateImage(id, im.data); } catch (e) {}
+  }, 400));
+  // A place label is never under the card: a marker label the card would cover moves above its dot.
+  timers.push(window.setInterval(() => {
+    const card = document.getElementById('card');
+    const on = card && card.classList.contains('on'), cr = on ? card!.getBoundingClientRect() : null;
+    for (const m of mapEl.querySelectorAll<HTMLElement>('.poi, .pin')) {
+      const r = m.getBoundingClientRect(), hit = !!cr && r.right > cr.left && r.left < cr.right && r.bottom + 24 > cr.top && r.top < cr.bottom;
+      m.classList.toggle('m2up', hit);
+    }
+  }, 500));
+  return () => { timers.forEach(t => clearInterval(t)); beam?.remove(); moon.remove(); game?.classList.remove('mapv2', 'night'); };
+}
+
+/**
+ * Everything map.js needs from this file, in one call (kept out of the start-up scripts): the sharper map's images
+ * and moving touches when map_style_v2 is on, and the landmark art when landmark_art is on.
+ */
+export function hook(map: any, h: { world: any; mode: () => 'day' | 'night'; simple: () => boolean }) {
+  map.on('styleimagemissing', (e: { id: string }) => {
+    if (!on() || !e.id.startsWith('m2')) return;
+    const im = image(e.id, h.world);
+    if (im && !map.hasImage(e.id)) { const { data, ...o } = im; map.addImage(e.id, data, o); }
+  });
+  if (on()) attach(map, { ...h, game: document.getElementById('game'), car: document.getElementById('car') });
+  if (flag('landmark_art')) void loadPack().then(pack => pack && attachLandmarks(map, { pack, mode: h.mode }));
+}

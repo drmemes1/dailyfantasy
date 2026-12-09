@@ -25,10 +25,11 @@ module.exports = [
     // still, its own location watch, about 1.6 KB) is part of every visit.
     // The family Tesla's hooks (loading tesla.js with its flag on, the cover's gear unlock and the arrival moments, about
     // 0.8 KB); the layer itself is tesla.js, fetched only with teslaLink on and not counted here.
-    // Owner tester mode's hooks (onDeviceListening on in tester mode, the Grown-ups row, about 0.35 KB); the speech worker
-    // and the tester page are fetched only when used and not counted here.
+    // Owner tester mode's hooks (onDeviceListening on in tester mode, the Grown-ups row, about 0.35 KB), and the map's
+    // hooks for mapstyle.js (loading it when map_style_v2 or landmark_art is on, about 1 KB); the speech worker, the tester
+    // page, the map style and landmark art are fetched only when used and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 185400, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(bytes <= 186300, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -284,7 +285,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Library', 'an old #/questions address opens the Library');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,Library,World,Collections,Garage,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,Library,World,Collections,Landmarks,Garage,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 244, 247)', 'light by default (the page colour #F3F4F7)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
@@ -631,5 +632,89 @@ module.exports = [
     c.ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'nothing runs off the side of a phone');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
+  }],
+  // Stage 1 of the sharper map (flag map_style_v2): fetched only with the flag, sharp on sharp screens, the answer card
+  // compact so the car and the place stay visible, and the map credit always on screen.
+  ['sharper map (map_style_v2): only with its flag, drawn at the screen pixels, compact answer card, credit visible', async (b, U, c) => {
+    const loaded = p => p.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.endsWith('/mapstyle.js')));
+    const off = await open(b, U, '?sim=sample&speed=4');
+    await startTrip(off);
+    await off.waitForSelector('#map canvas', { timeout: 30000 });
+    await off.waitForTimeout(1500);
+    c.ok(!(await loaded(off)) && !(await off.$eval('#game', g => g.classList.contains('mapv2'))), 'without the flag the first map is drawn and mapstyle.js is never fetched');
+    await off.close();
+
+    const p = await open(b, U, '?sim=sample&speed=4&flags=map_style_v2', { deviceScaleFactor: 3 });
+    await startTrip(p);
+    await p.waitForSelector('#map canvas', { timeout: 30000 });
+    await p.waitForFunction(() => document.querySelector('#game').classList.contains('mapv2'), null, { timeout: 20000 });
+    await p.waitForTimeout(3000);
+    c.ok(await loaded(p), 'with the flag mapstyle.js is fetched and the sharper map is on');
+    const px = await p.$eval('#map canvas', cv => cv.width / cv.clientWidth);
+    c.ok(Math.abs(px - 2) < 0.05, `drawn at the device's pixels, capped at 2 (${px.toFixed(2)})`);
+    const attr = await p.$eval('.maplibregl-ctrl-attrib', e => { const r = e.getBoundingClientRect(); return { r: r.right, vis: r.width > 0 && getComputedStyle(e).visibility !== 'hidden', text: e.textContent }; });
+    c.ok(attr.vis && attr.r <= 1280 && /OpenStreetMap/.test(attr.text), 'the full map credit is on screen, inside the right edge');
+    // The answer card is compact (at most 40% of the screen's width); the question card keeps its size.
+    const w = await p.evaluate(() => { card('answer', { a: 'Water', fact: 'Bridges help us cross rivers and bays.' }); const k = document.querySelector('#card'); k.classList.add('on'); return k.getBoundingClientRect().width; });
+    c.ok(w <= 1280 * 0.4 + 1, `the answer card is compact (${Math.round(w)} px of 1280)`);
+    const q = await p.evaluate(() => { card('ask', { q: 'What is under the bridge?' }); return document.querySelector('#card').getBoundingClientRect().width; });
+    c.ok(q > 1280 * 0.6, 'the question card keeps its size');
+    const car = await p.$eval('#car', e => { const r = e.getBoundingClientRect(); return (r.top + r.height / 2) / innerHeight; });
+    c.ok(car > 0.6 && car < 0.75, `the car sits in the lower third (${car.toFixed(2)} of the height)`);
+    c.ok(p.errs.length === 0, 'no script or style errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+  // Stage 2, landmark art (flag landmark_art): a published landmark's sprite stands on its spot with its name, from the
+  // pack that ships with the build, and nothing is added without the flag. The Studio's Landmarks page reviews drafts.
+  ['landmark art (landmark_art): the sprite is drawn only with the flag; the Studio queue approves and rejects', async (b, U, c) => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+    const pack = { places: [{ id: 'test-bridge', name: 'Test Bridge Tower', kind: 'suspension_bridge', lat: 37.8077, lon: -122.4745, rot: null, notability: 0.9, anchor: [0.5, 0.86],
+      day: 'art/landmarks/test-bridge-day.png', night: 'art/landmarks/test-bridge-night.png' }], kinds: [] };
+    const fake = async p => {
+      await p.route('**/content/landmarks.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(pack) }));
+      await p.route('**/art/landmarks/*.png', r => r.fulfill({ contentType: 'image/png', body: png }));
+    };
+    const off = await open(b, U, '?sim=sample&speed=4&flags=map_style_v2', { before: fake });
+    await startTrip(off);
+    await off.waitForSelector('#map canvas', { timeout: 30000 });
+    await off.waitForTimeout(2500);
+    c.ok(!(await off.evaluate(() => WorldMap.has('landmark-art'))), 'without the flag no landmark layer is added');
+    await off.close();
+
+    const p = await open(b, U, '?sim=sample&speed=4&flags=map_style_v2,landmark_art', { before: fake });
+    await startTrip(p);
+    await p.waitForSelector('#map canvas', { timeout: 30000 });
+    await p.waitForFunction(() => WorldMap.has('landmark-art', 'm2lm-test-bridge-day') || WorldMap.has('landmark-art', 'm2lm-test-bridge-night'), null, { timeout: 20000 });
+    c.ok(true, 'with the flag the landmark sprite is loaded and its layer drawn');
+    const cached = await p.evaluate(async () => !!(await (await caches.open('groo-landmarks-1')).match(new URL('content/landmarks.json', location.href).href)));
+    c.ok(cached, 'the landmark pack is kept for offline drives');
+    c.ok(p.errs.length === 0, 'no script or style errors ' + p.errs.join(' | '));
+    await p.close();
+
+    // The Studio (demo data): load the found places, draw one, reject it with a reason, draw again and approve, publish.
+    const s = await open(b, U, 'admin?demo#/landmarks');
+    await s.waitForSelector('text=Load the 30 found places');
+    await s.click('text=Load the 30 found places');
+    await s.waitForSelector('text=All landmarks (30)');
+    const row = s.locator('tr', { hasText: 'Chrysler Building' });
+    await row.locator('button', { hasText: 'Draw' }).click();
+    await s.waitForSelector('text=Waiting for review (1)');
+    c.ok(await s.isVisible('.lm-map[data-mode=day]') && await s.isVisible('.lm-map[data-mode=night]'), 'the draft is shown on the real map by day and by night');
+    await s.click('button.danger:has-text("Reject")');
+    await s.click('.modal footer button.primary');
+    c.ok(await s.isVisible('.modal'), 'a rejection needs a reason');
+    await s.fill('.modal textarea', 'The crown is the wrong shape');
+    await s.click('.modal footer button.primary');
+    await s.waitForSelector('text=Waiting for review (0)');
+    c.ok(await row.textContent().then(t => t.includes('rejected') && t.includes('The crown is the wrong shape')), 'the reason is kept with the place');
+    await row.locator('button', { hasText: 'Draw' }).click();
+    await s.waitForSelector('text=Waiting for review (1)');
+    await s.click('button.primary:has-text("Approve")');
+    await s.waitForSelector('text=Waiting for review (0)');
+    await row.locator('button', { hasText: 'Publish' }).click();
+    await s.waitForFunction(() => [...document.querySelectorAll('tr')].some(r => r.textContent.includes('Chrysler Building') && r.textContent.includes('published')));
+    c.ok(true, 'approved art is published');
+    c.ok(s.errs.length === 0, 'no Studio errors ' + s.errs.join(' | '));
+    await s.close();
   }],
 ];

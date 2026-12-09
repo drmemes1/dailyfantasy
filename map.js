@@ -8,6 +8,8 @@ const WorldMap = (() => {
   const PITCH = 40;   // a gentle tilt: you can see what is ahead, but shapes stay flat and calm
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const pal = () => world.palette[dark.matches ? 'night' : 'day'];
+  // mapstyle.js: the sharper map (map_style_v2) and landmark art (landmark_art), fetched only with a flag on
+  const v2 = () => !!(window.GrooMapStyle && GrooMapStyle.on());
   const ATTR = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
 
   // Can this screen draw the 3D map at all?
@@ -29,6 +31,7 @@ const WorldMap = (() => {
     if (!hasWebGL()) { why = 'this screen cannot draw 3D maps'; return (tier = null); }
     try {
       await Promise.all([load('script', { src: 'vendor/maplibre-gl.js' }), load('link', { rel: 'stylesheet', href: 'vendor/maplibre-gl.css' })]);
+      if (typeof Flags != 'undefined' && (Flags.on('map_style_v2') || Flags.on('landmark_art'))) await load('script', { src: 'mapstyle.js' }).catch(() => {});
       maplibregl.addProtocol('trt', async p => { const [z, x, y] = p.url.slice(6).split('/').map(Number); return { data: await Tiles.raw(z, x, y) }; });
       return (tier = 'gl');
     } catch (e) { why = 'the map did not load'; return (tier = null); }
@@ -49,6 +52,7 @@ const WorldMap = (() => {
   const patternData = (kind, p) => pattern(kind, p).getContext('2d').getImageData(0, 0, 64, 64);
   // The simpler style (for slow screens) leaves out the looks and labels marked as detail.
   function style() {
+    if (v2()) return GrooMapStyle.style({ world, mode: dark.matches ? 'night' : 'day', simple, attribution: ATTR });
     const p = pal(), mode = dark.matches ? 'night' : 'day', layers = [{ id: 'land', type: 'background', paint: { 'background-color': p.land } }];
     world.looks.forEach((L, n) => {
       if (simple && L.detail) return;
@@ -102,14 +106,15 @@ const WorldMap = (() => {
     simple = styleChoice === 'simple';
     try {
       map = new maplibregl.Map({
-        container: el, style: style(), center: [lon, lat], zoom, pitch: PITCH, bearing: bear, interactive: false, fadeDuration: 0,
-        attributionControl: { compact: false }, pixelRatio: Math.min(devicePixelRatio || 1, 1.5), maxPitch: 60
+        container: el, style: style(), center: [lon, lat], zoom, pitch: pitch(), bearing: bear, interactive: false, fadeDuration: 0,
+        attributionControl: { compact: false }, pixelRatio: Math.min(devicePixelRatio || 1, v2() ? 2 : 1.5), maxPitch: 60
       });
     } catch (e) { return fallback('the map could not start'); }
     map.on('webglcontextlost', () => fallback('the map stopped'));
     if (window.ResizeObserver) new ResizeObserver(() => map && map.resize()).observe(el);   // keep the map sized to the screen, e.g. when a phone turns
     map.on('styleimagemissing', e => { const [kind, mode] = e.id.split('-'); if (kind === 'trees' || kind === 'waves') map.addImage(e.id, patternData(kind, world.palette[mode] || pal())); });
     dark.addEventListener('change', () => map.setStyle(style()));
+    if (window.GrooMapStyle) GrooMapStyle.hook(map, { world, mode: () => (dark.matches ? 'night' : 'day'), simple: () => simple });
     requestAnimationFrame(countFrames);
   }
   function setLine(id, coords) { if (map && map.getSource(id)) map.getSource(id).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords.length > 1 ? coords : [] } }); }
@@ -170,7 +175,7 @@ const WorldMap = (() => {
       const f = frames * 1000 / (now - fpsT); frames = 0; fpsT = now;
       if (!document.hidden && map) {
         fpsNow = f;
-        slow = f < 20 ? slow + 1 : 0;
+        slow = f < (v2() ? 30 : 20) ? slow + 1 : 0;
         if (slow >= 6 && !simple && styleChoice === 'auto') setSimple(true);
         if (SHOW_FPS) { let b = document.getElementById('fps'); if (!b) { b = document.createElement('div'); b.id = 'fps'; b.style.cssText = 'position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:9;background:#1f2440;color:#fff;font:800 18px Nunito,sans-serif;padding:6px 14px;border-radius:14px'; el.parentNode.appendChild(b); }
           b.textContent = Math.round(f) + ' frames a second · ' + (simple ? 'simple' : 'full') + ' map'; }
@@ -178,7 +183,8 @@ const WorldMap = (() => {
     }
     requestAnimationFrame(countFrames);
   }
-  function setSimple(on) { if (simple === on) return; simple = on; if (map) map.setStyle(style()); }
+  function setSimple(on) { if (simple === on) return; simple = on; if (map) { map.setStyle(style()); if (v2()) map.easeTo({ pitch: pitch(), duration: 600 }); } }
+  const pitch = () => (v2() && (simple || exploring) ? 0 : PITCH);
 
   // ---------- follow the car ----------
   // ---------- explore: only while parked, the map can be dragged and zoomed; it locks and follows the car again on the move ----------
@@ -190,6 +196,7 @@ const WorldMap = (() => {
     if (on) {
       hs.forEach(h => h && h.enable()); if (map.touchZoomRotate) map.touchZoomRotate.disableRotation(); map.dragRotate && map.dragRotate.disable();
       map.setMinZoom(12); map.setMaxZoom(18);
+      if (v2()) map.easeTo({ pitch: 0, duration: 600 });
       if (car) {   // the car stays where it is on the map while the map moves
         const d = document.createElement('div'); d.className = 'you'; const i = new Image(); i.src = car.src; i.style.width = car.width + 'px'; d.appendChild(i);
         youEl = new maplibregl.Marker({ element: d, rotationAlignment: 'map', rotation: car.rotation }).setLngLat([car.lon, car.lat]).addTo(map);
@@ -207,7 +214,7 @@ const WorldMap = (() => {
   function follow(lat, lon, heading, mph) {
     if (!tier || exploring) return;
     if (heading != null) { const d = ((heading - bear + 540) % 360) - 180; if (Math.abs(d) > 3) bear = (bear + Math.max(-20, Math.min(20, d)) + 360) % 360; }
-    zoom += ((mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3) - zoom) * 0.15;
+    zoom += ((v2() ? (mph < 20 ? 17 : mph < 45 ? 16.6 : 16) : (mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3)) - zoom) * 0.15;
     if (trail.length > 1) {   // drop the part of the trail the car has already driven
       let bi = 0, bd = 1 / 0; for (let i = 0; i < Math.min(trail.length - 1, 60); i++) { const d = Math.hypot((trail[i][0] - lon) * Math.cos(lat * Math.PI / 180), trail[i][1] - lat); if (d < bd) { bd = d; bi = i; } }
       trail = [[lon, lat], ...trail.slice(bi + 1)];
@@ -215,7 +222,7 @@ const WorldMap = (() => {
     if (tier === 'gl' && !map && el.clientWidth > 0) makeGL(lat, lon);   // only once the map area is on screen, so it gets the right size
     if (tier === 'gl' && map) {
       const h = el.clientHeight || 600;
-      map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: PITCH, padding: { top: h * 0.16, bottom: 0, left: 0, right: 0 }, duration: 1000, easing: t => t, essential: true });
+      map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: pitch(), padding: { top: h * (v2() ? 0.36 : 0.16), bottom: 0, left: 0, right: 0 }, duration: 1000, easing: t => t, essential: true });
       setLine('trail', trail);
     }
   }
@@ -223,5 +230,6 @@ const WorldMap = (() => {
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
   const marker = (el, lat, lon) => map ? new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([lon, lat]).addTo(map) : null;
-  return { init, follow, marker, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize() };
+  return { init, follow, marker, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
+    has: (l, i) => !!(map && map.getLayer(l) && (!i || map.hasImage(i))) };
 })();

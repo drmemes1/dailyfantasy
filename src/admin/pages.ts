@@ -4,6 +4,7 @@ import { can } from './api';
 import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
 import { simulatorPage } from './simulator';
+import { landmarksPage } from './landmarks';
 import { library } from './library';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
 import { verdict } from './readiness';
@@ -362,6 +363,7 @@ export const PAGES: Page[] = [
   { id: 'library', label: 'Library', icon: '?', allowed: p => can(p, 'content.read'), render: c => library(c) },
   { id: 'world', label: 'World', icon: '◍', allowed: p => can(p, 'content.read'), render: world },
   { id: 'collections', label: 'Collections', icon: '◆', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'collectibles', 'The cards in the family card book, drawn here as the game draws them. Finding one again gives a few gems; nothing depends on speed or distance. Hints say where a card lives, never where to drive.') },
+  { id: 'landmarks', label: 'Landmarks', icon: '⌂', allowed: p => can(p, 'content.read'), render: c => landmarksPage(c, () => void render()) },
   { id: 'garage', label: 'Garage', icon: '▣', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'vehicles', 'The rides children pick. Pictures live in assets/cars/ until the asset library arrives.') },
   { id: 'expeditions', label: 'Expeditions', icon: '⚑', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'expeditions', 'Themed journeys. They stay drafts until the expedition feature is switched on.') },
   { id: 'economy', label: 'Economy', icon: '◇', allowed: p => can(p, 'economy.read') || can(p, 'content.read'), render: economy },

@@ -9,7 +9,7 @@
 export type Env = Record<string, string | undefined>;
 export type Verdict = { ok: true; user: string } | { ok: false; status: number; error: string };
 
-export async function guard(req: Request, env: Env, service: 'AI' | 'STT' | 'TTS', o: { maxBytes: number; fetch?: typeof fetch }): Promise<Verdict> {
+export async function guard(req: Request, env: Env, service: 'AI' | 'STT' | 'TTS' | 'ART', o: { maxBytes: number; fetch?: typeof fetch }): Promise<Verdict> {
   if (req.method !== 'POST') return { ok: false, status: 405, error: 'POST only' };
   if (env['GROO_' + service] !== 'on') return { ok: false, status: 503, error: 'not switched on' };
   const len = Number(req.headers.get('content-length') || 0);

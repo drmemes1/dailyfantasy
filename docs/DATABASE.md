@@ -67,6 +67,8 @@ Browsers reach the database only through the Supabase API with the publishable k
 | `my_admin_permissions()` | staff | The caller's permissions |
 | `admin_*` | staff with the permission and a second factor | See [ADMIN.md](ADMIN.md) |
 | `feature_flags` (table, read) | anyone | Read by the build with `current_content_manifest()` ([DEPLOYMENT.md](DEPLOYMENT.md)) |
+| `current_landmarks()` | anyone | Published landmarks and the paths of their approved art, read by the build ([LANDMARKS.md](LANDMARKS.md)) |
+| `admin_landmarks_load`, `admin_landmark_drafted`, `admin_landmark_decide`, `admin_landmark_publish` | staff with `content.edit` / `assets.manage` / `content.publish` | Landmark art review ([LANDMARKS.md](LANDMARKS.md)) |
 | `bootstrap_super_admin(email)` | service role only | The first super admin; refused once one exists |
 
 ### Idempotency

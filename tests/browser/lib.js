@@ -39,7 +39,9 @@ const parked = p => p.waitForSelector('#parkwait', { state: 'hidden', timeout: 3
 async function open(browser, base, query = '', opts = {}) {
   // Without a simulated route the game uses the device's location: give it a still one, as a parked phone has.
   const still = /[?&]sim=/.test(query) ? {} : { geolocation: HERE, permissions: ['geolocation'] };
-  const p = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...still, ...opts });
+  const { before, ...page } = opts;   // before(p): set up routes before the page loads
+  const p = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...still, ...page });
+  if (before) await before(p);
   p.errs = []; p.miss = []; p.hosts = new Set();
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) p.errs.push(m.text()); });

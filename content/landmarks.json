@@ -1,0 +1,1082 @@
+{
+  "about": "Landmark art (Stage 2, docs/LANDMARKS.md). places: the landmarks found near the home area, best first (node tools/landmarks.mts find). Each keeps its Wikidata id (qid), its kind (the Tier B type), notability (0 to 1, from the number of encyclopedia articles), facts, and art once a person approved it in the Studio. kinds: the Tier B illustrations, one per type, shown with the real name. Only places whose art a person approved are drawn in the game (flag landmark_art).",
+  "home": {
+    "name": "Midtown Manhattan",
+    "lat": 40.7549,
+    "lon": -73.984,
+    "radiusKm": 16.09
+  },
+  "style": "Flat storybook illustration in Groo's palette: warm cream, sage green, sky blue, soft coral and slate. Seen from above and to the south at the map's tilt (about 35 degrees), lit from the upper left, with one soft shadow falling to the lower right. Clean shapes, gentle outlines, no fine texture. Transparent background, the subject centred and filling most of the square. No text, no letters or numbers, no logos or signs, no people, no vehicles.",
+  "kinds": [],
+  "places": [
+    {
+      "id": "statue-of-liberty",
+      "qid": "Q9202",
+      "name": "Statue of Liberty",
+      "kind": "statue",
+      "lat": 40.68921,
+      "lon": -74.04443,
+      "rot": null,
+      "notability": 0.877,
+      "links": 159,
+      "facts": {
+        "height": 47,
+        "year": 1886,
+        "osm": "way/32965412",
+        "description": "monument in New York"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "empire-state-building",
+      "qid": "Q9188",
+      "name": "Empire State Building",
+      "kind": "skyscraper",
+      "lat": 40.74833,
+      "lon": -73.98556,
+      "rot": null,
+      "notability": 0.835,
+      "links": 125,
+      "facts": {
+        "height": 453,
+        "year": 1931,
+        "osm": "way/34633854",
+        "description": "skyscraper located in Midtown Manhattan, New York City, USA"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "metropolitan-museum-of-art",
+      "qid": "Q160236",
+      "name": "Metropolitan Museum of Art",
+      "kind": "museum",
+      "lat": 40.77944,
+      "lon": -73.96333,
+      "rot": null,
+      "notability": 0.781,
+      "links": 91,
+      "facts": {
+        "year": 1870,
+        "osm": "relation/3698894",
+        "description": "art museum in New York City, United States"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "central-park",
+      "qid": "Q160409",
+      "name": "Central Park",
+      "kind": "park",
+      "lat": 40.7825,
+      "lon": -73.96611,
+      "rot": null,
+      "notability": 0.775,
+      "links": 88,
+      "facts": {
+        "year": 1856,
+        "osm": "way/427818536",
+        "description": "public park at the center of Manhattan in New York City, New York, United States"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-bridge",
+      "qid": "Q125006",
+      "name": "Brooklyn Bridge",
+      "kind": "suspension_bridge",
+      "lat": 40.70567,
+      "lon": -73.99633,
+      "rot": null,
+      "notability": 0.767,
+      "links": 84,
+      "facts": {
+        "height": 84,
+        "description": "bridge in New York City, crossing the East River"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "chrysler-building",
+      "qid": "Q11274",
+      "name": "Chrysler Building",
+      "kind": "skyscraper",
+      "lat": 40.75143,
+      "lon": -73.97572,
+      "rot": null,
+      "notability": 0.752,
+      "links": 77,
+      "facts": {
+        "height": 252,
+        "year": 1930,
+        "osm": "way/42500770",
+        "description": "building in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "one-world-trade-center",
+      "qid": "Q11245",
+      "name": "One World Trade Center",
+      "kind": "skyscraper",
+      "lat": 40.713,
+      "lon": -74.0135,
+      "rot": null,
+      "notability": 0.746,
+      "links": 74,
+      "facts": {
+        "height": 546,
+        "year": 2014,
+        "osm": "relation/3599882",
+        "description": "main building of the rebuilt World Trade Center complex in Lower Manhattan, New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "times-square",
+      "qid": "Q11259",
+      "name": "Times Square",
+      "kind": "square",
+      "lat": 40.7575,
+      "lon": -73.98583,
+      "rot": null,
+      "notability": 0.743,
+      "links": 73,
+      "facts": {
+        "year": 1905,
+        "osm": "relation/14942838",
+        "description": "neighborhood and square in Manhattan, New York City, United States"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "museum-of-modern-art",
+      "qid": "Q188740",
+      "name": "Museum of Modern Art",
+      "kind": "museum",
+      "lat": 40.76144,
+      "lon": -73.97761,
+      "rot": null,
+      "notability": 0.729,
+      "links": 67,
+      "facts": {
+        "year": 1929,
+        "osm": "way/278346578",
+        "description": "art museum in Manhattan in New York City, New York, United States"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "american-museum-of-natural-history",
+      "qid": "Q217717",
+      "name": "American Museum of Natural History",
+      "kind": "museum",
+      "lat": 40.78083,
+      "lon": -73.97444,
+      "rot": null,
+      "notability": 0.71,
+      "links": 60,
+      "facts": {
+        "year": 1869,
+        "osm": "way/388436810",
+        "description": "natural history museum in Manhattan, New York"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "madison-square-garden",
+      "qid": "Q186125",
+      "name": "Madison Square Garden",
+      "kind": "arena",
+      "lat": 40.7505,
+      "lon": -73.99345,
+      "rot": null,
+      "notability": 0.71,
+      "links": 60,
+      "facts": {
+        "osm": "way/138141251",
+        "description": "multi-purpose indoor arena in New York City, located in Midtown Manhattan between 7th and 8th Avenues from 31st to 33rd Streets"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "solomon-r-guggenheim-museum",
+      "qid": "Q201469",
+      "name": "Solomon R. Guggenheim Museum",
+      "kind": "museum",
+      "lat": 40.78306,
+      "lon": -73.95889,
+      "rot": null,
+      "notability": 0.71,
+      "links": 60,
+      "facts": {
+        "year": 1937,
+        "osm": "way/170149134",
+        "description": "art museum in New York, New York"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "laguardia-airport",
+      "qid": "Q319654",
+      "name": "LaGuardia Airport",
+      "kind": "airport",
+      "lat": 40.775,
+      "lon": -73.875,
+      "rot": null,
+      "notability": 0.704,
+      "links": 58,
+      "facts": {
+        "osm": "way/198597589",
+        "description": "airport in Queens, New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ellis-island",
+      "qid": "Q202175",
+      "name": "Ellis Island",
+      "kind": "island",
+      "lat": 40.69944,
+      "lon": -74.03972,
+      "rot": null,
+      "notability": 0.701,
+      "links": 57,
+      "facts": {
+        "osm": "way/27459262",
+        "description": "island in New York Harbor in the United States of America"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "grand-central-terminal",
+      "qid": "Q11290",
+      "name": "Grand Central Terminal",
+      "kind": "station",
+      "lat": 40.75278,
+      "lon": -73.97722,
+      "rot": null,
+      "notability": 0.686,
+      "links": 52,
+      "facts": {
+        "year": 1913,
+        "osm": "relation/11171793",
+        "description": "railway terminal in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "metlife-stadium",
+      "qid": "Q10862290",
+      "name": "MetLife Stadium",
+      "kind": "stadium",
+      "lat": 40.81361,
+      "lon": -74.07444,
+      "rot": null,
+      "notability": 0.686,
+      "links": 52,
+      "facts": {
+        "osm": "way/24221553",
+        "description": "football stadium in East Rutherford, New Jersey, home of the New York Giants and New York Jets"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "flatiron-building",
+      "qid": "Q220728",
+      "name": "Flatiron Building",
+      "kind": "landmark_building",
+      "lat": 40.74111,
+      "lon": -73.98972,
+      "rot": null,
+      "notability": 0.682,
+      "links": 51,
+      "facts": {
+        "height": 94,
+        "year": 1902,
+        "osm": "way/264768896",
+        "description": "skyscraper in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "george-washington-bridge",
+      "qid": "Q125821",
+      "name": "George Washington Bridge",
+      "kind": "suspension_bridge",
+      "lat": 40.85167,
+      "lon": -73.9525,
+      "rot": null,
+      "notability": 0.682,
+      "links": 51,
+      "facts": {
+        "height": 184,
+        "year": 1962,
+        "description": "bridge in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-museum",
+      "qid": "Q632682",
+      "name": "Brooklyn Museum",
+      "kind": "museum",
+      "lat": 40.67121,
+      "lon": -73.96363,
+      "rot": null,
+      "notability": 0.679,
+      "links": 50,
+      "facts": {
+        "year": 1897,
+        "osm": "way/250229991",
+        "description": "art museum in Brooklyn, New York"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "carnegie-hall",
+      "qid": "Q200959",
+      "name": "Carnegie Hall",
+      "kind": "concert_hall",
+      "lat": 40.765,
+      "lon": -73.98,
+      "rot": null,
+      "notability": 0.679,
+      "links": 50,
+      "facts": {
+        "year": 1891,
+        "osm": "way/265148502",
+        "description": "performing arts building in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "headquarters-of-the-united-nations",
+      "qid": "Q11297",
+      "name": "Headquarters of the United Nations",
+      "kind": "landmark_building",
+      "lat": 40.74963,
+      "lon": -73.96739,
+      "rot": null,
+      "notability": 0.679,
+      "links": 50,
+      "facts": {
+        "height": 154,
+        "year": 1952,
+        "osm": "way/48869328",
+        "description": "group of buildings in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rockefeller-center",
+      "qid": "Q11277",
+      "name": "Rockefeller Center",
+      "kind": "skyscraper",
+      "lat": 40.75861,
+      "lon": -73.97919,
+      "rot": null,
+      "notability": 0.672,
+      "links": 48,
+      "facts": {
+        "year": 1931,
+        "osm": "relation/18351439",
+        "description": "mixed-use building complex in New York City, New York, USA"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "7-world-trade-center",
+      "qid": "Q270066",
+      "name": "7 World Trade Center",
+      "kind": "skyscraper",
+      "lat": 40.7133,
+      "lon": -74.012,
+      "rot": null,
+      "notability": 0.665,
+      "links": 46,
+      "facts": {
+        "height": 225,
+        "year": 2006,
+        "osm": "way/277890516",
+        "description": "building in Lower Manhattan, New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "manhattan-bridge",
+      "qid": "Q125050",
+      "name": "Manhattan Bridge",
+      "kind": "suspension_bridge",
+      "lat": 40.70722,
+      "lon": -73.99083,
+      "rot": null,
+      "notability": 0.661,
+      "links": 45,
+      "facts": {
+        "height": 102,
+        "year": 1910,
+        "osm": "relation/14075749",
+        "description": "bridge in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "woolworth-building",
+      "qid": "Q217652",
+      "name": "Woolworth Building",
+      "kind": "skyscraper",
+      "lat": 40.7124,
+      "lon": -74.00822,
+      "rot": null,
+      "notability": 0.661,
+      "links": 45,
+      "facts": {
+        "height": 241,
+        "year": 1912,
+        "osm": "way/75363809",
+        "description": "skyscraper in Manhattan, New York City, United States"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bronx-zoo",
+      "qid": "Q739792",
+      "name": "Bronx Zoo",
+      "kind": "zoo",
+      "lat": 40.85028,
+      "lon": -73.87833,
+      "rot": null,
+      "notability": 0.646,
+      "links": 41,
+      "facts": {
+        "year": 1899,
+        "osm": "way/38839347",
+        "description": "metropolitan zoo in the Bronx, New York City, New York, USA"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "40-wall-street",
+      "qid": "Q218305",
+      "name": "40 Wall Street",
+      "kind": "skyscraper",
+      "lat": 40.70694,
+      "lon": -74.00972,
+      "rot": null,
+      "notability": 0.637,
+      "links": 39,
+      "facts": {
+        "height": 284,
+        "year": 1930,
+        "osm": "way/278042253",
+        "description": "Office skyscraper in Manhattan, New York"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "roosevelt-island",
+      "qid": "Q909777",
+      "name": "Roosevelt Island",
+      "kind": "island",
+      "lat": 40.7626,
+      "lon": -73.9493,
+      "rot": null,
+      "notability": 0.637,
+      "links": 39,
+      "facts": {
+        "osm": "relation/2389564",
+        "description": "island on East River in New York City, United States"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "yankee-stadium",
+      "qid": "Q753529",
+      "name": "Yankee Stadium",
+      "kind": "stadium",
+      "lat": 40.82957,
+      "lon": -73.92639,
+      "rot": null,
+      "notability": 0.637,
+      "links": 39,
+      "facts": {
+        "osm": "way/24801630",
+        "description": "baseball stadium in the Bronx, New York City, USA"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lincoln-center-for-the-performing-arts",
+      "qid": "Q581044",
+      "name": "Lincoln Center for the Performing Arts",
+      "kind": "concert_hall",
+      "lat": 40.7725,
+      "lon": -73.98389,
+      "rot": null,
+      "notability": 0.633,
+      "links": 38,
+      "facts": {
+        "year": 1962,
+        "osm": "relation/4626980",
+        "description": "performing arts venue in New York City"
+      },
+      "status": "draft",
+      "brief": null,
+      "art": null,
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    }
+  ],
+  "found": {
+    "on": "2026-12-09",
+    "kept": 30,
+    "left": [
+      {
+        "qid": "Q60",
+        "name": "New York City",
+        "why": "not a single place to draw (city)"
+      },
+      {
+        "qid": "Q35934",
+        "name": "Interlingua",
+        "why": "not a single place to draw (constructed language)"
+      },
+      {
+        "qid": "Q11299",
+        "name": "Manhattan",
+        "why": "not a single place to draw (consolidated city-county)"
+      },
+      {
+        "qid": "Q18419",
+        "name": "Brooklyn",
+        "why": "not a single place to draw (borough of new york city)"
+      },
+      {
+        "qid": "Q25395",
+        "name": "Newark",
+        "why": "not a single place to draw (big city)"
+      },
+      {
+        "qid": "Q18426",
+        "name": "The Bronx",
+        "why": "not a single place to draw (borough of new york city)"
+      },
+      {
+        "qid": "Q11235",
+        "name": "World Trade Center",
+        "why": "sensitive or private (destroyed building or structure)"
+      },
+      {
+        "qid": "Q18424",
+        "name": "Queens",
+        "why": "not a single place to draw (borough of new york city)"
+      },
+      {
+        "qid": "Q169889",
+        "name": "American Broadcasting Company",
+        "why": "a network of places, not one place"
+      },
+      {
+        "qid": "Q26339",
+        "name": "Jersey City",
+        "why": "not a single place to draw (county seat)"
+      },
+      {
+        "qid": "Q49088",
+        "name": "Columbia University",
+        "why": "sensitive or private (private university)"
+      },
+      {
+        "qid": "Q13974",
+        "name": "NBC",
+        "why": "a network of places, not one place"
+      },
+      {
+        "qid": "Q82059",
+        "name": "Nasdaq",
+        "why": "not a single place to draw (stock exchange)"
+      },
+      {
+        "qid": "Q13677",
+        "name": "New York Stock Exchange",
+        "why": "not a single place to draw (stock exchange)"
+      },
+      {
+        "qid": "Q11690",
+        "name": "Wall Street",
+        "why": "not a single place to draw (street)"
+      },
+      {
+        "qid": "Q123577",
+        "name": "US Open",
+        "why": "not a single place to draw (recurring tennis tournament)"
+      },
+      {
+        "qid": "Q49210",
+        "name": "New York University",
+        "why": "sensitive or private (private university)"
+      },
+      {
+        "qid": "Q7733",
+        "name": "New York City Subway",
+        "why": "not a single place to draw (rapid transit)"
+      },
+      {
+        "qid": "Q51402",
+        "name": "Stonewall riots",
+        "why": "sensitive or private (lgbt+ protest)"
+      },
+      {
+        "qid": "Q138578",
+        "name": "Hoboken",
+        "why": "not a single place to draw (city in new jersey)"
+      },
+      {
+        "qid": "Q189074",
+        "name": "Q189074",
+        "why": "no English name"
+      },
+      {
+        "qid": "Q11260",
+        "name": "Broadway",
+        "why": "not a single place to draw (street)"
+      },
+      {
+        "qid": "Q235065",
+        "name": "Broadway theatre",
+        "why": "no drawable kind"
+      },
+      {
+        "qid": "Q219555",
+        "name": "New York Public Library",
+        "why": "a network of places, not one place"
+      },
+      {
+        "qid": "Q812589",
+        "name": "Bayonne",
+        "why": "not a single place to draw (city in new jersey)"
+      },
+      {
+        "qid": "Q746830",
+        "name": "East Rutherford",
+        "why": "not a single place to draw (borough of new jersey)"
+      },
+      {
+        "qid": "Q319821",
+        "name": "Liberty Island",
+        "why": "same spot as Statue of Liberty"
+      },
+      {
+        "qid": "Q107074885",
+        "name": "Warner Bros. Discovery",
+        "why": "not a single place to draw (public company)"
+      },
+      {
+        "qid": "Q138458",
+        "name": "Hackensack",
+        "why": "not a single place to draw (human settlement)"
+      },
+      {
+        "qid": "Q212862",
+        "name": "East River",
+        "why": "not a single place to draw (strait)"
+      },
+      {
+        "qid": "Q180654",
+        "name": "Occupy Wall Street",
+        "why": "sensitive or private (protest)"
+      },
+      {
+        "qid": "Q109858",
+        "name": "Fifth Avenue",
+        "why": "sensitive or private (shopping street)"
+      },
+      {
+        "qid": "Q205380",
+        "name": "Greenwich Village",
+        "why": "not a single place to draw (gay village)"
+      },
+      {
+        "qid": "Q490505",
+        "name": "Hudson County",
+        "why": "not a single place to draw (county of new jersey)"
+      },
+      {
+        "qid": "Q10583424",
+        "name": "The Metropolitan Opera",
+        "why": "not a single place to draw (organization)"
+      },
+      {
+        "qid": "Q588834",
+        "name": "Union City",
+        "why": "not a single place to draw (city in new jersey)"
+      },
+      {
+        "qid": "Q382593",
+        "name": "New Netherland",
+        "why": "no drawable kind"
+      },
+      {
+        "qid": "Q270272",
+        "name": "The Rockefeller University",
+        "why": "sensitive or private (private university)"
+      },
+      {
+        "qid": "Q11694",
+        "name": "American Airlines Flight 11",
+        "why": "sensitive or private (suicide attack)"
+      },
+      {
+        "qid": "Q251039",
+        "name": "US Airways Flight 1549",
+        "why": "sensitive or private (aviation accident)"
+      },
+      {
+        "qid": "Q986210",
+        "name": "Englewood",
+        "why": "not a single place to draw (city in new jersey)"
+      },
+      {
+        "qid": "Q1013261",
+        "name": "Fort Lee",
+        "why": "not a single place to draw (borough of new jersey)"
+      },
+      {
+        "qid": "Q11249",
+        "name": "Midtown Manhattan",
+        "why": "not a single place to draw (neighborhood of manhattan)"
+      },
+      {
+        "qid": "Q868772",
+        "name": "Trump Tower",
+        "why": "brand, business or political name"
+      },
+      {
+        "qid": "Q55640701",
+        "name": "2026 FIFA World Cup final",
+        "why": "no drawable kind"
+      },
+      {
+        "qid": "Q308714",
+        "name": "Communist Party of the United States of America",
+        "why": "no drawable kind"
+      },
+      {
+        "qid": "Q191458",
+        "name": "Entertainment Software Rating Board",
+        "why": "not a single place to draw (nonprofit organization)"
+      },
+      {
+        "qid": "Q223308",
+        "name": "New Amsterdam",
+        "why": "sensitive or private (former settlement)"
+      },
+      {
+        "qid": "Q950205",
+        "name": "West New York",
+        "why": "not a single place to draw (town of new jersey)"
+      },
+      {
+        "qid": "Q336330",
+        "name": "Harrison",
+        "why": "not a single place to draw (town of new jersey)"
+      },
+      {
+        "qid": "Q503246",
+        "name": "Juilliard School",
+        "why": "sensitive or private (drama school)"
+      },
+      {
+        "qid": "Q683705",
+        "name": "New York metropolitan area",
+        "why": "not a single place to draw (megacity)"
+      },
+      {
+        "qid": "Q192680",
+        "name": "New York Times Building",
+        "why": "brand, business or political name"
+      },
+      {
+        "qid": "Q328473",
+        "name": "New York City Police Department",
+        "why": "sensitive or private (municipal police in the united states)"
+      },
+      {
+        "qid": "Q328505",
+        "name": "Bank of America Tower",
+        "why": "brand, business or political name"
+      },
+      {
+        "qid": "Q202347",
+        "name": "Enterprise",
+        "why": "no drawable kind"
+      },
+      {
+        "qid": "Q776648",
+        "name": "Kearny",
+        "why": "not a single place to draw (town of new jersey)"
+      },
+      {
+        "qid": "Q11253",
+        "name": "Lower Manhattan",
+        "why": "not a single place to draw (central business district)"
+      },
+      {
+        "qid": "Q1013249",
+        "name": "Secaucus",
+        "why": "not a single place to draw (town of new jersey)"
+      },
+      {
+        "qid": "Q429687",
+        "name": "Upper West Side",
+        "why": "not a single place to draw (neighborhood of manhattan)"
+      },
+      {
+        "qid": "Q471154",
+        "name": "New York Philharmonic",
+        "why": "not a single place to draw (orchestra)"
+      },
+      {
+        "qid": "Q624556",
+        "name": "St. Patrick's Cathedral",
+        "why": "sensitive or private (catholic cathedral)"
+      },
+      {
+        "qid": "Q853325",
+        "name": "Tribeca Festival",
+        "why": "not a single place to draw (film festival)"
+      },
+      {
+        "qid": "Q216458",
+        "name": "Actors Studio",
+        "why": "sensitive or private (drama school)"
+      },
+      {
+        "qid": "Q589182",
+        "name": "Rutherford",
+        "why": "not a single place to draw (borough of new jersey)"
+      },
+      {
+        "qid": "Q766014",
+        "name": "Tribeca",
+        "why": "not a single place to draw (neighborhood of manhattan)"
+      },
+      {
+        "qid": "Q1087360",
+        "name": "Cliffside Park",
+        "why": "not a single place to draw (borough of new jersey)"
+      },
+      {
+        "qid": "Q862034",
+        "name": "Rockefeller Foundation",
+        "why": "not a single place to draw (non-governmental organization)"
+      },
+      {
+        "qid": "Q11705",
+        "name": "United Airlines Flight 175",
+        "why": "sensitive or private (suicide attack)"
+      },
+      {
+        "qid": "Q455587",
+        "name": "Upper East Side",
+        "why": "not a single place to draw (neighborhood of manhattan)"
+      },
+      {
+        "qid": "Q1511813",
+        "name": "Lower East Side",
+        "why": "not a single place to draw (neighborhood)"
+      },
+      {
+        "qid": "Q461572",
+        "name": "SoHo",
+        "why": "not a single place to draw (neighborhood of manhattan)"
+      },
+      {
+        "qid": "Q991387",
+        "name": "Teaneck",
+        "why": "not a single place to draw (township of new jersey)"
+      },
+      {
+        "qid": "Q1043422",
+        "name": "Carlstadt",
+        "why": "not a single place to draw (borough of new jersey)"
+      },
+      {
+        "qid": "Q866332",
+        "name": "Chinatown",
+        "why": "not a single place to draw (chinatown)"
+      },
+      {
+        "qid": "Q281839",
+        "name": "Englewood Cliffs",
+        "why": "not a single place to draw (borough of new jersey)"
+      },
+      {
+        "qid": "Q1050048",
+        "name": "Financial District",
+        "why": "not a single place to draw (central business district)"
+      },
+      {
+        "qid": "Q130965",
+        "name": "Fordham University",
+        "why": "sensitive or private (private university)"
+      },
+      {
+        "qid": "Q1021545",
+        "name": "Guttenberg",
+        "why": "not a single place to draw (town of new jersey)"
+      },
+      {
+        "qid": "Q1082502",
+        "name": "Leonia",
+        "why": "not a single place to draw (borough of new jersey)"
+      }
+    ]
+  }
+}
