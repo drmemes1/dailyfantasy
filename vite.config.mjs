@@ -4,8 +4,34 @@
 // account.html and admin.html (step F7) are separate pages; the Supabase client loads only there.
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { minifySync } from 'rolldown/utils';
+
+// Minify the game page's own script and front.js in the build only; the source in the repository keeps its comments.
+// Script mode, top-level names untouched: ask.js, book.js and the page's onclick handlers use the page's globals.
+const MIN = { module: false, compress: { target: 'es2020' }, mangle: { toplevel: false } };
+const min = (name, code) => {
+  const r = minifySync(name, code, MIN);
+  if (r.errors?.length) throw new Error(`${name}: ${r.errors[0].message}`);
+  return r.code;
+};
+const minifyGame = {
+  name: 'groo-minify-game',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html, ctx) => ctx.path === '/index.html'
+      ? html.replace(/<script>([\s\S]*?)<\/script>/g, (_, js) => `<script>${min('index.inline.js', js)}</script>`)
+      : html,
+  },
+  closeBundle() {
+    const f = resolve(import.meta.dirname, 'public/front.js');
+    writeFileSync(f, min('front.js', readFileSync(f, 'utf8')));
+  },
+};
 
 export default defineConfig({
+  plugins: [minifyGame],
   publicDir: '.stage',
   build: {
     outDir: 'public',

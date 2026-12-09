@@ -458,7 +458,7 @@ async function hear(max,expect,who,encId,again){
     const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
     if(r.silentMic)micSilent=true;
     if(r.kind==='command'&&r.command==='repeat'&&again&&n<2){card('ask',{st:'Here it is again'});await clip('v_again');await clip(again);continue}
-    if(r.kind==='command'&&r.command==='howto'&&n<2&&Flags.on('welcomeTiers')){await GrooEngine.loadWelcome().then(w=>w.howto(clip),()=>{});if(again)await clip(again);continue}
+    if(r.kind==='command'&&r.command==='howto'&&n<2&&Flags.on('welcomeTiers')){await GrooEngine.loadWelcome().then(w=>w.howto(clip),()=>{});if(again)await clip(again);continue}   // "how do I play?"
     return r;
   }
 }
@@ -821,6 +821,7 @@ async function start(){
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
+  // welcomeTiers: greetings by tier (welcome.js), so families aren't told the same thing every trip; otherwise the introduction
   say('Saying hello');await chime();if(!(Flags.on('welcomeTiers')&&await GrooEngine.loadWelcome().then(w=>w.greet(clip),()=>0)))await clip('intro');await Together.rollCall();say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
   lastT=T()-20000;S.ready();
