@@ -1,9 +1,12 @@
-# Runs on every push and pull request: the content and logic tests, then a full build and the browser tests
-# and simulated drives against it. Nothing here deploys; Vercel deploys main on its own.
+# Every push and pull request: the content, logic and database tests, then a build and the quick browser tests
+# (the screens, the location and safety tests). The full browser suite with the simulated drives (about 40 minutes)
+# runs only when the owner asks for it: Actions, tests, "Run workflow".
+# Nothing here deploys; Vercel deploys main on its own.
 name: tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -30,7 +33,7 @@ jobs:
     name: Build, browser tests and simulated drives
     needs: unit
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,4 +51,5 @@ jobs:
           restore-keys: voice-
       - run: bash build.sh
       - run: npx playwright install --with-deps chromium
-      - run: node tests/browser/run.js
+      # Quick on pushes and pull requests; everything (with the simulated drives) only from "Run workflow".
+      - run: node tests/browser/run.js ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && '--quick' || '' }}
