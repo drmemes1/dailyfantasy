@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Theodore Roosevelt Memorial Park: the waterfront park on Oyster Bay harbour, with a little sandy beach, a white gazebo on the lawn, a wooden pier on pilings and trees. -->
+  <!-- Theodore Roosevelt Memorial Park: the waterfront park on Oyster Bay harbour, with a little sandy beach, a shelter on the lawn, a wooden pier on pilings and trees. -->
   <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
   <!-- the harbour -->
   <path class="water ln" d="M6 128 Q6 96 36 96 H220 Q250 96 250 128 V160 H6 Z"/>

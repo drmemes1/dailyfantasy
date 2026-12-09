@@ -7553,6 +7553,774 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "bruce-museum",
+      "qid": "Q4978055",
+      "osm": false,
+      "name": "Bruce Museum",
+      "kind": "museum",
+      "lat": 41.01871,
+      "lon": -73.62013,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "greenwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bruce-museum-day.png",
+        "night": "assets/landmarks/bruce-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Bruce Museum has art and science under one roof, from beautiful paintings to sparkly rocks, minerals and fossils.",
+        "spot": "Look, the Bruce Museum on its hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "greenwich-point-park",
+      "qid": "Q31816405",
+      "osm": false,
+      "name": "Greenwich Point Park",
+      "kind": "park",
+      "lat": 41.00641,
+      "lon": -73.58217,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "greenwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/greenwich-point-park-day.png",
+        "night": "assets/landmarks/greenwich-point-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Greenwich Point Park is a long point of land reaching into Long Island Sound, with sandy beaches, a pond and lots of seabirds.",
+        "spot": "Look, Greenwich Point out by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "great-captain-island-light",
+      "qid": "Q3378237",
+      "osm": false,
+      "name": "Great Captain Island Light",
+      "kind": "lighthouse",
+      "lat": 40.9825,
+      "lon": -73.6235,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "greenwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/great-captain-island-light-day.png",
+        "night": "assets/landmarks/great-captain-island-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Great Captain Island Light is a stone house with its lighthouse tower built right into the front, on a little island in Long Island Sound.",
+        "spot": "Can you spot the lighthouse on the island?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bush-holley-house",
+      "qid": "Q5001355",
+      "osm": false,
+      "name": "Bush-Holley House",
+      "kind": "museum",
+      "lat": 41.03425,
+      "lon": -73.59817,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "greenwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bush-holley-house-day.png",
+        "night": "assets/landmarks/bush-holley-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "More than 100 years ago, painters came to stay at this old house in Cos Cob and painted pictures of the harbour and boats nearby.",
+        "spot": "Look, the old Bush-Holley House by the harbour!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "putnam-cottage",
+      "qid": "Q7262323",
+      "osm": false,
+      "name": "Putnam Cottage",
+      "kind": "museum",
+      "lat": 41.03723,
+      "lon": -73.61912,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "greenwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/putnam-cottage-day.png",
+        "night": "assets/landmarks/putnam-cottage-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1779 General Israel Putnam escaped British soldiers near this old tavern by riding his horse down a very steep, rocky hill.",
+        "spot": "Look, Putnam Cottage, the little red tavern!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stamford-center-for-the-arts",
+      "qid": "Q7597383",
+      "osm": false,
+      "name": "Stamford Center for the Arts",
+      "kind": "theatre",
+      "lat": 41.0544,
+      "lon": -73.53948,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "stamford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stamford-center-for-the-arts-day.png",
+        "night": "assets/landmarks/stamford-center-for-the-arts-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Palace Theatre here is nearly 100 years old. Its bright marquee lights up for plays, concerts and shows.",
+        "spot": "Look, the Palace Theatre's bright lights!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stamford-harbor-ledge-light",
+      "qid": "Q7597392",
+      "osm": false,
+      "name": "Stamford Harbor Ledge Light",
+      "kind": "lighthouse",
+      "lat": 41.0133,
+      "lon": -73.5433,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "stamford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stamford-harbor-ledge-light-day.png",
+        "night": "assets/landmarks/stamford-harbor-ledge-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This lighthouse stands right in the water on a big round iron base. Lighthouses shaped like this are nicknamed sparkplugs.",
+        "spot": "Can you see the sparkplug lighthouse in the water?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mill-river-park",
+      "qid": "Q14715007",
+      "osm": false,
+      "name": "Mill River Park",
+      "kind": "park",
+      "lat": 41.05319,
+      "lon": -73.54598,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "stamford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mill-river-park-day.png",
+        "night": "assets/landmarks/mill-river-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Every spring, the cherry trees along the river in Mill River Park burst into fluffy pink blossoms.",
+        "spot": "Look, Mill River Park and its cherry trees!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cove-island-park",
+      "qid": "Q5178929",
+      "osm": false,
+      "name": "Cove Island Park",
+      "kind": "park",
+      "lat": 41.04625,
+      "lon": -73.50364,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "stamford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cove-island-park-day.png",
+        "night": "assets/landmarks/cove-island-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cove Island Park has sandy beaches, paths by the water and a wildlife sanctuary where herons and egrets come to fish.",
+        "spot": "Look, Cove Island Park by the beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stamford-transportation-center",
+      "qid": "Q7597415",
+      "osm": false,
+      "name": "Stamford Transportation Center",
+      "kind": "station",
+      "lat": 41.0469,
+      "lon": -73.5415,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "stamford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stamford-transportation-center-day.png",
+        "night": "assets/landmarks/stamford-transportation-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Stamford's big train station is one of the busiest on the line to New York City, with trains coming and going all day.",
+        "spot": "Look, the big Stamford train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "maritime-aquarium-at-norwalk",
+      "qid": "Q6765784",
+      "osm": false,
+      "name": "Maritime Aquarium at Norwalk",
+      "kind": "aquarium",
+      "lat": 41.10101,
+      "lon": -73.41645,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/maritime-aquarium-at-norwalk-day.png",
+        "night": "assets/landmarks/maritime-aquarium-at-norwalk-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Maritime Aquarium shows the animals of Long Island Sound, like harbor seals, sharks, sea turtles and glowing jellyfish.",
+        "spot": "Look, the Maritime Aquarium by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stepping-stones-museum-for-children",
+      "qid": "Q7611132",
+      "osm": false,
+      "name": "Stepping Stones Museum for Children",
+      "kind": "museum",
+      "lat": 41.10997,
+      "lon": -73.41552,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stepping-stones-museum-for-children-day.png",
+        "night": "assets/landmarks/stepping-stones-museum-for-children-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Stepping Stones is a museum made just for children, full of things to touch, build, splash and explore.",
+        "spot": "Look, Stepping Stones, the children's museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lockwood-mathews-mansion",
+      "qid": "Q1635434",
+      "osm": false,
+      "name": "Lockwood-Mathews Mansion",
+      "kind": "museum",
+      "lat": 41.10888,
+      "lon": -73.41718,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lockwood-mathews-mansion-day.png",
+        "night": "assets/landmarks/lockwood-mathews-mansion-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lockwood-Mathews Mansion is a grand stone house built over 150 years ago, with dozens of fancy rooms and tall pointy roofs.",
+        "spot": "Look, the grand Lockwood-Mathews Mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sheffield-island-light",
+      "qid": "Q15458192",
+      "osm": false,
+      "name": "Sheffield Island Light",
+      "kind": "lighthouse",
+      "lat": 41.0488,
+      "lon": -73.4191,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sheffield-island-light-day.png",
+        "night": "assets/landmarks/sheffield-island-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sheffield Island Light is an old stone house with a lighthouse tower on one end, on a little green island in Long Island Sound.",
+        "spot": "Can you spot the lighthouse out on the island?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "calf-pasture-beach",
+      "qid": "Q5019571",
+      "osm": false,
+      "name": "Calf Pasture Beach",
+      "kind": "beach",
+      "lat": 41.08446,
+      "lon": -73.3952,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/calf-pasture-beach-day.png",
+        "night": "assets/landmarks/calf-pasture-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Calf Pasture Beach is Norwalk's sandy beach, where families build sandcastles and look out at the little Norwalk Islands.",
+        "spot": "Look, Calf Pasture Beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sherwood-island-state-park",
+      "qid": "Q7495543",
+      "osm": false,
+      "name": "Sherwood Island State Park",
+      "kind": "park",
+      "lat": 41.11507,
+      "lon": -73.32978,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sherwood-island-state-park-day.png",
+        "night": "assets/landmarks/sherwood-island-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sherwood Island was Connecticut's very first state park, with big grassy fields and long sandy beaches on Long Island Sound.",
+        "spot": "Look, Sherwood Island by the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "westport-country-playhouse",
+      "qid": "Q7989593",
+      "osm": false,
+      "name": "Westport Country Playhouse",
+      "kind": "theatre",
+      "lat": 41.1416,
+      "lon": -73.3548,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/westport-country-playhouse-day.png",
+        "night": "assets/landmarks/westport-country-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Westport Country Playhouse is a theatre inside a big old red barn, where actors have been putting on plays for over 90 years.",
+        "spot": "Look, the red barn theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "earthplace",
+      "qid": "Q5327248",
+      "osm": false,
+      "name": "Earthplace",
+      "kind": "park",
+      "lat": 41.14747,
+      "lon": -73.38055,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwalk-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/earthplace-day.png",
+        "night": "assets/landmarks/earthplace-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Earthplace is a nature center with forest trails, a pond, and live animals to meet up close.",
+        "spot": "Look, Earthplace in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticuts-beardsley-zoo",
+      "qid": "Q4876689",
+      "osm": false,
+      "name": "Connecticut's Beardsley Zoo",
+      "kind": "zoo",
+      "lat": 41.21088,
+      "lon": -73.18121,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bridgeport-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticuts-beardsley-zoo-day.png",
+        "night": "assets/landmarks/connecticuts-beardsley-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Beardsley Zoo is Connecticut's only zoo. It is home to Amur tigers, red wolves and a warm rainforest building.",
+        "spot": "Look, the zoo! Can you roar like a tiger?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "barnum-museum",
+      "qid": "Q4862010",
+      "osm": false,
+      "name": "Barnum Museum",
+      "kind": "museum",
+      "lat": 41.17567,
+      "lon": -73.18817,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bridgeport-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/barnum-museum-day.png",
+        "night": "assets/landmarks/barnum-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "P. T. Barnum, the famous circus showman, lived in Bridgeport. This museum is full of treasures from his amazing circus.",
+        "spot": "Look, the Barnum Museum and its dome!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "discovery-museum-and-planetarium",
+      "qid": "Q5281942",
+      "osm": false,
+      "name": "Discovery Museum and Planetarium",
+      "kind": "planetarium",
+      "lat": 41.21504,
+      "lon": -73.23319,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bridgeport-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/discovery-museum-and-planetarium-day.png",
+        "night": "assets/landmarks/discovery-museum-and-planetarium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Discovery Museum is a science museum full of hands-on fun, with a planetarium dome that fills with stars.",
+        "spot": "Look, the museum with the star dome!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pleasure-beach-park",
+      "qid": null,
+      "osm": true,
+      "name": "Pleasure Beach Park",
+      "kind": "beach",
+      "lat": 41.16146,
+      "lon": -73.16676,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bridgeport-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pleasure-beach-park-day.png",
+        "night": "assets/landmarks/pleasure-beach-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Pleasure Beach once had an amusement park with rides. Today it is a quiet beach where little piping plovers nest in the sand.",
+        "spot": "Look, Pleasure Beach across the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tongue-point-light",
+      "qid": "Q7821157",
+      "osm": false,
+      "name": "Tongue Point Light",
+      "kind": "lighthouse",
+      "lat": 41.1667,
+      "lon": -73.1775,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bridgeport-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tongue-point-light-day.png",
+        "night": "assets/landmarks/tongue-point-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Tongue Point Light is a small, dark iron lighthouse at the end of a rocky breakwater, guiding boats into Bridgeport Harbor.",
+        "spot": "Can you spot the little black lighthouse?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-mohegan",
+      "qid": null,
+      "osm": true,
+      "name": "Lake Mohegan",
+      "kind": "park",
+      "lat": 41.20767,
+      "lon": -73.25571,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bridgeport-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-mohegan-day.png",
+        "night": "assets/landmarks/lake-mohegan-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lake Mohegan is a woodland lake with a little sandy beach and rocky waterfalls called the Cascades.",
+        "spot": "Look, Lake Mohegan in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

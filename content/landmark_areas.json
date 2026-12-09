@@ -680,7 +680,7 @@
       "towns": [
         "Greenwich"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "stamford-ct",
@@ -693,7 +693,7 @@
       "towns": [
         "Stamford"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "norwalk-ct",
@@ -707,7 +707,7 @@
         "Norwalk",
         "Westport"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "bridgeport-ct",
@@ -721,7 +721,7 @@
         "Bridgeport",
         "Fairfield"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "new-haven-ct",
