@@ -16,6 +16,7 @@ It never reads the car's own position into the game, never sends a command, and 
 | Allowed origin `https://car-groo.vercel.app`, redirect `https://car-groo.vercel.app/api/tesla/callback` | Tesla's dashboard; `REDIRECT_PATH` in `src/server/tesla.ts` |
 | Public key (prime256v1) at `/.well-known/appspecific/com.tesla.3p.public-key.pem` | `.well-known/` in the repo, copied by `build.py` |
 | `TESLA_CLIENT_ID`, `TESLA_CLIENT_SECRET`, `GROO_TESLA` | Vercel environment variables (Production), never in the repo or the browser |
+| `SUPABASE_SERVICE_ROLE_KEY` | Vercel (Production), server only. Needed only for cars connecting themselves |
 | Server: `api/tesla/login`, `callback`, `car`, `register` | `src/server/tesla.ts` |
 | Sealed tokens, daily request count | `private.tesla_links`, `private.tesla_usage` (migration `…220406_tesla_link.sql`) |
 | "Connect your Tesla" / "Unlink Tesla" | account page, per family (`src/account/main.ts`) |
@@ -45,7 +46,9 @@ The simple way, for a family that just wants Groo to know their Tesla. Nothing t
 
 **Disconnect** in Grown-ups calls `forgetCarLink(secret)` (`POST /api/tesla/car {forget:true}` with `Car <secret>`), and then the game drops the secret. Clearing the browser's data also loses the secret; the link is then never used and is forgotten after 90 days. The grown-up can also remove Groo in the Tesla app.
 
-**Limits.** These functions are callable signed out, so each needs the car's secret. New links are capped per hour for everyone together (config `tesla.car_links_per_hour`, default 20), so nobody can fill the table, and reads share the same daily request cap as family links. A link nobody has used for 90 days stops working and is deleted at the next new link. The Studio's Tesla tab counts **Cars linked**.
+**Who can create a link.** Only our server: `tesla_car_create` is granted to `service_role` alone, and the callback calls it with `SUPABASE_SERVICE_ROLE_KEY` (Vercel, server only; docs/SECURITY.md). Without that key, `GET /api/tesla/login` and the callback send the car back with `?tesla=off`. So nobody can fill the table or use up the hourly cap by calling the database directly.
+
+**Limits.** Reading, saving, spending and forgetting are callable signed out, so each needs the car's secret. New links are capped per hour for everyone together (config `tesla.car_links_per_hour`, default 20), so nobody can fill the table, and reads share the same daily request cap as family links. A link nobody has used for 90 days stops working and is deleted at the next new link. The Studio's Tesla tab counts **Cars linked**.
 
 **Personal data.** No name, email or account; only Tesla's tokens (sealed) and the VIN inside the sealed blob. The car's position is never returned to the game, as for family links.
 
@@ -72,7 +75,8 @@ How the game should spend it (the client enforces this): the gear only when a se
 2. Deploy, and check that `https://car-groo.vercel.app/.well-known/appspecific/com.tesla.3p.public-key.pem` shows the key (no redirect, no login page).
 3. Register the domain once: in the Studio, Settings → Tesla → **Register with Tesla** (needs `config.manage`). It should say the domain is registered and Tesla has the key on file.
 4. Try it with `?flags=teslaLink` on `/account`: Connect your Tesla, approve on Tesla's page, come back to "Your Tesla is linked".
-5. When the game uses it (the voice chat wires `teslaCar` into the front page and the world engine), drive with `?flags=teslaLink`.
+5. For cars connecting themselves (one tap, no account): Vercel, Production, server only: `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API Keys, the secret key). Never a `VITE_` name.
+6. When the game uses it (the voice chat wires `teslaCar` into the front page and the world engine), drive with `?flags=teslaLink`.
 
 If Groo moves off `car-groo.vercel.app`, update the origin, the redirect and the public key's location in Tesla's dashboard, set `TESLA_SITE`, and register the new domain.
 

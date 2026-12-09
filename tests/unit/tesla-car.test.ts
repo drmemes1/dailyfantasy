@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 import { _recent, carKey, handleCallback, handleCar, handleLogin, makeState, seal, unseal } from '../../src/server/tesla';
 import { carToken, forgetCarLink, takeConnectResult } from '../../src/backend/tesla';
 
-const env = { GROO_TESLA: 'on', TESLA_CLIENT_ID: 'cid', TESLA_CLIENT_SECRET: 's3cret', SUPABASE_URL: 'https://db.test', SUPABASE_PUBLISHABLE_KEY: 'pk', TESLA_SITE: 'https://car-groo.vercel.app' };
+const env = { GROO_TESLA: 'on', TESLA_CLIENT_ID: 'cid', TESLA_CLIENT_SECRET: 's3cret', SUPABASE_URL: 'https://db.test', SUPABASE_PUBLISHABLE_KEY: 'pk', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_test', TESLA_SITE: 'https://car-groo.vercel.app' };
 const NOW = 1_800_000_000_000, SITE = 'https://car-groo.vercel.app';
 const ok = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status });
 
@@ -14,6 +14,10 @@ function world(o: { full?: boolean } = {}) {
     calls.push(url);
     if (url.includes('/rest/v1/rpc/')) {
       const fn = url.split('/').pop(), a = JSON.parse(body || '{}');
+      const h = new Headers(i?.headers);
+      if (fn === 'tesla_car_create') {
+        if (h.get('apikey') !== 'sb_secret_test' || h.get('authorization')) return ok({ code: '42501' }, 401);   // only our server, with the secret key
+      } else if (h.get('apikey') !== 'pk') return ok({ code: 'PGRST301' }, 401);   // everything else with the browser key
       if (fn === 'tesla_car_create') { if (o.full) return ok({ code: '42501', hint: 'too_many' }, 401); links.set(a.p_token, a.p_sealed); return new Response('', { status: 200 }); }
       if (fn === 'tesla_car_get') return ok(links.get(a.p_token) ?? null);
       if (fn === 'tesla_car_save') { if (!links.has(a.p_token)) return ok({ code: '42501' }, 401); links.set(a.p_token, a.p_sealed); return new Response('', { status: 200 }); }
@@ -39,6 +43,16 @@ async function connect(w: ReturnType<typeof world>) {
 }
 
 describe('connecting from the car', () => {
+  test('without the server\'s secret key, cars can\'t link themselves: the game is told it is off', async () => {
+    const w = world(), { SUPABASE_SERVICE_ROLE_KEY: _, ...noKey } = env;
+    const r = await handleLogin(get('/api/tesla/login'), noKey, { fetch: w.f, now: () => NOW });
+    expect(r.headers.get('location')).toBe(SITE + '/?tesla=off');
+    const c = await connect(w);   // started while the key was there, finished after it was taken away
+    const back = await handleCallback(get('/api/tesla/callback?code=NA_x&state=' + encodeURIComponent(c.to.searchParams.get('state')!), c.cookie), noKey, { fetch: w.f, now: () => NOW });
+    expect(back.headers.get('location')).toBe(SITE + '/?tesla=off');
+    expect(w.links.size).toBe(0);
+  });
+
   test('one tap: Tesla sign-in, then back to the game with a secret only this car holds', async () => {
     const w = world(), c = await connect(w);
     expect(c.start.status).toBe(303);

@@ -32,7 +32,7 @@ See `.env.example`. For local work copy it to `.env.local`, which git ignores.
 | `VITE_AUTH_PROVIDERS` | optional | `google,apple` to show those buttons; empty means email code only |
 | `GROO_CONTENT_SOURCE` | Vercel, per environment | `published` to build with the questions and flags published from `/admin`; unset uses the content files |
 | `GROO_REQUIRE_PUBLISHED` | optional, production | `1` fails the build if the publication can't be read, instead of falling back to the content files |
-| `SUPABASE_SERVICE_ROLE_KEY` | Vercel only, server functions only, when the first one exists | The secret key. Never a `VITE_` name |
+| `SUPABASE_SERVICE_ROLE_KEY` | Vercel only, server functions only. First used by cars connecting their own Tesla (docs/TESLA.md) | The secret key. Never a `VITE_` name |
 
 Vite reads these at build time, so redeploy after changing them.
 
