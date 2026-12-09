@@ -20481,6 +20481,230 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "northampton-street-bridge",
+      "qid": "Q7057644",
+      "osm": false,
+      "name": "Northampton Street Bridge",
+      "kind": "bridge",
+      "lat": 40.6915,
+      "lon": -75.204,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/northampton-street-bridge-day.png",
+        "night": "assets/landmarks/northampton-street-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old steel bridge crosses the Delaware River and joins two states, Pennsylvania and New Jersey. People call it the Free Bridge.",
+        "spot": "Look, the Free Bridge over the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-canal-museum",
+      "qid": "Q6971236",
+      "osm": false,
+      "name": "National Canal Museum",
+      "kind": "museum",
+      "lat": 40.66192,
+      "lon": -75.23933,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-canal-museum-day.png",
+        "night": "assets/landmarks/national-canal-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, mules walked beside the canal and pulled boats full of coal. At this museum you can learn how canals and their locks worked.",
+        "spot": "Can you spot the old canal and its lock gates?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sigal-museum",
+      "qid": "Q136914195",
+      "osm": false,
+      "name": "Sigal Museum",
+      "kind": "museum",
+      "lat": 40.69075,
+      "lon": -75.21071,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sigal-museum-day.png",
+        "night": "assets/landmarks/sigal-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Sigal Museum tells the story of Easton and the people who lived and worked here long, long ago.",
+        "spot": "There's the Sigal Museum, full of Easton's history!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "state-theatre",
+      "qid": "Q7603570",
+      "osm": false,
+      "name": "State Theatre",
+      "kind": "theatre",
+      "lat": 40.69159,
+      "lon": -75.21242,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/state-theatre-day.png",
+        "night": "assets/landmarks/state-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The State Theatre is a grand old theatre with a tall sign and a marquee full of lights. Families come here to see plays, concerts and shows.",
+        "spot": "Look for the tall sign of the State Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "high-point-monument",
+      "qid": "Q115430579",
+      "osm": false,
+      "name": "High Point Monument",
+      "kind": "obelisk",
+      "lat": 41.32095,
+      "lon": -74.66162,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "high-point-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/high-point-monument-day.png",
+        "night": "assets/landmarks/high-point-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall stone tower stands on High Point, the highest spot in all of New Jersey.",
+        "spot": "Look way up, the High Point Monument!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tri-states-monument",
+      "qid": "Q60521819",
+      "osm": false,
+      "name": "Tri-States Monument",
+      "kind": "monument",
+      "lat": 41.35728,
+      "lon": -74.69473,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "high-point-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tri-states-monument-day.png",
+        "night": "assets/landmarks/tri-states-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little stone marks the spot where New Jersey, New York and Pennsylvania all meet. Three states touch right here!",
+        "spot": "Three states meet at the Tri-States Monument!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sunrise-mountain-overlook",
+      "qid": null,
+      "osm": true,
+      "name": "Sunrise Mountain Overlook",
+      "kind": "landmark_building",
+      "lat": 41.21957,
+      "lon": -74.71777,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "high-point-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sunrise-mountain-overlook-day.png",
+        "night": "assets/landmarks/sunrise-mountain-overlook-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "On top of Sunrise Mountain stands an open stone shelter. People climb up to watch the sun rise over the hills and forests.",
+        "spot": "Up on Sunrise Mountain, the stone lookout shelter!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
