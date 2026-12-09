@@ -510,7 +510,7 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('mg_goblin_end_him', 'line', null, '{"say": "The goblin is so happy!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_goblin_end_you', 'line', null, '{"say": "You beat the goblin!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_goblin_lose_1', 'line', null, '{"say": "The goblin bows. \"You win this one!\""}'::jsonb, 'team', '{}'::text[], 'published'),
-('mg_goblin_lose_2', 'line', null, '{"say": "The goblin claps his knobbly hands. \"Too quick for me!\""}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_goblin_lose_2', 'line', null, '{"say": "The goblin claps his knobbly hands. \"Too clever for me!\""}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_goblin_lose_3', 'line', null, '{"say": "The goblin tips his hat. \"Well done, well done!\""}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_goblin_win_1', 'line', null, '{"say": "The goblin does a silly wiggle dance!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_goblin_win_2', 'line', null, '{"say": "The goblin wins and falls over laughing!"}'::jsonb, 'team', '{}'::text[], 'published'),
