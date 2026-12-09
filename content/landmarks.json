@@ -14721,6 +14721,518 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "rondout-light",
+      "qid": "Q1687043",
+      "osm": false,
+      "name": "Rondout Light",
+      "kind": "lighthouse",
+      "lat": 41.92083,
+      "lon": -73.9625,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rondout-light-day.png",
+        "night": "assets/landmarks/rondout-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This lighthouse stands right in the water where Rondout Creek meets the Hudson River, helping boats find their way.",
+        "spot": "Look, a lighthouse in the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kingston-port-ewen-suspension-bridge",
+      "qid": "Q6413678",
+      "osm": false,
+      "name": "Kingston–Port Ewen Suspension Bridge",
+      "kind": "suspension_bridge",
+      "lat": 41.9172,
+      "lon": -73.9842,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kingston-port-ewen-suspension-bridge-day.png",
+        "night": "assets/landmarks/kingston-port-ewen-suspension-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This bridge hangs from big cables high over Rondout Creek, so boats can go right underneath.",
+        "spot": "Look, a bridge that hangs from cables!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hudson-river-maritime-museum",
+      "qid": "Q5928850",
+      "osm": false,
+      "name": "Hudson River Maritime Museum",
+      "kind": "museum",
+      "lat": 41.91887,
+      "lon": -73.98101,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hudson-river-maritime-museum-day.png",
+        "night": "assets/landmarks/hudson-river-maritime-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum on the Rondout waterfront is all about boats and life on the Hudson River. Boat trips to the lighthouse leave from here.",
+        "spot": "Look, the boat museum by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "trolley-museum-of-new-york",
+      "qid": "Q7845191",
+      "osm": false,
+      "name": "Trolley Museum of New York",
+      "kind": "museum",
+      "lat": 41.92052,
+      "lon": -73.98018,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/trolley-museum-of-new-york-day.png",
+        "night": "assets/landmarks/trolley-museum-of-new-york-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At this museum you can ride an old trolley car along the waterfront, just like people did long ago.",
+        "spot": "Look, the trolley museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "senate-house",
+      "qid": null,
+      "osm": true,
+      "name": "Senate House State Historic Site",
+      "kind": "museum",
+      "lat": 41.93478,
+      "lon": -74.01868,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/senate-house-day.png",
+        "night": "assets/landmarks/senate-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1777 New York's very first state senate met in this little stone house in Kingston.",
+        "spot": "Look, the old stone Senate House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "opus-40",
+      "qid": "Q7099105",
+      "osm": false,
+      "name": "Opus 40",
+      "kind": "monument",
+      "lat": 42.0502,
+      "lon": -74.0315,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/opus-40-day.png",
+        "night": "assets/landmarks/opus-40-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "An artist named Harvey Fite spent almost 40 years shaping an old stone quarry into this giant sculpture of ramps, steps and pools.",
+        "spot": "Look, Opus 40, the giant stone sculpture!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-rhinebeck-aerodrome",
+      "qid": null,
+      "osm": true,
+      "name": "Old Rhinebeck Aerodrome",
+      "kind": "museum",
+      "lat": 41.97034,
+      "lon": -73.86491,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-rhinebeck-aerodrome-day.png",
+        "night": "assets/landmarks/old-rhinebeck-aerodrome-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grassy airfield is a museum of very old airplanes, and some of them still fly in summer air shows.",
+        "spot": "Look, the old airfield!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "forsyth-nature-center",
+      "qid": null,
+      "osm": true,
+      "name": "Forsyth Nature Center",
+      "kind": "zoo",
+      "lat": 41.93328,
+      "lon": -74.02777,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "kingston-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/forsyth-nature-center-day.png",
+        "night": "assets/landmarks/forsyth-nature-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little nature center is home to animals that cannot live in the wild anymore, with gardens all around.",
+        "spot": "Look, the nature center!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "historic-huguenot-street",
+      "qid": null,
+      "osm": true,
+      "name": "Historic Huguenot Street",
+      "kind": "museum",
+      "lat": 41.75211,
+      "lon": -74.08776,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-paltz-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/historic-huguenot-street-day.png",
+        "night": "assets/landmarks/historic-huguenot-street-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Some of the first families of New Paltz built these stone houses about 300 years ago. You can still go inside them!",
+        "spot": "Look, the old stone houses!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rosendale-trestle",
+      "qid": "Q7368561",
+      "osm": false,
+      "name": "Rosendale Trestle",
+      "kind": "bridge",
+      "lat": 41.8433,
+      "lon": -74.0883,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-paltz-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rosendale-trestle-day.png",
+        "night": "assets/landmarks/rosendale-trestle-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall old railroad bridge is now a trail, so people can walk and bike high above Rondout Creek.",
+        "spot": "Look, the tall trestle bridge!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "widow-jane-mine",
+      "qid": "Q120135294",
+      "osm": false,
+      "name": "Widow Jane Mine",
+      "kind": "museum",
+      "lat": 41.8416,
+      "lon": -74.0988,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-paltz-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/widow-jane-mine-day.png",
+        "night": "assets/landmarks/widow-jane-mine-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago workers dug rock for cement out of this hill, leaving a giant cave with a lake inside. Now people hold concerts in it!",
+        "spot": "Look, the big cave in the hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "perrines-covered-bridge",
+      "qid": null,
+      "osm": true,
+      "name": "Perrine's Covered Bridge",
+      "kind": "bridge",
+      "lat": 41.81589,
+      "lon": -74.05485,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-paltz-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/perrines-covered-bridge-day.png",
+        "night": "assets/landmarks/perrines-covered-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old wooden bridge has a roof and walls, like a little barn stretched over the Wallkill River.",
+        "spot": "Look, a covered bridge!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sky-top-tower",
+      "qid": null,
+      "osm": true,
+      "name": "Albert K. Smiley Memorial Tower",
+      "kind": "tower",
+      "lat": 41.76353,
+      "lon": -74.156,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-paltz-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sky-top-tower-day.png",
+        "night": "assets/landmarks/sky-top-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "People call it Sky Top Tower. This stone lookout sits high on the cliffs above Mohonk, and from the top you can see for miles.",
+        "spot": "Look, the stone tower on the mountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "d-and-h-canal-museum",
+      "qid": null,
+      "osm": true,
+      "name": "D&H Canal Museum",
+      "kind": "museum",
+      "lat": 41.8271,
+      "lon": -74.12775,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-paltz-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/d-and-h-canal-museum-day.png",
+        "night": "assets/landmarks/d-and-h-canal-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, mules walked beside a canal here, pulling boats full of coal. This museum tells their story.",
+        "spot": "Look, the old canal museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "high-falls",
+      "qid": null,
+      "osm": true,
+      "name": "High Falls",
+      "kind": "waterfall",
+      "lat": 41.82931,
+      "lon": -74.13227,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-paltz-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/high-falls-day.png",
+        "night": "assets/landmarks/high-falls-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Rondout Creek tumbles down a rocky waterfall here, and the little village of High Falls is named after it.",
+        "spot": "Look, a waterfall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "paramount-theatre-middletown",
+      "qid": null,
+      "osm": true,
+      "name": "Paramount Theatre",
+      "kind": "theatre",
+      "lat": 41.44431,
+      "lon": -74.42089,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "goshen-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/paramount-theatre-middletown-day.png",
+        "night": "assets/landmarks/paramount-theatre-middletown-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand old movie theatre has a tall sign and a sparkly marquee, and it still puts on movies, concerts and shows.",
+        "spot": "Look, the Paramount Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
