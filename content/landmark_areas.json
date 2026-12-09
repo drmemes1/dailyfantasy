@@ -313,7 +313,7 @@
       "radiusKm": 10,
       "minLinks": 3,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Hempstead",
         "North Hempstead",
@@ -625,7 +625,7 @@
         "Oyster Bay",
         "Long Beach"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "oyster-bay-ny",
@@ -639,7 +639,7 @@
         "Oyster Bay",
         "Glen Cove"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "huntington-ny",
@@ -652,7 +652,7 @@
       "towns": [
         "Huntington"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "port-jefferson-ny",

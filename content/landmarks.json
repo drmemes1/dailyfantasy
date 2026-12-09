@@ -8321,6 +8321,742 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "cradle-of-aviation-museum",
+      "qid": "Q5180482",
+      "osm": false,
+      "name": "Cradle of Aviation Museum",
+      "kind": "museum",
+      "lat": 40.72835,
+      "lon": -73.59748,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-west",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cradle-of-aviation-museum-day.png",
+        "night": "assets/landmarks/cradle-of-aviation-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is full of real airplanes and spacecraft. Lunar modules that carried astronauts to the Moon were built on Long Island, and one is here.",
+        "spot": "Look, the Cradle of Aviation Museum, full of planes and rockets!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "long-island-childrens-museum",
+      "qid": "Q54555764",
+      "osm": false,
+      "name": "Long Island Children's Museum",
+      "kind": "museum",
+      "lat": 40.72787,
+      "lon": -73.60032,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-west",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/long-island-childrens-museum-day.png",
+        "night": "assets/landmarks/long-island-childrens-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A hands-on museum made just for kids, where you can play, build, pretend and explore.",
+        "spot": "There's the Long Island Children's Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "nassau-veterans-memorial-coliseum",
+      "qid": "Q1048921",
+      "osm": false,
+      "name": "Nassau Veterans Memorial Coliseum",
+      "kind": "arena",
+      "lat": 40.72293,
+      "lon": -73.59072,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-west",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/nassau-veterans-memorial-coliseum-day.png",
+        "night": "assets/landmarks/nassau-veterans-memorial-coliseum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York Islanders hockey team won four championships in a row while they played at this big round arena.",
+        "spot": "Look, the big round Nassau Coliseum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "eisenhower-park",
+      "qid": "Q5349935",
+      "osm": false,
+      "name": "Eisenhower Park",
+      "kind": "park",
+      "lat": 40.73519,
+      "lon": -73.5681,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-west",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/eisenhower-park-day.png",
+        "night": "assets/landmarks/eisenhower-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Eisenhower Park is even bigger than Central Park, with a lake, playgrounds and an outdoor stage for summer concerts.",
+        "spot": "Look, Eisenhower Park! Can you spot the lake?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hempstead-lake-state-park",
+      "qid": "Q5712738",
+      "osm": false,
+      "name": "Hempstead Lake State Park",
+      "kind": "park",
+      "lat": 40.68173,
+      "lon": -73.64185,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-west",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hempstead-lake-state-park-day.png",
+        "night": "assets/landmarks/hempstead-lake-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A big lake surrounded by woods and trails, where you might spot ducks, geese and turtles.",
+        "spot": "There's Hempstead Lake! Any ducks on the water?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-westbury-gardens",
+      "qid": "Q2018559",
+      "osm": false,
+      "name": "Old Westbury Gardens",
+      "kind": "garden",
+      "lat": 40.77401,
+      "lon": -73.59585,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-west",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-westbury-gardens-day.png",
+        "night": "assets/landmarks/old-westbury-gardens-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A grand old brick mansion with huge flower gardens, a lake and a walled garden. It has appeared in many movies.",
+        "spot": "Look, Old Westbury Gardens and its grand old house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jones-beach-state-park",
+      "qid": "Q6275135",
+      "osm": false,
+      "name": "Jones Beach State Park",
+      "kind": "beach",
+      "lat": 40.59352,
+      "lon": -73.52401,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jones-beach-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jones-beach-state-park-day.png",
+        "night": "assets/landmarks/jones-beach-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Jones Beach has miles of sandy ocean beach, and its tall brick water tower was built to look like a famous bell tower in Venice, Italy.",
+        "spot": "Look, the Jones Beach water tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jones-beach-theater",
+      "qid": "Q7036549",
+      "osm": false,
+      "name": "Jones Beach Theater",
+      "kind": "theatre",
+      "lat": 40.60121,
+      "lon": -73.50271,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jones-beach-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jones-beach-theater-day.png",
+        "night": "assets/landmarks/jones-beach-theater-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "An outdoor theater right beside the water, where thousands of people come to hear concerts under the summer stars.",
+        "spot": "There's the Jones Beach Theater by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "theodore-roosevelt-nature-center",
+      "qid": "Q7782010",
+      "osm": false,
+      "name": "Theodore Roosevelt Nature Center",
+      "kind": "museum",
+      "lat": 40.58818,
+      "lon": -73.5465,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jones-beach-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/theodore-roosevelt-nature-center-day.png",
+        "night": "assets/landmarks/theodore-roosevelt-nature-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A nature center at the beach where you can learn about sand dunes, shorebirds and the creatures that live in the sea.",
+        "spot": "Look, the nature center in the dunes!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "nautical-mile",
+      "qid": null,
+      "osm": true,
+      "name": "Nautical Mile",
+      "kind": "pier",
+      "lat": 40.63425,
+      "lon": -73.58196,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jones-beach-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/nautical-mile-day.png",
+        "night": "assets/landmarks/nautical-mile-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Freeport's Nautical Mile is a waterfront street lined with fishing boats, docks and seafood restaurants.",
+        "spot": "There's the Nautical Mile! Can you see the docks?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "nickerson-beach-park",
+      "qid": null,
+      "osm": true,
+      "name": "Nickerson Beach Park",
+      "kind": "beach",
+      "lat": 40.59036,
+      "lon": -73.60385,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jones-beach-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/nickerson-beach-park-day.png",
+        "night": "assets/landmarks/nickerson-beach-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A wide sandy ocean beach where black-and-white shorebirds called black skimmers nest in summer.",
+        "spot": "Look, Nickerson Beach! Spot any shorebirds?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tackapausha-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Tackapausha Museum and Preserve",
+      "kind": "museum",
+      "lat": 40.66786,
+      "lon": -73.48338,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jones-beach-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tackapausha-museum-day.png",
+        "night": "assets/landmarks/tackapausha-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A nature museum with live animals, next to woods with walking trails. It is named after a Native American chief.",
+        "spot": "There's the Tackapausha nature museum in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sagamore-hill",
+      "qid": "Q7398976",
+      "osm": false,
+      "name": "Sagamore Hill",
+      "kind": "museum",
+      "lat": 40.88558,
+      "lon": -73.50107,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "oyster-bay-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sagamore-hill-day.png",
+        "night": "assets/landmarks/sagamore-hill-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "President Theodore Roosevelt lived here, and it was called the Summer White House. The teddy bear is named after him!",
+        "spot": "Look, Sagamore Hill, Teddy Roosevelt's home!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "planting-fields-arboretum",
+      "qid": "Q12065968",
+      "osm": false,
+      "name": "Planting Fields Arboretum State Historic Park",
+      "kind": "garden",
+      "lat": 40.86165,
+      "lon": -73.55899,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "oyster-bay-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/planting-fields-arboretum-day.png",
+        "night": "assets/landmarks/planting-fields-arboretum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A huge garden park with greenhouses full of flowers and a grand old stone mansion called Coe Hall.",
+        "spot": "There's Planting Fields, with its big greenhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "oyster-bay-railroad-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Oyster Bay Railroad Museum",
+      "kind": "station",
+      "lat": 40.87502,
+      "lon": -73.5316,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "oyster-bay-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/oyster-bay-railroad-museum-day.png",
+        "night": "assets/landmarks/oyster-bay-railroad-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Theodore Roosevelt often took the train from this old station. Now it is a railroad museum with a turntable that spun engines around.",
+        "spot": "Look, the old Oyster Bay train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "raynham-hall-museum",
+      "qid": "Q7299339",
+      "osm": false,
+      "name": "Raynham Hall Museum",
+      "kind": "museum",
+      "lat": 40.87243,
+      "lon": -73.53159,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "oyster-bay-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/raynham-hall-museum-day.png",
+        "night": "assets/landmarks/raynham-hall-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Robert Townsend lived in this house. He was a secret spy for George Washington during the American Revolution.",
+        "spot": "There's Raynham Hall, the spy's house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "theodore-roosevelt-memorial-park",
+      "qid": "Q7782004",
+      "osm": false,
+      "name": "Theodore Roosevelt Memorial Park",
+      "kind": "park",
+      "lat": 40.87643,
+      "lon": -73.53431,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "oyster-bay-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/theodore-roosevelt-memorial-park-day.png",
+        "night": "assets/landmarks/theodore-roosevelt-memorial-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A park by the water in Oyster Bay, with a little beach, a playground and boats bobbing in the harbor.",
+        "spot": "Look, the park by Oyster Bay harbor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bailey-arboretum",
+      "qid": "Q4848332",
+      "osm": false,
+      "name": "Bailey Arboretum",
+      "kind": "garden",
+      "lat": 40.88729,
+      "lon": -73.58397,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "oyster-bay-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bailey-arboretum-day.png",
+        "night": "assets/landmarks/bailey-arboretum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A park full of giant old trees from all around the world, with paths to wander under them.",
+        "spot": "There's Bailey Arboretum! Spot the biggest tree?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "vanderbilt-museum",
+      "qid": "Q7914445",
+      "osm": false,
+      "name": "Suffolk County Vanderbilt Museum",
+      "kind": "museum",
+      "lat": 40.9053,
+      "lon": -73.36816,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "huntington-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/vanderbilt-museum-day.png",
+        "night": "assets/landmarks/vanderbilt-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A Spanish-style mansion by the water, filled with sea creatures and animals collected on ocean voyages, plus a planetarium for the stars.",
+        "spot": "Look, the Vanderbilt mansion and its planetarium!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cold-spring-harbor-whaling-museum",
+      "qid": "Q5142362",
+      "osm": false,
+      "name": "Cold Spring Harbor Whaling Museum",
+      "kind": "museum",
+      "lat": 40.87257,
+      "lon": -73.45416,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "huntington-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cold-spring-harbor-whaling-museum-day.png",
+        "night": "assets/landmarks/cold-spring-harbor-whaling-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, whaling ships sailed from Cold Spring Harbor. This museum has a real whaleboat and tells the story of whales.",
+        "spot": "There's the Whaling Museum by the harbor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "heckscher-park",
+      "qid": "Q5696483",
+      "osm": false,
+      "name": "Heckscher Park",
+      "kind": "park",
+      "lat": 40.8749,
+      "lon": -73.42075,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "huntington-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/heckscher-park-day.png",
+        "night": "assets/landmarks/heckscher-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A town park with a duck pond, a playground and an art museum at one end.",
+        "spot": "Look, Heckscher Park and its duck pond!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "walt-whitman-birthplace",
+      "qid": "Q7964077",
+      "osm": false,
+      "name": "Walt Whitman Birthplace State Historic Site",
+      "kind": "museum",
+      "lat": 40.81717,
+      "lon": -73.41174,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "huntington-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/walt-whitman-birthplace-day.png",
+        "night": "assets/landmarks/walt-whitman-birthplace-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The famous poet Walt Whitman was born in this old farmhouse in 1819.",
+        "spot": "There's the farmhouse where Walt Whitman was born!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "west-hills-county-park",
+      "qid": "Q49578709",
+      "osm": false,
+      "name": "West Hills County Park",
+      "kind": "park",
+      "lat": 40.80593,
+      "lon": -73.431,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "huntington-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/west-hills-county-park-day.png",
+        "night": "assets/landmarks/west-hills-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park has Jayne's Hill, the highest point on all of Long Island.",
+        "spot": "Look, West Hills, home of Long Island's highest hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
