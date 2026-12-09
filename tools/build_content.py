@@ -548,6 +548,22 @@ def use_published(items, narration, flags):
     return new_items, new_narration, info, flags
 
 
+def landmark_clip(lid, part):
+    return f"lm_{lid.replace('-', '_')}_{part}"
+
+
+def landmark_words(p):
+    """A landmark's fact and its discovered line, and the recordings Juniper says them with."""
+    kid = p.get('kid') or {}
+    return {'fact': kid.get('fact', ''), 'spot': kid.get('spot', ''), 'clips': {k: landmark_clip(p['id'], k) for k in ('fact', 'spot') if kid.get(k)}}
+
+
+def landmark_narration():
+    """Juniper's lines for every landmark with art: recorded with the rest of the narration, so they work offline."""
+    doc = json.load(open(P('content', 'landmarks.json'), encoding='utf-8'))
+    return {landmark_clip(p['id'], k): v for p in doc.get('places', []) if p.get('art') for k, v in (p.get('kid') or {}).items() if v}
+
+
 def landmark_pack():
     """The landmark art the game draws (flag landmark_art): published landmarks with approved art, and the Tier B
     illustrations per kind. From the database when GROO_CONTENT_SOURCE=published; otherwise only what
@@ -555,10 +571,11 @@ def landmark_pack():
     doc = json.load(open(P('content', 'landmarks.json'), encoding='utf-8'))
     kinds = [k for k in doc.get('kinds', []) if k.get('art')]
     places = [{k: p[k] for k in ('id', 'name', 'kind', 'lat', 'lon', 'rot', 'notability')} | {'anchor': p['art'].get('anchor', [0.5, 0.86]),
-              'day': p['art']['day'], 'night': p['art']['night']} for p in doc.get('places', []) if p.get('art') and p.get('status') == 'published']
+              'day': p['art']['day'], 'night': p['art']['night']} | landmark_words(p) for p in doc.get('places', []) if p.get('art') and p.get('status') == 'published']
     if published.enabled():
         try:
-            places = published.load_landmarks(P(STAGE))
+            words = {p['id']: landmark_words(p) for p in doc.get('places', [])}
+            places = [l | words.get(l['id'], {}) for l in published.load_landmarks(P(STAGE))]
             print(f'  {len(places)} published landmarks with art')
         except published.Unavailable as e:
             print('  ! landmarks from the files:', e)
@@ -590,6 +607,7 @@ def main():
     # For the Studio's demo only (the game never reads it): the Library rows the seed puts in the database.
     json.dump({'items': library_seed(*compile_all()[:2])}, open(P(STAGE, 'content', 'library.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
+    narration = {**narration, **landmark_narration()}
     json.dump({'lines': narration, 'names': names}, open(P('narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 

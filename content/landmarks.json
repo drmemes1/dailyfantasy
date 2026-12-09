@@ -1,5 +1,5 @@
 {
-  "about": "Landmark art (Stage 2, docs/LANDMARKS.md). places: the landmarks found near the home area, best first (node tools/landmarks.mts find). Each keeps its Wikidata id (qid), its kind (the Tier B type), notability (0 to 1, from the number of encyclopedia articles), facts, and art once a person approved it in the Studio. kinds: the Tier B illustrations, one per type, shown with the real name. Only places whose art a person approved are drawn in the game (flag landmark_art).",
+  "about": "Landmark art (Stage 2, docs/LANDMARKS.md). places: the landmarks found near the home area, best first (node tools/landmarks.mts find). Each keeps its Wikidata id (qid), its kind (the Tier B type), notability (0 to 1, from the number of encyclopedia articles), facts, and art once a person approved it in the Studio. kid: the fact Juniper tells and the line she says when the landmark is discovered. kinds: the Tier B illustrations, one per type, shown with the real name. Only places whose art a person approved are drawn in the game (flag landmark_art).",
   "home": {
     "name": "Midtown Manhattan",
     "lat": 40.7549,
@@ -25,12 +25,24 @@
         "osm": "way/32965412",
         "description": "monument in New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/statue-of-liberty-day.png",
+        "night": "assets/landmarks/statue-of-liberty-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Statue of Liberty was a gift from France in 1886. She's covered in copper, and over the years she turned green, just like an old penny!",
+        "spot": "There's the Statue of Liberty, holding her torch up high!"
+      }
     },
     {
       "id": "empire-state-building",
@@ -53,7 +65,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Empire State Building has 102 floors! At night its top lights up in different colours for holidays and celebrations.",
+        "spot": "Look up! It's the Empire State Building!"
+      }
     },
     {
       "id": "metropolitan-museum-of-art",
@@ -75,7 +91,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Met is one of the biggest art museums in the world. Inside there's a real temple from ancient Egypt, the Temple of Dendur!",
+        "spot": "We found the Metropolitan Museum of Art!"
+      }
     },
     {
       "id": "central-park",
@@ -97,7 +117,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Central Park has a zoo, a little castle called Belvedere Castle, and about eighteen thousand trees!",
+        "spot": "Hello, Central Park! A giant park right in the middle of the city."
+      }
     },
     {
       "id": "brooklyn-bridge",
@@ -118,7 +142,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "A year after the Brooklyn Bridge opened, twenty-one elephants marched across it to show everyone how strong it was!",
+        "spot": "It's the Brooklyn Bridge, with its big stone arches!"
+      }
     },
     {
       "id": "chrysler-building",
@@ -141,7 +169,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Chrysler Building's shiny top is made of stainless steel, and eagle heads stick out from its corners, like gargoyles!",
+        "spot": "Look, the Chrysler Building, with its sparkly pointy top!"
+      }
     },
     {
       "id": "one-world-trade-center",
@@ -164,7 +196,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "One World Trade Center is 1,776 feet tall. That number is the year America was born!",
+        "spot": "There's One World Trade Center, the tallest building around!"
+      }
     },
     {
       "id": "times-square",
@@ -186,7 +222,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Times Square has so many bright screens that it can look like daytime at midnight! On New Year's Eve, a giant sparkly ball drops here.",
+        "spot": "Wow, Times Square! Look at all those lights!"
+      }
     },
     {
       "id": "museum-of-modern-art",
@@ -208,7 +248,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Museum of Modern Art has The Starry Night, Vincent van Gogh's famous painting with a swirly blue sky!",
+        "spot": "We found the Museum of Modern Art!"
+      }
     },
     {
       "id": "american-museum-of-natural-history",
@@ -230,7 +274,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Museum of Natural History has a giant blue whale hanging from the ceiling, longer than two school buses, and a huge T. rex skeleton!",
+        "spot": "It's the Museum of Natural History, home of the dinosaurs!"
+      }
     },
     {
       "id": "madison-square-garden",
@@ -251,7 +299,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Madison Square Garden is a giant round arena for basketball, hockey and concerts, and it sits right on top of a train station!",
+        "spot": "There's Madison Square Garden!"
+      }
     },
     {
       "id": "solomon-r-guggenheim-museum",
@@ -273,7 +325,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Guggenheim Museum is shaped like a giant spiral. Inside, you walk along one long ramp that curls around and around!",
+        "spot": "Look, the Guggenheim, the museum shaped like a spiral!"
+      }
     },
     {
       "id": "laguardia-airport",
@@ -294,7 +350,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "LaGuardia Airport sits right next to the water, and hundreds of planes take off and land here every day!",
+        "spot": "We found LaGuardia Airport! Can you spot a plane?"
+      }
     },
     {
       "id": "ellis-island",
@@ -315,7 +375,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "About twelve million people coming to live in America first stepped onto land at Ellis Island!",
+        "spot": "There's Ellis Island, out in the harbour!"
+      }
     },
     {
       "id": "grand-central-terminal",
@@ -337,7 +401,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Grand Central's ceiling is painted like the night sky with golden stars, and the famous clock in the middle has four faces!",
+        "spot": "It's Grand Central Terminal, the giant train station!"
+      }
     },
     {
       "id": "metlife-stadium",
@@ -358,7 +426,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "MetLife Stadium is home to two football teams, the Giants and the Jets, and more than eighty thousand fans can cheer here at once!",
+        "spot": "Look, MetLife Stadium!"
+      }
     },
     {
       "id": "flatiron-building",
@@ -381,7 +453,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Flatiron Building is shaped like a triangle. People thought it looked like an old clothes iron, and that's how it got its name!",
+        "spot": "There's the Flatiron Building, shaped like a slice of pie!"
+      }
     },
     {
       "id": "george-washington-bridge",
@@ -403,7 +479,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The George Washington Bridge is one of the busiest bridges in the world, and it has two levels for cars, one on top of the other!",
+        "spot": "It's the George Washington Bridge, stretching across the river!"
+      }
     },
     {
       "id": "brooklyn-museum",
@@ -425,7 +505,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Brooklyn Museum is one of the biggest museums in the country, and it has real mummies from ancient Egypt!",
+        "spot": "We found the Brooklyn Museum!"
+      }
     },
     {
       "id": "carnegie-hall",
@@ -447,7 +531,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Carnegie Hall is one of the most famous concert halls in the world. Musicians dream of playing on its stage!",
+        "spot": "There's Carnegie Hall, where the music lives!"
+      }
     },
     {
       "id": "headquarters-of-the-united-nations",
@@ -470,7 +558,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "At the United Nations, people from almost every country in the world meet to talk and solve problems together. The flags out front come from all those countries!",
+        "spot": "Look, the United Nations, with all its flags!"
+      }
     },
     {
       "id": "rockefeller-center",
@@ -492,7 +584,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Every winter, Rockefeller Center puts up a giant Christmas tree, with an ice skating rink right below it!",
+        "spot": "It's Rockefeller Center!"
+      }
     },
     {
       "id": "7-world-trade-center",
@@ -515,7 +611,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "7 World Trade Center is a tall glass tower. Its shiny walls work like mirrors, reflecting the sky and the clouds!",
+        "spot": "There's 7 World Trade Center, shining like a mirror!"
+      }
     },
     {
       "id": "manhattan-bridge",
@@ -538,7 +638,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Manhattan Bridge carries cars, bikes, people walking and even subway trains across the East River, all on one bridge!",
+        "spot": "Look, the Manhattan Bridge!"
+      }
     },
     {
       "id": "woolworth-building",
@@ -561,7 +665,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Woolworth Building was once the tallest building in the whole world! It was finished in 1913, more than a hundred years ago.",
+        "spot": "It's the Woolworth Building, with its pointy green roof!"
+      }
     },
     {
       "id": "bronx-zoo",
@@ -583,7 +691,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Bronx Zoo is one of the biggest city zoos in the world, with thousands of animals, from gorillas to snow leopards!",
+        "spot": "We found the Bronx Zoo! Who lives there?"
+      }
     },
     {
       "id": "40-wall-street",
@@ -606,7 +718,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "40 Wall Street raced the Chrysler Building to be the tallest in the world. It was winning, until the Chrysler Building secretly raised its spire and won!",
+        "spot": "There's 40 Wall Street, with its green pointy top!"
+      }
     },
     {
       "id": "roosevelt-island",
@@ -627,7 +743,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Roosevelt Island is a skinny island in the middle of the river, and you can get there in a cable car that rides high up in the air!",
+        "spot": "Look, Roosevelt Island, right in the middle of the river!"
+      }
     },
     {
       "id": "yankee-stadium",
@@ -648,7 +768,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Yankee Stadium is home to the New York Yankees, the baseball team that has won the World Series more times than any other team!",
+        "spot": "It's Yankee Stadium! Batter up!"
+      }
     },
     {
       "id": "lincoln-center-for-the-performing-arts",
@@ -670,7 +794,11 @@
       "art": null,
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Lincoln Center is where ballet dancers, opera singers and orchestras perform, and its big fountain dances with water!",
+        "spot": "We found Lincoln Center!"
+      }
     }
   ],
   "found": {
