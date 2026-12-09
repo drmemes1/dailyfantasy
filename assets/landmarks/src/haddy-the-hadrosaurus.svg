@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Haddy the Hadrosaurus: the life-size bronze duck-billed dinosaur statue in Haddonfield, rearing up on its strong back legs with a long tail, on a low stone base among trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="92" ry="16"/>
+  <ellipse class="grass ln" cx="128" cy="208" rx="112" ry="22"/>
+  <g class="tree-dark ln"><circle cx="34" cy="150" r="16"/><circle cx="222" cy="146" r="18"/></g>
+  <g class="tree ln"><circle cx="50" cy="164" r="14"/><circle cx="206" cy="162" r="14"/></g>
+  <!-- stone base -->
+  <path class="stone-side ln" d="M184 206 L196 198 V186 L184 194 Z"/>
+  <path class="stone ln" d="M62 206 V194 H184 V206 Z"/>
+  <path class="stone ln" d="M62 194 L74 186 H196 L184 194 Z"/>
+  <!-- the tail -->
+  <path class="gold-dark ln" d="M128 140 C150 150 176 166 216 186 C220 188 220 192 214 192 C170 184 140 172 118 160 Z"/>
+  <!-- far leg -->
+  <path class="brick-side ln" d="M120 150 L130 172 L128 190 L138 190 L140 170 L134 146 Z"/>
+  <!-- body -->
+  <path class="gold-dark ln" d="M96 74 C110 70 120 80 124 96 C130 116 140 132 134 152 C128 168 108 168 100 154 C92 140 92 116 92 96 C92 86 92 78 96 74 Z"/>
+  <path class="brick-side" d="M126 104 C132 120 140 134 134 152 C130 162 120 166 112 164 C124 154 128 130 126 104 Z" opacity=".55"/>
+  <!-- near leg -->
+  <path class="gold-dark ln" d="M104 140 C120 140 126 156 120 168 L116 188 L98 190 L100 186 L108 184 L110 168 C100 164 98 148 104 140 Z"/>
+  <!-- arms -->
+  <path class="gold-dark ln" d="M96 106 C86 114 80 122 78 130 L84 132 C88 124 94 118 100 114 Z"/>
+  <!-- neck and duck-billed head -->
+  <path class="gold-dark ln" d="M96 80 C92 66 90 52 82 42 C76 36 62 34 52 38 C46 40 44 46 50 48 C58 50 68 52 74 58 C80 66 84 78 90 90 Z"/>
+  <path class="brick-side" d="M50 44 C56 46 64 48 70 52 L72 56 C64 52 56 50 50 48 Z" opacity=".7"/>
+  <circle class="steel-dark" cx="68" cy="42" r="2.4"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Indian King Tavern: the old three-storey colonial brick tavern in Haddonfield, now a museum, with white-trimmed windows, chimneys, a long front porch and its hanging tavern sign. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="98" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="24"/>
+  <path class="stone-side ln" d="M24 214 L228 214 L236 204 L32 204 Z"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M194 202 L210 192 V74 L194 84 Z"/>
+  <path class="brick ln" d="M54 202 V84 H194 V202 Z"/>
+  <!-- roof and chimneys -->
+  <path class="steel-side ln" d="M194 84 L210 74 L196 52 L182 60 Z"/>
+  <path class="steel ln" d="M46 86 L64 58 H184 L202 86 Z"/>
+  <path class="brick ln" d="M74 58 V40 H88 V58 Z M162 58 V40 H176 V58 Z"/>
+  <path class="stone ln" d="M72 40 H90 V36 H72 Z M160 40 H178 V36 H160 Z"/>
+  <!-- dormers -->
+  <path class="stone ln" d="M102 80 V68 L111 60 L120 68 V80 Z M128 80 V68 L137 60 L146 68 V80 Z"/>
+  <path class="window" d="M106 78 v-9 h10 v9 z M132 78 v-9 h10 v9 z"/>
+  <!-- windows with white trim -->
+  <g class="stone ln"><path d="M64 94 h18 v22 h-18 z M94 94 h18 v22 h-18 z M136 94 h18 v22 h-18 z M166 94 h18 v22 h-18 z M64 128 h18 v22 h-18 z M94 128 h18 v22 h-18 z M136 128 h18 v22 h-18 z M166 128 h18 v22 h-18 z M64 166 h18 v22 h-18 z M166 166 h18 v22 h-18 z"/></g>
+  <g class="window"><path d="M67 97 h12 v16 h-12 z M97 97 h12 v16 h-12 z M139 97 h12 v16 h-12 z M169 97 h12 v16 h-12 z M67 131 h12 v16 h-12 z M97 131 h12 v16 h-12 z M139 131 h12 v16 h-12 z M169 131 h12 v16 h-12 z M67 169 h12 v16 h-12 z M169 169 h12 v16 h-12 z"/></g>
+  <!-- the porch -->
+  <path class="stone ln" d="M50 162 H198 L206 156 H58 Z"/>
+  <path class="stone-side ln" d="M50 162 H198 V166 H50 Z"/>
+  <path class="stone ln" d="M56 202 V166 h4 V202 Z M90 202 V166 h4 V202 Z M154 202 V166 h4 V202 Z M188 202 V166 h4 V202 Z"/>
+  <path class="steel-dark ln" d="M112 202 V170 H136 V202 Z"/>
+  <path class="stone-dark ln" d="M46 206 H202 V202 H46 Z"/>
+  <!-- the hanging sign -->
+  <path class="steel-dark ln" d="M214 204 V122 h4 V204 Z"/>
+  <path class="ln" d="M216 128 H240 M226 128 V136 M236 128 V136"/>
+  <path class="gold ln" d="M222 136 H240 V158 H222 Z"/>
+  <path class="roof" d="M226 141 H236 V153 H226 Z"/>
+</svg>

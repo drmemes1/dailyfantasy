@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Maverick Concert Hall: the hand-built wooden music chapel in the woods, with its tall steep roof, rough board walls and the big many-paned window on its gable. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="34" cy="118" r="18"/><circle cx="222" cy="112" r="18"/><circle cx="200" cy="80" r="14"/><circle cx="54" cy="86" r="14"/></g>
+  <!-- the long side wall -->
+  <path class="stone-dark ln" d="M176 200 L222 172 V122 L176 150 Z"/>
+  <path class="ln-thin" d="M186 194 V144 M196 188 V138 M206 182 V132 M214 177 V127" opacity=".45"/>
+  <path class="window" d="M190 176 L200 170 V154 L190 160 Z M204 168 L214 162 V146 L204 152 Z"/>
+  <path class="roof-side ln" d="M176 150 L130 46 L178 18 L228 124 Z"/>
+  <path class="ln-thin" d="M154 98 L202 70 M142 72 L190 44" opacity=".4"/>
+  <!-- the gable front -->
+  <path class="sand ln" d="M80 200 V150 L128 44 L176 150 V200 Z"/>
+  <path class="ln-thin" d="M92 200 V124 M104 200 V98 M116 200 V72 M140 200 V72 M152 200 V98 M164 200 V124" opacity=".4"/>
+  <!-- the big window -->
+  <path class="stone-dark ln" d="M104 150 V112 L128 86 L152 112 V150 Z"/>
+  <path class="window" d="M108 146 V114 L128 92 L148 114 V146 Z"/>
+  <path class="ln-thin" d="M128 92 V146 M108 122 H148 M108 134 H148 M118 104 V146 M138 104 V146" stroke-width="1.8"/>
+  <!-- the wide door -->
+  <path class="stone-dark ln" d="M110 200 V168 H146 V200 Z"/>
+  <path class="ln-thin" d="M128 168 V200"/>
+  <path class="roof ln" d="M76 154 L128 40 L180 154 L172 154 L128 56 L84 154 Z"/>
+  <g class="tree ln"><circle cx="40" cy="186" r="14"/><circle cx="228" cy="196" r="11"/><circle cx="62" cy="200" r="9"/></g>
+</svg>

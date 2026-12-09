@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Olana: Frederic Church's hilltop house in a Persian style, with its tall square tower, pointed arched windows, bright patterned bands and a little lookout on top. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- the main house -->
+  <path class="stone-side ln" d="M196 196 L212 186 V120 L196 130 Z"/>
+  <path class="sand ln" d="M100 196 V130 H196 V196 Z"/>
+  <path class="gold" d="M100 142 h96 v6 h-96 z"/>
+  <path class="copper" d="M100 148 h96 v4 h-96 z"/>
+  <path class="ln-thin" d="M100 142 H196 M100 152 H196"/>
+  <g class="stone ln"><path d="M110 190 V170 L118 160 L126 170 V190 Z M138 190 V170 L146 160 L154 170 V190 Z M166 190 V170 L174 160 L182 170 V190 Z"/></g>
+  <g class="window"><path d="M113 188 V171 L118 165 L123 171 V188 Z M141 188 V171 L146 165 L151 171 V188 Z M169 188 V171 L174 165 L179 171 V188 Z"/></g>
+  <path class="roof ln" d="M94 132 L110 116 H200 L214 122 L198 132 Z"/>
+  <path class="copper-dark" d="M104 126 h90 v3 h-90 z" opacity=".7"/>
+  <!-- the tall tower -->
+  <path class="stone-side ln" d="M98 196 L110 188 V58 L98 66 Z"/>
+  <path class="sand ln" d="M56 196 V66 H98 V196 Z"/>
+  <path class="brick" d="M56 80 h42 v6 h-42 z M56 150 h42 v6 h-42 z"/>
+  <path class="gold" d="M56 86 h42 v4 h-42 z"/>
+  <path class="ln-thin" d="M56 80 H98 M56 90 H98 M56 150 H98 M56 156 H98"/>
+  <g class="stone ln"><path d="M64 140 V112 L77 98 L90 112 V140 Z"/></g>
+  <path class="window" d="M68 138 V113 L77 104 L86 113 V138 Z"/>
+  <path class="ln-thin" d="M77 104 V138"/>
+  <path class="stone ln" d="M66 196 V172 L77 162 L88 172 V196 Z"/>
+  <path class="steel-dark" d="M70 196 V174 L77 168 L84 174 V196 Z"/>
+  <!-- the lookout on top -->
+  <path class="copper ln" d="M52 68 L60 54 H104 L112 60 L102 68 Z"/>
+  <path class="stone ln" d="M64 54 V40 H96 V54 Z"/>
+  <path class="window" d="M68 52 V44 L72 40 L76 44 V52 Z M84 52 V44 L88 40 L92 44 V52 Z"/>
+  <path class="copper ln" d="M60 42 L80 24 L100 42 Z"/>
+  <path class="copper-dark" d="M80 24 L100 42 L90 42 Z" opacity=".8"/>
+  <circle class="gold ln" cx="80" cy="22" r="3"/>
+  <g class="tree ln"><circle cx="30" cy="184" r="13"/><circle cx="226" cy="196" r="11"/></g>
+  <g class="tree-dark ln"><circle cx="36" cy="160" r="10"/><circle cx="230" cy="172" r="9"/></g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Walt Whitman House: the poet's small two-storey wooden row house on Mickle Street, with shuttered windows, a front door up three steps and a little tree on the sidewalk. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="90" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="108" ry="24"/>
+  <path class="stone-side ln" d="M30 214 L226 214 L234 202 L38 202 Z"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M168 202 L184 192 V82 L168 92 Z"/>
+  <path class="stone ln" d="M80 202 V92 H168 V202 Z"/>
+  <path class="ln-thin" d="M80 106 H168 M80 120 H168 M80 134 H168 M80 148 H168 M80 162 H168 M80 176 H168 M80 190 H168" opacity=".35"/>
+  <!-- roof -->
+  <path class="roof-side ln" d="M168 92 L184 82 L170 56 L156 64 Z"/>
+  <path class="roof ln" d="M72 94 L92 62 H158 L176 94 Z"/>
+  <path class="brick ln" d="M100 62 V48 H112 V62 Z"/>
+  <path class="stone ln" d="M98 48 H114 V44 H98 Z"/>
+  <!-- upstairs windows with shutters -->
+  <g class="steel-dark ln"><path d="M92 104 h6 v22 h-6 z M120 104 h6 v22 h-6 z M134 104 h6 v22 h-6 z M162 104 h-6 v22 h6 z"/></g>
+  <path class="window ln" d="M98 104 h22 v22 h-22 z M140 104 h16 v22 h-16 z"/>
+  <path class="ln-thin" d="M109 104 v22 M98 115 h22 M148 104 v22 M140 115 h16"/>
+  <!-- downstairs window and door -->
+  <g class="steel-dark ln"><path d="M92 146 h6 v24 h-6 z M120 146 h6 v24 h-6 z"/></g>
+  <path class="window ln" d="M98 146 h22 v24 h-22 z"/>
+  <path class="ln-thin" d="M109 146 v24 M98 158 h22"/>
+  <path class="stone ln" d="M136 144 h28 v4 h-28 z"/>
+  <path class="brick-side ln" d="M140 192 V148 H160 V192 Z"/>
+  <circle class="gold" cx="155" cy="172" r="1.8"/>
+  <path class="stone-dark ln" d="M134 202 h32 v-4 h-32 z M136 198 h28 v-3 h-28 z M138 195 h24 v-3 h-24 z"/>
+  <!-- the sidewalk tree -->
+  <path class="brick-side ln" d="M208 202 V160 h6 V202 Z"/>
+  <circle class="tree-dark ln" cx="216" cy="140" r="20"/>
+  <circle class="tree ln" cx="204" cy="132" r="18"/>
+</svg>

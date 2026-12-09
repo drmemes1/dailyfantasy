@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hudson station: the old brick depot beside the Hudson River, with its low hipped roof on wide bracketed eaves, the platform and the rails along the water. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- the river behind -->
+  <path class="water ln" d="M4 120 C60 110 196 110 252 120 V150 H4 Z"/>
+  <path class="water-dark" d="M4 134 C60 128 196 128 252 134 V150 H4 Z" opacity=".5"/>
+  <path class="steel-side" d="M4 112 L40 98 L84 106 L130 94 L180 104 L252 98 V118 C196 110 60 110 4 120 Z" opacity=".8"/>
+  <ellipse class="grass" cx="128" cy="200" rx="124" ry="38"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="120" ry="26" opacity=".35"/>
+  <!-- the depot -->
+  <path class="brick-side ln" d="M186 176 L200 168 V128 L186 136 Z"/>
+  <path class="brick ln" d="M70 176 V136 H186 V176 Z"/>
+  <path class="stone" d="M70 158 h116 v3 h-116 z"/>
+  <g class="stone ln"><path d="M80 172 V148 A7 7 0 0 1 94 148 V172 Z M104 172 V148 A7 7 0 0 1 118 148 V172 Z M138 172 V148 A7 7 0 0 1 152 148 V172 Z M162 172 V148 A7 7 0 0 1 176 148 V172 Z"/></g>
+  <g class="window"><path d="M83 170 V149 A4 4 0 0 1 91 149 V170 Z M107 170 V149 A4 4 0 0 1 115 149 V170 Z M141 170 V149 A4 4 0 0 1 149 149 V170 Z M165 170 V149 A4 4 0 0 1 173 149 V170 Z"/></g>
+  <path class="stone ln" d="M122 176 V148 H134 V176 Z"/>
+  <path class="steel-dark" d="M125 176 V151 H131 V176 Z"/>
+  <path class="ln-thin" d="M70 140 L60 132 M186 140 L196 132 M110 140 L106 132 M146 140 L150 132"/>
+  <path class="roof-side ln" d="M44 138 L86 106 H170 L214 138 Z"/>
+  <path class="roof ln" d="M44 138 L86 106 H170 L180 112 L92 112 L58 138 Z" opacity=".9"/>
+  <path class="brick ln" d="M120 110 V96 H132 V110 Z"/>
+  <!-- the platform and rails -->
+  <path class="stone-side ln" d="M26 190 L48 178 H222 L204 190 Z"/>
+  <path class="steel-dark" d="M10 214 L32 198 H244 L222 214 Z" opacity=".35"/>
+  <path class="ln-thin cable" d="M18 208 L38 196 H242 M10 214 L30 202 H232"/>
+  <path class="ln-thin" d="M40 210 L46 198 M70 210 L76 198 M100 210 L106 198 M130 210 L136 198 M160 210 L166 198 M190 210 L196 198" opacity=".6"/>
+  <g class="tree ln"><circle cx="28" cy="164" r="12"/><circle cx="228" cy="164" r="11"/></g>
+</svg>

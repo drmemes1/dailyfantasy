@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Adventure Aquarium: the big modern aquarium on the Camden waterfront, a tall glass front under a sweeping wave-shaped roof, with a round tank wing and the river beside it. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="24"/>
+  <path class="water ln" d="M160 214 C190 204 230 204 252 210 V224 C220 230 180 228 160 214 Z"/>
+  <path class="stone-side" d="M20 206 C70 196 170 196 236 204 L236 210 C170 204 70 204 20 212 Z" opacity=".7"/>
+  <!-- the round wing on the left -->
+  <path class="stone-side ln" d="M20 200 V140 C20 128 72 128 72 140 V200 Z"/>
+  <ellipse class="stone ln" cx="46" cy="140" rx="26" ry="8"/>
+  <path class="ln-thin" d="M20 160 C30 166 62 166 72 160 M20 180 C30 186 62 186 72 180"/>
+  <!-- main block -->
+  <path class="steel-side ln" d="M220 202 L234 194 V100 L220 108 Z"/>
+  <path class="steel ln" d="M60 202 V112 H220 V202 Z"/>
+  <!-- the big glass front -->
+  <path class="glass ln" d="M86 202 V96 H200 V202 Z"/>
+  <path class="glass-side" d="M86 202 V150 L200 110 V202 Z" opacity=".6"/>
+  <path class="ln-thin" d="M108 96 V202 M130 96 V202 M152 96 V202 M174 96 V202 M86 124 H200 M86 152 H200 M86 178 H200"/>
+  <!-- the sweeping wave roof -->
+  <path class="water-dark ln" d="M52 116 C80 80 110 72 140 84 C168 96 196 90 228 66 L236 72 C202 104 168 110 138 98 C110 86 84 92 60 122 Z"/>
+  <path class="water ln" d="M58 108 C84 76 112 68 140 78 C168 88 194 84 224 60 L228 66 C196 90 168 96 140 84 C110 72 80 80 52 116 Z"/>
+  <!-- doors -->
+  <path class="steel-dark ln" d="M126 202 v-16 h34 v16 z"/>
+  <path class="ln-thin" d="M143 186 v16"/>
+</svg>
