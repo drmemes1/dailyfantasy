@@ -749,6 +749,224 @@
         "Groton"
       ],
       "done": "2026-12-09"
+    },
+    {
+      "id": "lower-manhattan",
+      "name": "Lower Manhattan",
+      "lat": 40.7075,
+      "lon": -74.0071,
+      "radiusKm": 3.5,
+      "minLinks": 1,
+      "n": 16,
+      "towns": [
+        "Manhattan"
+      ]
+    },
+    {
+      "id": "midtown-chelsea",
+      "name": "Chelsea and the West Side, Manhattan",
+      "lat": 40.748,
+      "lon": -74.003,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 14,
+      "towns": [
+        "Manhattan"
+      ]
+    },
+    {
+      "id": "central-park-ues-uws",
+      "name": "Central Park and the Upper East and West Sides",
+      "lat": 40.7812,
+      "lon": -73.9665,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 16,
+      "towns": [
+        "Manhattan"
+      ]
+    },
+    {
+      "id": "upper-manhattan",
+      "name": "Harlem and Upper Manhattan",
+      "lat": 40.825,
+      "lon": -73.945,
+      "radiusKm": 4.5,
+      "minLinks": 1,
+      "n": 12,
+      "towns": [
+        "Manhattan"
+      ]
+    },
+    {
+      "id": "long-island-city-astoria",
+      "name": "Long Island City and Astoria, Queens",
+      "lat": 40.754,
+      "lon": -73.933,
+      "radiusKm": 3.5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Queens"
+      ]
+    },
+    {
+      "id": "wayne-nj",
+      "name": "Wayne, Paramus and Ridgewood, New Jersey",
+      "lat": 40.96,
+      "lon": -74.12,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Wayne",
+        "Paramus",
+        "Ridgewood",
+        "Totowa"
+      ]
+    },
+    {
+      "id": "somerville-nj",
+      "name": "Somerville and Bridgewater, New Jersey",
+      "lat": 40.574,
+      "lon": -74.61,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Somerville",
+        "Bridgewater Township",
+        "Raritan"
+      ]
+    },
+    {
+      "id": "edison-nj",
+      "name": "Edison, Woodbridge and Perth Amboy, New Jersey",
+      "lat": 40.525,
+      "lon": -74.32,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Edison",
+        "Woodbridge Township",
+        "Perth Amboy",
+        "Metuchen"
+      ]
+    },
+    {
+      "id": "freehold-nj",
+      "name": "Freehold and Holmdel, New Jersey",
+      "lat": 40.29,
+      "lon": -74.25,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Freehold",
+        "Freehold Township",
+        "Holmdel Township",
+        "Manalapan Township"
+      ]
+    },
+    {
+      "id": "toms-river-nj",
+      "name": "Toms River and Island Beach, New Jersey",
+      "lat": 39.954,
+      "lon": -74.13,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Toms River",
+        "Berkeley Township",
+        "Island Heights"
+      ]
+    },
+    {
+      "id": "peekskill-ny",
+      "name": "Peekskill and Croton, New York",
+      "lat": 41.235,
+      "lon": -73.9,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Peekskill",
+        "Croton-on-Hudson",
+        "Cortlandt",
+        "Ossining"
+      ]
+    },
+    {
+      "id": "danbury-ct",
+      "name": "Danbury and Ridgefield, Connecticut",
+      "lat": 41.35,
+      "lon": -73.47,
+      "radiusKm": 11,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Danbury",
+        "Ridgefield",
+        "Bethel"
+      ]
+    },
+    {
+      "id": "smithtown-ny",
+      "name": "Smithtown and Stony Brook to Islip, New York",
+      "lat": 40.8,
+      "lon": -73.16,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Smithtown",
+        "Islip",
+        "Brookhaven"
+      ]
+    },
+    {
+      "id": "riverhead-ny",
+      "name": "Riverhead and the North Fork, New York",
+      "lat": 40.95,
+      "lon": -72.6,
+      "radiusKm": 16,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Riverhead",
+        "Southold"
+      ]
+    },
+    {
+      "id": "hamptons-ny",
+      "name": "The Hamptons and Montauk, New York",
+      "lat": 40.95,
+      "lon": -72.2,
+      "radiusKm": 25,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Southampton",
+        "East Hampton",
+        "Montauk"
+      ]
+    },
+    {
+      "id": "newburgh-ny",
+      "name": "Newburgh, Cornwall and Storm King, New York",
+      "lat": 41.45,
+      "lon": -74.05,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Newburgh",
+        "Cornwall",
+        "New Windsor",
+        "Woodbury"
+      ]
     }
   ]
 }
