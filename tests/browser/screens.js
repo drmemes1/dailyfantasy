@@ -25,8 +25,11 @@ module.exports = [
     // still, its own location watch, about 1.6 KB) is part of every visit.
     // The family Tesla's hooks (loading tesla.js with its flag on, the cover's gear unlock and the arrival moments, about
     // 0.8 KB); the layer itself is tesla.js, fetched only with teslaLink on and not counted here.
+    // The map's hooks for mapstyle.js (the sharper map's tilt, zoom and frame-rate choices, and loading mapstyle.js
+    // when map_style_v2 or landmark_art is on, about 1 KB); the map style and landmark art themselves are mapstyle.js,
+    // fetched only with a flag on and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 185000, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(bytes <= 186000, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -282,7 +285,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Knowledge', 'an old #/questions address opens Knowledge');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,World,Collections,Garage,Knowledge,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,World,Collections,Landmarks,Garage,Knowledge,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 246, 247)', 'light by default (off-white)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');

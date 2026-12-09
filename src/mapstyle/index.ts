@@ -5,10 +5,16 @@
 // Nothing here talks to a server. Everything is drawn from the map tiles the game already has.
 
 import { bridgesFrom, type Line } from './bridges';
+import { attachLandmarks, loadPack } from './landmarks';
 export { attachLandmarks, loadPack, tierFor } from './landmarks';
 
+declare const Flags: { on(k: string): boolean } | undefined;
+const flag = (k: string) => typeof Flags !== 'undefined' && !!Flags?.on(k);
+/** Is the sharper map on (flag map_style_v2)? map.js asks this, so the flag check lives here, not in the start-up scripts. */
+export const on = () => flag('map_style_v2');
+
 type P = Record<string, string | number>;
-export interface Opts { world: any; mode: 'day' | 'night'; simple: boolean; attribution: string; glyphs: string }
+export interface Opts { world: any; mode: 'day' | 'night'; simple: boolean; attribution: string; glyphs?: string }
 type Expr = unknown[];
 
 const c = (p: P, k: string) => String(p[k]);
@@ -144,7 +150,7 @@ export function style(o: Opts) {
       paint: pill ? { 'text-color': colour } : { 'text-color': colour, 'text-halo-color': c(p, 'halo'), 'text-halo-width': 2, 'text-halo-blur': 0.5 } });
   });
   return {
-    version: 8, glyphs: o.glyphs,
+    version: 8, glyphs: o.glyphs ?? new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
     sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: o.attribution }, m2bridges: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
     sky: { 'sky-color': c(p, 'sky'), 'horizon-color': c(p, 'sky'), 'fog-color': c(p, 'sky'), 'sky-horizon-blend': 0.8, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 },
     layers: L,
@@ -298,4 +304,18 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
     }
   }, 500));
   return () => { timers.forEach(t => clearInterval(t)); beam?.remove(); moon.remove(); game?.classList.remove('mapv2', 'night'); };
+}
+
+/**
+ * Everything map.js needs from this file, in one call (kept out of the start-up scripts): the sharper map's images
+ * and moving touches when map_style_v2 is on, and the landmark art when landmark_art is on.
+ */
+export function hook(map: any, h: { world: any; mode: () => 'day' | 'night'; simple: () => boolean }) {
+  map.on('styleimagemissing', (e: { id: string }) => {
+    if (!on() || !e.id.startsWith('m2')) return;
+    const im = image(e.id, h.world);
+    if (im && !map.hasImage(e.id)) { const { data, ...o } = im; map.addImage(e.id, data, o); }
+  });
+  if (on()) attach(map, { ...h, game: document.getElementById('game'), car: document.getElementById('car') });
+  if (flag('landmark_art')) void loadPack().then(pack => pack && attachLandmarks(map, { pack, mode: h.mode }));
 }
