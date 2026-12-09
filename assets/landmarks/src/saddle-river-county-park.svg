@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Saddle River County Park: the long riverside park, with Wild Duck Pond, ducks, a little wooden footbridge over the river and the bike path winding under the trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <path class="grass ln" d="M20 140 C60 120 200 116 240 136 C256 160 246 204 210 214 C160 226 90 226 44 214 C10 204 6 160 20 140 Z"/>
+  <path class="grass-dark" d="M14 170 C60 182 200 182 246 168 C246 200 220 212 200 216 C150 226 90 226 50 216 C24 210 12 190 14 170 Z" opacity=".3"/>
+  <!-- the river running across the back -->
+  <path class="water ln" d="M24 146 C70 132 120 150 160 138 C190 130 220 134 238 140 L236 150 C214 144 190 142 162 150 C120 162 70 144 22 156 Z"/>
+  <!-- wooden footbridge -->
+  <path class="brick-side ln" d="M140 158 C150 140 172 136 184 148 L184 154 C172 144 152 148 144 162 Z"/>
+  <path class="ln-thin" d="M146 152 V142 M156 146 V136 M166 144 V134 M176 145 V136 M140 150 C150 132 172 128 184 140"/>
+  <!-- Wild Duck Pond -->
+  <path class="water ln" d="M54 176 C60 158 112 154 136 166 C156 176 150 198 120 202 C90 206 50 196 54 176 Z"/>
+  <path class="water-dark" d="M62 188 C80 200 120 202 140 188 C136 200 116 204 96 202 C76 200 64 196 62 188 Z" opacity=".7"/>
+  <!-- ducks -->
+  <g class="light ln"><path d="M84 178 q8 -6 14 0 q-6 5 -14 0 z"/><path d="M110 186 q8 -6 14 0 q-6 5 -14 0 z"/></g>
+  <g class="light ln"><circle cx="97" cy="174" r="3"/><circle cx="123" cy="182" r="3"/></g>
+  <path class="gold" d="M99 173 l4 1 l-4 1 z M125 181 l4 1 l-4 1 z"/>
+  <!-- bike path -->
+  <path class="sand ln" d="M160 214 C170 196 190 186 214 180 C226 176 232 168 236 160 L242 162 C238 174 230 182 216 186 C194 192 178 200 168 216 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="130" r="14"/><circle cx="110" cy="124" r="12"/><circle cx="214" cy="120" r="14"/><circle cx="34" cy="186" r="12"/></g>
+  <g class="tree ln"><circle cx="70" cy="128" r="13"/><circle cx="148" cy="124" r="12"/><circle cx="186" cy="122" r="12"/><circle cx="196" cy="166" r="13"/><circle cx="160" cy="180" r="11"/><circle cx="226" cy="196" r="11"/></g>
+</svg>

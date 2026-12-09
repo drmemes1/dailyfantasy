@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Swedish Cottage Marionette Theatre: the little brown wooden schoolhouse from Sweden in Central Park, with steep red-trimmed roofs, carved gables, a small porch and log walls. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="30" cy="140" r="18"/><circle cx="230" cy="136" r="18"/></g>
+  <g class="tree ln"><circle cx="20" cy="168" r="14"/><circle cx="238" cy="166" r="14"/></g>
+  <!-- the long side wing -->
+  <path class="stone-dark ln" d="M120 196 V128 H210 V196 Z"/>
+  <path class="stone-side ln" d="M210 196 L220 189 V122 L210 128 Z"/>
+  <path class="roof ln" d="M114 132 L138 96 H214 L216 132 Z"/>
+  <path class="roof-side ln" d="M214 96 L224 90 L226 124 L216 132 Z"/>
+  <path class="ln-thin" d="M120 142 H210 M120 156 H210 M120 170 H210 M120 184 H210"/>
+  <path class="stone ln" d="M150 178 V156 H170 V178 Z M182 178 V156 H202 V178 Z"/>
+  <path class="window" d="M153 175 V159 H167 V175 Z M185 175 V159 H199 V175 Z"/>
+  <!-- the tall front gable -->
+  <path class="stone-dark ln" d="M44 196 V122 L88 80 L132 122 V196 Z"/>
+  <path class="ln-thin" d="M44 136 H132 M44 150 H132 M44 164 H132 M44 178 H132"/>
+  <path class="roof ln" d="M34 128 L88 70 L142 128 L134 132 L88 82 L42 132 Z"/>
+  <path class="stone ln" d="M80 80 L88 72 L96 80 L96 92 L80 92 Z"/>
+  <!-- carved gable trim -->
+  <path class="stone ln" d="M60 118 L88 90 L116 118 Z"/>
+  <path class="ln-thin" d="M70 118 L88 100 L106 118 M88 100 V118"/>
+  <!-- porch and door -->
+  <path class="roof ln" d="M62 160 L88 146 L114 160 Z"/>
+  <path class="stone ln" d="M66 160 h4 v36 h-4 z M106 160 h4 v36 h-4 z"/>
+  <path class="stone ln" d="M78 196 V168 H98 V196 Z"/>
+  <path class="window" d="M81 196 V171 H95 V196 Z"/>
+  <path class="stone ln" d="M50 150 V134 H62 V150 Z M114 150 V134 H126 V150 Z"/>
+  <path class="window" d="M52 148 V136 H60 V148 Z M116 148 V136 H124 V148 Z"/>
+  <!-- chimney -->
+  <path class="brick ln" d="M180 100 V80 H192 V100 Z"/>
+  <path class="stone ln" d="M178 82 V76 H194 V82 Z"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cleopatra's Needle: the ancient Egyptian granite obelisk on its stepped base behind the Met, carved with hieroglyphs, with trees all around. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="96" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="40" cy="150" r="20"/><circle cx="218" cy="146" r="20"/></g>
+  <g class="tree ln"><circle cx="26" cy="176" r="16"/><circle cx="232" cy="174" r="16"/><circle cx="60" cy="178" r="13"/><circle cx="198" cy="180" r="13"/></g>
+  <!-- the stepped base -->
+  <path class="stone-side ln" d="M176 206 L188 199 V186 L176 193 Z"/>
+  <path class="stone ln" d="M80 206 V193 H176 V206 Z"/>
+  <path class="stone-side ln" d="M80 193 L92 186 H188 L176 193 Z"/>
+  <path class="stone-side ln" d="M164 186 L172 181 V168 L164 173 Z"/>
+  <path class="stone ln" d="M92 186 V173 H164 V186 Z"/>
+  <path class="stone-side ln" d="M92 173 L100 168 H172 L164 173 Z"/>
+  <!-- the obelisk -->
+  <path class="stone-dark ln" d="M140 170 L148 165 L144 36 L138 40 Z"/>
+  <path class="brick-side ln" d="M110 170 L140 170 L138 40 L114 40 Z" opacity=".95"/>
+  <path class="stone-dark ln" d="M114 40 L126 18 L138 40 Z"/>
+  <path class="stone-dark" d="M126 18 L144 36 L138 40 Z" opacity=".8"/>
+  <!-- hieroglyphs -->
+  <g class="stone-dark" opacity=".8">
+    <path d="M123 52 h6 v3 h-6 z M122 62 h8 v2 h-8 z M124 70 a3 3 0 1 0 0.1 0 z M122 80 h8 v4 h-8 z M124 90 h4 v6 h-4 z M122 102 h8 v2 h-8 z M123 110 h6 v5 h-6 z M122 122 h8 v2 h-8 z M124 130 h4 v6 h-4 z M122 142 h8 v3 h-8 z M123 152 h6 v5 h-6 z"/>
+  </g>
+  <path class="ln-thin" d="M118 46 L116 168 M134 46 L136 168" opacity=".5"/>
+</svg>

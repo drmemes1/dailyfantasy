@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Hermitage, Ho-Ho-Kus: the brown-stone Gothic Revival house with steep pointed gables, tall chimneys and diamond-paned windows, among old trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="108" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="108" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="36" cy="150" r="20"/><circle cx="222" cy="146" r="22"/></g>
+  <g class="tree ln"><circle cx="50" cy="130" r="18"/><circle cx="208" cy="126" r="18"/></g>
+  <!-- chimneys -->
+  <path class="stone-dark ln" d="M84 76 h10 v-26 h-10 z M170 70 h10 v-26 h-10 z"/>
+  <path class="stone-side ln" d="M82 52 h14 v-5 h-14 z M168 46 h14 v-5 h-14 z"/>
+  <!-- main body -->
+  <path class="stone-dark ln" d="M200 196 L214 188 V112 L200 120 Z"/>
+  <path class="stone-side ln" d="M44 196 V120 H200 V196 Z"/>
+  <path class="stone-dark" d="M44 150 h156 v2 h-156 z M44 174 h156 v2 h-156 z" opacity=".5"/>
+  <!-- steep roof with three pointed gables -->
+  <path class="roof-side ln" d="M38 122 L66 92 L206 92 L214 112 L200 122 Z"/>
+  <path class="stone ln" d="M56 196 V122 L80 66 L104 122 V196 Z"/>
+  <path class="stone ln" d="M110 196 V122 L128 84 L146 122 V196 Z"/>
+  <path class="stone ln" d="M154 196 V122 L178 62 L202 122 V196 Z"/>
+  <path class="roof ln" d="M50 126 L80 58 L110 126 L104 126 L80 72 L56 126 Z"/>
+  <path class="roof ln" d="M106 126 L128 78 L150 126 L144 126 L128 92 L112 126 Z"/>
+  <path class="roof ln" d="M148 126 L178 54 L208 126 L202 126 L178 68 L154 126 Z"/>
+  <!-- pointed windows -->
+  <g class="window ln">
+    <path d="M73 116 V104 L80 94 L87 104 V116 Z M171 112 V100 L178 90 L185 100 V112 Z M122 118 V108 L128 100 L134 108 V118 Z"/>
+    <path d="M66 162 V144 L73 134 L80 144 V162 Z M84 162 V144 L91 134 L98 144 V162 Z M164 162 V144 L171 134 L178 144 V162 Z M182 162 V144 L189 134 L196 144 V162 Z"/>
+  </g>
+  <path class="ln-thin" d="M66 150 H80 M84 150 H98 M164 150 H178 M182 150 H196 M73 134 V162 M91 134 V162 M171 134 V162 M189 134 V162"/>
+  <!-- pointed front door -->
+  <path class="brick-side ln" d="M118 196 V170 L128 156 L138 170 V196 Z"/>
+  <path class="stone-dark ln" d="M112 198 H144 V202 H112 Z"/>
+  <!-- low shrubs -->
+  <g class="tree-dark ln"><circle cx="60" cy="200" r="8"/><circle cx="196" cy="200" r="8"/></g>
+</svg>

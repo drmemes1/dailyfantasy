@@ -786,7 +786,8 @@
       "n": 16,
       "towns": [
         "Manhattan"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "upper-manhattan",
@@ -798,7 +799,8 @@
       "n": 12,
       "towns": [
         "Manhattan"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "long-island-city-astoria",
@@ -810,7 +812,8 @@
       "n": 10,
       "towns": [
         "Queens"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "wayne-nj",
@@ -825,7 +828,8 @@
         "Paramus",
         "Ridgewood",
         "Totowa"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "somerville-nj",
@@ -839,7 +843,8 @@
         "Somerville",
         "Bridgewater Township",
         "Raritan"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "edison-nj",
@@ -854,7 +859,8 @@
         "Woodbridge Township",
         "Perth Amboy",
         "Metuchen"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "freehold-nj",
@@ -869,7 +875,8 @@
         "Freehold Township",
         "Holmdel Township",
         "Manalapan Township"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "toms-river-nj",
@@ -883,7 +890,8 @@
         "Toms River",
         "Berkeley Township",
         "Island Heights"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "peekskill-ny",

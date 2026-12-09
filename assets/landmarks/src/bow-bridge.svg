@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bow Bridge: the low, gently curved cream cast-iron bridge over the Lake in Central Park, with its lacy railing and planters, trees on both banks and towers behind. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="104" ry="18"/>
+  <!-- towers far behind -->
+  <path class="steel ln" d="M60 120 V58 H78 V120 Z"/>
+  <path class="steel-side ln" d="M78 120 L84 116 V54 L78 58 Z"/>
+  <path class="stone ln" d="M168 120 V40 H186 V120 Z"/>
+  <path class="stone ln" d="M171 40 V30 L177 22 L183 30 V40 Z"/>
+  <path class="stone-side ln" d="M186 120 L192 116 V36 L186 40 Z"/>
+  <path class="window" d="M64 66 h4 v5 h-4 z M71 66 h4 v5 h-4 z M64 80 h4 v5 h-4 z M71 80 h4 v5 h-4 z M64 94 h4 v5 h-4 z M71 94 h4 v5 h-4 z M172 52 h4 v5 h-4 z M179 52 h4 v5 h-4 z M172 66 h4 v5 h-4 z M179 66 h4 v5 h-4 z M172 80 h4 v5 h-4 z M179 80 h4 v5 h-4 z"/>
+  <!-- the lake -->
+  <ellipse class="water ln" cx="128" cy="190" rx="120" ry="34"/>
+  <ellipse class="water-dark" cx="128" cy="198" rx="116" ry="24" opacity=".45"/>
+  <!-- banks with trees -->
+  <path class="grass ln" d="M4 182 C6 150 24 128 52 124 L62 168 C46 178 26 184 4 182 Z"/>
+  <path class="grass ln" d="M252 178 C250 146 232 126 204 122 L196 166 C212 176 232 180 252 178 Z"/>
+  <g class="tree-dark ln"><circle cx="20" cy="132" r="16"/><circle cx="236" cy="130" r="16"/><circle cx="110" cy="112" r="14"/></g>
+  <g class="tree ln"><circle cx="38" cy="122" r="15"/><circle cx="218" cy="120" r="15"/><circle cx="132" cy="110" r="14"/><circle cx="12" cy="156" r="12"/><circle cx="244" cy="152" r="12"/></g>
+  <!-- the reflection -->
+  <path class="water-dark" d="M44 178 Q128 206 212 176 Q128 216 44 178 Z" opacity=".5"/>
+  <!-- the bridge deck: a shallow bow -->
+  <path class="stone-side ln" d="M38 168 Q128 132 218 166 L218 176 Q128 144 38 178 Z"/>
+  <path class="stone ln" d="M38 168 Q128 132 218 166 L220 160 Q128 124 36 162 Z"/>
+  <!-- the arch under the deck -->
+  <path class="stone-side ln" d="M60 172 Q128 150 196 170 L196 174 Q128 156 60 176 Z"/>
+  <!-- the railing -->
+  <path class="stone ln" d="M36 162 Q128 124 220 160 L220 150 Q128 114 36 152 Z"/>
+  <path class="ln-thin cable" d="M48 147 L54 157 M60 142 L66 152 M72 138 L78 148 M84 134 L90 145 M96 131 L102 142 M108 129 L114 140 M120 128 L126 139 M132 128 L138 139 M144 129 L150 140 M156 131 L162 142 M168 134 L174 145 M180 137 L186 148 M192 141 L198 152 M204 145 L210 156"/>
+  <path class="ln-thin cable" d="M54 147 L48 157 M66 142 L60 152 M78 138 L72 148 M90 134 L84 145 M102 131 L96 142 M114 129 L108 140 M126 128 L120 139 M138 128 L132 139 M150 129 L144 140 M162 131 L156 142 M174 134 L168 145 M186 137 L180 148 M198 141 L192 152 M210 145 L204 156"/>
+  <!-- the end planters -->
+  <path class="stone ln" d="M28 166 V150 H44 V166 Z M212 164 V148 H228 V164 Z"/>
+  <path class="gold ln" d="M30 150 Q36 138 42 150 Z M214 148 Q220 136 226 148 Z"/>
+</svg>

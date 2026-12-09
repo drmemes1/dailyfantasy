@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hamilton Grange: Alexander Hamilton's pale yellow wooden country house in St. Nicholas Park, with porches on two floors, green shutters, a low hipped roof and twin chimneys. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="30" cy="140" r="20"/><circle cx="228" cy="136" r="20"/></g>
+  <g class="tree ln"><circle cx="20" cy="170" r="15"/><circle cx="238" cy="168" r="15"/></g>
+  <!-- the house -->
+  <path class="stone-dark ln" d="M196 192 L210 184 V92 L196 100 Z"/>
+  <path class="sand ln" d="M56 192 V100 H196 V192 Z"/>
+  <path class="ln-thin" d="M56 112 H196 M56 124 H196 M56 136 H196 M56 160 H196 M56 172 H196 M56 184 H196" opacity=".35"/>
+  <!-- roof and chimneys -->
+  <path class="steel-dark ln" d="M48 102 L76 76 H186 L204 102 Z"/>
+  <path class="steel-side ln" d="M186 76 L212 94 L204 102 Z"/>
+  <path class="brick ln" d="M86 80 V58 H98 V80 Z M158 80 V58 H170 V80 Z"/>
+  <path class="stone ln" d="M84 60 V54 H100 V60 Z M156 60 V54 H172 V60 Z"/>
+  <!-- windows with shutters -->
+  <g class="copper-dark ln"><path d="M64 110 h6 v20 h-6 z M84 110 h6 v20 h-6 z M162 110 h6 v20 h-6 z M182 110 h6 v20 h-6 z"/></g>
+  <path class="window ln" d="M70 110 h14 v20 h-14 z M168 110 h14 v20 h-14 z"/>
+  <!-- the two-storey porch -->
+  <path class="stone ln" d="M94 148 H158 V154 H94 Z"/>
+  <path class="stone ln" d="M90 106 H162 V112 H90 Z"/>
+  <g class="stone ln"><path d="M96 148 V112 h5 V148 Z M114 148 V112 h5 V148 Z M133 148 V112 h5 V148 Z M151 148 V112 h5 V148 Z M96 192 V154 h5 V192 Z M114 192 V154 h5 V192 Z M133 192 V154 h5 V192 Z M151 192 V154 h5 V192 Z"/></g>
+  <path class="ln-thin" d="M101 140 H151 M101 144 H151"/>
+  <path class="window ln" d="M120 146 V122 H132 V146 Z"/>
+  <path class="window ln" d="M120 192 V164 H132 V192 Z"/>
+  <g class="copper-dark ln"><path d="M64 160 h6 v22 h-6 z M84 160 h6 v22 h-6 z M162 160 h6 v22 h-6 z M182 160 h6 v22 h-6 z"/></g>
+  <path class="window ln" d="M70 160 h14 v22 h-14 z M168 160 h14 v22 h-14 z"/>
+  <path class="stone-side ln" d="M88 198 H164 L168 192 H84 Z"/>
+</svg>

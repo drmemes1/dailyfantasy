@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jakes Branch County Park, Beachwood: the wooden nature center with its tall lookout tower rising over the pine forest of the Pine Barrens. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- pines behind -->
+  <g class="tree-dark ln"><path d="M20 168 L34 112 L48 168 Z M196 160 L212 96 L228 160 Z M222 172 L236 120 L250 172 Z"/></g>
+  <g class="tree ln"><path d="M40 176 L54 124 L68 176 Z M180 172 L194 120 L208 172 Z"/></g>
+  <!-- lookout tower -->
+  <path class="brick-side ln" d="M148 150 L158 144 V44 L148 50 Z"/>
+  <path class="brick ln" d="M120 150 V50 H148 V150 Z"/>
+  <path class="ln-thin" d="M120 70 H148 M120 90 H148 M120 110 H148 M120 130 H148"/>
+  <path class="window ln" d="M128 76 h12 v8 h-12 z M128 116 h12 v8 h-12 z"/>
+  <!-- open lookout deck with railing -->
+  <path class="stone-side ln" d="M112 50 L162 50 L170 44 L120 44 Z"/>
+  <path class="ln cable" d="M114 44 V28 M130 44 V28 M146 44 V28 M162 44 V28 M114 32 H162" fill="none"/>
+  <path class="roof-side ln" d="M162 26 L174 20 L150 4 L140 8 Z"/>
+  <path class="roof ln" d="M106 28 L128 6 L150 6 L168 28 Z"/>
+  <!-- nature center building -->
+  <path class="brick-side ln" d="M206 198 L218 191 V150 L206 157 Z"/>
+  <path class="brick ln" d="M60 198 V156 H206 V198 Z"/>
+  <path class="ln-thin" d="M60 166 H206 M60 176 H206 M60 186 H206" opacity=".35"/>
+  <path class="roof-side ln" d="M206 158 L222 150 L204 130 L190 134 Z"/>
+  <path class="roof ln" d="M52 160 L72 132 L190 132 L212 160 Z"/>
+  <g class="window ln"><path d="M70 168 h20 v18 h-20 z M100 168 h20 v18 h-20 z M164 168 h28 v18 h-28 z"/></g>
+  <path class="glass-side ln" d="M134 198 V166 H152 V198 Z"/>
+  <path class="stone-side ln" d="M128 198 H158 V204 H128 Z"/>
+  <!-- front pines -->
+  <g class="tree ln"><path d="M20 206 L32 170 L44 206 Z M218 210 L230 174 L242 210 Z"/></g>
+</svg>

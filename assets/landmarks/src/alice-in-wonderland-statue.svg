@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Alice in Wonderland statue: the big bronze sculpture in Central Park, Alice sitting on a giant mushroom with smaller toadstools around her, the White Rabbit with his pocket watch on one side and the Mad Hatter's top hat on the other. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="stone" cx="128" cy="204" rx="108" ry="26"/>
+  <!-- the stem of the giant mushroom -->
+  <path class="gold ln" d="M108 200 C112 180 112 160 110 140 L150 140 C148 160 148 180 152 200 Z"/>
+  <path class="gold-dark" d="M140 142 C138 162 138 182 142 200 L152 200 C148 180 148 160 150 142 Z" opacity=".7"/>
+  <!-- the big cap -->
+  <path class="gold-dark ln" d="M40 144 C44 112 84 92 130 92 C176 92 214 112 218 144 C190 152 70 152 40 144 Z"/>
+  <path class="gold" d="M56 132 C64 112 92 100 124 100 C100 106 76 118 66 136 Z" opacity=".8"/>
+  <path class="gold-dark" d="M170 100 C196 108 212 124 216 142 L196 146 C192 128 184 114 170 100 Z" opacity=".55"/>
+  <!-- Alice sitting on top, arms out -->
+  <path class="gold ln" d="M100 108 C100 82 112 66 128 66 C144 66 156 82 156 108 Z"/>
+  <path class="gold-dark" d="M140 70 C150 80 156 94 156 108 L144 108 C144 94 142 80 136 70 Z" opacity=".7"/>
+  <path class="gold ln" d="M104 92 C92 92 80 96 70 104 L74 110 C84 104 96 100 108 100 Z"/>
+  <path class="gold ln" d="M152 92 C164 90 176 86 184 78 L180 72 C172 80 162 84 150 84 Z"/>
+  <circle class="gold ln" cx="128" cy="50" r="15"/>
+  <path class="gold-dark ln" d="M113 50 C110 30 146 28 143 50 C146 60 150 70 154 76 L144 74 C142 64 140 54 138 46 C130 44 120 46 118 56 L110 74 L104 74 C110 66 112 58 113 50 Z"/>
+  <path class="gold ln-thin" d="M116 42 C122 36 132 34 140 38"/>
+  <!-- small toadstools -->
+  <path class="gold-dark ln" d="M60 196 V180 H70 V196 Z"/>
+  <path class="gold ln" d="M50 182 C52 168 78 168 80 182 Z"/>
+  <path class="gold-dark ln" d="M176 198 V184 H184 V198 Z"/>
+  <path class="gold ln" d="M168 186 C170 174 190 174 192 186 Z"/>
+  <!-- the White Rabbit -->
+  <path class="gold ln" d="M196 196 C192 180 196 166 206 162 C214 160 220 168 218 180 C218 188 216 194 212 196 Z"/>
+  <path class="gold ln" d="M202 164 C198 148 198 136 204 130 C208 136 208 150 206 162 Z M210 162 C212 146 216 136 222 134 C224 142 220 154 214 164 Z"/>
+  <circle class="gold-dark ln" cx="198" cy="182" r="5"/>
+  <!-- the Mad Hatter's top hat -->
+  <path class="gold-dark ln" d="M30 176 L58 176 L56 172 L34 172 Z"/>
+  <path class="gold-dark ln" d="M36 172 L54 172 L52 150 L38 150 Z"/>
+  <path class="gold ln" d="M37 162 H53 V166 H37 Z"/>
+  <g class="tree ln"><circle cx="20" cy="132" r="14"/><circle cx="238" cy="130" r="14"/></g>
+  <g class="tree-dark ln"><circle cx="234" cy="156" r="11"/><circle cx="18" cy="156" r="10"/></g>
+</svg>

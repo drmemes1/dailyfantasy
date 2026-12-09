@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Berkeley Island County Park: the little grassy point in Barnegat Bay, a long wooden crabbing and fishing pier out into the water, a picnic pavilion and a small beach. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- the bay all around -->
+  <path class="water ln" d="M8 120 C60 108 200 108 248 120 L248 196 C200 222 56 222 8 196 Z"/>
+  <path class="water-dark" d="M8 184 C60 204 196 204 248 184 L248 196 C200 222 56 222 8 196 Z" opacity=".6"/>
+  <path class="light" d="M30 132 h22 v2 h-22 z M200 128 h22 v2 h-22 z M210 190 h18 v2 h-18 z" opacity=".7"/>
+  <!-- the point of land -->
+  <path class="sand ln" d="M20 180 C30 150 90 140 130 148 C160 154 168 174 150 190 C120 210 40 208 20 180 Z"/>
+  <path class="grass ln" d="M30 176 C40 152 90 146 124 152 C150 158 154 174 140 184 C110 200 46 198 30 176 Z"/>
+  <!-- the long pier -->
+  <path class="ln-thin" d="M152 168 V180 M176 156 V168 M200 144 V156 M224 132 V144" stroke-width="3"/>
+  <path class="brick-side ln" d="M138 172 L236 124 L240 128 L142 178 Z"/>
+  <path class="brick ln" d="M134 168 L232 120 L236 124 L138 172 Z"/>
+  <path class="ln cable" d="M136 162 L232 114 M142 170 L238 122" fill="none"/>
+  <path class="brick ln" d="M226 116 h18 v10 h-18 z"/>
+  <!-- crab trap off the pier -->
+  <path class="ln-thin" d="M188 138 V158"/>
+  <path class="steel ln" d="M182 158 h12 v8 h-12 z"/>
+  <!-- picnic pavilion -->
+  <path class="stone-side ln" d="M60 178 H108 V182 H60 Z"/>
+  <path class="brick-side ln" d="M64 178 V160 M104 178 V160" fill="none" stroke-width="3"/>
+  <path class="roof-side ln" d="M104 162 L114 156 L100 140 L90 142 Z"/>
+  <path class="roof ln" d="M56 162 L72 142 L96 142 L108 162 Z"/>
+  <path class="brick ln" d="M72 172 h24 v3 h-24 z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="168" r="10"/></g>
+  <g class="tree ln"><circle cx="128" cy="160" r="9"/></g>
+</svg>

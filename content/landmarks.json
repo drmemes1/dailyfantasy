@@ -11617,6 +11617,1638 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "central-park-zoo",
+      "qid": "Q954207",
+      "osm": false,
+      "name": "Central Park Zoo",
+      "kind": "zoo",
+      "lat": 40.76778,
+      "lon": -73.97167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/central-park-zoo-day.png",
+        "night": "assets/landmarks/central-park-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little zoo in Central Park is home to sea lions, penguins and snow leopards. Near the gate, a musical clock has bronze animals that dance around when it plays.",
+        "spot": "Look, the Central Park Zoo! Can you bark like a sea lion?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "belvedere-castle",
+      "qid": "Q816268",
+      "osm": false,
+      "name": "Belvedere Castle",
+      "kind": "castle",
+      "lat": 40.77932,
+      "lon": -73.96887,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/belvedere-castle-day.png",
+        "night": "assets/landmarks/belvedere-castle-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Belvedere Castle is a little stone castle on a rocky hill in Central Park. Its name means 'beautiful view' in Italian, and from the top you can see far across the park.",
+        "spot": "Look, a real castle in the park: Belvedere Castle!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bethesda-terrace-and-fountain",
+      "qid": "Q532029",
+      "osm": false,
+      "name": "Bethesda Terrace and Fountain",
+      "kind": "fountain",
+      "lat": 40.77431,
+      "lon": -73.97083,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bethesda-terrace-and-fountain-day.png",
+        "night": "assets/landmarks/bethesda-terrace-and-fountain-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "On top of Bethesda Fountain stands a bronze angel with big wings, called the Angel of the Waters. She looks out over the lake where rowboats float.",
+        "spot": "Look, the angel on top of Bethesda Fountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bow-bridge",
+      "qid": null,
+      "osm": true,
+      "name": "Bow Bridge",
+      "kind": "arch_bridge",
+      "lat": 40.77576,
+      "lon": -73.97177,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bow-bridge-day.png",
+        "night": "assets/landmarks/bow-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bow Bridge is a graceful cast-iron bridge across the Lake in Central Park. It got its name because its gentle curve looks like a bow.",
+        "spot": "Look, Bow Bridge curving over the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "central-park-carousel",
+      "qid": "Q5061605",
+      "osm": false,
+      "name": "Central Park Carousel",
+      "kind": "carousel",
+      "lat": 40.76994,
+      "lon": -73.97525,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/central-park-carousel-day.png",
+        "night": "assets/landmarks/central-park-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old merry-go-round in Central Park has big hand-carved wooden horses that go up and down and round and round to cheerful organ music.",
+        "spot": "Look, the Central Park Carousel! Which horse would you ride?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cleopatras-needle",
+      "qid": "Q23889503",
+      "osm": false,
+      "name": "Cleopatra's Needle",
+      "kind": "obelisk",
+      "lat": 40.77964,
+      "lon": -73.9654,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cleopatras-needle-day.png",
+        "night": "assets/landmarks/cleopatras-needle-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cleopatra's Needle is a real stone obelisk from ancient Egypt, more than 3,000 years old! Its sides are carved with Egyptian picture writing called hieroglyphs.",
+        "spot": "Look, a giant stone needle from ancient Egypt!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "alice-in-wonderland-statue",
+      "qid": "Q93316612",
+      "osm": false,
+      "name": "Alice in Wonderland Statue",
+      "kind": "statue",
+      "lat": 40.77504,
+      "lon": -73.96653,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/alice-in-wonderland-statue-day.png",
+        "night": "assets/landmarks/alice-in-wonderland-statue-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In Central Park, a bronze Alice sits on a giant mushroom with the White Rabbit and the Mad Hatter nearby. Children are allowed to climb all over it!",
+        "spot": "Look, Alice on her giant mushroom!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "childrens-museum-of-manhattan",
+      "qid": "Q5098177",
+      "osm": false,
+      "name": "Children's Museum of Manhattan",
+      "kind": "museum",
+      "lat": 40.78588,
+      "lon": -73.97726,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/childrens-museum-of-manhattan-day.png",
+        "night": "assets/landmarks/childrens-museum-of-manhattan-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Children's Museum of Manhattan is a museum made just for kids, full of things to touch, build and play with.",
+        "spot": "Look, a whole museum made for kids!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "swedish-cottage-marionette-theatre",
+      "qid": "Q7654630",
+      "osm": false,
+      "name": "Swedish Cottage Marionette Theatre",
+      "kind": "theatre",
+      "lat": 40.77996,
+      "lon": -73.97035,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/swedish-cottage-marionette-theatre-day.png",
+        "night": "assets/landmarks/swedish-cottage-marionette-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little wooden cottage was built in Sweden and shipped all the way to America. Today it is a puppet theatre where marionettes on strings act out fairy tales.",
+        "spot": "Look, the puppet cottage from Sweden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "riverside-park",
+      "qid": "Q1339602",
+      "osm": false,
+      "name": "Riverside Park",
+      "kind": "park",
+      "lat": 40.804,
+      "lon": -73.97,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "central-park-ues-uws",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/riverside-park-day.png",
+        "night": "assets/landmarks/riverside-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Riverside Park is a long, skinny park that runs for miles beside the Hudson River, with playgrounds, bike paths and lots of big shady trees.",
+        "spot": "Look, Riverside Park along the Hudson River!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "apollo-theater",
+      "qid": "Q619124",
+      "osm": false,
+      "name": "Apollo Theater",
+      "kind": "theatre",
+      "lat": 40.81009,
+      "lon": -73.94999,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "upper-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/apollo-theater-day.png",
+        "night": "assets/landmarks/apollo-theater-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Apollo Theater in Harlem is one of the most famous music halls in the world. Its Amateur Night has helped many young singers become big stars.",
+        "spot": "Look, the bright sign of the Apollo Theater!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "museum-of-the-city-of-new-york",
+      "qid": "Q1321141",
+      "osm": false,
+      "name": "Museum of the City of New York",
+      "kind": "museum",
+      "lat": 40.79248,
+      "lon": -73.95188,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "upper-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/museum-of-the-city-of-new-york-day.png",
+        "night": "assets/landmarks/museum-of-the-city-of-new-york-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Museum of the City of New York tells the story of New York, from a little Dutch town long ago to the giant city it is today.",
+        "spot": "Look, the museum all about New York City!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hamilton-grange-national-memorial",
+      "qid": "Q1542563",
+      "osm": false,
+      "name": "Hamilton Grange National Memorial",
+      "kind": "museum",
+      "lat": 40.82136,
+      "lon": -73.9473,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "upper-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hamilton-grange-national-memorial-day.png",
+        "night": "assets/landmarks/hamilton-grange-national-memorial-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hamilton Grange was the country home of Alexander Hamilton, one of America's founders. The whole house was once moved down the street to the park where it stands now.",
+        "spot": "Look, Alexander Hamilton's house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "morris-jumel-mansion",
+      "qid": "Q1948466",
+      "osm": false,
+      "name": "Morris-Jumel Mansion",
+      "kind": "museum",
+      "lat": 40.83443,
+      "lon": -73.93858,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "upper-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/morris-jumel-mansion-day.png",
+        "night": "assets/landmarks/morris-jumel-mansion-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Morris-Jumel Mansion is the oldest house in Manhattan. George Washington used it as his headquarters during the American Revolution.",
+        "spot": "Look, the oldest house in Manhattan!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-washington-park",
+      "qid": "Q18148520",
+      "osm": false,
+      "name": "Fort Washington Park",
+      "kind": "park",
+      "lat": 40.85321,
+      "lon": -73.94176,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "upper-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-washington-park-day.png",
+        "night": "assets/landmarks/fort-washington-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In Fort Washington Park, a little red lighthouse stands right under the giant George Washington Bridge. A famous children's book tells its story.",
+        "spot": "Can you spot the little red lighthouse under the great gray bridge?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-tryon-park",
+      "qid": "Q1190346",
+      "osm": false,
+      "name": "Fort Tryon Park",
+      "kind": "park",
+      "lat": 40.86181,
+      "lon": -73.93239,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "upper-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-tryon-park-day.png",
+        "night": "assets/landmarks/fort-tryon-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Tryon Park sits high on a hill above the Hudson River, with stone walls, winding paths and big flower gardens. A castle-like museum called the Cloisters stands inside it.",
+        "spot": "Look, Fort Tryon Park up on its high hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marcus-garvey-park",
+      "qid": "Q1585658",
+      "osm": false,
+      "name": "Marcus Garvey Park",
+      "kind": "park",
+      "lat": 40.80449,
+      "lon": -73.94367,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "upper-manhattan",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marcus-garvey-park-day.png",
+        "night": "assets/landmarks/marcus-garvey-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Marcus Garvey Park has a tall iron fire watchtower from long ago. Before telephones, lookouts climbed it to watch for fires and rang its big bell.",
+        "spot": "Look, the old fire watchtower on the hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "queensboro-bridge",
+      "qid": "Q125157",
+      "osm": false,
+      "name": "Queensboro Bridge",
+      "kind": "bridge",
+      "lat": 40.75694,
+      "lon": -73.95472,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/queensboro-bridge-day.png",
+        "night": "assets/landmarks/queensboro-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Queensboro Bridge is a giant steel bridge over the East River, joining Manhattan and Queens. A red cable car glides through the air right beside it.",
+        "spot": "Look, the Queensboro Bridge with its pointy steel tops!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hell-gate-bridge",
+      "qid": "Q1035131",
+      "osm": false,
+      "name": "Hell Gate Bridge",
+      "kind": "arch_bridge",
+      "lat": 40.7825,
+      "lon": -73.92194,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hell-gate-bridge-day.png",
+        "night": "assets/landmarks/hell-gate-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hell Gate Bridge is a huge red steel arch that carries trains high over the East River. When it opened, it was the longest steel arch bridge in the world.",
+        "spot": "Look, the big red arch bridge for trains!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "robert-f-kennedy-bridge",
+      "qid": "Q125450",
+      "osm": false,
+      "name": "Robert F. Kennedy Bridge",
+      "kind": "suspension_bridge",
+      "lat": 40.78,
+      "lon": -73.92667,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/robert-f-kennedy-bridge-day.png",
+        "night": "assets/landmarks/robert-f-kennedy-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Robert F. Kennedy Bridge is really a group of bridges joining Manhattan, the Bronx and Queens, meeting on an island in the middle. Many people still call it the Triborough Bridge.",
+        "spot": "Look, the Triborough Bridge, with its tall towers!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "museum-of-the-moving-image",
+      "qid": "Q465765",
+      "osm": false,
+      "name": "Museum of the Moving Image",
+      "kind": "museum",
+      "lat": 40.75621,
+      "lon": -73.92396,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/museum-of-the-moving-image-day.png",
+        "night": "assets/landmarks/museum-of-the-moving-image-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Museum of the Moving Image is all about movies, TV and video games. Inside you can see real Muppet puppets made by Jim Henson.",
+        "spot": "Look, the museum all about movies and cartoons!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "gantry-plaza-state-park",
+      "qid": "Q1262366",
+      "osm": false,
+      "name": "Gantry Plaza State Park",
+      "kind": "park",
+      "lat": 40.74635,
+      "lon": -73.958,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/gantry-plaza-state-park-day.png",
+        "night": "assets/landmarks/gantry-plaza-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The giant old gantries in this riverside park once lifted whole train cars onto boats. Now families picnic there and look across the water at Manhattan.",
+        "spot": "Look, the giant old gantries by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "astoria-park",
+      "qid": "Q4811114",
+      "osm": false,
+      "name": "Astoria Park",
+      "kind": "park",
+      "lat": 40.77883,
+      "lon": -73.92266,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/astoria-park-day.png",
+        "night": "assets/landmarks/astoria-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Astoria Park sits by the East River, right under two big bridges. It has one of the biggest swimming pools in the whole city.",
+        "spot": "Look, Astoria Park under the two big bridges!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "socrates-sculpture-park",
+      "qid": "Q7553113",
+      "osm": false,
+      "name": "Socrates Sculpture Park",
+      "kind": "park",
+      "lat": 40.76825,
+      "lon": -73.93671,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/socrates-sculpture-park-day.png",
+        "night": "assets/landmarks/socrates-sculpture-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Socrates Sculpture Park was once an old dump by the river. Artists turned it into a park full of big, surprising sculptures you can walk around.",
+        "spot": "Look, giant sculptures in the park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lighthouse-park",
+      "qid": "Q34842802",
+      "osm": false,
+      "name": "Lighthouse Park",
+      "kind": "lighthouse",
+      "lat": 40.77202,
+      "lon": -73.94102,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-island-city-astoria",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lighthouse-park-day.png",
+        "night": "assets/landmarks/lighthouse-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At the tip of Roosevelt Island, a stone lighthouse has watched over the East River for about 150 years.",
+        "spot": "Look, the stone lighthouse at the end of the island!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "the-hermitage",
+      "qid": "Q7739472",
+      "osm": false,
+      "name": "The Hermitage",
+      "kind": "museum",
+      "lat": 41.00714,
+      "lon": -74.11773,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wayne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/the-hermitage-day.png",
+        "night": "assets/landmarks/the-hermitage-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Hermitage is an old stone house with tall pointy roofs, a bit like a storybook castle. George Washington once stayed here!",
+        "spot": "Look, the pointy-roofed Hermitage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ridgewood-station",
+      "qid": "Q7332843",
+      "osm": false,
+      "name": "Ridgewood station",
+      "kind": "station",
+      "lat": 40.98083,
+      "lon": -74.12111,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wayne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ridgewood-station-day.png",
+        "night": "assets/landmarks/ridgewood-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Trains have stopped in Ridgewood for well over a hundred years, and people still hop on here to ride to the city.",
+        "spot": "There's Ridgewood's train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "saddle-river-county-park",
+      "qid": "Q7397718",
+      "osm": false,
+      "name": "Saddle River County Park",
+      "kind": "park",
+      "lat": 40.97486,
+      "lon": -74.09362,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wayne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/saddle-river-county-park-day.png",
+        "night": "assets/landmarks/saddle-river-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Saddle River County Park is a long, skinny park that follows the river, with a bike path that links ponds like Wild Duck Pond, where ducks love to splash.",
+        "spot": "Look, Saddle River County Park! Can you spot a duck?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "graydon-pool",
+      "qid": null,
+      "osm": true,
+      "name": "Graydon Pool",
+      "kind": "park",
+      "lat": 40.98452,
+      "lon": -74.11111,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wayne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/graydon-pool-day.png",
+        "night": "assets/landmarks/graydon-pool-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Graydon Pool is a giant swimming pool with a sandy bottom and a sandy beach, so it feels more like a lake than a pool!",
+        "spot": "There's Graydon Pool, the pool with a sandy beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "waldwick-signal-tower",
+      "qid": "Q5388338",
+      "osm": false,
+      "name": "Erie Railroad Signal Tower",
+      "kind": "landmark_building",
+      "lat": 41.01527,
+      "lon": -74.12409,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wayne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/waldwick-signal-tower-day.png",
+        "night": "assets/landmarks/waldwick-signal-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little wooden tower once helped trains stay safe. Workers up in the windows changed the signals and switches for the trains passing by.",
+        "spot": "Look, the little railroad signal tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wallace-house",
+      "qid": "Q14705911",
+      "osm": false,
+      "name": "Wallace House",
+      "kind": "museum",
+      "lat": 40.56899,
+      "lon": -74.62137,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "somerville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wallace-house-day.png",
+        "night": "assets/landmarks/wallace-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "George Washington lived in Wallace House during the winter of 1778 to 1779, while his army camped in the hills nearby.",
+        "spot": "There's Wallace House, where George Washington stayed!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-dutch-parsonage",
+      "qid": "Q14705826",
+      "osm": false,
+      "name": "Old Dutch Parsonage",
+      "kind": "museum",
+      "lat": 40.56836,
+      "lon": -74.62247,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "somerville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-dutch-parsonage-day.png",
+        "night": "assets/landmarks/old-dutch-parsonage-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old brick house was home to a minister named Jacob Hardenbergh, who helped start the college that became Rutgers University.",
+        "spot": "Look, the old brick Dutch Parsonage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "washington-valley-park",
+      "qid": "Q7358688",
+      "osm": false,
+      "name": "Washington Valley Park",
+      "kind": "park",
+      "lat": 40.593,
+      "lon": -74.565,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "somerville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/washington-valley-park-day.png",
+        "night": "assets/landmarks/washington-valley-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Washington Valley Park sits between the Watchung Mountains. It has woods, a lake and rocky cliffs where people hike, bike and climb.",
+        "spot": "Look, the hills and cliffs of Washington Valley Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "colonial-park",
+      "qid": null,
+      "osm": true,
+      "name": "Colonial Park",
+      "kind": "garden",
+      "lat": 40.50839,
+      "lon": -74.55647,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "somerville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/colonial-park-day.png",
+        "night": "assets/landmarks/colonial-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Colonial Park has a giant rose garden with thousands of roses in every color. Take a sniff, they smell sweet!",
+        "spot": "There's Colonial Park and its rose garden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "edison-memorial-tower",
+      "qid": "Q7787050",
+      "osm": false,
+      "name": "Thomas Alva Edison Memorial Tower and Museum",
+      "kind": "tower",
+      "lat": 40.56356,
+      "lon": -74.33928,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "edison-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/edison-memorial-tower-day.png",
+        "night": "assets/landmarks/edison-memorial-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Thomas Edison worked on his famous light bulb right here in Menlo Park. This tall tower has a giant light bulb on top to remember him!",
+        "spot": "Look, the tower with a giant light bulb on top!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "roosevelt-park",
+      "qid": "Q34858591",
+      "osm": false,
+      "name": "Roosevelt Park",
+      "kind": "park",
+      "lat": 40.54709,
+      "lon": -74.34167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "edison-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/roosevelt-park-day.png",
+        "night": "assets/landmarks/roosevelt-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Roosevelt Park has a lake with a little island, and in summer actors put on shows on its outdoor stage, called Plays-in-the-Park.",
+        "spot": "There's Roosevelt Park, with its lake and outdoor stage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "proprietary-house",
+      "qid": "Q7250427",
+      "osm": false,
+      "name": "Proprietary House",
+      "kind": "museum",
+      "lat": 40.50342,
+      "lon": -74.26929,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "edison-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/proprietary-house-day.png",
+        "night": "assets/landmarks/proprietary-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand brick mansion was home to William Franklin, the last royal governor of New Jersey. His dad was Benjamin Franklin!",
+        "spot": "Look, the big brick Proprietary House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "perth-amboy-ferry-slip",
+      "qid": "Q7170813",
+      "osm": false,
+      "name": "Perth Amboy Ferry Slip",
+      "kind": "ferry_terminal",
+      "lat": 40.50691,
+      "lon": -74.26201,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "edison-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/perth-amboy-ferry-slip-day.png",
+        "night": "assets/landmarks/perth-amboy-ferry-slip-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, ferry boats docked at this wooden slip to carry people across the water to Staten Island.",
+        "spot": "There's the old ferry slip, where ferry boats used to dock!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "raritan-bay-waterfront-park",
+      "qid": "Q34855583",
+      "osm": false,
+      "name": "Raritan Bay Waterfront Park",
+      "kind": "park",
+      "lat": 40.47689,
+      "lon": -74.27247,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "edison-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/raritan-bay-waterfront-park-day.png",
+        "night": "assets/landmarks/raritan-bay-waterfront-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Raritan Bay Waterfront Park sits right on the shore of Raritan Bay, a great place to watch boats and feel the breeze off the water.",
+        "spot": "Look, the park by the bay! Can you see any boats?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "conference-house",
+      "qid": "Q3849604",
+      "osm": false,
+      "name": "Conference House",
+      "kind": "museum",
+      "lat": 40.50313,
+      "lon": -74.25322,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "edison-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/conference-house-day.png",
+        "night": "assets/landmarks/conference-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1776 Benjamin Franklin and John Adams came to this old stone house to meet a British admiral and talk about ending the war.",
+        "spot": "There's the old stone Conference House across the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "monmouth-battlefield-state-park",
+      "qid": "Q14705753",
+      "osm": false,
+      "name": "Monmouth Battlefield State Park",
+      "kind": "park",
+      "lat": 40.26817,
+      "lon": -74.32292,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "freehold-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/monmouth-battlefield-state-park-day.png",
+        "night": "assets/landmarks/monmouth-battlefield-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A big battle was fought on these fields on a very hot day in 1778. A famous story says Molly Pitcher carried water to the thirsty soldiers.",
+        "spot": "Look, the fields of Monmouth Battlefield!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "monmouth-battle-monument",
+      "qid": "Q140149913",
+      "osm": false,
+      "name": "Monmouth Battle Monument",
+      "kind": "monument",
+      "lat": 40.26348,
+      "lon": -74.27774,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "freehold-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/monmouth-battle-monument-day.png",
+        "night": "assets/landmarks/monmouth-battle-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall stone column remembers the Battle of Monmouth from 1778. Look way up to see the statue standing on the very top!",
+        "spot": "There's the tall Monmouth Battle Monument!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "craig-house",
+      "qid": "Q111951369",
+      "osm": false,
+      "name": "Craig House",
+      "kind": "museum",
+      "lat": 40.27461,
+      "lon": -74.29742,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "freehold-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/craig-house-day.png",
+        "night": "assets/landmarks/craig-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Craig House is an old farmhouse that stood right on the battlefield in 1778. Today you can step inside and see how families lived long ago.",
+        "spot": "Look, the old Craig farmhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "big-brook-preserve",
+      "qid": null,
+      "osm": true,
+      "name": "Big Brook Preserve",
+      "kind": "park",
+      "lat": 40.3203,
+      "lon": -74.21405,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "freehold-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/big-brook-preserve-day.png",
+        "night": "assets/landmarks/big-brook-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Families come to Big Brook to sift the stream for fossils, like little shark teeth from long, long ago, when the sea covered this land!",
+        "spot": "There's Big Brook, where people hunt for fossils!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-topanemus",
+      "qid": "Q109536317",
+      "osm": false,
+      "name": "Lake Topanemus",
+      "kind": "park",
+      "lat": 40.27639,
+      "lon": -74.28167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "freehold-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-topanemus-day.png",
+        "night": "assets/landmarks/lake-topanemus-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lake Topanemus is a calm lake with a trail all the way around it. Keep your eyes open for ducks and turtles!",
+        "spot": "Look, Lake Topanemus! Can you spot a turtle?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "insectropolis",
+      "qid": "Q123358190",
+      "osm": false,
+      "name": "Insectropolis",
+      "kind": "museum",
+      "lat": 40.01493,
+      "lon": -74.21632,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "toms-river-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/insectropolis-day.png",
+        "night": "assets/landmarks/insectropolis-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Insectropolis is a museum all about bugs, where you can see real live creepy-crawlies up close!",
+        "spot": "There's Insectropolis, the bug museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "toms-river-seaport-society",
+      "qid": null,
+      "osm": true,
+      "name": "Toms River Seaport Society Maritime Museum",
+      "kind": "museum",
+      "lat": 39.95128,
+      "lon": -74.19365,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "toms-river-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/toms-river-seaport-society-day.png",
+        "night": "assets/landmarks/toms-river-seaport-society-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little museum by the river is full of old wooden sailboats made for sailing on Barnegat Bay.",
+        "spot": "Look, the seaport museum and its old sailboats!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ortley-beach",
+      "qid": null,
+      "osm": true,
+      "name": "Ortley Beach",
+      "kind": "beach",
+      "lat": 39.95882,
+      "lon": -74.07806,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "toms-river-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ortley-beach-day.png",
+        "night": "assets/landmarks/ortley-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Ortley Beach is a sandy ocean beach on a long, skinny island, with the ocean on one side and Barnegat Bay on the other.",
+        "spot": "There's Ortley Beach! Can you hear the waves?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jakes-branch-county-park",
+      "qid": null,
+      "osm": true,
+      "name": "Jakes Branch County Park",
+      "kind": "park",
+      "lat": 39.9253,
+      "lon": -74.2162,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "toms-river-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jakes-branch-county-park-day.png",
+        "night": "assets/landmarks/jakes-branch-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Jakes Branch has a nature center with a tall lookout tower, where you can see far across the pine forests of the Pine Barrens.",
+        "spot": "Look, the lookout tower over the pine trees!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "berkeley-island-county-park",
+      "qid": "Q34897463",
+      "osm": false,
+      "name": "Berkeley Island County Park",
+      "kind": "park",
+      "lat": 39.87409,
+      "lon": -74.13158,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "toms-river-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/berkeley-island-county-park-day.png",
+        "night": "assets/landmarks/berkeley-island-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Berkeley Island County Park pokes out into Barnegat Bay. Families come to its long pier to go crabbing and fishing.",
+        "spot": "There's Berkeley Island Park and its long pier!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "huddy-park",
+      "qid": "Q18153221",
+      "osm": false,
+      "name": "Huddy Park",
+      "kind": "park",
+      "lat": 39.9509,
+      "lon": -74.1977,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "toms-river-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/huddy-park-day.png",
+        "night": "assets/landmarks/huddy-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Huddy Park sits beside the Toms River. Look for the giant anchor that came from a big navy ship called the USS Randolph!",
+        "spot": "Look, Huddy Park and the giant anchor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
