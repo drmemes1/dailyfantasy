@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Florence Griswold Museum: the big white Georgian house in Old Lyme with its tall columned porch and pediment, under old trees. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="108" r="22"/><circle cx="220" cy="104" r="22"/></g>
+  <!-- the house -->
+  <path class="stone-side ln" d="M200 196 L212 188 V108 L200 116 Z"/>
+  <path class="stone ln" d="M56 196 V116 H200 V196 Z"/>
+  <path class="ln-thin" d="M56 128 H200 M56 140 H200 M56 152 H200 M56 164 H200 M56 176 H200 M56 188 H200" opacity=".3"/>
+  <path class="steel-dark ln" d="M50 118 L76 92 H186 L212 108 L206 118 Z"/>
+  <path class="stone-dark ln" d="M84 96 V80 h10 v16 Z M164 96 V80 h10 v16 Z"/>
+  <!-- windows with dark shutters -->
+  <g class="copper-dark"><path d="M62 124 h4 v22 h-4 z M84 124 h4 v22 h-4 z M168 124 h4 v22 h-4 z M190 124 h4 v22 h-4 z M62 162 h4 v24 h-4 z M84 162 h4 v24 h-4 z M168 162 h4 v24 h-4 z M190 162 h4 v24 h-4 z"/></g>
+  <g class="window"><path d="M67 124 h16 v22 h-16 z M173 124 h16 v22 h-16 z M67 162 h16 v24 h-16 z M173 162 h16 v24 h-16 z"/></g>
+  <path class="ln-thin" d="M75 124 v22 M181 124 v22 M75 162 v24 M181 162 v24"/>
+  <!-- the columned portico -->
+  <path class="stone ln" d="M94 124 L128 98 L162 124 Z"/>
+  <path class="stone-side" d="M128 98 L162 124 L150 124 Z" opacity=".6"/>
+  <path class="window" d="M122 118 a6 6 0 0 1 12 0 Z"/>
+  <path class="stone ln" d="M92 130 H164 V124 H92 Z"/>
+  <g class="stone ln"><path d="M98 196 V130 h7 v66 Z M114 196 V130 h7 v66 Z M135 196 V130 h7 v66 Z M151 196 V130 h7 v66 Z"/></g>
+  <g class="stone-side"><path d="M102 130 h3 v66 h-3 z M118 130 h3 v66 h-3 z M139 130 h3 v66 h-3 z M155 130 h3 v66 h-3 z"/></g>
+  <path class="window" d="M122 196 V168 a6 6 0 0 1 12 0 V196 Z M124 140 h8 v16 h-8 z"/>
+  <path class="stone-side ln" d="M88 202 H168 V196 H88 Z"/>
+  <g class="tree ln"><circle cx="28" cy="190" r="12"/><circle cx="230" cy="192" r="12"/></g>
+</svg>

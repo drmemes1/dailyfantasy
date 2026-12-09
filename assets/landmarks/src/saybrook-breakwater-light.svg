@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Saybrook Breakwater Light: the round white "sparkplug" lighthouse on its dark iron base, out in the water at the end of the long rock breakwater. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="16"/>
+  <path class="water ln" d="M6 176 C60 166 196 166 250 176 V222 C196 232 60 232 6 222 Z"/>
+  <path class="water-dark" d="M20 214 C60 208 100 208 130 214 M160 200 C190 196 220 196 240 200" opacity=".6"/>
+  <!-- the breakwater of rocks running out -->
+  <g class="stone-dark ln">
+    <path d="M10 196 C12 186 26 184 30 194 Z M26 194 C28 184 44 182 46 192 Z M42 192 C44 182 58 180 62 190 Z M58 190 C60 180 74 178 78 188 Z M74 188 C76 178 90 178 94 188 Z M90 190 C92 180 104 180 108 190 Z"/>
+  </g>
+  <g class="stone-side ln"><path d="M18 200 C22 192 34 192 36 200 Z M50 196 C54 188 66 188 68 196 Z M82 194 C86 186 98 186 100 194 Z"/></g>
+  <!-- the iron caisson base -->
+  <ellipse class="steel-dark ln" cx="152" cy="196" rx="44" ry="10"/>
+  <path class="steel-dark ln" d="M108 196 V164 H196 V196 Z"/>
+  <path class="steel-side" d="M178 164 h18 v32 h-18 z" opacity=".55"/>
+  <ellipse class="steel-side ln" cx="152" cy="164" rx="44" ry="10"/>
+  <path class="cable ln-thin" d="M112 160 V150 M192 160 V150 M112 152 C130 158 174 158 192 152"/>
+  <!-- the round white tower -->
+  <path class="stone ln" d="M124 162 V100 H180 V162 Z"/>
+  <path class="stone-side" d="M168 100 h12 v62 h-12 z" opacity=".7"/>
+  <path class="ln-thin" d="M124 130 H180" opacity=".4"/>
+  <g class="window"><path d="M134 110 h10 v14 h-10 z M158 110 h10 v14 h-10 z M134 138 h10 v14 h-10 z M158 138 h10 v14 h-10 z"/></g>
+  <!-- the gallery and lantern -->
+  <path class="steel-dark ln" d="M116 102 H188 L182 94 H122 Z"/>
+  <path class="cable ln-thin" d="M124 94 V86 H180 V94 M136 86 V94 M152 86 V94 M168 86 V94"/>
+  <path class="steel-dark ln" d="M138 94 V60 H166 V94 Z"/>
+  <path class="window ln" d="M141 88 V66 H163 V88 Z"/>
+  <path class="ln-thin" d="M152 66 V88"/>
+  <path class="steel-dark ln" d="M134 62 L152 46 L170 62 Z"/>
+  <circle class="steel-dark ln" cx="152" cy="44" r="3"/>
+</svg>
