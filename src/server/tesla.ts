@@ -91,14 +91,22 @@ const cookie = (req: Request, name: string) => (req.headers.get('cookie') || '')
 type Caller = { kind: 'parent'; jwt: string; user: string; family: string } | { kind: 'car'; token: string; family: string } | { kind: 'own'; token: string; family: string };
 function db(env: Env, d: Deps) {
   const url = (env.SUPABASE_URL || env.VITE_SUPABASE_URL || '').replace(/\/$/, ''), key = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
-  const call = async (fn: string, args: unknown, jwt?: string) => {
-    const r = await (d.fetch ?? fetch)(url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: key, 'content-type': 'application/json', ...(jwt ? { authorization: 'Bearer ' + jwt } : {}) }, body: JSON.stringify(args) });
+  // The server-only secret key (docs/SECURITY.md), for the one step nobody else may take: creating a car's own link.
+  // A legacy JWT-style key also goes in Authorization; a new sb_secret_ key goes in apikey alone.
+  const secret = env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const call = async (fn: string, args: unknown, jwt?: string, asServer = false) => {
+    const headers: Record<string, string> = asServer
+      ? { apikey: secret, 'content-type': 'application/json', ...(secret.startsWith('sb_secret_') ? {} : { authorization: 'Bearer ' + secret }) }
+      : { apikey: key, 'content-type': 'application/json', ...(jwt ? { authorization: 'Bearer ' + jwt } : {}) };
+    const r = await (d.fetch ?? fetch)(url + '/rest/v1/rpc/' + fn, { method: 'POST', headers, body: JSON.stringify(args) });
     if (!r.ok) throw Object.assign(new Error('db ' + r.status), { status: r.status });
     const t = await r.text(); return t ? JSON.parse(t) : null;
   };
   const viaCar = (c: Extract<Caller, { kind: 'car' }>, op: string, a: Record<string, unknown> = {}) => call('device_call', { p_token: c.token, p_op: op, p_args: a });
   return {
     ready: !!url && !!key,
+    /** Cars can link themselves only where the server holds the secret key. */
+    canCreate: !!url && !!key && !!secret,
     whoami: (token: string) => call('device_call', { p_token: token, p_op: 'whoami', p_args: {} }) as Promise<{ family?: string }>,
     user: async (jwt: string) => { const r = await (d.fetch ?? fetch)(url + '/auth/v1/user', { headers: { apikey: key, authorization: 'Bearer ' + jwt } }); return r.ok ? ((await r.json()) as { id?: string }).id || null : null; },
     status: (jwt: string, family: string) => call('tesla_link_status', { p_family: family }, jwt),
@@ -106,7 +114,7 @@ function db(env: Env, d: Deps) {
     get: (c: Caller) => (c.kind === 'own' ? call('tesla_car_get', { p_token: c.token }) : c.kind === 'car' ? viaCar(c, 'tesla_get') : call('tesla_link_get', { p_family: c.family }, c.jwt)) as Promise<string | null>,
     save: (c: Caller, blob: string) => c.kind === 'own' ? call('tesla_car_save', { p_token: c.token, p_sealed: blob }) : c.kind === 'car' ? viaCar(c, 'tesla_save', { p_sealed: blob }) : call('tesla_link_save', { p_family: c.family, p_sealed: blob }, c.jwt),
     spend: (c: Caller, n = 1) => (c.kind === 'own' ? call('tesla_car_spend', { p_token: c.token, p_n: n }) : c.kind === 'car' ? viaCar(c, 'tesla_spend', { p_n: n }) : call('tesla_spend', { p_family: c.family, p_n: n }, c.jwt)) as Promise<boolean>,
-    create: (token: string, blob: string) => call('tesla_car_create', { p_token: token, p_sealed: blob }),
+    create: (token: string, blob: string) => call('tesla_car_create', { p_token: token, p_sealed: blob }, undefined, true),
     forget: (token: string) => call('tesla_car_forget', { p_token: token }),
   };
 }
@@ -164,7 +172,7 @@ const toGame = (env: Env, q: string, frag = '', clear = false) => new Response(n
 // Tesla's sign-in page, with a one-time value in a cookie that only this browser holds.
 export async function handleCarLogin(_req: Request, env: Env, d: Deps = {}): Promise<Response> {
   if (off(env)) return toGame(env, 'off');
-  if (!db(env, d).ready) return toGame(env, 'off');
+  if (!db(env, d).canCreate) return toGame(env, 'off');
   const nonce = b64u(crypto.getRandomValues(new Uint8Array(18)));
   return new Response(null, { status: 303, headers: { location: await signIn(env, 'car', '', (d.now ?? Date.now)(), nonce), 'cache-control': 'no-store',
     'referrer-policy': 'no-referrer', 'set-cookie': NONCE_COOKIE + '=' + nonce + '; Path=/api/tesla; Max-Age=600; HttpOnly; Secure; SameSite=Lax' } });
@@ -196,6 +204,7 @@ export async function handleCallback(req: Request, env: Env, d: Deps = {}): Prom
   if (u.searchParams.get('error')) return back('declined');
   if (!st || !code) return back('expired');
   if (own && (!st.n || cookie(req, NONCE_COOKIE) !== st.n)) return back('expired');
+  if (own && !db(env, d).canCreate) return back('off');
   const region = regionOf(code), t0 = Date.now();
   try {
     const t = await token(env, d, { grant_type: 'authorization_code', client_id: env.TESLA_CLIENT_ID!, client_secret: env.TESLA_CLIENT_SECRET!, code, audience: FLEET[region], redirect_uri: redirect(env) });

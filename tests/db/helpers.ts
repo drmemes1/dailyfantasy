@@ -5,8 +5,10 @@ import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { inject } from 'vitest';
 
-export type Caller = { id: string | null; aal?: 'aal1' | 'aal2' };
+export type Caller = { id: string | null; aal?: 'aal1' | 'aal2'; server?: true };
 export const anon: Caller = { id: null };
+/** Our server, calling with the secret key (service_role). */
+export const server: Caller = { id: null, server: true };
 
 export async function connect(): Promise<pg.Client> {
   const c = new pg.Client(inject('db'));
@@ -17,9 +19,10 @@ export async function connect(): Promise<pg.Client> {
 export async function as<T>(c: pg.Client, who: Caller, fn: () => Promise<T>): Promise<T> {
   await c.query('begin');
   try {
-    const claims = who.id ? { sub: who.id, role: 'authenticated', aal: who.aal ?? 'aal1' } : { role: 'anon' };
+    const role = who.server ? 'service_role' : who.id ? 'authenticated' : 'anon';
+    const claims = who.id ? { sub: who.id, role, aal: who.aal ?? 'aal1' } : { role };
     await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify(claims)]);
-    await c.query(who.id ? 'set local role authenticated' : 'set local role anon');
+    await c.query('set local role ' + role);
     const r = await fn();
     await c.query('commit');
     return r;
