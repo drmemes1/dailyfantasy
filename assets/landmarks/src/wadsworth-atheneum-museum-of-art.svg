@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wadsworth Atheneum: the grey granite Gothic Revival "castle" with two octagonal towers and crenellated tops either side of a tall pointed doorway. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="96" ry="16" opacity=".7"/>
+  <!-- the wings -->
+  <path class="stone-side ln" d="M214 200 L226 192 V122 L214 130 Z"/>
+  <path class="stone ln" d="M36 200 V130 H214 V200 Z"/>
+  <path class="stone ln" d="M36 130 V120 h10 v6 h10 v-6 h10 v6 h10 v-6 h10 v10 Z M174 130 V120 h10 v6 h10 v-6 h10 v6 h10 v-6 V130 Z"/>
+  <path class="ln-thin" d="M36 150 H214 M36 172 H214" opacity=".4"/>
+  <g class="window">
+    <path d="M48 166 V146 L54 138 L60 146 V166 Z M68 166 V146 L74 138 L80 146 V166 Z M176 166 V146 L182 138 L188 146 V166 Z M196 166 V146 L202 138 L208 146 V166 Z"/>
+    <path d="M48 194 V180 h12 v14 z M68 194 V180 h12 v14 z M176 194 V180 h12 v14 z M196 194 V180 h12 v14 z"/>
+  </g>
+  <!-- the two towers -->
+  <path class="stone-side ln" d="M112 200 L118 196 V70 L112 74 Z"/>
+  <path class="stone ln" d="M86 200 V74 H112 V200 Z"/>
+  <path class="stone ln" d="M82 74 V60 h8 v6 h8 v-6 h8 v6 h8 v-6 h4 V74 Z"/>
+  <path class="stone-side ln" d="M170 200 L176 196 V70 L170 74 Z"/>
+  <path class="stone ln" d="M144 200 V74 H170 V200 Z"/>
+  <path class="stone ln" d="M140 74 V60 h8 v6 h8 v-6 h8 v6 h8 v-6 h2 V74 Z"/>
+  <path class="stone-dark" d="M104 74 h8 v126 h-8 z M162 74 h8 v126 h-8 z" opacity=".5"/>
+  <g class="window"><path d="M95 100 V88 L99 82 L103 88 V100 Z M153 100 V88 L157 82 L161 88 V100 Z M95 136 V122 L99 116 L103 122 V136 Z M153 136 V122 L157 116 L161 122 V136 Z"/></g>
+  <!-- the tall pointed entrance between -->
+  <path class="stone ln" d="M112 200 V104 H144 V200 Z"/>
+  <path class="stone ln" d="M110 104 V94 h8 v5 h8 v-5 h8 v5 h8 v-5 h2 v10 Z"/>
+  <path class="window" d="M118 200 V156 Q118 136 128 128 Q138 136 138 156 V200 Z"/>
+  <path class="ln-thin" d="M128 130 V200 M118 160 H138"/>
+  <path class="window" d="M123 120 a5 5 0 0 1 10 0 v4 h-10 z"/>
+  <g class="tree ln"><circle cx="24" cy="196" r="11"/><circle cx="234" cy="198" r="10"/></g>
+</svg>

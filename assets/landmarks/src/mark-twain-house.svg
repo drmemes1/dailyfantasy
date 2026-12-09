@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mark Twain House: the big storybook Victorian house of patterned orange and dark brick, with steep gables, a pointed turret and wide wooden porches. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="22" opacity=".35"/>
+  <!-- the main house -->
+  <path class="brick-side ln" d="M200 198 L212 190 V110 L200 118 Z"/>
+  <path class="brick ln" d="M62 198 V118 H200 V198 Z"/>
+  <!-- painted brick bands -->
+  <path class="steel-dark" d="M62 136 h138 v4 h-138 z M62 158 h138 v4 h-138 z M62 180 h138 v4 h-138 z" opacity=".75"/>
+  <path class="ln-thin" d="M66 146 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4" opacity=".6"/>
+  <!-- the steep gables -->
+  <path class="roof-side ln" d="M80 118 L106 78 L132 118 Z"/>
+  <path class="brick ln" d="M86 118 L106 86 L126 118 Z"/>
+  <path class="roof-side ln" d="M150 118 L176 70 L202 118 Z"/>
+  <path class="brick ln" d="M156 118 L176 80 L196 118 Z"/>
+  <path class="steel-dark ln" d="M60 120 L80 100 H186 L210 112 L200 120 Z"/>
+  <path class="window" d="M100 104 h12 v10 h-12 z M170 96 h12 v16 h-12 z"/>
+  <!-- the chimneys -->
+  <path class="brick-side ln" d="M136 100 V82 h8 v18 Z"/>
+  <!-- the turret -->
+  <path class="brick ln" d="M30 198 V112 H58 V198 Z"/>
+  <path class="steel-dark" d="M30 136 h28 v4 h-28 z M30 158 h28 v4 h-28 z" opacity=".75"/>
+  <path class="steel-dark ln" d="M26 112 L44 62 L62 112 Z"/>
+  <path class="ln-thin" d="M36 112 L44 72 L52 112"/>
+  <path class="window" d="M38 120 h12 v14 h-12 z M38 166 h12 v14 h-12 z"/>
+  <!-- windows of the house -->
+  <g class="window"><path d="M72 124 h12 v10 h-12 z M100 124 h12 v10 h-12 z M150 124 h12 v10 h-12 z M178 124 h12 v10 h-12 z M72 166 h12 v12 h-12 z M150 166 h12 v12 h-12 z M178 166 h12 v12 h-12 z"/></g>
+  <!-- the wooden porch -->
+  <path class="stone-dark ln" d="M84 172 H148 L144 164 H88 Z"/>
+  <path class="stone ln" d="M86 198 V172 h4 v26 Z M110 198 V172 h4 v26 Z M140 198 V172 h4 v26 Z"/>
+  <path class="ln-thin" d="M90 186 H140 M90 190 H140"/>
+  <path class="window" d="M118 178 h18 v20 h-18 z"/>
+  <g class="tree ln"><circle cx="230" cy="194" r="12"/></g>
+</svg>

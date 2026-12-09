@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Connecticut Science Center: the glassy riverside building with its big white wavy roof floating out over the plaza like a flying carpet. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <path class="water ln" d="M8 210 C60 200 120 204 170 214 L8 226 Z"/>
+  <ellipse class="grass" cx="140" cy="206" rx="106" ry="24"/>
+  <ellipse class="stone-side" cx="146" cy="204" rx="86" ry="14" opacity=".8"/>
+  <!-- the main glass block -->
+  <path class="glass-side ln" d="M214 198 L226 190 V72 L214 80 Z"/>
+  <path class="glass ln" d="M120 198 V80 H214 V198 Z"/>
+  <path class="ln-thin" d="M120 104 H214 M120 128 H214 M120 152 H214 M120 176 H214 M144 80 V198 M168 80 V198 M192 80 V198" opacity=".55"/>
+  <path class="window" d="M124 108 h16 v16 h-16 z M172 132 h16 v16 h-16 z M148 156 h16 v16 h-16 z M196 108 h14 v16 h-14 z"/>
+  <!-- the lower white wing -->
+  <path class="stone-side ln" d="M120 198 L130 192 V150 L120 156 Z"/>
+  <path class="stone ln" d="M56 198 V156 H120 V198 Z"/>
+  <path class="window" d="M64 168 h48 v10 h-48 z M64 184 h20 v14 h-20 z"/>
+  <path class="ln-thin" d="M76 168 v10 M88 168 v10 M100 168 v10"/>
+  <!-- the wavy roof reaching out -->
+  <path class="stone-side ln" d="M22 92 C60 80 100 104 140 88 C170 76 200 70 232 78 L232 86 C200 78 170 84 140 96 C100 112 60 88 22 100 Z"/>
+  <path class="stone ln" d="M22 92 C60 80 100 104 140 88 C170 76 200 70 232 78 L222 68 C192 62 166 68 136 80 C100 94 66 72 34 82 Z"/>
+  <!-- thin columns holding the far end -->
+  <path class="cable ln-thin" d="M40 98 V198 M70 94 V156 M100 102 V156"/>
+  <path class="stone-dark ln" d="M36 198 h8 v4 h-8 z"/>
+  <g class="tree ln"><circle cx="232" cy="198" r="10"/><circle cx="20" cy="192" r="8"/></g>
+</svg>
