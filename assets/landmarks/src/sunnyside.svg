@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sunnyside: Washington Irving's storybook cottage by the Hudson, pale stone walls with stepped Dutch gables, wisteria vines climbing the front, and a little tower with a flared, pagoda-like roof. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <!-- trees -->
+  <circle class="tree-dark ln" cx="30" cy="140" r="20"/>
+  <circle class="tree ln" cx="232" cy="146" r="18"/>
+  <!-- the little tower behind -->
+  <path class="stone-side ln" d="M200 196 L208 192 V100 L200 104 Z"/>
+  <path class="stone ln" d="M174 196 V104 H200 V196 Z"/>
+  <path class="roof ln" d="M166 108 Q180 100 187 80 Q194 100 212 104 L200 110 Z"/>
+  <path class="ln" d="M187 80 V70"/>
+  <path class="window" d="M181 124 V116 A6 6 0 0 1 193 116 V124 Z M181 150 h12 v14 h-12 z"/>
+  <!-- the main house with stepped gables -->
+  <path class="stone-side ln" d="M168 198 L180 190 V138 L168 146 Z"/>
+  <path class="stone ln" d="M44 198 V146 H168 V198 Z"/>
+  <path class="roof-side ln" d="M60 146 L72 116 H144 L160 146 Z"/>
+  <!-- left stepped gable -->
+  <path class="stone ln" d="M40 150 V140 H48 V130 H56 V120 H64 V110 H76 V120 H84 V130 H92 V140 H100 V150 Z"/>
+  <path class="window" d="M64 136 V128 A6 6 0 0 1 76 128 V136 Z"/>
+  <!-- middle stepped gable -->
+  <path class="stone ln" d="M104 150 V140 H110 V130 H116 V120 H122 V110 H134 V120 H140 V130 H146 V140 H152 V150 Z"/>
+  <circle class="window" cx="128" cy="132" r="5"/>
+  <path class="brick ln" d="M124 110 V96 H132 V110 Z"/>
+  <!-- windows -->
+  <path class="window" d="M56 160 h14 v18 h-14 z M146 160 h14 v18 h-14 z"/>
+  <path class="ln-thin" d="M63 160 V178 M56 169 H70 M153 160 V178 M146 169 H160"/>
+  <path class="copper-dark ln" d="M118 198 V166 A10 10 0 0 1 138 166 V198 Z"/>
+  <!-- wisteria and ivy climbing the walls -->
+  <g class="tree-dark ln"><circle cx="48" cy="176" r="6"/><circle cx="48" cy="188" r="7"/><circle cx="96" cy="170" r="6"/><circle cx="104" cy="180" r="6"/><circle cx="164" cy="186" r="6"/></g>
+  <g class="copper-light"><circle cx="100" cy="162" r="4"/><circle cx="108" cy="170" r="3.5"/><circle cx="92" cy="178" r="3.5"/><circle cx="52" cy="168" r="3.5"/></g>
+</svg>

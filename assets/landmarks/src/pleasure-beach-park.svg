@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Pleasure Beach Park: a quiet barrier beach with grassy dunes, a wooden boardwalk to a little picnic pavilion, the water on both sides and a piping plover in the sand. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the water behind -->
+  <path class="water ln" d="M6 130 Q6 100 36 100 H220 Q250 100 250 130 V160 H6 Z"/>
+  <path class="light ln-thin" d="M30 120 Q42 116 54 120 M180 116 Q192 112 204 116" opacity=".9"/>
+  <!-- the beach and dunes -->
+  <path class="sand ln" d="M6 214 V146 Q40 128 80 144 Q120 126 160 142 Q200 126 250 144 V214 Q128 230 6 214 Z"/>
+  <path class="grass" d="M16 150 Q40 136 66 150 Z M100 146 Q122 132 146 146 Z M176 146 Q200 132 232 148 Z" opacity=".9"/>
+  <path class="ln-thin" d="M30 150 l-3 -12 M36 150 l1 -14 M42 150 l4 -12 M114 146 l-3 -12 M120 146 l1 -14 M126 146 l4 -12 M196 146 l-3 -12 M202 146 l1 -14 M208 146 l4 -12"/>
+  <!-- the sea in front -->
+  <path class="water ln" d="M6 200 Q128 186 250 200 V212 Q128 230 6 212 Z"/>
+  <path class="light ln-thin" d="M40 206 Q52 202 64 206 M180 206 Q192 202 204 206" opacity=".9"/>
+  <!-- the boardwalk -->
+  <path class="roof-side ln" d="M60 188 L150 168 L158 172 L68 194 Z"/>
+  <path class="ln-thin" d="M76 186 L80 190 M92 182 L96 187 M108 179 L112 183 M124 175 L128 180 M140 171 L144 176"/>
+  <!-- the pavilion -->
+  <path class="stone-side ln" d="M200 176 L208 171 V150 L200 155 Z"/>
+  <path class="ln" d="M158 176 V152 M200 176 V152 M178 176 V152"/>
+  <path class="roof ln" d="M150 154 L166 136 H198 L208 154 Z"/>
+  <path class="roof-side ln" d="M208 154 L216 149 L206 132 L198 136 Z"/>
+  <path class="stone ln" d="M150 176 H210 V180 H150 Z"/>
+  <!-- the piping plover -->
+  <path class="ln" d="M44 186 V180 M50 186 V180"/>
+  <path class="stone ln" d="M36 176 Q40 166 52 168 Q58 172 54 180 Q44 182 36 176 Z"/>
+  <circle class="stone ln" cx="54" cy="166" r="5"/>
+  <path class="steel-dark" d="M50 170 Q54 172 58 170 V172 Q54 174 50 172 Z"/>
+  <path class="gold ln-thin" d="M58 165 L64 166 L58 168 Z"/>
+</svg>

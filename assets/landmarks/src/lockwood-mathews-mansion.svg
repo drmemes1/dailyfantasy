@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lockwood-Mathews Mansion: the grand grey stone Victorian mansion with its tall slate mansard roofs, dormers and iron cresting. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="24" opacity=".35"/>
+  <!-- the wings -->
+  <path class="steel-side ln" d="M214 196 L226 189 V112 L214 119 Z"/>
+  <path class="steel ln" d="M30 196 V119 H214 V196 Z"/>
+  <path class="steel-dark ln" d="M26 121 L36 96 H208 L218 121 Z"/>
+  <path class="steel-dark ln" d="M218 121 L230 114 L220 90 L208 96 Z"/>
+  <path class="ln-thin cable" d="M36 96 H208 M44 92 V96 M60 92 V96 M76 92 V96 M180 92 V96 M196 92 V96"/>
+  <!-- dormers -->
+  <g class="stone ln"><path d="M44 116 V104 L50 98 L56 104 V116 Z M180 116 V104 L186 98 L192 104 V116 Z"/></g>
+  <g class="window"><path d="M47 114 v-8 h6 v8 z M183 114 v-8 h6 v8 z"/></g>
+  <!-- the centre tower -->
+  <path class="steel-side ln" d="M154 196 L164 190 V90 L154 96 Z"/>
+  <path class="steel ln" d="M98 196 V96 H154 V196 Z"/>
+  <path class="steel-dark ln" d="M94 98 L104 56 H148 L158 98 Z"/>
+  <path class="steel-dark ln" d="M158 98 L166 93 L156 52 L148 56 Z"/>
+  <path class="ln-thin cable" d="M104 56 H148 M110 50 V56 M120 50 V56 M132 50 V56 M142 50 V56"/>
+  <g class="stone ln"><path d="M118 92 V74 L126 66 L134 74 V92 Z"/></g>
+  <path class="window" d="M122 90 v-14 h8 v14 z"/>
+  <!-- stone trim and windows -->
+  <path class="stone" d="M30 150 h184 v3 h-184 z" opacity=".7"/>
+  <g class="stone ln">
+    <path d="M42 146 V130 H58 V146 Z M68 146 V130 H84 V146 Z M170 146 V130 H186 V146 Z M196 146 V130 H212 V146 Z"/>
+    <path d="M42 186 V166 H58 V186 Z M68 186 V166 H84 V186 Z M170 186 V166 H186 V186 Z M196 186 V166 H212 V186 Z"/>
+    <path d="M108 146 V112 A9 9 0 0 1 126 112 V146 Z M128 146 V112 A9 9 0 0 1 146 112 V146 Z"/>
+  </g>
+  <g class="window">
+    <path d="M45 144 V133 H55 V144 Z M71 144 V133 H81 V144 Z M173 144 V133 H183 V144 Z M199 144 V133 H209 V144 Z"/>
+    <path d="M45 184 V169 H55 V184 Z M71 184 V169 H81 V184 Z M173 184 V169 H183 V184 Z M199 184 V169 H209 V184 Z"/>
+    <path d="M111 144 V113 A6 6 0 0 1 123 113 V144 Z M131 144 V113 A6 6 0 0 1 143 113 V144 Z"/>
+  </g>
+  <!-- the porch -->
+  <path class="stone ln" d="M100 196 V164 H152 V196 Z"/>
+  <path class="stone-side ln" d="M96 166 V158 H156 V166 Z"/>
+  <path class="window" d="M116 196 V178 A10 10 0 0 1 136 178 V196 Z"/>
+  <path class="stone ln" d="M92 204 L98 196 H154 L160 204 Z"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Headless Horseman Statue: the dark metal sculpture of the Headless Horseman from The Legend of Sleepy Hollow, his horse rearing up, his cape flying and a glowing jack-o'-lantern held high, on a stone base. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="20" opacity=".35"/>
+  <!-- autumn trees -->
+  <path class="ln" d="M34 168 V190 M224 164 V188"/>
+  <circle class="flame ln" cx="34" cy="150" r="18"/>
+  <circle class="gold ln" cx="28" cy="144" r="10"/>
+  <circle class="roof ln" cx="224" cy="146" r="18"/>
+  <!-- the stone base -->
+  <path class="stone-side ln" d="M186 206 L198 198 V176 L186 184 Z"/>
+  <path class="stone ln" d="M70 206 V184 H186 V206 Z"/>
+  <path class="stone ln" d="M66 184 L78 176 H198 L186 184 Z"/>
+  <!-- the horse's hind legs and tail -->
+  <path class="steel-dark ln" d="M150 140 L164 180 L174 180 L170 174 L160 140 Z"/>
+  <path class="steel-dark ln" d="M136 144 L140 180 L150 180 L146 174 L146 144 Z"/>
+  <path class="steel-dark ln" d="M170 128 C186 132 196 150 194 172 C186 160 180 146 168 140 Z"/>
+  <!-- the horse's body -->
+  <path class="steel-side ln" d="M104 112 C112 102 140 104 160 116 C174 124 172 146 156 150 C140 154 120 148 110 140 C100 132 98 120 104 112 Z"/>
+  <!-- neck and head, reared up -->
+  <path class="steel-side ln" d="M104 120 C96 104 92 88 88 70 L104 62 C110 80 116 96 122 110 Z"/>
+  <path class="steel-side ln" d="M88 72 L72 70 C66 70 62 62 66 58 L80 48 L92 44 L104 62 Z"/>
+  <path class="steel-dark" d="M92 46 L96 36 L100 48 Z"/>
+  <path class="steel-dark ln" d="M98 54 C104 64 108 76 112 90 L118 86 C112 72 108 60 102 50 Z"/>
+  <circle class="flame-hot" cx="84" cy="56" r="2.2"/>
+  <!-- front legs kicking up -->
+  <path class="steel-dark ln" d="M108 128 L84 136 L74 126 L80 122 L86 128 L104 120 Z"/>
+  <path class="steel-dark ln" d="M114 136 L96 152 L84 146 L90 142 L96 146 L110 130 Z"/>
+  <!-- the rider: cape, body, no head -->
+  <path class="steel-dark ln" d="M128 84 C146 78 168 90 196 84 L186 96 L198 104 L182 108 L188 118 C168 118 152 112 140 108 Z"/>
+  <path class="steel-side ln" d="M126 112 L124 86 C124 78 140 76 142 86 L144 112 Z"/>
+  <path class="steel-dark ln" d="M122 84 C126 78 140 78 144 84 L140 88 C136 84 128 84 126 88 Z"/>
+  <!-- leg and boot -->
+  <path class="steel-dark ln" d="M130 108 L128 132 L120 134 L120 128 L124 126 L126 108 Z"/>
+  <!-- raised arm with the jack-o'-lantern -->
+  <path class="steel-side ln" d="M138 88 L152 56 L160 60 L144 92 Z"/>
+  <path class="flame-glow" d="M164 20 C186 20 190 50 164 54 C138 50 142 20 164 20 Z" opacity=".55"/>
+  <ellipse class="flame ln" cx="164" cy="40" rx="14" ry="12"/>
+  <path class="ln-thin" d="M158 29 Q156 40 158 51 M170 29 Q172 40 170 51"/>
+  <path class="copper-dark ln" d="M162 28 L164 22 L168 24 L166 29 Z"/>
+  <path class="flame-hot" d="M156 36 L160 33 L161 38 Z M168 33 L172 36 L167 38 Z M156 44 Q164 50 172 44 L168 46 L164 44 L160 46 Z"/>
+</svg>

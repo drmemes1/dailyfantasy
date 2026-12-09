@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Westport Country Playhouse: the theatre in a big old red barn with white trim, a cupola on its roof, lanterns by the doors and tall trees around it. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <circle class="tree-dark ln" cx="40" cy="128" r="24"/>
+  <circle class="tree ln" cx="222" cy="124" r="24"/>
+  <path class="tree-dark" d="M227 102 A22 22 0 0 1 229 146 A24 24 0 0 0 227 102 Z" opacity=".9"/>
+  <!-- the long side of the barn -->
+  <path class="brick-side ln" d="M164 198 L216 168 V116 L164 130 Z"/>
+  <path class="steel-dark ln" d="M164 130 L216 116 L194 84 L128 74 Z"/>
+  <path class="ln-thin" d="M176 192 V128 M190 184 V124 M204 176 V120" opacity=".5"/>
+  <path class="window" d="M174 152 l8 -3 v12 l-8 3 z M196 144 l8 -3 v12 l-8 3 z"/>
+  <!-- the gable end -->
+  <path class="brick ln" d="M64 198 V130 L114 76 L164 130 V198 Z"/>
+  <path class="ln-thin" d="M64 146 H164 M64 162 H164 M64 178 H164" opacity=".35"/>
+  <path class="light ln" d="M58 134 L114 72 L170 134 L164 136 L114 82 L64 136 Z"/>
+  <path class="light ln" d="M64 198 V136 H70 V198 Z M158 198 V136 H164 V198 Z"/>
+  <path class="window" d="M104 118 V104 A10 10 0 0 1 124 104 V118 Z"/>
+  <path class="light ln-thin" d="M114 94 V118 M104 110 H124"/>
+  <!-- the big barn doors -->
+  <path class="light ln" d="M88 198 V150 H140 V198 Z"/>
+  <path class="brick-side" d="M92 198 V154 H112 V198 Z M116 198 V154 H136 V198 Z"/>
+  <path class="ln-thin" d="M92 154 L112 198 M112 154 L92 198 M116 154 L136 198 M136 154 L116 198"/>
+  <!-- lanterns -->
+  <path class="steel-dark ln" d="M78 160 h6 v10 h-6 z M144 160 h6 v10 h-6 z"/>
+  <path class="light" d="M79.5 162 h3 v6 h-3 z M145.5 162 h3 v6 h-3 z"/>
+  <!-- the cupola -->
+  <path class="light ln" d="M150 86 V70 H168 V86 Z"/>
+  <path class="window" d="M154 84 V74 H164 V84 Z"/>
+  <path class="steel-dark ln" d="M146 72 L159 58 L172 72 Z"/>
+  <path class="ln" d="M159 58 V48"/>
+</svg>

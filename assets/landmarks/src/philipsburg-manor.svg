@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Philipsburg Manor: the old colonial farm by the millpond, a whitewashed stone manor house with a steep roof, and the red wooden gristmill with its big turning water wheel. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="22" opacity=".35"/>
+  <!-- the millpond and stream -->
+  <path class="water ln" d="M150 224 C160 206 200 196 252 196 V214 C220 218 190 222 170 228 Z"/>
+  <!-- the manor house -->
+  <path class="stone-side ln" d="M104 196 L118 188 V134 L104 142 Z"/>
+  <path class="stone ln" d="M18 196 V142 H104 V196 Z"/>
+  <g class="stone-side" opacity=".6"><path d="M24 152 h12 v-5 h-12 z M44 160 h14 v-5 h-14 z M70 150 h12 v-5 h-12 z M84 176 h14 v-5 h-14 z M26 182 h12 v-5 h-12 z"/></g>
+  <path class="roof-side ln" d="M104 142 L118 134 L96 104 L84 110 Z"/>
+  <path class="steel-dark ln" d="M10 144 L34 104 H96 L110 142 Z"/>
+  <path class="ln-thin" d="M18 132 H104 M24 120 H100"/>
+  <path class="stone ln" d="M30 104 V92 H40 V104 Z M80 104 V92 H90 V104 Z"/>
+  <path class="window" d="M28 156 h10 v12 h-10 z M82 156 h10 v12 h-10 z"/>
+  <path class="ln-thin" d="M33 156 V168 M87 156 V168"/>
+  <path class="copper-dark ln" d="M52 196 V166 H70 V196 Z"/>
+  <path class="ln-thin" d="M52 180 H70"/>
+  <!-- the gristmill -->
+  <path class="roof-side ln" d="M218 196 L230 188 V126 L218 134 Z"/>
+  <path class="roof ln" d="M138 196 V134 H218 V196 Z"/>
+  <path class="ln-thin" d="M148 134 V196 M158 134 V196 M168 134 V196 M178 134 V196 M188 134 V196 M198 134 V196 M208 134 V196"/>
+  <path class="steel-dark ln" d="M130 136 L156 96 H202 L222 134 Z"/>
+  <path class="steel-side ln" d="M218 134 L232 126 L210 92 L200 98 Z"/>
+  <path class="window" d="M150 150 h12 v14 h-12 z M190 150 h12 v14 h-12 z"/>
+  <path class="stone ln" d="M168 196 V172 H186 V196 Z"/>
+  <!-- the water wheel -->
+  <circle class="sand ln" cx="230" cy="172" r="22"/>
+  <circle class="stone-side ln" cx="230" cy="172" r="14"/>
+  <circle class="sand ln" cx="230" cy="172" r="4.5"/>
+  <path class="ln" d="M230 150 V194 M208 172 H252 M214 156 L246 188 M246 156 L214 188"/>
+  <path class="light" d="M216 196 C222 202 238 202 244 196 C240 204 220 206 216 196 Z" opacity=".8"/>
+</svg>

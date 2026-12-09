@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Barnum Museum: P. T. Barnum's ornate red brick and sandstone museum with its rounded arches, carved trim and the dome on top, with circus pennants flying. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="96" ry="18" opacity=".7"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M200 198 L214 190 V92 L200 100 Z"/>
+  <path class="stone-dark ln" d="M48 100 L62 92 H214 L200 100 Z"/>
+  <path class="brick ln" d="M48 198 V100 H200 V198 Z"/>
+  <path class="stone ln" d="M44 108 V98 H204 V108 Z"/>
+  <path class="stone" d="M48 146 h152 v5 h-152 z"/>
+  <path class="ln-thin" d="M48 146 H200 M48 151 H200"/>
+  <!-- carved band -->
+  <g class="stone-side"><circle cx="60" cy="126" r="3"/><circle cx="188" cy="126" r="3"/><circle cx="60" cy="170" r="3"/><circle cx="188" cy="170" r="3"/></g>
+  <!-- upper arched windows -->
+  <g class="stone ln"><path d="M72 140 V122 A8 8 0 0 1 88 122 V140 Z M96 140 V122 A8 8 0 0 1 112 122 V140 Z M136 140 V122 A8 8 0 0 1 152 122 V140 Z M160 140 V122 A8 8 0 0 1 176 122 V140 Z"/></g>
+  <g class="window"><path d="M75 138 V122 A5 5 0 0 1 85 122 V138 Z M99 138 V122 A5 5 0 0 1 109 122 V138 Z M139 138 V122 A5 5 0 0 1 149 122 V138 Z M163 138 V122 A5 5 0 0 1 173 122 V138 Z"/></g>
+  <!-- the big arched entrance -->
+  <path class="stone ln" d="M104 198 V170 A20 20 0 0 1 144 170 V198 Z"/>
+  <path class="window" d="M110 198 V171 A14 14 0 0 1 138 171 V198 Z"/>
+  <g class="stone ln"><path d="M64 192 V170 A9 9 0 0 1 82 170 V192 Z M166 192 V170 A9 9 0 0 1 184 170 V192 Z"/></g>
+  <g class="window"><path d="M67 190 V170 A6 6 0 0 1 79 170 V190 Z M169 190 V170 A6 6 0 0 1 181 170 V190 Z"/></g>
+  <!-- the centre gable and dome -->
+  <path class="stone ln" d="M102 100 V84 H146 V100 Z"/>
+  <path class="brick ln" d="M108 84 V72 H140 V84 Z"/>
+  <path class="copper ln" d="M104 74 Q104 40 124 34 Q144 40 144 74 Z"/>
+  <path class="copper-dark" d="M126 35 Q144 42 144 74 H132 Q134 48 126 35 Z" opacity=".8"/>
+  <path class="ln-thin" d="M114 74 Q114 46 124 36 M134 74 Q134 46 124 36"/>
+  <path class="stone ln" d="M100 78 V72 H148 V78 Z"/>
+  <path class="ln" d="M124 34 V18"/>
+  <!-- circus pennants -->
+  <path class="roof ln" d="M124 18 L140 22 L124 26 Z"/>
+  <path class="ln" d="M52 98 V70 M196 98 V70"/>
+  <path class="gold ln" d="M52 70 L66 74 L52 78 Z"/>
+  <path class="copper ln" d="M196 70 L210 74 L196 78 Z"/>
+</svg>

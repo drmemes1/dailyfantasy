@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sheffield Island Light: the old stone lighthouse house with its tower rising from the end of the roof, on a green island with trees in Long Island Sound. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the Sound and the island -->
+  <path class="water ln" d="M6 196 Q6 166 40 166 H216 Q250 166 250 196 V210 Q128 228 6 210 Z"/>
+  <path class="light ln-thin" d="M20 200 Q32 196 44 200 M210 206 Q222 202 234 206" opacity=".9"/>
+  <path class="sand ln" d="M18 206 Q26 170 128 164 Q230 170 238 206 Q128 222 18 206 Z"/>
+  <path class="grass ln" d="M30 202 Q38 174 128 170 Q218 174 226 202 Q128 214 30 202 Z"/>
+  <!-- trees -->
+  <circle class="tree ln" cx="204" cy="170" r="18"/>
+  <path class="tree-dark" d="M209 153 A16 16 0 0 1 211 187 A18 18 0 0 0 209 153 Z" opacity=".9"/>
+  <circle class="tree-dark ln" cx="40" cy="184" r="12"/>
+  <!-- the lantern's beams -->
+  <path class="flame-glow" d="M92 44 L250 20 L250 64 Z M92 44 L6 24 L6 60 Z" opacity=".6"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M180 192 L192 185 V134 L180 141 Z"/>
+  <path class="stone-dark ln" d="M180 141 L192 134 L172 108 L160 115 Z"/>
+  <path class="stone-side ln" d="M70 192 V141 H180 V192 Z"/>
+  <path class="steel-dark ln" d="M64 143 L88 115 H160 L186 143 Z"/>
+  <path class="stone ln" d="M136 120 V104 H146 V120 Z"/>
+  <path class="stone-dark" d="M70 160 h110 v2 h-110 z M70 176 h110 v2 h-110 z" opacity=".5"/>
+  <path class="window" d="M100 150 h10 v14 h-10 z M126 150 h10 v14 h-10 z M152 150 h10 v14 h-10 z M126 172 h10 v14 h-10 z M152 172 h10 v14 h-10 z"/>
+  <path class="steel-dark ln" d="M102 192 V174 H116 V192 Z"/>
+  <!-- the eight-sided tower on the end -->
+  <path class="stone-side ln" d="M78 192 V72 H106 V192 Z"/>
+  <path class="stone-dark" d="M96 72 H106 V192 H96 Z" opacity=".5"/>
+  <path class="ln-thin" d="M86 72 V192 M96 72 V192"/>
+  <path class="window" d="M88 96 h8 v12 h-8 z M88 124 h8 v12 h-8 z"/>
+  <path class="stone ln" d="M72 72 V66 H112 V72 Z"/>
+  <path class="ln-thin cable" d="M74 66 V58 H110 V66 M84 58 V66 M92 58 V66 M100 58 V66"/>
+  <path class="steel-dark ln" d="M80 58 V38 H104 V58 Z"/>
+  <path class="light ln" d="M83 55 V41 H101 V55 Z"/>
+  <path class="flame-hot" d="M88 51 C88 45 96 45 96 51 Z"/>
+  <path class="steel-dark ln" d="M76 38 L92 24 L108 38 Z"/>
+  <path class="ln" d="M92 24 V16"/>
+</svg>

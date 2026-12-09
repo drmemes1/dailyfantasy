@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Governor Mario M. Cuomo Bridge: the twin cable-stayed spans across the wide Hudson, each held by tall pale towers whose legs lean outward, with bright fans of cables, and a long low causeway running off into the distance. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="112" ry="14"/>
+  <ellipse class="water ln" cx="128" cy="200" rx="124" ry="26"/>
+  <ellipse class="water-dark" cx="128" cy="210" rx="120" ry="16" opacity=".5"/>
+  <path class="light" d="M30 206 h20 v2 h-20 z M150 214 h24 v2 h-24 z M206 200 h16 v2 h-16 z" opacity=".6"/>
+  <!-- the far span -->
+  <path class="steel-side ln" d="M94 190 L88 60 H94 L100 190 Z M110 190 L116 60 H122 L116 190 Z"/>
+  <path class="steel-side ln" d="M170 190 L164 60 H170 L176 190 Z M186 190 L192 60 H198 L192 190 Z"/>
+  <path class="ln-thin cable" d="M92 70 L28 140 M92 78 L44 140 M92 86 L60 140 M118 70 L180 140 M118 78 L166 140 M118 86 L152 140"/>
+  <path class="ln-thin cable" d="M168 70 L106 140 M168 78 L120 140 M168 86 L134 140 M194 70 L250 128 M194 78 L250 138 M194 86 L236 140"/>
+  <path class="steel-side ln" d="M2 138 H254 V144 H2 Z"/>
+  <!-- the near span towers: two legs leaning out, joined by a beam -->
+  <path class="stone-side ln" d="M66 206 L56 40 H64 L74 206 Z"/>
+  <path class="stone ln" d="M82 206 L92 40 H100 L90 206 Z"/>
+  <path class="stone ln" d="M66 150 H90 V160 H68 Z"/>
+  <path class="stone-side ln" d="M168 206 L158 40 H166 L176 206 Z"/>
+  <path class="stone ln" d="M184 206 L194 40 H202 L192 206 Z"/>
+  <path class="stone ln" d="M168 150 H192 V160 H170 Z"/>
+  <!-- the cable fans -->
+  <path class="ln-thin cable" d="M60 50 L6 154 M61 60 L20 154 M62 70 L34 154 M63 80 L48 154 M96 50 L150 154 M95 60 L136 154 M94 70 L122 154 M93 80 L108 154"/>
+  <path class="ln-thin cable" d="M162 50 L108 154 M163 60 L122 154 M164 70 L136 154 M165 80 L150 154 M198 50 L252 146 M197 60 L252 154 M196 70 L238 154 M195 80 L222 154"/>
+  <!-- the near road deck -->
+  <path class="stone ln" d="M2 152 H254 V158 H2 Z"/>
+  <path class="steel-side ln" d="M2 158 H254 V166 H2 Z"/>
+  <path class="stone-dark" d="M2 164 H254 V166 H2 Z" opacity=".6"/>
+  <!-- low causeway piers -->
+  <path class="stone-side ln" d="M14 166 h4 v30 h-4 z M232 166 h4 v30 h-4 z M120 166 h4 v34 h-4 z"/>
+  <!-- tower footings -->
+  <path class="stone-side ln" d="M60 210 V202 H96 V210 Z M162 210 V202 H198 V210 Z"/>
+</svg>

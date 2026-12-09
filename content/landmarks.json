@@ -6785,6 +6785,774 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "glen-island-park",
+      "qid": "Q5567832",
+      "osm": false,
+      "name": "Glen Island Park",
+      "kind": "park",
+      "lat": 40.88518,
+      "lon": -73.78461,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-rochelle-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/glen-island-park-day.png",
+        "night": "assets/landmarks/glen-island-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Glen Island Park is a little island with old stone castle towers built long ago, a sandy beach and water all around it.",
+        "spot": "Look, castle towers on an island!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "thomas-paine-cottage",
+      "qid": "Q7792975",
+      "osm": false,
+      "name": "Thomas Paine Cottage",
+      "kind": "museum",
+      "lat": 40.93444,
+      "lon": -73.79111,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-rochelle-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thomas-paine-cottage-day.png",
+        "night": "assets/landmarks/thomas-paine-cottage-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Thomas Paine once lived in this little cottage. His writing helped people in America decide to become their own country.",
+        "spot": "Look, Thomas Paine's little cottage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "five-islands-park",
+      "qid": "Q49489699",
+      "osm": false,
+      "name": "Five Islands Park",
+      "kind": "park",
+      "lat": 40.9131,
+      "lon": -73.76507,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-rochelle-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/five-islands-park-day.png",
+        "night": "assets/landmarks/five-islands-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Five Islands Park is made of little islands in the harbour, joined together by footbridges, with water all around.",
+        "spot": "Look, little islands joined by bridges!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hudson-park",
+      "qid": "Q34836478",
+      "osm": false,
+      "name": "Hudson Park",
+      "kind": "park",
+      "lat": 40.90785,
+      "lon": -73.76922,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-rochelle-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hudson-park-day.png",
+        "night": "assets/landmarks/hudson-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hudson Park sits right on Long Island Sound, with a little sandy beach and big shady trees.",
+        "spot": "Look, a beach on Long Island Sound!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "willsons-woods-park",
+      "qid": "Q8022497",
+      "osm": false,
+      "name": "Willson's Woods Park",
+      "kind": "park",
+      "lat": 40.91317,
+      "lon": -73.81572,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-rochelle-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/willsons-woods-park-day.png",
+        "night": "assets/landmarks/willsons-woods-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Willson's Woods Park has a big swimming pool that makes waves, just like the ocean!",
+        "spot": "Look, the wave pool in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marble-schoolhouse",
+      "qid": "Q6755220",
+      "osm": false,
+      "name": "Marble Schoolhouse",
+      "kind": "museum",
+      "lat": 40.92974,
+      "lon": -73.81107,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-rochelle-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marble-schoolhouse-day.png",
+        "night": "assets/landmarks/marble-schoolhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Marble Schoolhouse is a one-room school from long ago, built of marble stone. Children of all ages learned together in one room.",
+        "spot": "Look, a one-room school made of stone!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "playland",
+      "qid": "Q3392124",
+      "osm": false,
+      "name": "Playland",
+      "kind": "park",
+      "lat": 40.96583,
+      "lon": -73.67389,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rye-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/playland-day.png",
+        "night": "assets/landmarks/playland-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Playland is an old amusement park by the sea. Its wooden Dragon Coaster rides right into a big dragon's mouth!",
+        "spot": "Look, the Dragon Coaster at Playland!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "westchester-childrens-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Westchester Children's Museum",
+      "kind": "museum",
+      "lat": 40.9646,
+      "lon": -73.67719,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rye-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/westchester-childrens-museum-day.png",
+        "night": "assets/landmarks/westchester-childrens-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Westchester Children's Museum is a hands-on museum where kids can build, splash and explore, in an old beach building at Playland.",
+        "spot": "Look, a museum made for kids!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rye-town-park",
+      "qid": "Q34859496",
+      "osm": false,
+      "name": "Rye Town Park",
+      "kind": "park",
+      "lat": 40.9617,
+      "lon": -73.68035,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rye-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rye-town-park-day.png",
+        "night": "assets/landmarks/rye-town-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Rye Town Park has a sandy beach right on Long Island Sound, where families splash in the water and build sandcastles.",
+        "spot": "Look, Rye Town Park and its beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "capitol-theatre",
+      "qid": "Q5035944",
+      "osm": false,
+      "name": "Capitol Theatre",
+      "kind": "theatre",
+      "lat": 41.00168,
+      "lon": -73.66505,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rye-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/capitol-theatre-day.png",
+        "night": "assets/landmarks/capitol-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Capitol Theatre is a grand old theatre from the 1920s, where famous bands still play concerts.",
+        "spot": "Look, the grand old Capitol Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marshlands-conservancy",
+      "qid": "Q96392126",
+      "osm": false,
+      "name": "Marshlands Conservancy",
+      "kind": "park",
+      "lat": 40.95733,
+      "lon": -73.70443,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rye-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marshlands-conservancy-day.png",
+        "night": "assets/landmarks/marshlands-conservancy-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Marshlands Conservancy is a salty marsh by the sea, where tall grasses grow and birds like herons and egrets wade in the water.",
+        "spot": "Look, a marsh full of birds!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jay-heritage-center",
+      "qid": null,
+      "osm": true,
+      "name": "Jay Heritage Center",
+      "kind": "museum",
+      "lat": 40.95728,
+      "lon": -73.70607,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rye-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jay-heritage-center-day.png",
+        "night": "assets/landmarks/jay-heritage-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "John Jay, the first Chief Justice of the United States, grew up on this land by the water. The big house there today was built in 1838.",
+        "spot": "Look, the big house with tall columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kensico-dam-plaza",
+      "qid": "Q34855773",
+      "osm": false,
+      "name": "Kensico Dam Plaza",
+      "kind": "park",
+      "lat": 41.07225,
+      "lon": -73.76639,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "white-plains-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kensico-dam-plaza-day.png",
+        "night": "assets/landmarks/kensico-dam-plaza-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Kensico Dam is a giant stone wall that holds back a big lake. Lots of the water people drink in New York City is stored there.",
+        "spot": "Look, the giant stone dam!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "westchester-county-center",
+      "qid": "Q7987239",
+      "osm": false,
+      "name": "Westchester County Center",
+      "kind": "arena",
+      "lat": 41.03715,
+      "lon": -73.77884,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "white-plains-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/westchester-county-center-day.png",
+        "night": "assets/landmarks/westchester-county-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Westchester County Center is a big old hall where people come to watch basketball games, concerts and shows.",
+        "spot": "Look, the big County Center!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jacob-purdy-house",
+      "qid": "Q16898902",
+      "osm": false,
+      "name": "Jacob Purdy House",
+      "kind": "museum",
+      "lat": 41.03683,
+      "lon": -73.77299,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "white-plains-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jacob-purdy-house-day.png",
+        "night": "assets/landmarks/jacob-purdy-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "George Washington used this old farmhouse as his headquarters during the American Revolution.",
+        "spot": "Look, George Washington's headquarters!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "battle-hill-park",
+      "qid": null,
+      "osm": true,
+      "name": "Battle Hill Park",
+      "kind": "park",
+      "lat": 41.03062,
+      "lon": -73.77722,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "white-plains-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/battle-hill-park-day.png",
+        "night": "assets/landmarks/battle-hill-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Battle Hill Park is on the hill where soldiers fought the Battle of White Plains in 1776, during the American Revolution.",
+        "spot": "Look, Battle Hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "silver-lake-park",
+      "qid": "Q34861714",
+      "osm": false,
+      "name": "Silver Lake Park",
+      "kind": "park",
+      "lat": 41.0501,
+      "lon": -73.74652,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "white-plains-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/silver-lake-park-day.png",
+        "night": "assets/landmarks/silver-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Silver Lake Park has a long, quiet lake tucked among the trees, with a little beach for summer swimming.",
+        "spot": "Look, a lake in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mario-cuomo-bridge",
+      "qid": "Q7684759",
+      "osm": false,
+      "name": "Governor Mario M. Cuomo Bridge",
+      "kind": "bridge",
+      "lat": 41.07153,
+      "lon": -73.88626,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sleepy-hollow-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mario-cuomo-bridge-day.png",
+        "night": "assets/landmarks/mario-cuomo-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Mario M. Cuomo Bridge crosses the Hudson River where it is very wide. Its tall towers hold the road up with fans of cables.",
+        "spot": "Look, the bridge with fans of cables!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "headless-horseman-statue",
+      "qid": null,
+      "osm": true,
+      "name": "Headless Horseman Statue",
+      "kind": "statue",
+      "lat": 41.08907,
+      "lon": -73.86161,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sleepy-hollow-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/headless-horseman-statue-day.png",
+        "night": "assets/landmarks/headless-horseman-statue-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This metal statue shows the Headless Horseman from the spooky story The Legend of Sleepy Hollow, riding his horse and holding up a pumpkin.",
+        "spot": "Look, the Headless Horseman!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "philipsburg-manor",
+      "qid": "Q7185545",
+      "osm": false,
+      "name": "Philipsburg Manor",
+      "kind": "museum",
+      "lat": 41.0886,
+      "lon": -73.86399,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sleepy-hollow-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/philipsburg-manor-day.png",
+        "night": "assets/landmarks/philipsburg-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Philipsburg Manor is an old farm from colonial times. Its water mill has a big wooden wheel turned by the stream.",
+        "spot": "Look, the old mill with a water wheel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sunnyside",
+      "qid": "Q847862",
+      "osm": false,
+      "name": "Sunnyside",
+      "kind": "museum",
+      "lat": 41.04756,
+      "lon": -73.86989,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sleepy-hollow-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sunnyside-day.png",
+        "night": "assets/landmarks/sunnyside-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sunnyside was the home of Washington Irving, who wrote The Legend of Sleepy Hollow. Vines climb all over his storybook cottage.",
+        "spot": "Look, the storybook cottage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lyndhurst",
+      "qid": "Q1878804",
+      "osm": false,
+      "name": "Lyndhurst",
+      "kind": "museum",
+      "lat": 41.05397,
+      "lon": -73.86737,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sleepy-hollow-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lyndhurst-day.png",
+        "night": "assets/landmarks/lyndhurst-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lyndhurst is a castle-like mansion with pointy windows and a tall tower, built in the 1800s high above the Hudson River.",
+        "spot": "Look, a castle-like mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kingsland-point-park",
+      "qid": "Q49511028",
+      "osm": false,
+      "name": "Kingsland Point Park",
+      "kind": "park",
+      "lat": 41.08819,
+      "lon": -73.8718,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sleepy-hollow-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kingsland-point-park-day.png",
+        "night": "assets/landmarks/kingsland-point-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Kingsland Point Park has an old white lighthouse standing out in the Hudson River, with a little bridge out to it.",
+        "spot": "Look, the lighthouse in the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tarrytown-music-hall",
+      "qid": "Q7686724",
+      "osm": false,
+      "name": "Tarrytown Music Hall",
+      "kind": "theatre",
+      "lat": 41.0766,
+      "lon": -73.8589,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sleepy-hollow-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tarrytown-music-hall-day.png",
+        "night": "assets/landmarks/tarrytown-music-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Tarrytown Music Hall is a brick theatre more than a hundred years old, where people still come to see concerts and shows.",
+        "spot": "Look, the old Music Hall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

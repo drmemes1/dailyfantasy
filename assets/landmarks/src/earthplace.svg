@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Earthplace: the nature center's low wooden lodge among tall trees, with its pond, a woodland trail and an owl watching from a branch. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="116" ry="24" opacity=".35"/>
+  <!-- tall trees behind -->
+  <path class="tree-dark ln" d="M34 170 v-40 h6 v40 z M214 168 v-44 h6 v44 z"/>
+  <path class="tree ln" d="M37 40 L62 96 H48 L68 140 H6 L26 96 H12 Z"/>
+  <path class="tree-dark ln" d="M217 30 L244 90 H230 L250 136 H184 L204 90 H190 Z"/>
+  <!-- the lodge -->
+  <path class="brick-side ln" d="M172 182 L184 175 V128 L172 135 Z"/>
+  <path class="roof-side ln" d="M172 135 L184 128 L158 102 L146 109 Z"/>
+  <path class="sand ln" d="M64 182 V135 H172 V182 Z"/>
+  <path class="ln-thin" d="M64 146 H172 M64 157 H172 M64 168 H172" opacity=".5"/>
+  <path class="roof ln" d="M56 138 L82 109 H146 L178 138 Z"/>
+  <path class="glass ln" d="M92 176 V140 H144 V176 Z"/>
+  <path class="ln-thin" d="M109 140 V176 M126 140 V176"/>
+  <path class="brick-side ln" d="M70 182 V150 H86 V182 Z"/>
+  <path class="stone ln" d="M58 188 L64 182 H172 L178 188 Z"/>
+  <!-- the pond -->
+  <path class="water ln" d="M128 212 Q140 196 180 196 Q226 198 224 210 Q216 224 170 222 Q130 222 128 212 Z"/>
+  <path class="light ln-thin" d="M160 208 Q168 204 176 208" opacity=".9"/>
+  <path class="ln-thin" d="M214 204 V192 M218 204 V188 M222 206 V194"/>
+  <!-- the trail -->
+  <path class="sand ln-thin" d="M40 222 Q60 204 84 196 Q100 192 108 188"/>
+  <!-- the owl on a branch -->
+  <path class="ln" d="M196 100 L234 94"/>
+  <path class="stone-dark ln" d="M206 98 Q202 80 214 74 Q226 80 222 98 Z"/>
+  <path class="ln" d="M206 76 L208 68 L212 74 M216 74 L220 68 L222 76"/>
+  <circle class="light ln-thin" cx="210" cy="82" r="3.4"/>
+  <circle class="light ln-thin" cx="218" cy="82" r="3.4"/>
+  <path class="gold" d="M213 86 L215 86 L214 89 Z"/>
+</svg>
