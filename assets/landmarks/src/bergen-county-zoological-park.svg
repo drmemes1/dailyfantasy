@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bergen County Zoo: a small zoo in the trees, with its stone entrance arch, a red farm barn, a fenced paddock and a domed bird house of netting. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="114" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="114" ry="28" opacity=".35"/>
+  <!-- bird house: a netted dome -->
+  <path class="steel ln" d="M150 130 C150 92 220 92 220 130 Z" opacity=".55"/>
+  <path class="cable ln-thin" d="M150 130 C150 92 220 92 220 130 Z M162 130 C162 104 174 98 185 97 M208 130 C208 104 196 98 185 97 M185 97 V130 M153 116 H217 M158 104 H212"/>
+  <path class="stone-side ln" d="M146 134 H224 L220 128 H150 Z"/>
+  <!-- the barn -->
+  <path class="roof-side ln" d="M98 150 L112 142 V104 L98 112 Z"/>
+  <path class="brick ln" d="M40 150 V112 H98 V150 Z"/>
+  <path class="steel-dark ln" d="M34 114 L48 88 L69 80 L90 88 L104 114 Z"/>
+  <path class="steel-side ln" d="M90 88 L104 80 L118 106 L104 114 Z"/>
+  <path class="stone ln" d="M56 150 V126 H82 V150 Z"/>
+  <path class="ln-thin" d="M56 126 L82 150 M82 126 L56 150"/>
+  <path class="stone ln" d="M62 98 h14 v10 h-14 z"/>
+  <!-- paddock fence -->
+  <path class="sand ln" d="M30 196 L132 196 L150 160 L48 160 Z" opacity=".9"/>
+  <g class="roof-side ln"><path d="M30 196 V184 M64 196 V184 M98 196 V184 M132 196 V184 M150 160 V150 M141 178 V168"/></g>
+  <path class="ln" d="M28 188 H134 M132 188 L150 152" fill="none"/>
+  <!-- a deer grazing in the paddock -->
+  <path class="roof-side ln" d="M70 184 V174 M76 184 V174 M94 184 V174 M100 184 V174"/>
+  <path class="roof-side ln" d="M66 176 C66 166 104 164 104 174 C104 180 68 182 66 176 Z"/>
+  <path class="roof-side ln" d="M100 170 L108 158 L116 160 L112 166 L104 174 Z"/>
+  <path class="ln-thin" d="M108 158 L104 150 M110 158 L114 150"/>
+  <!-- the entrance arch -->
+  <path class="stone-side ln" d="M218 200 L226 196 V150 L218 154 Z"/>
+  <path class="stone ln" d="M162 200 V154 H218 V200 H204 V178 A14 14 0 0 0 176 178 V200 Z"/>
+  <path class="roof ln" d="M156 156 L170 140 H214 L224 154 L218 156 Z"/>
+  <path class="roof-side ln" d="M214 140 L222 136 L230 150 L224 154 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="24" cy="160" r="12"/><circle cx="134" cy="116" r="11"/><circle cx="236" cy="128" r="11"/></g>
+  <g class="tree ln"><circle cx="124" cy="138" r="10"/><circle cx="238" cy="186" r="10"/><circle cx="20" cy="190" r="9"/></g>
+</svg>

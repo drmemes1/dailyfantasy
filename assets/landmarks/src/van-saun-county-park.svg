@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Van Saun County Park: wide lawns and trees around the pond, with the little carousel under its striped roof and a winding path. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="16"/>
+  <path class="grass ln" d="M30 114 L226 114 L246 202 L10 202 Z"/>
+  <path class="grass-dark" d="M24 140 L232 140 L246 202 L10 202 Z" opacity=".25"/>
+  <!-- the pond -->
+  <path class="water ln" d="M40 150 C46 132 92 126 116 134 C136 142 128 160 104 164 C80 168 36 166 40 150 Z"/>
+  <path class="water-dark" d="M46 156 C60 164 96 164 116 152 C112 166 56 168 46 156 Z" opacity=".7"/>
+  <!-- the path -->
+  <path class="sand ln" d="M112 200 C122 186 140 178 160 176 C184 174 196 164 196 150 L204 150 C204 170 188 182 164 184 C146 186 132 192 122 202 Z"/>
+  <!-- carousel -->
+  <ellipse class="stone-side ln" cx="174" cy="146" rx="30" ry="9"/>
+  <g class="gold-dark ln"><path d="M150 144 V122 M162 147 V124 M174 148 V124 M186 147 V124 M198 144 V122"/></g>
+  <path class="roof ln" d="M140 124 L174 92 L208 124 C196 130 152 130 140 124 Z"/>
+  <path class="light" d="M152 124 L174 94 L160 127 Z M182 127 L174 94 L196 124 Z" opacity=".9"/>
+  <path class="gold ln" d="M171 94 L174 82 L177 94 Z"/>
+  <g class="window"><circle cx="156" cy="126" r="1.8"/><circle cx="174" cy="128" r="1.8"/><circle cx="192" cy="126" r="1.8"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="122" r="10"/><circle cx="218" cy="118" r="10"/><circle cx="26" cy="188" r="11"/><circle cx="232" cy="186" r="11"/><circle cx="120" cy="116" r="8"/></g>
+  <g class="tree ln"><circle cx="60" cy="118" r="9"/><circle cx="136" cy="112" r="9"/><circle cx="228" cy="152" r="10"/><circle cx="60" cy="188" r="10"/><circle cx="90" cy="184" r="8"/><circle cx="210" cy="194" r="9"/><circle cx="96" cy="118" r="8"/></g>
+</svg>

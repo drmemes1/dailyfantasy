@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Richard W. DeKorte Park: the Meadowlands marsh, with tall reeds, winding water channels, a long boardwalk with railings across the water and the little domed observatory behind. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="16"/>
+  <!-- the observatory behind -->
+  <path class="stone-side ln" d="M200 108 L208 104 V84 L200 88 Z"/>
+  <path class="stone ln" d="M168 108 V88 H200 V108 Z"/>
+  <path class="steel ln" d="M166 90 C166 66 202 66 202 90 Z"/>
+  <path class="steel-dark" d="M182 70 h5 v20 h-5 z"/>
+  <path class="window" d="M176 96 h8 v8 h-8 z"/>
+  <!-- the marsh -->
+  <path class="grass ln" d="M30 110 L226 110 L246 202 L10 202 Z"/>
+  <path class="water ln" d="M28 130 C70 124 100 136 130 132 C170 126 200 122 232 126 L238 150 C200 146 170 152 136 156 C100 160 70 150 22 156 Z"/>
+  <path class="water ln" d="M14 182 C60 176 96 186 140 182 C180 178 212 180 244 186 L246 202 L10 202 Z"/>
+  <path class="water-dark" d="M24 150 C70 146 100 152 136 150 C170 146 204 142 236 146 L238 150 C200 146 170 152 136 156 C100 160 70 150 22 156 Z" opacity=".7"/>
+  <!-- reeds -->
+  <g class="grass-dark ln"><path d="M34 128 L38 106 L42 128 Z M44 128 L50 100 L54 128 Z M56 128 L60 108 L64 128 Z M170 122 L176 98 L180 122 Z M182 122 L186 102 L190 122 Z M206 124 L210 100 L216 124 Z M28 178 L32 154 L38 178 Z M40 178 L46 150 L50 178 Z M60 178 L64 156 L70 178 Z M178 178 L184 150 L190 178 Z M192 178 L196 156 L200 178 Z M216 178 L220 154 L226 178 Z M98 178 L104 154 L110 178 Z M112 178 L116 160 L120 178 Z"/></g>
+  <g class="gold-dark ln-thin"><path d="M49 100 h3 v-10 h-3 z M175 98 h3 v-10 h-3 z M45 150 h3 v-10 h-3 z M183 150 h3 v-10 h-3 z M103 154 h3 v-10 h-3 z"/></g>
+  <!-- the boardwalk -->
+  <path class="roof-side ln" d="M16 172 L126 150 L240 144 L240 150 L126 156 L16 178 Z"/>
+  <path class="sand ln" d="M16 166 L126 144 L240 138 L240 144 L126 150 L16 172 Z"/>
+  <path class="cable ln-thin" d="M16 158 L126 136 L240 130 M24 156 V166 M50 151 V161 M76 146 V156 M102 141 V151 M126 136 V146 M156 134 V144 M186 133 V143 M214 131 V141 M240 130 V140"/>
+  <path class="ln-thin" d="M40 166 V182 M90 156 V172 M140 150 V166 M200 146 V162"/>
+</svg>

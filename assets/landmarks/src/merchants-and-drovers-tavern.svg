@@ -15,7 +15,7 @@
   <path class="ln-thin" d="M70 84 H184 M70 98 H184 M70 112 H184 M70 126 H184 M70 140 H184 M70 154 H184" opacity=".3"/>
   <!-- four rows of windows with dark shutters -->
   <g class="copper-dark ln">
-    <path d="M78 78 h4 v14 h-4 z M98 78 h4 v14 h-4 z M110 78 h4 v14 h-4 z M130 78 h4 v14 h-4 z M140 78 h4 v14 h-4 z M160 78 h4 v14 h-4 z M172 78 h4 v14 h-4 z"/>
+    <path d="M78 78 h4 v14 h-4 z M98 78 h4 v14 h-4 z M110 78 h4 v14 h-4 z M130 78 h4 v14 h-4 z M140 78 h4 v14 h-4 z M160 78 h4 v14 h-4 z"/>
     <path d="M78 104 h4 v16 h-4 z M98 104 h4 v16 h-4 z M110 104 h4 v16 h-4 z M130 104 h4 v16 h-4 z M140 104 h4 v16 h-4 z M160 104 h4 v16 h-4 z"/>
     <path d="M78 132 h4 v16 h-4 z M98 132 h4 v16 h-4 z M110 132 h4 v16 h-4 z M130 132 h4 v16 h-4 z M140 132 h4 v16 h-4 z M160 132 h4 v16 h-4 z"/>
   </g>

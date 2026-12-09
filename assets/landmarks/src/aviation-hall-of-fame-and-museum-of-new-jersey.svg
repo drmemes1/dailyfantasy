@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Aviation Hall of Fame and Museum of New Jersey: the museum building beside Teterboro Airport, with the old glass-topped control tower, a big hangar door and a windsock by the runway. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="114" ry="30"/>
+  <!-- runway strip -->
+  <path class="steel-dark ln" d="M8 222 L60 198 L248 198 L248 222 Z"/>
+  <path class="light" d="M80 208 h16 v3 h-16 z M120 208 h16 v3 h-16 z M160 208 h16 v3 h-16 z M200 208 h16 v3 h-16 z"/>
+  <!-- the hangar hall -->
+  <path class="steel-side ln" d="M184 194 L202 182 V132 L184 144 Z"/>
+  <path class="steel ln" d="M84 144 C96 120 172 120 184 144 Z"/>
+  <path class="steel-side ln" d="M172 126 L190 116 C196 120 200 126 202 132 L184 144 C182 136 178 130 172 126 Z"/>
+  <path class="stone ln" d="M84 194 V144 H184 V194 Z"/>
+  <path class="steel-dark ln" d="M110 194 V156 H162 V194 Z"/>
+  <path class="ln-thin" d="M123 156 V194 M136 156 V194 M149 156 V194"/>
+  <!-- the control tower -->
+  <path class="stone-side ln" d="M76 194 L86 188 V90 L76 96 Z"/>
+  <path class="stone ln" d="M52 194 V96 H76 V194 Z"/>
+  <path class="stone-side ln" d="M44 96 L52 88 H90 L84 96 Z"/>
+  <path class="glass ln" d="M46 96 V74 H84 V96 Z"/>
+  <path class="glass-side ln" d="M84 96 L92 90 V68 L84 74 Z"/>
+  <path class="ln-thin" d="M58 74 V96 M70 74 V96"/>
+  <path class="roof ln" d="M42 74 L50 64 H92 L86 74 Z"/>
+  <path class="ln-thin" d="M66 64 V48"/>
+  <circle class="flame" cx="66" cy="46" r="3"/>
+  <g class="window"><path d="M58 110 h12 v8 h-12 z M58 132 h12 v8 h-12 z M58 154 h12 v8 h-12 z"/></g>
+  <path class="steel-dark ln" d="M56 194 V174 H72 V194 Z"/>
+  <!-- windsock -->
+  <path class="ln" d="M222 196 V128" fill="none"/>
+  <path class="flame ln" d="M222 128 L246 132 L246 140 L222 142 Z"/>
+  <path class="light" d="M230 129.5 L236 130.5 V140.5 L230 141 Z"/>
+</svg>

@@ -119,7 +119,7 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Plainfield",
         "North Plainfield",
@@ -134,7 +134,7 @@
       "radiusKm": 4,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Clark",
         "Rahway"
@@ -176,7 +176,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 8,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Berkeley Heights",
         "Watchung"
@@ -360,7 +360,7 @@
         "Edgewater",
         "Englewood Cliffs"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "hackensack-nj",
@@ -375,7 +375,7 @@
         "Teaneck",
         "Paramus"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "east-rutherford-nj",
@@ -390,7 +390,7 @@
         "Rutherford",
         "Lyndhurst"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "princeton-nj",

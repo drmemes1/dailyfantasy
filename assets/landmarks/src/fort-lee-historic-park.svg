@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Lee Historic Park: the tall Palisades cliff above the Hudson, with the rebuilt log hut, a cannon on its gun platform and trees on top. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <!-- the river at the foot of the cliff -->
+  <path class="water ln" d="M8 206 C40 196 90 198 128 202 C170 206 210 200 248 204 L248 224 L8 224 Z"/>
+  <path class="ln-thin" d="M28 214 h30 M96 217 h36 M176 213 h34"/>
+  <!-- the cliff: tall rock columns -->
+  <path class="stone-side ln" d="M206 204 L226 194 L226 92 L206 100 Z"/>
+  <path class="stone-dark ln" d="M30 204 L206 204 L206 100 L30 100 Z"/>
+  <path class="stone-side" d="M30 100 h176 v12 h-176 z" opacity=".8"/>
+  <path class="ln-thin" d="M48 112 V200 M70 108 V204 M92 112 V198 M116 106 V204 M138 112 V200 M160 108 V204 M184 112 V198"/>
+  <path class="stone-side" d="M34 116 L44 116 L42 196 L34 196 Z M74 114 L86 114 L84 200 L74 200 Z M120 114 L132 114 L130 200 L120 200 Z M164 114 L176 114 L174 200 L164 200 Z" opacity=".55"/>
+  <!-- grassy top -->
+  <path class="grass ln" d="M24 104 L42 86 H228 L210 104 Z"/>
+  <path class="grass-dark" d="M24 104 L30 98 H214 L210 104 Z" opacity=".5"/>
+  <!-- the log hut -->
+  <path class="roof-side ln" d="M120 96 L132 90 V66 L120 72 Z"/>
+  <path class="roof ln" d="M76 96 H120 V72 H76 Z"/>
+  <path class="ln-thin" d="M76 78 H120 M76 84 H120 M76 90 H120"/>
+  <path class="stone-dark ln" d="M70 74 L98 52 L126 74 Z"/>
+  <path class="stone-side ln" d="M98 52 L112 46 L138 68 L126 74 Z"/>
+  <path class="window" d="M92 80 h10 v16 h-10 z"/>
+  <path class="stone ln" d="M108 52 h6 v-10 h-6 z"/>
+  <!-- the cannon on its platform -->
+  <path class="sand ln" d="M150 98 L196 98 L204 92 L158 92 Z"/>
+  <path class="steel-dark ln" d="M166 86 L196 76 L198 82 L168 92 Z"/>
+  <circle class="roof-side ln" cx="170" cy="92" r="6"/>
+  <circle class="steel-dark" cx="170" cy="92" r="2"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="80" r="11"/><circle cx="216" cy="72" r="12"/></g>
+  <g class="tree ln"><circle cx="54" cy="84" r="9"/><circle cx="142" cy="80" r="9"/><circle cx="226" cy="84" r="8"/></g>
+</svg>

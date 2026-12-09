@@ -2273,6 +2273,806 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "cedar-brook-park",
+      "qid": "Q34851305",
+      "osm": false,
+      "name": "Cedar Brook Park",
+      "kind": "park",
+      "lat": 40.60584,
+      "lon": -74.41163,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "plainfield-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cedar-brook-park-day.png",
+        "night": "assets/landmarks/cedar-brook-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cedar Brook Park has a Shakespeare Garden, full of flowers and plants named in William Shakespeare's plays and poems.",
+        "spot": "Look, Cedar Brook Park and its flower garden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "drake-house-museum",
+      "qid": "Q6969581",
+      "osm": false,
+      "name": "Drake House Museum",
+      "kind": "museum",
+      "lat": 40.61352,
+      "lon": -74.43188,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "plainfield-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/drake-house-museum-day.png",
+        "night": "assets/landmarks/drake-house-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Drake House is an old farmhouse from the 1700s. People say George Washington stayed here during the American Revolution!",
+        "spot": "Look, the old Drake House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "plainfield-station",
+      "qid": "Q7200676",
+      "osm": false,
+      "name": "Plainfield station",
+      "kind": "station",
+      "lat": 40.61833,
+      "lon": -74.42083,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "plainfield-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/plainfield-station-day.png",
+        "night": "assets/landmarks/plainfield-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This is Plainfield's train station. Trains stop here on their way to Newark and back. Can you hear a train horn?",
+        "spot": "Look, Plainfield's train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "union-county-performing-arts-center",
+      "qid": "Q28207093",
+      "osm": false,
+      "name": "Union County Performing Arts Center",
+      "kind": "theatre",
+      "lat": 40.61057,
+      "lon": -74.27653,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "clark-rahway-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/union-county-performing-arts-center-day.png",
+        "night": "assets/landmarks/union-county-performing-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This theatre opened almost 100 years ago as a movie palace. Today people come here to watch plays, concerts and shows!",
+        "spot": "Look, the theatre with the tall glowing sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "merchants-and-drovers-tavern",
+      "qid": "Q6818427",
+      "osm": false,
+      "name": "Merchants and Drovers Tavern",
+      "kind": "museum",
+      "lat": 40.6164,
+      "lon": -74.2858,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "clark-rahway-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/merchants-and-drovers-tavern-day.png",
+        "night": "assets/landmarks/merchants-and-drovers-tavern-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, travellers and drovers, people who walked cows to market, stopped at this tall old tavern to eat and rest.",
+        "spot": "Look, the tall old tavern!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rahway-river-park",
+      "qid": null,
+      "osm": true,
+      "name": "Rahway River Park",
+      "kind": "park",
+      "lat": 40.62906,
+      "lon": -74.29458,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "clark-rahway-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rahway-river-park-day.png",
+        "night": "assets/landmarks/rahway-river-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Rahway River Park follows the Rahway River and has big lawns, tall trees and lots of room to run and play.",
+        "spot": "Look, Rahway River Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "milton-lake-park",
+      "qid": "Q34851357",
+      "osm": false,
+      "name": "Milton Lake Park",
+      "kind": "park",
+      "lat": 40.6084,
+      "lon": -74.30294,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "clark-rahway-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/milton-lake-park-day.png",
+        "night": "assets/landmarks/milton-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Milton Lake Park in Rahway has a calm lake where ducks and geese like to swim. Can you spot any birds on the water?",
+        "spot": "Look, Milton Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "deserted-village-of-feltville",
+      "qid": "Q5442697",
+      "osm": false,
+      "name": "Deserted Village of Feltville",
+      "kind": "landmark_building",
+      "lat": 40.6814,
+      "lon": -74.3869,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "berkeley-heights-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/deserted-village-of-feltville-day.png",
+        "night": "assets/landmarks/deserted-village-of-feltville-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Deserted Village of Feltville is a little old village hidden in the woods. Its people moved away long ago, so it got the nickname ghost town!",
+        "spot": "Look, the Deserted Village in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "littel-lord-farmstead",
+      "qid": "Q6648758",
+      "osm": false,
+      "name": "Littel-Lord Farmstead",
+      "kind": "museum",
+      "lat": 40.6693,
+      "lon": -74.42678,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "berkeley-heights-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/littel-lord-farmstead-day.png",
+        "night": "assets/landmarks/littel-lord-farmstead-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Littel-Lord Farmstead is an old family farm with a farmhouse more than 200 years old. Long ago, families grew their own food here.",
+        "spot": "Look, the old farmhouse and barn!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "passaic-river-park",
+      "qid": null,
+      "osm": true,
+      "name": "Passaic River Park",
+      "kind": "park",
+      "lat": 40.69175,
+      "lon": -74.43113,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "berkeley-heights-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/passaic-river-park-day.png",
+        "night": "assets/landmarks/passaic-river-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Passaic River flows past this park. Far from here, the very same river tumbles over the Great Falls in Paterson!",
+        "spot": "Look, the Passaic River!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-lee-historic-park",
+      "qid": "Q5471502",
+      "osm": false,
+      "name": "Fort Lee Historic Park",
+      "kind": "fort",
+      "lat": 40.85,
+      "lon": -73.9625,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fort-lee-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-lee-historic-park-day.png",
+        "night": "assets/landmarks/fort-lee-historic-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1776, soldiers camped up on these cliffs to guard the Hudson River. Today you can see a rebuilt hut, a cannon and a great view of the George Washington Bridge.",
+        "spot": "Look, up on the cliffs! That's Fort Lee Historic Park."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-lee-museum",
+      "qid": "Q18150283",
+      "osm": false,
+      "name": "Fort Lee Museum",
+      "kind": "museum",
+      "lat": 40.84839,
+      "lon": -73.96879,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fort-lee-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-lee-museum-day.png",
+        "night": "assets/landmarks/fort-lee-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long before Hollywood, lots of the very first movies were made right here in Fort Lee. This little museum tells the town's story.",
+        "spot": "There's the Fort Lee Museum, where the movie story begins!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "flat-rock-brook-nature-center",
+      "qid": "Q5457790",
+      "osm": false,
+      "name": "Flat Rock Brook Nature Center",
+      "kind": "park",
+      "lat": 40.87705,
+      "lon": -73.96431,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fort-lee-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/flat-rock-brook-nature-center-day.png",
+        "night": "assets/landmarks/flat-rock-brook-nature-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Flat Rock Brook is a nature center in the woods, with trails, a pond and a bubbling brook to explore.",
+        "spot": "Somewhere in those woods is Flat Rock Brook Nature Center!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "the-met-cloisters",
+      "qid": "Q1138030",
+      "osm": false,
+      "name": "The Met Cloisters",
+      "kind": "museum",
+      "lat": 40.86487,
+      "lon": -73.93192,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fort-lee-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/the-met-cloisters-day.png",
+        "night": "assets/landmarks/the-met-cloisters-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Met Cloisters looks like a castle from long ago. Inside is art from the Middle Ages, including the famous unicorn tapestries.",
+        "spot": "Look across the river: The Met Cloisters, like a castle on a hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bergen-performing-arts-center",
+      "qid": "Q18357599",
+      "osm": false,
+      "name": "Bergen Performing Arts Center",
+      "kind": "theatre",
+      "lat": 40.89541,
+      "lon": -73.97514,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fort-lee-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bergen-performing-arts-center-day.png",
+        "night": "assets/landmarks/bergen-performing-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand old theatre in Englewood started out as a movie palace. Now families come here to see shows and concerts.",
+        "spot": "There's the Bergen Performing Arts Center, with its tall bright sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "van-saun-county-park",
+      "qid": "Q7913649",
+      "osm": false,
+      "name": "Van Saun County Park",
+      "kind": "park",
+      "lat": 40.92915,
+      "lon": -74.04886,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackensack-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/van-saun-county-park-day.png",
+        "night": "assets/landmarks/van-saun-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big park has a pond, playgrounds, a little train ride and a carousel, and the Bergen County Zoo is inside it too.",
+        "spot": "That's Van Saun County Park! Can you spot the carousel?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bergen-county-zoological-park",
+      "qid": "Q34897344",
+      "osm": false,
+      "name": "Bergen County Zoological Park",
+      "kind": "zoo",
+      "lat": 40.93417,
+      "lon": -74.04721,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackensack-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bergen-county-zoological-park-day.png",
+        "night": "assets/landmarks/bergen-county-zoological-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Bergen County Zoo is a small zoo inside Van Saun County Park, with animals and birds to visit all year round.",
+        "spot": "Hello animals! That's the Bergen County Zoo."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "historic-new-bridge-landing",
+      "qid": "Q7005651",
+      "osm": false,
+      "name": "Historic New Bridge Landing",
+      "kind": "museum",
+      "lat": 40.91314,
+      "lon": -74.0312,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackensack-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/historic-new-bridge-landing-day.png",
+        "night": "assets/landmarks/historic-new-bridge-landing-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1776, George Washington's army hurried across the bridge here to get away. The old stone Steuben House still stands by the river.",
+        "spot": "Look, Historic New Bridge Landing and its old stone house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "aviation-hall-of-fame-and-museum-of-new-jersey",
+      "qid": "Q4828639",
+      "osm": false,
+      "name": "Aviation Hall of Fame and Museum of New Jersey",
+      "kind": "museum",
+      "lat": 40.85242,
+      "lon": -74.05543,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackensack-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/aviation-hall-of-fame-and-museum-of-new-jersey-day.png",
+        "night": "assets/landmarks/aviation-hall-of-fame-and-museum-of-new-jersey-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum next to Teterboro Airport is all about flying, with real airplanes and helicopters to see up close.",
+        "spot": "There's the Aviation Hall of Fame, the flying museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "overpeck-county-park",
+      "qid": "Q14705833",
+      "osm": false,
+      "name": "Overpeck County Park",
+      "kind": "park",
+      "lat": 40.865,
+      "lon": -74.0,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackensack-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/overpeck-county-park-day.png",
+        "night": "assets/landmarks/overpeck-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Overpeck County Park runs along Overpeck Creek, where people paddle kayaks and canoes. It has big lawns and playgrounds too.",
+        "spot": "That's Overpeck County Park, right by the creek!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bergen-county-court-house",
+      "qid": "Q14705442",
+      "osm": false,
+      "name": "Bergen County Court House",
+      "kind": "courthouse",
+      "lat": 40.8781,
+      "lon": -74.0439,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackensack-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bergen-county-court-house-day.png",
+        "night": "assets/landmarks/bergen-county-court-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hackensack's courthouse is a grand white stone building with a big round dome on top. It was built more than a hundred years ago.",
+        "spot": "Look for the big dome! That's the Bergen County Court House."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "easton-tower",
+      "qid": "Q39059580",
+      "osm": false,
+      "name": "Easton Tower",
+      "kind": "tower",
+      "lat": 40.92505,
+      "lon": -74.09019,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackensack-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/easton-tower-day.png",
+        "night": "assets/landmarks/easton-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Easton Tower is a little stone tower beside the Saddle River that looks like it belongs to a castle. It was built long ago to pump water.",
+        "spot": "Can you see Easton Tower, the little castle tower by the river?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "american-dream",
+      "qid": "Q464002",
+      "osm": false,
+      "name": "American Dream",
+      "kind": "landmark_building",
+      "lat": 40.80651,
+      "lon": -74.07091,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "east-rutherford-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/american-dream-day.png",
+        "night": "assets/landmarks/american-dream-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "American Dream is a giant indoor fun place with a theme park, a water park, an aquarium and even a snowy hill for skiing inside!",
+        "spot": "Look, it's American Dream! There's snow inside, even in summer."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "richard-w-dekorte-park",
+      "qid": null,
+      "osm": true,
+      "name": "Richard W. DeKorte Park",
+      "kind": "park",
+      "lat": 40.7806,
+      "lon": -74.10451,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "east-rutherford-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/richard-w-dekorte-park-day.png",
+        "night": "assets/landmarks/richard-w-dekorte-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "DeKorte Park has long boardwalks out over the Meadowlands marshes, where you can spot ducks, herons and lots of other birds.",
+        "spot": "That's DeKorte Park, out in the marshes! Look for birds."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "meadowlands-museum",
+      "qid": "Q14705739",
+      "osm": false,
+      "name": "Meadowlands Museum",
+      "kind": "museum",
+      "lat": 40.81462,
+      "lon": -74.10407,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "east-rutherford-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/meadowlands-museum-day.png",
+        "night": "assets/landmarks/meadowlands-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Meadowlands Museum is in an old stone farmhouse and shows how people lived around here long, long ago.",
+        "spot": "There's the Meadowlands Museum in its old stone house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

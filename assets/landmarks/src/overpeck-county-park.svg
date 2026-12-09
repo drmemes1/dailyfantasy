@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Overpeck County Park: long green lawns beside the wide Overpeck Creek, with a little picnic pavilion, a dock at the water's edge and rows of trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="16"/>
+  <path class="grass ln" d="M30 112 L226 112 L246 202 L10 202 Z"/>
+  <path class="grass-dark" d="M24 140 L232 140 L246 202 L10 202 Z" opacity=".25"/>
+  <!-- the creek -->
+  <path class="water ln" d="M150 112 L212 112 C206 140 214 170 240 202 L150 202 C130 176 140 140 150 112 Z"/>
+  <path class="water-dark" d="M164 140 C160 160 166 180 180 196 L172 196 C158 180 154 160 158 140 Z" opacity=".7"/>
+  <path class="ln-thin" d="M186 150 h14 M196 176 h16 M174 126 h12"/>
+  <!-- the dock -->
+  <path class="roof-side ln" d="M126 172 L166 172 L170 166 L130 166 Z"/>
+  <path class="ln-thin" d="M136 172 V180 M154 172 V180"/>
+  <!-- the pavilion -->
+  <path class="stone-side ln" d="M60 170 L110 170 L116 164 L66 164 Z"/>
+  <g class="stone ln"><path d="M68 164 h4 v-22 h-4 z M104 164 h4 v-22 h-4 z"/></g>
+  <path class="roof ln" d="M56 144 L74 126 H104 L118 144 Z"/>
+  <path class="roof-side ln" d="M104 126 L112 122 L124 140 L118 144 Z"/>
+  <path class="sand ln" d="M76 160 h26 v3 h-26 z"/>
+  <!-- the path -->
+  <path class="sand ln" d="M20 196 C40 184 70 180 100 182 C120 184 128 180 132 174 L138 176 C134 186 122 190 100 190 C72 188 46 192 30 202 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="38" cy="122" r="10"/><circle cx="130" cy="120" r="9"/><circle cx="230" cy="124" r="9"/><circle cx="30" cy="160" r="11"/></g>
+  <g class="tree ln"><circle cx="56" cy="118" r="9"/><circle cx="112" cy="116" r="8"/><circle cx="226" cy="150" r="10"/><circle cx="48" cy="172" r="9"/><circle cx="132" cy="146" r="9"/><circle cx="234" cy="186" r="9"/></g>
+</svg>

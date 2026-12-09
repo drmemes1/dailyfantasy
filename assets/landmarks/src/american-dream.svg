@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- American Dream: the huge entertainment centre in the Meadowlands, with the glass-roofed theme park hall and its roller coaster track, the water park dome and the long sloping snow-slope building. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="118" ry="22" opacity=".8"/>
+  <!-- the long sloping snow slope -->
+  <path class="steel-side ln" d="M226 196 L240 188 V54 L226 62 Z"/>
+  <path class="stone ln" d="M168 196 V112 L226 62 V196 Z"/>
+  <path class="steel ln" d="M164 116 L222 64 L236 56 L178 108 Z"/>
+  <path class="ln-thin" d="M182 120 L222 84 M182 140 L222 106 M182 160 L222 128"/>
+  <!-- the theme park hall: glass barrel roof with coaster inside -->
+  <path class="stone ln" d="M24 196 V136 H168 V196 Z"/>
+  <path class="glass ln" d="M24 138 C24 92 168 92 168 138 Z"/>
+  <path class="glass-side" d="M120 104 C150 110 166 122 168 138 L148 138 C146 124 136 112 120 104 Z" opacity=".8"/>
+  <path class="ln-thin" d="M48 138 C50 112 66 102 72 100 M96 96 V138 M144 138 C142 112 126 102 120 100"/>
+  <path class="cable ln" d="M34 134 C44 104 60 110 66 124 C72 138 86 110 96 106 C110 100 110 134 126 128 C140 122 140 108 158 132" fill="none"/>
+  <!-- the water park dome -->
+  <path class="water ln" d="M40 196 V170 C40 146 100 146 100 170 V196 Z"/>
+  <path class="water-dark" d="M82 152 C94 158 100 164 100 170 V196 L90 196 V172 C90 164 88 158 82 152 Z" opacity=".8"/>
+  <path class="ln-thin" d="M52 154 V196 M70 148 V196 M40 172 H100"/>
+  <!-- facade stripes and doors -->
+  <path class="roof ln" d="M104 150 H168 V166 H104 Z"/>
+  <g class="window"><path d="M112 196 V178 H128 V196 Z M140 196 V178 H156 V196 Z"/></g>
+  <path class="ln" d="M104 150 V196" fill="none"/>
+</svg>

@@ -11,7 +11,6 @@
   <path class="stone ln" d="M56 94 L70 86 H202 L188 94 Z"/>
   <path class="brick ln" d="M60 200 V94 H188 V200 Z"/>
   <path class="stone ln" d="M56 100 V92 H192 V100 Z"/>
-  <path class="stone ln" d="M100 94 L124 74 L148 94 Z"/>
   <!-- upper windows -->
   <g class="stone ln"><path d="M70 136 V114 A8 8 0 0 1 86 114 V136 Z M162 136 V114 A8 8 0 0 1 178 114 V136 Z"/></g>
   <g class="window"><path d="M73 134 V114 A5 5 0 0 1 83 114 V134 Z M165 134 V114 A5 5 0 0 1 175 114 V134 Z"/></g>

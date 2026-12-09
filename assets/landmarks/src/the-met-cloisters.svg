@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Met Cloisters: the grey stone medieval-style museum on its wooded hilltop, with the tall square tower, red tile roofs and a row of cloister arches. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <path class="grass ln" d="M8 214 C14 170 60 150 128 150 C196 150 242 170 248 214 Z"/>
+  <path class="grass-dark" d="M12 214 C30 196 80 190 128 192 C176 190 226 196 244 214 Z" opacity=".4"/>
+  <!-- the tall tower -->
+  <path class="stone-side ln" d="M140 120 L152 113 V44 L140 51 Z"/>
+  <path class="stone ln" d="M102 120 V51 H140 V120 Z"/>
+  <path class="roof ln" d="M98 52 L112 38 H146 L144 52 Z"/>
+  <path class="roof-side ln" d="M146 38 L156 34 L156 46 L144 52 Z"/>
+  <path class="window" d="M109 64 V58 A4 4 0 0 1 117 58 V64 Z M125 64 V58 A4 4 0 0 1 133 58 V64 Z"/>
+  <path class="window" d="M110 92 V80 A5 5 0 0 1 120 80 V92 Z M122 92 V80 A5 5 0 0 1 132 80 V92 Z"/>
+  <path class="ln-thin" d="M102 70 H140"/>
+  <!-- left wing -->
+  <path class="roof ln" d="M30 132 L44 114 H104 L104 132 Z"/>
+  <path class="stone ln" d="M32 180 V132 H104 V180 Z"/>
+  <!-- right wing -->
+  <path class="roof-side ln" d="M218 132 L228 124 V112 L214 112 Z"/>
+  <path class="roof ln" d="M138 132 L148 112 H214 L218 132 Z"/>
+  <path class="stone-side ln" d="M218 180 L228 172 V124 L218 132 Z"/>
+  <path class="stone ln" d="M104 180 V120 H140 V132 H218 V180 Z"/>
+  <!-- cloister arcade -->
+  <g class="stone-dark ln"><path d="M42 172 V154 A7 7 0 0 1 56 154 V172 Z M62 172 V154 A7 7 0 0 1 76 154 V172 Z M82 172 V154 A7 7 0 0 1 96 154 V172 Z M150 172 V154 A7 7 0 0 1 164 154 V172 Z M170 172 V154 A7 7 0 0 1 184 154 V172 Z M190 172 V154 A7 7 0 0 1 204 154 V172 Z"/></g>
+  <path class="window" d="M114 172 V146 A8 8 0 0 1 130 146 V172 Z"/>
+  <path class="window" d="M42 140 h6 v6 h-6 z M88 140 h6 v6 h-6 z M156 140 h6 v6 h-6 z M196 140 h6 v6 h-6 z"/>
+  <path class="stone-side ln" d="M28 186 H222 L228 180 H32 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="24" cy="176" r="15"/><circle cx="234" cy="174" r="15"/><circle cx="60" cy="204" r="12"/><circle cx="200" cy="206" r="12"/></g>
+  <g class="tree ln"><circle cx="38" cy="192" r="14"/><circle cx="222" cy="194" r="14"/><circle cx="16" cy="200" r="10"/><circle cx="242" cy="202" r="9"/></g>
+  <path class="sand ln" d="M116 186 L140 186 L150 214 L106 214 Z"/>
+</svg>

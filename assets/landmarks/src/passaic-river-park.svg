@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Passaic River Park: the young Passaic River winding through a wide meadow of tall grass, with woods on both banks and a wooden lookout deck. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="104" ry="16"/>
+  <path class="grass ln" d="M24 110 L232 110 L248 204 L8 204 Z"/>
+  <path class="grass-dark" d="M16 150 L240 150 L248 204 L8 204 Z" opacity=".3"/>
+  <path class="stone-side ln" d="M8 204 L248 204 L248 212 L8 212 Z"/>
+  <!-- woods along the far bank -->
+  <g class="tree-dark ln"><circle cx="32" cy="100" r="16"/><circle cx="76" cy="94" r="17"/><circle cx="168" cy="92" r="17"/><circle cx="220" cy="100" r="16"/></g>
+  <g class="tree ln"><circle cx="54" cy="108" r="13"/><circle cx="124" cy="98" r="15"/><circle cx="196" cy="108" r="13"/></g>
+  <!-- the river, wide and winding from the back to the front -->
+  <path class="water ln" d="M118 116 C138 114 150 120 142 130 C130 144 92 146 88 160 C84 176 124 182 150 190 C166 195 176 200 182 204 L136 204 C124 196 96 192 72 184 C48 176 52 150 84 140 C108 132 120 128 112 122 Z"/>
+  <path class="water-dark" d="M84 168 C94 178 128 184 150 192 C130 190 100 184 84 172 Z" opacity=".7"/>
+  <!-- reeds and cattails along the banks -->
+  <g class="ln-thin"><path d="M60 190 V172 M64 190 V168 M68 190 V174 M196 192 V172 M200 192 V168 M204 192 V174 M160 150 V134 M164 150 V130 M168 150 V136"/></g>
+  <g class="roof-side"><path d="M62.5 166 h3 v8 h-3 z M198.5 166 h3 v8 h-3 z M162.5 128 h3 v8 h-3 z"/></g>
+  <!-- the wooden lookout deck by the water -->
+  <path class="roof-side ln" d="M170 176 L226 176 L232 170 L176 170 Z"/>
+  <path class="brick ln" d="M168 176 H226 V182 H168 Z"/>
+  <g class="roof-side ln"><path d="M172 182 h4 v10 h-4 z M218 182 h4 v10 h-4 z"/></g>
+  <path class="ln-thin cable" d="M168 164 H226 M176 158 H232"/>
+  <g class="roof-side ln"><path d="M168 176 V164 M184 176 V164 M200 176 V164 M216 176 V164 M226 176 V164"/></g>
+  <!-- trees in front -->
+  <g class="tree-dark ln"><circle cx="24" cy="160" r="13"/><circle cx="236" cy="150" r="12"/></g>
+  <g class="tree ln"><circle cx="40" cy="176" r="10"/></g>
+</svg>

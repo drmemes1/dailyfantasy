@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Easton Tower: the little rough-stone tower with its pointed red roof, standing over the small dam and waterfall on the Saddle River among the trees. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="96" ry="18"/>
+  <!-- the river -->
+  <path class="water ln" d="M6 186 C60 176 196 176 250 186 L250 224 L6 224 Z"/>
+  <path class="water-dark" d="M6 200 C60 192 196 192 250 200 L250 224 L6 224 Z" opacity=".5"/>
+  <!-- the little dam and falls -->
+  <path class="stone-side ln" d="M20 180 H236 V186 H20 Z"/>
+  <path class="light" d="M30 187 h12 v10 h-12 z M58 187 h14 v12 h-14 z M90 187 h12 v9 h-12 z M190 187 h14 v11 h-14 z M218 187 h10 v9 h-10 z" opacity=".75"/>
+  <!-- banks -->
+  <path class="grass ln" d="M6 182 C20 160 60 152 96 156 L96 182 Z"/>
+  <path class="grass ln" d="M164 182 L164 156 C200 152 236 160 250 182 Z"/>
+  <!-- the tower -->
+  <path class="stone-side ln" d="M150 186 L164 178 V82 L150 90 Z"/>
+  <path class="stone-dark ln" d="M98 186 V90 H150 V186 Z"/>
+  <g class="stone-side ln"><path d="M100 100 h14 v10 h-14 z M120 112 h16 v10 h-16 z M104 132 h12 v10 h-12 z M128 148 h16 v10 h-16 z M102 164 h16 v10 h-16 z M134 124 h12 v10 h-12 z"/></g>
+  <path class="stone ln" d="M94 92 V84 H154 V92 Z"/>
+  <path class="roof ln" d="M92 86 L124 34 L156 86 Z"/>
+  <path class="roof-side ln" d="M124 34 L166 80 L156 86 Z"/>
+  <path class="ln" d="M124 34 V24" fill="none"/>
+  <!-- windows and door -->
+  <path class="window" d="M118 116 V104 A6 6 0 0 1 130 104 V116 Z"/>
+  <path class="window" d="M118 146 V136 A6 6 0 0 1 130 136 V146 Z"/>
+  <path class="roof-side ln" d="M114 186 V166 A10 10 0 0 1 134 166 V186 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="150" r="14"/><circle cx="222" cy="146" r="14"/><circle cx="76" cy="142" r="11"/></g>
+  <g class="tree ln"><circle cx="48" cy="162" r="12"/><circle cx="196" cy="158" r="12"/><circle cx="234" cy="168" r="9"/><circle cx="82" cy="166" r="9"/></g>
+</svg>
