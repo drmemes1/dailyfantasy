@@ -11,6 +11,8 @@ Something fun happens all the time on a drive, and a question is only one beat i
 | d | Hitchhikers (8), mystery boxes, chases, streaks | built |
 | e | Map treasures (6 prize kinds) | built |
 
+With the `chestGames` flag, every map treasure and mystery box opens into a chest mini-game instead (docs/MINIGAMES.md).
+
 ## How a drive is paced
 
 The scheduler (`src/engine/beats/scheduler.ts`) is pure logic, unit tested in `tests/unit/beats.test.ts`, and the studio

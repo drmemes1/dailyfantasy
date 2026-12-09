@@ -805,7 +805,7 @@ async function start(){
     miles:()=>dist,gems:(k,n,r,ref)=>Flags.on('economy')&&E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,
     // map treasures: the position is used now, never kept
     position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),marker:(el,la,lo)=>WorldMap.marker(el,la,lo),
-    mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures')})).catch(e=>console.error(e));
+    mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures'),v:()=>voice})).catch(e=>console.error(e));
   try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}
   buildAsk();
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}

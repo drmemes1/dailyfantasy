@@ -17,12 +17,13 @@ import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
 import { play, type Sound } from './sounds';
 import { CSS as MAP_CSS, ICON, cfg, scatter, reached, spotted, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { openChest, configFrom, levelOfBand, readResult, sound as mgSound, type Card as GameCard, type Host as GameHost, type MiniSaved, type Rarity } from '../minigames';
 
 export { simulate, GAPS, WEIGHTS, CATEGORIES } from '../engine/beats/scheduler';
 export { play as playSound, SOUND_NAMES, CAP, FADE_IN } from './sounds';
 export { scatter, reached, spotted, DEFAULTS as TREASURE_DEFAULTS } from './treasures';
 
-export interface Rider { id: string; name: string; away?: boolean }
+export interface Rider { id: string; name: string; away?: boolean; band?: string; driver?: boolean; joins?: boolean }
 export interface Host {
   bus: EventBus;
   encounters: EncounterEngine;
@@ -55,6 +56,37 @@ export interface Host {
   treasureConfig?: () => Partial<TreasureConfig> | null;
   stage: HTMLElement;
   car: HTMLElement | null;
+  /** The page's voice engine (src/engine/voice), for the chest games' words windows. Kept to one tiny hook so the car
+   *  view's start-up scripts don't grow; everything else the games need comes from the page's globals (gameEnv). */
+  v?: () => { listen(o: { maxMs: number; expect?: { answer: string; accept?: readonly string[]; age?: string }; audience: { bands: readonly string[]; known: boolean } }): Promise<VoiceResult> } | null;
+  /** Chest mini-games (docs/MINIGAMES.md). Missing: read from the page (gameEnv). Tests give their own. */
+  games?: GameEnv;
+}
+type VoiceResult = { kind: string; verdict?: string; command?: string; spoke: boolean; why?: string; transcript?: { text: string } | null };
+/** What the chest games need from the page. */
+export interface GameEnv {
+  on(): boolean;
+  line(id: string): string | null;
+  config(): unknown;
+  saved: { get(): MiniSaved; set(v: MiniSaved): void };
+  /** Open a chest now ("rare", or "rare:dice" for one game): simulated drives (?chest=) and the Studio. */
+  chestNow(): string | null;
+  /** Grown-ups' "how hard" setting (easier, mixed, harder): explorers step up to medium rounds with harder. */
+  level(): string | null;
+}
+declare const Flags: { on(f: string): boolean } | undefined;
+declare const Content: { text(id: string): string | null; config(k: string): unknown } | undefined;
+/** The chest games' needs, from the page's globals: the flags and content (content.js) and the saved store (engine.js). */
+function gameEnv(): GameEnv | null {
+  const g = globalThis as unknown as { GrooEngine?: { saved: { get(k: string): any; set(k: string, v: unknown): void } } };
+  if (typeof Flags === 'undefined' || typeof Content === 'undefined' || !g.GrooEngine) return null;
+  const saved = g.GrooEngine.saved;
+  return {
+    on: () => Flags.on('chestGames'), line: id => Content.text(id) || null, config: () => Content.config('minigames'),
+    saved: { get: () => saved.get('minigames') || {}, set: v => saved.set('minigames', v) },
+    chestNow: () => new URLSearchParams(location.search).get('chest'),
+    level: () => saved.get('level') ?? null,
+  };
 }
 
 export interface Played { at: number; category: BeatCategory | 'follow'; id: string | null; kind?: string; golden: boolean; sound?: string; heard?: boolean | null; gems?: number }
@@ -65,7 +97,7 @@ const LOOK: Record<string, { label: string; ink: string; tint: string; art?: str
   shout: { label: 'Shout moment', ink: '#4B3CC4', tint: '#ECE9FF', art: '📣' }, dare: { label: 'Dare', ink: '#7A4A00', tint: '#FDF0D5', art: '🤖' },
   voice: { label: 'Silly voice', ink: '#1F5FD0', tint: '#E3EDFF', art: '🎭' }, wyr: { label: 'Would you rather', ink: '#7A4A00', tint: '#FDF0D5', art: '🤔' },
   hitchhiker: { label: 'Hitchhiker', ink: '#1F5FD0', tint: '#E3EDFF' }, box: { label: 'Mystery box', ink: '#6B2FA0', tint: '#F2E6FB', art: '📦' },
-  chase: { label: 'Chase', ink: '#0E7C66', tint: '#DFF5EF' }, map: { label: 'Map treasure', ink: '#7A5600', tint: '#FDEBC0' }, streak: { label: 'Streak', ink: '#7A5600', tint: '#FDEBC0', art: '✨' }, golden: { label: 'Golden surprise', ink: '#7A5600', tint: '#FDEBC0', art: '⭐' },
+  chase: { label: 'Chase', ink: '#0E7C66', tint: '#DFF5EF' }, map: { label: 'Map treasure', ink: '#7A5600', tint: '#FDEBC0' }, chest: { label: 'Chest game', ink: '#6B2FA0', tint: '#F2E6FB' }, streak: { label: 'Streak', ink: '#7A5600', tint: '#FDEBC0', art: '✨' }, golden: { label: 'Golden surprise', ink: '#7A5600', tint: '#FDEBC0', art: '⭐' },
 };
 const CSS = `
 #beat{position:absolute;left:50%;bottom:28px;transform:translate(-50%,24px);width:min(720px,calc(100% - 32px));box-sizing:border-box;padding:24px 34px 26px;
@@ -367,6 +399,7 @@ function make(h: Host) {
 
   /** What finishes now: a map treasure reached, a rare one in view, a streak to cheer, a rider getting off, a box or chase reached. */
   function followUp(now: number): string | null {
+    if (chestDue && now >= chestDue.at) return 'chest';
     if (mapFind) return 'find';
     if (mapShiny) return 'shiny';
     if (streakDue) return 'streak';
@@ -375,12 +408,69 @@ function make(h: Host) {
     if (now - extra.since > GIVE_UP) { endExtra(); return null; }   // no sad line: it just goes
     return h.miles() - extra.from >= extra.miles ? 'reach' : null;
   }
+  // ------------------------------------------------------------------ chest mini-games (docs/MINIGAMES.md)
+  // Riders who play: not away, and never the driver unless a grown-up said the driver plays along.
+  let held = 0;   // until when sharp turns and stop-and-go hold a game
+  const G = h.games ?? gameEnv();
+  const players = () => h.riders().filter(r => !r.away && (!r.driver || r.joins)).map(r => ({ id: r.id, name: r.name, level: levelOfBand(r.band, G?.level()) }));
+  const asked = String(G?.chestNow() || '').split(':'), RARITIES: Rarity[] = ['common', 'rare', 'golden'];
+  let chestDue: { at: number; rarity: Rarity; game?: string } | null = RARITIES.includes(asked[0] as Rarity)
+    ? { at: h.now() + 8000, rarity: asked[0] as Rarity, game: asked[1] || undefined } : null;
+  /** A chest opened: play a mini-game in the card. False when games are off or none can be played (the usual prize then). */
+  async function chest(rarity: Rarity, enc: string, e: Played, game?: string): Promise<boolean> {
+    if (!G || !G.on()) return false;
+    let text = '';
+    const draw = (c: GameCard) => {
+      show('chest', c.text || text, { sub: c.sub ?? (c.who ? c.who + '\'s turn' : ''), golden: c.golden, art: c.art });
+      q('.chip').textContent = c.title;
+      if (c.meter != null && !c.listening) { card.classList.add('timed'); q('.pa').textContent = ''; q('.pz').textContent = ''; (q('.pb i')).style.width = Math.round(c.meter * 100) + '%'; }
+      if (c.listening) { card.classList.add('listening'); if (c.meter != null) level(c.meter * 0.02); }
+    };
+    const gh: GameHost = {
+      rand: h.rand, now: () => Date.now(), players,   // real time: the two-minute cap and the humming meter are about people, not the simulated clock
+      async say(id, more) {
+        const t = G.line(id) ?? '';
+        text = more && t ? (text + ' ' + t).trim() : t || text; q('.txt').textContent = text;
+        await h.clip(id);
+      },
+      sayName: async p => { const r = h.riders().find(x => x.id === p.id); if (r) await h.sayName(r); },
+      card: draw,
+      // words through the voice engine; "who is listening" stays unknown, so the privacy gate keeps audio on the device
+      listen: h.v ? async o => {
+        const voice = h.v!(), age = o.level === 'easy' ? '4-6' : o.level === 'medium' ? '7-10' : 'grown-up';
+        if (!voice) return { outcome: 'unsure', reliable: false };
+        card.classList.add('listening');
+        try { return readResult(await voice.listen({ maxMs: o.ms, expect: o.expect && { ...o.expect, age }, audience: { bands: [age], known: false } })); }
+        finally { card.classList.remove('listening'); level(0); }
+      } : null,
+      loud: async (ms, l) => { card.classList.add('listening'); try { return await h.hear(ms, x => { level(x); l?.(Math.min(1, x / 0.02)); }); } finally { card.classList.remove('listening'); level(0); } },
+      hold: () => Math.max(0, held - h.now()),
+      over: () => h.quiet(),
+      wait,
+      gems: (key, n, ref) => h.gems(key, n, 'discovery', 'chest:' + ref),
+      saved: G.saved,
+      sound: name => mgSound(h.audio(), name, h.silly()),
+    };
+    const r = await openChest(gh, { rarity, key: 'chest:' + enc, cfg: configFrom(G.config() as any), game });
+    if (!r) return false;
+    e.kind = 'chest'; e.id = r.game; e.gems = r.gems;
+    await wait(1200);
+    return true;
+  }
   async function follow(what: string, enc: string, e: Played) {
+    if (what === 'chest') {   // asked for (simulated drives, the Studio): a chest of that rarity, now
+      const c = chestDue!; chestDue = null;
+      show('map', 'A chest!', { art: ICON[c.rarity], golden: c.rarity === 'golden' }); e.kind = 'chest';
+      await sound('pop');
+      if (!await chest(c.rarity, enc, e, c.game)) { show('map', 'Chest games are off', { sub: 'Turn on the chestGames flag.' }); await wait(1500); }
+      return;
+    }
     if (what === 'find') {
       const t = mapFind!; mapFind = null; const c = cfg(h.treasureConfig?.());
       const m = markers.get(t.id); if (m) { m.remove(); markers.delete(t.id); }
       show('map', 'A map treasure!', { art: ICON[t.rarity], sub: t.name ?? '' }); e.kind = 'map'; e.id = t.id;
       await h.clip('maptreasure');
+      if (await chest(t.rarity as Rarity, enc, e)) return;   // the chest holds a mini-game, whose prize replaces the usual one
       const prize = deck('prize').draw(live().filter(i => i.data.kind === 'prize' && i.weight > 0));
       const n = c.gems[t.rarity], got = h.gems('map:' + enc, n, 'discovery', t.type + (t.rarity === 'common' ? '' : ':' + t.rarity));
       await sound('pop');
@@ -420,6 +510,7 @@ function make(h: Host) {
     }
     show('box', 'Mystery box!', { sub: 'Let\'s open it…' }); e.kind = 'box';
     endExtra(); await h.clip('box_open');
+    if (await chest('common', enc, e)) return;
     const loot = deck('box').draw(live().filter(i => i.data.kind === 'box' && i.weight > 0));
     if (!loot) return;
     const n = Number(loot.data.gems) || 0, got = n > 0 && h.gems('box:' + enc, n, 'discovery', loot.id);
@@ -490,9 +581,9 @@ function make(h: Host) {
   h.bus.on('LOCATION_UPDATED', e => {
     if (!e.usable || !e.fix) return;
     const hold = watch.fix({ heading: e.fix.heading, mph: e.fix.mph, at: e.at, hardStop: e.hardStop });
-    if (hold) sched.hold(e.at + hold);
+    if (hold) { sched.hold(e.at + hold); held = Math.max(held, e.at + hold); }
   });
-  h.bus.on('MOTION_CHANGED', e => { if (e.state === 'moving') sched.hold(e.at + watch.moving()); });
+  h.bus.on('MOTION_CHANGED', e => { if (e.state === 'moving') { sched.hold(e.at + watch.moving()); held = Math.max(held, e.at + watch.moving()); } });
 
   return {
     scheduler: sched,

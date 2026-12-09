@@ -1,0 +1,392 @@
+{
+  "about": "Chest mini-games (docs/MINIGAMES.md). lines: everything Juniper says in the games. Each id names its recording (never change an id once published); card is shown on the surprise card, say is spoken (recorded by the build). config: which games are on, which chest rarities drop each game and how often (weights), and the gems for a full game and for a game with no right answer. Never anything for speed.",
+  "config": {
+    "enabled": {
+      "dice": true
+    },
+    "loot": {
+      "common": {
+        "dice": 3,
+        "riddle": 3,
+        "echo": 2
+      },
+      "rare": {
+        "riddle": 2,
+        "echo": 2,
+        "egg": 3,
+        "tune": 3,
+        "dice": 1
+      },
+      "golden": {
+        "egg": 3,
+        "tune": 3,
+        "echo": 1
+      }
+    },
+    "gems": {
+      "common": {
+        "all": 4,
+        "none": 1
+      },
+      "rare": {
+        "all": 7,
+        "none": 2
+      },
+      "golden": {
+        "all": 12,
+        "none": 3
+      }
+    },
+    "duplicateGems": 3
+  },
+  "lines": {
+    "mg_open_common": {
+      "card": "A chest! Let's open it…",
+      "say": "Ooh, a chest! Let's see what's inside."
+    },
+    "mg_open_rare": {
+      "card": "A shiny chest!",
+      "say": "A shiny chest! Something special is inside."
+    },
+    "mg_open_golden": {
+      "card": "A golden chest!",
+      "say": "Wow, a golden chest! This is a big one."
+    },
+    "mg_turn": {
+      "card": "Your turn!",
+      "say": "your turn!"
+    },
+    "mg_everyone": {
+      "card": "Everybody!",
+      "say": "Everybody, together!"
+    },
+    "mg_right_1": {
+      "card": "Yes! Brilliant!",
+      "say": "Yes! Brilliant!"
+    },
+    "mg_right_2": {
+      "card": "You got it!",
+      "say": "You got it!"
+    },
+    "mg_right_3": {
+      "card": "Spot on!",
+      "say": "Spot on!"
+    },
+    "mg_right_4": {
+      "card": "Wonderful!",
+      "say": "Wonderful!"
+    },
+    "mg_right_5": {
+      "card": "That's it, well done!",
+      "say": "That's it, well done!"
+    },
+    "mg_unsure_1": {
+      "card": "Hmm, tricky one! Here's a clue.",
+      "say": "Hmm, tricky one! Here's a clue."
+    },
+    "mg_unsure_2": {
+      "card": "Good thinking! Let me help a little.",
+      "say": "Good thinking! Let me help a little."
+    },
+    "mg_unsure_3": {
+      "card": "Ooh, so close to working it out. Try this.",
+      "say": "Ooh, so close to working it out. Try this."
+    },
+    "mg_miss_1": {
+      "card": "Not quite, but great guess! Here's a clue.",
+      "say": "Not quite, but great guess! Here's a clue."
+    },
+    "mg_miss_2": {
+      "card": "Ooh, nice try! Let me help.",
+      "say": "Ooh, nice try! Let me help."
+    },
+    "mg_miss_3": {
+      "card": "Good try! Here's another clue.",
+      "say": "Good try! Here's another clue."
+    },
+    "mg_reveal_1": {
+      "card": "Great guessing, everyone! The answer was…",
+      "say": "Great guessing, everyone! The answer was…"
+    },
+    "mg_reveal_2": {
+      "card": "You were thinking so hard! It was…",
+      "say": "You were thinking so hard! It was…"
+    },
+    "mg_reveal_3": {
+      "card": "Lovely try! The answer is…",
+      "say": "Lovely try! The answer is…"
+    },
+    "mg_quiet": {
+      "card": "Shall I give you a clue?",
+      "say": "All quiet? That's okay. Here's a clue."
+    },
+    "mg_was_it": {
+      "card": "Was it…",
+      "say": "Was it…"
+    },
+    "mg_or": {
+      "card": "…or…",
+      "say": "or…"
+    },
+    "mg_noise_right": {
+      "card": "Make a noise for the right one!",
+      "say": "I'll say two. Make a noise for the right one!"
+    },
+    "mg_skip": {
+      "card": "Skipped! On we go.",
+      "say": "Okay, we'll skip that one!"
+    },
+    "mg_again": {
+      "card": "Once more!",
+      "say": "Here it is again!"
+    },
+    "mg_pause": {
+      "card": "Paused",
+      "say": "Okay, pausing the game. Just say carry on when you're ready."
+    },
+    "mg_ready": {
+      "card": "Ready to carry on?",
+      "say": "Ready to carry on? Make a noise!"
+    },
+    "mg_resume": {
+      "card": "Back to the game!",
+      "say": "Okay, back to the game!"
+    },
+    "mg_wrap": {
+      "card": "Let's finish there!",
+      "say": "Let's finish the game there. You all played brilliantly!"
+    },
+    "mg_stop": {
+      "card": "Game over, and well played!",
+      "say": "No problem, that's the end of the game. Here's a little something for playing!"
+    },
+    "mg_hold": {
+      "card": "Hold on a moment…",
+      "say": "Hold on a moment…"
+    },
+    "mg_gems": {
+      "card": "Gems for everyone!",
+      "say": "And here are some gems for playing!"
+    },
+    "mg_duplicate": {
+      "card": "You have one already!",
+      "say": "You have one of those already, so it turns into gems!"
+    },
+    "mg_dice_intro": {
+      "card": "Goblin's dice!",
+      "say": "A goblin pops out of the chest with his dice! Shout the total before he finishes counting on his fingers."
+    },
+    "mg_dice_roll": {
+      "card": "Rattle, rattle, roll!",
+      "say": "Rattle, rattle, roll!"
+    },
+    "mg_and": {
+      "card": "and",
+      "say": "and"
+    },
+    "mg_dice_add": {
+      "card": "What do they make altogether?",
+      "say": "What do they make altogether?"
+    },
+    "mg_dice_sub": {
+      "card": "Big one take away the small one!",
+      "say": "Take the small one away from the big one!"
+    },
+    "mg_dice_mul": {
+      "card": "Times them together!",
+      "say": "Times them together!"
+    },
+    "mg_dice_hint_add": {
+      "card": "Start with the big one and count up!",
+      "say": "Try starting with the bigger number and counting up."
+    },
+    "mg_dice_hint_sub": {
+      "card": "Count down from the big one!",
+      "say": "Start at the big number and count down."
+    },
+    "mg_dice_hint_mul": {
+      "card": "Count in jumps!",
+      "say": "Try counting in jumps, like two, four, six."
+    },
+    "mg_goblin_counts": {
+      "card": "The goblin counts on his fingers…",
+      "say": "The goblin counts on his fingers… one, two, three… he says it's"
+    },
+    "mg_goblin_lose_1": {
+      "card": "The goblin bows. \"You win this one!\"",
+      "say": "The goblin bows. \"You win this one!\""
+    },
+    "mg_goblin_lose_2": {
+      "card": "The goblin claps his knobbly hands. \"Too quick for me!\"",
+      "say": "The goblin claps his knobbly hands. \"Too quick for me!\""
+    },
+    "mg_goblin_lose_3": {
+      "card": "The goblin tips his hat. \"Well done, well done!\"",
+      "say": "The goblin tips his hat. \"Well done, well done!\""
+    },
+    "mg_goblin_win_1": {
+      "card": "The goblin does a silly wiggle dance!",
+      "say": "The goblin does a silly wiggle dance!"
+    },
+    "mg_goblin_win_2": {
+      "card": "The goblin wins and falls over laughing!",
+      "say": "The goblin wins and falls over laughing!"
+    },
+    "mg_goblin_end_you": {
+      "card": "You beat the goblin!",
+      "say": "You beat the goblin! He gives you a big wobbly bow."
+    },
+    "mg_goblin_end_him": {
+      "card": "The goblin is so happy!",
+      "say": "The goblin wins and does a happy dance. But he says you were brilliant, so everyone gets a prize!"
+    },
+    "mg_n_0": {
+      "card": "0",
+      "say": "zero"
+    },
+    "mg_n_1": {
+      "card": "1",
+      "say": "one"
+    },
+    "mg_n_2": {
+      "card": "2",
+      "say": "two"
+    },
+    "mg_n_3": {
+      "card": "3",
+      "say": "three"
+    },
+    "mg_n_4": {
+      "card": "4",
+      "say": "four"
+    },
+    "mg_n_5": {
+      "card": "5",
+      "say": "five"
+    },
+    "mg_n_6": {
+      "card": "6",
+      "say": "six"
+    },
+    "mg_n_7": {
+      "card": "7",
+      "say": "seven"
+    },
+    "mg_n_8": {
+      "card": "8",
+      "say": "eight"
+    },
+    "mg_n_9": {
+      "card": "9",
+      "say": "nine"
+    },
+    "mg_n_10": {
+      "card": "10",
+      "say": "ten"
+    },
+    "mg_n_11": {
+      "card": "11",
+      "say": "eleven"
+    },
+    "mg_n_12": {
+      "card": "12",
+      "say": "twelve"
+    },
+    "mg_n_13": {
+      "card": "13",
+      "say": "thirteen"
+    },
+    "mg_n_14": {
+      "card": "14",
+      "say": "fourteen"
+    },
+    "mg_n_15": {
+      "card": "15",
+      "say": "fifteen"
+    },
+    "mg_n_16": {
+      "card": "16",
+      "say": "sixteen"
+    },
+    "mg_n_17": {
+      "card": "17",
+      "say": "seventeen"
+    },
+    "mg_n_18": {
+      "card": "18",
+      "say": "eighteen"
+    },
+    "mg_n_19": {
+      "card": "19",
+      "say": "nineteen"
+    },
+    "mg_n_20": {
+      "card": "20",
+      "say": "twenty"
+    },
+    "mg_n_21": {
+      "card": "21",
+      "say": "twenty-one"
+    },
+    "mg_n_22": {
+      "card": "22",
+      "say": "twenty-two"
+    },
+    "mg_n_23": {
+      "card": "23",
+      "say": "twenty-three"
+    },
+    "mg_n_24": {
+      "card": "24",
+      "say": "twenty-four"
+    },
+    "mg_n_25": {
+      "card": "25",
+      "say": "twenty-five"
+    },
+    "mg_n_26": {
+      "card": "26",
+      "say": "twenty-six"
+    },
+    "mg_n_27": {
+      "card": "27",
+      "say": "twenty-seven"
+    },
+    "mg_n_28": {
+      "card": "28",
+      "say": "twenty-eight"
+    },
+    "mg_n_29": {
+      "card": "29",
+      "say": "twenty-nine"
+    },
+    "mg_n_30": {
+      "card": "30",
+      "say": "thirty"
+    },
+    "mg_n_31": {
+      "card": "31",
+      "say": "thirty-one"
+    },
+    "mg_n_32": {
+      "card": "32",
+      "say": "thirty-two"
+    },
+    "mg_n_33": {
+      "card": "33",
+      "say": "thirty-three"
+    },
+    "mg_n_34": {
+      "card": "34",
+      "say": "thirty-four"
+    },
+    "mg_n_35": {
+      "card": "35",
+      "say": "thirty-five"
+    },
+    "mg_n_36": {
+      "card": "36",
+      "say": "thirty-six"
+    }
+  }
+}
