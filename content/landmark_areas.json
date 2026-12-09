@@ -1826,6 +1826,109 @@
         "South Windsor"
       ],
       "done": "2026-12-09"
+    },
+    {
+      "id": "wallingford-ct",
+      "name": "Wallingford and Cheshire, Connecticut",
+      "lat": 41.46,
+      "lon": -72.84,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Wallingford",
+        "Cheshire",
+        "North Haven"
+      ]
+    },
+    {
+      "id": "milford-ct",
+      "name": "Milford and Stratford, Connecticut",
+      "lat": 41.22,
+      "lon": -73.08,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Milford",
+        "Stratford",
+        "Orange"
+      ]
+    },
+    {
+      "id": "long-branch-nj",
+      "name": "Long Branch and Ocean Grove, New Jersey",
+      "lat": 40.27,
+      "lon": -74.01,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Long Branch",
+        "Ocean Grove",
+        "Deal",
+        "West Long Branch"
+      ]
+    },
+    {
+      "id": "spring-lake-nj",
+      "name": "Spring Lake and Belmar, New Jersey",
+      "lat": 40.16,
+      "lon": -74.04,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Spring Lake",
+        "Belmar",
+        "Wall",
+        "Sea Girt"
+      ]
+    },
+    {
+      "id": "mahwah-nj",
+      "name": "Mahwah and Ramsey, New Jersey",
+      "lat": 41.07,
+      "lon": -74.16,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Mahwah",
+        "Ramsey",
+        "Suffern",
+        "Allendale"
+      ]
+    },
+    {
+      "id": "warwick-ny",
+      "name": "Warwick and Greenwood Lake, New York",
+      "lat": 41.26,
+      "lon": -74.36,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Warwick",
+        "Greenwood Lake",
+        "Florida",
+        "Pine Island"
+      ]
+    },
+    {
+      "id": "massapequa-ny",
+      "name": "Massapequa and Farmingdale, New York",
+      "lat": 40.7,
+      "lon": -73.45,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Massapequa",
+        "Farmingdale",
+        "Bethpage",
+        "Amityville"
+      ]
     }
   ]
 }
