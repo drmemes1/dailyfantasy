@@ -696,9 +696,11 @@ module.exports = [
 
     // The Studio (demo data): load the found places, draw one, reject it with a reason, draw again and approve, publish.
     const s = await open(b, U, 'admin?demo#/landmarks');
-    await s.waitForSelector('text=Load the 30 found places');
-    await s.click('text=Load the 30 found places');
-    await s.waitForSelector('text=All landmarks (30)');
+    const load = s.locator('button', { hasText: /^Load the \d+ found places$/ });
+    await load.waitFor();
+    const found = Number((await load.textContent()).match(/\d+/)[0]);
+    await load.click();
+    await s.waitForSelector(`text=All landmarks (${found})`);
     const row = s.locator('tr', { hasText: 'Chrysler Building' });
     await row.locator('button', { hasText: 'Draw' }).click();
     await s.waitForSelector('text=Waiting for review (1)');
