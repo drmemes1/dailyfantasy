@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Chief John T. Brennan Fire Museum: Bayonne's old firehouse of 1875, a two-storey Italianate building with a bracketed cornice, arched upper windows and a big engine door. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="86" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="98" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="98" ry="20" opacity=".35"/>
+  <path class="stone-dark" d="M56 200 H200 L192 210 H64 Z" opacity=".6"/>
+  <!-- side face -->
+  <path class="stone-side ln" d="M188 198 L206 186 V64 L188 76 Z"/>
+  <!-- the front -->
+  <path class="stone ln" d="M68 198 V76 H188 V198 Z"/>
+  <!-- bracketed cornice -->
+  <path class="stone-dark ln" d="M62 76 V64 H194 V76 Z"/>
+  <path class="stone-side ln" d="M62 64 L80 52 H212 L194 64 Z"/>
+  <path class="ln-thin" d="M74 76 v6 M90 76 v6 M106 76 v6 M122 76 v6 M138 76 v6 M154 76 v6 M170 76 v6 M184 76 v6"/>
+  <path class="stone-dark" d="M72 76 h5 v6 h-5 z M88 76 h5 v6 h-5 z M104 76 h5 v6 h-5 z M120 76 h5 v6 h-5 z M136 76 h5 v6 h-5 z M152 76 h5 v6 h-5 z M168 76 h5 v6 h-5 z M182 76 h5 v6 h-5 z"/>
+  <!-- the arched upper windows -->
+  <g class="stone-side ln">
+    <path d="M80 130 V100 A10 10 0 0 1 100 100 V130 Z M118 130 V100 A10 10 0 0 1 138 100 V130 Z M156 130 V100 A10 10 0 0 1 176 100 V130 Z"/>
+  </g>
+  <g class="window">
+    <path d="M83 128 V100 A7 7 0 0 1 97 100 V128 Z M121 128 V100 A7 7 0 0 1 135 100 V128 Z M159 128 V100 A7 7 0 0 1 173 100 V128 Z"/>
+  </g>
+  <path class="stone-dark" d="M76 132 h28 v4 h-28 z M114 132 h28 v4 h-28 z M152 132 h28 v4 h-28 z"/>
+  <!-- the floor band -->
+  <path class="stone-side ln" d="M66 146 V140 H190 V146 Z"/>
+  <!-- the big arched engine door -->
+  <path class="stone-side ln" d="M98 198 V172 A30 26 0 0 1 158 172 V198 Z"/>
+  <path class="roof ln" d="M104 198 V172 A24 21 0 0 1 152 172 V198 Z"/>
+  <path class="roof-side" d="M128 151 A24 21 0 0 1 152 172 V198 H128 Z" opacity=".8"/>
+  <path class="ln-thin" d="M128 151 V198 M104 176 H152"/>
+  <path class="window" d="M110 168 h12 v6 h-12 z M134 168 h12 v6 h-12 z"/>
+  <!-- small side doors -->
+  <path class="roof ln" d="M76 198 V166 A7 7 0 0 1 90 166 V198 Z M166 198 V166 A7 7 0 0 1 180 166 V198 Z"/>
+  <circle class="gold" cx="87" cy="184" r="1.6"/>
+  <circle class="gold" cx="169" cy="184" r="1.6"/>
+</svg>

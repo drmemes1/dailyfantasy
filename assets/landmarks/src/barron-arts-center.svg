@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Barron Arts Center: Woodbridge's old Barron Library of 1877, a brownstone building in the Romanesque style, with round-arched windows, a steep slate roof and a tower with a pointed roof. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="92" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="106" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="106" ry="20" opacity=".35"/>
+  <!-- the main hall: side face and front -->
+  <path class="brick-side ln" d="M196 196 L212 186 V128 L196 138 Z"/>
+  <path class="roof-side ln" d="M34 196 V138 H196 V196 Z"/>
+  <!-- the steep slate roof -->
+  <path class="steel-dark ln" d="M28 140 L58 98 H186 L202 140 Z"/>
+  <path class="steel-side ln" d="M186 98 L202 140 L216 130 L200 90 Z"/>
+  <path class="steel-side" d="M40 132 L62 104 H74 L54 132 Z" opacity=".6"/>
+  <!-- a stone band -->
+  <path class="stone-dark" d="M34 160 H196 V164 H34 Z"/>
+  <!-- round-arched windows -->
+  <g class="stone-dark ln">
+    <path d="M44 186 V170 A8 8 0 0 1 60 170 V186 Z M68 186 V170 A8 8 0 0 1 84 170 V186 Z M146 186 V170 A8 8 0 0 1 162 170 V186 Z M170 186 V170 A8 8 0 0 1 186 170 V186 Z"/>
+  </g>
+  <g class="window">
+    <path d="M47 185 V170 A5 5 0 0 1 57 170 V185 Z M71 185 V170 A5 5 0 0 1 81 170 V185 Z M149 185 V170 A5 5 0 0 1 159 170 V185 Z M173 185 V170 A5 5 0 0 1 183 170 V185 Z"/>
+  </g>
+  <!-- the gabled front with the big arched entrance -->
+  <path class="roof-side ln" d="M96 196 V128 L120 100 L144 128 V196 Z"/>
+  <path class="steel-dark ln" d="M90 132 L120 96 L150 132 L146 132 L120 102 L94 132 Z"/>
+  <path class="stone-dark ln" d="M104 196 V170 A16 16 0 0 1 136 170 V196 Z"/>
+  <path class="window" d="M109 196 V171 A11 11 0 0 1 131 171 V196 Z"/>
+  <path class="ln-thin" d="M120 160 V196"/>
+  <circle class="stone-dark ln" cx="120" cy="138" r="8"/>
+  <circle class="window" cx="120" cy="138" r="5"/>
+  <!-- the tower -->
+  <path class="brick-side ln" d="M222 192 L230 186 V92 L222 98 Z"/>
+  <path class="roof-side ln" d="M196 196 V98 H222 V196 Z"/>
+  <path class="stone-dark" d="M196 140 h26 v3 h-26 z"/>
+  <path class="stone-dark ln" d="M202 128 V114 A7 7 0 0 1 216 114 V128 Z"/>
+  <path class="window" d="M205 127 V114 A4 4 0 0 1 213 114 V127 Z"/>
+  <path class="window" d="M206 170 h6 v12 h-6 z"/>
+  <path class="steel-dark ln" d="M192 100 L209 54 L226 100 Z"/>
+  <path class="steel-side ln" d="M209 54 L226 100 L234 94 Z"/>
+  <path class="gold ln" d="M209 54 V46"/>
+</svg>
