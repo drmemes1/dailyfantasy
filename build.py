@@ -12,26 +12,28 @@ for f in ("tiles.js", "map.js", "cars.js", "garage.js", "world.json", "rides.jso
 for d in ("routes", "vendor", "assets"):
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car
         shutil.copytree(d, f"{S}/{d}", dirs_exist_ok=True)
-URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz"
+# Juniper's voice (chosen by the owner from the samples, 9 December 2026): Piper's Southern English female voice.
+NAME, PACE = "en-gb-southern_english_female-low", 1.05
+URL = f"https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-{NAME}.tar.gz"
 # Juniper's voice and the recordings already made live in .cache/, which Vercel keeps between builds of a project
 # (and GitHub Actions caches), so a build downloads the voice once and only records lines whose words changed.
 VOICE, CACHE = ".cache/voice", ".cache/audio"
 os.makedirs(VOICE, exist_ok=True)
-tgz = os.environ.get("VOICE_TGZ", VOICE + "/v.tar.gz")
+tgz = os.environ.get("VOICE_TGZ", f"{VOICE}/{NAME}.tar.gz")
 if not os.path.exists(tgz):
     urllib.request.urlretrieve(URL, tgz)
 with tarfile.open(tgz) as t:
     for m in t.getmembers():
-        if m.isfile() and os.path.basename(m.name).startswith("en-us-lessac-medium.onnx"):
+        if m.isfile() and os.path.basename(m.name).startswith(NAME + ".onnx"):
             m.name = os.path.basename(m.name)
             t.extract(m, VOICE)
 from piper import PiperVoice
 try:
     from piper import SynthesisConfig
-    cfg = SynthesisConfig(length_scale=1.12)
+    cfg = SynthesisConfig(length_scale=PACE)
 except Exception:
     cfg = None
-voice = PiperVoice.load(VOICE + "/en-us-lessac-medium.onnx")
+voice = PiperVoice.load(f"{VOICE}/{NAME}.onnx")
 try:
     import lameenc
 except Exception as e:
@@ -44,7 +46,7 @@ made = {"recorded": 0, "cached": 0}
 
 def record(text, rate=64):
     """Juniper saying the text, as mp3 bytes (or wav without the encoder)."""
-    key = os.path.join(CACHE, hashlib.sha1(f"{text}|{rate}|1.12|{bool(lameenc)}".encode()).hexdigest())
+    key = os.path.join(CACHE, hashlib.sha1(f"{text}|{rate}|{PACE}|{NAME}|{bool(lameenc)}".encode()).hexdigest())
     if os.path.exists(key):
         made["cached"] += 1
         return open(key, "rb").read()
