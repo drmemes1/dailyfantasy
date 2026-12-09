@@ -3745,6 +3745,614 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "liberty-state-park",
+      "qid": "Q3363986",
+      "osm": false,
+      "name": "Liberty State Park",
+      "kind": "park",
+      "lat": 40.70128,
+      "lon": -74.04918,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/liberty-state-park-day.png",
+        "night": "assets/landmarks/liberty-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "From Liberty State Park you can see the Statue of Liberty and Ellis Island right across the water.",
+        "spot": "Look, Liberty State Park by the harbour!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "liberty-science-center",
+      "qid": "Q6541946",
+      "osm": false,
+      "name": "Liberty Science Center",
+      "kind": "museum",
+      "lat": 40.70818,
+      "lon": -74.05469,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/liberty-science-center-day.png",
+        "night": "assets/landmarks/liberty-science-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Liberty Science Center is a big science museum where kids can touch and try things, and it has a giant dome that shows the stars.",
+        "spot": "Look, Liberty Science Center and its tall tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "central-railroad-of-new-jersey-terminal",
+      "qid": "Q5061747",
+      "osm": false,
+      "name": "Central Railroad of New Jersey Terminal",
+      "kind": "station",
+      "lat": 40.7083,
+      "lon": -74.0442,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/central-railroad-of-new-jersey-terminal-day.png",
+        "night": "assets/landmarks/central-railroad-of-new-jersey-terminal-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, families who arrived at Ellis Island came to this old station to catch trains to their new homes all over America.",
+        "spot": "Look, the old train station with the clock tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hoboken-terminal",
+      "qid": "Q6128305",
+      "osm": false,
+      "name": "Hoboken Terminal",
+      "kind": "station",
+      "lat": 40.735,
+      "lon": -74.0275,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hoboken-terminal-day.png",
+        "night": "assets/landmarks/hoboken-terminal-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hoboken Terminal opened in 1907. Trains, ferries and buses all meet at this grand old station by the river.",
+        "spot": "Look, Hoboken Terminal and its clock tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "colgate-clock",
+      "qid": "Q1108243",
+      "osm": false,
+      "name": "Colgate Clock",
+      "kind": "landmark_building",
+      "lat": 40.71202,
+      "lon": -74.03391,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/colgate-clock-day.png",
+        "night": "assets/landmarks/colgate-clock-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Colgate Clock is one of the biggest clocks in the world. It faces the river, so people in Manhattan can tell the time from across the water.",
+        "spot": "Look, the giant Colgate Clock!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pulaski-skyway",
+      "qid": "Q452447",
+      "osm": false,
+      "name": "Pulaski Skyway",
+      "kind": "bridge",
+      "lat": 40.7358,
+      "lon": -74.0886,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pulaski-skyway-day.png",
+        "night": "assets/landmarks/pulaski-skyway-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Pulaski Skyway is a long steel bridge that carries cars high above two rivers and the marshes. It opened in 1932.",
+        "spot": "Look, the long Pulaski Skyway!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lincoln-park",
+      "qid": "Q6550917",
+      "osm": false,
+      "name": "Lincoln Park",
+      "kind": "park",
+      "lat": 40.72749,
+      "lon": -74.08908,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lincoln-park-day.png",
+        "night": "assets/landmarks/lincoln-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lincoln Park is a big park with a lake, a large fountain and lots of trees and paths.",
+        "spot": "Look, Lincoln Park and its big fountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pier-a-park",
+      "qid": "Q49542404",
+      "osm": false,
+      "name": "Pier A Park",
+      "kind": "park",
+      "lat": 40.7369,
+      "lon": -74.02625,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pier-a-park-day.png",
+        "night": "assets/landmarks/pier-a-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Pier A Park is a grassy park built on an old pier that sticks out into the Hudson River, with big views of Manhattan.",
+        "spot": "Look, Pier A Park on the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "staten-island-zoo",
+      "qid": "Q4193914",
+      "osm": false,
+      "name": "Staten Island Zoo",
+      "kind": "zoo",
+      "lat": 40.62539,
+      "lon": -74.11559,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/staten-island-zoo-day.png",
+        "night": "assets/landmarks/staten-island-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Staten Island Zoo is home to Staten Island Chuck, a groundhog who guesses each February whether spring will come early.",
+        "spot": "Look, the Staten Island Zoo!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sailors-snug-harbor",
+      "qid": "Q7400442",
+      "osm": false,
+      "name": "Snug Harbor",
+      "kind": "garden",
+      "lat": 40.64319,
+      "lon": -74.10235,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sailors-snug-harbor-day.png",
+        "night": "assets/landmarks/sailors-snug-harbor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Snug Harbor was built long ago as a home for old sailors. Today it has gardens, museums and the Staten Island Children's Museum.",
+        "spot": "Look, Snug Harbor and its white columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "historic-richmond-town",
+      "qid": "Q5773646",
+      "osm": false,
+      "name": "Historic Richmond Town",
+      "kind": "museum",
+      "lat": 40.57088,
+      "lon": -74.1459,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/historic-richmond-town-day.png",
+        "night": "assets/landmarks/historic-richmond-town-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Historic Richmond Town is an old village where you can see houses, shops and a courthouse from long ago.",
+        "spot": "Look, the old village of Richmond Town!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-wadsworth",
+      "qid": "Q5472233",
+      "osm": false,
+      "name": "Fort Wadsworth",
+      "kind": "fort",
+      "lat": 40.60087,
+      "lon": -74.05767,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-wadsworth-day.png",
+        "night": "assets/landmarks/fort-wadsworth-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Wadsworth is an old fort that guarded the way into New York Harbor. It sits right under the Verrazzano-Narrows Bridge.",
+        "spot": "Look, the old fort by the big bridge!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bayonne-bridge",
+      "qid": "Q812580",
+      "osm": false,
+      "name": "Bayonne Bridge",
+      "kind": "arch_bridge",
+      "lat": 40.64194,
+      "lon": -74.14222,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bayonne-bridge-day.png",
+        "night": "assets/landmarks/bayonne-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Bayonne Bridge is a giant steel arch. Its road was raised higher so the biggest ships can sail underneath.",
+        "spot": "Look, the Bayonne Bridge and its big arch!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "great-kills-park",
+      "qid": "Q1292071",
+      "osm": false,
+      "name": "Great Kills Park",
+      "kind": "beach",
+      "lat": 40.54365,
+      "lon": -74.12615,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/great-kills-park-day.png",
+        "night": "assets/landmarks/great-kills-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Great Kills Park is part of a national park by the sea, with a beach, a marina and paths for walking.",
+        "spot": "Look, Great Kills Park by the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "staten-island-light",
+      "qid": "Q2333708",
+      "osm": false,
+      "name": "Staten Island Light",
+      "kind": "lighthouse",
+      "lat": 40.57606,
+      "lon": -74.14125,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/staten-island-light-day.png",
+        "night": "assets/landmarks/staten-island-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This lighthouse stands on a hill, far from the water. Its light helps big ships find the way into New York Harbor.",
+        "spot": "Look, the lighthouse on the hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "clove-lakes-park",
+      "qid": null,
+      "osm": true,
+      "name": "Clove Lakes Park",
+      "kind": "park",
+      "lat": 40.61872,
+      "lon": -74.11277,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/clove-lakes-park-day.png",
+        "night": "assets/landmarks/clove-lakes-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Clove Lakes Park has lakes, ponds, a stream and shady woods to explore.",
+        "spot": "Look, Clove Lakes Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "freshkills-park",
+      "qid": "Q5503055",
+      "osm": false,
+      "name": "Freshkills Park",
+      "kind": "park",
+      "lat": 40.581,
+      "lon": -74.1892,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/freshkills-park-day.png",
+        "night": "assets/landmarks/freshkills-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Freshkills Park used to be a giant garbage dump. Now it is turning into a huge park, almost three times as big as Central Park.",
+        "spot": "Look, the grassy hills of Freshkills Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "south-beach",
+      "qid": "Q49324829",
+      "osm": false,
+      "name": "South Beach",
+      "kind": "boardwalk",
+      "lat": 40.59002,
+      "lon": -74.06594,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/south-beach-day.png",
+        "night": "assets/landmarks/south-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "South Beach has a long boardwalk by the sea, and from it you can see the Verrazzano-Narrows Bridge.",
+        "spot": "Look, the South Beach boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "carousel-for-all-children",
+      "qid": null,
+      "osm": true,
+      "name": "Carousel for All Children",
+      "kind": "carousel",
+      "lat": 40.60358,
+      "lon": -74.15837,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/carousel-for-all-children-day.png",
+        "night": "assets/landmarks/carousel-for-all-children-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Carousel for All Children is a merry-go-round with hand-carved animals, built so that all children can enjoy a ride.",
+        "spot": "Look, the carousel with the carved animals!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

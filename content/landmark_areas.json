@@ -203,7 +203,7 @@
       "radiusKm": 5,
       "minLinks": 4,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Jersey City",
         "Hoboken"
@@ -217,7 +217,7 @@
       "radiusKm": 9,
       "minLinks": 4,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Staten Island"
       ]
