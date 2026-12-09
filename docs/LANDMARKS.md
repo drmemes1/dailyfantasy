@@ -46,7 +46,7 @@ Who can call it: a signed-in staff member with `assets.manage`. A car's Device t
 
 ## 3. Review and publishing (Studio → Landmarks)
 
-`src/admin/landmarks.ts` and the migration `supabase/migrations/20261209120000_landmarks.sql`. The flow:
+`src/admin/landmarks.ts` and the migration `supabase/migrations/20261209042948_landmarks.sql`. The flow:
 
 1. **Load the found places.** This imports `content/landmarks.json` into `public.landmarks` with status `found`. Reloading refreshes facts but keeps each place's brief, art and status.
 2. **Draw drafts.** One place, or every found place in turn, stopping at the first failure.
