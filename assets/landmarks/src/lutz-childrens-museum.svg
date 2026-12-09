@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lutz Children's Museum: a friendly old brick school building with big windows and a bright door, a little cupola on top, a turtle by the path and a hands-on garden out front. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="24" opacity=".35"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M200 192 L214 183 V110 L200 119 Z"/>
+  <path class="brick ln" d="M44 192 V119 H200 V192 Z"/>
+  <path class="stone" d="M44 150 h156 v3 h-156 z"/>
+  <path class="roof ln" d="M36 121 L62 94 H184 L208 121 Z"/>
+  <path class="roof-side ln" d="M184 94 L208 121 L220 112 L196 88 Z"/>
+  <path class="roof ln" d="M62 94 L74 88 H196 L184 94 Z"/>
+  <!-- the cupola -->
+  <path class="stone ln" d="M112 94 V76 H132 V94 Z"/>
+  <path class="window" d="M118 80 h8 v10 h-8 z"/>
+  <path class="copper ln" d="M108 77 L122 62 L136 77 Z"/>
+  <!-- big windows -->
+  <g class="stone ln"><path d="M54 126 h26 v20 h-26 z M164 126 h26 v20 h-26 z M54 158 h26 v24 h-26 z M164 158 h26 v24 h-26 z M92 126 h20 v20 h-20 z M132 126 h20 v20 h-20 z"/></g>
+  <path class="window" d="M56 128 h22 v16 h-22 z M166 128 h22 v16 h-22 z M56 160 h22 v20 h-22 z M166 160 h22 v20 h-22 z M94 128 h16 v16 h-16 z M134 128 h16 v16 h-16 z"/>
+  <path class="ln-thin" d="M67 128 V144 M177 128 V144 M67 160 V180 M177 160 V180 M56 170 H78 M166 170 H188"/>
+  <!-- the bright door -->
+  <path class="stone ln" d="M104 192 V166 A18 18 0 0 1 140 166 V192 Z"/>
+  <path class="gold ln" d="M108 192 V167 A14 14 0 0 1 136 167 V192 Z"/>
+  <path class="ln-thin" d="M122 153 V192"/>
+  <!-- a turtle by the path -->
+  <path class="sand ln" d="M108 192 L136 192 L150 222 L94 222 Z"/>
+  <ellipse class="copper-light ln" cx="182" cy="208" rx="5" ry="3"/>
+  <path class="copper ln" d="M160 210 C160 198 178 196 180 208 Z"/>
+  <path class="copper-dark" d="M166 206 l4 -5 l4 5 z" opacity=".7"/>
+  <!-- a little garden -->
+  <g class="tree ln"><circle cx="40" cy="198" r="9"/><circle cx="216" cy="196" r="9"/></g>
+  <g class="flame"><circle cx="70" cy="200" r="3"/><circle cx="84" cy="204" r="3"/></g>
+  <g class="gold"><circle cx="77" cy="199" r="3"/></g>
+</svg>

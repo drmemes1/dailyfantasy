@@ -20705,6 +20705,422 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "delaware-memorial-bridge",
+      "qid": "Q3397465",
+      "osm": false,
+      "name": "Delaware Memorial Bridge",
+      "kind": "suspension_bridge",
+      "lat": 39.68833,
+      "lon": -75.51833,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/delaware-memorial-bridge-day.png",
+        "night": "assets/landmarks/delaware-memorial-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "These are twin bridges! Two big suspension bridges stand side by side over the Delaware River, joining New Jersey and Delaware.",
+        "spot": "Look, the twin Delaware Memorial Bridges!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-mott-state-park",
+      "qid": "Q5471719",
+      "osm": false,
+      "name": "Fort Mott State Park",
+      "kind": "fort",
+      "lat": 39.60437,
+      "lon": -75.55111,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-mott-state-park-day.png",
+        "night": "assets/landmarks/fort-mott-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, Fort Mott's thick concrete walls helped guard the Delaware River. Today it's a park for picnics and exploring.",
+        "spot": "There's Fort Mott, by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-delaware-state-park",
+      "qid": "Q5471048",
+      "osm": false,
+      "name": "Fort Delaware State Park",
+      "kind": "fort",
+      "lat": 39.57883,
+      "lon": -75.58737,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-delaware-state-park-day.png",
+        "night": "assets/landmarks/fort-delaware-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Delaware is a huge stone and brick fort on an island in the river, with a moat all around it. Visitors ride a ferry boat to get there.",
+        "spot": "Look, Fort Delaware on its island!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "finns-point-rear-range-light",
+      "qid": "Q5450597",
+      "osm": false,
+      "name": "Finn's Point Rear Range Light",
+      "kind": "lighthouse",
+      "lat": 39.6169,
+      "lon": -75.5347,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/finns-point-rear-range-light-day.png",
+        "night": "assets/landmarks/finns-point-rear-range-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall iron lighthouse stands in a field, not by the sea! Ships lined its light up with another one to stay in the deep part of the river.",
+        "spot": "Look, the tall iron lighthouse in the field!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "riverview-beach-park",
+      "qid": null,
+      "osm": true,
+      "name": "Riverview Beach Park",
+      "kind": "park",
+      "lat": 39.65879,
+      "lon": -75.51823,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/riverview-beach-park-day.png",
+        "night": "assets/landmarks/riverview-beach-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Riverview Beach Park sits right on the Delaware River in Pennsville, with a great view of the big twin bridges.",
+        "spot": "There's Riverview Beach Park, by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-castle-court-house",
+      "qid": "Q7006416",
+      "osm": false,
+      "name": "New Castle Court House",
+      "kind": "courthouse",
+      "lat": 39.6598,
+      "lon": -75.56358,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-castle-court-house-day.png",
+        "night": "assets/landmarks/new-castle-court-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old brick court house has a little white tower on top. Delaware's curved northern border was drawn as a circle around it!",
+        "spot": "Look, the old New Castle Court House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "washington-lake-park",
+      "qid": null,
+      "osm": true,
+      "name": "Washington Lake Park",
+      "kind": "park",
+      "lat": 39.74323,
+      "lon": -75.0969,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "glassboro-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/washington-lake-park-day.png",
+        "night": "assets/landmarks/washington-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Washington Lake Park has a lake, trails, playgrounds and an outdoor stage where concerts happen in summer.",
+        "spot": "There's Washington Lake Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bethel-woods-center-for-the-arts",
+      "qid": "Q4897956",
+      "osm": false,
+      "name": "Bethel Woods Center for the Arts",
+      "kind": "concert_hall",
+      "lat": 41.69716,
+      "lon": -74.87767,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bethel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bethel-woods-center-for-the-arts-day.png",
+        "night": "assets/landmarks/bethel-woods-center-for-the-arts-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bethel Woods is on the farm where the famous Woodstock music festival happened in 1969. Today big concerts play here, and there's a museum about the festival.",
+        "spot": "Look, Bethel Woods, where Woodstock happened!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "1969-woodstock-monument",
+      "qid": null,
+      "osm": true,
+      "name": "1969 Woodstock Monument",
+      "kind": "monument",
+      "lat": 41.70244,
+      "lon": -74.88166,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bethel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/1969-woodstock-monument-day.png",
+        "night": "assets/landmarks/1969-woodstock-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1969, a huge crowd came to this hillside field for the Woodstock music festival. This stone marks the famous spot.",
+        "spot": "There's the Woodstock field and its stone!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-superior-state-park",
+      "qid": "Q6477901",
+      "osm": false,
+      "name": "Lake Superior State Park",
+      "kind": "park",
+      "lat": 41.67,
+      "lon": -74.88205,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bethel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-superior-state-park-day.png",
+        "night": "assets/landmarks/lake-superior-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little lake shares its name with one of the giant Great Lakes! In summer, families swim at its sandy beach.",
+        "spot": "Look, Lake Superior State Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "grey-towers-national-historic-site",
+      "qid": "Q5608253",
+      "osm": false,
+      "name": "Grey Towers National Historic Site",
+      "kind": "castle",
+      "lat": 41.33008,
+      "lon": -74.8211,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jervis-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/grey-towers-national-historic-site-day.png",
+        "night": "assets/landmarks/grey-towers-national-historic-site-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Grey Towers looks like a castle with three round towers. It was the home of Gifford Pinchot, who helped protect America's forests.",
+        "spot": "Look, Grey Towers, like a castle!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "erie-depot",
+      "qid": "Q7230724",
+      "osm": false,
+      "name": "Erie Depot",
+      "kind": "station",
+      "lat": 41.37222,
+      "lon": -74.69167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jervis-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/erie-depot-day.png",
+        "night": "assets/landmarks/erie-depot-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old brick train station was built for the Erie Railroad, when Port Jervis was a busy railroad town. Now it holds a museum.",
+        "spot": "There's the old Erie Depot!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "west-end-beach",
+      "qid": null,
+      "osm": true,
+      "name": "West End Beach",
+      "kind": "beach",
+      "lat": 41.37775,
+      "lon": -74.70478,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jervis-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/west-end-beach-day.png",
+        "night": "assets/landmarks/west-end-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "West End Beach is a sandy spot on the Delaware River, with green mountains rising just across the water.",
+        "spot": "There's West End Beach on the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

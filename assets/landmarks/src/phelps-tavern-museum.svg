@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Phelps Tavern Museum: the old white clapboard tavern in Simsbury, two storeys with rows of shuttered windows, a centre door, chimneys, and a blank tavern sign swinging from a post. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="24" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M196 196 L210 187 V109 L196 118 Z"/>
+  <path class="stone ln" d="M48 196 V118 H196 V196 Z"/>
+  <path class="ln-thin" d="M48 130 H196 M48 142 H196 M48 154 H196 M48 166 H196 M48 178 H196 M48 190 H196" opacity=".5"/>
+  <!-- the roof and chimneys -->
+  <path class="steel-dark ln" d="M40 120 L74 82 H180 L204 120 Z"/>
+  <path class="steel-side ln" d="M180 82 L204 120 L216 111 L192 76 Z"/>
+  <path class="steel-dark ln" d="M74 82 L86 76 H192 L180 82 Z"/>
+  <path class="brick ln" d="M92 84 V62 H104 V84 Z M146 84 V62 H158 V84 Z"/>
+  <path class="brick-side ln" d="M104 84 L108 81 V60 L104 62 Z M158 84 L162 81 V60 L158 62 Z"/>
+  <!-- windows with shutters -->
+  <g class="copper-dark ln">
+    <path d="M58 126 h5 v18 h-5 z M79 126 h5 v18 h-5 z M94 126 h5 v18 h-5 z M115 126 h5 v18 h-5 z M134 126 h5 v18 h-5 z M155 126 h5 v18 h-5 z M164 126 h5 v18 h-5 z M185 126 h5 v18 h-5 z"/>
+    <path d="M58 160 h5 v18 h-5 z M79 160 h5 v18 h-5 z M164 160 h5 v18 h-5 z M185 160 h5 v18 h-5 z"/>
+  </g>
+  <path class="window" d="M64 126 h14 v18 h-14 z M100 126 h14 v18 h-14 z M140 126 h14 v18 h-14 z M170 126 h14 v18 h-14 z M64 160 h14 v18 h-14 z M170 160 h14 v18 h-14 z"/>
+  <path class="ln-thin" d="M71 126 V144 M64 135 H78 M107 126 V144 M100 135 H114 M147 126 V144 M140 135 H154 M177 126 V144 M170 135 H184 M71 160 V178 M64 169 H78 M177 160 V178 M170 169 H184"/>
+  <!-- the centre door -->
+  <path class="stone-dark ln" d="M108 196 V158 H140 V196 Z"/>
+  <path class="copper-dark ln" d="M114 196 V164 H134 V196 Z"/>
+  <path class="window" d="M110 152 h28 v5 h-28 z"/>
+  <circle class="gold" cx="130" cy="182" r="1.6"/>
+  <!-- the tavern sign on its post -->
+  <path class="roof-side ln" d="M222 210 V140 H226 V210 Z"/>
+  <path class="roof-side ln" d="M204 144 H226 V148 H204 Z"/>
+  <path class="cable ln-thin" d="M208 148 V154 M220 148 V154"/>
+  <path class="gold ln" d="M202 154 H226 V176 H202 Z"/>
+  <path class="gold-dark" d="M206 158 H222 V172 H206 Z" opacity=".6"/>
+</svg>
