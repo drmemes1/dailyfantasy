@@ -5,7 +5,7 @@
   <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="22" opacity=".35"/>
   <ellipse class="stone-side" cx="128" cy="204" rx="100" ry="14" opacity=".7"/>
   <!-- the rounded roof -->
-  <path class="roof-side ln" d="M206 120 C204 100 196 90 186 86 L198 78 C210 84 218 96 220 112 Z"/>
+  <path class="roof-side ln" d="M206 122 C204 104 196 94 184 89 L194 84 C208 90 218 100 220 114 Z"/>
   <path class="roof ln" d="M30 122 C34 96 60 84 120 84 C170 84 202 92 206 122 Z"/>
   <path class="roof-side" d="M30 122 C34 108 52 100 80 98 C60 104 44 112 42 122 Z" opacity=".6"/>
   <path class="ln-thin" d="M60 90 C52 100 48 110 48 122 M100 85 C96 98 94 110 94 122 M140 85 C142 98 144 110 144 122 M180 90 C186 100 190 110 190 122"/>

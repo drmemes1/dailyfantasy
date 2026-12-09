@@ -5,9 +5,10 @@
   <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="22" opacity=".35"/>
   <ellipse class="stone-side" cx="128" cy="204" rx="100" ry="14" opacity=".7"/>
   <!-- the hangar at the back -->
-  <path class="steel-side ln" d="M120 96 C130 78 156 74 176 78 L188 70 C166 66 140 70 128 88 Z"/>
-  <path class="steel ln" d="M42 130 C54 96 108 86 120 96 L176 78 C190 76 198 84 200 100 L200 130 Z"/>
-  <path class="steel-side ln" d="M200 130 L212 122 V92 L200 100 Z"/>
+  <path class="steel-side ln" d="M150 92 C164 90 178 96 184 112 L196 104 C190 88 176 82 162 84 Z"/>
+  <path class="steel ln" d="M60 130 C66 96 178 92 184 112 L184 130 Z"/>
+  <path class="steel-side ln" d="M184 130 L196 122 V104 L184 112 Z"/>
+  <path class="ln-thin" d="M90 104 C96 98 110 96 120 96 M150 98 C164 100 176 104 180 112"/>
   <!-- the front hangar -->
   <path class="steel-side ln" d="M128 132 C134 118 140 112 148 110 L160 102 C150 104 140 112 136 126 Z"/>
   <path class="steel ln" d="M24 150 C30 116 128 112 136 150 Z"/>
