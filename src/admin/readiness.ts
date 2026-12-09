@@ -20,7 +20,7 @@ export interface Context {
 const LIMITS = schema.limits as { text: number; question: number; answer: number };
 const TOPICS = new Set<string>(schema.topics as string[]);
 const PLACES = new Set<string>(schema.placeKinds as string[]);
-const AGES = new Set<string>(schema.ages as string[]);
+const LEVELS = new Set<string>(['easy', 'medium', 'hard']);
 // The same pattern as CONTACT in tools/build_content.py: links, emails, phone numbers, handles.
 const CONTACT = /https?:\/\/|www\.|\S+@\S+\.\w|\b\d{3}[ .-]?\d{3}[ .-]?\d{4}\b|@\w{3,}/i;
 
@@ -50,7 +50,7 @@ export function questionProblems(q: Row, ctx: Context = {}): Problem[] {
   for (const [k, v] of [['question', prompt], ['answer', answer], ['what Juniper says', say]] as const) {
     if (v && CONTACT.test(v)) out.push(blocks(`${k} contains a link, email, phone number or handle`));
   }
-  for (const a of q.ages ?? ['all']) if (!AGES.has(a)) out.push(blocks(`age band "${a}" isn't one the game knows (${[...AGES].join(', ')})`));
+  if (!LEVELS.has(q.level)) out.push(blocks(`level "${q.level ?? ''}" isn't easy, medium or hard`));
   if (q.category_id && !TOPICS.has(q.category_id)) out.push(blocks(`category "${q.category_id}" isn't in content/schema.json`));
   const place = (q.place_kinds ?? [])[0];
   if (place && !PLACES.has(place)) out.push(blocks(`place "${place}" isn't one the game knows`));

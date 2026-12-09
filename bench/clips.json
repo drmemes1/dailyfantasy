@@ -1,0 +1,94 @@
+{
+ "about": "Bench clips for on-device listening (docs/LISTENING.md): synthetic voices (Piper, adult) saying typical answers, 3 seconds each at 16 kHz. No real person recorded.",
+ "clips": [
+  {
+   "id": "elephant",
+   "says": "Elephant!",
+   "accept": [
+    "elephant"
+   ]
+  },
+  {
+   "id": "giraffe",
+   "says": "I think it's a giraffe.",
+   "accept": [
+    "giraffe"
+   ]
+  },
+  {
+   "id": "horse",
+   "says": "A horse.",
+   "accept": [
+    "horse"
+   ]
+  },
+  {
+   "id": "seven",
+   "says": "Seven.",
+   "accept": [
+    "seven",
+    "7"
+   ]
+  },
+  {
+   "id": "jupiter",
+   "says": "Is it Jupiter?",
+   "accept": [
+    "jupiter"
+   ]
+  },
+  {
+   "id": "moon",
+   "says": "The moon!",
+   "accept": [
+    "moon"
+   ]
+  },
+  {
+   "id": "whale",
+   "says": "A blue whale.",
+   "accept": [
+    "blue whale",
+    "whale"
+   ]
+  },
+  {
+   "id": "octopus",
+   "says": "Octopus!",
+   "accept": [
+    "octopus"
+   ]
+  },
+  {
+   "id": "yes",
+   "says": "Yes!",
+   "accept": [
+    "yes",
+    "yeah"
+   ]
+  },
+  {
+   "id": "skip",
+   "says": "Skip.",
+   "accept": [
+    "skip"
+   ]
+  },
+  {
+   "id": "again",
+   "says": "Say it again.",
+   "accept": [
+    "again"
+   ]
+  },
+  {
+   "id": "dontknow",
+   "says": "I don't know.",
+   "accept": [
+    "don't know",
+    "dont know",
+    "do not know"
+   ]
+  }
+ ]
+}

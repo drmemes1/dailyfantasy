@@ -1,0 +1,77 @@
+# On-device listening
+
+Children answer out loud and Juniper understands them, with speech recognition running in the car's browser.
+**Nothing a child says leaves the device**: no audio and no words, ever, to any server, log, analytics or storage.
+Cloud speech for children (`childVoiceCloud`) stays off and is not part of this work.
+
+Built in stages. The owner tests each stage in the car before the next.
+
+| Stage | What | Status |
+|---|---|---|
+| 1 | Owner tester mode | built |
+| 2 | Speech bench (tester page) | built: **run it in the car next** |
+| 3 | Recognizer in the game (worker, download while parked, unload after 5 minutes) | |
+| 4 | Answer matching (exact, fuzzy, sounds-alike, numbers, children's pronunciations) and voice commands | |
+| 5 | Live overlay, practice mode, noise check, model switch | |
+| 6 | Privacy tests for the game itself, the Grown-ups line | |
+
+## Owner tester mode
+
+- `tester.html`, opened from Grown-ups ("Tester tools", shown when tester mode is on or the `accounts` or
+  `devicePairing` flag is on). Parked only, like every grown-up screen.
+- Switched on by signing in with the owner's account: the page checks `my_admin_permissions()` holds `*` (the
+  super-admin role, whose email is on the allow-list). Any other account is refused.
+- Saved on this device only (`GrooEngine.saved`, key `tester`: the owner's user id and an end date 30 days ahead).
+  Each visit by the owner renews it; another account signed in on the page switches it off.
+- In tester mode `onDeviceListening` counts as on (content.js), and the tester page shows the bench and the voice test.
+- Tester mode never turns on any cloud speech for children: it does not touch the voice gate.
+
+## The speech bench
+
+Downloads each candidate model once (kept in the browser's cache for offline use), then recognizes 12 three-second
+clips of synthetic voices (`bench/`, made with Piper; no real person recorded), clean and with simulated road noise
+mixed in at about 5 dB. It reports download size, load time, the first result, time per clip, the slowest clip,
+how many were heard right, frame rate on the page while it works, page memory, and WebGPU or WASM. Pass: every clip
+within 3 seconds, no frame longer than 100 ms, and an average within 1.5 seconds (slower is a pass with a warning).
+"Copy the results" puts a text summary on the clipboard.
+
+"Try your own voice" (grown-ups) records three seconds into memory, shows what was heard and forgets both.
+
+### Files and hosting
+
+- Runtime: transformers.js 4.3.2 (npm) with onnxruntime-web. The worker (`src/listen/worker.ts`, built into
+  `listen-worker.js`) loads `/vendor/ort/ort-wasm-simd-threaded.asyncify.wasm` (26 MB, shared by every model).
+- Models (`listen/models.json`): downloaded from Hugging Face **at build time only** by `tools/fetch_models.py`, kept in
+  `.cache/models` between builds and served from our own domain at `/models/<id>/`. The page never fetches a model
+  or a script from anywhere else.
+- `onnxruntime-node` and `sharp`, which transformers.js needs only under Node, are replaced by an empty package
+  (`tools/empty-package`, npm `overrides`), so installs stay small.
+
+### First results (this build machine, 9 December 2026)
+
+Headless Chromium, 4 cores, no WebGPU, so WASM, single-threaded (no cross-origin isolation). Synthetic adult voices:
+these numbers compare the models with each other; they say little about children. Silence around the speech is
+trimmed first, as the game's listening window does.
+
+| Model | Download | Load | Per clip | Slowest | Heard right, clean | With road noise |
+|---|---|---|---|---|---|---|
+| Moonshine tiny | 32 MB | 3.5 s | 0.13 s | 0.32 s | 8 of 12 | 3 of 12 |
+| **Moonshine base** | 67 MB | 3.0 s | 0.27 s | 0.41 s | 8 of 12 | 7 of 12 |
+| Whisper tiny (English) | 44 MB | 1.7 s | 1.90 s | 2.32 s | 7 of 12 | 8 of 12 |
+
+Each also needs the 26 MB runtime once. "Heard right" here is plain transcription; stage 4 compares what was heard
+with the answers the game expects ("Up to this" for octopus, "Hogwarts" for horse), which should recover many misses.
+Whisper always works on a 30-second window, so it is slow for short answers. Moonshine base is the provisional pick,
+with Moonshine tiny for slow devices; the car's own bench decides.
+
+## Privacy rules (hard limits)
+
+- Audio is processed in memory in the worker and dropped when the window closes. It is never written to disk,
+  storage, logs, analytics, error reports or the network.
+- Recognized text is used for matching and then dropped; the game keeps only the outcome (right, wrong, not sure).
+- Juniper never asks a child for a name, address, school, age or any personal detail.
+- `tests/browser/listening.js` fails if the bench fetches anything from another host, sends anything (any request
+  other than a GET), writes to local or session storage, or caches anything but the model and runtime files.
+
+To check by hand: open the tester page, open the browser's network panel, run the bench, and filter by "Fetch/XHR"
+and "Other": every request is a GET to this site's `/models/`, `/vendor/ort/` or `/bench/`.

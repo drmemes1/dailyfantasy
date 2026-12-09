@@ -11,8 +11,8 @@ const { serve, ARGS, checker, PUBLIC } = require('./lib');
 (async () => {
   if (!fs.existsSync(path.join(PUBLIC, 'index.html'))) { console.error('public/ is missing: run `bash build.sh` first'); process.exit(2); }
   const quick = process.argv.includes('--quick'), only = process.argv.slice(2).find(a => a !== '--quick') || '';
-  const all = quick ? [...require('./screens'), ...require('./location')]
-    : [...require('./screens'), ...require('./location'), ...require('./surprises'), ...require('./saved'), ...require('./cloud'), ...require('../simulated-drives/drives'), ...require('../simulated-drives/cards'), ...require('../simulated-drives/voice')];
+  const all = quick ? [...require('./screens'), ...require('./location'), ...require('./listening')]
+    : [...require('./screens'), ...require('./location'), ...require('./surprises'), ...require('./saved'), ...require('./cloud'), ...require('./listening'), ...require('../simulated-drives/drives'), ...require('../simulated-drives/cards'), ...require('../simulated-drives/voice')];
   const tests = all.filter(([name]) => name.includes(only));
   const server = await serve();
   const browser = await chromium.launch({ args: ARGS });

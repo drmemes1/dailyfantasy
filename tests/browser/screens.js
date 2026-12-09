@@ -25,11 +25,11 @@ module.exports = [
     // still, its own location watch, about 1.6 KB) is part of every visit.
     // The family Tesla's hooks (loading tesla.js with its flag on, the cover's gear unlock and the arrival moments, about
     // 0.8 KB); the layer itself is tesla.js, fetched only with teslaLink on and not counted here.
-    // The map's hooks for mapstyle.js (the sharper map's tilt, zoom and frame-rate choices, and loading mapstyle.js
-    // when map_style_v2 or landmark_art is on, about 1 KB); the map style and landmark art themselves are mapstyle.js,
-    // fetched only with a flag on and not counted here.
+    // Owner tester mode's hooks (onDeviceListening on in tester mode, the Grown-ups row, about 0.35 KB), and the map's
+    // hooks for mapstyle.js (loading it when map_style_v2 or landmark_art is on, about 1 KB); the speech worker, the tester
+    // page, the map style and landmark art are fetched only when used and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 186000, `the start-up scripts did not grow (${bytes} bytes)`);
+    c.ok(bytes <= 186300, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -279,30 +279,33 @@ module.exports = [
     await p.close();
 
     p = await open(b, U, 'admin?demo#/questions');
-    await p.waitForSelector('tbody tr');
+    await p.waitForSelector('#libgrid tbody tr');
     c.ok((await p.textContent('.env')) === 'Demo' && await p.isVisible('.demo-note'), 'demo is labelled as demo');
-    c.ok((await p.$$('tbody tr')).length >= 194, 'questions come from the game content');
-    c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Knowledge', 'an old #/questions address opens Knowledge');
+    c.ok((await p.$$('#libgrid tbody tr')).length >= 194, 'questions come from the game content');
+    c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Library', 'an old #/questions address opens the Library');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,World,Collections,Landmarks,Garage,Knowledge,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
-    c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 246, 247)', 'light by default (off-white)');
+    c.ok(order.join(',') === 'Overview,Library,World,Collections,Landmarks,Garage,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 244, 247)', 'light by default (the page colour #F3F4F7)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
     await p.click('.side-foot button.theme');
     c.ok(await p.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'dark mode is a choice');
-    await p.reload(); await p.waitForSelector('tbody tr');
+    await p.reload(); await p.waitForSelector('#libgrid tbody tr');
     c.ok(await p.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'and it is remembered');
     await p.click('.side-foot button.theme');
-    await p.fill('input[type=search]', 'cow');
+    await p.fill('#libsearch', 'cow');
     await p.waitForTimeout(200);
-    c.ok((await p.$$('tbody tr')).every(Boolean) && (await p.textContent('tbody')).toLowerCase().includes('cow'), 'search filters the list');
+    c.ok((await p.textContent('#libgrid tbody')).toLowerCase().includes('cow') && (await p.$$('#libgrid tbody tr')).length < 20, 'search filters the list');
 
     // A new AI-written question can't be published without an AI review; with one it can.
-    await p.click('text=New question');
-    await p.fill('#f-id', 't-demo-1');
-    await p.fill('#f-prompt', 'Which bird can sleep while it flies?');
-    await p.fill('#f-answer', 'A swift');
+    await p.click('#newitem');
+    await p.keyboard.type('Which bird can sleep while it flies?'); await p.keyboard.press('Tab');
+    await p.waitForSelector('text=Saved as a draft');
+    await p.keyboard.type('A swift'); await p.keyboard.press('Enter');
+    await p.fill('#libsearch', 'sleep while it flies');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    await p.click('#libgrid tbody tr button.more');
     await p.selectOption('#f-origin', 'ai');
     await p.selectOption('#f-status', 'published');
     await p.click('.modal footer button.primary');
@@ -312,17 +315,16 @@ module.exports = [
     await p.fill('#f-reviewed', 'ai 2026-12-08');
     await p.click('.modal footer button.primary');
     await p.waitForSelector('.modal', { state: 'detached' });
-    await p.fill('input[type=search]', 'sleep while it flies');
-    await p.waitForTimeout(200);
-    c.ok((await p.textContent('tbody')).includes('published'), 'with an AI review it is published');
-    c.ok(/Blocked/.test(await p.textContent('tbody')), 'its Ready column says Blocked: Juniper has nothing to say after it');
-    await p.click('tbody tr');
+    await p.waitForSelector('#libgrid tbody tr .st-published');
+    c.ok(true, 'with an AI review it is published');
+    c.ok(/nothing for Juniper to say/.test(await p.textContent('#libgrid tbody tr .flag')), 'the grid flags it: Juniper has nothing to say after it');
+    await p.click('#libgrid tbody tr button.more');
     const ready = await p.textContent('.modal .readiness');
     c.ok(/nothing for Juniper to say/.test(ready) && /not recorded yet/.test(ready), 'the editor lists what is missing, including the recording');
     await p.click('.modal footer button');
-    await p.fill('input[type=search]', 'cow make');
-    await p.waitForTimeout(200);
-    await p.click('tbody tr');
+    await p.fill('#libsearch', 'cow make');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    await p.click('#libgrid tbody tr button.more');
     c.ok(/^Readiness\s*Missing\s*no category$/.test((await p.textContent('.modal .readiness')).trim()), 'a recorded question from the game is only missing its category: ' + (await p.textContent('.modal .readiness')));
     await p.click('.modal footer button');
 
@@ -353,7 +355,7 @@ module.exports = [
     await p.waitForSelector('text=Ready to publish');
     let pub = await p.textContent('main');
     c.ok(/Would publish 195 questions/.test(pub), 'the preview counts what would be published');
-    c.ok(/t-demo-1/.test(pub) && /nothing for Juniper to say/.test(pub), 'the preview warns about a question Juniper has nothing to say after');
+    c.ok(/q-bird-sleep-/.test(pub) && /nothing for Juniper to say/.test(pub), 'the preview warns about a question Juniper has nothing to say after');
     c.ok(/content files/.test(pub), 'it says this deployment carries the content files');
     const qrow = await p.$$eval('.card tbody tr', rows => rows.map(r => [...r.cells].map(td => td.textContent.trim())).find(c => c[0] === 'Questions'));
     c.ok(qrow && qrow[3] === '1' && Number(qrow[1]) + Number(qrow[2]) === 194, 'Publishing shows readiness: one question blocked, the rest ready or unfinished: ' + qrow);
@@ -362,13 +364,15 @@ module.exports = [
     await p.waitForSelector('text=Nothing has changed since the live version');
     c.ok((await p.textContent('.pub-history tbody')).includes('195 questions'), 'publishing counts the published questions');
     c.ok(/not in this deployment yet/.test(await p.textContent('main')), 'it says the new version needs a deploy to reach the car');
-    await p.goto(U + 'admin?demo#/knowledge');
-    await p.fill('input[type=search]', 'sleep while it flies');
-    await p.waitForTimeout(200);
-    await p.click('tbody tr');
-    await p.selectOption('#f-status', 'archived');
-    await p.click('.modal footer button.primary');
+    await p.goto(U + 'admin?demo#/library/questions');
+    await p.waitForSelector('#libgrid tbody tr');
+    await p.fill('#libsearch', 'sleep while it flies');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    await p.check('#libgrid tbody td.sel input');
+    await p.click('.bulk button:has-text("Archive")');
+    await p.click('.modal footer button.danger');
     await p.waitForSelector('.modal', { state: 'detached' });
+    await p.waitForSelector('#libgrid .st-archived');
     await p.goto(U + 'admin?demo#/publishing');
     await p.waitForSelector('text=Ready to publish');
     c.ok(/0 added, 0 changed, 1 removed/.test(await p.textContent('main')), 'the preview shows the archived question as removed');
@@ -387,7 +391,7 @@ module.exports = [
     const world = await p.textContent('main');
     c.ok(/Wishing Bridge/.test(world) && /Seashell Shore/.test(world), 'the world page lists the places the map recognises');
     c.ok(/can't find/.test(world) && /mountain/.test(world), 'it names places questions mention that the map cannot find');
-    await p.goto(U + 'admin?demo#/knowledge/coverage');
+    await p.goto(U + 'admin?demo#/library/coverage');
     await p.waitForSelector('text=Questions by place and difficulty');
     const cov = await p.textContent('main');
     c.ok(/Anywhere/.test(cov) && /no way to detect mountain yet/.test(cov), 'coverage counts places by difficulty and flags undetectable places');
@@ -407,25 +411,25 @@ module.exports = [
     await p.waitForSelector('text=2 asked');
     c.ok(!(await p.$('button[aria-label="Ask for easy drafts: coast"]')), 'the gap now shows what was asked for instead of an Ask button');
 
-    await p.goto(U + 'admin?demo#/knowledge/coverage/category');
+    await p.goto(U + 'admin?demo#/library/coverage/category');
     await p.waitForSelector('text=Questions by category and difficulty');
     const bycat = await p.textContent('main');
     c.ok(/No category/.test(bycat) && /animals/.test(bycat) && /dinosaurs/.test(bycat), 'coverage by category lists the categories and the questions without one');
-    await p.goto(U + 'admin?demo#/knowledge/coverage/encounter');
+    await p.goto(U + 'admin?demo#/library/coverage/encounter');
     await p.waitForSelector('text=Encounters by type and difficulty');
     const enc = await p.$$eval('tbody tr', rows => rows.map(r => r.cells[0].textContent));
     c.ok(enc.some(t => t.startsWith('trivia')) && enc.some(t => t.startsWith('place_fact')) && enc.some(t => /^riddle.*planned/.test(t)) && !enc.some(t => /^(line|callsign)/.test(t)),
       'coverage by encounter type lists what the build carries, marks planned types, and leaves out Juniper\'s own lines');
 
-    await p.goto(U + 'admin?demo#/knowledge/requests');
+    await p.goto(U + 'admin?demo#/library/requests');
     await p.waitForSelector('text=Open requests');
     let reqs = await p.textContent('main');
     c.ok(/Easy questions at a coast/.test(reqs) && /Tide pools and shells/.test(reqs) && /0 of 2/.test(reqs) && /No AI provider is connected/.test(reqs),
       'the request is listed with nothing drafted yet, and the page says nothing is drafted automatically');
     await p.click('text=Write one');
     await p.waitForSelector('.modal >> text=New question');
-    c.ok(await p.inputValue('.modal [name=ages]') === '4-6' && await p.inputValue('.modal [name=place_kinds]') === 'coast' && await p.inputValue('.modal [name=status]') === 'draft',
-      'writing from a request starts a draft with the ages and place filled in');
+    c.ok(await p.inputValue('.modal [name=level]') === 'easy' && await p.inputValue('.modal [name=place_kinds]') === 'coast' && await p.inputValue('.modal [name=status]') === 'draft',
+      'writing from a request starts a draft with the level and place filled in');
     await p.fill('.modal [name=id]', 't-coast-shells');
     await p.fill('.modal [name=prompt]', 'What lives inside a seashell at the beach?');
     await p.fill('.modal [name=answer]', 'A snail');
@@ -440,10 +444,11 @@ module.exports = [
     await p.waitForSelector('text=Closed lately');
     reqs = await p.textContent('main');
     c.ok(/No open requests/.test(reqs), 'closing moves the request to Closed lately');
-    await p.goto(U + 'admin?demo#/knowledge/questions');
-    await p.fill('input[type=search]', 'seashell at the beach');
-    await p.waitForTimeout(200);
-    c.ok(/draft/.test(await p.textContent('tbody')) && !/published/.test(await p.textContent('tbody')), 'the draft stays a draft: a request publishes nothing');
+    await p.goto(U + 'admin?demo#/library/questions');
+    await p.waitForSelector('#libgrid tbody tr');
+    await p.fill('#libsearch', 'seashell at the beach');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    c.ok(/Draft/.test(await p.textContent('#libgrid tbody')) && !/Live/.test(await p.textContent('#libgrid tbody')), 'the draft stays a draft: a request publishes nothing');
 
     // Economy: the simulator does the sum with the daily cap.
     await p.goto(U + 'admin?demo#/economy');
@@ -457,19 +462,138 @@ module.exports = [
 
     // An analyst sees the overview and read-only content, not support, staff or editing.
     p = await open(b, U, 'admin?demo=analytics.read,content.read,config.read#/knowledge');
-    await p.waitForSelector('tbody tr');
+    await p.waitForSelector('#libgrid tbody tr');
     const nav = await p.textContent('.side-nav');
-    c.ok(nav.includes('Overview') && nav.includes('Knowledge') && !nav.includes('Families'), 'the sidebar shows only permitted sections');
-    c.ok(!(await p.$('text=New question')), 'no editing without content.edit');
-    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/knowledge/coverage');
+    c.ok(nav.includes('Overview') && nav.includes('Library') && !nav.includes('Families'), 'the sidebar shows only permitted sections (the old Knowledge address opens the Library)');
+    c.ok(!(await p.$('#newitem')) && !(await p.$('#pastemany')) && !(await p.$('#libgrid .cell.editable')) && !(await p.$('#libgrid td.sel input')), 'no editing without content.edit');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/library/coverage');
     await p.waitForSelector('text=Questions by place and difficulty');
     c.ok(!(await p.$('button.ask')), 'no Ask buttons without content.edit');
-    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/knowledge/requests');
+    await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/library/requests');
     await p.waitForSelector('text=Open requests');
     c.ok(!(await p.$('text=New request')), 'no new requests without content.edit');
     await p.goto(U + 'admin?demo=analytics.read,content.read,config.read#/settings/staff');
     await p.waitForSelector('.tabs');
     c.ok(!(await p.textContent('.tabs')).includes('Staff'), 'no staff tab without admin.roles.read');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+  ['studio library: every content type in one grid, edited like a spreadsheet, with bulk changes and paste many', async (b, U, c) => {
+    let p = await open(b, U, 'admin?demo#/library/questions');
+    await p.waitForSelector('#libgrid tbody tr');
+    const counts = await p.$$eval('.type-switch a', as => as.map(a => a.textContent.replace(/\s+/g, ' ').trim()));
+    c.ok(['Questions 194', 'Gags 30', 'Dares 30', 'Silly voices 15', 'Would you rather 25', 'Shout moments 12'].every(t => counts.includes(t))
+      && counts.some(t => /^Facts \d+/.test(t)) && counts.some(t => /^Juniper lines \d+/.test(t)), 'the type switcher lists every type with its count: ' + counts.join(', '));
+    c.ok(/Showing 194 of 194/.test(await p.textContent('#libfoot')), 'every question is shown');
+    c.ok((await p.$$eval('#libgrid thead th', ths => ths.map(t => t.textContent.trim()))).slice(1, 6).join('|') === 'Question|Answer|Also accepted|Heard right|Status', 'the question columns');
+
+    // Grid editing: type into a cell, Tab saves and moves right, Enter saves and moves down, Escape cancels.
+    await p.fill('#libsearch', 'cow make');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    await p.click('#libgrid tbody tr .cell[data-col="1"]');
+    await p.keyboard.press('Control+a'); await p.keyboard.type('Moo'); await p.keyboard.press('Tab');
+    await p.waitForFunction(() => document.activeElement?.dataset?.col === '2');
+    c.ok((await p.textContent('#libgrid tbody tr .cell[data-col="1"]')).trim() === 'Moo', 'Tab saves the answer and moves to Also accepted');
+    await p.keyboard.type('moo moo, mooo'); await p.keyboard.press('Enter');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr .tag').length === 2);
+    c.ok(true, 'typing on a cell edits it; the list is split at commas into accepted answers');
+    await p.focus('#libgrid tbody tr .cell[data-col="1"]');
+    await p.keyboard.press('Enter'); await p.keyboard.press('Control+a'); await p.keyboard.type('Woof'); await p.keyboard.press('Escape');
+    c.ok((await p.textContent('#libgrid tbody tr .cell[data-col="1"]')).trim() === 'Moo', 'Escape cancels');
+    // Level, under the question.
+    await p.click('#libgrid tbody tr .under .cell:has(.lvl)');
+    await p.selectOption('#libgrid tbody tr .under select', 'hard');
+    await p.waitForSelector('#libgrid tbody tr .lvl-hard');
+    c.ok(true, 'the level under the question is a select that saves at once');
+
+    // Filters, search across all text, sorting.
+    await p.fill('#libsearch', 'mooo');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    c.ok(true, 'search reaches the accepted answers too');
+    await p.fill('#libsearch', '');
+    await p.selectOption('select[aria-label=Level]', 'hard');
+    const hard = await p.$$eval('#libgrid tbody tr', rs => rs.length);
+    c.ok(hard > 0 && hard < 194 && (await p.$$('#libgrid tbody .lvl-easy')).length === 0, 'the level filter shows only hard questions');
+    await p.selectOption('select[aria-label=Level]', '');
+    await p.selectOption('select[aria-label=Place]', 'coast');
+    c.ok((await p.$$eval('#libgrid tbody tr', rs => rs.length)) === 5, 'the place filter: five coast questions');
+    await p.selectOption('select[aria-label=Place]', '');
+    await p.click('#libgrid thead button.sort:has-text("Answer")');
+    const answers = await p.$$eval('#libgrid tbody tr .cell[data-col="1"]', cs => cs.slice(0, 5).map(x => x.textContent.trim().toLowerCase()));
+    c.ok(answers.join() === [...answers].sort().join(), 'sorting by a column: ' + answers.join(', '));
+
+    // New question: duplicate warning while typing; saved as a draft once it has words.
+    await p.click('#newitem');
+    await p.keyboard.type('What sound does a cow make');
+    await p.waitForSelector('.dupe:has-text("Close to an existing one")');
+    c.ok(true, 'typing a question close to an existing one warns about it');
+    await p.keyboard.press('Control+a'); await p.keyboard.type('How many legs does a ladybug have?'); await p.keyboard.press('Tab');
+    await p.waitForSelector('text=Saved as a draft');
+    await p.keyboard.type('Six'); await p.keyboard.press('Tab');
+    await p.keyboard.type('6, sicks'); await p.keyboard.press('Enter');
+    await p.fill('#libsearch', 'ladybug');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    const bug = await p.textContent('#libgrid tbody tr');
+    c.ok(/Six/.test(bug) && /Draft/.test(bug) && /sicks/.test(bug), 'the new question is a draft with its answer and accepted answers: ' + bug.replace(/\s+/g, ' '));
+
+    // Bulk: select, change level, duplicate, archive.
+    await p.fill('#libsearch', 'legs');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length >= 2);
+    const n = await p.$$eval('#libgrid tbody tr', rs => rs.length);
+    await p.check('#libgrid thead th.sel input');
+    c.ok(new RegExp(`${n} selected`).test(await p.textContent('.bulk')), 'select all shows the bulk bar');
+    await p.click('.bulk button:has-text("Change level")');
+    await p.selectOption('#bulkpick', 'easy');
+    await p.click('.modal footer button.primary');
+    await p.waitForFunction(k => document.querySelectorAll('#libgrid tbody .lvl-easy').length === k, n);
+    c.ok(true, 'change level applies to every selected question');
+    await p.click('.bulk button:has-text("Duplicate")');
+    await p.waitForFunction(k => document.querySelectorAll('#libgrid tbody tr').length === 2 * k, n);
+    c.ok((await p.$$('#libgrid tbody tr:has-text("(copy)") .st-draft')).length === n, 'duplicate makes draft copies');
+
+    // Paste many: preview with problems marked, good rows imported as drafts.
+    await p.fill('#libsearch', '');
+    await p.click('#pastemany');
+    await p.fill('#pastebox', 'Question | Answer | Level\nWhat colour is a ripe banana? | Yellow | easy\nWhat sound does a cow make? | Moo | easy\nHow many sides has a hexagon? | Six | tricky\nWhat do caterpillars become? | Butterflies | medium');
+    await p.dispatchEvent('#pastebox', 'input');
+    const prev = await p.textContent('.paste-preview');
+    c.ok(/2 ready to import as drafts, 2 with problems/.test(prev) && /too close to/.test(prev) && /isn't easy, medium or hard/.test(prev), 'the preview marks a duplicate and a bad level: ' + prev);
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('text=Imported as drafts: 2');
+    await p.fill('#libsearch', 'ripe banana');
+    await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
+    c.ok(/Draft/.test(await p.textContent('#libgrid tbody tr')), 'pasted rows arrive as drafts');
+
+    // Other types: a gag is saved once it has a card and Juniper's line; Juniper's lines can be edited, not made.
+    await p.goto(U + 'admin?demo#/library/gag');
+    await p.waitForSelector('#libgrid tbody tr');
+    c.ok((await p.$$eval('#libgrid thead th', ths => ths.map(t => t.textContent.trim()))).slice(1, 5).join('|') === 'Card|Juniper says|Sound|Status', 'gag columns');
+    await p.click('#newitem');
+    await p.keyboard.type('Honk honk! Who ordered geese?'); await p.keyboard.press('Tab');
+    await p.waitForSelector('text=Not saved yet');
+    await p.keyboard.type('That was a goose horn. Honk if you love snacks!'); await p.keyboard.press('Enter');
+    await p.waitForSelector('text=Saved as a draft');
+    c.ok(!(await p.$('text=Not saved yet')), 'a new gag is kept until it has its line, then saved as a draft');
+    await p.goto(U + 'admin?demo#/library/line');
+    await p.waitForSelector('#libgrid tbody tr');
+    c.ok(!(await p.$('#newitem')) && !(await p.$('#pastemany')), 'Juniper\'s lines can be edited but not made here (the game names them)');
+    await p.check('#libgrid tbody tr td.sel input');
+    await p.click('.bulk button:has-text("Archive")');
+    await p.waitForSelector('.toast.bad');
+    c.ok(/can't be archived/.test(await p.textContent('.toast.bad')), 'Juniper\'s lines can\'t be archived');
+
+    // Coverage and Requests are tabs inside the Library; the old Knowledge address still works.
+    await p.goto(U + 'admin?demo#/knowledge/coverage');
+    await p.waitForSelector('text=Questions by place and difficulty');
+    c.ok(/Library/.test(await p.textContent('h1')), 'the old address opens Library, Coverage');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+
+    // A phone: the Library still works at 390 px (the grid scrolls sideways inside its box).
+    p = await open(b, U, 'admin?demo#/library/questions', { viewport: { width: 390, height: 844 } });
+    await p.waitForSelector('#libgrid tbody tr');
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    c.ok(over <= 1, 'nothing pushes the page wider than a phone: ' + over);
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],

@@ -68,6 +68,56 @@ class Cards(unittest.TestCase):
         self.assertEqual(info['cards'], 0)
 
 
+class Library(unittest.TestCase):
+    """Studio Library: questions by level, and published facts, beats and lines laid over the files by id."""
+    def setUp(self):
+        self.items, self.narration, problems = bc.compile_all()
+        self.assertEqual(problems, [])
+
+    def merge(self, library, archived=(), items=None, log=silent):
+        m = dict(MANIFEST, items=items or [q('t-db-cow')], catalog={'library': library, 'libraryArchived': list(archived)})
+        return pb.merge(self.items, self.narration, m, bc, log=log)
+
+    def test_a_level_sets_the_difficulty_and_age_band(self):
+        items, _, _ = self.merge([], items=[{k: v for k, v in q('t-db-cow', level='hard').items() if k != 'ages'}])
+        cow = next(i for i in items if i['id'] == 't-db-cow')
+        self.assertEqual((cow['difficulty'], cow['ages']), ('hard', ['grown-up']))
+
+    def test_changes_a_beat_and_a_line_and_adds_a_new_beat(self):
+        gag = next(i for i in self.items if i['type'] == 'beat' and i['data']['kind'] == 'gag')
+        line = next(i for i in self.items if i['type'] == 'line')
+        rows = [{'id': gag['id'], 'type': 'gag', 'level': None, 'data': {**gag['data'], 'card': 'A brand new card!', 'say': 'New words!'}},
+                {'id': line['id'], 'type': 'line', 'data': {'say': 'Hello from the Studio.'}},
+                {'id': 'dare-new-one', 'type': 'dare', 'level': 'easy', 'data': {'card': 'Wiggle your nose.', 'say': 'Dare! Wiggle your nose.', 'seconds': 20}}]
+        items, narration, info = self.merge(rows)
+        got = {i['id']: i for i in items}
+        self.assertEqual(got[gag['id']]['text'], 'A brand new card!')
+        self.assertEqual(narration[gag['id']], 'New words!')
+        self.assertEqual(narration[line['id']], 'Hello from the Studio.')
+        self.assertEqual(got['dare-new-one']['ages'], ['4-6'])
+        self.assertEqual(info['library'], 3)
+        self.assertEqual(len(items), len(self.items) - sum(i['type'] == 'trivia' for i in self.items) + 2)
+
+    def test_a_bad_row_keeps_the_file_version(self):
+        dare = next(i for i in self.items if i['type'] == 'beat' and i['data']['kind'] == 'dare')
+        logs = []
+        items, narration, info = self.merge([{'id': dare['id'], 'type': 'dare', 'data': {'card': 'Unbuckle your seat belt.', 'say': 'No.', 'seconds': 30}}], log=logs.append)
+        self.assertEqual(next(i for i in items if i['id'] == dare['id'])['text'], dare['text'])
+        self.assertEqual(info['library_skipped'], 1)
+        self.assertTrue(any(dare['id'] in m for m in logs))
+
+    def test_archived_beats_leave_and_place_facts_keep_their_map_rules(self):
+        gag = next(i for i in self.items if i['type'] == 'beat' and i['data']['kind'] == 'gag')
+        fact = next(i for i in self.items if i['type'] == 'place_fact')
+        items, narration, _ = self.merge([{'id': fact['id'], 'type': 'fact', 'data': {'plain': fact['text'], 'fact': 'A new fact about this place.'}}],
+                                         archived=[gag['id']])
+        got = {i['id']: i for i in items}
+        self.assertNotIn(gag['id'], got)
+        self.assertEqual(got[fact['id']]['fact'], 'A new fact about this place.')
+        self.assertEqual(got[fact['id']]['data'], fact['data'])
+        self.assertEqual(narration[fact['voice']['fact']], 'A new fact about this place.')
+
+
 class Merge(unittest.TestCase):
     def setUp(self):
         self.items, self.narration, problems = bc.compile_all()
@@ -91,7 +141,8 @@ class Merge(unittest.TestCase):
             for clip in (i.get('voice') or {}).values():
                 if isinstance(clip, str) and clip in self.narration:
                     self.assertIn(clip, narration)
-        self.assertEqual(info, {'source': 'database', 'version': MANIFEST['version'], 'built': MANIFEST['built'], 'questions': 1, 'skipped': 4, 'cards': 0, 'cards_skipped': 0})
+        self.assertEqual(info, {'source': 'database', 'version': MANIFEST['version'], 'built': MANIFEST['built'], 'questions': 1, 'skipped': 4, 'cards': 0, 'cards_skipped': 0,
+                                'library': 0, 'library_skipped': 0})
 
     def test_leaves_out_questions_with_problems_and_says_why(self):
         said = []
@@ -179,7 +230,7 @@ class SharedRules(unittest.TestCase):
         cases = json.load(open(os.path.join(root, 'tests', 'fixtures', 'readiness.json')))['cases']
         for case in cases:
             r = case['row']
-            q = {'id': r['id'], 'kind': r['kind'], 'ages': r['ages'], 'topic': r['category_id'], 'theme': None,
+            q = {'id': r['id'], 'kind': r['kind'], 'level': r['level'], 'topic': r['category_id'], 'theme': None,
                  'place': {'kind': r['place_kinds'][0]} if r['place_kinds'] else None, 'text': r['prompt'], 'answer': r['answer'],
                  'accept': [], 'fact': r['explanation'], 'origin': r['origin'], 'reviewed': r['reviewed'], 'source': None, 'version': 1}
             items, _, info = pb.merge([], {}, {'version': 'v', 'built': '2026-12-08T00:00:00Z', 'items': [q]}, bc, log=silent)

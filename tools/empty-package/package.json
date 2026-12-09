@@ -1,0 +1,6 @@
+{
+  "name": "empty-package",
+  "version": "0.0.0",
+  "description": "Stands in for onnxruntime-node and sharp: transformers.js needs them only under Node, and Groo runs it only in the browser (docs/LISTENING.md).",
+  "private": true
+}

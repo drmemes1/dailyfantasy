@@ -229,15 +229,20 @@ def read_surprises(path, where):
     """Surprise beats (docs/SURPRISES.md). The card text is shown on screen; say is what Juniper says (recorded)."""
     f = json.load(open(path, encoding='utf-8'))
     for b in f.get('beats', []):
-        bid = b.get('id') or ''
-        data = {k: b[k] for k in ('kind', 'sound', 'tame', 'puff', 'blame', 'weight', 'sub', 'seconds', 'effect', 'emoji', 'gift', 'gems', 'miles') if k in b}
-        meta = {k: str(b[k]) for k in ('status', 'origin', 'reviewed', 'credit', 'created', 'updated') if b.get(k)}
-        # say is the beat itself; yes and no answer a shout (noise, or quiet); pick is Juniper's own would-you-rather choice
-        # bye: a hitchhiker leaving; caught: a chase caught
-        lines = {'say': bid, 'yes': f'{bid}_yes', 'no': f'{bid}_no', 'pick': f'{bid}_pick', 'bye': f'{bid}_bye', 'caught': f'{bid}_caught'}
-        voice = {k: v for k, v in lines.items() if b.get(k)}
-        yield f'{where} beat {bid or "?"}', item(id=bid or None, type='beat', text=b.get('card', ''), ages=b.get('ages') or ['all'],
-                                                  fact=b.get('pick'), voice=voice, data=data, **common(meta)), {v: b[k] for k, v in voice.items()}
+        yield beat_item(b, where)
+
+
+def beat_item(b, where):
+    """One surprise beat as a content item and its recordings. Also used for beats published from the Studio Library."""
+    bid = b.get('id') or ''
+    data = {k: b[k] for k in ('kind', 'sound', 'tame', 'puff', 'blame', 'weight', 'sub', 'seconds', 'effect', 'emoji', 'gift', 'gems', 'miles') if k in b}
+    meta = {k: str(b[k]) for k in ('status', 'origin', 'reviewed', 'credit', 'created', 'updated') if b.get(k)}
+    # say is the beat itself; yes and no answer a shout (noise, or quiet); pick is Juniper's own would-you-rather choice
+    # bye: a hitchhiker leaving; caught: a chase caught
+    lines = {'say': bid, 'yes': f'{bid}_yes', 'no': f'{bid}_no', 'pick': f'{bid}_pick', 'bye': f'{bid}_bye', 'caught': f'{bid}_caught'}
+    voice = {k: v for k, v in lines.items() if b.get(k)}
+    return f'{where} beat {bid or "?"}', item(id=bid or None, type='beat', text=b.get('card', ''), ages=b.get('ages') or ['all'],
+                                              fact=b.get('pick'), voice=voice, data=data, **common(meta)), {v: b[k] for k, v in voice.items()}
 
 
 def read_names(path=None):
@@ -496,6 +501,30 @@ def bundle(items):
     }
 
 
+# The surprise kinds the Studio Library edits (the others stay in content/surprises.json, edited with tools/studio.py).
+LIBRARY_BEATS = ('gag', 'dare', 'voice', 'wyr', 'shout')
+BEAT_META = ('id', 'kind', 'status', 'origin', 'reviewed', 'credit', 'created', 'updated', 'ages')
+
+
+def library_seed(items, narration):
+    """The Studio Library's rows from the content files: place facts, surprise beats and Juniper's lines. The seed
+    (tools/export_seed.py) puts them in the database; the Studio's demo reads them from content/library.json."""
+    out = []
+    def row(iid, typ, level, data, origin='team', reviewed=(), status='published'):
+        out.append({'id': iid, 'type': typ, 'level': level, 'data': data, 'origin': origin, 'reviewed': list(reviewed), 'status': status})
+    for it in sorted((i for i in items if i['type'] == 'place_fact'), key=lambda i: i['id']):
+        row(it['id'], 'fact', None, {'plain': it['text'], 'fact': it.get('fact') or '', 'spot': narration.get((it.get('voice') or {}).get('spot'), '')})
+    f = json.load(open(P('content', 'surprises.json'), encoding='utf-8'))
+    for b in sorted((b for b in f.get('beats', []) if b.get('kind') in LIBRARY_BEATS), key=lambda b: b['id']):
+        reviewed = b.get('reviewed') or []
+        row(b['id'], b['kind'], difficulty_of(b.get('ages') or ['all']), {k: v for k, v in b.items() if k not in BEAT_META},
+            b.get('origin') or 'team', [reviewed] if isinstance(reviewed, str) else reviewed,
+            'archived' if b.get('status') == 'retired' else 'draft' if b.get('status') in ('draft', 'review') else 'published')
+    for it in sorted((i for i in items if i['type'] == 'line'), key=lambda i: i['id']):
+        row(it['id'], 'line', None, {'say': it['text']})
+    return out
+
+
 def use_published(items, narration, flags):
     """GROO_CONTENT_SOURCE=published: the live publication's questions and the database's flags (tools/published.py)."""
     print('Reading the published content from the database')
@@ -558,6 +587,9 @@ def main():
     json.dump(flags, open(P(STAGE, 'flags.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     json.dump(b, open(P(STAGE, 'content', 'bundle.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(landmark_pack(), open(P(STAGE, 'content', 'landmarks.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    # For the Studio's demo only (the game never reads it): the Library rows the seed puts in the database.
+    json.dump({'items': library_seed(*compile_all()[:2])}, open(P(STAGE, 'content', 'library.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
     json.dump({'lines': narration, 'names': names}, open(P('narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 

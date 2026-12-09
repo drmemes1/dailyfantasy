@@ -70,7 +70,9 @@ def http_fetch(env=os.environ):
 def to_item(q, built, bc):
     """A published question in the shape of a content item (the same fields read_trivia gives)."""
     data = {k: q[k] for k in ('kind', 'choices', 'difficulty', 'collectible') if q.get(k) is not None}
-    it = bc.item(id=q.get('id'), type='trivia', ages=q.get('ages') or ['all'], topic=q.get('topic'), theme=q.get('theme'),
+    level = q.get('level')   # Studio Library: level replaced age bands (an unknown level fails the check below)
+    it = bc.item(id=q.get('id'), type='trivia', ages=[bc.DIFF_AGES[level]] if level in bc.DIFF_AGES else q.get('ages') or ['all'], difficulty=level,
+                 topic=q.get('topic'), theme=q.get('theme'),
                  place=q.get('place'), text=q.get('text') or '', answer=q.get('answer'), accept=q.get('accept') or [],
                  fact=q.get('fact'), source=q.get('source'), lang=q.get('lang') or 'en', version=q.get('version') or 1,
                  origin=q.get('origin') or 'team', reviewed=q.get('reviewed') or [], status='published',
@@ -120,6 +122,69 @@ def merge_cards(items, narration, manifest, built, bc, log=print):
     return keep + added, narration, {'cards': len(added), 'cards_skipped': len(skipped)}
 
 
+def library_item(row, bc, current):
+    """A published Library row as (content item, recordings), shaped like the content files give it; None if its type
+    has no place in the build. current is the item with the same id from the files, if any."""
+    t, d, rid = row.get('type'), dict(row.get('data') or {}), row.get('id') or ''
+    meta = {'origin': row.get('origin') or 'team', 'reviewed': ', '.join(row.get('reviewed') or []), 'status': 'published'}
+    ages = [bc.DIFF_AGES[row['level']]] if row.get('level') in bc.DIFF_AGES else ['all']
+    if t in bc.LIBRARY_BEATS:
+        _, it, voices = bc.beat_item({**d, 'id': rid, 'kind': t, 'ages': ages, **meta}, 'published')
+        return it, voices
+    if t == 'line':
+        it = dict(current, text=d.get('say') or '') if current and current['type'] == 'line' else \
+            bc.item(id=rid or None, type='line', text=d.get('say') or '', ages=ages, voice={'say': rid}, origin=meta['origin'])
+        return it, {rid: it['text']}
+    if t == 'fact' and current and current['type'] == 'place_fact':
+        # A place fact keeps how the map finds it (data.match, icon); the Library changes its words.
+        it = dict(current, text=d.get('plain') or current['text'], fact=d.get('fact') or current.get('fact'))
+        voice = current.get('voice') or {}
+        out = {voice['fact']: it['fact']} if voice.get('fact') else {}
+        if voice.get('spot') and d.get('spot'):
+            out[voice['spot']] = d['spot']
+        return it, out
+    return None
+
+
+def merge_library(items, narration, manifest, bc, log=print):
+    """Lay the published Library over the content files, by id: surprise beats and Juniper's lines are changed or
+    added, place facts get new words, and archived beats are taken out. Anything that fails the content check keeps
+    the file version. Returns (items, narration, counts)."""
+    cat = manifest.get('catalog') or {}
+    rows, archived = cat.get('library') or [], set(cat.get('libraryArchived') or [])
+    if not rows and not archived:
+        return items, narration, {'library': 0, 'library_skipped': 0}
+    by_id = {i['id']: n for n, i in enumerate(items)}
+    out, used, skipped = list(items), 0, []
+    for row in rows:
+        rid = row.get('id')
+        current = items[by_id[rid]] if rid in by_id else None
+        made = library_item(row, bc, current)
+        if made is None:
+            skipped.append((rid, f'a {row.get("type")} the build has no place for'))
+            continue
+        it, voices = made
+        problems = []
+        bc.check(it, f"published {manifest.get('version')}", problems)
+        if current and current['type'] != it['type']:
+            problems.append(f'id "{rid}" is already used by a {current["type"]} in the content files')
+        if problems:
+            skipped.append((rid, '; '.join(p.split(': ', 1)[-1] for p in problems)))
+            continue
+        if current:
+            out[by_id[rid]] = it
+        else:
+            by_id[rid] = len(out)
+            out.append(it)
+        narration = {**narration, **voices}
+        used += 1
+    gone = {i['id'] for i in out if i['type'] == 'beat' and i['id'] in archived}
+    out = [i for i in out if i['id'] not in gone]
+    for rid, why in skipped:
+        log(f'  ! kept the file version of {rid}: {why}')
+    return out, narration, {'library': used, 'library_skipped': len(skipped), 'library_archived': len(gone)}
+
+
 def merge(items, narration, manifest, bc, log=print):
     """Replace the file trivia with the published trivia. Returns (items, narration, publication info)."""
     built = str(manifest.get('built') or '')[:10]
@@ -153,8 +218,9 @@ def merge(items, narration, manifest, bc, log=print):
     for qid, why in skipped:
         log(f'  ! left out {qid}: {why}')
     out, narration, cards = merge_cards(keep + added, narration, manifest, built, bc, log)
+    out, narration, library = merge_library(out, narration, manifest, bc, log)
     info = {'source': 'database', 'version': manifest.get('version'), 'built': manifest.get('built'),
-            'questions': len(added), 'skipped': len(skipped), **cards}
+            'questions': len(added), 'skipped': len(skipped), **cards, **library}
     if manifest.get('republished_from'):
         info['republished_from'] = manifest['republished_from']
     return out, narration, info

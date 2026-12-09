@@ -4,8 +4,8 @@ import { can } from './api';
 import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
 import { simulatorPage } from './simulator';
-import { knowledge } from './knowledge';
 import { landmarksPage } from './landmarks';
+import { library } from './library';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
 import { verdict } from './readiness';
 import type { Ctx } from './catalog';
@@ -20,6 +20,7 @@ async function overview(ctx: Ctx) {
   const cat = o.catalog;
   const stats = h('div', { class: 'stats' },
     stat('Published questions', cat.questions?.published ?? 0, `${total(cat.questions)} in all, ${cat.questions?.review ?? 0} waiting for review`),
+    stat('Library items', cat.library?.published ?? 0, `facts, surprises and Juniper's lines: ${total(cat.library)} in all, ${cat.library?.review ?? 0} waiting for review`),
     stat('Rides in the garage', cat.vehicles?.published ?? 0, `${total(cat.vehicles)} in all`),
     stat('Collectibles', cat.collectibles?.published ?? 0, `${total(cat.collectibles)} in all`),
     stat('Expeditions', cat.expeditions?.published ?? 0, `${total(cat.expeditions)} in all`),
@@ -327,7 +328,7 @@ async function world(ctx: Ctx) {
     card('Places on the road', places.length ? table([
       { label: 'Place', cell: ([k, p]) => h('div', {}, h('div', { class: 'strong' }, p.name), h('code', {}, k)) },
       { label: 'Juniper says', cell: ([, p]) => h('span', { class: 'muted' }, p.say) },
-      { label: 'Questions', cell: ([k]) => { const n = at(k); return h('a', { href: '#/knowledge/coverage', class: n === 0 ? 'gap' : n < 3 ? 'thin' : 'ok' }, String(n)); } },
+      { label: 'Questions', cell: ([k]) => { const n = at(k); return h('a', { href: '#/library/coverage', class: n === 0 ? 'gap' : n < 3 ? 'thin' : 'ok' }, String(n)); } },
     ], places) : empty('Could not read world.json from this deployment.')),
     mentioned.length ? card('Places questions mention but the map can\'t find', h('p', {}, `${mentioned.join(', ')}: those questions still play anywhere, but never as the question for that place.`)) : h('span'));
 }
@@ -359,11 +360,11 @@ function simulator(ctx: Ctx, rewards: any[], vehicles: any[], cap: number) {
 // The Studio's sections, in the owner's order. A section appears only once it does something real.
 export const PAGES: Page[] = [
   { id: 'overview', label: 'Overview', icon: '◎', allowed: p => can(p, 'analytics.read'), render: overview },
+  { id: 'library', label: 'Library', icon: '?', allowed: p => can(p, 'content.read'), render: c => library(c) },
   { id: 'world', label: 'World', icon: '◍', allowed: p => can(p, 'content.read'), render: world },
   { id: 'collections', label: 'Collections', icon: '◆', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'collectibles', 'The cards in the family card book, drawn here as the game draws them. Finding one again gives a few gems; nothing depends on speed or distance. Hints say where a card lives, never where to drive.') },
   { id: 'landmarks', label: 'Landmarks', icon: '⌂', allowed: p => can(p, 'content.read'), render: c => landmarksPage(c, () => void render()) },
   { id: 'garage', label: 'Garage', icon: '▣', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'vehicles', 'The rides children pick. Pictures live in assets/cars/ until the asset library arrives.') },
-  { id: 'knowledge', label: 'Knowledge', icon: '?', allowed: p => can(p, 'content.read'), render: c => knowledge(c) },
   { id: 'expeditions', label: 'Expeditions', icon: '⚑', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'expeditions', 'Themed journeys. They stay drafts until the expedition feature is switched on.') },
   { id: 'economy', label: 'Economy', icon: '◇', allowed: p => can(p, 'economy.read') || can(p, 'content.read'), render: economy },
   { id: 'simulator', label: 'Simulator', icon: '▶', allowed: p => can(p, 'content.read'), render: simulatorPage },
@@ -373,7 +374,7 @@ export const PAGES: Page[] = [
 ];
 
 // Old addresses from before the Studio, so bookmarks still land somewhere sensible.
-export const ALIASES: Record<string, string> = { questions: 'knowledge', ai: 'knowledge' };
+export const ALIASES: Record<string, string> = { questions: 'library', ai: 'library', knowledge: 'library' };
 
 let render: () => Promise<void> = async () => {};
 export function setRender(fn: () => Promise<void>) { render = fn; }
