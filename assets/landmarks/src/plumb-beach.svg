@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Plumb Beach: a small sandy bay beach with dune grass and gentle waves, and a horseshoe crab on the sand. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the bay -->
+  <path class="water ln" d="M6 92 C70 80 186 80 250 92 L250 160 L6 160 Z"/>
+  <path class="water-dark" d="M6 110 C70 102 186 102 250 110 L250 124 C186 116 70 116 6 124 Z" opacity=".5"/>
+  <path class="ln-thin cable" d="M30 104 q8 -4 16 0 M96 98 q8 -4 16 0 M170 102 q8 -4 16 0 M220 112 q8 -4 16 0"/>
+  <!-- the far shore -->
+  <path class="grass-dark ln" d="M6 92 C60 78 120 76 170 82 C200 84 230 86 250 92 L250 86 C214 70 130 66 6 84 Z"/>
+  <!-- the sand -->
+  <path class="sand ln" d="M6 150 C50 136 100 140 140 146 C190 152 222 142 250 136 L250 200 C190 214 66 214 6 200 Z"/>
+  <!-- foamy edge of the waves -->
+  <path class="light ln" d="M6 150 C50 136 100 140 140 146 C190 152 222 142 250 136 L250 142 C222 148 190 158 140 152 C100 146 50 142 6 156 Z"/>
+  <!-- the dunes with tall grass -->
+  <path class="sand ln" d="M120 204 C140 172 170 166 200 170 C226 172 244 180 250 186 L250 200 C200 210 150 210 120 204 Z"/>
+  <path class="stone-side" d="M150 204 C170 186 210 182 250 192 L250 200 C200 210 170 208 150 204 Z" opacity=".5"/>
+  <g class="ln-thin">
+    <path d="M150 182 L144 160 M154 182 L154 156 M158 182 L164 160 M184 176 L178 152 M188 176 L188 148 M192 176 L198 152 M216 180 L210 158 M220 180 L220 154 M224 180 L230 158 M236 186 L232 166 M240 186 L242 166"/>
+  </g>
+  <!-- a horseshoe crab on the sand -->
+  <path class="steel-dark ln" d="M44 186 C44 166 84 166 84 186 Q64 194 44 186 Z"/>
+  <path class="steel-side ln" d="M54 186 C58 176 72 176 76 186 Z"/>
+  <path class="ln-thin" d="M64 172 V182"/>
+  <path class="steel-dark ln" d="M84 184 L106 190 L84 188 Z"/>
+  <g class="window"><circle cx="54" cy="178" r="1.6"/><circle cx="74" cy="178" r="1.6"/></g>
+  <!-- seashells -->
+  <g class="stone ln"><path d="M104 172 a6 6 0 0 1 12 0 z M30 166 a5 5 0 0 1 10 0 z"/></g>
+</svg>

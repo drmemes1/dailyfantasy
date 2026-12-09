@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Washington Lake Park: a big green park around a lake, with the open-air amphitheatre stage under its curved roof, a playground and shady trees. -->
+  <ellipse class="shadow" cx="146" cy="218" rx="104" ry="16"/>
+  <path class="stone-side ln" d="M10 202 L246 202 L246 210 L10 210 Z"/>
+  <path class="grass ln" d="M30 92 L226 92 L246 202 L10 202 Z"/>
+  <path class="grass-dark" d="M22 140 L234 140 L246 202 L10 202 Z" opacity=".25"/>
+  <!-- the lake -->
+  <path class="water ln" d="M40 120 C60 104 110 104 126 116 C138 126 120 140 96 142 C70 144 30 140 40 120 Z"/>
+  <path class="water-dark" d="M44 132 C60 142 100 142 116 134 C104 144 60 146 44 132 Z" opacity=".7"/>
+  <!-- amphitheatre: stage under a curved shell roof, lawn seats in front -->
+  <path class="grass-dark ln" d="M126 196 C130 172 230 172 236 196 Z" opacity=".9"/>
+  <path class="ln-thin" d="M140 188 C160 180 206 180 224 188 M134 194 C160 186 210 186 230 194"/>
+  <path class="stone-side ln" d="M144 172 H222 V166 H144 Z"/>
+  <path class="stone ln" d="M150 166 V136 H216 V166 Z"/>
+  <path class="window" d="M158 142 H208 V166 H158 Z" opacity=".7"/>
+  <path class="steel ln" d="M140 140 C150 108 216 108 226 140 L216 140 C206 120 160 120 150 140 Z"/>
+  <path class="steel-side ln" d="M216 140 C210 124 196 116 183 114 C204 112 222 124 226 140 Z"/>
+  <!-- playground -->
+  <path class="roof ln" d="M54 186 L68 172 L82 186 Z"/>
+  <path class="stone ln" d="M58 186 V200 M78 186 V200" fill="none"/>
+  <path class="gold ln" d="M82 190 L102 200 L100 202 L80 194 Z"/>
+  <path class="cable ln-thin" d="M96 170 H124 M100 170 L96 200 M120 170 L124 200 M106 170 V188 M114 170 V188"/>
+  <path class="roof-side ln" d="M103 188 h6 v3 h-6 z M111 188 h6 v3 h-6 z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="146" cy="104" r="10"/><circle cx="34" cy="168" r="11"/><circle cx="234" cy="150" r="10"/></g>
+  <g class="tree ln"><circle cx="164" cy="98" r="9"/><circle cx="208" cy="100" r="10"/><circle cx="24" cy="186" r="9"/><circle cx="136" cy="124" r="8"/><circle cx="228" cy="114" r="9"/></g>
+</svg>

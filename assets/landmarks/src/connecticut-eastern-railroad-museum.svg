@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Connecticut Eastern Railroad Museum: the curved brick roundhouse with its big arched doors, the turntable in front with tracks fanning out, and a wooden water tower. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="26" opacity=".35"/>
+  <!-- the curved roundhouse -->
+  <path class="roof-side ln" d="M22 112 Q128 72 234 112 L224 120 Q128 84 32 120 Z"/>
+  <path class="brick ln" d="M32 120 Q128 84 224 120 L224 164 Q128 132 32 164 Z"/>
+  <path class="brick-side ln" d="M224 120 L234 112 L234 156 L224 164 Z"/>
+  <g class="stone ln">
+    <path d="M44 158 L44 136 A9 9 0 0 1 62 131 L62 152 Z"/>
+    <path d="M76 148 L76 124 A9 9 0 0 1 94 120 L94 143 Z"/>
+    <path d="M110 140 L110 116 A9 9 0 0 1 128 115 L128 138 Z"/>
+    <path d="M146 139 L146 116 A9 9 0 0 1 164 118 L164 142 Z"/>
+    <path d="M180 145 L180 122 A9 9 0 0 1 198 127 L198 150 Z"/>
+  </g>
+  <g class="window">
+    <path d="M47 156 L47 137 A6 6 0 0 1 59 134 L59 153 Z"/>
+    <path d="M79 146 L79 125 A6 6 0 0 1 91 122 L91 144 Z"/>
+    <path d="M113 139 L113 117 A6 6 0 0 1 125 116 L125 138 Z"/>
+    <path d="M149 139 L149 117 A6 6 0 0 1 161 119 L161 141 Z"/>
+    <path d="M183 144 L183 123 A6 6 0 0 1 195 128 L195 148 Z"/>
+  </g>
+  <!-- tracks fanning out to the doors -->
+  <path class="cable ln-thin" d="M120 186 L52 156 M124 184 L86 146 M128 182 L119 138 M132 182 L155 139 M136 184 L189 147"/>
+  <!-- the turntable pit and bridge -->
+  <ellipse class="stone-dark ln" cx="128" cy="190" rx="44" ry="15"/>
+  <ellipse class="stone-side" cx="128" cy="192" rx="38" ry="11"/>
+  <path class="steel ln" d="M86 186 L170 186 L170 194 L86 194 Z"/>
+  <path class="steel-dark" d="M86 192 L170 192 L170 194 L86 194 Z"/>
+  <path class="cable ln-thin" d="M86 188 H170 M86 192 H170"/>
+  <circle class="steel-dark ln" cx="128" cy="190" r="4"/>
+  <!-- the water tower -->
+  <path class="ln" d="M206 196 L212 150 M232 196 L226 150 M209 176 L229 176" fill="none"/>
+  <path class="ln" d="M206 196 L212 150 M232 196 L226 150" fill="none"/>
+  <path class="brick-side ln" d="M200 150 V124 H238 V150 Z"/>
+  <path class="roof-side" d="M228 124 H238 V150 H228 Z" opacity=".7"/>
+  <path class="ln-thin" d="M200 132 H238 M200 142 H238"/>
+  <path class="roof ln" d="M196 125 L219 108 L242 125 Z"/>
+  <path class="steel-dark ln" d="M200 148 L190 160 L193 162 L204 150 Z"/>
+</svg>

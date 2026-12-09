@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Borough Hall: a white marble Greek temple-style hall with six columns on a tall flight of steps, and a domed cupola on top. -->
+  <ellipse class="shadow" cx="154" cy="218" rx="98" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="116" ry="22" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="22" cy="176" r="14"/><circle cx="236" cy="174" r="14"/></g>
+  <g class="tree ln"><circle cx="34" cy="192" r="12"/><circle cx="224" cy="192" r="12"/></g>
+  <!-- the cupola -->
+  <path class="stone ln" d="M104 92 H152 V80 H104 Z"/>
+  <path class="stone-side ln" d="M152 92 L160 88 V76 L152 80 Z"/>
+  <path class="stone ln" d="M110 80 V58 H146 V80 Z"/>
+  <path class="stone-side" d="M138 58 H146 V80 H138 Z" opacity=".8"/>
+  <g class="window"><path d="M115 62 h6 v14 h-6 z M125 62 h6 v14 h-6 z M135 62 h6 v14 h-6 z"/></g>
+  <path class="stone ln" d="M106 58 H150 V53 H106 Z"/>
+  <path class="steel ln" d="M110 53 Q110 28 128 26 Q146 28 146 53 Z"/>
+  <path class="steel-side" d="M134 28 Q146 32 146 53 H138 Q138 34 134 28 Z" opacity=".8"/>
+  <path class="gold ln" d="M126 26 V14 h4 V26 Z"/>
+  <circle class="gold ln" cx="128" cy="12" r="4"/>
+  <!-- the main hall -->
+  <path class="stone-side ln" d="M206 176 L222 167 V96 L206 104 Z"/>
+  <path class="stone-side ln" d="M34 104 L50 96 H222 L206 104 Z"/>
+  <path class="stone ln" d="M34 176 V104 H206 V176 Z"/>
+  <g class="window">
+    <path d="M42 116 h10 v16 h-10 z M42 146 h10 v18 h-10 z M188 116 h10 v16 h-10 z M188 146 h10 v18 h-10 z"/>
+  </g>
+  <!-- the portico with its triangle roof -->
+  <path class="stone ln" d="M60 104 L128 78 L196 104 Z"/>
+  <path class="stone-dark" d="M76 101 L128 82 L180 101 Z" opacity=".35"/>
+  <path class="stone ln" d="M58 104 H198 V114 H58 Z"/>
+  <path class="stone-side" d="M64 114 H192 V176 H64 Z" opacity=".9"/>
+  <g class="window"><path d="M92 124 h12 v20 h-12 z M152 124 h12 v20 h-12 z M120 148 h16 v28 h-16 z"/></g>
+  <g class="stone ln">
+    <path d="M64 114 h12 v62 h-12 z M88 114 h12 v62 h-12 z M110 114 h12 v62 h-12 z M134 114 h12 v62 h-12 z M156 114 h12 v62 h-12 z M180 114 h12 v62 h-12 z"/>
+  </g>
+  <g class="stone-dark" opacity=".45">
+    <path d="M72 114 h4 v62 h-4 z M96 114 h4 v62 h-4 z M118 114 h4 v62 h-4 z M142 114 h4 v62 h-4 z M164 114 h4 v62 h-4 z M188 114 h4 v62 h-4 z"/>
+  </g>
+  <!-- the tall flight of steps -->
+  <path class="stone ln" d="M56 176 H200 V182 H56 Z"/>
+  <path class="stone-side ln" d="M50 182 H206 V188 H50 Z"/>
+  <path class="stone ln" d="M44 188 H212 V194 H44 Z"/>
+  <path class="stone-side ln" d="M38 194 H218 V200 H38 Z"/>
+</svg>

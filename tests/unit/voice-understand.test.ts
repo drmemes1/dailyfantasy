@@ -68,3 +68,15 @@ describe('against the real questions', () => {
     expect(wrongRight.length / pairs).toBeLessThan(0.002);
   });
 });
+
+describe('how do I play? (docs/WELCOME.md)', () => {
+  test('asking how to play, or just "help", replays the explanation', () => {
+    for (const s of ['How do I play?', 'help', 'Help please', 'how does this work', "I don't know how to play", 'what do we do?'])
+      expect(command(s), s).toEqual({ kind: 'command', command: 'howto' });
+  });
+  test('never mistaken for an answer or for a hint', () => {
+    expect(command('help me')).toEqual({ kind: 'command', command: 'hint' });
+    expect(command('a helicopter')).toBeNull();
+    expect(command('I think it plays music')).toBeNull();
+  });
+});

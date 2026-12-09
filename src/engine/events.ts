@@ -6,7 +6,7 @@ import type { Fix } from './world/motion';
 export type Mode = 'car' | 'passenger' | 'explore';
 export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible' | 'beat' | 'surprise' | 'arrival';
 export type Outcome = 'answered' | 'quiet' | 'skipped' | 'done';
-export type Panel = 'ask' | 'poi' | 'book';
+export type Panel = 'ask' | 'poi' | 'book' | 'garage';   // garage: tapping the map while parked opens it (closes on moving)
 
 export type GameEvent =
   | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; seed: number; at: number }
@@ -19,6 +19,11 @@ export type GameEvent =
   | { type: 'EXPLORE_CHANGED'; exploring: boolean; at: number }
   | { type: 'COLLECTIBLE_DISCOVERED'; collectibleId: string; profileIds: string[]; rewardKey: string; duplicate: boolean; at: number }
   | { type: 'KINDNESS_DONE'; rewardKey: string; at: number }
+  /** A question answered right: one star (economy engine). The reward key makes it count once. */
+  | { type: 'ANSWER_RIGHT'; rewardKey: string; questionId: string; at: number }
+  /** A calm, smooth stretch between treasures: one star for the driver. Never about speed. */
+  | { type: 'CALM_LEG'; rewardKey: string; at: number }
+  /** The stars balance changed (named before stars were called stars). */
   | { type: 'GEMS_CHANGED'; rewardKey: string; amount: number; reason: string; balance: number; at: number }
   | { type: 'VOICE_LISTENING'; open: boolean; encounterId: string | null; at: number }   // the microphone indicator follows this
   | { type: 'VOICE_UNDERSTOOD'; kind: 'command' | 'topic' | 'answer' | 'unclear'; detail: string; provider: string; encounterId: string | null; at: number }   // never the words themselves

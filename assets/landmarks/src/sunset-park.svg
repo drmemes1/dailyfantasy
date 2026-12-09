@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sunset Park, Brooklyn: a big green hilltop park with a winding path and shady trees, and the harbour and Manhattan's towers far away beyond it. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the harbour and the far skyline -->
+  <path class="water ln" d="M10 112 Q10 96 30 96 H226 Q246 96 246 112 V150 H10 Z"/>
+  <g class="steel-side ln">
+    <path d="M150 96 V70 H160 V96 Z M164 96 V58 H174 V96 Z M190 96 V74 H198 V96 Z M202 96 V82 H210 V96 Z M120 96 V80 H128 V96 Z"/>
+  </g>
+  <path class="glass-side ln" d="M176 96 V40 L182 30 L188 40 V96 Z"/>
+  <path class="ln-thin" d="M182 30 V20"/>
+  <g class="window"><path d="M153 76 h4 v4 h-4 z M167 66 h4 v4 h-4 z M167 78 h4 v4 h-4 z M180 50 h4 v4 h-4 z M180 64 h4 v4 h-4 z M180 78 h4 v4 h-4 z M193 80 h3 v4 h-3 z"/></g>
+  <path class="light ln-thin" d="M28 116 Q40 111 52 116 M90 110 Q102 105 114 110 M200 112 Q212 107 224 112" opacity=".9"/>
+  <!-- the hill -->
+  <path class="grass ln" d="M6 210 L6 170 Q60 112 128 112 Q196 112 250 170 L250 210 Q128 230 6 210 Z"/>
+  <path class="grass-dark" d="M6 186 Q128 150 250 186 V210 Q128 230 6 210 Z" opacity=".3"/>
+  <!-- the winding path to the top -->
+  <path class="sand ln" d="M96 222 C104 200 150 196 150 178 C150 162 108 162 110 146 C112 132 124 124 132 118 L138 120 C130 128 120 136 120 146 C120 158 162 160 162 178 C162 202 118 206 110 224 Z"/>
+  <!-- lamp posts -->
+  <path class="steel-dark ln-thin" d="M98 168 V146 M176 170 V148"/>
+  <g class="light ln"><circle cx="98" cy="144" r="3"/><circle cx="176" cy="146" r="3"/></g>
+  <!-- trees on the slopes -->
+  <g class="tree-dark ln"><circle cx="30" cy="170" r="16"/><circle cx="226" cy="170" r="16"/><circle cx="70" cy="132" r="12"/></g>
+  <g class="tree ln"><circle cx="50" cy="186" r="16"/><circle cx="206" cy="190" r="16"/><circle cx="186" cy="134" r="12"/><circle cx="20" cy="200" r="11"/><circle cx="238" cy="198" r="11"/><circle cx="80" cy="196" r="10"/></g>
+</svg>

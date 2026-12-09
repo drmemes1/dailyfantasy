@@ -16,6 +16,8 @@ export * from './understand';
 export { createEndpoint, PAUSE_MS } from './endpoint';
 export { openMicrophone } from './browser';
 export { serverSpeech } from './server';
+export { onDeviceSpeech } from './ondevice-lazy';   // the recognizer itself is in hear.js, fetched on first use
+export type { OnDeviceSpeech } from './ondevice';
 export type { BrowserMic } from './browser';
 
 /** One clip from one listening window. */

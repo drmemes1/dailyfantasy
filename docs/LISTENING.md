@@ -10,7 +10,7 @@ Built in stages. The owner tests each stage in the car before the next.
 |---|---|---|
 | 1 | Owner tester mode | built |
 | 2 | Speech bench (tester page) | built: **run it in the car next** |
-| 3 | Recognizer in the game (worker, download while parked, unload after 5 minutes) | |
+| 3 | Recognizer in the game (worker, loads while Juniper says hello) | built: tester mode only |
 | 4 | Answer matching (exact, fuzzy, sounds-alike, numbers, children's pronunciations) and voice commands | |
 | 5 | Live overlay, practice mode, noise check, model switch | |
 | 6 | Privacy tests for the game itself, the Grown-ups line | |
@@ -63,6 +63,19 @@ Each also needs the 26 MB runtime once. "Heard right" here is plain transcriptio
 with the answers the game expects ("Up to this" for octopus, "Hogwarts" for horse), which should recover many misses.
 Whisper always works on a 30-second window, so it is slow for short answers. Moonshine base is the provisional pick,
 with Moonshine tiny for slow devices; the car's own bench decides.
+
+## In the game (stage 3)
+
+With `onDeviceListening` on (the owner's tester mode, until the owner turns it on for everyone), the trip starts
+`GrooEngine.onDeviceSpeech()` (a small handle in `ondevice-lazy.ts`; the recognizer, `src/engine/voice/ondevice.ts`, is in `hear.js`, fetched on first use): the worker and Moonshine base load while Juniper says
+hello. Each answer window records the clip (the gate allows it because it stays on the device), decodes it to 16 kHz,
+trims the silence, recognizes it in the worker and drops it. The words go straight to `understand()`, so Juniper says
+"You got it!" or "So close!" instead of "I heard you!". Until the model is ready, or if it fails to load, answers fall
+back to loudness as before. Mini-games use the same `voice.listen()`, so they understand words too.
+
+Not yet: unloading after five idle minutes, and the better answer matching of stage 4 (sounds-alike, numbers,
+children's pronunciations). On this machine, synthetic clips: "Elephant", "I think it's a giraffe" and "Is it
+Jupiter?" judged right (0.4 s each); "horse" and "seven" misheard.
 
 ## Privacy rules (hard limits)
 

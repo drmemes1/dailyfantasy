@@ -1632,7 +1632,8 @@
         "Easton",
         "Alpha",
         "Pohatcong"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "high-point-nj",
@@ -1647,7 +1648,8 @@
         "Wantage",
         "Montague",
         "Branchville"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "vernon-nj",
@@ -1662,7 +1664,8 @@
         "Hamburg",
         "Hardyston",
         "Highland Lakes"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "salem-nj",
@@ -1677,7 +1680,8 @@
         "Pennsville",
         "Hancock's Bridge",
         "Elsinboro"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "glassboro-nj",
@@ -1692,7 +1696,8 @@
         "Mullica Hill",
         "Pitman",
         "Swedesboro"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "bethel-ny",
@@ -1707,7 +1712,8 @@
         "Monticello",
         "White Lake",
         "Kauneonga Lake"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "port-jervis-ny",
@@ -1722,7 +1728,8 @@
         "Milford",
         "Sparrowbush",
         "Matamoras"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "carmel-ny",
@@ -1769,7 +1776,8 @@
         "Willimantic",
         "Coventry",
         "Mansfield"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "guilford-ct",
@@ -1784,7 +1792,8 @@
         "Madison",
         "Branford",
         "Clinton"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "simsbury-ct",
@@ -1799,7 +1808,8 @@
         "Avon",
         "Canton",
         "Farmington"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "manchester-ct",
@@ -1814,7 +1824,301 @@
         "Vernon",
         "Glastonbury",
         "South Windsor"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "wallingford-ct",
+      "name": "Wallingford and Cheshire, Connecticut",
+      "lat": 41.46,
+      "lon": -72.84,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Wallingford",
+        "Cheshire",
+        "North Haven"
       ]
+    },
+    {
+      "id": "milford-ct",
+      "name": "Milford and Stratford, Connecticut",
+      "lat": 41.22,
+      "lon": -73.08,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Milford",
+        "Stratford",
+        "Orange"
+      ]
+    },
+    {
+      "id": "long-branch-nj",
+      "name": "Long Branch and Ocean Grove, New Jersey",
+      "lat": 40.27,
+      "lon": -74.01,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Long Branch",
+        "Ocean Grove",
+        "Deal",
+        "West Long Branch"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "spring-lake-nj",
+      "name": "Spring Lake and Belmar, New Jersey",
+      "lat": 40.16,
+      "lon": -74.04,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Spring Lake",
+        "Belmar",
+        "Wall",
+        "Sea Girt"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "mahwah-nj",
+      "name": "Mahwah and Ramsey, New Jersey",
+      "lat": 41.07,
+      "lon": -74.16,
+      "radiusKm": 7,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Mahwah",
+        "Ramsey",
+        "Suffern",
+        "Allendale"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "warwick-ny",
+      "name": "Warwick and Greenwood Lake, New York",
+      "lat": 41.26,
+      "lon": -74.36,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Warwick",
+        "Greenwood Lake",
+        "Florida",
+        "Pine Island"
+      ]
+    },
+    {
+      "id": "massapequa-ny",
+      "name": "Massapequa and Farmingdale, New York",
+      "lat": 40.7,
+      "lon": -73.45,
+      "radiusKm": 8,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Massapequa",
+        "Farmingdale",
+        "Bethpage",
+        "Amityville"
+      ]
+    },
+    {
+      "id": "linden-roselle-nj",
+      "name": "Linden, Roselle and Kenilworth, New Jersey",
+      "lat": 40.645,
+      "lon": -74.25,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Linden",
+        "Roselle",
+        "Roselle Park",
+        "Kenilworth"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "hillside-maplewood-nj",
+      "name": "Hillside, Irvington, Maplewood and South Orange, New Jersey",
+      "lat": 40.72,
+      "lon": -74.25,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Hillside",
+        "Irvington",
+        "Maplewood",
+        "South Orange"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "newark-downtown-nj",
+      "name": "Downtown Newark and the Ironbound, New Jersey",
+      "lat": 40.737,
+      "lon": -74.17,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Newark",
+        "Ironbound",
+        "Harrison"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "bayonne-nj",
+      "name": "Bayonne, New Jersey",
+      "lat": 40.67,
+      "lon": -74.11,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Bayonne",
+        "Constable Hook"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "jersey-city-downtown-nj",
+      "name": "Downtown Jersey City and Hoboken, New Jersey",
+      "lat": 40.725,
+      "lon": -74.04,
+      "radiusKm": 3,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Exchange Place",
+        "Paulus Hook",
+        "Hoboken",
+        "Journal Square"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "woodbridge-perth-amboy-nj",
+      "name": "Woodbridge, Perth Amboy and Carteret, New Jersey",
+      "lat": 40.54,
+      "lon": -74.28,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Woodbridge",
+        "Perth Amboy",
+        "Carteret",
+        "Sewaren"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "staten-island-north",
+      "name": "St. George and the North Shore, Staten Island",
+      "lat": 40.64,
+      "lon": -74.09,
+      "radiusKm": 4,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "St. George",
+        "Tompkinsville",
+        "Livingston",
+        "Rosebank"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "staten-island-south",
+      "name": "Tottenville and the South Shore, Staten Island",
+      "lat": 40.53,
+      "lon": -74.19,
+      "radiusKm": 6,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Tottenville",
+        "Great Kills",
+        "Huguenot",
+        "Eltingville"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "bay-ridge-sunset-park",
+      "name": "Bay Ridge and Sunset Park, Brooklyn",
+      "lat": 40.64,
+      "lon": -74.02,
+      "radiusKm": 3.5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Bay Ridge",
+        "Sunset Park",
+        "Dyker Heights"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "downtown-brooklyn",
+      "name": "Downtown Brooklyn, Brooklyn Heights and DUMBO",
+      "lat": 40.695,
+      "lon": -73.99,
+      "radiusKm": 2.5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Brooklyn Heights",
+        "DUMBO",
+        "Downtown Brooklyn",
+        "Fort Greene"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "park-slope-grand-army",
+      "name": "Park Slope and Grand Army Plaza, Brooklyn",
+      "lat": 40.672,
+      "lon": -73.975,
+      "radiusKm": 2.5,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Park Slope",
+        "Prospect Heights",
+        "Gowanus"
+      ],
+      "done": "2026-12-09"
+    },
+    {
+      "id": "south-brooklyn",
+      "name": "Coney Island, Sheepshead Bay and Marine Park, Brooklyn",
+      "lat": 40.59,
+      "lon": -73.93,
+      "radiusKm": 5,
+      "minLinks": 1,
+      "n": 10,
+      "towns": [
+        "Coney Island",
+        "Brighton Beach",
+        "Sheepshead Bay",
+        "Marine Park"
+      ],
+      "done": "2026-12-09"
     }
   ]
 }

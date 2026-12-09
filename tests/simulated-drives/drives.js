@@ -11,7 +11,7 @@ module.exports = [
       if (s.on && !wasOn) rounds++; wasOn = s.on; if (s.on && s.asking && s.nextOp === '0') asking++;
       if (rounds >= 2 && !s.on && !s.busy) break;
     }
-    const r = await p.evaluate(() => ({ calm, v: __v }));
+    const r = await p.evaluate(() => ({ calm: Groo.engine.wallet.history().filter(t => t.reason === 'calm').length, v: __v }));   // calm stars are in the star ledger
     c.ok(rounds >= 2, `two treasure rounds happened (${rounds})`);
     c.ok(asking > 0, 'the question card shows and the next-treasure card hides');
     c.ok(r.calm >= 1, 'a smooth drive earns a calm star');
@@ -47,9 +47,9 @@ module.exports = [
     const p = await open(b, U, '?sim=brake&speed=5'); await startTrip(p);
     const noticed = await p.waitForFunction(() => harsh, null, { timeout: 300000 }).then(() => true, () => false);
     c.ok(noticed, 'the hard stop is noticed');
-    const before = await p.evaluate(() => ({ calm, found: found.length }));
+    const before = await p.evaluate(() => ({ calm: Groo.engine.wallet.history().filter(t => t.reason === 'calm').length, found: found.length }));
     await p.waitForFunction(n => found.length > n && !Groo.engine.session.busy(), before.found, { timeout: 300000 });
-    const after = await p.evaluate(() => ({ calm, v: __v }));
+    const after = await p.evaluate(() => ({ calm: Groo.engine.wallet.history().filter(t => t.reason === 'calm').length, v: __v }));
     c.ok(after.calm === before.calm, `no calm star for that leg (${before.calm} before, ${after.calm} after)`);
     c.ok(after.v.badShows === 0, 'Ask Groo is never shown while moving');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));

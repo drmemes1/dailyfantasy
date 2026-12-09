@@ -20481,6 +20481,2278 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "northampton-street-bridge",
+      "qid": "Q7057644",
+      "osm": false,
+      "name": "Northampton Street Bridge",
+      "kind": "bridge",
+      "lat": 40.6915,
+      "lon": -75.204,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/northampton-street-bridge-day.png",
+        "night": "assets/landmarks/northampton-street-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old steel bridge crosses the Delaware River and joins two states, Pennsylvania and New Jersey. People call it the Free Bridge.",
+        "spot": "Look, the Free Bridge over the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-canal-museum",
+      "qid": "Q6971236",
+      "osm": false,
+      "name": "National Canal Museum",
+      "kind": "museum",
+      "lat": 40.66192,
+      "lon": -75.23933,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-canal-museum-day.png",
+        "night": "assets/landmarks/national-canal-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, mules walked beside the canal and pulled boats full of coal. At this museum you can learn how canals and their locks worked.",
+        "spot": "Can you spot the old canal and its lock gates?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sigal-museum",
+      "qid": "Q136914195",
+      "osm": false,
+      "name": "Sigal Museum",
+      "kind": "museum",
+      "lat": 40.69075,
+      "lon": -75.21071,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sigal-museum-day.png",
+        "night": "assets/landmarks/sigal-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Sigal Museum tells the story of Easton and the people who lived and worked here long, long ago.",
+        "spot": "There's the Sigal Museum, full of Easton's history!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "state-theatre",
+      "qid": "Q7603570",
+      "osm": false,
+      "name": "State Theatre",
+      "kind": "theatre",
+      "lat": 40.69159,
+      "lon": -75.21242,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "phillipsburg-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/state-theatre-day.png",
+        "night": "assets/landmarks/state-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The State Theatre is a grand old theatre with a tall sign and a marquee full of lights. Families come here to see plays, concerts and shows.",
+        "spot": "Look for the tall sign of the State Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "high-point-monument",
+      "qid": "Q115430579",
+      "osm": false,
+      "name": "High Point Monument",
+      "kind": "obelisk",
+      "lat": 41.32095,
+      "lon": -74.66162,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "high-point-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/high-point-monument-day.png",
+        "night": "assets/landmarks/high-point-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall stone tower stands on High Point, the highest spot in all of New Jersey.",
+        "spot": "Look way up, the High Point Monument!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tri-states-monument",
+      "qid": "Q60521819",
+      "osm": false,
+      "name": "Tri-States Monument",
+      "kind": "monument",
+      "lat": 41.35728,
+      "lon": -74.69473,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "high-point-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tri-states-monument-day.png",
+        "night": "assets/landmarks/tri-states-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little stone marks the spot where New Jersey, New York and Pennsylvania all meet. Three states touch right here!",
+        "spot": "Three states meet at the Tri-States Monument!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sunrise-mountain-overlook",
+      "qid": null,
+      "osm": true,
+      "name": "Sunrise Mountain Overlook",
+      "kind": "landmark_building",
+      "lat": 41.21957,
+      "lon": -74.71777,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "high-point-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sunrise-mountain-overlook-day.png",
+        "night": "assets/landmarks/sunrise-mountain-overlook-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "On top of Sunrise Mountain stands an open stone shelter. People climb up to watch the sun rise over the hills and forests.",
+        "spot": "Up on Sunrise Mountain, the stone lookout shelter!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "delaware-memorial-bridge",
+      "qid": "Q3397465",
+      "osm": false,
+      "name": "Delaware Memorial Bridge",
+      "kind": "suspension_bridge",
+      "lat": 39.68833,
+      "lon": -75.51833,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/delaware-memorial-bridge-day.png",
+        "night": "assets/landmarks/delaware-memorial-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "These are twin bridges! Two big suspension bridges stand side by side over the Delaware River, joining New Jersey and Delaware.",
+        "spot": "Look, the twin Delaware Memorial Bridges!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-mott-state-park",
+      "qid": "Q5471719",
+      "osm": false,
+      "name": "Fort Mott State Park",
+      "kind": "fort",
+      "lat": 39.60437,
+      "lon": -75.55111,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-mott-state-park-day.png",
+        "night": "assets/landmarks/fort-mott-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, Fort Mott's thick concrete walls helped guard the Delaware River. Today it's a park for picnics and exploring.",
+        "spot": "There's Fort Mott, by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-delaware-state-park",
+      "qid": "Q5471048",
+      "osm": false,
+      "name": "Fort Delaware State Park",
+      "kind": "fort",
+      "lat": 39.57883,
+      "lon": -75.58737,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-delaware-state-park-day.png",
+        "night": "assets/landmarks/fort-delaware-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Delaware is a huge stone and brick fort on an island in the river, with a moat all around it. Visitors ride a ferry boat to get there.",
+        "spot": "Look, Fort Delaware on its island!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "finns-point-rear-range-light",
+      "qid": "Q5450597",
+      "osm": false,
+      "name": "Finn's Point Rear Range Light",
+      "kind": "lighthouse",
+      "lat": 39.6169,
+      "lon": -75.5347,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/finns-point-rear-range-light-day.png",
+        "night": "assets/landmarks/finns-point-rear-range-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall iron lighthouse stands in a field, not by the sea! Ships lined its light up with another one to stay in the deep part of the river.",
+        "spot": "Look, the tall iron lighthouse in the field!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "riverview-beach-park",
+      "qid": null,
+      "osm": true,
+      "name": "Riverview Beach Park",
+      "kind": "park",
+      "lat": 39.65879,
+      "lon": -75.51823,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/riverview-beach-park-day.png",
+        "night": "assets/landmarks/riverview-beach-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Riverview Beach Park sits right on the Delaware River in Pennsville, with a great view of the big twin bridges.",
+        "spot": "There's Riverview Beach Park, by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-castle-court-house",
+      "qid": "Q7006416",
+      "osm": false,
+      "name": "New Castle Court House",
+      "kind": "courthouse",
+      "lat": 39.6598,
+      "lon": -75.56358,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "salem-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-castle-court-house-day.png",
+        "night": "assets/landmarks/new-castle-court-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old brick court house has a little white tower on top. Delaware's curved northern border was drawn as a circle around it!",
+        "spot": "Look, the old New Castle Court House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "washington-lake-park",
+      "qid": null,
+      "osm": true,
+      "name": "Washington Lake Park",
+      "kind": "park",
+      "lat": 39.74323,
+      "lon": -75.0969,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "glassboro-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/washington-lake-park-day.png",
+        "night": "assets/landmarks/washington-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Washington Lake Park has a lake, trails, playgrounds and an outdoor stage where concerts happen in summer.",
+        "spot": "There's Washington Lake Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bethel-woods-center-for-the-arts",
+      "qid": "Q4897956",
+      "osm": false,
+      "name": "Bethel Woods Center for the Arts",
+      "kind": "concert_hall",
+      "lat": 41.69716,
+      "lon": -74.87767,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bethel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bethel-woods-center-for-the-arts-day.png",
+        "night": "assets/landmarks/bethel-woods-center-for-the-arts-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bethel Woods is on the farm where the famous Woodstock music festival happened in 1969. Today big concerts play here, and there's a museum about the festival.",
+        "spot": "Look, Bethel Woods, where Woodstock happened!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "1969-woodstock-monument",
+      "qid": null,
+      "osm": true,
+      "name": "1969 Woodstock Monument",
+      "kind": "monument",
+      "lat": 41.70244,
+      "lon": -74.88166,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bethel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/1969-woodstock-monument-day.png",
+        "night": "assets/landmarks/1969-woodstock-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1969, a huge crowd came to this hillside field for the Woodstock music festival. This stone marks the famous spot.",
+        "spot": "There's the Woodstock field and its stone!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-superior-state-park",
+      "qid": "Q6477901",
+      "osm": false,
+      "name": "Lake Superior State Park",
+      "kind": "park",
+      "lat": 41.67,
+      "lon": -74.88205,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bethel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-superior-state-park-day.png",
+        "night": "assets/landmarks/lake-superior-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little lake shares its name with one of the giant Great Lakes! In summer, families swim at its sandy beach.",
+        "spot": "Look, Lake Superior State Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "grey-towers-national-historic-site",
+      "qid": "Q5608253",
+      "osm": false,
+      "name": "Grey Towers National Historic Site",
+      "kind": "castle",
+      "lat": 41.33008,
+      "lon": -74.8211,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jervis-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/grey-towers-national-historic-site-day.png",
+        "night": "assets/landmarks/grey-towers-national-historic-site-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Grey Towers looks like a castle with three round towers. It was the home of Gifford Pinchot, who helped protect America's forests.",
+        "spot": "Look, Grey Towers, like a castle!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "erie-depot",
+      "qid": "Q7230724",
+      "osm": false,
+      "name": "Erie Depot",
+      "kind": "station",
+      "lat": 41.37222,
+      "lon": -74.69167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jervis-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/erie-depot-day.png",
+        "night": "assets/landmarks/erie-depot-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old brick train station was built for the Erie Railroad, when Port Jervis was a busy railroad town. Now it holds a museum.",
+        "spot": "There's the old Erie Depot!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "west-end-beach",
+      "qid": null,
+      "osm": true,
+      "name": "West End Beach",
+      "kind": "beach",
+      "lat": 41.37775,
+      "lon": -74.70478,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "port-jervis-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/west-end-beach-day.png",
+        "night": "assets/landmarks/west-end-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "West End Beach is a sandy spot on the Delaware River, with green mountains rising just across the water.",
+        "spot": "There's West End Beach on the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "thread-city-crossing",
+      "qid": "Q28186651",
+      "osm": false,
+      "name": "Thread City Crossing",
+      "kind": "bridge",
+      "lat": 41.71064,
+      "lon": -72.20929,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thread-city-crossing-day.png",
+        "night": "assets/landmarks/thread-city-crossing-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Giant frogs sit on huge spools of thread at each end of this bridge. Long ago, frogs croaking in the night gave the whole town a fright!",
+        "spot": "Look, the Frog Bridge! Can you see the frogs?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "windham-textile-and-history-museum",
+      "qid": "Q8024200",
+      "osm": false,
+      "name": "Windham Textile and History Museum",
+      "kind": "museum",
+      "lat": 41.71101,
+      "lon": -72.20566,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/windham-textile-and-history-museum-day.png",
+        "night": "assets/landmarks/windham-textile-and-history-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Willimantic was called Thread City because its big mills made thread. This museum shows how mill workers lived and worked long ago.",
+        "spot": "Look, the old thread mill museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-eastern-railroad-museum",
+      "qid": "Q28448554",
+      "osm": false,
+      "name": "Connecticut Eastern Railroad Museum",
+      "kind": "museum",
+      "lat": 41.7149,
+      "lon": -72.2356,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-eastern-railroad-museum-day.png",
+        "night": "assets/landmarks/connecticut-eastern-railroad-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Old trains live here! There is a roundhouse, and a turntable that spins a heavy engine around so it can face the other way.",
+        "spot": "Look, the railroad museum and its roundhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ballard-institute-and-museum-of-puppetry",
+      "qid": "Q24534715",
+      "osm": false,
+      "name": "Ballard Institute and Museum of Puppetry",
+      "kind": "museum",
+      "lat": 41.80479,
+      "lon": -72.24304,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ballard-institute-and-museum-of-puppetry-day.png",
+        "night": "assets/landmarks/ballard-institute-and-museum-of-puppetry-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A whole museum full of puppets! It has thousands of them from all around the world, from little hand puppets to giant ones.",
+        "spot": "Look, the puppet museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mansfield-hollow-lake",
+      "qid": "Q6751654",
+      "osm": false,
+      "name": "Mansfield Hollow Lake",
+      "kind": "park",
+      "lat": 41.76819,
+      "lon": -72.17535,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "storrs-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mansfield-hollow-lake-day.png",
+        "night": "assets/landmarks/mansfield-hollow-lake-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big lake was made by a dam that keeps the rivers from flooding the towns. People fish, paddle and walk in the woods all around it.",
+        "spot": "Look, Mansfield Hollow Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hammonasset-beach-state-park",
+      "qid": "Q3090348",
+      "osm": false,
+      "name": "Hammonasset Beach State Park",
+      "kind": "beach",
+      "lat": 41.26196,
+      "lon": -72.55744,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hammonasset-beach-state-park-day.png",
+        "night": "assets/landmarks/hammonasset-beach-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This is Connecticut's biggest beach park, with more than two miles of sandy shore along the sea. Great for paddling and finding shells!",
+        "spot": "Look, Hammonasset Beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "meigs-point-nature-center",
+      "qid": null,
+      "osm": true,
+      "name": "Meigs Point Nature Center",
+      "kind": "museum",
+      "lat": 41.2525,
+      "lon": -72.54601,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/meigs-point-nature-center-day.png",
+        "night": "assets/landmarks/meigs-point-nature-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At the very tip of Hammonasset Beach, this nature center has a touch tank where you can gently feel crabs and other sea creatures.",
+        "spot": "Look, the nature center by the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "henry-whitfield-state-museum",
+      "qid": "Q14714930",
+      "osm": false,
+      "name": "Henry Whitfield State Museum",
+      "kind": "museum",
+      "lat": 41.27821,
+      "lon": -72.67528,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/henry-whitfield-state-museum-day.png",
+        "night": "assets/landmarks/henry-whitfield-state-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Built way back in 1639, this stone house is the oldest house in Connecticut. Its huge chimney kept the family warm.",
+        "spot": "Look, the oldest house in Connecticut!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "guilford-green",
+      "qid": "Q31816429",
+      "osm": false,
+      "name": "Guilford Green",
+      "kind": "park",
+      "lat": 41.28278,
+      "lon": -72.68167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/guilford-green-day.png",
+        "night": "assets/landmarks/guilford-green-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A big town green with tall trees and paths, where the town has gathered for hundreds of years. In summer there are fairs and concerts.",
+        "spot": "Look, the Guilford Green!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "thimble-islands",
+      "qid": "Q7784200",
+      "osm": false,
+      "name": "Thimble Islands",
+      "kind": "island",
+      "lat": 41.26815,
+      "lon": -72.75204,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "guilford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/thimble-islands-day.png",
+        "night": "assets/landmarks/thimble-islands-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lots of little rocky islands in the sea! Some are so tiny there is only room for one house. People tell stories of pirate treasure here.",
+        "spot": "Look out to sea, the Thimble Islands!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "heublein-tower",
+      "qid": "Q5748144",
+      "osm": false,
+      "name": "Heublein Tower",
+      "kind": "tower",
+      "lat": 41.8259,
+      "lon": -72.7985,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/heublein-tower-day.png",
+        "night": "assets/landmarks/heublein-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This white tower sits on top of Talcott Mountain. From the top you can see for miles and miles over the hills and valleys.",
+        "spot": "Look up on the mountain, the white tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "drake-hill-flower-bridge",
+      "qid": "Q5305602",
+      "osm": false,
+      "name": "Drake Hill Flower Bridge",
+      "kind": "bridge",
+      "lat": 41.86892,
+      "lon": -72.80008,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/drake-hill-flower-bridge-day.png",
+        "night": "assets/landmarks/drake-hill-flower-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old iron bridge over the river is just for walking now. In summer it is covered with flowers from one end to the other!",
+        "spot": "Look, the bridge full of flowers!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "phelps-tavern-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Phelps Tavern Museum",
+      "kind": "museum",
+      "lat": 41.87622,
+      "lon": -72.80101,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/phelps-tavern-museum-day.png",
+        "night": "assets/landmarks/phelps-tavern-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, travellers stopped at this old tavern to eat and rest. Now it is a museum about life in Simsbury long ago.",
+        "spot": "Look, the old tavern museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stratton-brook-state-park",
+      "qid": "Q7622257",
+      "osm": false,
+      "name": "Stratton Brook State Park",
+      "kind": "park",
+      "lat": 41.86371,
+      "lon": -72.83538,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "simsbury-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stratton-brook-state-park-day.png",
+        "night": "assets/landmarks/stratton-brook-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A park with a sandy swimming pond in the pine woods, and a flat trail that is great for bikes and walks.",
+        "spot": "Look, Stratton Brook State Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wickham-park",
+      "qid": "Q14715149",
+      "osm": false,
+      "name": "Wickham Park",
+      "kind": "park",
+      "lat": 41.78454,
+      "lon": -72.57703,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "manchester-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wickham-park-day.png",
+        "night": "assets/landmarks/wickham-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big park has gardens in different styles, like a Japanese garden and an English garden, plus ponds and an aviary full of birds.",
+        "spot": "Look, Wickham Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "seven-presidents-oceanfront-park",
+      "qid": null,
+      "osm": true,
+      "name": "Seven Presidents Oceanfront Park",
+      "kind": "beach",
+      "lat": 40.31609,
+      "lon": -73.97696,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-branch-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/seven-presidents-oceanfront-park-day.png",
+        "night": "assets/landmarks/seven-presidents-oceanfront-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This beach park is named for seven American presidents who came to Long Branch for summer holidays by the sea.",
+        "spot": "Look, the beach park by the ocean!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "takanassee-lake-park",
+      "qid": "Q49568856",
+      "osm": false,
+      "name": "Takanassee Lake Park",
+      "kind": "park",
+      "lat": 40.27734,
+      "lon": -73.99833,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-branch-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/takanassee-lake-park-day.png",
+        "night": "assets/landmarks/takanassee-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Takanassee Lake sits right beside the beach, so you can see a calm lake and the big ocean almost side by side!",
+        "spot": "Look, a lake right next to the ocean!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "great-lawn-long-branch",
+      "qid": null,
+      "osm": true,
+      "name": "The Great Lawn, Long Branch",
+      "kind": "park",
+      "lat": 40.30697,
+      "lon": -73.97827,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-branch-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/great-lawn-long-branch-day.png",
+        "night": "assets/landmarks/great-lawn-long-branch-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Great Lawn is a big grassy park next to the boardwalk and the ocean, a fine spot for picnics and flying kites.",
+        "spot": "Look, the big lawn by the boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "divine-park",
+      "qid": null,
+      "osm": true,
+      "name": "Divine Park",
+      "kind": "park",
+      "lat": 40.14894,
+      "lon": -74.02849,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "spring-lake-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/divine-park-day.png",
+        "night": "assets/landmarks/divine-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The town of Spring Lake is named after this little lake. White wooden footbridges cross the water, and ducks paddle below.",
+        "spot": "Look, the little white bridge over the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "darlington-county-park",
+      "qid": "Q49481939",
+      "osm": false,
+      "name": "Darlington County Park",
+      "kind": "park",
+      "lat": 41.05843,
+      "lon": -74.17459,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mahwah-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/darlington-county-park-day.png",
+        "night": "assets/landmarks/darlington-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Darlington County Park has lakes with sandy beaches, where families come to swim and splash in the summer.",
+        "spot": "Look, the lake with a beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lafayette-theatre",
+      "qid": "Q6471546",
+      "osm": false,
+      "name": "Lafayette Theatre",
+      "kind": "theatre",
+      "lat": 41.11498,
+      "lon": -74.15015,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mahwah-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lafayette-theatre-day.png",
+        "night": "assets/landmarks/lafayette-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Lafayette is an old-time movie theatre from the 1920s. Before some films, a giant pipe organ plays music, just like long ago!",
+        "spot": "Look, the theatre with the sparkly lights!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ramsey-station",
+      "qid": "Q7290197",
+      "osm": false,
+      "name": "Ramsey station",
+      "kind": "station",
+      "lat": 41.0568,
+      "lon": -74.1422,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mahwah-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ramsey-station-day.png",
+        "night": "assets/landmarks/ramsey-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little wooden train station with its pointy roof was built in the 1800s, and trains still stop here every day.",
+        "spot": "Look, the old train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-heights-promenade",
+      "qid": "Q15205111",
+      "osm": false,
+      "name": "Brooklyn Heights Promenade",
+      "kind": "park",
+      "lat": 40.69737,
+      "lon": -73.99739,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "downtown-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-heights-promenade-day.png",
+        "night": "assets/landmarks/brooklyn-heights-promenade-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Promenade is a long walkway high above the water, built right on top of a big road. From it you can see the Manhattan skyline and the Statue of Liberty!",
+        "spot": "Look up high, the Brooklyn Heights Promenade!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-borough-hall",
+      "qid": "Q929403",
+      "osm": false,
+      "name": "Brooklyn Borough Hall",
+      "kind": "city_hall",
+      "lat": 40.69277,
+      "lon": -73.9903,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "downtown-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-borough-hall-day.png",
+        "night": "assets/landmarks/brooklyn-borough-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Brooklyn Borough Hall looks like an old Greek temple, with tall white columns, lots of steps and a little dome on top. Brooklyn's leaders work here.",
+        "spot": "Spot the white columns of Brooklyn Borough Hall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-academy-of-music",
+      "qid": "Q72912",
+      "osm": false,
+      "name": "Brooklyn Academy of Music",
+      "kind": "opera_house",
+      "lat": 40.68665,
+      "lon": -73.97795,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "downtown-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-academy-of-music-day.png",
+        "night": "assets/landmarks/brooklyn-academy-of-music-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Brooklyn Academy of Music, called BAM, is a grand old theatre with big arched windows. People come here to see plays, dancing, music and movies.",
+        "spot": "Look, the big arched windows of BAM!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-central-library",
+      "qid": "Q5061358",
+      "osm": false,
+      "name": "Central Library, Brooklyn Public Library",
+      "kind": "library",
+      "lat": 40.67213,
+      "lon": -73.96819,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "park-slope-grand-army",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-central-library-day.png",
+        "night": "assets/landmarks/brooklyn-central-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Brooklyn's Central Library is shaped like an open book! Its tall front doors are covered in golden pictures of animals and characters from stories.",
+        "spot": "Can you see the library shaped like an open book?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "prospect-park-carousel",
+      "qid": null,
+      "osm": true,
+      "name": "Prospect Park Carousel",
+      "kind": "carousel",
+      "lat": 40.66374,
+      "lon": -73.96423,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "park-slope-grand-army",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/prospect-park-carousel-day.png",
+        "night": "assets/landmarks/prospect-park-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old merry-go-round in Prospect Park has wooden horses carved by hand more than 100 years ago. Round and round they go!",
+        "spot": "Look, the Prospect Park Carousel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marine-park",
+      "qid": "Q4120890",
+      "osm": false,
+      "name": "Marine Park",
+      "kind": "park",
+      "lat": 40.60558,
+      "lon": -73.9342,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "south-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marine-park-day.png",
+        "night": "assets/landmarks/marine-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Marine Park is the biggest park in Brooklyn! Much of it is salt marsh, a watery meadow where crabs, fish and wading birds live.",
+        "spot": "Look for birds in the marsh at Marine Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "plumb-beach",
+      "qid": null,
+      "osm": true,
+      "name": "Plumb Beach",
+      "kind": "beach",
+      "lat": 40.58356,
+      "lon": -73.92205,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "south-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/plumb-beach-day.png",
+        "night": "assets/landmarks/plumb-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Plumb Beach is a small sandy beach on the bay. In late spring, horseshoe crabs crawl up onto the sand here to lay their eggs.",
+        "spot": "Look, the sand and dunes of Plumb Beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-city-hall",
+      "qid": "Q7016654",
+      "osm": false,
+      "name": "Newark City Hall",
+      "kind": "city_hall",
+      "lat": 40.73178,
+      "lon": -74.1736,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-city-hall-day.png",
+        "night": "assets/landmarks/newark-city-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Newark City Hall has a shiny dome covered in real gold! The grand stone building has been the city's town hall for more than 100 years.",
+        "spot": "Look, a golden dome! That's Newark City Hall."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-public-library",
+      "qid": "Q7016733",
+      "osm": false,
+      "name": "Newark Public Library",
+      "kind": "library",
+      "lat": 40.74458,
+      "lon": -74.17072,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-public-library-day.png",
+        "night": "assets/landmarks/newark-public-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Newark's big library opened in 1901. Its stone front was made to look like an old palace in Florence, Italy, full of books instead of kings!",
+        "spot": "Look, a palace full of books: the Newark Public Library!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newark-broad-street-station",
+      "qid": "Q7016633",
+      "osm": false,
+      "name": "Newark Broad Street Station",
+      "kind": "station",
+      "lat": 40.74722,
+      "lon": -74.17222,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newark-broad-street-station-day.png",
+        "night": "assets/landmarks/newark-broad-street-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Newark Broad Street Station is a red brick train station built in 1903. Its tall tower looks like a bell tower from Italy.",
+        "spot": "There's the brick tower of Broad Street Station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-newark-building",
+      "qid": "Q6974579",
+      "osm": false,
+      "name": "National Newark Building",
+      "kind": "skyscraper",
+      "lat": 40.73665,
+      "lon": -74.17103,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "newark-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-newark-building-day.png",
+        "night": "assets/landmarks/national-newark-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The National Newark Building has been Newark's tallest building since 1931. Its top, with columns and steps, copies an ancient wonder of the world!",
+        "spot": "Look up! Newark's tallest building, the National Newark Building."
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "irvington-park",
+      "qid": "Q34838133",
+      "osm": false,
+      "name": "Irvington Park",
+      "kind": "park",
+      "lat": 40.72002,
+      "lon": -74.22816,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hillside-maplewood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/irvington-park-day.png",
+        "night": "assets/landmarks/irvington-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Irvington Park has a big pond in the middle, with grassy slopes and paths all around it. A lovely spot for a walk!",
+        "spot": "There's Irvington Park and its pond!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "maplewood-memorial-park",
+      "qid": null,
+      "osm": true,
+      "name": "Maplewood Memorial Park",
+      "kind": "park",
+      "lat": 40.73044,
+      "lon": -74.27409,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hillside-maplewood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/maplewood-memorial-park-day.png",
+        "night": "assets/landmarks/maplewood-memorial-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Maplewood's Memorial Park has a big green lawn, tall shady trees and a pond. The whole town comes here to celebrate the Fourth of July!",
+        "spot": "Look, Maplewood's big green park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "alice-austen-house",
+      "qid": "Q4725724",
+      "osm": false,
+      "name": "Alice Austen House",
+      "kind": "museum",
+      "lat": 40.61512,
+      "lon": -74.06304,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-north",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/alice-austen-house-day.png",
+        "night": "assets/landmarks/alice-austen-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Alice Austen loved taking photographs over a hundred years ago. Her cozy little house by the water is now a museum full of her pictures.",
+        "spot": "There's Alice Austen's cottage by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "st-george-theatre",
+      "qid": null,
+      "osm": true,
+      "name": "St. George Theatre",
+      "kind": "theatre",
+      "lat": 40.64228,
+      "lon": -74.07754,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-north",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/st-george-theatre-day.png",
+        "night": "assets/landmarks/st-george-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The St. George Theatre opened in 1929. Inside, it is decorated like a fancy palace, with gold all around.",
+        "spot": "Look, the St. George Theatre and its tall sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wolfes-pond-park",
+      "qid": "Q2588966",
+      "osm": false,
+      "name": "Wolfe's Pond Park",
+      "kind": "park",
+      "lat": 40.52475,
+      "lon": -74.19462,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-south",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wolfes-pond-park-day.png",
+        "night": "assets/landmarks/wolfes-pond-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Wolfe's Pond Park has a sandy beach on the bay and a calm pond in the woods, so you can visit two kinds of water in one park.",
+        "spot": "Look, Wolfe's Pond Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "seguine-mansion",
+      "qid": "Q7446373",
+      "osm": false,
+      "name": "Seguine Mansion",
+      "kind": "museum",
+      "lat": 40.51521,
+      "lon": -74.19757,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-south",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/seguine-mansion-day.png",
+        "night": "assets/landmarks/seguine-mansion-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Seguine Mansion is a grand white house with tall columns, built in the 1830s near the water. Today it is a museum you can visit.",
+        "spot": "There's the big white Seguine Mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "blue-heron-park-preserve",
+      "qid": "Q4929218",
+      "osm": false,
+      "name": "Blue Heron Park Preserve",
+      "kind": "park",
+      "lat": 40.53193,
+      "lon": -74.18079,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-south",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/blue-heron-park-preserve-day.png",
+        "night": "assets/landmarks/blue-heron-park-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Blue Heron Park has ponds, woods and wetlands. Tall blue herons come here to wade and fish in the shallow water.",
+        "spot": "Look for herons at Blue Heron Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sunset-park",
+      "qid": null,
+      "osm": true,
+      "name": "Sunset Park",
+      "kind": "park",
+      "lat": 40.64798,
+      "lon": -74.00375,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bay-ridge-sunset-park",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sunset-park-day.png",
+        "night": "assets/landmarks/sunset-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sunset Park sits on one of the highest hills in Brooklyn. From the top you can see the Statue of Liberty and the tall towers of Manhattan.",
+        "spot": "Look, Sunset Park up on its hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "shore-park-and-parkway",
+      "qid": "Q34861055",
+      "osm": false,
+      "name": "Shore Park and Parkway",
+      "kind": "park",
+      "lat": 40.62509,
+      "lon": -74.04104,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bay-ridge-sunset-park",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/shore-park-and-parkway-day.png",
+        "night": "assets/landmarks/shore-park-and-parkway-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This long park by the water runs right under the giant Verrazzano-Narrows Bridge. Big ships sail past on their way into the harbor.",
+        "spot": "Look, the long path beside the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "narrows-botanical-gardens",
+      "qid": "Q115815779",
+      "osm": false,
+      "name": "Narrows Botanical Gardens",
+      "kind": "garden",
+      "lat": 40.6374,
+      "lon": -74.03665,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bay-ridge-sunset-park",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/narrows-botanical-gardens-day.png",
+        "night": "assets/landmarks/narrows-botanical-gardens-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Neighbors who volunteer look after the Narrows Botanical Gardens, a park full of flower beds right beside the water.",
+        "spot": "Look, the Narrows Botanical Gardens!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bayonne-public-library",
+      "qid": "Q4874699",
+      "osm": false,
+      "name": "Bayonne Public Library",
+      "kind": "library",
+      "lat": 40.67172,
+      "lon": -74.11566,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bayonne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bayonne-public-library-day.png",
+        "night": "assets/landmarks/bayonne-public-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bayonne's library opened in 1904. Andrew Carnegie, a rich man who loved books, helped pay for it, just like many libraries across America.",
+        "spot": "Look, Bayonne's grand old library with its row of columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stephen-r-gregg-park",
+      "qid": null,
+      "osm": true,
+      "name": "Stephen R. Gregg Park",
+      "kind": "park",
+      "lat": 40.68205,
+      "lon": -74.11405,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bayonne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stephen-r-gregg-park-day.png",
+        "night": "assets/landmarks/stephen-r-gregg-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big park sits right on Newark Bay. People fish from its pier and watch big ships sail by.",
+        "spot": "There's Stephen R. Gregg Park, right by the bay!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "chief-john-t-brennan-fire-museum",
+      "qid": "Q4874700",
+      "osm": false,
+      "name": "Chief John T. Brennan Fire Museum",
+      "kind": "museum",
+      "lat": 40.68102,
+      "lon": -74.10445,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bayonne-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/chief-john-t-brennan-fire-museum-day.png",
+        "night": "assets/landmarks/chief-john-t-brennan-fire-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old firehouse was built in 1875. Now it is a fire museum, full of things firefighters used long ago.",
+        "spot": "Look, Bayonne's old firehouse, now a fire museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hamilton-park",
+      "qid": null,
+      "osm": true,
+      "name": "Hamilton Park",
+      "kind": "park",
+      "lat": 40.72767,
+      "lon": -74.04509,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hamilton-park-day.png",
+        "night": "assets/landmarks/hamilton-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hamilton Park is an old-fashioned park from Victorian times, with a big gazebo in the middle, a playground and a dog run.",
+        "spot": "Look, Hamilton Park and its big gazebo!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "van-vorst-park",
+      "qid": null,
+      "osm": true,
+      "name": "Van Vorst Park",
+      "kind": "park",
+      "lat": 40.71807,
+      "lon": -74.04715,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/van-vorst-park-day.png",
+        "night": "assets/landmarks/van-vorst-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Van Vorst Park was planted more than 150 years ago! It has a pretty old iron fountain, a gazebo and a playground.",
+        "spot": "There's Van Vorst Park and its fountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pier-c-park",
+      "qid": null,
+      "osm": true,
+      "name": "Pier C Park",
+      "kind": "park",
+      "lat": 40.74018,
+      "lon": -74.02576,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "jersey-city-downtown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pier-c-park-day.png",
+        "night": "assets/landmarks/pier-c-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park is built on a pier out in the Hudson River. It has a playground, a rope net to climb and splash fountains for hot days.",
+        "spot": "Look, Pier C Park, out on the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "barron-arts-center",
+      "qid": "Q110820034",
+      "osm": false,
+      "name": "Barron Arts Center",
+      "kind": "museum",
+      "lat": 40.56103,
+      "lon": -74.27358,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "woodbridge-perth-amboy-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/barron-arts-center-day.png",
+        "night": "assets/landmarks/barron-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This brownstone building opened in 1877 as the first free library in Middlesex County. Today it's an arts center with art shows inside.",
+        "spot": "Look, the Barron Arts Center and its pointy tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "perth-amboy-city-hall",
+      "qid": "Q7170811",
+      "osm": false,
+      "name": "Perth Amboy City Hall",
+      "kind": "city_hall",
+      "lat": 40.50638,
+      "lon": -74.26533,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "woodbridge-perth-amboy-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/perth-amboy-city-hall-day.png",
+        "night": "assets/landmarks/perth-amboy-city-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Perth Amboy's City Hall is one of the oldest city halls in America that is still used today. Its story goes back more than 300 years!",
+        "spot": "There's Perth Amboy's old City Hall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

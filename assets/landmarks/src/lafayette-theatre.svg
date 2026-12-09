@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lafayette Theatre, Suffern: the 1920s brick movie theatre on the main street, with its tall glowing blade sign, the marquee ringed with light bulbs and the doors underneath. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="110" ry="22" opacity=".7"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M204 200 L218 191 V68 L204 77 Z"/>
+  <path class="stone-side ln" d="M48 77 L62 68 H218 L204 77 Z"/>
+  <path class="brick ln" d="M48 200 V77 H204 V200 Z"/>
+  <path class="stone ln" d="M45 86 V76 H207 V86 Z"/>
+  <path class="stone" d="M48 128 h156 v4 h-156 z"/>
+  <path class="ln-thin" d="M48 132 H204"/>
+  <!-- upper windows -->
+  <g class="stone ln"><path d="M60 122 V100 A8 8 0 0 1 76 100 V122 Z M84 122 V100 A8 8 0 0 1 100 100 V122 Z M152 122 V100 A8 8 0 0 1 168 100 V122 Z M176 122 V100 A8 8 0 0 1 192 100 V122 Z"/></g>
+  <g class="window"><path d="M63 120 V100 A5 5 0 0 1 73 100 V120 Z M87 120 V100 A5 5 0 0 1 97 100 V120 Z M155 120 V100 A5 5 0 0 1 165 100 V120 Z M179 120 V100 A5 5 0 0 1 189 100 V120 Z"/></g>
+  <!-- the tall blade sign, standing out from the front -->
+  <path class="roof-side ln" d="M134 150 L142 146 V36 L134 40 Z"/>
+  <path class="roof ln" d="M112 150 V40 H134 V150 Z"/>
+  <path class="gold ln" d="M116 46 h14 v98 h-14 z"/>
+  <g class="light"><circle cx="123" cy="54" r="2.4"/><circle cx="123" cy="68" r="2.4"/><circle cx="123" cy="82" r="2.4"/><circle cx="123" cy="96" r="2.4"/><circle cx="123" cy="110" r="2.4"/><circle cx="123" cy="124" r="2.4"/><circle cx="123" cy="138" r="2.4"/></g>
+  <path class="roof ln" d="M110 40 L123 26 L136 40 Z"/>
+  <!-- the marquee over the doors -->
+  <path class="roof-side ln" d="M214 152 L222 147 V166 L214 171 Z"/>
+  <path class="stone ln" d="M38 152 H214 V171 H38 Z"/>
+  <path class="gold ln" d="M44 156 H208 V167 H44 Z"/>
+  <path class="roof ln" d="M38 148 H214 V152 H38 Z M38 171 H214 V175 H38 Z"/>
+  <g class="light"><circle cx="46" cy="150" r="2"/><circle cx="62" cy="150" r="2"/><circle cx="78" cy="150" r="2"/><circle cx="94" cy="150" r="2"/><circle cx="110" cy="150" r="2"/><circle cx="126" cy="150" r="2"/><circle cx="142" cy="150" r="2"/><circle cx="158" cy="150" r="2"/><circle cx="174" cy="150" r="2"/><circle cx="190" cy="150" r="2"/><circle cx="206" cy="150" r="2"/></g>
+  <g class="light"><circle cx="46" cy="173" r="2"/><circle cx="62" cy="173" r="2"/><circle cx="78" cy="173" r="2"/><circle cx="94" cy="173" r="2"/><circle cx="110" cy="173" r="2"/><circle cx="126" cy="173" r="2"/><circle cx="142" cy="173" r="2"/><circle cx="158" cy="173" r="2"/><circle cx="174" cy="173" r="2"/><circle cx="190" cy="173" r="2"/><circle cx="206" cy="173" r="2"/></g>
+  <!-- the doors and poster cases -->
+  <g class="window"><path d="M92 200 V180 H112 V200 Z M116 200 V180 H136 V200 Z M140 200 V180 H160 V200 Z"/></g>
+  <path class="ln-thin" d="M102 180 V200 M126 180 V200 M150 180 V200"/>
+  <g class="stone ln"><path d="M60 196 V180 H78 V196 Z M174 196 V180 H192 V196 Z"/></g>
+  <g class="copper"><path d="M63 193 V183 H75 V193 Z M177 193 V183 H189 V193 Z"/></g>
+</svg>

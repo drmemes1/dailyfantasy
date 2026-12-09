@@ -1,6 +1,7 @@
 // Tester tools (tester.html, docs/LISTENING.md): the owner's tester mode and the on-device speech bench.
 // Parked only, like every grown-up screen. Nothing here records to storage or sends audio or words anywhere: clips are
 // synthetic voices shipped with the game; "Try your own voice" keeps three seconds in memory and forgets them.
+import { trimSilence } from '../engine/voice/ondevice';
 import { getClient, sendSignInCode, verifySignInCode } from '../backend/client';
 import MODELS from '../../listen/models.json';
 
@@ -124,18 +125,7 @@ function withRoadNoise(a: Float32Array, snrDb = 5): Float32Array {
   const voice = rms(a.filter(v => Math.abs(v) > 0.01)), k = voice / rms(n) / Math.pow(10, snrDb / 20);
   return a.map((v, i) => Math.max(-1, Math.min(1, v + n[i] * k)));
 }
-/** Trim the silence around the speech, as the game's listening window does when it decides an answer has ended. */
-export function trimSilence(a: Float32Array, rate = 16000): Float32Array {
-  const f = Math.round(rate * 0.02), rms: number[] = [];
-  for (let i = 0; i + f <= a.length; i += f) { let s = 0; for (let j = i; j < i + f; j++) s += a[j] * a[j]; rms.push(Math.sqrt(s / f)); }
-  if (!rms.length) return a;
-  const sorted = [...rms].sort((x, y) => x - y), floor = sorted[Math.floor(sorted.length * 0.2)], top = sorted[sorted.length - 1];
-  const thr = floor + (top - floor) * 0.2;
-  const first = rms.findIndex(v => v > thr), last = rms.length - 1 - [...rms].reverse().findIndex(v => v > thr);
-  if (first < 0) return a;
-  const pad = Math.round(rate * 0.15);
-  return a.slice(Math.max(0, first * f - pad), Math.min(a.length, (last + 1) * f + pad));
-}
+export { trimSilence };
 const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
 const heard = (text: string, accept: string[]) => accept.some(a => (' ' + norm(text) + ' ').includes(' ' + norm(a) + ' ') || norm(text).includes(norm(a)));
 

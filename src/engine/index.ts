@@ -21,12 +21,13 @@ export { createSaved, VERSION as SAVED_VERSION } from './saved';
 export type { Saved, SavedName } from './saved';
 export { createCollection, cardsFrom, isNight, UNCOMMON_AFTER } from './collections';
 export type { Card, Collection, Where, Find, Category } from './collections';
-export { createWallet, earnGems, GEMS } from './economy';
+export { createWallet, earnStars, earnGems, STARS, GEMS } from './economy';
+export type { Shop, ShopItem } from './economy/shop';
 export { checkBundle } from '../content/schema';
-export { loadScreens, loadAi, loadSurprises, loadTesla } from './lazy';
+export { loadScreens, loadAi, loadSurprises, loadTesla, loadShop, loadConvert, loadGarage, loadAsk, loadWelcome } from './lazy';
 export { LEVELS, MIX, levelOf, nextDifficulty } from './questions/mix';
-export { createVoice, createGate, scriptedSpeech, serverSpeech, understand, matchAnswer, openMicrophone } from './voice';
-export type { BrowserMic, Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
+export { createVoice, createGate, scriptedSpeech, serverSpeech, onDeviceSpeech, understand, matchAnswer, openMicrophone } from './voice';
+export type { OnDeviceSpeech, BrowserMic, Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
 export type { GrooScreens, GrooAi, GrooSurprises, GrooTesla } from './lazy';
 export type { Wallet, Tx, Reason } from './economy';
 

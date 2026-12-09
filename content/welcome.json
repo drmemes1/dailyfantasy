@@ -1,0 +1,43 @@
+{
+  "about": "Juniper's greetings and how-to lines (docs/WELCOME.md), behind the welcomeTiers flag. Each line has an id (it names the recording; never change it once published), a tier and say. Tiers: first (the full introduction, first trip only), howto (how to play: after the first introduction, and whenever someone asks how to play), newcomer (a new rider joins a family that has played before; Juniper says their name first when it is recorded), short (the short how-to, after newcomer and returning), early (trips 2 to 5, followed by one tip), tip (one new tip each early trip, in order), returning (back after 30 days or more), regular (after a rider's first name), and last_stars, last_cards, last_places (something from last time, after regular). Several lines per tier: a line never plays twice in a row. Never a child's name in a line: names are said separately, on the device.",
+  "lines": [
+    {"id": "w_first1", "tier": "first", "say": "Welcome to Groo! I'm Juniper, your trail guide. As we drive, we'll find treasures, and every treasure comes with a question."},
+    {"id": "w_first2", "tier": "first", "say": "Hello, explorers! I'm Juniper the fox, and I'll be your guide today. Out on the road there are treasures to find, and each one has a question inside."},
+
+    {"id": "w_howto1", "tier": "howto", "say": "Here's how to play. When I ask a question, the little microphone lights up. Then say your answer out loud. Get it right and you earn a star. If you want to hear the question again, just say: again. And if you ever forget, ask me: how do I play?"},
+    {"id": "w_howto2", "tier": "howto", "say": "It's easy. Listen for my question, wait for the microphone light, and say your answer nice and clearly. A right answer earns a star. Say: again, if you'd like to hear it twice. And you can always ask me: how do I play?"},
+
+    {"id": "w_newcomer1", "tier": "newcomer", "say": "This is your very first ride with us. Welcome aboard!"},
+    {"id": "w_newcomer2", "tier": "newcomer", "say": "A brand new explorer! How lovely. Welcome to the team."},
+    {"id": "w_newcomer3", "tier": "newcomer", "say": "We have someone new with us today. Welcome, welcome!"},
+
+    {"id": "w_short1", "tier": "short", "say": "Quick reminder: listen for the question, then say your answer out loud. Right answers earn stars."},
+    {"id": "w_short2", "tier": "short", "say": "Here's the short version: when the microphone lights up, say your answer. Get it right for a star."},
+
+    {"id": "w_early1", "tier": "early", "say": "Hello again, explorers! Ready for more treasure?"},
+    {"id": "w_early2", "tier": "early", "say": "You're back! Let's see what we can find today."},
+    {"id": "w_early3", "tier": "early", "say": "Lovely to see you again. Eyes open, ears ready!"},
+
+    {"id": "w_tip1", "tier": "tip", "say": "Here's a tip: when we pass a real place, I might ask if you'd like a fun fact. Just say yes!"},
+    {"id": "w_tip2", "tier": "tip", "say": "Here's a tip: if you'd like to hear a question again, just say: again."},
+    {"id": "w_tip3", "tier": "tip", "say": "Here's a tip: when we stop, tap the map to visit the garage and see your stars."},
+    {"id": "w_tip4", "tier": "tip", "say": "Here's a tip: places you learn about are kept in your collection, in the garage."},
+    {"id": "w_tip5", "tier": "tip", "say": "Here's a tip: nobody needs to be fast. Take your time, and think it through."},
+
+    {"id": "w_returning1", "tier": "returning", "say": "Welcome back! It's been a little while. I've missed our adventures."},
+    {"id": "w_returning2", "tier": "returning", "say": "Oh, hello! It's been ages. Let's get back on the treasure trail."},
+    {"id": "w_returning3", "tier": "returning", "say": "There you are! It has been a while. Shall we explore?"},
+
+    {"id": "w_regular1", "tier": "regular", "say": "Hello, my friend! Off we go."},
+    {"id": "w_regular2", "tier": "regular", "say": "Good to see you! Treasure hunting time."},
+    {"id": "w_regular3", "tier": "regular", "say": "Welcome back, explorer. Let's find something wonderful."},
+    {"id": "w_regular4", "tier": "regular", "say": "Hello again! I've been looking forward to this."},
+
+    {"id": "w_last_stars1", "tier": "last_stars", "say": "Last time you earned some lovely stars. Let's find more!"},
+    {"id": "w_last_stars2", "tier": "last_stars", "say": "Remember all those stars from last time? Brilliant work."},
+    {"id": "w_last_cards1", "tier": "last_cards", "say": "Last time you found a new card for your book. I wonder what we'll find today."},
+    {"id": "w_last_cards2", "tier": "last_cards", "say": "Your card book grew last time! Maybe another one today."},
+    {"id": "w_last_places1", "tier": "last_places", "say": "Last time you learned about a real place. There's always more to discover."},
+    {"id": "w_last_places2", "tier": "last_places", "say": "Remember the place we learned about last time? Let's find another."}
+  ]
+}

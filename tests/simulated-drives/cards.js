@@ -54,26 +54,26 @@ module.exports = [
     await p.close();
   }],
 
-  ['gems: a ride is bought once in the garage, with a second tap', async (b, U, c) => {
+  ['stars: a ride is bought once in the garage, with a second tap', async (b, U, c) => {
     const p = await open(b, U, '?flags=economy');
     await p.waitForFunction(() => typeof Flags !== 'undefined' && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
     await p.evaluate(() => Groo.engine.wallet.apply({ rewardKey: 'test:1', amount: 30, reason: 'discovery', ref: 'c-cow' }));
     await garage(p);
     await p.waitForSelector('#shapes button[data-id="plane"]');
     const tile = id => p.evaluate(i => { const b = document.querySelector(`#shapes button[data-id="${i}"]`); return { locked: b.classList.contains('locked'), small: b.querySelector('small').textContent, pressed: b.getAttribute('aria-pressed') }; }, id);
-    c.ok((await tile('plane')).small === '40 gems' && (await tile('sedan')).small === 'Sedan', 'priced rides show their price; free ones do not');
+    c.ok((await tile('plane')).small === '40 stars' && (await tile('sedan')).small === 'Sedan', 'priced rides show their price; free ones do not');
     await p.click('#shapes button[data-id="plane"]');
-    c.ok((await p.textContent('#gemNote')) === 'Tap Breeze again to buy it for 40 gems.', 'the first tap only asks');
+    c.ok((await p.textContent('#starNote')) === 'Tap Breeze again to buy it for 40 stars.', 'the first tap only asks');
     await p.click('#shapes button[data-id="plane"]');
-    c.ok(/Not enough gems/.test(await p.textContent('#gemNote')) && (await tile('plane')).pressed === 'false', 'not enough gems: nothing is bought');
+    c.ok(/Not enough stars/.test(await p.textContent('#starNote')) && (await tile('plane')).pressed === 'false', 'not enough stars: nothing is bought');
     await p.click('#shapes button[data-id="jetski"]'); await p.click('#shapes button[data-id="jetski"]');
-    c.ok((await tile('jetski')).pressed === 'true' && (await p.textContent('#gemCount')) === '5', 'two taps buy the jet ski: 30 - 25 = 5 gems');
+    c.ok((await tile('jetski')).pressed === 'true' && (await p.textContent('#starCount')) === '5', 'two taps buy the jet ski: 30 - 25 = 5 stars');
     await p.click('#shapes button[data-id="sedan"]');
     c.ok(!(await tile('jetski')).locked, 'a ride bought stays unlocked');
     await p.reload();
     await p.waitForFunction(() => typeof Flags !== 'undefined' && Flags.on('economy') && Groo.engine.saved.backend() === 'indexeddb', null, { timeout: 20000 });
     const w = await p.evaluate(() => ({ balance: Groo.engine.wallet.balance(), bought: Groo.engine.wallet.bought(), again: Groo.engine.wallet.apply({ rewardKey: 'test:1', amount: 30, reason: 'discovery', ref: 'c-cow' }).ok }));
-    c.ok(w.balance === 5 && w.bought.join() === 'ride:jetski', 'after a reload: 5 gems, the jet ski still bought');
+    c.ok(w.balance === 5 && w.bought.join() === 'ride:jetski', 'after a reload: 5 stars, the jet ski still bought');
     c.ok(!w.again, 'a reward key already counted adds nothing after a reload');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();

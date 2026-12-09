@@ -1,12 +1,12 @@
 // Understanding what a player said, on the device (step F8, decision D4).
 //
 // This runs first on every transcript, from any speech-to-text provider. It is fast, free, private and works offline:
-// - commands: pause, resume, repeat, skip, a hint, "tell me more", how many gems, a different game, a topic wish;
+// - commands: pause, resume, repeat, skip, a hint, "tell me more", how many stars (the `gems` command), a different game, a topic wish;
 // - answers: by meaning, not exact words. "I think it's a dinosaur" matches "Dinosaur", and the matching forgives the way
 //   young children say words ("fwog" for frog, "wion" for lion) and how speech-to-text spells them.
 // Only what this can't settle goes to the conversation provider (src/engine/ai), inside the encounter's limits.
 
-export type Command = 'pause' | 'resume' | 'repeat' | 'skip' | 'hint' | 'more' | 'gems' | 'switch_game' | 'dont_know';
+export type Command = 'pause' | 'resume' | 'repeat' | 'skip' | 'hint' | 'more' | 'gems' | 'switch_game' | 'dont_know' | 'howto';
 export type Verdict = 'right' | 'close' | 'wrong';
 export type Understanding =
   | { kind: 'command'; command: Command }
@@ -167,8 +167,10 @@ const has = (s: string, ...re: RegExp[]) => re.some(r => r.test(s));
 /** A command or a wish, if the words clearly say one. Precise on purpose: an answer must never be taken for a command. */
 export function command(text: string): Understanding | null {
   const s = ' ' + normalize(text) + ' ';
+  // "How do I play?" or just "help": Juniper explains how to play again (docs/WELCOME.md)
+  if (has(s, /^ help $/, /^ help (please|juniper) $/, / how (do|does|can) (i|we|you) play/, / how (does|do) (this|it|the game) work/, / how to play /, / what (do|should) (i|we) do /, / (dont|don't|do not) know how to play/)) return { kind: 'command', command: 'howto' };
   if (has(s, / (give|get|have|need|want) (me |us )?(a |another |one more )?(hint|clue)/, / hint /, / clue /, / help me /, / can you help /)) return { kind: 'command', command: 'hint' };
-  if (has(s, / how many (gems|jewels)/, / my gems /, / our gems /, / gems do (i|we) have/)) return { kind: 'command', command: 'gems' };
+  if (has(s, / how many (gems|jewels|stars)/, / my (gems|stars) /, / our (gems|stars) /, / (gems|stars) do (i|we) have/)) return { kind: 'command', command: 'gems' };
   if (has(s, / (different|another|other|new) game/, / play something else/, / something else to play/, / change (the )?game/)) return { kind: 'command', command: 'switch_game' };
   if (has(s, / tell (me|us) more/, / more about /, / why is (it|that)/, / how come /, / what else /)) return { kind: 'command', command: 'more' };
   if (has(s, / (say|read) (it|that) again/, / repeat /, / one more time /, / what did you say/, / pardon /, / come again /, /^ again $/)) return { kind: 'command', command: 'repeat' };

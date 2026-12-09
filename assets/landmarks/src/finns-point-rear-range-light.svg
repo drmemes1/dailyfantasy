@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Finn's Point Rear Range Light: the tall dark iron lighthouse with its slanted legs and cross braces, a centre stair column and a lantern room, standing in a marshy field. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="82" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="104" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="104" ry="22" opacity=".35"/>
+  <path class="water ln" d="M40 214 C70 204 100 220 126 212 C150 206 170 218 200 214 L196 222 C170 226 150 216 126 222 C100 228 72 214 44 222 Z"/>
+  <!-- the centre column -->
+  <path class="steel-side ln" d="M124 198 L132 198 L132 46 L124 46 Z"/>
+  <!-- the slanted iron legs -->
+  <path class="cable ln" d="M88 200 L118 44 M168 200 L138 44 M108 202 L122 44 M148 202 L134 44" stroke-width="5"/>
+  <path class="steel-dark ln" d="M84 200 L92 200 L120 44 L116 44 Z"/>
+  <path class="steel-dark ln" d="M164 200 L172 200 L140 44 L136 44 Z"/>
+  <!-- cross braces -->
+  <path class="cable ln-thin" d="M92 180 L164 160 M92 160 L164 180 M96 140 L158 122 M96 122 L158 140 M102 104 L152 88 M102 88 L152 104 M108 72 L146 58 M108 58 L146 72"/>
+  <path class="cable ln-thin" d="M92 180 H164 M96 140 H158 M102 104 H152 M108 72 H146" stroke-width="3"/>
+  <!-- gallery and lantern -->
+  <path class="steel-dark ln" d="M108 46 L148 46 L144 40 L112 40 Z"/>
+  <path class="cable ln-thin" d="M108 40 V34 H148 V40 M118 34 V40 M128 34 V40 M138 34 V40"/>
+  <path class="steel-dark ln" d="M116 40 L140 40 L140 24 L116 24 Z"/>
+  <path class="window" d="M119 38 L137 38 L137 26 L119 26 Z"/>
+  <path class="steel-dark ln" d="M112 24 L144 24 L128 12 Z"/>
+  <circle class="steel-dark ln" cx="128" cy="10" r="3"/>
+  <!-- the small door house at the foot -->
+  <path class="steel-side ln" d="M140 202 L146 198 V184 L140 188 Z"/>
+  <path class="steel ln" d="M116 202 V188 H140 V202 Z"/>
+  <path class="steel-dark ln" d="M114 188 L142 188 L148 184 L120 184 Z"/>
+  <path class="window" d="M124 202 V192 h8 v10 z"/>
+  <!-- marsh grass -->
+  <path class="ln-thin" d="M50 200 l-3 -10 M54 200 l0 -12 M58 200 l3 -10 M196 202 l-3 -10 M200 202 l0 -12 M204 202 l3 -10"/>
+</svg>

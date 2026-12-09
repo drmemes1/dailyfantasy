@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hammonasset Beach State Park: a long curving sandy beach on Long Island Sound, a wooden boardwalk behind the dunes, a beach pavilion and bright umbrellas. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the sea -->
+  <path class="water ln" d="M8 96 C70 88 180 88 248 96 L248 150 C180 140 90 150 8 160 Z"/>
+  <path class="water-dark" d="M8 140 C80 132 180 128 248 134 L248 150 C180 140 90 150 8 160 Z" opacity=".6"/>
+  <path class="light" d="M30 110 h24 v2 h-24 z M90 104 h30 v2 h-30 z M160 110 h26 v2 h-26 z M210 102 h20 v2 h-20 z M60 126 h22 v2 h-22 z M190 124 h24 v2 h-24 z" opacity=".7"/>
+  <!-- the waves at the edge -->
+  <path class="light ln" d="M8 160 C30 152 46 160 66 154 C86 148 102 156 124 150 C146 144 166 152 188 146 C208 142 228 148 248 144 L248 150 C228 154 208 148 188 152 C166 158 146 150 124 156 C102 162 86 154 66 160 C46 166 30 158 8 166 Z"/>
+  <!-- the sand -->
+  <path class="sand ln" d="M8 164 C60 154 150 146 248 148 L248 196 C170 196 80 204 8 212 Z"/>
+  <!-- dune grass -->
+  <path class="grass ln" d="M8 206 C60 198 140 190 248 190 L248 214 C170 220 90 222 8 224 Z"/>
+  <path class="ln-thin" d="M30 206 l-3 -9 M34 205 l1 -10 M38 205 l4 -8 M200 192 l-3 -9 M204 191 l1 -10 M208 191 l4 -8 M120 198 l-3 -8 M124 197 l2 -9"/>
+  <!-- the boardwalk -->
+  <path class="stone-side ln" d="M8 196 C80 188 170 180 248 180 L248 188 C170 188 80 196 8 204 Z"/>
+  <path class="ln-thin" d="M30 194 v8 M60 191 v8 M90 188 v8 M120 186 v8 M150 184 v8 M180 183 v7 M210 182 v7 M240 181 v7"/>
+  <!-- the beach pavilion -->
+  <path class="stone-side ln" d="M196 184 L206 178 V150 L196 156 Z"/>
+  <path class="stone ln" d="M148 184 V156 H196 V184 Z"/>
+  <path class="window" d="M154 164 h10 v12 h-10 z M168 164 h10 v12 h-10 z M182 164 h8 v12 h-8 z"/>
+  <path class="roof ln" d="M140 158 L156 136 H198 L210 152 L200 158 Z"/>
+  <path class="roof-side ln" d="M198 136 L210 152 L200 158 L190 140 Z"/>
+  <!-- umbrellas -->
+  <path class="ln" d="M54 182 V160 M102 176 V154" fill="none"/>
+  <path class="flame ln" d="M38 162 Q54 144 70 162 Z"/>
+  <path class="gold ln" d="M86 156 Q102 138 118 156 Z"/>
+  <path class="light" d="M50 150 Q54 147 58 150 L56 162 L52 162 Z M98 144 Q102 141 106 144 L104 156 L100 156 Z" opacity=".7"/>
+</svg>

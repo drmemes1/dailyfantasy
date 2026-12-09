@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Stephen R. Gregg Park: a big green county park on the shore of Newark Bay, with lawns, tall trees, a waterfront path and a fishing pier reaching out into the bay. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="102" ry="16"/>
+  <!-- the bay behind -->
+  <path class="water ln" d="M14 150 Q20 98 92 92 Q170 86 222 104 Q250 118 244 150 Z"/>
+  <path class="water-dark" d="M24 140 Q128 128 238 140 L244 150 H14 Z" opacity=".45"/>
+  <path class="light" d="M46 112 h20 M168 100 h22 M100 118 h14" opacity=".6"/>
+  <!-- the fishing pier, out into the bay -->
+  <path class="steel-dark ln" d="M166 146 v10 h4 v-10 z M184 128 v10 h4 v-10 z M202 112 v10 h4 v-10 z"/>
+  <path class="stone-side ln" d="M146 156 L200 102 H214 L162 156 Z"/>
+  <path class="stone ln" d="M146 152 L198 100 H212 L160 152 Z"/>
+  <path class="ln-thin cable" d="M146 146 L196 96 M160 146 L210 96 M172 134 V140 M186 120 V126 M198 108 V114"/>
+  <!-- the lawn -->
+  <ellipse class="grass ln" cx="128" cy="180" rx="122" ry="42"/>
+  <ellipse class="grass-dark" cx="128" cy="190" rx="122" ry="32" opacity=".35"/>
+  <!-- the waterfront path along the shore -->
+  <path class="stone-side ln" d="M12 168 Q128 140 244 168 L242 174 Q128 148 14 174 Z"/>
+  <path class="sand ln" d="M22 188 Q128 166 234 188 L230 196 Q128 176 26 196 Z"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M42 186 v-18 h6 v18 z M206 188 v-18 h6 v18 z M98 178 v-12 h5 v12 z"/>
+  <circle class="tree ln" cx="45" cy="148" r="26"/>
+  <circle class="tree-dark ln" cx="76" cy="160" r="14"/>
+  <circle class="tree ln" cx="100" cy="156" r="14"/>
+  <circle class="tree ln" cx="209" cy="150" r="24"/>
+  <path class="tree-dark" d="M51 124 A24 24 0 0 1 53 172 A26 26 0 0 0 51 124 Z M215 128 A22 22 0 0 1 217 172 A24 24 0 0 0 215 128 Z" opacity=".9"/>
+  <!-- lamp and bench -->
+  <path class="steel-dark ln" d="M134 204 V172"/>
+  <circle class="light ln" cx="134" cy="169" r="4"/>
+  <path class="roof ln" d="M150 204 h28 v-5 h-28 z"/>
+  <path class="steel-dark ln" d="M152 204 v5 M176 204 v5"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bayonne Public Library: the pale stone Carnegie library of 1904, classical, with a screen of columns across its entrance and tall windows either side. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="22" opacity=".35"/>
+  <!-- side face -->
+  <path class="stone-side ln" d="M218 194 L232 185 V95 L218 104 Z"/>
+  <path class="stone-dark ln" d="M24 104 L38 95 H232 L218 104 Z"/>
+  <!-- main block -->
+  <path class="stone ln" d="M24 194 V104 H218 V194 Z"/>
+  <path class="stone ln" d="M20 112 V102 H222 V112 Z"/>
+  <!-- balustrade on top -->
+  <path class="stone-side ln" d="M28 102 V92 H214 V102 Z"/>
+  <path class="ln-thin" d="M36 94 V100 M46 94 V100 M56 94 V100 M66 94 V100 M76 94 V100 M86 94 V100 M96 94 V100 M146 94 V100 M156 94 V100 M166 94 V100 M176 94 V100 M186 94 V100 M196 94 V100 M206 94 V100"/>
+  <!-- the raised centre with pediment -->
+  <path class="stone ln" d="M86 102 L121 78 L156 102 Z"/>
+  <path class="stone-side" d="M96 99 L121 83 L146 99 Z" opacity=".7"/>
+  <!-- base course -->
+  <path class="stone-dark" d="M24 180 H218 V194 H24 Z" opacity=".6"/>
+  <path class="ln-thin" d="M24 180 H218"/>
+  <!-- tall windows, left and right wings -->
+  <g class="stone-side ln">
+    <path d="M36 168 V132 A9 9 0 0 1 54 132 V168 Z M62 168 V132 A9 9 0 0 1 80 132 V168 Z M162 168 V132 A9 9 0 0 1 180 132 V168 Z M188 168 V132 A9 9 0 0 1 206 132 V168 Z"/>
+  </g>
+  <g class="window">
+    <path d="M39 166 V132 A6 6 0 0 1 51 132 V166 Z M65 166 V132 A6 6 0 0 1 77 132 V166 Z M165 166 V132 A6 6 0 0 1 177 132 V166 Z M191 166 V132 A6 6 0 0 1 203 132 V166 Z"/>
+  </g>
+  <!-- the dark entrance hall behind the columns -->
+  <path class="window" d="M92 180 V118 H150 V180 Z" opacity=".55"/>
+  <path class="stone-side ln" d="M110 180 V150 A11 11 0 0 1 132 150 V180 Z"/>
+  <path class="window" d="M113 180 V151 A8 8 0 0 1 129 151 V180 Z"/>
+  <!-- the screen of columns -->
+  <path class="stone ln" d="M86 118 H156 V112 H86 Z"/>
+  <g class="stone ln">
+    <path d="M90 178 V120 H99 V178 Z M104 178 V120 H113 V178 Z M129 178 V120 H138 V178 Z M143 178 V120 H152 V178 Z"/>
+  </g>
+  <path class="stone-side" d="M96 120 h3 v58 h-3 z M110 120 h3 v58 h-3 z M135 120 h3 v58 h-3 z M149 120 h3 v58 h-3 z" opacity=".9"/>
+  <path class="stone ln" d="M88 120 h13 v-4 h-13 z M102 120 h13 v-4 h-13 z M127 120 h13 v-4 h-13 z M141 120 h13 v-4 h-13 z"/>
+  <!-- steps -->
+  <path class="stone ln" d="M82 186 H160 V180 H82 Z"/>
+  <path class="stone-side ln" d="M76 194 H166 V186 H76 Z"/>
+  <!-- little trees -->
+  <circle class="tree ln" cx="18" cy="186" r="11"/>
+  <circle class="tree-dark ln" cx="238" cy="190" r="10"/>
+</svg>

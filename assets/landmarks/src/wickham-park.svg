@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wickham Park: wide rolling lawns and gardens from around the world, a pond crossed by a red Japanese-garden bridge, flower beds and a domed bird aviary. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="16"/>
+  <!-- rolling hills behind -->
+  <path class="grass-dark ln" d="M10 130 C50 104 100 100 140 114 C170 98 220 100 246 120 L246 140 L10 140 Z"/>
+  <g class="tree-dark ln"><circle cx="34" cy="122" r="11"/><circle cx="60" cy="112" r="12"/><circle cx="200" cy="108" r="12"/><circle cx="228" cy="118" r="10"/></g>
+  <!-- the park -->
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M24 128 L232 128 L246 200 L10 200 Z"/>
+  <!-- the pond -->
+  <path class="water ln" d="M80 150 C100 138 160 136 186 148 C202 156 196 176 170 180 C140 186 96 184 80 174 C70 166 70 156 80 150 Z"/>
+  <path class="water-dark" d="M86 172 C110 182 150 182 176 176 C150 188 100 186 86 172 Z" opacity=".7"/>
+  <!-- the red arched bridge -->
+  <path class="roof ln" d="M108 168 Q133 132 158 168 L152 168 Q133 142 114 168 Z"/>
+  <path class="roof-side ln" d="M108 168 H158 V172 H108 Z"/>
+  <path class="cable ln-thin" d="M112 158 Q133 128 154 158 M118 152 V160 M126 144 V152 M133 142 V150 M140 144 V152 M148 152 V160"/>
+  <!-- flower beds -->
+  <path class="sand ln" d="M26 184 C40 176 66 176 74 186 C66 194 36 194 26 184 Z"/>
+  <g class="flame"><circle cx="38" cy="184" r="3"/><circle cx="58" cy="182" r="3"/></g>
+  <g class="gold"><circle cx="48" cy="186" r="3"/><circle cx="66" cy="186" r="3"/></g>
+  <g class="roof"><circle cx="44" cy="180" r="2.5"/><circle cx="54" cy="188" r="2.5"/></g>
+  <!-- the domed aviary -->
+  <path class="steel ln" d="M188 192 V170 Q212 144 236 170 V192 Z"/>
+  <path class="glass" d="M192 190 V172 Q212 150 232 172 V190 Z" opacity=".6"/>
+  <path class="cable ln-thin" d="M202 190 V160 M212 190 V154 M222 190 V160 M192 178 H232"/>
+  <path class="steel-dark ln" d="M186 192 H238 V196 H186 Z"/>
+  <!-- trees -->
+  <g class="tree ln"><circle cx="40" cy="146" r="10"/><circle cx="214" cy="138" r="10"/><circle cx="96" cy="196" r="7"/></g>
+  <g class="tree-dark ln"><circle cx="56" cy="140" r="8"/></g>
+</svg>

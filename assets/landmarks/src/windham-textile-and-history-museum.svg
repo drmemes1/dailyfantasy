@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Windham Textile and History Museum: the long brick thread-mill buildings of Willimantic, with rows of tall windows, a stair tower, and a giant spool of thread out front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <!-- the long mill -->
+  <path class="brick-side ln" d="M222 196 L236 188 V96 L222 104 Z"/>
+  <path class="roof-side ln" d="M26 104 L40 96 H236 L222 104 Z"/>
+  <path class="brick ln" d="M26 196 V104 H222 V196 Z"/>
+  <path class="stone" d="M26 132 h196 v3 h-196 z M26 162 h196 v3 h-196 z"/>
+  <path class="ln-thin" d="M26 135 H222 M26 165 H222"/>
+  <g class="window">
+    <path d="M36 112 h8 v14 h-8 z M52 112 h8 v14 h-8 z M68 112 h8 v14 h-8 z M84 112 h8 v14 h-8 z M156 112 h8 v14 h-8 z M172 112 h8 v14 h-8 z M188 112 h8 v14 h-8 z M204 112 h8 v14 h-8 z"/>
+    <path d="M36 141 h8 v15 h-8 z M52 141 h8 v15 h-8 z M68 141 h8 v15 h-8 z M84 141 h8 v15 h-8 z M156 141 h8 v15 h-8 z M172 141 h8 v15 h-8 z M188 141 h8 v15 h-8 z M204 141 h8 v15 h-8 z"/>
+    <path d="M36 172 h8 v15 h-8 z M52 172 h8 v15 h-8 z M68 172 h8 v15 h-8 z M84 172 h8 v15 h-8 z M156 172 h8 v15 h-8 z M172 172 h8 v15 h-8 z M188 172 h8 v15 h-8 z M204 172 h8 v15 h-8 z"/>
+  </g>
+  <path class="stone" d="M34 110 h12 v2 h-12 z M50 110 h12 v2 h-12 z M66 110 h12 v2 h-12 z M82 110 h12 v2 h-12 z M154 110 h12 v2 h-12 z M170 110 h12 v2 h-12 z M186 110 h12 v2 h-12 z M202 110 h12 v2 h-12 z"/>
+  <!-- the stair tower in the middle -->
+  <path class="brick-side ln" d="M142 196 L150 191 V66 L142 71 Z"/>
+  <path class="brick ln" d="M104 196 V71 H142 V196 Z"/>
+  <path class="roof ln" d="M100 72 L123 44 L146 72 Z"/>
+  <path class="roof-side ln" d="M123 44 L146 72 L154 67 Z"/>
+  <path class="stone" d="M104 72 h38 v4 h-38 z"/>
+  <path class="window" d="M112 84 h8 v16 h-8 z M126 84 h8 v16 h-8 z M112 112 h8 v16 h-8 z M126 112 h8 v16 h-8 z M112 141 h8 v15 h-8 z M126 141 h8 v15 h-8 z"/>
+  <path class="stone ln" d="M110 196 V178 A13 13 0 0 1 136 178 V196 Z"/>
+  <path class="window" d="M114 196 V179 A9 9 0 0 1 132 179 V196 Z"/>
+  <!-- the giant spool of thread out front -->
+  <ellipse class="stone-dark ln" cx="210" cy="214" rx="20" ry="6"/>
+  <path class="light ln" d="M194 212 V184 H226 V212 Z"/>
+  <path class="stone-side" d="M216 184 H226 V212 H216 Z" opacity=".9"/>
+  <path class="ln-thin" d="M194 191 H226 M194 198 H226 M194 205 H226"/>
+  <ellipse class="stone ln" cx="210" cy="184" rx="20" ry="6"/>
+  <ellipse class="stone-dark" cx="210" cy="184" rx="6" ry="2"/>
+  <path class="ln-thin" d="M226 194 C236 196 238 206 232 214"/>
+</svg>

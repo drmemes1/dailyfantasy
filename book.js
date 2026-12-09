@@ -38,18 +38,18 @@ const Book = (() => {
       const who = Flags.on('rollCall') ? Family.riders().map(r => r.id) : [];
       const f = c.discover(pick.id, 'card:' + enc.id, who);
       if (!f) return 'skipped';
-      const it = items[pick.id], gems = Flags.on('economy') ? (f.duplicate ? GrooEngine.GEMS.duplicate : GrooEngine.GEMS.discovery) : 0;
+      const it = items[pick.id], stars = f.duplicate ? GrooEngine.STARS.duplicate : GrooEngine.STARS.discovery;
       $('#card').classList.add('on'); $('#game').classList.add('asking');
       if (!f.duplicate) {
         card('ask', { where: 'A new card!', q: pick.icon + ' ' + pick.name, st: NAMES[pick.category] });
         say('A new card'); await chime(); await clip('card_new'); await clip(it.voice.found);
-        reward('star', gems ? `In your card book · +${gems} gems` : 'In your card book', pick.name);
+        reward('star', `In your card book · +${stars} stars`, pick.name);
       } else {
         card('ask', { where: pick.icon + ' ' + pick.name + ' again', q: it.data.question, st: 'Say your answer out loud!' });
         say('A card you have'); await chime(); await clip('card_again'); await clip(it.voice.ask);
         await listen(9000);
         card('answer', { a: it.answer, fact: '' }); await clip(it.voice.answer);
-        if (gems) reward('star', 'Found again', `+${gems} gems`);
+        reward('star', 'Found again', `+${stars} stars`);
       }
       await wait(2500); $('#card').classList.remove('on'); $('#game').classList.remove('asking'); say('Watching for treasure');
       lastT = T();
@@ -58,7 +58,9 @@ const Book = (() => {
   });
 
   // ---------------------------------------------------------------- the card book (src/screens/CardBook.tsx, loaded only when parked)
+  const toured = () => Flags.on('welcomeTiers') && GrooEngine.loadWelcome().then(w => w.tour('collection'), () => {});
   async function render(box) {
+    toured();
     const c = collection(), ui = await GrooEngine.loadScreens();
     ui.book(box, { names: NAMES, cards: c.cards(), owned: c.owned(), progress: c.progress() });
   }

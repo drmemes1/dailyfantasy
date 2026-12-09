@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Perth Amboy City Hall: one of the oldest city halls in the country, a two-storey brick hall with a slate mansard roof and a square tower over the front, topped with a truncated pyramid and little round windows. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="94" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="108" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="108" ry="20" opacity=".35"/>
+  <path class="sand ln" d="M112 228 L116 198 H140 L144 228 Z" opacity=".9"/>
+  <!-- side face -->
+  <path class="brick-side ln" d="M206 196 L222 186 V112 L206 122 Z"/>
+  <path class="steel-dark ln" d="M206 122 L222 112 L214 92 L200 100 Z"/>
+  <!-- the brick hall -->
+  <path class="brick ln" d="M38 196 V122 H206 V196 Z"/>
+  <!-- the mansard roof -->
+  <path class="steel-dark ln" d="M34 124 L44 98 H200 L210 124 Z"/>
+  <path class="steel-side" d="M40 120 L48 102 H60 L54 120 Z" opacity=".6"/>
+  <path class="stone ln" d="M44 98 L52 92 H206 L200 98 Z"/>
+  <!-- dormers -->
+  <g class="stone ln"><path d="M60 118 V106 L67 100 L74 106 V118 Z M170 118 V106 L177 100 L184 106 V118 Z"/></g>
+  <path class="window" d="M63 117 V107 H71 V117 Z M173 117 V107 H181 V117 Z"/>
+  <!-- belt courses -->
+  <path class="stone" d="M38 156 H206 V160 H38 Z M38 122 H206 V126 H38 Z"/>
+  <path class="ln-thin" d="M38 160 H206"/>
+  <!-- windows -->
+  <g class="stone ln">
+    <path d="M48 152 V132 H62 V152 Z M72 152 V132 H86 V152 Z M158 152 V132 H172 V152 Z M182 152 V132 H196 V152 Z M48 188 V168 H62 V188 Z M72 188 V168 H86 V188 Z M158 188 V168 H172 V188 Z M182 188 V168 H196 V188 Z"/>
+  </g>
+  <g class="window">
+    <path d="M51 150 V134 H59 V150 Z M75 150 V134 H83 V150 Z M161 150 V134 H169 V150 Z M185 150 V134 H193 V150 Z M51 186 V170 H59 V186 Z M75 186 V170 H83 V186 Z M161 186 V170 H169 V186 Z M185 186 V170 H193 V186 Z"/>
+  </g>
+  <!-- the front tower -->
+  <path class="brick-side ln" d="M146 196 L154 190 V78 L146 84 Z"/>
+  <path class="brick ln" d="M98 196 V84 H146 V196 Z"/>
+  <path class="stone" d="M98 122 H146 V126 H98 Z M98 156 H146 V160 H98 Z"/>
+  <path class="ln-thin" d="M98 126 H146 M98 160 H146"/>
+  <!-- the truncated pyramid on top -->
+  <path class="steel-dark ln" d="M94 86 L106 52 H138 L150 86 Z"/>
+  <path class="steel-side ln" d="M138 52 L150 86 L158 80 L144 48 Z"/>
+  <path class="stone ln" d="M104 52 L110 46 H146 L140 52 Z"/>
+  <path class="ln-thin" d="M104 52 V48 H140 V52"/>
+  <circle class="stone ln" cx="113" cy="70" r="5"/>
+  <circle class="window" cx="113" cy="70" r="2.6"/>
+  <circle class="stone ln" cx="131" cy="70" r="5"/>
+  <circle class="window" cx="131" cy="70" r="2.6"/>
+  <!-- tower windows and the door -->
+  <path class="stone ln" d="M112 116 V98 A10 10 0 0 1 132 98 V116 Z"/>
+  <path class="window" d="M115 115 V98 A7 7 0 0 1 129 98 V115 Z"/>
+  <path class="stone ln" d="M112 150 V134 H132 V150 Z"/>
+  <path class="window" d="M115 148 V136 H129 V148 Z"/>
+  <path class="stone ln" d="M108 196 V174 A14 12 0 0 1 136 174 V196 Z"/>
+  <path class="roof ln" d="M112 196 V175 A10 9 0 0 1 132 175 V196 Z"/>
+  <path class="ln-thin" d="M122 166 V196"/>
+  <path class="stone-side ln" d="M104 202 H140 V196 H104 Z"/>
+</svg>

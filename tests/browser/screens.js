@@ -14,6 +14,7 @@ module.exports = [
     await p.waitForSelector('#play', { timeout: 20000 });
     // The front page fetches screens.js as soon as it draws, so check index.html's own source, not the live page.
     c.ok(!/<script[^>]+src="[^"]*(screens|ai|surprises|tesla)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js, ai.js, surprises.js or tesla.js: they are fetched when needed');
+    c.ok(!/<script[^>]+src="(garage|ask)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'nor garage.js or ask.js (parked only)');
     // Loaded on demand, so not counted.
     const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^tesla\.js$|^surprises\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
@@ -34,6 +35,13 @@ module.exports = [
     // Landmark discovery and the landmark fact panel (about 0.4 KB) run on every drive with landmark_art on; handing a chest to the mini-games, about 0.1 KB.
     // The chest games' type names (about 0.07 KB), so the start-up content check accepts published chest items; their
     // descriptions stay out of the start-up code.
+    // Stars, the one currency (December 2026, owner-approved +1,569 bytes): counting stars for right answers and calm legs
+    // (ANSWER_RIGHT, CALM_LEG), the stars count on Home and in the HUD, and the small handle that loads on-device
+    // listening. The star shop (shop.js), the hearts-to-stars move (convert.js) and the recognizer (hear.js) load on demand.
+    // Raising this needs the owner's say-so each time, with the reason (RULES.md section 2, Start-up code).
+    // Then back to the original limit, 186,900: the garage (garage.js) and Ask Groo (ask.js) moved out of start-up and load
+    // when first opened, which made room for real places' fun facts, tapping the map to open the garage, and the hooks for
+    // greetings by tier (welcome.js). Raising it again needs the owner's say-so (RULES.md section 2, Start-up code).
     c.ok(bytes <= 186900, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
@@ -139,9 +147,9 @@ module.exports = [
     const text = await p.textContent('#grown');
     for (const w of ['OpenFreeMap, which tells their servers roughly where you are', 'Never where you were or your route', 'Nothing anyone said is recorded', 'never sent', 'Nothing about your children is sent anywhere'])
       c.ok(text.includes(w), 'the privacy wording is kept: "' + w + '"');
-    await p.click('#mapon'); await p.click('#nickon'); await p.click('button[data-v="simple"]'); await p.click('button[data-v="harder"]'); await p.click('#micon'); await p.click('#nameson');
-    const s = await p.evaluate(() => ({ map: Groo.engine.saved.get('map'), nick: Groo.engine.saved.get('nick'), style: Groo.engine.saved.get('mapstyle'), level: Groo.engine.saved.get('level'), mic: Groo.engine.saved.get('mic'), names: Family.namesOn() }));
-    c.ok(JSON.stringify(s) === JSON.stringify({ map: 'off', nick: 'off', style: 'simple', level: 'harder', mic: 'off', names: true }), `each setting is kept (${JSON.stringify(s)})`);
+    await p.click('#mapon'); await p.click('button[data-v="simple"]'); await p.click('button[data-v="harder"]'); await p.click('#micon'); await p.click('#nameson');
+    const s = await p.evaluate(() => ({ map: Groo.engine.saved.get('map'), style: Groo.engine.saved.get('mapstyle'), level: Groo.engine.saved.get('level'), mic: Groo.engine.saved.get('mic'), names: Family.namesOn() }));
+    c.ok(JSON.stringify(s) === JSON.stringify({ map: 'off', style: 'simple', level: 'harder', mic: 'off', names: true }), `each setting is kept (${JSON.stringify(s)})`);
     // The travel journal needs a two-second hold.
     const hold = await p.locator('#jhold').boundingBox();
     await p.mouse.move(hold.x + 20, hold.y + 20); await p.mouse.down(); await p.waitForTimeout(700); await p.mouse.up();
@@ -185,9 +193,92 @@ module.exports = [
     await p.close();
   }],
 
+  ['real places: Juniper offers the fun fact once, and places heard join the Garage collection', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
+    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
+    // What the family says is stubbed ("yes" or "no"); the clips Juniper plays are recorded instead of played.
+    const run = (name, answer = 'yes') => p.evaluate(async ([n, a]) => {
+      const said = [], oldClip = window.clip, oldHear = window.hear;
+      window.clip = id => { said.push(id); return Promise.resolve(); };
+      window.hear = async () => ({ kind: 'answer', verdict: a === 'yes' ? 'right' : 'wrong', score: 0, heard: a });
+      try { await discover({ type: PL.types[0].id, name: n, lat: pos.la, lon: pos.lo }); } finally { window.clip = oldClip; window.hear = oldHear; }
+      return said;
+    }, [name, answer]);
+    const first = await run('Lincoln Elementary');
+    c.ok(first.includes('fact_ask') && first.some(x => /_fact$/.test(x)), `passing a real place, Juniper offers the fact and tells it on "yes" (${first})`);
+    c.ok((await p.evaluate(() => Groo.engine.saved.get('places'))).some(x => x.name === 'Lincoln Elementary' && !('lat' in x)), 'the place joins the collection: a name and a kind, never where');
+    const again = await run('Lincoln Elementary');
+    c.ok(!again.includes('fact_ask'), `a place already heard is not offered again (${again})`);
+    const other = await run('Prospect Park', 'no');
+    c.ok(other.includes('fact_ask') && other.includes('fact_skip') && !(await p.evaluate(() => Groo.engine.saved.get('places').some(x => x.name === 'Prospect Park'))), `a "no" skips the fact and collects nothing (${other})`);
+    c.ok(!(await p.evaluate(() => JSON.stringify(Groo.engine.saved.get('places')).includes('Wishing'))) && !(await p.evaluate(() => 'nickOn' in window)), 'no made-up place names anywhere');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+
+  ['tapping the map opens the garage, only while parked; moving off closes it (RULES section 0)', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4&flags=economy'); await startTrip(p);
+    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
+    c.ok(await p.isVisible('#maphint'), 'parked: a hint says the map opens the garage');
+    const tap = () => p.evaluate(() => document.getElementById('map').dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await tap();
+    await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
+    c.ok((await p.textContent('#startTrip')) === 'Back to the map' && (await p.evaluate(() => Groo.engine.session.panel())) === 'garage', 'the garage opens over the map, with Back to the map');
+    c.ok(await p.isVisible('#places'), 'it shows the places the family has learned about');
+    await p.click('#shapes button[data-id="sedan"]');
+    await p.click('#startTrip');
+    c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'Back to the map closes it');
+    await tap(); await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
+    await p.evaluate(() => { const s = pos, w = Groo.engine.world; for (let i = 1; i <= 3; i++) w.push({ lat: s.la + i * 0.0001, lon: s.lo, accuracy: 8, speed: 10, heading: 0, at: Groo.engine.clock.now() }); });
+    await p.waitForTimeout(300);
+    c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'moving off closes the garage at once');
+    c.ok(!(await p.isVisible('#maphint')), 'moving: no hint');
+    await tap(); await p.waitForTimeout(1500);
+    c.ok(!(await p.isVisible('#garage')), 'moving: tapping the map does nothing');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+
+  ['welcome tiers: the full introduction once, then short greetings with a new tip; Grown-ups can replay it', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4&flags=welcomeTiers');
+    // Juniper's lines are recorded instead of played, so each trip's greeting can be read back.
+    const trip = async () => {
+      await p.waitForSelector('#play', { timeout: 20000 });
+      await p.evaluate(() => { window.__clips = []; const old = window.clip; window.clip = id => { window.__clips.push(id); return old(id); }; });
+      await startTrip(p);
+      await p.waitForFunction(() => window.__clips.length && !Groo.engine.session.busy(), null, { timeout: 180000 });
+      return p.evaluate(() => window.__clips.filter(x => /^(w_|intro$)/.test(x)));
+    };
+    const first = await trip();
+    c.ok(/^w_first/.test(first[0]) && /^w_howto/.test(first[1]) && !first.includes('intro'), `first trip: the full introduction and how to play (${first})`);
+    const seen = await p.evaluate(() => Groo.engine.saved.get('seen'));
+    const r0 = Object.values(seen.riders)[0] || {};
+    c.ok(Object.keys(seen.riders).length === 1 && r0.trips === 1 && r0.intro > 0 && !JSON.stringify(seen).includes('Sam'), `what was heard is kept per rider, with no names (${JSON.stringify(seen.riders)})`);
+    await p.reload();
+    const second = await trip();
+    c.ok(/^w_early/.test(second[0]) && second[1] === 'w_tip1' && !second.some(x => /^w_first|^w_howto/.test(x)), `second trip: short, with the first tip (${second})`);
+    await p.reload(); await home(p);
+    await p.click('#grownups'); await p.waitForSelector('#introreplay');
+    await p.click('#introreplay'); await p.waitForFunction(() => /Next trip/.test(document.querySelector('#introreplay').textContent), null, { timeout: 10000 });
+    await p.reload();
+    const third = await trip();
+    c.ok(/^w_first/.test(third[0]), `after "Replay the introduction", the full one again (${third})`);
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+    const q = await open(b, U, '?sim=park&speed=4');
+    await q.waitForSelector('#play', { timeout: 20000 });
+    await q.evaluate(() => { window.__clips = []; const old = window.clip; window.clip = id => { window.__clips.push(id); return old(id); }; });
+    await startTrip(q);
+    await q.waitForFunction(() => window.__clips.includes('intro'), null, { timeout: 60000 }).catch(() => {});
+    c.ok(await q.evaluate(() => window.__clips.includes('intro') && !window.__clips.some(x => x.startsWith('w_'))), 'with the flag off, the old introduction plays as before');
+    await q.close();
+  }],
+
   ['Ask Groo while parked', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
-    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: c.t(120000) });
+    // Slow under load: Juniper's hello and the first treasure must finish before Ask Groo can open. (Its old timeouts
+    // were the route simulator driving past the parking spot when the clock jumped; fixed in providers.ts.)
+    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: c.t(180000) });
     await p.click('#askbtn');
     c.ok(await p.isVisible('#ask'), 'the panel opens');
     const texts = {};
@@ -418,7 +509,7 @@ module.exports = [
     await p.goto(U + 'admin?demo#/world');
     await p.waitForSelector('tbody tr');
     const world = await p.textContent('main');
-    c.ok(/Wishing Bridge/.test(world) && /Seashell Shore/.test(world), 'the world page lists the places the map recognises');
+    c.ok(/bridge/.test(world) && /coast/.test(world) && /Treasure by the river/.test(world) && !/Wishing Bridge/.test(world), 'the world page lists the kinds of real place the map recognises, with no made-up names');
     c.ok(/can't find/.test(world) && /mountain/.test(world), 'it names places questions mention that the map cannot find');
     await p.goto(U + 'admin?demo#/library/coverage');
     await p.waitForSelector('text=Questions by place and difficulty');

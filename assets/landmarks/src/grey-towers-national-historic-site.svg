@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Grey Towers: the grey stone mansion like a French castle, with three big round towers under pointed slate roofs, on a green hill among trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- the main house between the towers -->
+  <path class="stone-side ln" d="M76 198 V110 H180 V198 Z"/>
+  <path class="stone ln" d="M76 198 V110 H170 V198 Z"/>
+  <path class="steel-dark ln" d="M70 112 L186 112 L170 82 L86 82 Z"/>
+  <path class="steel-side" d="M128 82 L170 82 L186 112 L150 112 Z" opacity=".6"/>
+  <path class="stone ln" d="M110 84 V70 H122 V84 Z M136 84 V70 H148 V84 Z"/>
+  <g class="window"><path d="M92 124 h10 v16 h-10 z M154 124 h10 v16 h-10 z M92 158 h10 v16 h-10 z M154 158 h10 v16 h-10 z M120 124 h16 v16 h-16 z"/></g>
+  <path class="stone-dark ln" d="M116 198 V170 A12 12 0 0 1 140 170 V198 Z"/>
+  <path class="window" d="M120 198 V171 A8 8 0 0 1 136 171 V198 Z"/>
+  <!-- three round towers -->
+  <g>
+    <path class="stone ln" d="M40 200 V100 H76 V200 Z"/>
+    <path class="stone-side" d="M62 101 H76 V200 H62 Z" opacity=".8"/>
+    <path class="ln" d="M40 200 V100 M76 100 V200" fill="none"/>
+    <path class="steel-dark ln" d="M36 102 L58 52 L80 102 Z"/>
+    <path class="steel-side" d="M58 52 L80 102 L66 102 Z" opacity=".7"/>
+    <path class="window" d="M53 120 h9 v14 h-9 z M53 152 h9 v14 h-9 z"/>
+  </g>
+  <g>
+    <path class="stone ln" d="M180 200 V100 H216 V200 Z"/>
+    <path class="stone-side" d="M202 101 H216 V200 H202 Z" opacity=".8"/>
+    <path class="steel-dark ln" d="M176 102 L198 52 L220 102 Z"/>
+    <path class="steel-side" d="M198 52 L220 102 L206 102 Z" opacity=".7"/>
+    <path class="window" d="M193 120 h9 v14 h-9 z M193 152 h9 v14 h-9 z"/>
+  </g>
+  <g>
+    <path class="stone ln" d="M112 84 V40 H144 V84 Z" opacity="0"/>
+    <path class="stone ln" d="M114 112 V56 H142 V112 Z"/>
+    <path class="stone-side" d="M132 57 H142 V112 H132 Z" opacity=".8"/>
+    <path class="steel-dark ln" d="M110 58 L128 18 L146 58 Z"/>
+    <path class="steel-side" d="M128 18 L146 58 L136 58 Z" opacity=".7"/>
+    <path class="window" d="M124 70 h8 v12 h-8 z"/>
+  </g>
+  <path class="stone-dark" d="M40 100 h36 v4 h-36 z M180 100 h36 v4 h-36 z" opacity=".6"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="20" cy="176" r="12"/><circle cx="236" cy="174" r="12"/></g>
+  <g class="tree ln"><circle cx="28" cy="196" r="10"/><circle cx="228" cy="198" r="10"/></g>
+</svg>

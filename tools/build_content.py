@@ -143,11 +143,14 @@ def read_juniper(path, where):
                                         **common(b)), {lid: b.get('say', '')}
 
 
-def read_treasures(path, where):
-    for i, (n, name) in enumerate(lines_of(path)):
-        tid = 'treasure-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
-        yield f'{where} line {n}', item(id=tid, type='treasure', text=name, rarity='common', voice={'found': tid},
-                                        data={'order': i}), {tid: f'You found the {name}!'}
+def read_welcome(path, where):
+    """Juniper's greetings and how-to lines (content/welcome.json, docs/WELCOME.md): one line item each, with its tier."""
+    tiers = ('first', 'howto', 'newcomer', 'short', 'early', 'tip', 'returning', 'regular', 'last_stars', 'last_cards', 'last_places')
+    for n, b in enumerate(json.load(open(path, encoding='utf-8')).get('lines') or []):
+        lid, tier = b.get('id'), b.get('tier')
+        if tier not in tiers:
+            raise SystemExit(f'{where} line {n + 1}: tier must be one of {", ".join(tiers)}')
+        yield f'{where} line {n + 1}', item(id=lid, type='line', text=b.get('say', ''), topic='fun', voice={'say': lid}, data={'tier': tier}), {lid: b.get('say', '')}
 
 
 def read_world_places(path, where):
@@ -155,7 +158,7 @@ def read_world_places(path, where):
     for kind, info in w.get('places', {}).items():
         lid = f'p_{kind}'
         yield f'{where} places.{kind}', item(id=lid, type='line', text=info.get('say', ''), place={'kind': kind}, topic='places',
-                                              voice={'say': lid}, data={'nickname': info.get('name')}), {lid: info.get('say', '')}
+                                              voice={'say': lid}), {lid: info.get('say', '')}
 
 
 def read_places(path, where):
@@ -412,8 +415,8 @@ SOURCES = [
     ('content/collectibles.json', read_collectibles),
     ('content/surprises.json', read_surprises),
     ('content/minigames.json', read_minigames),
+    ('content/welcome.json', read_welcome),
     ('content/chests.json', read_chests),
-    ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
 ]

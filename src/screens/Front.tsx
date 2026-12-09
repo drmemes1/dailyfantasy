@@ -25,7 +25,8 @@ export type HomeProps = RiderChoices & {
   ride: { name: string; paint: () => Promise<HTMLCanvasElement | null> } | null;
   energy: string;
   onEnergy: (e: string) => void;
-  counts: { gems: number | null; treasures: number; hearts: number };
+  /** Stars, Groo's one currency (right answers, calm driving, cards, kindness), and treasures found so far. */
+  counts: { stars: number; treasures: number };
   /** Cards in the collection, or null when the collection is switched off. */
   cards: number | null;
   onToggle: (id: string) => void;
@@ -45,8 +46,9 @@ export type GrownUpsProps = RiderChoices & {
   silly: boolean | null; onSilly: (v: boolean) => void;
   treasures: string | null; onTreasures: (v: string) => void;
   tester: boolean | null;
+  /** welcomeTiers: Juniper remembers what each rider has heard. replay: the full introduction next trip; reset (tester mode): forget everything. */
+  welcome: boolean; onWelcome: (what: 'replay' | 'reset') => Promise<unknown>;
   map: boolean; onMap: (v: boolean) => void;
-  nick: boolean; onNick: (v: boolean) => void;
   detail: string; onDetail: (v: string) => void;
   level: string; onLevel: (v: string) => void;
   journal: { on: boolean; entries: string[] };
@@ -155,6 +157,7 @@ function Frame({ children, label }: { children: ReactNode; label: string }) {
 }
 const Spark = ({ size = 30 }: { size?: number }) => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: size, height: size }}><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#F2B544" /></svg>;
 const Fox = () => <svg role="img" aria-label="Juniper the fox" viewBox="0 0 48 48" style={{ flex: 'none', width: 60, height: 60 }}><circle cx="24" cy="24" r="24" fill="#EEEAFD" /><path d="M10 12l8 6h12l8-6-2 16-12 12-12-12z" fill="#E8833A" /><path d="M14 27l10 13 10-13-10 4z" fill="#FFFFFF" /><circle cx="19" cy="24" r="1.8" fill="#1F2440" /><circle cx="29" cy="24" r="1.8" fill="#1F2440" /><circle cx="24" cy="33" r="2" fill="#1F2440" /></svg>;
+const Star = ({ label }: { label: string }) => <svg role="img" aria-label={label} viewBox="0 0 24 24" style={{ width: 24, height: 24 }}><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#F2B544" stroke="#C98A12" strokeWidth="1" strokeLinejoin="round" /></svg>;
 const Gem = ({ fill, label }: { fill: string; label: string }) => <svg role="img" aria-label={label} viewBox="0 0 24 24" style={{ width: 22, height: 22 }}><path d="M6 3h12l4 6-10 12L2 9z" fill={fill} /></svg>;
 const Plus = () => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: 20, height: 20 }} fill="none" stroke="#3D4560" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>;
 const Cog = () => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: 20, height: 20 }} fill="none" stroke="#3D4560" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>;
@@ -230,9 +233,8 @@ export function Home(p: HomeProps) {
       <span className="fr-logo"><Spark />groo</span>
       <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
         <div className="fr-pill fr-counts" id="homecounts">
-          {p.counts.gems != null && <span><Gem fill="#2E8B57" label="Gems" />{p.counts.gems}</span>}
-          <span><Gem fill="#F2B544" label="Treasures found" />{p.counts.treasures}</span>
-          <span><Gem fill="#E0566F" label="Kindness hearts" />{p.counts.hearts}</span>
+          <span><Star label="Stars" />{p.counts.stars}</span>
+          <span><Gem fill="#4B3FC4" label="Treasures found" />{p.counts.treasures}</span>
         </div>
         <button id="grownups" type="button" className="fr-pill" onClick={p.onGrownUps}><Cog />Grown-ups</button>
       </div>
@@ -284,6 +286,7 @@ function Hold({ on, set }: { on: boolean; set: (v: boolean) => void }) {
 }
 
 export function GrownUps(p: GrownUpsProps) {
+  const [done, setDone] = useState<'replay' | 'reset' | null>(null);
   const { open, form } = useRiderForm(p);
   const img = Object.fromEntries(p.avatars.map(a => [a.id, a.img]));
   const call = Object.fromEntries(p.callsigns.map(c => [c.id, c.text]));
@@ -301,10 +304,13 @@ export function GrownUps(p: GrownUpsProps) {
           <Switch id="micon" on={p.mic} set={p.onMic} label="Microphone" /></div>
         {p.silly != null && <div className="fr-row"><span className="t"><b>Silly sounds</b><small>Toots and burps between questions. Turn off for boings and squeaks instead. Every sound fades in and stays quieter than Juniper.</small></span>
           <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Silly sounds" /></div>}
-        {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and gems at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>
+        {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and stars at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>
           <Seg label="Map treasures" value={p.treasures} set={p.onTreasures} list={[{ id: 'off', text: 'Off' }, { id: 'nearby', text: 'Nearby only' }, { id: 'everywhere', text: 'Everywhere' }]} /></div>}
         {p.tester != null && <div className="fr-row"><span className="t"><b>Tester mode{p.tester ? ': on' : ''}</b><small>For the owner's account only. Speech bench and test tools, on this device. Never sends a child's voice anywhere.</small></span>
-          <div className="fr-btns"><button id="testeropen" type="button" onClick={() => { location.href = 'tester.html'; }}>Tester tools</button></div></div>}
+          <div className="fr-btns"><button id="testeropen" type="button" onClick={() => { location.href = 'tester.html'; }}>Tester tools</button>
+            {p.welcome && p.tester && <button id="seenreset" type="button" onClick={() => { void p.onWelcome('reset').then(() => setDone('reset')); }}>{done === 'reset' ? 'Forgotten' : "Reset what I've seen"}</button>}</div></div>}
+        {p.welcome && <div className="fr-row"><span className="t"><b>Introduction</b><small>Juniper explains how to play on the first trip only, then keeps it short. Anyone can ask her "How do I play?" at any time.</small></span>
+          <div className="fr-btns"><button id="introreplay" type="button" onClick={() => { void p.onWelcome('replay').then(() => setDone('replay')); }}>{done === 'replay' ? 'Next trip: the full introduction' : 'Replay the introduction'}</button></div></div>}
         <div className="fr-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}><span className="t"><b>Questions</b><small>Juniper mixes easy, medium and hard questions, leaning easy.</small></span>
           <Seg label="Questions" value={p.level} set={p.onLevel} list={[{ id: 'easier', text: 'Easier' }, { id: 'mixed', text: 'Mixed' }, { id: 'harder', text: 'Harder' }]} /></div>
       </div>
@@ -312,8 +318,6 @@ export function GrownUps(p: GrownUpsProps) {
         <h2>Map</h2>
         <div className="fr-row"><span className="t"><b>Show the storybook map</b><small>The map is drawn from OpenStreetMap pieces fetched from OpenFreeMap, which tells their servers roughly where you are. No names or accounts are sent, and your treasures stay on this device. Turn off to play without the map.</small></span>
           <Switch id="mapon" on={p.map} set={p.onMap} label="Show the storybook map" /></div>
-        <div className="fr-row"><span className="t"><b>Storybook names</b><small>Show a storybook nickname, like Wishing Bridge, as a small line under each real place name.</small></span>
-          <Switch id="nickon" on={p.nick} set={p.onNick} label="Storybook names" /></div>
         <div className="fr-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}><span className="t"><b>Map detail</b></span>
           <Seg label="Map detail" value={p.detail} set={p.onDetail} list={[{ id: 'auto', text: 'Automatic' }, { id: 'full', text: 'Full' }, { id: 'simple', text: 'Simple' }]} />
           <p className="fr-small">Automatic uses the simpler map if this screen draws it slowly.</p></div>

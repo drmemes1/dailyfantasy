@@ -24,6 +24,7 @@
     "map_style_v2": false,
     "landmark_art": false,
     "place_counts": false,
-    "chestGames": false
+    "chestGames": false,
+    "welcomeTiers": false
   }
 }

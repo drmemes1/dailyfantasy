@@ -13,11 +13,12 @@
 // Nothing here touches the screen's controls: the game lives in the surprise card, which has nothing to tap.
 // Pure logic with an injected host, so it is unit tested (tests/unit/minigames.test.ts) and the Studio can drive it.
 
+import { FULL_RULES, remindLine } from '../engine/welcome';
 export type Level = 'easy' | 'medium' | 'hard';
 export type Rarity = 'common' | 'rare' | 'golden';
 export type Size = 'quick' | 'big';
 export type Outcome = 'right' | 'wrong' | 'unsure';
-export type Command = 'skip' | 'again' | 'pause' | 'resume' | 'stop';
+export type Command = 'skip' | 'again' | 'pause' | 'resume' | 'stop' | 'rules';   // rules: "how do I play?"
 
 /** One recording: its id (the card text comes from content), or an item's own line with its words (riddles, tunes). */
 export type Line = string | { clip: string; text: string } | { sound: string };
@@ -199,7 +200,7 @@ export interface Host {
   /** Quiet time, or the trip ended: wrap up. */
   over(): boolean;
   wait(ms: number): Promise<void>;
-  /** Adds gems with a reward key (counted once only). False when gems are off or the key was used. */
+  /** Adds stars (the one currency; `gems` is the old name) with a reward key, counted once only. False when the key was used. */
   gems(key: string, n: number, ref: string): boolean;
   saved: { get(): MiniSaved; set(v: MiniSaved): void };
   /** A sound made on the device (src/minigames/sfx.ts): fades in, below Juniper's voice, obeys Silly sounds. */
@@ -208,6 +209,12 @@ export interface Host {
   notes?(seq: string, count: number, bpm?: number): Promise<void>;
   /** Published content of a type. */
   items?(type: string): readonly Item[];
+  /** welcomeTiers: how many times the riders playing have all heard this game's rules (null: not counted). */
+  rules?(game: string): number | null;
+  /** welcomeTiers: the riders playing heard this game's rules once more. */
+  heardRules?(game: string): void;
+  /** Whether a line exists in content (a reminder that hasn't been written falls back to the full rules). */
+  has?(id: string): boolean;
   nearby?(): readonly Nearby[];
   effect?(name: string): void;
 }
@@ -247,7 +254,7 @@ export function readResult(r: { kind: string; verdict?: string; command?: string
   const reliable = r.why === 'understood', never = r.why === 'no speech provider' || r.why === 'no voice';
   if (/\b(stop|end|finish)\b.*\bgame\b|\bno more\b|\bthat'?s enough\b/.test(text)) return { outcome: 'unsure', command: 'stop', reliable };
   if (r.kind === 'command') {
-    const c = r.command === 'skip' ? 'skip' : r.command === 'repeat' ? 'again' : r.command === 'pause' ? 'pause' : r.command === 'resume' ? 'resume' : null;
+    const c = r.command === 'skip' ? 'skip' : r.command === 'repeat' ? 'again' : r.command === 'pause' ? 'pause' : r.command === 'resume' ? 'resume' : r.command === 'howto' ? 'rules' : null;
     if (c) return { outcome: 'unsure', command: c, reliable };
   }
   if (never) return { outcome: r.spoke ? 'unsure' : 'silent', reliable, never };
@@ -287,7 +294,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   const results: RoundResult[] = [];
   const ctx = ctxOf(h, o.rarity, results, saved);
   const base: Omit<Card, 'text'> = { title: game.title, art: game.art, golden: o.rarity === 'golden' };
-  let words = !!h.listen, failures = 0, held = 0, skips = 0, ended: Played['ended'] = 'finished', turn = 0;
+  let words = !!h.listen, failures = 0, held = 0, skips = 0, ended: Played['ended'] = 'finished', turn = 0, rules: Say = [];
   const say = async (s: Say) => {
     const all = lines(s);
     for (let i = 0; i < all.length; i++) {
@@ -397,6 +404,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
       if (heard.command === 'stop') return 'stop';
       if (heard.command === 'skip') { if (++skips >= 2) return 'stop'; await h.say(LINES.skip); res.outcome = 'skipped'; return res; }
       if (heard.command === 'again') { await h.say(LINES.again); again = true; res.tries--; continue; }
+      if (heard.command === 'rules') { await say(rules); again = true; res.tries--; continue; }   // "how do I play?": the full rules again
       if (heard.command === 'pause') { if (!await paused()) return 'wrap'; again = true; res.tries--; continue; }
       if (heard.outcome === 'right') { res.outcome = 'right'; await say(r.yes ?? pickOf(h.rand, LINES.right)); return res; }
       // the fallback: words can't be understood here, so two choices, or the reveal with praise
@@ -420,7 +428,12 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   const started = h.now();
   await h.say(LINES.open[o.rarity]);
   card('');
-  await say(game.intro(item, ctx));
+  // The rules: the first two times every rider playing hears them in full, then a one-line reminder (docs/WELCOME.md).
+  rules = game.intro(item, ctx);
+  const rulesLine = `mg_${game.id}_intro`, heardN = h.rules?.(game.id) ?? null, hasRules = lines(rules).includes(rulesLine);
+  const remind = heardN != null && heardN >= FULL_RULES && hasRules && h.has?.(remindLine(game.id, heardN)) ? remindLine(game.id, heardN) : null;
+  await say(remind ? lines(rules).map(l => (l === rulesLine ? remind : l)) : rules);
+  if (hasRules) h.heardRules?.(game.id);
   while (true) {
     if (results.length && h.now() - started > GAME_MS) break;   // keeps every game under two minutes: finish kindly
     const people = h.players(), p = people.length ? people[turn++ % people.length] : null;

@@ -63,7 +63,7 @@ const Front = (() => {
       riders: Family.riders(),
       ride: today(),
       energy: Family.energy(), onEnergy: e => { Family.setEnergy(e); drawHome(); },
-      counts: { gems: on('economy') ? E.wallet.balance() : null, treasures: found.length, hearts },
+      counts: { stars: E.wallet.balance(), treasures: found.length },
       cards: Book.count(),
       onToggle: id => { const r = Family.riders().find(x => x.id === id); if (r) Family.put({ ...r, away: !r.away }); drawHome(); },
       onCollection: () => Book.openFromHome(),
@@ -82,10 +82,10 @@ const Front = (() => {
       names: on('rollCall') && on('namesPack') ? Family.namesOn() : null, onNames: v => { Family.setNames(v); drawGrown(); },
       mic: E.saved.get('mic') !== 'off', onMic: v => { v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
       silly: on('surprises') ? E.saved.get('surprises').silly !== 'off' : null, onSilly: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), silly: v ? 'on' : 'off' }); drawGrown(); },
+      welcome: on('welcomeTiers'), onWelcome: a => GrooEngine.loadWelcome().then(w => w[a](E.saved)),
       tester: (t => t || on('accounts') || on('devicePairing') ? t : null)((E.saved.get('tester').until || 0) > Date.now()),   // tester mode
       treasures: on('surprises') ? E.saved.get('surprises').treasures || 'everywhere' : null, onTreasures: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), treasures: v }); drawGrown(); },
       map: mapOn, onMap: v => { mapOn = v; E.saved.set('map', v ? 'on' : 'off'); drawGrown(); },
-      nick: nickOn, onNick: v => { nickOn = v; E.saved.set('nick', v ? 'on' : 'off'); drawGrown(); },
       detail: E.saved.get('mapstyle') || 'auto', onDetail: v => { E.saved.set('mapstyle', v); drawGrown(); },
       level: GrooEngine.levelOf(E.saved.get('level')), onLevel: v => { E.saved.set('level', v); drawGrown(); },
       journal: { on: journalOn, entries: journal.slice(-30).reverse().map(j => j.name + ' (' + j.date + ')') },
@@ -143,5 +143,7 @@ const Front = (() => {
 })();
 // Home's "Let's play" and the garage's "Start the trip" both start the trip (start() in index.html); the garage's Back returns here.
 Front.startWith(start);
-Garage.startWith(() => Front.play());
-Garage.backTo(() => Front.draw());
+// The garage (garage.js) is fetched the first time it opens, never at start-up.
+const Garage = {
+  show: () => GrooEngine.loadGarage().then(G => { G.startWith(() => Front.play()); G.backTo(() => Front.draw()); return G.show(); }),
+};

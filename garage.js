@@ -1,33 +1,39 @@
-// garage.js: the "Pick your ride" screen, shown only before the trip while parked. The screen itself is
+// garage.js: the "Pick your ride" screen, shown only before the trip while parked. Not a start-up script: front.js
+// fetches it the first time the garage opens (RULES.md section 2, Start-up code), and it sets window.GrooGarage. The screen itself is
 // src/screens/Garage.tsx, loaded with the other parked screens; this file gives it the rides and keeps the rules.
-// Groo Gems (economy flag): a ride with a price is bought once, with a second tap to be sure. The ride the family already
-// uses is never taken away. Gems are only ever earned for cards and kindness.
-const Garage = (() => {
-  let onStart = () => {}, onBack = null;
-  const gemsOn = () => Flags.on('economy');
-  const owns = (s, ride) => !gemsOn() || !s.price || s.id === ride.shape || E.wallet.bought().includes('ride:' + s.id);
-  const buy = id => {
-    const s = Cars.SHAPES.find(x => x.id === id);
-    return !!s && E.wallet.apply({ rewardKey: 'buy:ride:' + s.id, amount: -s.price, reason: 'purchase', ref: 'ride:' + s.id }).ok;
-  };
+// Stars: a ride with a price is bought once from the star shop (shop.js), with a second tap to be sure. Spending stays
+// behind the economy flag until prizes and upgrades are built out; the ride the family already uses is never taken away.
+window.GrooGarage = (() => {
+  let onStart = () => {}, onBack = null, onTrip = false;
+  const spendOn = () => Flags.on('economy');
+  let shop = null;   // the star shop (shop.js), fetched the first time the garage opens
+  const owns = (s, ride) => !spendOn() || s.id === ride.shape || shop.owns('ride', s.id);
+  const buy = id => shop.buy('ride', id).ok;
 
   async function draw() {
-    const [ui] = await Promise.all([GrooEngine.loadScreens(), Cars.load()]);
+    const [ui, , m] = await Promise.all([GrooEngine.loadScreens(), Cars.load(), GrooEngine.loadShop()]);
+    shop = shop || m.createShop({ wallet: E.wallet, items: () => Cars.SHAPES.map(s => ({ id: s.id, kind: 'ride', name: s.name, price: s.price || 0, status: s.status })) });
     const ride = Cars.ride();
     ui.garage(document.getElementById('garage'), {
       shapes: Cars.SHAPES.map(s => ({ id: s.id, name: s.name, kind: s.kind, soon: s.status === 'soon', price: s.price || 0, img: Cars.DIR + s.id + '-side.png', locked: !owns(s, ride) })),
-      paints: Cars.PAINTS, ride, hasDrawing: !!Cars.drawing(), gems: gemsOn() ? E.wallet.balance() : null,
+      paints: Cars.PAINTS, ride, places: E.saved.get('places'), hasDrawing: !!Cars.drawing(), stars: E.wallet.balance(), canSpend: spendOn(),
       paint: Cars.paint,
       onRide: r => { Cars.save(r); draw(); },
       onBuy: id => { const ok = buy(id); draw(); return ok; },
       onDrawing: url => !!Cars.saveDrawing(url),
-      onStart: () => onStart(),
+      onStart: () => onStart(), startLabel: onTrip ? 'Back to the map' : 'Start the trip',
       onBack: onBack && (() => { document.getElementById('garage').style.display = 'none'; onBack(); }),
     });
   }
-  async function show() {
-    document.getElementById('garage').style.display = 'block';
+  async function show(trip = false) {   // trip: opened from the map while parked, during the trip
+    onTrip = trip;
+    if (Flags.on('welcomeTiers')) GrooEngine.loadWelcome().then(w => w.tour('garage'), () => {});   // what each rider has seen
+    const g = document.getElementById('garage'); g.style.display = 'block'; g.classList.toggle('ontrip', trip);
     await draw();
   }
-  return { show, startWith: f => { onStart = f; }, backTo: f => { onBack = f; } };
+  // During the trip: tapping the map while parked opens the garage (index.html), with "Back to the map" instead of
+  // "Start the trip". It closes the moment the car moves.
+  const close = () => { const g = document.getElementById('garage'); g.style.display = 'none'; g.classList.remove('ontrip'); };
+  const trip = back => { onStart = back; onBack = null; return show(true); };
+  return { show, startWith: f => { onStart = f; }, backTo: f => { onBack = f; }, trip, close };
 })();

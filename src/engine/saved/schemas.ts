@@ -22,7 +22,32 @@ export const SAVED = {
   },
   journalOn: { old: 'tr_journal_on', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
   map: { old: 'tr_map', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
-  nick: { old: 'tr_nick', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  nick: { old: 'tr_nick', json: false, schema: onOff, empty: null as 'on' | 'off' | null },   // retired: storybook names are gone (real places only)
+  // The family's places: real places whose fun fact they have heard (the Garage shows them as a collection; Juniper doesn't
+  // offer the same fact twice). A name and a kind only, never where or when: no location history (RULES.md section 0).
+  // On this device only; syncing it to the family account needs the owner's approval.
+  // What each rider has seen and heard (src/engine/welcome): the introduction, the how-to, each mini-game's rules (a count),
+  // tours, trips and the last trip's date, per rider id. Never a name, a place or a voice. On this device only.
+  seen: {
+    old: 'groo_seen', json: true,
+    schema: z.object({
+      riders: z.record(z.string().check(z.maxLength(40)), z.object({
+        intro: z.optional(z.number()), howto: z.optional(z.number()), trips: z.optional(z.number()), lastTrip: z.optional(z.string().check(z.maxLength(10))),
+        games: z.optional(z.record(z.string().check(z.maxLength(40)), z.number())), tours: z.optional(z.record(z.string().check(z.maxLength(40)), z.number())),
+      })),
+      family: z.object({
+        last: z.optional(z.record(z.string().check(z.maxLength(40)), z.string().check(z.maxLength(60)))), tip: z.optional(z.number()),
+        cur: z.optional(z.object({ stars: z.optional(z.number()), cards: z.optional(z.number()), places: z.optional(z.number()) })),
+        prev: z.optional(z.object({ stars: z.optional(z.number()), cards: z.optional(z.number()), places: z.optional(z.number()) })),
+      }),
+    }),
+    empty: { riders: {}, family: {} } as import('../welcome').Seen,
+  },
+  places: {
+    old: 'groo_places', json: true,
+    schema: z.array(z.object({ key: z.string().check(z.maxLength(300)), name: z.string().check(z.maxLength(200)), type: z.string().check(z.maxLength(40)) })).check(z.maxLength(500)),
+    empty: [] as { key: string; name: string; type: string }[],
+  },
   mapstyle: { old: 'tr_mapstyle', json: false, schema: z.string().check(z.maxLength(20)), empty: null as string | null },
   tileurl: { old: 'tr_tileurl', json: false, schema: z.string().check(z.maxLength(500)), empty: null as string | null },
   ride: {
@@ -62,14 +87,15 @@ export const SAVED = {
     }),
     empty: { owned: {}, keys: [] } as { owned: Record<string, { first: string; finds: number }>; keys: string[] },
   },
-  // The gem ledger (F4b): append-only, never trimmed, so the balance is always the sum of it.
+  // The stars ledger (called gems until December 2026, hence the key): append-only, never trimmed, so the balance is
+  // always the sum of it. Version 2 added the reasons 'answer' and 'calm'.
   gems: {
     old: 'groo_gems', json: true,
     schema: z.array(z.object({
       id: z.string(), rewardKey: z.string(), profileId: z.string(), amount: z.number().check(z.int()),
-      reason: z.enum(['discovery', 'duplicate', 'mission', 'kindness', 'purchase']), ref: z.string(), at: z.number(),
+      reason: z.enum(['answer', 'calm', 'discovery', 'duplicate', 'mission', 'kindness', 'purchase']), ref: z.string(), at: z.number(),
     })),
-    empty: [] as { id: string; rewardKey: string; profileId: string; amount: number; reason: 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }[],
+    empty: [] as { id: string; rewardKey: string; profileId: string; amount: number; reason: 'answer' | 'calm' | 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }[],
   },
   // The surprise layer's grown-ups settings: Silly sounds (off swaps rude sounds for tame ones) and Map treasures
   // (off, nearby only, everywhere). Both optional, so older saved values still read; unset means the default.

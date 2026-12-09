@@ -151,7 +151,7 @@ const Together = (() => {
     if (!pool.length) { list.forEach(p => used.delete(p.id)); pool = list; }
     const p = pickOne(pool); markUsed(p.id); return p;
   }
-  function show(g, q, st) { card('ask', { where: 'Family game · ' + g.text, q, st }); $('#where2').textContent = ''; }
+  function show(g, q, st) { card('ask', { where: 'Family game · ' + g.text, q, st }); }
   async function turn(g, r, line, q, quietName) {
     show(g, q, r ? r.name + "'s turn" : 'Your turn');
     if (r && !quietName) { say(r.name + "'s turn"); await sayName(r); }
@@ -250,6 +250,6 @@ const Together = (() => {
 
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, quiet: () => !!pace && pace.quiet() };
+  return { init, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, quiet: () => !!pace && pace.quiet() };
 })();
 Together.init();

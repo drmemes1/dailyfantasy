@@ -13,7 +13,6 @@ export const TYPES = {
   ask: 'An answer Juniper gives when a child taps a question in Ask Groo (parked only).',
   kindness: 'A kindness mission.',
   line: "One of Juniper's own lines: greetings, cheers, I spy calls and similar.",
-  treasure: "A treasure name, said as 'You found the ...!'.",
   callsign: "A callsign a rider can pick at roll call. Juniper says it instead of the child's name.",
   place_fact: 'The fact and spotted line for a kind of place shown as a map icon.',
   sound: 'A mystery sound with an answer (planned).',

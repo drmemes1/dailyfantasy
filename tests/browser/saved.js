@@ -31,7 +31,6 @@ module.exports = [
       }));
       await p.click('#grownups'); await p.waitForSelector('#gudone');
       return { ...home, ...(await p.evaluate(() => ({
-        nick: document.querySelector('#nickon').getAttribute('aria-checked') === 'true',
         style: document.querySelector('[aria-label="Map detail"] [aria-pressed=true]').dataset.v,
         moments: document.querySelectorAll('#momentlist .moment').length,
         ride: Cars.ride(),
@@ -43,7 +42,7 @@ module.exports = [
       c.ok(s.crew.join(',') === 'Mia,Dad', `${when}: the family is kept (${s.crew})`);
       c.ok(s.moments === 1, `${when}: the family moment is kept`);
       c.ok(s.ride.shape === 'sedan' && s.ride.paint === '#3b82f6', `${when}: the ride is kept`);
-      c.ok(!s.nick && s.style === 'simple' && /Golden Gate Park/.test(s.journal), `${when}: settings and the travel journal are kept`);
+      c.ok(s.style === 'simple' && /Golden Gate Park/.test(s.journal), `${when}: settings and the travel journal are kept`);
     };
 
     check(await look(), 'after the upgrade');

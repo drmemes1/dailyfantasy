@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The 1969 Woodstock Monument: the plain stone marker with its bronze plaques at the edge of the famous sloping hayfield, with a split-rail fence and wildflowers. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <!-- the big sloping field -->
+  <path class="tree-dark ln" d="M8 100 C50 78 110 82 140 94 C180 78 220 82 248 96 L248 120 L8 120 Z"/>
+  <path class="grass ln" d="M8 116 C80 96 180 96 248 114 L248 208 L8 208 Z"/>
+  <path class="grass-dark" d="M8 150 C80 136 180 136 248 150 L248 208 L8 208 Z" opacity=".3"/>
+  <path class="gold" d="M30 130 c4 -2 8 -2 12 0 M70 124 c4 -2 8 -2 12 0" opacity=".6"/>
+  <!-- the split-rail fence -->
+  <path class="brick-side ln" d="M14 170 V150 M60 166 V146 M196 166 V146 M242 170 V150" stroke-width="4"/>
+  <path class="brick-side ln" d="M14 156 L60 152 M14 164 L60 160 M196 152 L242 156 M196 160 L242 164"/>
+  <!-- the stone marker -->
+  <path class="stone-dark ln" d="M84 208 L180 208 L188 200 L92 200 Z"/>
+  <path class="stone-side ln" d="M164 200 L176 192 V112 L164 120 Z"/>
+  <path class="stone ln" d="M94 200 V120 H164 V200 Z"/>
+  <path class="stone-side ln" d="M94 120 L106 112 H176 L164 120 Z"/>
+  <path class="stone-dark" d="M96 140 h66 v2 h-66 z M96 172 h66 v2 h-66 z" opacity=".4"/>
+  <!-- two blank bronze plaques -->
+  <path class="gold-dark ln" d="M102 128 h24 v34 h-24 z M132 128 h24 v34 h-24 z"/>
+  <path class="gold" d="M105 131 h18 v28 h-18 z M135 131 h18 v28 h-18 z"/>
+  <!-- wildflowers -->
+  <g class="ln-thin"><path d="M40 200 v-12 M52 204 v-14 M206 200 v-12 M220 204 v-14 M72 206 v-10 M196 206 v-10"/></g>
+  <g class="gold ln-thin"><circle cx="40" cy="186" r="4"/><circle cx="206" cy="186" r="4"/><circle cx="72" cy="194" r="3.5"/></g>
+  <g class="roof ln-thin"><circle cx="52" cy="188" r="4"/><circle cx="220" cy="188" r="4"/><circle cx="196" cy="194" r="3.5"/></g>
+</svg>

@@ -196,6 +196,22 @@ describe('route simulator', () => {
     expect(got[0].heading).toBeCloseTo(0, 5);
     expect(got[got.length - 1].lat).toBeLessThanOrEqual(37.8 + NORTH);
   });
+  test('a route that ends parked stays parked, even when the clock jumps (a busy computer)', async () => {
+    // routes/park.json: a short drive at 30 then 45 mph, then mph 0 for the last stretch.
+    const pts: [number, number, number?][] = [[37.806164, -122.474259, 30], [37.806275, -122.474379], [37.806275, -122.474379, 45], [37.806351, -122.474459], [37.806351, -122.474459], [37.806529, -122.474636], [37.806529, -122.474636], [37.806944, -122.475007], [37.806944, -122.475007], [37.807211, -122.475275], [37.807211, -122.475275, 0], [37.807491, -122.475586]];
+    for (const jump of [1000, 3000, 8000]) {
+      vi.useFakeTimers();
+      let now = 0;
+      const sim = routeSimulator('park', { speed: 4, now: () => now }, { load: async () => pts });
+      const got: any[] = [];
+      await sim.start(f => got.push(f));
+      for (let s = 1; s <= 60; s++) { now = s * jump; await vi.advanceTimersByTimeAsync(250); }
+      sim.stop(); vi.useRealTimers();
+      const last = got[got.length - 1];
+      expect(last.speed, `jump ${jump} ms`).toBe(0);
+      expect(last.at, `jump ${jump} ms: fixes keep coming once parked`).toBe(now);
+    }
+  });
   test('no route, no location (the no-location fallback)', async () => {
     const sim = routeSimulator('none', { speed: 1, now: () => 0 }, { load: async () => null });
     const got: any[] = [];

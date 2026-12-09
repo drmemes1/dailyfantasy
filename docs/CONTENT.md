@@ -1,6 +1,6 @@
 # Groo content model
 
-Everything Juniper can say or show is one kind of thing: a **content item**. Trivia, Ask Groo answers, kindness missions, Juniper's own lines, treasure names and place facts all share it today; riddles, mystery sounds, mysteries, discoveries, family games and collectible cards will use it too.
+Everything Juniper can say or show is one kind of thing: a **content item**. Trivia, Ask Groo answers, kindness missions, Juniper's own lines and place facts all share it today; riddles, mystery sounds, mysteries, discoveries, family games and collectible cards will use it too.
 
 ## Fields every item has
 
@@ -34,7 +34,6 @@ The authoring files stay easy to edit. `tools/build_content.py` compiles them in
 | `content/ask.txt` | `ask` |
 | `content/kindness.txt` | `kindness` |
 | `content/juniper.txt` | `line` |
-| `content/treasures.txt` | `treasure` |
 | `content/family.txt` | `line` (roll call, turns, quiet time, games, little lines) |
 | `content/callsigns.txt` | `callsign` |
 | `content/games.json` | `game` |

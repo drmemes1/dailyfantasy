@@ -1,6 +1,8 @@
 // The economy engine (F4b): the balance always equals the ledger, and a reward key never adds gems twice.
 import { describe, expect, test } from 'vitest';
-import { createBus, createSaved, createWallet, earnGems, GEMS, type GameEvent } from '../../src/engine';
+import { createBus, createSaved, createWallet, earnGems, earnStars, GEMS, STARS, type GameEvent } from '../../src/engine';
+import { createShop } from '../../src/engine/economy/shop';
+import { convertOldScore } from '../../src/engine/economy/convert';
 
 function make(local: Storage | null = null) {
   const bus = createBus(), events: GameEvent[] = [];
@@ -81,5 +83,66 @@ describe('earning', () => {
     bus.emit({ type: 'LOCATION_UPDATED', usable: true, fix: null, moved: 3, hardStop: false, at: 1 });
     bus.emit({ type: 'CHALLENGE_COMPLETED', encounterId: 'e', kind: 'treasure', outcome: 'answered', at: 1 });
     expect(wallet.history()).toEqual([]);
+  });
+});
+
+describe('stars', () => {
+  test('a right answer earns one star, once; a calm leg earns the driver one', () => {
+    const { bus, wallet } = make();
+    earnStars(bus, wallet);
+    bus.emit({ type: 'ANSWER_RIGHT', rewardKey: 'answer:e1', questionId: '12', at: 1 });
+    bus.emit({ type: 'ANSWER_RIGHT', rewardKey: 'answer:e1', questionId: '12', at: 1 });
+    bus.emit({ type: 'CALM_LEG', rewardKey: 'calm:e1', at: 1 });
+    expect(wallet.balance()).toBe(STARS.answer + STARS.calm);
+    expect(wallet.history().map(t => [t.reason, t.ref])).toEqual([['answer', '12'], ['calm', 'calm']]);
+  });
+
+  test('stars and gems are the same currency (the old names still work)', () => {
+    expect(GEMS).toBe(STARS);
+    expect(earnGems).toBe(earnStars);
+  });
+});
+
+describe('the star shop', () => {
+  const items = () => [
+    { id: 'sedan', kind: 'ride' as const, name: 'Sedan', price: 0 },
+    { id: 'atv', kind: 'ride' as const, name: 'ATV', price: 5 },
+    { id: 'horn', kind: 'upgrade' as const, name: 'Silly horn', price: 3 },
+    { id: 'sticker', kind: 'prize' as const, name: 'Sticker', price: 2, status: 'soon' as const },
+  ];
+  test('buys once with the reward key buy:<kind>:<id>, and owning is what the ledger says', () => {
+    const { wallet } = make();
+    const shop = createShop({ wallet, items });
+    wallet.apply({ rewardKey: 'a', amount: 6, reason: 'answer', ref: 'q1' });
+    expect(shop.owns('ride', 'sedan')).toBe(true);   // free
+    expect(shop.owns('ride', 'atv')).toBe(false);
+    expect(shop.buy('ride', 'atv').ok).toBe(true);
+    expect(shop.buy('ride', 'atv')).toMatchObject({ ok: false, why: 'already' });
+    expect(shop.owns('ride', 'atv')).toBe(true);
+    expect(wallet.history().slice(-1)[0]).toMatchObject({ rewardKey: 'buy:ride:atv', amount: -5, reason: 'purchase', ref: 'ride:atv' });
+    expect(shop.canAfford('upgrade', 'horn')).toBe(false);
+    expect(shop.buy('upgrade', 'horn')).toMatchObject({ ok: false, why: 'not_enough', balance: 1 });
+    expect(shop.items('upgrade').map(i => i.id)).toEqual(['horn']);
+  });
+  test('an unknown item or one that is coming soon cannot be bought', () => {
+    const { wallet } = make();
+    const shop = createShop({ wallet, items });
+    wallet.apply({ rewardKey: 'a', amount: 9, reason: 'answer', ref: 'q1' });
+    expect(shop.buy('prize', 'sticker')).toMatchObject({ ok: false, why: 'soon' });
+    expect(shop.buy('prize', 'nope')).toMatchObject({ ok: false, why: 'unknown' });
+    expect(wallet.balance()).toBe(9);
+  });
+});
+
+describe('the move from hearts to stars (convert.js)', () => {
+  test('old hearts and calm points become stars once, and the old counts are cleared', () => {
+    const { wallet, saved } = make();
+    saved.set('score', { calm: 4, hearts: 2, spots: 9 });
+    expect(convertOldScore(wallet, saved)).toBe(10);
+    expect(wallet.history().map(t => [t.rewardKey, t.amount, t.reason])).toEqual([['convert:hearts', 6, 'kindness'], ['convert:calm', 4, 'calm']]);
+    expect(saved.get('score')).toEqual({ calm: 0, hearts: 0, spots: 9 });
+    saved.set('score', { calm: 4, hearts: 2, spots: 9 });   // even if the counts came back, the reward keys stop a second count
+    expect(convertOldScore(wallet, saved)).toBe(0);
+    expect(wallet.balance()).toBe(10);
   });
 });

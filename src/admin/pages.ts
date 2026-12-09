@@ -318,17 +318,17 @@ async function publishing(ctx: Ctx) {
 
 const worldFile = (): Promise<any> => fetch('/world.json').then(r => r.ok ? r.json() : null).catch(() => null);
 
-// The places the game can recognise on the road, from world.json: what each is called in the storybook and what
-// Juniper says on arriving. They describe the road, never players.
+// The kinds of real place the game can recognise on the road, from world.json, and what Juniper says on arriving.
+// Groo uses only real places: the name a family sees comes from the map. They describe the road, never players.
 async function world(ctx: Ctx) {
   const [w, qs] = await Promise.all([worldFile(), ctx.api.list('questions', { status: 'published', limit: 5000 })]);
-  const places = Object.entries((w?.places ?? {}) as Record<string, { name: string; say: string }>);
+  const places = Object.entries((w?.places ?? {}) as Record<string, { say: string }>);
   const at = (kind: string) => qs.filter(q => (q.place_kinds ?? []).includes(kind)).length;
   const mentioned = [...new Set(qs.flatMap(q => q.place_kinds ?? []))].filter(k => !(w?.places ?? {})[k]).sort();
   return h('div', {},
     h('p', { class: 'intro' }, 'The kinds of place Groo recognises from the map on this device. Places describe the road, never players: Groo keeps no location history.'),
     card('Places on the road', places.length ? table([
-      { label: 'Place', cell: ([k, p]) => h('div', {}, h('div', { class: 'strong' }, p.name), h('code', {}, k)) },
+      { label: 'Kind of place', cell: ([k]) => h('div', { class: 'strong' }, k) },
       { label: 'Juniper says', cell: ([, p]) => h('span', { class: 'muted' }, p.say) },
       { label: 'Questions', cell: ([k]) => { const n = at(k); return h('a', { href: '#/library/coverage', class: n === 0 ? 'gap' : n < 3 ? 'thin' : 'ok' }, String(n)); } },
     ], places) : empty('Could not read world.json from this deployment.')),

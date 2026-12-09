@@ -17,6 +17,7 @@ import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
 import { play, type Sound } from './sounds';
 import { CSS as MAP_CSS, ICON, cfg, scatter, reached, spotted, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { emptySeen, heardRules, rulesHeard, type Seen } from '../engine/welcome';
 import { openChest, configFrom, levelOfBand, readResult, sound as mgSound, notes as mgNotes, type Card as GameCard, type Host as GameHost, type Item as GameItem, type MiniSaved, type Nearby, type Rarity } from '../minigames';
 
 export { simulate, GAPS, WEIGHTS, CATEGORIES } from '../engine/beats/scheduler';
@@ -46,7 +47,7 @@ export interface Host {
   hear: (ms: number, level: (l: number) => void) => Promise<boolean | null>;
   /** Miles driven this trip (on the timer when there is no real position). Chases and boxes use distance, never speed. */
   miles: () => number;
-  /** Adds gems with a reward key (counted once only). False when gems are off or the key was used. */
+  /** Adds stars (the one currency; `gems` is the old name) with a reward key, counted once only. False when the key was used. */
   gems: (rewardKey: string, amount: number, reason: 'discovery' | 'mission', ref: string) => boolean;
   /** Map treasures: where the car is (only with a real position), public places near it, a map marker, and the settings. */
   position?: () => { lat: number; lon: number } | null;
@@ -75,6 +76,8 @@ export interface GameEnv {
   level(): string | null;
   /** Published content of a type (riddles, eggs, tunes…). */
   items(type: string): readonly GameItem[];
+  /** What riders have heard (welcomeTiers flag on): each game's rules in full twice, then a reminder. null: off. */
+  seen?: { get(): Seen; set(v: Seen): void } | null;
 }
 /** The Studio's simulator opens a chest by setting this on the game's window (same origin only): a game, and the
  *  content item to play, which may be one still in review. words: false plays the two-choice fallback. */
@@ -109,6 +112,7 @@ function gameEnv(): GameEnv | null {
     chestNow: () => new URLSearchParams(location.search).get('chest'),
     level: () => saved.get('level') ?? null,
     items: t => Content.query(t),
+    seen: Flags.on('welcomeTiers') ? { get: () => saved.get('seen') ?? emptySeen(), set: v => saved.set('seen', v) } : null,
   };
 }
 
@@ -513,6 +517,9 @@ function make(h: Host) {
       notes: (seq, n, bpm) => mgNotes(h.audio(), seq, n, bpm),
       items: t => [...G.items(t), ...(pool ?? []).filter(x => x.type === t && !G.items(t).some(i => i.id === x.id))],
       nearby, effect,
+      rules: G.seen ? g => rulesHeard(G.seen!.get(), players(), g) : undefined,
+      heardRules: G.seen ? g => G.seen!.set(heardRules(G.seen!.get(), players(), g)) : undefined,
+      has: id => !!G.line(id),
     };
     if (answers) {   // the Studio's simulator: pretend riders, in real time, with the level meter moving
       let n = 0;
@@ -552,7 +559,7 @@ function make(h: Host) {
       const prize = deck('prize').draw(live().filter(i => i.data.kind === 'prize' && i.weight > 0));
       const n = c.gems[t.rarity], got = h.gems('map:' + enc, n, 'discovery', t.type + (t.rarity === 'common' ? '' : ':' + t.rarity));
       await sound('pop');
-      show('map', prize ? prize.text : 'Treasure!', { art: (prize?.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} gems` : '' });
+      show('map', prize ? prize.text : 'Treasure!', { art: (prize?.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' });
       e.gems = got ? n : 0;
       if (prize) await h.clip(prize.voice.say);
       await wait(1000); return;
@@ -567,7 +574,7 @@ function make(h: Host) {
       streakDue = false; streaks++;
       h.car?.classList.add('sx-glow'); setTimeout(() => h.car?.classList.remove('sx-glow'), 9000);
       const got = h.gems('streak:' + enc, 3, 'mission', 'streak');
-      show('streak', 'Three in a row!', { sub: got ? 'The car is glowing. +3 gems' : 'Everybody joined in. The car is glowing!' });
+      show('streak', 'Three in a row!', { sub: got ? 'The car is glowing. +3 stars' : 'Everybody joined in. The car is glowing!' });
       e.kind = 'streak'; e.gems = got ? 3 : 0;
       await h.clip(streaks % 2 ? 'streak1' : 'streak2'); await wait(800); return;
     }
@@ -575,14 +582,14 @@ function make(h: Host) {
     if (x.type === 'hitch') {
       const d = x.it.data as { emoji?: string; gift?: string };
       const got = h.gems('hitch:' + enc, 2, 'discovery', x.it.id);
-      show('hitchhiker', 'A gift: ' + (d.gift ?? 'a surprise') + '!', { art: d.emoji, sub: got ? '+2 gems' : '' });
+      show('hitchhiker', 'A gift: ' + (d.gift ?? 'a surprise') + '!', { art: d.emoji, sub: got ? '+2 stars' : '' });
       e.kind = 'hitchhiker'; e.id = x.it.id; e.gems = got ? 2 : 0;
       endExtra(); await h.clip(x.it.voice.bye); await wait(800); return;
     }
     if (x.kind === 'chase') {
       const d = x.it.data as { emoji?: string };
       const got = h.gems('chase:' + enc, 2, 'discovery', x.it.id);
-      show('chase', 'Caught it!', { art: d.emoji, sub: got ? '+2 gems' : '' });
+      show('chase', 'Caught it!', { art: d.emoji, sub: got ? '+2 stars' : '' });
       e.kind = 'chase'; e.id = x.it.id; e.gems = got ? 2 : 0;
       endExtra(); await sound('pop'); await h.clip(x.it.voice.caught); await wait(800); return;
     }
@@ -593,7 +600,7 @@ function make(h: Host) {
     if (!loot) return;
     const n = Number(loot.data.gems) || 0, got = n > 0 && h.gems('box:' + enc, n, 'discovery', loot.id);
     await sound('pop');
-    show('box', loot.text, { art: (loot.data.emoji as string) ?? '🎁', sub: got ? `+${n} gems` : '' });
+    show('box', loot.text, { art: (loot.data.emoji as string) ?? '🎁', sub: got ? `+${n} stars` : '' });
     e.id = loot.id; e.gems = got ? n : 0;
     await h.clip(loot.voice.say); await wait(1000);
   }
