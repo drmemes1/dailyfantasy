@@ -24,6 +24,10 @@
   <path class="ln-thin" d="M77 104 V138"/>
   <path class="stone ln" d="M66 196 V172 L77 162 L88 172 V196 Z"/>
   <path class="steel-dark" d="M70 196 V174 L77 168 L84 174 V196 Z"/>
+  <!-- bright patterned tiles -->
+  <path class="copper" d="M60 96 l5 -5 l5 5 l-5 5 z M74 96 l5 -5 l5 5 l-5 5 z M88 96 l4 -5 l4 5 l-4 5 z"/>
+  <path class="brick" d="M104 160 l4 -4 l4 4 l-4 4 z M120 160 l4 -4 l4 4 l-4 4 z M136 160 l4 -4 l4 4 l-4 4 z M152 160 l4 -4 l4 4 l-4 4 z M168 160 l4 -4 l4 4 l-4 4 z M184 160 l4 -4 l4 4 l-4 4 z"/>
+  <path class="gold" d="M112 120 l4 -3 l4 3 l-4 3 z M136 120 l4 -3 l4 3 l-4 3 z M160 120 l4 -3 l4 3 l-4 3 z M184 120 l4 -3 l4 3 l-4 3 z"/>
   <!-- the lookout on top -->
   <path class="copper ln" d="M52 68 L60 54 H104 L112 60 L102 68 Z"/>
   <path class="stone ln" d="M64 54 V40 H96 V54 Z"/>
