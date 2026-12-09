@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Heublein Tower: the tall white tower on top of wooded Talcott Mountain, with a wide room of windows at the top under a red tiled roof. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="14"/>
+  <!-- the mountain ridge -->
+  <path class="grass-dark ln" d="M6 214 C30 190 70 170 104 160 C120 156 140 156 156 160 C190 170 226 190 250 214 Z"/>
+  <path class="grass ln" d="M6 214 C30 196 70 180 104 170 C120 166 140 166 156 170 C176 176 196 186 212 196 C190 208 120 216 6 214 Z"/>
+  <path class="stone-side ln" d="M170 178 C190 188 210 200 226 212 L196 214 C186 202 176 190 170 178 Z"/>
+  <g class="tree-dark ln"><circle cx="40" cy="196" r="10"/><circle cx="66" cy="182" r="11"/><circle cx="196" cy="190" r="10"/><circle cx="222" cy="202" r="9"/><circle cx="90" cy="198" r="9"/></g>
+  <g class="tree ln"><circle cx="54" cy="200" r="9"/><circle cx="82" cy="184" r="8"/><circle cx="210" cy="200" r="8"/><circle cx="164" cy="200" r="9"/></g>
+  <!-- the shaft -->
+  <path class="stone-side ln" d="M142 166 L152 160 V76 L142 82 Z"/>
+  <path class="stone ln" d="M110 166 V82 H142 V166 Z"/>
+  <path class="window" d="M121 100 h10 v14 h-10 z M121 126 h10 v14 h-10 z"/>
+  <path class="roof-side ln" d="M118 166 V150 A8 8 0 0 1 134 150 V166 Z"/>
+  <!-- the wide top room -->
+  <path class="stone-side ln" d="M152 82 L162 76 V48 L152 54 Z"/>
+  <path class="stone ln" d="M100 82 V54 H152 V82 Z"/>
+  <path class="stone ln" d="M96 86 V80 H156 V86 Z"/>
+  <path class="stone-side" d="M156 80 L164 75 V80 L156 86 Z"/>
+  <path class="window" d="M104 58 h9 v18 h-9 z M117 58 h9 v18 h-9 z M130 58 h9 v18 h-9 z M143 58 h6 v18 h-6 z"/>
+  <!-- the red tiled roof -->
+  <path class="roof ln" d="M94 56 L114 30 H146 L164 50 L156 56 Z"/>
+  <path class="roof-side ln" d="M146 30 L164 50 L156 56 L138 32 Z"/>
+  <path class="ln-thin" d="M102 46 H152 M108 38 H148"/>
+</svg>
