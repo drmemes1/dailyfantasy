@@ -42,17 +42,19 @@ module.exports = [
   }],
   ['surprises: shout moments, dares, silly voices, would-you-rathers and world gags', async (b, U, c) => {
     const p = await open(b, U, Q);
-    // Only the stage c kinds, so each comes up quickly (the test narrows what the page offers; the game is unchanged).
     await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
-    // Once a kind has come up it is offered no more (until all have), so each new beat is a kind not seen yet: the test
-    // waits for every kind without depending on chance.
+    // Within each category, the kinds not seen yet come first, so each new beat tends to be a new kind. A category is
+    // never emptied: the scheduler keeps a due slot until a beat of that category plays, so an empty one stops them all.
     await p.evaluate(() => {
-      const q = Content.query, KINDS = ['shout', 'dare', 'voice', 'wyr', 'world'];
+      const q = Content.query, CAT = { world: 'gag', shout: 'shout', dare: 'dare', voice: 'dare', wyr: 'dare' };
       Content.query = (t, f) => {
-        if (t !== 'beat') return q(t, f);
+        const all = q(t, f);
+        if (t !== 'beat') return all;
         const seen = new Set((window.GrooSurprises ? GrooSurprises.timeline() : []).map(x => x.kind));
-        const left = KINDS.filter(k => !seen.has(k));
-        return q(t, f).filter(i => (left.length ? left : KINDS).includes(i.data.kind));
+        const fresh = i => CAT[i.data.kind] && !seen.has(i.data.kind);
+        const cats = new Set(all.filter(fresh).map(i => CAT[i.data.kind]));
+        const cat = i => CAT[i.data.kind] ?? (i.data.kind === 'gag' ? 'gag' : null);
+        return all.filter(i => !cats.has(cat(i)) || fresh(i));
       };
     });
     await startTrip(p);
