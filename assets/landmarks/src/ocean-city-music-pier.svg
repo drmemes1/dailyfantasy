@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ocean City Music Pier: the long cream stucco Spanish-style hall on the boardwalk, with red tile roofs, tall arched windows and a raised centre, standing on pilings over the beach by the sea. -->
+  <ellipse class="shadow" cx="150" cy="220" rx="108" ry="14"/>
+  <!-- the sea behind -->
+  <path class="water ln" d="M4 150 C60 142 196 142 252 150 V200 H4 Z"/>
+  <path class="water-dark" d="M20 164 C46 160 70 160 92 164 M160 170 C186 166 212 166 236 170" opacity=".6"/>
+  <!-- the beach in front -->
+  <path class="sand ln" d="M4 200 C60 192 196 192 252 200 V216 C196 224 60 224 4 216 Z"/>
+  <!-- pilings under the hall -->
+  <g class="stone-dark ln"><path d="M44 178 h6 v24 h-6 z M80 178 h6 v24 h-6 z M116 178 h6 v24 h-6 z M152 178 h6 v24 h-6 z M188 178 h6 v24 h-6 z M218 176 h6 v24 h-6 z"/></g>
+  <!-- the boardwalk deck -->
+  <path class="brick-side ln" d="M22 172 L234 172 L240 166 V174 L234 180 H22 Z"/>
+  <!-- side wings -->
+  <path class="stone-side ln" d="M226 172 L234 166 V120 L226 126 Z"/>
+  <path class="stone ln" d="M30 172 V126 H226 V172 Z"/>
+  <path class="roof-side ln" d="M26 128 L40 110 H216 L230 128 Z"/>
+  <path class="roof ln" d="M26 128 L40 110 H216 L230 128 Z" opacity=".75"/>
+  <path class="ln-thin" d="M50 118 H206" opacity=".5"/>
+  <!-- arched windows along the wings -->
+  <g class="window"><path d="M38 164 V146 a6 6 0 0 1 12 0 V164 Z M58 164 V146 a6 6 0 0 1 12 0 V164 Z M78 164 V146 a6 6 0 0 1 12 0 V164 Z M166 164 V146 a6 6 0 0 1 12 0 V164 Z M186 164 V146 a6 6 0 0 1 12 0 V164 Z M206 164 V146 a6 6 0 0 1 12 0 V164 Z"/></g>
+  <!-- the raised centre hall -->
+  <path class="stone-side ln" d="M164 172 L172 166 V98 L164 104 Z"/>
+  <path class="stone ln" d="M96 172 V104 H164 V172 Z"/>
+  <path class="stone ln" d="M92 106 L130 80 L168 106 Z"/>
+  <path class="roof ln" d="M88 108 L130 76 L172 108 L166 108 L130 82 L94 108 Z"/>
+  <circle class="window" cx="130" cy="96" r="5"/>
+  <g class="stone ln"><path d="M104 168 V132 a10 10 0 0 1 20 0 V168 Z M136 168 V132 a10 10 0 0 1 20 0 V168 Z"/></g>
+  <g class="window"><path d="M107 166 V132 a7 7 0 0 1 14 0 V166 Z M139 166 V132 a7 7 0 0 1 14 0 V166 Z"/></g>
+  <path class="ln-thin" d="M114 124 V166 M146 124 V166"/>
+  <!-- little corner towers -->
+  <path class="stone ln" d="M90 172 V110 h8 v62 Z M162 172 V110 h8 v62 Z"/>
+  <path class="roof ln" d="M88 110 L94 98 L100 110 Z M160 110 L166 98 L172 110 Z"/>
+</svg>

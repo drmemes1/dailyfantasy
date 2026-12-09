@@ -1266,7 +1266,8 @@
         "Ocean City",
         "Somers Point",
         "Upper Township"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "wildwood-nj",
@@ -1281,7 +1282,8 @@
         "North Wildwood",
         "Wildwood Crest",
         "Middle Township"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "cape-may-nj",
@@ -1295,7 +1297,8 @@
         "Cape May",
         "Lower Township",
         "Cape May Point"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "new-britain-ct",

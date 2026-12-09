@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Doo Wop Experience: the round 1950s diner with walls of glass and its zig-zag pinwheel roof, and the garden of rescued neon motel signs (a starburst, a boomerang arrow, a tall pole sign) beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="102" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="98" ry="18" opacity=".7"/>
+  <!-- the round glass building -->
+  <g transform="translate(-15.4 -22.2) scale(1.12)">
+  <path class="stone ln" d="M66 200 V170 C66 160 190 160 190 170 V200 C190 210 66 210 66 200 Z"/>
+  <path class="glass ln" d="M72 196 V168 C80 162 176 162 184 168 V196 C176 204 80 204 72 196 Z"/>
+  <path class="window" d="M78 194 V170 C90 166 110 165 116 165 V198 C100 198 86 197 78 194 Z M122 165 C140 165 162 166 176 170 V194 C164 197 140 198 122 198 Z" opacity=".75"/>
+  <path class="ln-thin" d="M96 166 V198 M140 165 V199 M160 167 V197"/>
+  <!-- the pinwheel roof -->
+  <path class="roof ln" d="M52 166 L72 150 L96 158 L112 142 L136 154 L156 140 L172 156 L200 150 L196 168 C170 176 86 176 52 166 Z"/>
+  <path class="roof-side" d="M60 168 C90 176 170 176 194 168 L196 168 C170 178 86 178 52 166 Z"/>
+  </g>
+  <!-- the neon sign garden -->
+  <path class="steel-dark ln" d="M30 210 V96 H36 V210 Z"/>
+  <path class="gold ln" d="M33 70 L38 86 L54 84 L42 94 L50 110 L35 100 L22 112 L26 96 L12 88 L28 86 Z"/>
+  <path class="flame-hot" d="M33 82 L36 90 L44 92 L36 96 L33 104 L30 96 L22 92 L30 90 Z"/>
+  <path class="steel-dark ln" d="M218 212 V84 H224 V212 Z"/>
+  <path class="copper ln" d="M204 84 H238 V124 H204 Z"/>
+  <path class="light ln" d="M210 92 H232 V98 H210 Z M210 104 H232 V110 H210 Z" opacity=".85"/>
+  <path class="roof ln" d="M200 132 L244 132 L236 146 L244 160 L200 160 L208 146 Z"/>
+  <path class="steel-dark ln" d="M232 196 V170 h4 v26 Z"/>
+  <path class="flame ln" d="M210 180 L240 168 L232 184 L250 192 L212 188 Z"/>
+</svg>

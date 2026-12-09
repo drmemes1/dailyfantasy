@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Harriet Tubman Museum: the old two-storey wooden parsonage house on Lafayette Street, with its gabled roof, shuttered windows and a welcoming front porch, under shady trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="108" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="108" ry="24" opacity=".35"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="42" cy="132" r="20"/><circle cx="222" cy="140" r="18"/></g>
+  <g class="tree ln"><circle cx="52" cy="112" r="16"/><circle cx="212" cy="120" r="14"/></g>
+  <path class="stone-dark ln" d="M40 200 V150 h6 v50 Z M216 200 V156 h6 v44 Z"/>
+  <!-- house side -->
+  <path class="stone-side ln" d="M184 200 L202 190 V108 L184 118 Z"/>
+  <path class="roof-side ln" d="M184 118 L202 108 L170 70 L156 76 Z"/>
+  <!-- house front with the gable end facing us -->
+  <path class="stone ln" d="M72 200 V118 L128 72 L184 118 V200 Z"/>
+  <path class="ln-thin" d="M72 132 H184 M72 146 H184 M72 160 H184 M72 174 H184 M72 188 H184 M96 104 H160 M84 118 H172" opacity=".3"/>
+  <path class="roof ln" d="M64 122 L128 66 L192 122 L184 122 L128 76 L72 122 Z"/>
+  <!-- attic window -->
+  <path class="window" d="M120 96 h16 v14 h-16 z"/>
+  <path class="ln-thin" d="M128 96 v14"/>
+  <!-- upstairs windows with shutters -->
+  <g class="copper-dark ln"><path d="M84 128 h5 v20 h-5 z M109 128 h5 v20 h-5 z M142 128 h5 v20 h-5 z M167 128 h5 v20 h-5 z"/></g>
+  <g class="window"><path d="M89 128 h20 v20 h-20 z M147 128 h20 v20 h-20 z"/></g>
+  <path class="ln-thin" d="M99 128 v20 M157 128 v20 M89 138 h20 M147 138 h20"/>
+  <!-- the porch -->
+  <path class="steel-side ln" d="M64 166 H192 L184 158 H72 Z"/>
+  <path class="ln-thin" d="M74 166 V196 M102 166 V196 M154 166 V196 M182 166 V196"/>
+  <path class="ln-thin" d="M74 184 H102 M154 184 H182"/>
+  <g class="copper-dark ln"><path d="M80 170 h4 v16 h-4 z M96 170 h4 v16 h-4 z M156 170 h4 v16 h-4 z M172 170 h4 v16 h-4 z"/></g>
+  <g class="window"><path d="M84 170 h12 v16 h-12 z M160 170 h12 v16 h-12 z"/></g>
+  <path class="brick ln" d="M116 196 V170 H140 V196 Z"/>
+  <path class="ln-thin" d="M128 170 V196"/>
+  <path class="stone-dark ln" d="M108 206 H148 L144 198 H112 Z"/>
+</svg>

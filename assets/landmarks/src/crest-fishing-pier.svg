@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Crest Fishing Pier: the long wooden fishing pier on its pilings, reaching from the wide Wildwood Crest beach far out into the ocean, with railings and a little shelter at the end. -->
+  <ellipse class="shadow" cx="140" cy="214" rx="104" ry="14"/>
+  <!-- the ocean -->
+  <path class="water ln" d="M4 60 C60 54 196 54 252 60 V168 H4 Z"/>
+  <path class="water-dark" d="M24 86 C46 82 66 82 86 86 M150 78 C176 74 200 74 226 78 M30 130 C56 126 80 126 104 130 M170 120 C196 116 220 116 240 120" opacity=".6"/>
+  <path class="light ln" d="M4 164 C50 156 100 162 140 158 C180 154 220 160 252 156 V170 H4 Z" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M4 168 C60 162 196 162 252 168 V214 C196 222 60 222 4 214 Z"/>
+  <!-- pilings -->
+  <g class="stone-dark ln">
+    <path d="M70 196 h6 v18 h-6 z M100 196 h6 v18 h-6 z"/>
+    <path d="M108 166 h5 v16 h-5 z M132 166 h5 v16 h-5 z"/>
+    <path d="M128 136 h4 v14 h-4 z M148 136 h4 v14 h-4 z"/>
+    <path d="M146 108 h4 v12 h-4 z M164 108 h4 v12 h-4 z"/>
+    <path d="M162 84 h3 v10 h-3 z M178 84 h3 v10 h-3 z"/>
+  </g>
+  <!-- the deck, getting narrower as it reaches out to sea -->
+  <path class="brick ln" d="M62 196 L112 196 L186 76 L170 76 Z"/>
+  <path class="brick-side ln" d="M62 196 L112 196 L112 202 L62 202 Z"/>
+  <path class="ln-thin" d="M76 174 L120 174 M90 152 L128 152 M104 130 L142 130 M116 110 L154 110 M128 92 L166 92" opacity=".6"/>
+  <!-- railings -->
+  <path class="cable ln-thin" d="M62 188 L170 68 M112 188 L186 68"/>
+  <path class="cable ln-thin" d="M62 188 V196 M80 168 V176 M98 148 V156 M116 128 V136 M134 108 V116 M152 88 V96 M112 188 V196 M124 168 V176 M136 148 V156 M148 128 V136 M160 108 V116 M172 88 V96"/>
+  <!-- the little shelter at the end -->
+  <path class="stone-side ln" d="M194 72 L198 70 V54 L194 56 Z"/>
+  <path class="stone ln" d="M164 76 V56 H194 V76 Z"/>
+  <path class="window" d="M170 72 V62 H188 V72 Z"/>
+  <path class="roof ln" d="M160 58 L178 44 L200 56 L196 58 Z"/>
+</svg>

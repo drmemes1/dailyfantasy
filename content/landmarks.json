@@ -16641,6 +16641,326 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "ocean-city-music-pier",
+      "qid": "Q105836694",
+      "osm": false,
+      "name": "Ocean City Music Pier",
+      "kind": "concert_hall",
+      "lat": 39.27536,
+      "lon": -74.5697,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "ocean-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ocean-city-music-pier-day.png",
+        "night": "assets/landmarks/ocean-city-music-pier-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Music Pier is a Spanish-style hall built right on the boardwalk over the beach. In summer, bands and orchestras play music there by the sea.",
+        "spot": "Look, the Music Pier on the boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ocean-city-life-saving-station",
+      "qid": "Q54411455",
+      "osm": false,
+      "name": "Ocean City Life-Saving Station",
+      "kind": "museum",
+      "lat": 39.28184,
+      "lon": -74.56569,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "ocean-city-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ocean-city-life-saving-station-day.png",
+        "night": "assets/landmarks/ocean-city-life-saving-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, brave surfmen lived in this station and rowed their boats out through big waves to rescue sailors from ships in trouble.",
+        "spot": "There's the old Life-Saving Station with its lookout tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hereford-inlet-lighthouse",
+      "qid": "Q5737997",
+      "osm": false,
+      "name": "Hereford Inlet Lighthouse",
+      "kind": "lighthouse",
+      "lat": 39.00667,
+      "lon": -74.79222,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wildwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hereford-inlet-lighthouse-day.png",
+        "night": "assets/landmarks/hereford-inlet-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This lighthouse looks like a pretty wooden house with a light on its roof, and it has colourful flower gardens all around it.",
+        "spot": "Look, a lighthouse that looks like a house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "doo-wop-experience",
+      "qid": null,
+      "osm": true,
+      "name": "The Doo Wop Experience",
+      "kind": "museum",
+      "lat": 38.98281,
+      "lon": -74.8179,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wildwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/doo-wop-experience-day.png",
+        "night": "assets/landmarks/doo-wop-experience-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is in an old round diner with a zig-zag roof. Next to it is a garden of bright neon signs saved from Wildwood's old motels.",
+        "spot": "Spot the bright neon signs at the Doo Wop museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "crest-fishing-pier",
+      "qid": "Q24259701",
+      "osm": false,
+      "name": "Crest Fishing Pier",
+      "kind": "pier",
+      "lat": 38.9736,
+      "lon": -74.8232,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "wildwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/crest-fishing-pier-day.png",
+        "night": "assets/landmarks/crest-fishing-pier-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This long wooden pier has stood since 1919. It reaches far out over the ocean, so people can fish right above the waves.",
+        "spot": "Look how far the fishing pier reaches into the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cape-may-lighthouse",
+      "qid": "Q5034933",
+      "osm": false,
+      "name": "Cape May Lighthouse",
+      "kind": "lighthouse",
+      "lat": 38.933,
+      "lon": -74.96042,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cape-may-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cape-may-lighthouse-day.png",
+        "night": "assets/landmarks/cape-may-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cape May Lighthouse is a tall cream tower with a bright red top. Visitors can climb 199 steps to look out over the ocean!",
+        "spot": "There's the tall lighthouse with the red top!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sunset-beach",
+      "qid": "Q7641227",
+      "osm": false,
+      "name": "Sunset Beach",
+      "kind": "beach",
+      "lat": 38.9444,
+      "lon": -74.9705,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cape-may-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sunset-beach-day.png",
+        "night": "assets/landmarks/sunset-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At Sunset Beach, families hunt for shiny pebbles called Cape May diamonds and look for the old ship made of concrete sitting in the water.",
+        "spot": "Can you see the old concrete ship near Sunset Beach?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "historic-cold-spring-village",
+      "qid": "Q64152966",
+      "osm": false,
+      "name": "Historic Cold Spring Village",
+      "kind": "museum",
+      "lat": 38.97667,
+      "lon": -74.91194,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cape-may-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/historic-cold-spring-village-day.png",
+        "night": "assets/landmarks/historic-cold-spring-village-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At this old-time village, people dress like it's the 1800s and show how families long ago baked bread, made tools and cared for farm animals.",
+        "spot": "That's the old-time village where it's always the 1800s!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "emlen-physick-estate",
+      "qid": "Q5372658",
+      "osm": false,
+      "name": "Emlen Physick Estate",
+      "kind": "museum",
+      "lat": 38.94031,
+      "lon": -74.91477,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cape-may-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/emlen-physick-estate-day.png",
+        "night": "assets/landmarks/emlen-physick-estate-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Physick Estate is a grand Victorian house from long ago, with tall chimneys that get wider at the top. Inside, the rooms look like they did back then.",
+        "spot": "Look for the big old house with the funny tall chimneys!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "harriet-tubman-museum",
+      "qid": "Q99586408",
+      "osm": false,
+      "name": "Harriet Tubman Museum",
+      "kind": "museum",
+      "lat": 38.93536,
+      "lon": -74.92122,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cape-may-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/harriet-tubman-museum-day.png",
+        "night": "assets/landmarks/harriet-tubman-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Harriet Tubman once worked in Cape May. This museum tells how she bravely helped many people escape slavery and find freedom.",
+        "spot": "That's the Harriet Tubman Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
