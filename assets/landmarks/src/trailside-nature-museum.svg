@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Trailside Nature Museum: the small stone museum with a peaked roof at the edge of the big woods of Ward Pound Ridge Reservation, a trail leading in, a bird house on a post, and tall trees all around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="120" ry="26" opacity=".35"/>
+  <!-- tall woods behind -->
+  <g class="tree-dark ln"><circle cx="34" cy="96" r="22"/><circle cx="80" cy="76" r="20"/><circle cx="176" cy="74" r="20"/><circle cx="222" cy="96" r="22"/><circle cx="128" cy="66" r="16"/></g>
+  <!-- the museum -->
+  <path class="stone-dark ln" d="M180 182 L194 173 V120 L180 129 Z"/>
+  <path class="stone-side ln" d="M60 182 V128 H180 V182 Z"/>
+  <path class="stone-dark" d="M66 136 h14 v6 h-14 z M90 140 h16 v6 h-16 z M150 136 h18 v6 h-18 z M70 160 h16 v6 h-16 z M150 162 h16 v6 h-16 z M120 132 h14 v6 h-14 z" opacity=".5"/>
+  <path class="roof-side ln" d="M180 132 L198 120 L172 90 L156 98 Z"/>
+  <path class="roof ln" d="M48 132 L82 96 H162 L190 132 Z"/>
+  <path class="stone-side ln" d="M98 132 L120 104 L142 132 Z"/>
+  <circle class="window ln" cx="120" cy="120" r="5"/>
+  <g class="window"><path d="M70 144 h18 v16 h-18 z M152 144 h18 v16 h-18 z"/></g>
+  <path class="ln-thin" d="M79 144 V160 M161 144 V160"/>
+  <path class="roof-side ln" d="M108 182 V146 h24 V182 Z"/>
+  <!-- the trail -->
+  <path class="sand ln" d="M110 182 H130 Q150 196 172 212 H130 Q112 198 110 182 Z"/>
+  <!-- the bird house -->
+  <path class="ln-thin" d="M216 206 V162" stroke-width="2.4"/>
+  <path class="sand ln" d="M208 166 V150 h16 V166 Z"/>
+  <path class="roof ln" d="M204 152 L216 140 L228 152 Z"/>
+  <circle class="steel-dark" cx="216" cy="158" r="2.5"/>
+  <g class="tree ln"><circle cx="30" cy="146" r="16"/><circle cx="20" cy="184" r="11"/><circle cx="236" cy="134" r="14"/><circle cx="50" cy="196" r="9"/></g>
+</svg>

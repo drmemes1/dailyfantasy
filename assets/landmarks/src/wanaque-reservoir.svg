@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wanaque Reservoir: the long blue reservoir lake between the wooded Ramapo Mountains, held back by a grassy dam with a stone spillway and a little stone gatehouse. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- mountains -->
+  <path class="grass-dark ln" d="M4 132 L40 82 L74 104 L110 64 L150 98 L190 70 L226 100 L252 86 L252 140 L4 140 Z"/>
+  <path class="tree-dark" d="M110 64 L150 98 L190 70 L226 100 L252 86 L252 140 L120 140 Z" opacity=".35"/>
+  <!-- the reservoir -->
+  <path class="water ln" d="M4 124 Q128 112 252 124 L250 170 H6 Z"/>
+  <path class="water-dark" d="M6 156 H250 L250 170 H6 Z" opacity=".55"/>
+  <path class="light ln-thin" d="M40 136 q8 -4 16 0 M120 130 q8 -4 16 0 M196 140 q8 -4 16 0" opacity=".9"/>
+  <!-- the dam -->
+  <path class="grass ln" d="M6 170 H250 L246 196 H10 Z"/>
+  <path class="grass-dark" d="M10 186 H246 L246 196 H10 Z" opacity=".4"/>
+  <path class="stone ln" d="M108 170 H164 L168 200 H104 Z"/>
+  <path class="ln-thin" d="M114 176 H160 M112 184 H162 M110 192 H164" opacity=".55"/>
+  <path class="water ln" d="M104 200 H168 L176 212 H96 Z"/>
+  <!-- the gatehouse -->
+  <path class="stone-side ln" d="M194 172 L202 167 V146 L194 151 Z"/>
+  <path class="stone ln" d="M172 172 V151 H194 V172 Z"/>
+  <path class="roof-side ln" d="M194 153 L204 146 L194 134 L186 139 Z"/>
+  <path class="roof ln" d="M168 153 L180 136 H192 L198 153 Z"/>
+  <path class="window" d="M178 156 h10 v9 h-10 z"/>
+  <!-- the road rail along the dam top -->
+  <path class="ln-thin cable" d="M10 168 H104 M168 168 H250"/>
+  <g class="tree ln"><circle cx="24" cy="196" r="10"/><circle cx="234" cy="196" r="10"/><circle cx="60" cy="204" r="8"/></g>
+</svg>

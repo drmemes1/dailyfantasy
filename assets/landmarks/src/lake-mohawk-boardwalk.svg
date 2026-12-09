@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lake Mohawk Boardwalk: the wooden boardwalk with its railing curving along the lake shore, and the Tudor-style half-timbered buildings of White Deer Plaza behind it, with wooded hills across the water. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- hills and lake -->
+  <path class="grass-dark ln" d="M6 116 Q60 86 120 102 Q180 84 250 110 L250 124 L6 124 Z"/>
+  <path class="water ln" d="M4 120 H252 L250 176 H6 Z"/>
+  <path class="light ln-thin" d="M30 136 q8 -4 16 0 M200 134 q8 -4 16 0" opacity=".9"/>
+  <!-- the Tudor-style plaza building -->
+  <path class="stone-side ln" d="M180 168 L192 160 V116 L180 124 Z"/>
+  <path class="stone ln" d="M80 168 V124 H180 V168 Z"/>
+  <path class="ln-thin" d="M80 144 H180 M96 124 V168 M120 124 V144 M140 124 V144 M164 124 V168 M96 144 L120 124 M140 124 L164 144"/>
+  <path class="roof-side ln" d="M180 126 L196 116 L176 82 L164 90 Z"/>
+  <path class="roof ln" d="M70 128 L96 90 H170 L190 128 Z"/>
+  <path class="stone ln" d="M100 128 L118 98 L136 128 Z"/>
+  <path class="ln-thin" d="M118 98 V128 M108 116 H128"/>
+  <path class="stone-side ln" d="M152 92 V74 h10 V92 Z"/>
+  <g class="window"><path d="M102 150 h12 v12 h-12 z M146 150 h12 v12 h-12 z M84 130 h8 v10 h-8 z M168 130 h8 v10 h-8 z"/></g>
+  <path class="steel-dark ln" d="M122 168 V150 h16 V168 Z"/>
+  <!-- the boardwalk along the shore -->
+  <path class="water-dark" d="M6 176 H250 L250 186 H6 Z" opacity=".5"/>
+  <path class="sand ln" d="M4 172 Q128 160 252 172 L250 196 Q128 186 6 196 Z"/>
+  <path class="ln-thin" d="M30 170 L30 194 M60 168 L60 192 M90 166 L90 190 M120 165 L120 189 M150 165 L150 189 M180 166 L180 190 M210 168 L210 192 M238 170 L238 194" opacity=".45"/>
+  <path class="ln-thin cable" d="M6 160 Q128 148 250 160"/>
+  <path class="ln-thin" d="M14 160 V172 M44 157 V169 M74 155 V167 M104 154 V166 M134 153 V165 M164 154 V166 M194 155 V167 M224 157 V169"/>
+  <!-- grass and trees in front -->
+  <path class="grass ln" d="M6 196 Q128 186 250 196 L250 206 Q128 222 6 206 Z"/>
+  <g class="tree ln"><circle cx="30" cy="110" r="12"/><circle cx="226" cy="108" r="12"/><circle cx="56" cy="120" r="10"/></g>
+</svg>

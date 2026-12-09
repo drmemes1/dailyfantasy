@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Skylands, the New Jersey Botanical Garden: the grey stone Tudor-style manor with its steep gables and tall chimneys, and the terraced formal garden with clipped hedges and flower beds stepping down in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="26" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="24" cy="112" r="16"/><circle cx="232" cy="108" r="16"/></g>
+  <!-- chimneys -->
+  <g class="stone-dark ln"><path d="M70 98 V60 h10 V98 Z"/><path d="M150 92 V52 h10 V92 Z"/><path d="M196 104 V70 h10 V104 Z"/></g>
+  <!-- the manor -->
+  <path class="stone-dark ln" d="M216 160 L228 152 V108 L216 116 Z"/>
+  <path class="stone-side ln" d="M40 160 V108 H216 V160 Z"/>
+  <path class="steel-side ln" d="M30 112 L50 84 H206 L226 112 Z"/>
+  <!-- the steep gables -->
+  <path class="stone-side ln" d="M54 112 L76 74 L98 112 Z"/>
+  <path class="stone-side ln" d="M120 112 L144 66 L168 112 Z"/>
+  <path class="stone-side ln" d="M178 112 L196 82 L214 112 Z"/>
+  <path class="stone-side ln" d="M108 160 V112 H180 V160 Z"/>
+  <path class="stone-dark" d="M40 126 h176 v3 h-176 z" opacity=".5"/>
+  <g class="window">
+    <path d="M66 94 h20 v12 h-20 z M134 88 h20 v16 h-20 z M188 98 h16 v10 h-16 z"/>
+    <path d="M50 134 h22 v16 h-22 z M80 134 h20 v16 h-20 z M118 132 h22 v18 h-22 z M148 132 h22 v18 h-22 z M188 134 h20 v16 h-20 z"/>
+  </g>
+  <path class="ln-thin" d="M61 134 V150 M129 132 V150 M159 132 V150 M76 94 V106 M144 88 V104"/>
+  <!-- garden terraces and hedges -->
+  <path class="stone ln" d="M30 172 L44 160 H212 L226 172 Z"/>
+  <path class="grass ln" d="M34 172 H222 L230 186 H26 Z"/>
+  <g class="tree-dark ln"><path d="M40 178 h32 v6 h-32 z M88 178 h32 v6 h-32 z M136 178 h32 v6 h-32 z M184 178 h32 v6 h-32 z"/></g>
+  <path class="stone ln" d="M26 186 H230 L236 196 H20 Z"/>
+  <g class="roof ln"><circle cx="56" cy="174" r="3"/><circle cx="104" cy="174" r="3"/><circle cx="152" cy="174" r="3"/><circle cx="200" cy="174" r="3"/></g>
+  <g class="gold ln"><circle cx="80" cy="174" r="3"/><circle cx="128" cy="174" r="3"/><circle cx="176" cy="174" r="3"/></g>
+  <g class="tree ln"><circle cx="20" cy="168" r="11"/><circle cx="238" cy="168" r="11"/></g>
+</svg>
