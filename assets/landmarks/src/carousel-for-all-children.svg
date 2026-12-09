@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Carousel for All Children: a round merry-go-round with a striped canopy, golden poles and painted horses, in the green park. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="116" ry="24" opacity=".35"/>
+  <circle class="tree ln" cx="24" cy="182" r="16"/>
+  <circle class="tree-dark ln" cx="234" cy="184" r="16"/>
+  <!-- the platform -->
+  <ellipse class="stone-side ln" cx="128" cy="200" rx="90" ry="18"/>
+  <ellipse class="stone ln" cx="128" cy="194" rx="90" ry="18"/>
+  <!-- the centre drum -->
+  <path class="copper ln" d="M108 192 V96 H148 V192 Z"/>
+  <path class="copper-dark" d="M138 96 H148 V192 H138 Z" opacity=".8"/>
+  <path class="window" d="M114 110 h10 v14 h-10 z M130 110 h6 v14 h-6 z" opacity=".8"/>
+  <!-- poles -->
+  <path class="gold ln" d="M50 194 V94 h4 V194 Z M80 202 V96 h4 V202 Z M172 202 V96 h4 V202 Z M202 194 V94 h4 V194 Z"/>
+  <!-- the horses -->
+  <g transform="translate(0 0)">
+    <path class="stone ln" d="M58 184 L64 166 M68 184 L70 168 M90 184 L88 168 M100 184 L96 166" fill="none"/>
+    <path class="stone ln" d="M58 156 Q58 146 70 146 H92 Q98 146 100 140 L104 124 Q106 116 114 118 L122 124 L118 130 L112 128 L110 146 Q108 168 92 168 H70 Q58 168 58 156 Z"/>
+    <path class="roof ln" d="M100 140 L104 124 Q102 120 98 124 L94 140 Z"/>
+    <path class="roof ln" d="M70 146 H90 V160 H70 Z"/>
+    <path class="roof ln" d="M58 152 Q48 152 46 164 Q54 160 58 158 Z"/>
+    <circle class="steel-dark" cx="112" cy="122" r="1.6"/>
+  </g>
+  <g transform="translate(90 0)">
+    <path class="stone ln" d="M58 184 L64 166 M68 184 L70 168 M90 184 L88 168 M100 184 L96 166" fill="none"/>
+    <path class="stone ln" d="M58 156 Q58 146 70 146 H92 Q98 146 100 140 L104 124 Q106 116 114 118 L122 124 L118 130 L112 128 L110 146 Q108 168 92 168 H70 Q58 168 58 156 Z"/>
+    <path class="copper ln" d="M100 140 L104 124 Q102 120 98 124 L94 140 Z"/>
+    <path class="copper ln" d="M70 146 H90 V160 H70 Z"/>
+    <path class="copper ln" d="M58 152 Q48 152 46 164 Q54 160 58 158 Z"/>
+    <circle class="steel-dark" cx="112" cy="122" r="1.6"/>
+  </g>
+  <!-- the striped canopy -->
+  <path class="stone ln" d="M30 94 L128 46 L226 94 Q128 110 30 94 Z"/>
+  <path class="roof" d="M30 94 L128 46 L52 98 Z M128 46 L90 102 L114 104 Z M128 46 L142 104 L166 102 Z M128 46 L194 100 L218 96 Z"/>
+  <path class="ln" fill="none" d="M30 94 L128 46 L226 94 Q128 110 30 94 Z"/>
+  <path class="roof-side ln" d="M30 94 Q128 110 226 94 L226 102 Q128 118 30 102 Z"/>
+  <path class="gold ln" d="M30 102 q8 8 16 2 q8 8 16 4 q8 8 16 4 q8 8 16 4 q8 8 16 4 q8 8 16 0 q8 8 16 -2 q8 8 16 -4 q8 8 16 -4 q8 8 16 -4 q8 8 16 -4 q8 8 16 -4 Z"/>
+  <path class="gold ln" d="M122 46 h12 v-8 h-12 z"/>
+  <circle class="gold ln" cx="128" cy="32" r="6"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Historic Richmond Town: the old courthouse with its columns and little cupola, a red clapboard house and a white farmhouse behind a picket fence. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="120" ry="24" opacity=".35"/>
+  <!-- the red house on the left -->
+  <path class="brick-side ln" d="M66 186 L74 180 V138 L66 144 Z"/>
+  <path class="brick ln" d="M18 186 V144 H66 V186 Z"/>
+  <path class="steel-dark ln" d="M14 146 L30 124 H62 L74 140 L68 146 Z"/>
+  <path class="stone ln" d="M24 120 V110 H32 V120 Z"/>
+  <path class="ln-thin" d="M18 154 H66 M18 162 H66 M18 170 H66 M18 178 H66"/>
+  <path class="window" d="M24 152 h10 v12 h-10 z M50 152 h10 v12 h-10 z"/>
+  <path class="stone ln" d="M36 186 V168 H46 V186 Z"/>
+  <!-- the white farmhouse on the right -->
+  <path class="stone-side ln" d="M234 186 L242 180 V140 L234 146 Z"/>
+  <path class="stone ln" d="M186 186 V146 H234 V186 Z"/>
+  <path class="roof ln" d="M182 148 L198 126 H230 L242 140 L236 148 Z"/>
+  <path class="brick ln" d="M222 124 V112 H230 V124 Z"/>
+  <path class="ln-thin" d="M186 156 H234 M186 164 H234 M186 172 H234 M186 180 H234"/>
+  <path class="window" d="M192 154 h10 v12 h-10 z M218 154 h10 v12 h-10 z"/>
+  <path class="roof-side ln" d="M204 186 V168 H214 V186 Z"/>
+  <!-- the courthouse in the middle -->
+  <path class="stone-side ln" d="M164 194 L172 188 V100 L164 106 Z"/>
+  <path class="stone ln" d="M92 194 V106 H164 V194 Z"/>
+  <path class="stone ln" d="M86 110 L128 84 L170 110 Z"/>
+  <path class="stone-side" d="M128 84 L170 110 H160 L128 90 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M170 110 L178 104 L136 78 L128 84 Z"/>
+  <!-- the cupola -->
+  <path class="stone ln" d="M120 88 V66 H136 V88 Z"/>
+  <path class="window" d="M124 70 h8 v10 h-8 z"/>
+  <path class="copper ln" d="M117 66 L128 52 L139 66 Z"/>
+  <path class="ln" d="M128 52 V44"/>
+  <path class="stone ln" d="M86 118 V110 H170 V118 Z"/>
+  <path class="window" d="M98 120 h60 v68 h-60 z" opacity=".5"/>
+  <g class="stone ln">
+    <path d="M96 188 V118 H104 V188 Z M112 188 V118 H120 V188 Z M136 188 V118 H144 V188 Z M152 188 V118 H160 V188 Z"/>
+  </g>
+  <path class="roof-side ln" d="M122 188 V158 H134 V188 Z"/>
+  <path class="stone ln" d="M88 200 V188 H168 V200 Z"/>
+  <!-- the picket fence -->
+  <path class="stone ln" d="M10 204 H246 V198 H10 Z"/>
+  <path class="stone ln" d="M14 210 V194 l2 -3 l2 3 V210 Z M30 210 V194 l2 -3 l2 3 V210 Z M46 210 V194 l2 -3 l2 3 V210 Z M62 210 V194 l2 -3 l2 3 V210 Z M78 210 V194 l2 -3 l2 3 V210 Z M174 210 V194 l2 -3 l2 3 V210 Z M190 210 V194 l2 -3 l2 3 V210 Z M206 210 V194 l2 -3 l2 3 V210 Z M222 210 V194 l2 -3 l2 3 V210 Z M238 210 V194 l2 -3 l2 3 V210 Z"/>
+  <path class="sand ln" d="M100 200 H156 L168 226 H88 Z"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Liberty State Park: a green lawn and the waterside walk with its railing and lamps, trees, and the Statue of Liberty on her island across the water. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <!-- the harbour -->
+  <path class="water ln" d="M8 150 Q128 128 248 150 L248 200 L8 200 Z"/>
+  <path class="water-dark" d="M8 176 Q128 160 248 176 L248 200 L8 200 Z" opacity=".5"/>
+  <path class="light" d="M40 160 h22 M190 158 h26 M120 172 h18" opacity=".6"/>
+  <!-- the statue on her island, across the water -->
+  <g transform="translate(-105.6 -87.6) scale(1.6)">
+  <ellipse class="grass ln" cx="176" cy="146" rx="30" ry="7"/>
+  <path class="stone ln" d="M168 146 L184 146 L183 124 L169 124 Z"/>
+  <path class="stone-side" d="M180 146 L184 146 L183 124 L180 124 Z"/>
+  <path class="copper ln" d="M170 124 C170 112 172 100 173 94 L180 94 C182 102 183 114 183 124 Z"/>
+  <path class="copper-dark" d="M178 96 C180 106 181 116 181 124 L178 124 C178 114 177 104 176 98 Z" opacity=".8"/>
+  <path class="copper ln" d="M173 98 C171 90 170 82 169 76 L173 75 C174 82 175 90 177 96 Z"/>
+  <circle class="copper ln" cx="176" cy="90" r="4"/>
+  <path class="copper ln" d="M172 87 L170 82 M176 86 V80 M180 87 L182 82"/>
+  <path class="flame ln" d="M170 66 C174 69 174 73 171 75 C168 73 168 69 170 66 Z"/>
+  </g>
+  <!-- the lawn -->
+  <path class="grass ln" d="M6 214 L6 196 Q60 186 128 188 Q200 190 250 200 L250 216 Q128 236 6 214 Z"/>
+  <path class="grass-dark" d="M6 206 Q128 222 250 210 L250 216 Q128 236 6 214 Z" opacity=".4"/>
+  <!-- the waterside walk -->
+  <path class="stone ln" d="M6 196 Q60 182 128 184 Q200 186 250 196 L250 202 Q200 192 128 190 Q60 188 6 202 Z"/>
+  <path class="ln-thin cable" d="M6 186 Q60 172 128 174 Q200 176 250 186 M20 182 V194 M44 177 V190 M68 174 V186 M92 172 V185 M116 172 V184 M140 172 V185 M164 173 V186 M188 175 V188 M212 178 V191 M236 182 V195"/>
+  <!-- lamps -->
+  <path class="steel-dark ln" d="M58 186 V156 M196 190 V160"/>
+  <circle class="light ln" cx="58" cy="153" r="4"/>
+  <circle class="light ln" cx="196" cy="157" r="4"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M24 210 v-26 h6 v26 z M230 212 v-24 h6 v24 z"/>
+  <circle class="tree ln" cx="27" cy="170" r="20"/>
+  <path class="tree-dark" d="M32 152 A18 18 0 0 1 34 188 A20 20 0 0 0 32 152 Z" opacity=".9"/>
+  <circle class="tree-dark ln" cx="52" cy="200" r="9"/>
+  <circle class="tree ln" cx="233" cy="174" r="18"/>
+  <path class="tree-dark" d="M238 158 A16 16 0 0 1 240 190 A18 18 0 0 0 238 158 Z" opacity=".9"/>
+  <circle class="tree ln" cx="210" cy="204" r="9"/>
+  <!-- a path across the lawn -->
+  <path class="sand ln" d="M100 192 Q120 206 104 226 L124 226 Q136 206 118 192 Z"/>
+</svg>

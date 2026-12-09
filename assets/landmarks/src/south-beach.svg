@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- South Beach: the long wooden boardwalk with its lamps and railing along the sand, the sea beside it and the Verrazzano-Narrows Bridge far across the water. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the sea -->
+  <path class="water ln" d="M6 120 Q6 96 36 96 H220 Q250 96 250 120 V170 L6 170 Z"/>
+  <path class="light ln-thin" d="M30 150 Q50 144 70 150 M150 152 Q170 146 190 152" opacity=".9"/>
+  <!-- the bridge far away -->
+  <path class="steel ln" d="M60 92 V40 H66 V92 Z M190 92 V40 H196 V92 Z"/>
+  <path class="ln-thin cable" d="M63 42 Q128 92 193 42 M63 42 Q36 70 8 82 M193 42 Q220 70 248 82"/>
+  <path class="steel-side ln" d="M8 84 H248 V90 H8 Z"/>
+  <path class="ln-thin cable" d="M96 70 V84 M128 76 V84 M160 70 V84"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 214 L6 160 Q128 150 250 160 L250 214 Q128 230 6 214 Z"/>
+  <!-- the boardwalk -->
+  <path class="steel-dark ln" d="M30 206 v12 h5 v-12 z M90 206 v14 h5 v-14 z M150 206 v14 h5 v-14 z M210 206 v12 h5 v-12 z"/>
+  <path class="roof-side ln" d="M6 206 L250 206 L250 212 L6 212 Z"/>
+  <path class="sand ln" d="M6 206 L22 176 H250 V206 Z"/>
+  <path class="brick" d="M6 206 L22 176 H250 V206 Z" opacity=".25"/>
+  <path class="ln-thin" d="M40 176 L28 206 M64 176 L54 206 M88 176 L80 206 M112 176 L106 206 M136 176 L132 206 M160 176 L158 206 M184 176 L184 206 M208 176 L210 206 M232 176 L236 206"/>
+  <!-- railing -->
+  <path class="ln-thin cable" d="M22 168 H250 M30 168 V178 M60 168 V178 M90 168 V178 M120 168 V178 M150 168 V178 M180 168 V178 M210 168 V178 M240 168 V178"/>
+  <!-- lamps -->
+  <path class="steel-dark ln" d="M48 176 V136 M128 176 V136 M208 176 V136"/>
+  <path class="steel-dark ln" d="M42 136 H54 M122 136 H134 M202 136 H214"/>
+  <circle class="light ln" cx="44" cy="140" r="3.5"/>
+  <circle class="light ln" cx="52" cy="140" r="3.5"/>
+  <circle class="light ln" cx="124" cy="140" r="3.5"/>
+  <circle class="light ln" cx="132" cy="140" r="3.5"/>
+  <circle class="light ln" cx="204" cy="140" r="3.5"/>
+  <circle class="light ln" cx="212" cy="140" r="3.5"/>
+</svg>

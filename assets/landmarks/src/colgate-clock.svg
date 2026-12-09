@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Colgate Clock: the giant eight-sided clock face on its steel frame by the river, facing Manhattan. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="98" ry="18"/>
+  <ellipse class="water" cx="128" cy="212" rx="120" ry="24"/>
+  <ellipse class="water-dark" cx="128" cy="218" rx="120" ry="18" opacity=".45"/>
+  <!-- the riverside walk -->
+  <path class="stone-side ln" d="M12 206 L244 206 L244 214 L12 214 Z"/>
+  <path class="stone ln" d="M12 206 L28 194 H244 V206 Z"/>
+  <path class="ln-thin cable" d="M14 192 H244 M30 192 V204 M60 192 V204 M200 192 V204 M232 192 V204"/>
+  <!-- the steel frame -->
+  <path class="steel-dark ln" d="M74 200 L96 138 H104 L84 200 Z M182 200 L160 138 H152 L172 200 Z"/>
+  <path class="steel-side ln" d="M84 200 L104 138 H110 L92 200 Z"/>
+  <path class="ln-thin cable" d="M84 180 H172 M92 160 H164"/>
+  <!-- the octagon -->
+  <path class="steel-side ln" d="M98 32 H166 L210 76 V138 L166 182 H98 L54 138 V76 Z" transform="translate(6 4)"/>
+  <path class="steel ln" d="M98 32 H166 L210 76 V138 L166 182 H98 L54 138 V76 Z"/>
+  <path class="light ln" d="M102 42 H162 L200 80 V134 L162 172 H102 L64 134 V80 Z"/>
+  <!-- hour marks -->
+  <path class="ln" d="M132 46 V58 M132 156 V168 M68 107 H80 M184 107 H196 M164 54 L158 64 M100 54 L106 64 M164 160 L158 150 M100 160 L106 150 M188 76 L178 82 M76 76 L86 82 M188 138 L178 132 M76 138 L86 132"/>
+  <!-- hands -->
+  <path class="steel-dark ln" d="M129 107 L132 58 L135 107 Z"/>
+  <path class="steel-dark ln" d="M132 104 L172 124 L130 110 Z"/>
+  <circle class="steel-dark ln" cx="132" cy="107" r="5"/>
+</svg>

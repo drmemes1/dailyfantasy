@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bayonne Bridge: one giant steel arch high over the Kill van Kull, the road hanging from it on thin cables, low shores at each end. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <ellipse class="water" cx="128" cy="208" rx="122" ry="28"/>
+  <ellipse class="water-dark" cx="128" cy="214" rx="122" ry="22" opacity=".45"/>
+  <path class="light" d="M90 214 h30 M160 220 h26" opacity=".55"/>
+  <!-- the shores -->
+  <path class="grass ln" d="M4 200 L4 170 L40 166 L52 204 Q24 210 4 200 Z"/>
+  <path class="grass ln" d="M252 200 L252 170 L216 166 L204 204 Q232 210 252 200 Z"/>
+  <!-- the arch -->
+  <path class="steel ln" d="M26 170 Q128 -2 230 170 L210 170 Q128 40 46 170 Z"/>
+  <path class="steel-side ln" d="M46 170 Q128 40 210 170 L202 170 Q128 54 54 170 Z"/>
+  <path class="ln-thin cable" d="M38 151 L65 144 L61 121 L83 125 L83 101 L101 112 L106 88 L119 106 L128 84 L137 106 L150 88 L155 112 L173 101 L173 125 L195 121 L191 144 L218 151"/>
+  <!-- the hangers -->
+  <path class="ln-thin cable" d="M88 120 V120 M104 111 V120 M120 106 V120 M136 106 V120 M152 111 V120 M168 120 V120"/>
+  <!-- the road deck -->
+  <path class="steel ln" d="M6 126 L250 126 L248 120 L8 120 Z"/>
+  <path class="steel-side ln" d="M6 126 H250 V134 H6 Z"/>
+  <!-- the approach legs -->
+  <path class="steel-dark ln" d="M14 134 h6 v40 h-6 z M236 134 h6 v40 h-6 z M38 134 h4 v20 h-4 z M214 134 h4 v20 h-4 z"/>
+  <!-- the arch feet -->
+  <path class="stone ln" d="M24 176 L52 176 L48 166 L28 166 Z M204 176 L232 176 L228 166 L208 166 Z"/>
+</svg>

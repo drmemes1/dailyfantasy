@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hoboken Terminal: the copper-green station on the river with its row of arched ferry slips and the tall clock tower on the roof. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="102" ry="20"/>
+  <ellipse class="water" cx="128" cy="212" rx="122" ry="28"/>
+  <ellipse class="water-dark" cx="128" cy="218" rx="122" ry="22" opacity=".45"/>
+  <path class="light" d="M40 226 h24 M180 228 h28" opacity=".55"/>
+  <!-- the clock tower -->
+  <path class="copper-dark ln" d="M140 104 L146 100 V40 L140 44 Z"/>
+  <path class="copper ln" fill-rule="evenodd" d="M116 104 H140 V44 H116 Z M122 98 H134 V80 H122 Z"/>
+  <path class="ln-thin cable" d="M122 98 L134 80 M134 98 L122 80"/>
+  <path class="stone ln" d="M112 44 V36 H144 V44 Z"/>
+  <circle class="light ln" cx="128" cy="58" r="9"/>
+  <path class="ln-thin" d="M128 58 V51 M128 58 L133 61"/>
+  <path class="copper-light ln" d="M114 36 L128 22 L142 36 Z"/>
+  <path class="ln" d="M128 22 V12"/>
+  <!-- the main building -->
+  <path class="copper-dark ln" d="M212 200 L224 192 V100 L212 108 Z"/>
+  <path class="copper-light ln" d="M32 108 L44 100 H224 L212 108 Z"/>
+  <path class="copper ln" d="M32 200 V108 H212 V200 Z"/>
+  <path class="copper-light ln" d="M30 116 V107 H214 V116 Z"/>
+  <path class="copper-dark" d="M32 150 h180 v4 h-180 z" opacity=".7"/>
+  <path class="ln-thin" d="M32 154 H212"/>
+  <!-- upper windows -->
+  <path class="window" d="M44 124 h10 v18 h-10 z M64 124 h10 v18 h-10 z M84 124 h10 v18 h-10 z M104 124 h10 v18 h-10 z M130 124 h10 v18 h-10 z M150 124 h10 v18 h-10 z M170 124 h10 v18 h-10 z M190 124 h10 v18 h-10 z"/>
+  <!-- the arched ferry slips -->
+  <g class="copper-light ln">
+    <path d="M38 200 V174 A13 13 0 0 1 64 174 V200 Z M70 200 V174 A13 13 0 0 1 96 174 V200 Z M148 200 V174 A13 13 0 0 1 174 174 V200 Z M180 200 V174 A13 13 0 0 1 206 174 V200 Z"/>
+  </g>
+  <g class="window">
+    <path d="M42 200 V174 A9 9 0 0 1 60 174 V200 Z M74 200 V174 A9 9 0 0 1 92 174 V200 Z M152 200 V174 A9 9 0 0 1 170 174 V200 Z M184 200 V174 A9 9 0 0 1 202 174 V200 Z"/>
+  </g>
+  <!-- the big centre arch -->
+  <path class="copper-light ln" d="M104 200 V170 A18 18 0 0 1 140 170 V200 Z"/>
+  <path class="window" d="M109 200 V170 A13 13 0 0 1 135 170 V200 Z"/>
+  <!-- pilings in the water -->
+  <path class="steel-dark ln" d="M30 214 v-12 h4 v12 z M216 214 v-12 h4 v12 z M100 216 v-14 h4 v14 z M140 216 v-14 h4 v14 z"/>
+</svg>

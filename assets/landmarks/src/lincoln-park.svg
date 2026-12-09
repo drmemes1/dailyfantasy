@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lincoln Park: the big round fountain spraying water in its stone basin, with the lake, lawns and shady trees around it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="198" rx="120" ry="36"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="120" ry="24" opacity=".35"/>
+  <!-- the lake behind -->
+  <path class="water ln" d="M150 166 C170 156 222 158 236 172 C244 182 226 190 204 188 C180 186 152 182 150 174 Z"/>
+  <path class="water-dark" d="M160 180 C180 186 210 188 228 184 C214 192 176 190 160 180 Z" opacity=".7"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M30 196 v-30 h6 v30 z M220 160 v-24 h6 v24 z"/>
+  <circle class="tree ln" cx="33" cy="146" r="24"/>
+  <path class="tree-dark" d="M38 124 A22 22 0 0 1 40 168 A24 24 0 0 0 38 124 Z" opacity=".9"/>
+  <circle class="tree ln" cx="223" cy="122" r="20"/>
+  <path class="tree-dark" d="M228 104 A18 18 0 0 1 230 140 A20 20 0 0 0 228 104 Z" opacity=".9"/>
+  <circle class="tree-dark ln" cx="66" cy="162" r="11"/>
+  <circle class="tree ln" cx="196" cy="150" r="10"/>
+  <!-- the fountain basin -->
+  <ellipse class="stone-side ln" cx="122" cy="198" rx="64" ry="18"/>
+  <ellipse class="stone ln" cx="122" cy="192" rx="64" ry="18"/>
+  <ellipse class="water ln" cx="122" cy="191" rx="54" ry="13"/>
+  <ellipse class="water-dark" cx="122" cy="194" rx="48" ry="8" opacity=".5"/>
+  <!-- the tiers -->
+  <path class="stone ln" d="M114 192 L130 192 L128 160 L116 160 Z"/>
+  <ellipse class="stone ln" cx="122" cy="160" rx="22" ry="6"/>
+  <ellipse class="water" cx="122" cy="159" rx="17" ry="3.5"/>
+  <path class="stone ln" d="M118 158 L126 158 L125 134 L119 134 Z"/>
+  <ellipse class="stone ln" cx="122" cy="134" rx="12" ry="4"/>
+  <!-- the spray -->
+  <path class="water ln" d="M119 132 C116 110 118 90 122 74 C126 90 128 110 125 132 Z"/>
+  <path class="light" d="M121 120 C120 104 121 92 122 84 C123 92 124 104 123 120 Z" opacity=".8"/>
+  <path class="water ln" d="M104 158 C96 150 92 144 90 140 M140 158 C148 150 152 144 154 140 M102 186 C88 176 80 170 76 164 M142 186 C156 176 164 170 168 164" fill="none"/>
+  <path class="ln-thin cable" d="M110 130 C102 132 98 140 100 156 M134 130 C142 132 146 140 144 156" opacity=".8"/>
+</svg>

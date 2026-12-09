@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Staten Island Light: the tall eight-sided yellow-brick lighthouse standing high on a wooded hill, its lantern shining out toward the harbour. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="100" ry="18"/>
+  <!-- the hill -->
+  <path class="grass ln" d="M6 214 Q20 150 128 140 Q236 150 250 214 Q128 230 6 214 Z"/>
+  <path class="grass-dark" d="M6 214 Q60 190 128 196 Q200 190 250 214 Q128 230 6 214 Z" opacity=".35"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M40 196 v-26 h6 v26 z M210 196 v-26 h6 v26 z"/>
+  <circle class="tree ln" cx="43" cy="156" r="22"/>
+  <path class="tree-dark" d="M48 136 A20 20 0 0 1 50 176 A22 22 0 0 0 48 136 Z" opacity=".9"/>
+  <circle class="tree ln" cx="213" cy="156" r="22"/>
+  <path class="tree-dark" d="M218 136 A20 20 0 0 1 220 176 A22 22 0 0 0 218 136 Z" opacity=".9"/>
+  <circle class="tree-dark ln" cx="80" cy="176" r="12"/>
+  <circle class="tree-dark ln" cx="178" cy="178" r="12"/>
+  <!-- the lantern's beams -->
+  <path class="flame-glow" d="M128 52 L250 30 L250 70 Z M128 52 L6 30 L6 70 Z" opacity=".6"/>
+  <!-- the tower -->
+  <path class="sand ln" d="M108 194 L114 72 H142 L148 194 Z"/>
+  <path class="gold-dark" d="M132 72 H142 L148 194 H136 Z" opacity=".45"/>
+  <path class="stone ln" d="M106 196 V188 H150 V196 Z"/>
+  <path class="stone" d="M112 120 h32 v3 h-32 z M110 158 h36 v3 h-36 z" opacity=".9"/>
+  <path class="ln-thin" d="M112 120 H144 M110 158 H146"/>
+  <path class="window" d="M124 96 h8 v12 h-8 z M124 134 h8 v12 h-8 z"/>
+  <path class="roof-side ln" d="M120 196 V172 A8 8 0 0 1 136 172 V196 Z"/>
+  <!-- the gallery and the lantern -->
+  <path class="stone ln" d="M106 72 V66 H150 V72 Z"/>
+  <path class="ln-thin cable" d="M108 66 V58 H148 V66 M116 58 V66 M128 58 V66 M140 58 V66"/>
+  <path class="steel-dark ln" d="M116 58 V40 H140 V58 Z"/>
+  <path class="light ln" d="M119 56 V43 H137 V56 Z"/>
+  <path class="flame-hot" d="M124 52 C124 46 132 46 132 52 Z"/>
+  <path class="roof-side ln" d="M112 40 L128 26 L144 40 Z"/>
+  <path class="ln" d="M128 26 V18"/>
+  <circle class="steel-dark ln" cx="128" cy="16" r="2.5"/>
+</svg>

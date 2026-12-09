@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Central Railroad of New Jersey Terminal: the red brick station by the water with its arched windows, copper roofs and the clock tower, the long train sheds behind. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="102" ry="20"/>
+  <ellipse class="water" cx="128" cy="212" rx="120" ry="26"/>
+  <ellipse class="water-dark" cx="128" cy="218" rx="120" ry="20" opacity=".45"/>
+  <path class="stone-side ln" d="M14 210 Q128 222 242 210 L242 200 Q128 210 14 200 Z"/>
+  <!-- the long train sheds behind -->
+  <path class="steel-dark ln" d="M150 150 L240 136 L240 158 L150 172 Z"/>
+  <path class="steel ln" d="M150 150 L240 136 L232 128 L144 142 Z"/>
+  <path class="ln-thin cable" d="M162 140 L168 148 M178 138 L184 146 M194 135 L200 143 M210 133 L216 141 M226 130 L232 138"/>
+  <!-- the clock tower -->
+  <path class="brick-side ln" d="M134 120 L142 115 V52 L134 57 Z"/>
+  <path class="brick ln" d="M112 120 V57 H134 V120 Z"/>
+  <path class="stone ln" d="M110 62 V55 H136 V62 Z"/>
+  <circle class="light ln" cx="123" cy="74" r="7"/>
+  <path class="ln-thin" d="M123 74 V69 M123 74 L127 76"/>
+  <path class="window" d="M118 88 h10 v18 h-10 z"/>
+  <path class="copper ln" d="M108 55 L123 26 L138 55 Z"/>
+  <path class="copper-dark" d="M123 26 L138 55 L130 55 Z" opacity=".8"/>
+  <path class="copper-dark ln" d="M138 55 L144 50 L123 26 Z"/>
+  <path class="ln" d="M123 26 V18"/>
+  <!-- the main hall -->
+  <path class="brick-side ln" d="M204 200 L216 192 V122 L204 130 Z"/>
+  <path class="copper-dark ln" d="M30 130 L44 112 H214 L204 130 Z"/>
+  <path class="copper ln" d="M30 130 L44 112 H196 L186 130 Z"/>
+  <path class="brick ln" d="M30 200 V130 H204 V200 Z"/>
+  <path class="stone ln" d="M28 138 V129 H206 V138 Z"/>
+  <path class="stone" d="M30 168 h174 v3 h-174 z"/>
+  <path class="ln-thin" d="M30 168 H204"/>
+  <!-- dormers -->
+  <g class="brick ln">
+    <path d="M60 124 V114 L68 106 L76 114 V124 Z M110 124 V114 L118 106 L126 114 V124 Z M160 124 V114 L168 106 L176 114 V124 Z"/>
+  </g>
+  <path class="window" d="M65 116 h6 v6 h-6 z M115 116 h6 v6 h-6 z M165 116 h6 v6 h-6 z"/>
+  <!-- the tall arched windows -->
+  <g class="stone ln">
+    <path d="M40 164 V150 A8 8 0 0 1 56 150 V164 Z M64 164 V150 A8 8 0 0 1 80 150 V164 Z M154 164 V150 A8 8 0 0 1 170 150 V164 Z M178 164 V150 A8 8 0 0 1 194 150 V164 Z"/>
+  </g>
+  <g class="window">
+    <path d="M43 162 V150 A5 5 0 0 1 53 150 V162 Z M67 162 V150 A5 5 0 0 1 77 150 V162 Z M157 162 V150 A5 5 0 0 1 167 150 V162 Z M181 162 V150 A5 5 0 0 1 191 150 V162 Z"/>
+  </g>
+  <!-- the big arched doorway -->
+  <path class="stone ln" d="M94 200 V160 A23 23 0 0 1 140 160 V200 Z"/>
+  <path class="window" d="M100 200 V160 A17 17 0 0 1 134 160 V200 Z"/>
+  <path class="ln-thin" d="M117 143 V200 M100 172 H134"/>
+  <path class="window" d="M40 178 h12 v14 h-12 z M64 178 h12 v14 h-12 z M158 178 h12 v14 h-12 z M182 178 h12 v14 h-12 z"/>
+</svg>
