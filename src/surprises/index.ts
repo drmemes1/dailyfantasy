@@ -76,6 +76,18 @@ export interface GameEnv {
 }
 declare const Flags: { on(f: string): boolean } | undefined;
 declare const Content: { text(id: string): string | null; config(k: string): unknown } | undefined;
+/** The mini-games' saved value, checked here (the engine's schema only checks it is an object). */
+function cleanSaved(v: any): MiniSaved {
+  const o: MiniSaved = {}, str = (x: unknown) => typeof x === 'string' && x.length <= 40;
+  if (!v || typeof v !== 'object') return o;
+  if (str(v.last)) o.last = v.last;
+  if (typeof v.played === 'number' && isFinite(v.played)) o.played = v.played;
+  if (v.sets && typeof v.sets === 'object') {
+    o.sets = {};
+    for (const [k, ids] of Object.entries(v.sets).slice(0, 50)) if (str(k) && Array.isArray(ids)) o.sets[k] = ids.filter(str).slice(0, 50) as string[];
+  }
+  return o;
+}
 /** The chest games' needs, from the page's globals: the flags and content (content.js) and the saved store (engine.js). */
 function gameEnv(): GameEnv | null {
   const g = globalThis as unknown as { GrooEngine?: { saved: { get(k: string): any; set(k: string, v: unknown): void } } };
@@ -83,7 +95,7 @@ function gameEnv(): GameEnv | null {
   const saved = g.GrooEngine.saved;
   return {
     on: () => Flags.on('chestGames'), line: id => Content.text(id) || null, config: () => Content.config('minigames'),
-    saved: { get: () => saved.get('minigames') || {}, set: v => saved.set('minigames', v) },
+    saved: { get: () => cleanSaved(saved.get('minigames')), set: v => saved.set('minigames', v) },
     chestNow: () => new URLSearchParams(location.search).get('chest'),
     level: () => saved.get('level') ?? null,
   };
