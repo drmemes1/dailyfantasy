@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ellis Island: the red-brick immigration building with limestone trim and four copper-domed towers, on its island. -->
+  <ellipse class="water" cx="128" cy="206" rx="122" ry="34"/>
+  <ellipse class="water-dark" cx="128" cy="214" rx="122" ry="26" opacity=".45"/>
+  <ellipse class="shadow" cx="146" cy="208" rx="96" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="198" rx="104" ry="24"/>
+  <ellipse class="grass-dark" cx="128" cy="204" rx="104" ry="18" opacity=".35"/>
+  <path class="sand" d="M112 208 L144 208 L150 222 L106 222 Z" opacity=".9"/>
+  <!-- side wings -->
+  <path class="brick-side ln" d="M218 196 L226 190 L226 150 L218 156 Z"/>
+  <path class="roof-side ln" d="M34 156 L218 156 L226 150 L42 150 Z"/>
+  <path class="brick ln" d="M34 200 L218 200 L218 156 L34 156 Z"/>
+  <path class="stone" d="M34 172 h184 v4 h-184 z M34 156 h184 v4 h-184 z"/>
+  <path class="ln-thin" d="M34 160 h184 M34 176 h184"/>
+  <path class="window" d="M42 180 h7 v12 h-7 z M56 180 h7 v12 h-7 z M70 180 h7 v12 h-7 z M84 180 h7 v12 h-7 z M164 180 h7 v12 h-7 z M178 180 h7 v12 h-7 z M192 180 h7 v12 h-7 z M206 180 h7 v12 h-7 z M42 163 h7 v7 h-7 z M56 163 h7 v7 h-7 z M70 163 h7 v7 h-7 z M84 163 h7 v7 h-7 z M164 163 h7 v7 h-7 z M178 163 h7 v7 h-7 z M192 163 h7 v7 h-7 z M206 163 h7 v7 h-7 z"/>
+  <!-- the back towers -->
+  <path class="brick-side ln" d="M106 128 L118 128 L118 70 L106 70 Z"/>
+  <path class="brick-side ln" d="M168 128 L180 128 L180 70 L168 70 Z"/>
+  <path class="copper-dark ln" d="M104 70 L120 70 Q120 54 112 50 Q104 54 104 70 Z"/>
+  <path class="copper-dark ln" d="M166 70 L182 70 Q182 54 174 50 Q166 54 166 70 Z"/>
+  <path class="ln-thin" d="M112 50 V42 M174 50 V42"/>
+  <!-- the central hall -->
+  <path class="brick-side ln" d="M164 200 L174 194 L174 112 L164 118 Z"/>
+  <path class="roof-side ln" d="M92 118 L164 118 L174 112 L102 112 Z"/>
+  <path class="brick ln" d="M92 200 L164 200 L164 118 L92 118 Z"/>
+  <path class="stone" d="M92 118 h72 v5 h-72 z M92 152 h72 v4 h-72 z"/>
+  <path class="ln-thin" d="M92 123 h72 M92 156 h72"/>
+  <path class="stone ln" d="M100 150 L100 136 Q100 126 108 126 Q116 126 116 136 L116 150 Z M120 150 L120 136 Q120 126 128 126 Q136 126 136 136 L136 150 Z M140 150 L140 136 Q140 126 148 126 Q156 126 156 136 L156 150 Z"/>
+  <path class="window" d="M103 150 L103 137 Q103 129 108 129 Q113 129 113 137 L113 150 Z M123 150 L123 137 Q123 129 128 129 Q133 129 133 137 L133 150 Z M143 150 L143 137 Q143 129 148 129 Q153 129 153 137 L153 150 Z"/>
+  <!-- entrance canopy -->
+  <path class="stone ln" d="M112 200 L112 176 Q128 166 144 176 L144 200 Z"/>
+  <path class="window" d="M118 200 L118 180 Q128 174 138 180 L138 200 Z"/>
+  <path class="glass ln" d="M108 176 L148 176 L152 170 L104 170 Z"/>
+  <!-- the front towers -->
+  <path class="brick ln" d="M84 200 L98 200 L98 96 L84 96 Z"/>
+  <path class="brick-side ln" d="M98 200 L102 198 L102 96 L98 96 Z"/>
+  <path class="brick ln" d="M158 200 L172 200 L172 96 L158 96 Z"/>
+  <path class="brick-side ln" d="M172 200 L176 198 L176 96 L172 96 Z"/>
+  <path class="stone" d="M84 118 h18 v4 h-18 z M158 118 h18 v4 h-18 z M84 152 h18 v4 h-18 z M158 152 h18 v4 h-18 z"/>
+  <path class="window" d="M88 104 h6 v10 h-6 z M162 104 h6 v10 h-6 z M88 130 h6 v14 h-6 z M162 130 h6 v14 h-6 z"/>
+  <path class="stone ln" d="M81 96 L105 96 L105 90 L81 90 Z M155 96 L179 96 L179 90 L155 90 Z"/>
+  <path class="copper ln" d="M82 90 L104 90 Q104 70 93 64 Q82 70 82 90 Z"/>
+  <path class="copper ln" d="M156 90 L178 90 Q178 70 167 64 Q156 70 156 90 Z"/>
+  <path class="copper-light" d="M86 88 Q86 74 92 68 Q89 76 90 88 Z M160 88 Q160 74 166 68 Q163 76 164 88 Z" opacity=".9"/>
+  <path class="ln-thin" d="M93 64 V54 M167 64 V54"/>
+  <circle class="gold ln" cx="93" cy="54" r="2"/>
+  <circle class="gold ln" cx="167" cy="54" r="2"/>
+</svg>

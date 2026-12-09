@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- LaGuardia Airport: the curved glass terminal roof, the control tower, and a plane on the runway running out over the water. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="104" ry="18"/>
+  <ellipse class="water" cx="128" cy="204" rx="124" ry="38"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="124" ry="30" opacity=".45"/>
+  <!-- the airfield -->
+  <path class="grass ln" d="M6 196 C6 170 50 150 120 146 C170 144 206 150 224 160 L150 206 C90 214 30 212 6 196 Z"/>
+  <!-- the runway on its pier into the water -->
+  <path class="stone-side ln" d="M28 210 L236 168 L236 174 L30 216 Z"/>
+  <path class="steel-dark ln" d="M24 198 L232 156 L238 168 L30 210 Z"/>
+  <path class="light" d="M50 202 l14 -3 l0.6 2 l-14 3 Z M84 195 l14 -3 l0.6 2 l-14 3 Z M118 188 l14 -3 l0.6 2 l-14 3 Z M152 181 l14 -3 l0.6 2 l-14 3 Z M186 174 l14 -3 l0.6 2 l-14 3 Z M214 168 l12 -2.4 l0.6 2 l-12 2.4 Z"/>
+  <path class="light" d="M30 203 l2 4 l3 -0.6 l-2 -4 Z M36 202 l2 4 l3 -0.6 l-2 -4 Z"/>
+  <!-- the control tower -->
+  <path class="stone-side ln" d="M128 140 L134 137 L134 62 L128 65 Z"/>
+  <path class="stone ln" d="M118 140 L128 140 L128 65 L118 65 Z"/>
+  <path class="stone ln" d="M110 64 L136 64 L140 60 L114 60 Z"/>
+  <path class="glass ln" d="M110 64 L136 64 L138 46 L108 46 Z"/>
+  <path class="glass-side" d="M128 64 L136 64 L138 46 L130 46 Z" opacity=".8"/>
+  <path class="ln-thin" d="M118 64 L117 46 M128 64 L128 46"/>
+  <path class="window" d="M112 60 L134 60 L135 54 L111 54 Z" opacity=".55"/>
+  <path class="steel ln" d="M106 46 L140 46 L136 40 L110 40 Z"/>
+  <path class="ln-thin" d="M123 40 V30"/>
+  <circle class="roof ln" cx="123" cy="29" r="2"/>
+  <!-- the terminal with its curved glass roof -->
+  <path class="stone-side ln" d="M222 158 L230 152 L230 126 L222 132 Z"/>
+  <path class="stone ln" d="M30 160 L222 158 L222 132 L30 134 Z"/>
+  <path class="window" d="M38 142 h18 v10 h-18 z M62 142 h18 v10 h-18 z M86 142 h18 v10 h-18 z M152 141 h18 v10 h-18 z M176 141 h18 v10 h-18 z M200 141 h16 v10 h-16 z"/>
+  <path class="glass ln" d="M26 134 L226 132 C214 104 166 92 126 92 C86 92 40 104 26 134 Z"/>
+  <path class="glass-side" d="M150 94 C186 98 214 110 226 132 L196 132 C186 114 172 102 150 94 Z" opacity=".8"/>
+  <path class="ln-thin" d="M58 133 C70 114 94 100 122 94 M92 133 C102 116 114 104 126 93 M126 132 V93 M160 132 C152 116 140 104 128 93 M194 132 C184 114 162 100 132 94"/>
+  <path class="steel ln" d="M22 136 L230 134 L226 130 L26 132 Z"/>
+  <!-- the plane on the runway -->
+  <g>
+    <path class="steel-side ln" d="M150 178 L134 168 L128 170 L140 182 Z"/>
+    <path class="light ln" d="M100 192 C98 188 104 184 112 182 L176 168 C184 166 190 168 190 171 C190 174 184 176 176 178 L114 192 C106 194 102 194 100 192 Z"/>
+    <path class="roof ln" d="M170 170 L180 152 L186 152 L182 172 Z"/>
+    <path class="steel ln" d="M136 182 L154 196 L162 194 L150 178 Z"/>
+    <path class="glass" d="M104 186 l6 -1.6 l0 3 l-6 1.6 Z"/>
+    <path class="window" d="M118 184 h3 v3 h-3 z M126 182 h3 v3 h-3 z M134 180 h3 v3 h-3 z M156 175 h3 v3 h-3 z M164 173 h3 v3 h-3 z"/>
+  </g>
+</svg>

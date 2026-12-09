@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Bridge: two stone Gothic towers with twin pointed arches, the deck and the swooping cables over the East River. -->
+  <ellipse class="shadow" cx="146" cy="214" rx="106" ry="20"/>
+  <ellipse class="water" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="212" rx="120" ry="24" opacity=".45"/>
+  <path class="light" d="M40 206 h22 M160 222 h26 M196 198 h18" opacity=".5"/>
+  <path class="ln-thin" d="M40 206 h22 M160 222 h26 M196 198 h18" opacity=".25"/>
+  <!-- abutments at each end -->
+  <path class="stone ln" d="M6 150 L26 150 L28 196 L6 196 Z"/>
+  <path class="stone ln" d="M230 150 L250 150 L250 196 L228 196 Z"/>
+  <!-- towers: twin pointed arches cut through -->
+  <g>
+    <path class="stone-side ln" d="M90 200 L98 196 L98 44 L90 48 Z"/>
+    <path class="stone ln" fill-rule="evenodd" d="M52 200 L90 200 L90 48 L52 48 Z M57 132 L57 82 Q57 70 64 62 Q71 70 71 82 L71 132 Z M75 132 L75 82 Q75 70 82 62 Q89 70 89 82 L89 132 Z"/>
+    <path class="stone ln" d="M48 48 L92 48 L100 44 L56 44 Z"/>
+    <path class="stone ln" d="M48 48 L92 48 L92 40 L48 40 Z"/>
+    <path class="stone-dark" d="M52 176 h38 v4 h-38 z M52 150 h38 v3 h-38 z" opacity=".5"/>
+  </g>
+  <g>
+    <path class="stone-side ln" d="M204 200 L212 196 L212 44 L204 48 Z"/>
+    <path class="stone ln" fill-rule="evenodd" d="M166 200 L204 200 L204 48 L166 48 Z M171 132 L171 82 Q171 70 178 62 Q185 70 185 82 L185 132 Z M189 132 L189 82 Q189 70 196 62 Q203 70 203 82 L203 132 Z"/>
+    <path class="stone ln" d="M162 48 L206 48 L214 44 L170 44 Z"/>
+    <path class="stone ln" d="M162 48 L206 48 L206 40 L162 40 Z"/>
+    <path class="stone-dark" d="M166 176 h38 v4 h-38 z M166 150 h38 v3 h-38 z" opacity=".5"/>
+  </g>
+  <!-- main cables and suspenders -->
+  <path class="ln" fill="none" d="M74 44 Q128 150 188 44 M74 44 Q40 110 10 144 M188 44 Q222 110 246 144"/>
+  <path class="ln-thin" d="M92 92 V138 M108 112 V138 M128 118 V138 M148 112 V138 M164 92 V138 M54 76 V138 M36 104 V138 M206 76 V138 M222 104 V138"/>
+  <!-- diagonal stays -->
+  <path class="ln-thin" d="M74 48 L104 138 M74 48 L124 138 M74 48 L40 138 M188 48 L156 138 M188 48 L134 138 M188 48 L220 138" opacity=".8"/>
+  <!-- the deck -->
+  <path class="steel ln" d="M8 140 L248 140 L250 134 L10 134 Z"/>
+  <path class="stone-side ln" d="M8 140 L248 140 L248 150 L8 150 Z"/>
+  <path class="stone-dark" d="M8 146 h240 v2 h-240 z" opacity=".5"/>
+  <!-- the lower tower bases in front of the deck -->
+  <path class="stone ln" d="M52 150 L90 150 L90 200 L52 200 Z"/>
+  <path class="stone ln" d="M166 150 L204 150 L204 200 L166 200 Z"/>
+  <path class="stone-side ln" d="M90 200 L98 196 L98 150 L90 150 Z"/>
+  <path class="stone-side ln" d="M204 200 L212 196 L212 150 L204 150 Z"/>
+  <path class="stone-dark" d="M52 176 h38 v4 h-38 z M166 176 h38 v4 h-38 z" opacity=".5"/>
+</svg>

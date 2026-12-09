@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- MetLife Stadium: the big oval bowl with silver louvers outside, the green field inside and the light rim. -->
+  <ellipse class="shadow" cx="146" cy="208" rx="112" ry="24"/>
+  <ellipse class="stone" cx="128" cy="200" rx="122" ry="30"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="122" ry="24" opacity=".5"/>
+  <!-- outer wall of louvers -->
+  <path class="steel ln" d="M14 118 L14 168 A114 40 0 0 0 242 168 L242 118 Z"/>
+  <path class="steel-side" d="M170 204 A114 40 0 0 0 242 168 L242 118 L196 118 Z" opacity=".9"/>
+  <g class="ln-thin">
+    <path d="M24 130 V184 M38 134 V193 M54 138 V199 M72 140 V203 M92 142 V206 M112 142 V208 M132 142 V208 M152 142 V207 M172 141 V204 M190 139 V200 M206 136 V195 M220 133 V188 M232 130 V181"/>
+  </g>
+  <path class="steel-dark" d="M14 160 A114 40 0 0 0 242 160 L242 168 A114 40 0 0 1 14 168 Z" opacity=".7"/>
+  <!-- the rim and the bowl -->
+  <ellipse class="light ln" cx="128" cy="118" rx="116" ry="44"/>
+  <ellipse class="steel-dark ln" cx="128" cy="120" rx="104" ry="36"/>
+  <ellipse class="steel-side" cx="128" cy="124" rx="88" ry="28"/>
+  <path class="ln-thin" d="M40 120 A88 28 0 0 1 216 120" opacity=".5"/>
+  <ellipse class="steel" cx="128" cy="126" rx="74" ry="22" opacity=".6"/>
+  <!-- the field -->
+  <path class="grass ln" d="M70 128 L82 112 L174 112 L186 128 L174 142 L82 142 Z"/>
+  <path class="grass-dark" d="M76 120 L82 112 L92 112 L86 142 L82 142 L70 128 Z M164 112 L174 112 L186 128 L174 142 L170 142 Z" opacity=".8"/>
+  <path class="ln-thin" d="M100 112 L98 142 M114 112 L113 142 M128 112 V142 M142 112 L143 142 M156 112 L158 142" opacity=".55"/>
+  <path class="light" d="M127 112 h2 v30 h-2 z" opacity=".7"/>
+  <!-- rim lights -->
+  <g class="gold">
+    <circle cx="30" cy="110" r="2.2"/><circle cx="58" cy="90" r="2.2"/><circle cx="98" cy="78" r="2.2"/><circle cx="158" cy="78" r="2.2"/><circle cx="198" cy="90" r="2.2"/><circle cx="226" cy="110" r="2.2"/>
+  </g>
+</svg>

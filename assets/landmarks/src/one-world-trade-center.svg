@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- One World Trade Center: the square base, the tapering glass tower whose chamfered edges make tall triangles, and the spire. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="84" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="96" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="96" ry="24" opacity=".35"/>
+  <ellipse class="stone-side ln" cx="128" cy="207" rx="60" ry="14"/>
+  <ellipse class="stone ln" cx="128" cy="204" rx="60" ry="14"/>
+  <path class="shadow" d="M146 206 L206 194 L214 210 L156 218 Z"/>
+  <path class="steel-side ln" d="M142 208 L164 197 L164 161 L142 172 Z"/>
+  <path class="steel ln" d="M98 172 L142 172 L164 161 L120 161 Z"/>
+  <path class="steel ln" d="M98 172 L142 172 L142 208 L98 208 Z"/>
+  <path class="glass" d="M102 180 h36 v24 h-36 z" opacity=".8"/>
+  <path class="steel-side" d="M103.9 183 h3 v18 h-3 z M108.8 183 h3 v18 h-3 z M113.6 183 h3 v18 h-3 z M118.5 183 h3 v18 h-3 z M123.4 183 h3 v18 h-3 z M128.3 183 h3 v18 h-3 z M133.1 183 h3 v18 h-3 z"/>
+  <path class="glass-side ln" d="M142 172 L164 161 L153 34.5 Z"/>
+  <path class="glass-side ln" d="M142 172 L153 34.5 L120 40 Z"/>
+  <path class="glass ln" d="M98 172 L120 40 L109 34.5 Z"/>
+  <path class="glass ln" d="M98 172 L142 172 L120 40 Z"/>
+  <path class="light" opacity=".45" d="M106 170 L113 170 L119 54 Z"/>
+  <path class="ln-thin" opacity=".35" d="M104 150 H136 M111 125 H129 M116 100 H124 M121 75 H119"/>
+  <path class="steel ln" d="M120 40 L153 34.5 L131 29 L109 34.5 Z"/>
+  <path class="steel-side ln" d="M129.5 35.5 L133.5 33.5 L133.5 26 L129.5 28 Z"/>
+  <path class="steel ln" d="M121.5 28 L129.5 28 L133.5 26 L125.5 26 Z"/>
+  <path class="steel ln" d="M121.5 28 L129.5 28 L129.5 35.5 L121.5 35.5 Z"/>
+  <path class="steel ln" d="M124.3 28 L125.5 2 L127.1 28 Z"/>
+</svg>

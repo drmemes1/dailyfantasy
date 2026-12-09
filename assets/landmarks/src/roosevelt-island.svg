@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Roosevelt Island: the long thin island in the East River, the red aerial tram on its cable, and the little lighthouse at the tip. -->
+  <ellipse class="shadow" cx="148" cy="214" rx="104" ry="20"/>
+  <ellipse class="water" cx="128" cy="200" rx="124" ry="44"/>
+  <ellipse class="water-dark" cx="128" cy="210" rx="124" ry="34" opacity=".45"/>
+  <path class="light" d="M30 214 h20 M200 220 h22 M120 228 h18" opacity=".5"/>
+  <!-- the Manhattan shore at the back left -->
+  <path class="stone-side ln" d="M6 174 L6 160 L44 156 L48 170 Z"/>
+  <path class="stone ln" d="M6 160 L44 156 L46 152 L6 154 Z"/>
+  <!-- the long island -->
+  <path class="stone-side ln" d="M24 208 C60 192 150 168 222 158 L232 162 L234 168 C160 180 70 204 30 216 Z"/>
+  <path class="grass ln" d="M22 206 C30 196 120 172 214 154 C226 152 234 156 232 162 C160 174 70 198 30 210 Z"/>
+  <path class="grass-dark" d="M40 204 C90 190 160 172 228 162 L230 164 C160 176 90 194 40 208 Z" opacity=".5"/>
+  <!-- small buildings and trees on the island -->
+  <path class="brick-side ln" d="M86 186 L92 183 L92 160 L86 163 Z"/>
+  <path class="brick ln" d="M68 190 L86 186 L86 163 L68 167 Z"/>
+  <path class="window" d="M72 172 h4 v5 h-4 z M79 170 h4 v5 h-4 z M72 180 h4 v5 h-4 z M79 178 h4 v5 h-4 z"/>
+  <path class="stone-side ln" d="M120 178 L126 175 L126 154 L120 157 Z"/>
+  <path class="stone ln" d="M104 182 L120 178 L120 157 L104 161 Z"/>
+  <path class="window" d="M108 164 h4 v5 h-4 z M114 163 h4 v5 h-4 z M108 172 h4 v5 h-4 z M114 171 h4 v5 h-4 z"/>
+  <circle class="tree-dark ln" cx="50" cy="196" r="8"/>
+  <circle class="tree ln" cx="96" cy="190" r="7"/>
+  <circle class="tree ln" cx="146" cy="174" r="8"/>
+  <circle class="tree-dark ln" cx="170" cy="168" r="7"/>
+  <circle class="tree ln" cx="192" cy="164" r="6"/>
+  <!-- the lighthouse at the north tip -->
+  <path class="stone-side ln" d="M220 160 L226 160 L224 124 L221 124 Z"/>
+  <path class="stone ln" d="M212 160 L222 160 L220 124 L214 124 Z"/>
+  <path class="stone-dark ln" d="M211 124 L225 124 L224 120 L212 120 Z"/>
+  <path class="window ln" d="M213 120 L223 120 L223 112 L213 112 Z"/>
+  <path class="roof ln" d="M211 112 L225 112 L218 104 Z"/>
+  <!-- tram towers -->
+  <path class="steel-side ln" d="M34 158 L40 158 L36 64 L33 64 Z"/>
+  <path class="steel ln" d="M18 158 L28 158 L31 64 L28 64 Z M28 158 L34 158 L33 64 Z"/>
+  <path class="steel ln" d="M20 158 L40 158 L34 64 L28 64 Z"/>
+  <path class="ln-thin" d="M24 142 L36 120 M36 142 L24 120 M26 116 L34 96 M34 116 L26 96 M28 92 L33 76 M33 92 L28 76"/>
+  <path class="steel-dark ln" d="M22 66 L42 66 L42 58 L22 58 Z"/>
+  <path class="steel-side ln" d="M162 170 L168 170 L164 80 L161 80 Z"/>
+  <path class="steel ln" d="M146 172 L166 172 L160 80 L154 80 Z"/>
+  <path class="ln-thin" d="M150 156 L162 134 M162 156 L150 134 M152 130 L160 110 M160 130 L152 110 M154 106 L159 90 M159 106 L154 90"/>
+  <path class="steel-dark ln" d="M148 82 L168 82 L168 74 L148 74 Z"/>
+  <!-- the cables and the red cabin -->
+  <path class="ln-thin" d="M32 60 Q96 88 158 76 M32 64 Q96 92 158 80"/>
+  <path class="ln" d="M100 86 V96"/>
+  <path class="steel-dark ln" d="M96 84 L104 86 L104 90 L96 88 Z"/>
+  <path class="roof-side ln" d="M116 98 L120 96 L120 118 L116 122 Z"/>
+  <path class="roof ln" d="M84 98 L116 98 L116 122 L84 122 Z"/>
+  <path class="roof ln" d="M84 98 L116 98 L120 96 L88 94 Z"/>
+  <path class="window" d="M88 102 h8 v8 h-8 z M98 102 h8 v8 h-8 z M108 102 h5 v8 h-5 z"/>
+  <path class="roof-side" d="M84 116 h32 v6 h-32 z" opacity=".8"/>
+</svg>

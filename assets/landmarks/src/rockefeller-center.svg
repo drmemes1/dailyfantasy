@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Rockefeller Center: 30 Rock, the slim limestone tower with its setbacks, the plaza with the golden statue and the flagpoles. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="88" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="100" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="100" ry="24" opacity=".35"/>
+  <ellipse class="stone-side ln" cx="128" cy="203" rx="74" ry="20"/>
+  <ellipse class="stone ln" cx="128" cy="200" rx="74" ry="20"/>
+  <path class="shadow" d="M156 184 L210 176 L216 190 L168 196 Z"/>
+  <path class="stone-side ln" d="M168 186 L180 180 L180 152 L168 158 Z"/>
+  <path class="stone ln" d="M86 158 L168 158 L180 152 L98 152 Z"/>
+  <path class="stone ln" d="M86 158 L168 158 L168 186 L86 186 Z"/>
+  <path class="window" d="M90.7 164 h3 v18 h-3 z M98.5 164 h3 v18 h-3 z M106.2 164 h3 v18 h-3 z M113.9 164 h3 v18 h-3 z M121.6 164 h3 v18 h-3 z M129.4 164 h3 v18 h-3 z M137.1 164 h3 v18 h-3 z M144.8 164 h3 v18 h-3 z M152.5 164 h3 v18 h-3 z M160.3 164 h3 v18 h-3 z"/>
+  <path class="stone-side ln" d="M160 160 L172 154 L172 104 L160 110 Z"/>
+  <path class="stone ln" d="M96 110 L160 110 L172 104 L108 104 Z"/>
+  <path class="stone ln" d="M96 110 L160 110 L160 160 L96 160 Z"/>
+  <path class="window" d="M99.7 116 h3 v40 h-3 z M106.4 116 h3 v40 h-3 z M113.1 116 h3 v40 h-3 z M119.8 116 h3 v40 h-3 z M126.5 116 h3 v40 h-3 z M133.2 116 h3 v40 h-3 z M139.9 116 h3 v40 h-3 z M146.6 116 h3 v40 h-3 z M153.3 116 h3 v40 h-3 z"/>
+  <path class="stone-side ln" d="M152 112 L164 106 L164 56 L152 62 Z"/>
+  <path class="stone ln" d="M104 62 L152 62 L164 56 L116 56 Z"/>
+  <path class="stone ln" d="M104 62 L152 62 L152 112 L104 112 Z"/>
+  <path class="window" d="M107.4 68 h3 v40 h-3 z M113.8 68 h3 v40 h-3 z M120.1 68 h3 v40 h-3 z M126.5 68 h3 v40 h-3 z M132.9 68 h3 v40 h-3 z M139.3 68 h3 v40 h-3 z M145.6 68 h3 v40 h-3 z"/>
+  <path class="stone-side ln" d="M146 64 L158 58 L158 6 L146 12 Z"/>
+  <path class="stone ln" d="M110 12 L146 12 L158 6 L122 6 Z"/>
+  <path class="stone ln" d="M110 12 L146 12 L146 64 L110 64 Z"/>
+  <path class="window" d="M113.5 18 h3 v42 h-3 z M120 18 h3 v42 h-3 z M126.5 18 h3 v42 h-3 z M133 18 h3 v42 h-3 z M139.5 18 h3 v42 h-3 z"/>
+  <path class="window" opacity=".8" d="M148.4 16.8 L150.8 15.6 L150.8 57.6 L148.4 58.8 Z M153.2 14.4 L155.6 13.2 L155.6 55.2 L153.2 56.4 Z"/>
+  <path class="window" opacity=".8" d="M154.4 66.8 L156.8 65.6 L156.8 105.6 L154.4 106.8 Z M159.2 64.4 L161.6 63.2 L161.6 103.2 L159.2 104.4 Z"/>
+  <path class="window" opacity=".8" d="M162.4 114.8 L164.8 113.6 L164.8 153.6 L162.4 154.8 Z M167.2 112.4 L169.6 111.2 L169.6 151.2 L167.2 152.4 Z"/>
+  <path class="window" opacity=".8" d="M170.4 162.8 L172.8 161.6 L172.8 179.6 L170.4 180.8 Z M175.2 160.4 L177.6 159.2 L177.6 177.2 L175.2 178.4 Z"/>
+  <ellipse class="stone-side ln" cx="128" cy="203" rx="34" ry="9"/>
+  <ellipse class="water" cx="128" cy="205" rx="29" ry="6.5"/>
+  <path class="stone ln" d="M115 205 h26 v-4 h-26 z"/>
+  <path class="gold ln" d="M116 201 C118 192 126 188 132 190 C138 188 142 192 140 197 C135 194 130 195 127 198 Z"/>
+  <circle class="gold ln" cx="135" cy="186" r="3.4"/>
+  <path class="gold ln" d="M126 191 L120 184 L118 186 L124 193 Z"/>
+  <path class="steel ln" d="M77 214 V184 h2 V214 Z"/>
+  <circle class="gold ln" cx="78" cy="183" r="1.8"/>
+  <path class="steel ln" d="M89 219 V189 h2 V219 Z"/>
+  <circle class="gold ln" cx="90" cy="188" r="1.8"/>
+  <path class="steel ln" d="M103 222 V192 h2 V222 Z"/>
+  <circle class="gold ln" cx="104" cy="191" r="1.8"/>
+  <path class="steel ln" d="M151 222 V192 h2 V222 Z"/>
+  <circle class="gold ln" cx="152" cy="191" r="1.8"/>
+  <path class="steel ln" d="M165 219 V189 h2 V219 Z"/>
+  <circle class="gold ln" cx="166" cy="188" r="1.8"/>
+  <path class="steel ln" d="M177 214 V184 h2 V214 Z"/>
+  <circle class="gold ln" cx="178" cy="183" r="1.8"/>
+</svg>

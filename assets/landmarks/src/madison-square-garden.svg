@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Madison Square Garden: the round drum arena with its banded walls and dish roof. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="22"/>
+  <ellipse class="stone" cx="128" cy="210" rx="108" ry="30"/>
+  <ellipse class="stone-dark" cx="128" cy="216" rx="108" ry="24" opacity=".35"/>
+  <ellipse class="shadow" cx="150" cy="192" rx="86" ry="24"/>
+  <path class="stone ln" d="M46 118 V180 A82 26 0 0 0 210 180 V118 Z"/>
+  <path class="stone-side" d="M158 143.18 V204.18 A82 26 0 0 0 208.8 180 V118 Z" opacity=".95"/>
+  <path class="ln-thin" d="M48.1 129.8 V175.8 M54.1 135.3 V181.3 M63.9 140.2 V186.2 M76.9 144.3 V190.3 M92.4 147.4 V193.4 M109.8 149.3 V195.3 M128 150 V196 M146.2 149.3 V195.3 M163.6 147.4 V193.4 M179.1 144.3 V190.3 M192.1 140.2 V186.2 M201.9 135.3 V181.3 M207.9 129.8 V175.8" opacity=".7"/>
+  <path class="steel ln" d="M46 118 V126 A82 26 0 0 0 210 126 V118 Z"/>
+  <path class="steel-side" d="M158 143 V151 A82 26 0 0 0 208.8 126 V119 A82 26 0 0 1 158 143 Z"/>
+  <path class="glass ln" d="M46 168 V180 A82 26 0 0 0 210 180 V168 A82 26 0 0 1 46 168 Z"/>
+  <path class="window" opacity=".6" d="M54 176 A74 23 0 0 0 202 176 v-3 A74 23 0 0 1 54 173 Z"/>
+  <path class="stone ln" d="M46 126 A82 26 0 0 0 210 126" fill="none"/>
+  <ellipse class="steel ln" cx="128" cy="118" rx="82" ry="26"/>
+  <ellipse class="steel-side" cx="132" cy="120" rx="72" ry="21"/>
+  <ellipse class="steel ln" cx="128" cy="116" rx="68" ry="18"/>
+  <ellipse class="ln-thin" cx="128" cy="114" rx="48" ry="12"/>
+  <ellipse class="steel-side ln" cx="128" cy="113" rx="12" ry="4"/>
+  <path class="glass-side ln" d="M148 208 L156 204 L156 192 L148 196 Z"/>
+  <path class="steel ln" d="M108 196 L148 196 L156 192 L116 192 Z"/>
+  <path class="glass ln" d="M108 196 L148 196 L148 208 L108 208 Z"/>
+  <path class="steel ln" d="M104 196 h48 l5 -3 h-48 z"/>
+</svg>

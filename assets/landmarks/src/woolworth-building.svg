@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Woolworth Building: the cream neo-Gothic tower with its pinnacles and pointed copper-green roof. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="84" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="96" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="96" ry="24" opacity=".35"/>
+  <ellipse class="stone-side ln" cx="126" cy="207" rx="64" ry="14"/>
+  <ellipse class="stone ln" cx="126" cy="204" rx="64" ry="14"/>
+  <path class="shadow" d="M156 206 L210 194 L218 210 L166 218 Z"/>
+  <path class="stone-side ln" d="M156 208 L176 198 L176 128 L156 138 Z"/>
+  <path class="stone ln" d="M84 138 L156 138 L176 128 L104 128 Z"/>
+  <path class="stone ln" d="M84 138 L156 138 L156 208 L84 208 Z"/>
+  <path class="window" d="M88.5 146 h3 v58 h-3 z M96 146 h3 v58 h-3 z M103.5 146 h3 v58 h-3 z M111 146 h3 v58 h-3 z M118.5 146 h3 v58 h-3 z M126 146 h3 v58 h-3 z M133.5 146 h3 v58 h-3 z M141 146 h3 v58 h-3 z M148.5 146 h3 v58 h-3 z"/>
+  <path class="window" opacity=".8" d="M159.2 144.4 L161.6 143.2 L161.6 201.2 L159.2 202.4 Z M164.8 141.6 L167.2 140.4 L167.2 198.4 L164.8 199.6 Z M170.4 138.8 L172.8 137.6 L172.8 195.6 L170.4 196.8 Z"/>
+  <path class="stone ln" d="M83 138 L86 128 L89 138 Z M151 138 L154 128 L157 138 Z"/>
+  <path class="stone-side ln" d="M140 140 L156 132 L156 62 L140 70 Z"/>
+  <path class="stone ln" d="M102 70 L140 70 L156 62 L118 62 Z"/>
+  <path class="stone ln" d="M102 70 L140 70 L140 140 L102 140 Z"/>
+  <path class="window" d="M105.5 78 h3.4 v58 h-3.4 z M112.4 78 h3.4 v58 h-3.4 z M119.3 78 h3.4 v58 h-3.4 z M126.2 78 h3.4 v58 h-3.4 z M133.1 78 h3.4 v58 h-3.4 z"/>
+  <path class="window" opacity=".8" d="M143.7 76.1 L146.1 74.9 L146.1 132.9 L143.7 134.1 Z M149.9 73.1 L152.3 71.9 L152.3 129.9 L149.9 131.1 Z"/>
+  <path class="stone ln" d="M101 70 L104 58 L107 70 Z M135 70 L138 58 L141 70 Z M118.6 70 L121 62 L123.4 70 Z"/>
+  <path class="stone-side ln" d="M135 72 L148 65.5 L148 39.5 L135 46 Z"/>
+  <path class="stone ln" d="M107 46 L135 46 L148 39.5 L120 39.5 Z"/>
+  <path class="stone ln" d="M107 46 L135 46 L135 72 L107 72 Z"/>
+  <path class="window" d="M111.5 52 h3.4 v16 h-3.4 z M119.3 52 h3.4 v16 h-3.4 z M127.2 52 h3.4 v16 h-3.4 z"/>
+  <path class="stone ln" d="M106.4 46 L109 35 L111.6 46 Z M130.4 46 L133 35 L135.6 46 Z M144.8 40 L147 31 L149.2 40 Z"/>
+  <path class="copper-dark ln" d="M135 46 L148 39.5 L127.5 10 Z"/>
+  <path class="copper ln" d="M106 46 L136 46 L127.5 10 Z"/>
+  <path class="copper-light" opacity=".8" d="M110 44 L114 44 L126 14 Z"/>
+  <path class="window" d="M119 38 l3 -7 l3 7 z M124 26 l2.4 -5 l2.4 5 z"/>
+  <path class="copper ln" d="M126 12 L127.5 3 L129 12 Z"/>
+</svg>
