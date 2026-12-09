@@ -286,7 +286,7 @@
       "radiusKm": 6,
       "minLinks": 3,
       "n": 12,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "New Brunswick",
         "Piscataway"
@@ -403,7 +403,7 @@
       "towns": [
         "Princeton"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "red-bank-nj",
@@ -489,7 +489,7 @@
       "towns": [
         "Trenton"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "new-rochelle-ny",

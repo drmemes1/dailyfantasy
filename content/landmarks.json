@@ -6081,6 +6081,710 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "state-theatre-new-jersey",
+      "qid": "Q7603575",
+      "osm": false,
+      "name": "State Theatre New Jersey",
+      "kind": "theatre",
+      "lat": 40.49334,
+      "lon": -74.44475,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-brunswick-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/state-theatre-new-jersey-day.png",
+        "night": "assets/landmarks/state-theatre-new-jersey-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand old theatre opened more than 100 years ago. Today families come here for concerts, plays and shows.",
+        "spot": "Look, the State Theatre's tall sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "shi-stadium",
+      "qid": "Q3453599",
+      "osm": false,
+      "name": "SHI Stadium",
+      "kind": "stadium",
+      "lat": 40.51351,
+      "lon": -74.46514,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-brunswick-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/shi-stadium-day.png",
+        "night": "assets/landmarks/shi-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Rutgers Scarlet Knights play football here. The very first college football game was played in New Brunswick, back in 1869!",
+        "spot": "There's SHI Stadium, home of the Scarlet Knights!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-brunswick-station",
+      "qid": "Q14705790",
+      "osm": false,
+      "name": "New Brunswick station",
+      "kind": "station",
+      "lat": 40.4967,
+      "lon": -74.4461,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-brunswick-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-brunswick-station-day.png",
+        "night": "assets/landmarks/new-brunswick-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Trains stop here on the busy line between New York City and Philadelphia. Can you hear one rumbling by?",
+        "spot": "Look, New Brunswick station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rutgers-geology-museum",
+      "qid": "Q7382814",
+      "osm": false,
+      "name": "Rutgers Geology Museum",
+      "kind": "museum",
+      "lat": 40.4987,
+      "lon": -74.44672,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-brunswick-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rutgers-geology-museum-day.png",
+        "night": "assets/landmarks/rutgers-geology-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum has the giant skeleton of a mastodon, a hairy cousin of the elephant, and even an Egyptian mummy!",
+        "spot": "There's the Geology Museum, home of the mastodon!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "johnson-park",
+      "qid": "Q15229696",
+      "osm": false,
+      "name": "Johnson Park",
+      "kind": "park",
+      "lat": 40.51216,
+      "lon": -74.47067,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-brunswick-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/johnson-park-day.png",
+        "night": "assets/landmarks/johnson-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This long, leafy park sits beside the Raritan River, and it has a little animal home where you can see deer and other animals.",
+        "spot": "Look, Johnson Park by the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "east-jersey-old-town-village",
+      "qid": "Q17515140",
+      "osm": false,
+      "name": "East Jersey Old Town Village",
+      "kind": "museum",
+      "lat": 40.51392,
+      "lon": -74.47643,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-brunswick-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/east-jersey-old-town-village-day.png",
+        "night": "assets/landmarks/east-jersey-old-town-village-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Old wooden buildings from long ago were moved here to make a little village, so you can see how families lived in colonial times.",
+        "spot": "Look, a village from long ago!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "rutgers-gardens",
+      "qid": "Q7382790",
+      "osm": false,
+      "name": "Rutgers Gardens",
+      "kind": "garden",
+      "lat": 40.47449,
+      "lon": -74.42287,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-brunswick-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/rutgers-gardens-day.png",
+        "night": "assets/landmarks/rutgers-gardens-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "These big gardens are full of flowers and trees, and they even have a tall bamboo forest you can walk through!",
+        "spot": "There's Rutgers Gardens, with its bamboo forest!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mccarter-theatre",
+      "qid": "Q4453426",
+      "osm": false,
+      "name": "McCarter Theatre",
+      "kind": "theatre",
+      "lat": 40.34401,
+      "lon": -74.66053,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "princeton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mccarter-theatre-day.png",
+        "night": "assets/landmarks/mccarter-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big brick theatre puts on plays, music and dance. Many families come every winter to see A Christmas Carol.",
+        "spot": "Look, McCarter Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "princeton-station",
+      "qid": "Q7244928",
+      "osm": false,
+      "name": "Princeton station",
+      "kind": "station",
+      "lat": 40.3435,
+      "lon": -74.6594,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "princeton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/princeton-station-day.png",
+        "night": "assets/landmarks/princeton-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A little train nicknamed the Dinky leaves from here. Its trip to Princeton Junction is one of the shortest train rides around!",
+        "spot": "There's the Dinky's station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "palmer-square",
+      "qid": "Q7128270",
+      "osm": false,
+      "name": "Palmer Square",
+      "kind": "square",
+      "lat": 40.3497,
+      "lon": -74.661,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "princeton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/palmer-square-day.png",
+        "night": "assets/landmarks/palmer-square-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Palmer Square is the busy heart of Princeton. Every winter a giant Christmas tree glows with lights on its green.",
+        "spot": "Look, Palmer Square!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "morven-museum-and-garden",
+      "qid": null,
+      "osm": true,
+      "name": "Morven Museum & Garden",
+      "kind": "museum",
+      "lat": 40.34779,
+      "lon": -74.66694,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "princeton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/morven-museum-and-garden-day.png",
+        "night": "assets/landmarks/morven-museum-and-garden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Morven is a grand old house that was once the home of New Jersey's governors. Now it is a museum with pretty gardens.",
+        "spot": "There's Morven, the governors' old house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marquand-park",
+      "qid": "Q6772482",
+      "osm": false,
+      "name": "Marquand Park",
+      "kind": "park",
+      "lat": 40.34139,
+      "lon": -74.67083,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "princeton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marquand-park-day.png",
+        "night": "assets/landmarks/marquand-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This park is full of giant old trees from all over the world, and it has a sandy playground too.",
+        "spot": "Look, the big trees of Marquand Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "princeton-battlefield-state-park",
+      "qid": "Q49546198",
+      "osm": false,
+      "name": "Princeton Battlefield State Park",
+      "kind": "park",
+      "lat": 40.33077,
+      "lon": -74.67476,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "princeton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/princeton-battlefield-state-park-day.png",
+        "night": "assets/landmarks/princeton-battlefield-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "George Washington led his soldiers to a big win on these fields in the Battle of Princeton, in January 1777.",
+        "spot": "There's Princeton Battlefield!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-jersey-state-house",
+      "qid": "Q3695455",
+      "osm": false,
+      "name": "New Jersey State House",
+      "kind": "landmark_building",
+      "lat": 40.2204,
+      "lon": -74.7699,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-jersey-state-house-day.png",
+        "night": "assets/landmarks/new-jersey-state-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "New Jersey's leaders meet in this building to make the state's laws. Look up at its shiny golden dome!",
+        "spot": "Look, the golden dome of the State House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-barracks-museum",
+      "qid": "Q7083436",
+      "osm": false,
+      "name": "Old Barracks Museum",
+      "kind": "museum",
+      "lat": 40.21986,
+      "lon": -74.76875,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-barracks-museum-day.png",
+        "night": "assets/landmarks/old-barracks-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Soldiers slept in these stone barracks long ago, even before the United States was born. Today it is a museum.",
+        "spot": "There's the Old Barracks!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-jersey-state-museum",
+      "qid": "Q7009488",
+      "osm": false,
+      "name": "New Jersey State Museum",
+      "kind": "museum",
+      "lat": 40.22107,
+      "lon": -74.7733,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-jersey-state-museum-day.png",
+        "night": "assets/landmarks/new-jersey-state-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum has fossils, history and art, plus a planetarium where stars and planets shine across a big round ceiling.",
+        "spot": "Look, the New Jersey State Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "trenton-battle-monument",
+      "qid": "Q7838549",
+      "osm": false,
+      "name": "Trenton Battle Monument",
+      "kind": "monument",
+      "lat": 40.22585,
+      "lon": -74.76477,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/trenton-battle-monument-day.png",
+        "night": "assets/landmarks/trenton-battle-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A statue of George Washington stands on top of this tall column. It remembers the Battle of Trenton, fought on a snowy morning in 1776.",
+        "spot": "Look up, it's George Washington on his tall column!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lower-trenton-bridge",
+      "qid": "Q6693879",
+      "osm": false,
+      "name": "Lower Trenton Bridge",
+      "kind": "bridge",
+      "lat": 40.2105,
+      "lon": -74.7683,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lower-trenton-bridge-day.png",
+        "night": "assets/landmarks/lower-trenton-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Big letters on this bridge say \"Trenton Makes, The World Takes\", because long ago the city made lots of things for the whole world.",
+        "spot": "Look, the Trenton Makes bridge!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cadwalader-park",
+      "qid": "Q5016638",
+      "osm": false,
+      "name": "Cadwalader Park",
+      "kind": "park",
+      "lat": 40.23732,
+      "lon": -74.79044,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cadwalader-park-day.png",
+        "night": "assets/landmarks/cadwalader-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big park was planned by Frederick Law Olmsted, who also helped design Central Park in New York City.",
+        "spot": "There's Cadwalader Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "trenton-thunder-ballpark",
+      "qid": "Q4792454",
+      "osm": false,
+      "name": "Trenton Thunder Ballpark",
+      "kind": "stadium",
+      "lat": 40.2033,
+      "lon": -74.76091,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/trenton-thunder-ballpark-day.png",
+        "night": "assets/landmarks/trenton-thunder-ballpark-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Trenton Thunder play baseball here by the Delaware River. A golden retriever named Chase once fetched the players' bats!",
+        "spot": "Look, the Thunder's ballpark!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "william-trent-house",
+      "qid": "Q8019515",
+      "osm": false,
+      "name": "William Trent House",
+      "kind": "museum",
+      "lat": 40.2131,
+      "lon": -74.7658,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/william-trent-house-day.png",
+        "night": "assets/landmarks/william-trent-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Trenton is named after William Trent, who built this brick house more than 300 years ago.",
+        "spot": "There's the William Trent House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "grounds-for-sculpture",
+      "qid": "Q4613636",
+      "osm": false,
+      "name": "Grounds for Sculpture",
+      "kind": "park",
+      "lat": 40.23536,
+      "lon": -74.71779,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "trenton-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/grounds-for-sculpture-day.png",
+        "night": "assets/landmarks/grounds-for-sculpture-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This sculpture park is full of giant artworks among the trees, and peacocks wander around showing off their tails!",
+        "spot": "Look, Grounds for Sculpture!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

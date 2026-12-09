@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cradle of Aviation Museum: the old Mitchel Field hangars with their rounded roofs, the tall glass entrance hall and the silver dome theatre beside them. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="116" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="100" ry="14" opacity=".7"/>
+  <!-- the hangar at the back -->
+  <path class="steel-side ln" d="M120 96 C130 78 156 74 176 78 L188 70 C166 66 140 70 128 88 Z"/>
+  <path class="steel ln" d="M42 130 C54 96 108 86 120 96 L176 78 C190 76 198 84 200 100 L200 130 Z"/>
+  <path class="steel-side ln" d="M200 130 L212 122 V92 L200 100 Z"/>
+  <!-- the front hangar -->
+  <path class="steel-side ln" d="M128 132 C134 118 140 112 148 110 L160 102 C150 104 140 112 136 126 Z"/>
+  <path class="steel ln" d="M24 150 C30 116 128 112 136 150 Z"/>
+  <path class="steel-dark" d="M24 150 C30 124 128 120 136 150 Z" opacity=".25"/>
+  <path class="ln-thin" d="M44 148 C46 130 64 122 80 121 M60 149 C62 134 74 126 80 126 M116 148 C114 134 100 126 80 126"/>
+  <path class="stone ln" d="M24 198 V150 H136 V198 Z"/>
+  <path class="stone-side ln" d="M136 198 L146 192 V144 L136 150 Z"/>
+  <!-- big hangar doors -->
+  <path class="steel-dark ln" d="M38 198 V164 H122 V198 Z"/>
+  <path class="ln-thin" d="M59 164 V198 M80 164 V198 M101 164 V198"/>
+  <g class="window"><path d="M42 168 h13 v8 h-13 z M63 168 h13 v8 h-13 z M84 168 h13 v8 h-13 z M105 168 h13 v8 h-13 z"/></g>
+  <!-- the tall glass entrance hall -->
+  <path class="glass-side ln" d="M172 200 L182 194 V98 L172 104 Z"/>
+  <path class="glass ln" d="M132 200 V112 C132 92 172 92 172 112 V200 Z"/>
+  <path class="ln-thin" d="M145 97 V200 M159 97 V200 M132 128 H172 M132 152 H172 M132 176 H172"/>
+  <path class="glass-side" d="M132 112 C132 100 142 94 152 94 V200 H132 Z" opacity=".35"/>
+  <path class="steel-dark ln" d="M144 200 V184 H160 V200 Z"/>
+  <!-- the dome theatre -->
+  <path class="steel-side ln" d="M178 200 V170 H240 V200 Z"/>
+  <path class="steel ln" d="M176 170 C176 132 242 132 242 170 Z"/>
+  <path class="steel-side" d="M220 140 C234 148 242 158 242 170 H224 C226 158 224 148 220 140 Z" opacity=".9"/>
+  <path class="light" d="M190 152 C194 144 202 140 210 139 C202 144 198 150 196 156 Z" opacity=".8"/>
+  <path class="ln-thin" d="M176 170 H242 M194 178 V200 M210 178 V200 M226 178 V200"/>
+</svg>
