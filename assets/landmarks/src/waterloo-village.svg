@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Waterloo Village: the old canal village, with the stone grist mill and its big water wheel, the Morris Canal running past and a red barn behind. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="120" ry="26" opacity=".35"/>
+  <!-- the red barn behind -->
+  <path class="brick-side ln" d="M206 140 L226 128 V96 L206 108 Z"/>
+  <path class="brick ln" d="M162 140 V108 L184 88 L206 108 V140 Z"/>
+  <path class="roof-side ln" d="M184 88 L206 108 L228 94 L206 76 Z"/>
+  <path class="roof ln" d="M158 110 L184 84 L210 110 L206 112 L184 92 L162 112 Z"/>
+  <path class="light ln" d="M176 140 V120 H192 V140 Z"/>
+  <path class="ln-thin" d="M176 120 L192 140 M192 120 L176 140"/>
+  <!-- the stone mill -->
+  <path class="stone-side ln" d="M130 170 L150 158 V98 L130 110 Z"/>
+  <path class="stone ln" d="M56 170 V110 H130 V170 Z"/>
+  <path class="roof-side ln" d="M130 110 L150 98 L126 70 L106 82 Z"/>
+  <path class="roof ln" d="M50 112 L80 74 H122 L136 112 Z"/>
+  <path class="stone-dark" d="M62 124 h10 v4 h-10 z M100 120 h12 v4 h-12 z M84 150 h12 v4 h-12 z M112 156 h10 v4 h-10 z M62 158 h8 v4 h-8 z" opacity=".55"/>
+  <g class="window"><path d="M68 132 h12 v14 h-12 z M106 132 h12 v14 h-12 z M88 90 h10 v12 h-10 z"/></g>
+  <path class="steel-dark ln" d="M86 170 V150 h16 V170 Z"/>
+  <!-- the water wheel on the side -->
+  <circle class="steel-side ln" cx="160" cy="160" r="24"/>
+  <circle class="steel ln" cx="156" cy="160" r="22"/>
+  <circle class="steel-dark ln" cx="156" cy="160" r="5"/>
+  <path class="ln-thin cable" d="M156 138 V182 M134 160 H178 M140 144 L172 176 M172 144 L140 176"/>
+  <circle class="ln-thin" cx="156" cy="160" r="16"/>
+  <!-- the canal -->
+  <path class="water ln" d="M10 196 C60 184 110 182 150 184 C190 186 220 190 246 196 L246 212 L10 212 Z"/>
+  <path class="water-dark" d="M10 206 C70 196 170 196 246 206 V212 H10 Z" opacity=".6"/>
+  <path class="light" d="M40 196 h18 v2 h-18 z M120 190 h22 v2 h-22 z M196 196 h16 v2 h-16 z" opacity=".7"/>
+  <!-- the towpath -->
+  <path class="sand ln" d="M10 190 C60 178 110 176 150 178 C190 180 220 184 246 190 L246 196 C220 190 190 186 150 184 C110 182 60 184 10 196 Z"/>
+  <g class="tree ln"><circle cx="26" cy="150" r="13"/><circle cx="236" cy="152" r="12"/></g>
+  <g class="tree-dark ln"><circle cx="38" cy="128" r="10"/><circle cx="228" cy="132" r="9"/></g>
+</svg>

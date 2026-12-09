@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sunrise Mountain Overlook in Stokes State Forest: the open stone-pillared pavilion with its peaked roof on top of the bare rocky ridge, with the sun coming up behind. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="18"/>
+  <!-- the rising sun -->
+  <circle class="gold ln" cx="196" cy="62" r="22"/>
+  <path class="ln-thin" d="M196 30 V22 M222 40 L228 34 M230 64 H238 M170 40 L164 34" opacity=".7"/>
+  <!-- the ridge -->
+  <path class="grass ln" d="M6 212 C20 176 60 150 104 140 C150 132 200 146 250 186 L250 214 Z"/>
+  <path class="stone ln" d="M70 158 C92 146 160 142 196 158 L182 170 C150 160 104 160 80 168 Z"/>
+  <path class="stone-side" d="M80 168 C104 160 150 160 182 170 L178 174 C150 166 104 166 82 172 Z"/>
+  <g class="tree-dark ln"><circle cx="30" cy="196" r="12"/><circle cx="54" cy="178" r="11"/><circle cx="220" cy="184" r="12"/><circle cx="238" cy="200" r="10"/></g>
+  <g class="tree ln"><circle cx="76" cy="190" r="12"/><circle cx="196" cy="196" r="12"/><circle cx="48" cy="204" r="9"/></g>
+  <!-- the pavilion -->
+  <path class="stone-side ln" d="M84 164 H176 L184 158 H92 Z"/>
+  <path class="stone ln" d="M80 170 H176 V164 H80 Z"/>
+  <!-- stone pillars -->
+  <g class="stone ln"><path d="M86 164 V120 H98 V164 Z M122 164 V120 H134 V164 Z M158 164 V120 H170 V164 Z"/></g>
+  <g class="stone-side ln"><path d="M98 164 L102 161 V118 L98 120 Z M134 164 L138 161 V118 L134 120 Z M170 164 L174 161 V118 L170 120 Z"/></g>
+  <path class="stone-dark" d="M88 132 h8 v2 h-8 z M88 148 h8 v2 h-8 z M124 132 h8 v2 h-8 z M124 148 h8 v2 h-8 z M160 132 h8 v2 h-8 z M160 148 h8 v2 h-8 z" opacity=".6"/>
+  <!-- the beam and the peaked roof -->
+  <path class="brick-side ln" d="M80 120 H178 V112 H80 Z"/>
+  <path class="roof ln" d="M70 114 L106 80 H154 L188 114 Z"/>
+  <path class="roof-side ln" d="M188 114 L154 80 L164 76 L196 108 Z"/>
+  <path class="brick-side ln" d="M112 112 L128 90 L144 112 Z" opacity=".5"/>
+</svg>

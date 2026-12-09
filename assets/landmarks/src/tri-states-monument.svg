@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Tri-States Monument: the little granite marker on the point of land where the Neversink River meets the Delaware, where New Jersey, New York and Pennsylvania touch. Three paths meet at the marker. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <!-- the two rivers meeting in front -->
+  <path class="water ln" d="M4 150 C40 154 70 170 96 196 C120 214 150 214 170 200 C196 178 220 160 252 150 L252 222 C190 232 66 232 4 222 Z"/>
+  <path class="water-dark" d="M4 206 C60 218 190 218 252 206 L252 222 C190 232 66 232 4 222 Z" opacity=".7"/>
+  <path class="ln-thin" d="M30 182 h18 M206 178 h18 M110 222 h30" opacity=".6"/>
+  <!-- the point of land -->
+  <path class="grass ln" d="M10 148 C60 132 196 132 246 148 C220 158 192 176 168 196 C150 210 122 210 102 194 C76 172 44 156 10 148 Z"/>
+  <path class="grass-dark" d="M40 152 C80 146 176 146 216 152 C196 164 178 180 164 192 C148 204 124 204 108 190 C88 172 66 160 40 152 Z" opacity=".3"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="40" cy="134" r="12"/><circle cx="218" cy="132" r="12"/><circle cx="64" cy="124" r="11"/></g>
+  <g class="tree ln"><circle cx="196" cy="124" r="12"/><circle cx="84" cy="132" r="10"/></g>
+  <!-- three paths meeting at the marker -->
+  <path class="sand ln" d="M126 170 L64 146 L72 144 L130 166 Z M130 170 L196 144 L188 142 L126 166 Z M124 176 L120 196 H132 L130 176 Z"/>
+  <!-- the round stone platform -->
+  <ellipse class="stone-side ln" cx="128" cy="176" rx="22" ry="8"/>
+  <ellipse class="stone ln" cx="128" cy="172" rx="22" ry="8"/>
+  <!-- the granite marker -->
+  <path class="stone-side ln" d="M138 172 L146 167 V110 L138 114 Z"/>
+  <path class="stone ln" d="M116 172 V114 H138 V172 Z"/>
+  <path class="stone ln" d="M116 114 L127 98 L138 114 Z"/>
+  <path class="stone-side ln" d="M138 114 L127 98 L146 110 Z"/>
+  <!-- three faces, one for each state -->
+  <path class="stone-dark" d="M120 126 h14 v3 h-14 z M120 138 h14 v3 h-14 z M120 150 h14 v3 h-14 z" opacity=".6"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Nimham Mountain Fire Tower: the tall, narrow steel fire tower with crossed braces and a stair inside, its square glass cab at the top, rising over the treetops. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="16"/>
+  <!-- the hilltop -->
+  <path class="grass ln" d="M6 210 C30 180 80 168 128 168 C176 168 226 180 250 210 Z"/>
+  <path class="grass-dark" d="M6 210 C60 196 196 196 250 210 Z" opacity=".4"/>
+  <!-- the legs -->
+  <path class="steel-dark ln" d="M100 192 L120 52 h4 L108 192 Z"/>
+  <path class="steel-dark ln" d="M156 192 L136 52 h-4 L148 192 Z"/>
+  <path class="steel-side ln" d="M126 194 L128 52 h2 L132 194 Z" opacity=".9"/>
+  <!-- the crossed braces -->
+  <path class="ln-thin cable" d="M104 170 L152 170 M107 146 L149 146 M111 122 L145 122 M114 98 L142 98 M117 76 L139 76 M104 170 L149 146 M152 170 L107 146 M107 146 L145 122 M149 146 L111 122 M111 122 L142 98 M145 122 L114 98 M114 98 L139 76 M142 98 L117 76"/>
+  <!-- the stair landings -->
+  <path class="steel ln" d="M118 150 h20 v4 h-20 z M120 104 h16 v4 h-16 z"/>
+  <!-- the cab -->
+  <path class="steel-side ln" d="M150 76 L158 70 V42 L150 48 Z"/>
+  <path class="steel ln" d="M106 76 V48 H150 V76 Z"/>
+  <path class="glass" d="M110 52 h11 v16 h-11 z M123 52 h11 v16 h-11 z M136 52 h11 v16 h-11 z"/>
+  <path class="ln-thin" d="M110 52 h37 v16 h-37 z M121 52 v16 M134 52 v16"/>
+  <path class="steel-dark ln" d="M102 48 L110 40 H162 L154 48 Z"/>
+  <path class="steel-dark ln" d="M100 80 h54 v4 h-54 z"/>
+  <path class="ln-thin cable" d="M100 80 v-6 M154 80 v-6"/>
+  <!-- the forest around -->
+  <g class="tree-dark ln"><circle cx="22" cy="178" r="16"/><circle cx="54" cy="166" r="14"/><circle cx="86" cy="176" r="12"/><circle cx="176" cy="172" r="13"/><circle cx="206" cy="164" r="15"/><circle cx="238" cy="178" r="15"/></g>
+  <g class="tree ln"><circle cx="38" cy="192" r="12"/><circle cx="70" cy="190" r="11"/><circle cx="94" cy="198" r="9"/><circle cx="166" cy="196" r="10"/><circle cx="194" cy="190" r="12"/><circle cx="226" cy="196" r="11"/></g>
+</svg>

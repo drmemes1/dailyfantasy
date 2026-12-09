@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Land of Make Believe: a family amusement park with a Ferris wheel, a pirate ship in its splashy water park and candy-cane posts by the gate. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- the Ferris wheel -->
+  <path class="steel-dark ln" d="M70 186 L96 104 L122 186 Z" fill="none"/>
+  <path class="steel-side ln" d="M66 186 L96 104 L100 104 L74 186 Z M126 186 L100 104 L96 104 L118 186 Z"/>
+  <circle class="ln cable" cx="96" cy="104" r="58" fill="none"/>
+  <circle class="ln-thin cable" cx="96" cy="104" r="50"/>
+  <path class="ln-thin cable" d="M96 46 V162 M38 104 H154 M55 63 L137 145 M137 63 L55 145"/>
+  <circle class="gold ln" cx="96" cy="104" r="7"/>
+  <g class="ln">
+    <path class="roof" d="M90 42 h12 v10 h-12 z"/>
+    <path class="gold" d="M134 60 h12 v10 h-12 z"/>
+    <path class="copper" d="M148 100 h12 v10 h-12 z"/>
+    <path class="roof" d="M134 140 h12 v10 h-12 z"/>
+    <path class="gold" d="M90 158 h12 v10 h-12 z"/>
+    <path class="copper" d="M46 140 h12 v10 h-12 z"/>
+    <path class="roof" d="M32 100 h12 v10 h-12 z"/>
+    <path class="gold" d="M46 60 h12 v10 h-12 z"/>
+  </g>
+  <!-- the water park pool with the pirate ship -->
+  <ellipse class="water ln" cx="182" cy="196" rx="60" ry="14"/>
+  <path class="water-dark" d="M132 200 C160 208 206 208 236 200 C208 212 156 212 132 200 Z" opacity=".7"/>
+  <path class="brick-side ln" d="M148 182 L224 182 L214 200 L158 200 Z"/>
+  <path class="brick ln" d="M144 170 L232 170 L224 182 L148 182 Z"/>
+  <path class="ln-thin" d="M150 176 H228"/>
+  <g class="window"><circle cx="166" cy="190" r="3"/><circle cx="186" cy="190" r="3"/><circle cx="206" cy="190" r="3"/></g>
+  <path class="roof-side ln" d="M218 170 L232 170 L236 156 L222 156 Z"/>
+  <path class="steel-dark ln" d="M187 170 V96 M187 96 h2 v74 h-2 z"/>
+  <path class="stone ln" d="M190 104 C214 112 216 140 190 150 Z"/>
+  <path class="stone ln" d="M185 112 C166 120 164 142 185 150 Z"/>
+  <path class="roof ln" d="M189 96 L206 101 L189 106 Z"/>
+  <!-- splash fountain -->
+  <path class="light ln" d="M140 196 C134 186 136 176 142 172 C144 180 146 188 146 196 Z" opacity=".9"/>
+  <!-- candy-cane posts by the gate -->
+  <path class="light ln" d="M24 204 V168 C24 158 38 158 38 168 L33 168 C33 164 29 164 29 168 V204 Z"/>
+  <path class="roof" d="M24 176 l5 -3 v5 l-5 3 z M24 188 l5 -3 v5 l-5 3 z M24 200 l5 -3 v4 l-5 3 z M30 160 l4 -1 l1 5 l-4 1 z"/>
+  <path class="light ln" d="M228 140 V112 C228 102 242 102 242 112 L237 112 C237 108 233 108 233 112 V140 Z"/>
+  <path class="roof" d="M228 120 l5 -3 v5 l-5 3 z M228 132 l5 -3 v5 l-5 3 z M234 104 l4 -1 l1 5 l-4 1 z"/>
+</svg>

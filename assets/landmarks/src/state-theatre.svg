@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- State Theatre, Easton: the grand old theatre on Northampton Street, its tall vertical sign, its marquee ringed with light bulbs and the tall arched windows above (no letters). -->
+  <ellipse class="shadow" cx="154" cy="216" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="98" ry="18" opacity=".7"/>
+  <!-- the facade -->
+  <path class="stone-side ln" d="M196 204 L210 196 V70 L196 78 Z"/>
+  <path class="stone ln" d="M52 78 L66 70 H210 L196 78 Z"/>
+  <path class="stone ln" d="M52 204 V78 H196 V204 Z"/>
+  <path class="stone-dark" d="M52 86 h144 v4 h-144 z" opacity=".6"/>
+  <path class="ln-thin" d="M52 90 H196"/>
+  <!-- three tall arched windows -->
+  <g class="window">
+    <path d="M66 140 V106 A10 10 0 0 1 86 106 V140 Z M114 140 V106 A10 10 0 0 1 134 106 V140 Z M162 140 V106 A10 10 0 0 1 182 106 V140 Z"/>
+  </g>
+  <path class="ln-thin" d="M66 140 V106 A10 10 0 0 1 86 106 V140 Z M114 140 V106 A10 10 0 0 1 134 106 V140 Z M162 140 V106 A10 10 0 0 1 182 106 V140 Z M76 96 V140 M124 96 V140 M172 96 V140"/>
+  <!-- the marquee -->
+  <path class="roof-side ln" d="M44 164 L204 164 L196 172 L52 172 Z"/>
+  <path class="roof ln" d="M44 148 H204 V164 H44 Z"/>
+  <g class="light ln"><circle cx="52" cy="156" r="2.5"/><circle cx="64" cy="156" r="2.5"/><circle cx="76" cy="156" r="2.5"/><circle cx="88" cy="156" r="2.5"/><circle cx="100" cy="156" r="2.5"/><circle cx="112" cy="156" r="2.5"/><circle cx="124" cy="156" r="2.5"/><circle cx="136" cy="156" r="2.5"/><circle cx="148" cy="156" r="2.5"/><circle cx="160" cy="156" r="2.5"/><circle cx="172" cy="156" r="2.5"/><circle cx="184" cy="156" r="2.5"/><circle cx="196" cy="156" r="2.5"/></g>
+  <!-- the doors -->
+  <path class="glass ln" d="M70 204 V178 H178 V204 Z"/>
+  <path class="ln-thin" d="M97 178 V204 M124 178 V204 M151 178 V204"/>
+  <!-- the tall vertical sign, standing out from the wall -->
+  <path class="roof-side ln" d="M138 146 L146 142 V22 L138 26 Z"/>
+  <path class="gold ln" d="M110 146 V26 H138 V146 Z"/>
+  <path class="gold-dark" d="M110 26 H138 L132 32 H116 Z" opacity=".6"/>
+  <g class="window"><path d="M117 36 h14 v14 h-14 z M117 56 h14 v14 h-14 z M117 76 h14 v14 h-14 z M117 96 h14 v14 h-14 z M117 116 h14 v14 h-14 z"/></g>
+  <path class="gold ln" d="M108 26 L124 10 L140 26 Z"/>
+  <circle class="light ln" cx="124" cy="10" r="3"/>
+</svg>

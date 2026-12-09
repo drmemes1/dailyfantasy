@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Tantaquidgeon Museum: the small fieldstone museum on the hill, its walls of round grey and tan stones, a low shingled roof, a stone chimney and big old trees around it. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="118" ry="26" opacity=".35"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="34" cy="104" r="22"/><circle cx="226" cy="96" r="20"/></g>
+  <g class="tree ln"><circle cx="54" cy="88" r="18"/><circle cx="206" cy="84" r="16"/></g>
+  <path class="stone-dark ln" d="M40 128 h6 v58 h-6 z M218 118 h6 v66 h-6 z"/>
+  <!-- the stone chimney -->
+  <path class="stone-side ln" d="M168 108 V66 H184 V108 Z"/>
+  <path class="stone-dark ln" d="M166 66 h20 v-6 h-20 z"/>
+  <!-- the side wall -->
+  <path class="stone-side ln" d="M192 194 L212 182 V128 L192 140 Z"/>
+  <!-- the front wall of field stones -->
+  <path class="stone ln" d="M62 194 V140 H192 V194 Z"/>
+  <g class="stone-dark ln-thin">
+    <ellipse cx="72" cy="150" rx="7" ry="5"/><ellipse cx="92" cy="148" rx="8" ry="5"/><ellipse cx="150" cy="148" rx="7" ry="5"/><ellipse cx="180" cy="150" rx="8" ry="5"/>
+    <ellipse cx="70" cy="184" rx="7" ry="5"/><ellipse cx="96" cy="188" rx="8" ry="4"/><ellipse cx="158" cy="186" rx="8" ry="5"/><ellipse cx="182" cy="182" rx="7" ry="5"/>
+  </g>
+  <g class="stone-side ln-thin">
+    <ellipse cx="82" cy="168" rx="7" ry="5"/><ellipse cx="172" cy="166" rx="7" ry="5"/><ellipse cx="110" cy="150" rx="6" ry="4"/><ellipse cx="132" cy="150" rx="6" ry="4"/>
+  </g>
+  <!-- the shingled roof -->
+  <path class="steel-dark ln" d="M54 142 L76 110 H198 L216 130 L196 142 Z"/>
+  <path class="steel-side ln" d="M196 142 L216 130 L212 136 Z"/>
+  <path class="ln-thin" d="M64 130 H202 M70 120 H196"/>
+  <!-- windows and door -->
+  <g class="stone-side ln"><path d="M92 158 h22 v20 h-22 z M154 158 h22 v20 h-22 z"/></g>
+  <g class="window"><path d="M95 161 h16 v14 h-16 z M157 161 h16 v14 h-16 z"/></g>
+  <path class="ln-thin" d="M103 161 V175 M95 168 H111 M165 161 V175 M157 168 H173"/>
+  <path class="roof-side ln" d="M122 194 V158 H144 V194 Z"/>
+  <circle class="gold" cx="140" cy="178" r="1.6"/>
+  <path class="stone-side ln" d="M118 194 h30 v6 h-30 z"/>
+</svg>

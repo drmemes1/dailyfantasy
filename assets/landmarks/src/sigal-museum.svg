@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sigal Museum: the Northampton County history museum on Northampton Street in downtown Easton, a tall old brick building with stone trim and a wide glass front at street level. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="96" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="98" ry="18" opacity=".7"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M190 204 L206 194 V52 L190 62 Z"/>
+  <path class="stone-side ln" d="M60 62 L76 52 H206 L190 62 Z"/>
+  <path class="brick ln" d="M60 204 V62 H190 V204 Z"/>
+  <!-- cornice and stone bands -->
+  <path class="stone ln" d="M56 72 V60 H194 V72 Z"/>
+  <path class="stone ln" d="M60 150 H190 V158 H60 Z"/>
+  <path class="stone" d="M60 106 h130 v3 h-130 z"/>
+  <!-- upper windows with stone heads -->
+  <g class="stone ln"><path d="M70 82 h22 v4 h-22 z M114 82 h22 v4 h-22 z M158 82 h22 v4 h-22 z M70 118 h22 v4 h-22 z M114 118 h22 v4 h-22 z M158 118 h22 v4 h-22 z"/></g>
+  <g class="window"><path d="M73 86 h16 v16 h-16 z M117 86 h16 v16 h-16 z M161 86 h16 v16 h-16 z M73 122 h16 v22 h-16 z M117 122 h16 v22 h-16 z M161 122 h16 v22 h-16 z"/></g>
+  <path class="ln-thin" d="M81 86 v16 M125 86 v16 M169 86 v16 M81 122 v22 M125 122 v22 M169 122 v22"/>
+  <!-- the glass front at street level -->
+  <path class="glass ln" d="M66 200 V164 H184 V200 Z"/>
+  <path class="glass-side" d="M66 164 L96 164 L76 200 L66 200 Z" opacity=".6"/>
+  <path class="ln-thin" d="M96 164 V200 M126 164 V200 M156 164 V200"/>
+  <path class="steel-side ln" d="M114 200 V176 H138 V200 Z"/>
+  <path class="ln-thin" d="M126 176 V200"/>
+  <!-- banners -->
+  <path class="roof ln" d="M64 112 h8 v30 l-4 -4 l-4 4 z"/>
+  <path class="copper ln" d="M178 112 h8 v30 l-4 -4 l-4 4 z"/>
+  <!-- street trees -->
+  <g class="tree ln"><circle cx="40" cy="186" r="12"/><circle cx="220" cy="190" r="11"/></g>
+  <path class="ln" d="M40 198 V206 M220 201 V208"/>
+</svg>

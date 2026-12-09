@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Robert Moses State Park: the tall brick water tower with its pointed cap, standing in a grassy circle above the wide ocean beach and the waves. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the ocean and the waves -->
+  <path class="water ln" d="M8 150 Q8 132 30 132 H226 Q248 132 248 150 V186 H8 Z"/>
+  <path class="water-dark" d="M8 168 H248 V186 H8 Z" opacity=".5"/>
+  <path class="ln-thin" d="M24 146 q8 -5 16 0 q8 5 16 0 M86 142 q8 -5 16 0 q8 5 16 0 M168 146 q8 -5 16 0 q8 5 16 0 M40 162 q8 -5 16 0 q8 5 16 0 M200 160 q8 -5 16 0 q8 5 16 0"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 184 C50 172 206 172 250 184 L250 206 C200 222 56 222 6 206 Z"/>
+  <path class="light ln" d="M14 184 C56 176 200 176 242 184" opacity=".8"/>
+  <!-- beach umbrellas -->
+  <path class="ln-thin" d="M40 206 V190 M214 206 V190"/>
+  <path class="roof ln" d="M28 192 Q40 178 52 192 Z"/>
+  <path class="gold ln" d="M202 192 Q214 178 226 192 Z"/>
+  <!-- the grassy circle -->
+  <ellipse class="stone-side ln" cx="128" cy="200" rx="48" ry="14"/>
+  <ellipse class="grass ln" cx="128" cy="196" rx="44" ry="12"/>
+  <!-- the water tower -->
+  <path class="brick-side ln" d="M138 196 L148 191 L146 62 L137 66 Z"/>
+  <path class="brick ln" d="M116 196 H138 L137 66 H119 Z"/>
+  <path class="stone ln" d="M113 198 H141 L151 193 V186 L141 190 H113 Z"/>
+  <path class="stone" d="M118 124 h20 v4 h-20 z"/>
+  <path class="ln-thin" d="M118 124 H138 M118 128 H138"/>
+  <path class="window" d="M124 146 h8 v14 h-8 z M125 100 h6 v10 h-6 z"/>
+  <!-- the top: a band of windows and the pointed cap -->
+  <path class="stone ln" d="M115 66 H141 L149 61 V54 L141 58 H115 Z"/>
+  <path class="window" d="M118 74 h5 v8 h-5 z M126 74 h5 v8 h-5 z M134 74 h3 v8 h-3 z"/>
+  <path class="copper ln" d="M114 58 L128 20 L142 58 Z"/>
+  <path class="copper-dark ln" d="M142 58 L128 20 L150 54 Z"/>
+  <circle class="gold ln" cx="128" cy="18" r="3"/>
+</svg>

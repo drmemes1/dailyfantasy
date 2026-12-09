@@ -18401,6 +18401,2086 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "wheatonarts",
+      "qid": null,
+      "osm": true,
+      "name": "WheatonArts",
+      "kind": "museum",
+      "lat": 39.4107,
+      "lon": -75.0206,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wheatonarts-day.png",
+        "night": "assets/landmarks/wheatonarts-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At WheatonArts, glassmakers blow hot, glowing glass into vases and shapes. There is a whole museum full of American glass, too!",
+        "spot": "Look, WheatonArts, where glass is made!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "levoy-theatre",
+      "qid": "Q6535828",
+      "osm": false,
+      "name": "Levoy Theatre",
+      "kind": "theatre",
+      "lat": 39.397,
+      "lon": -75.03891,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/levoy-theatre-day.png",
+        "night": "assets/landmarks/levoy-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Levoy Theatre opened more than 100 years ago in Millville. Today people come here for shows, concerts and movies.",
+        "spot": "There's the Levoy Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "landis-theatre",
+      "qid": "Q14705698",
+      "osm": false,
+      "name": "Landis Theatre",
+      "kind": "theatre",
+      "lat": 39.48623,
+      "lon": -75.01704,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "millville-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/landis-theatre-day.png",
+        "night": "assets/landmarks/landis-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Landis Theatre in Vineland has a smooth, stripy Art Deco front from the 1930s. Now it puts on movies, plays and concerts.",
+        "spot": "Look, the Landis Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "batsto-village",
+      "qid": null,
+      "osm": true,
+      "name": "Batsto Village",
+      "kind": "museum",
+      "lat": 39.64376,
+      "lon": -74.64917,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/batsto-village-day.png",
+        "night": "assets/landmarks/batsto-village-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Batsto is a whole old village in the Pine Barrens, with a big mansion with a tall tower. Long ago, workers here made iron for the American Revolution.",
+        "spot": "Look, Batsto Village and its tall tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hammonton-lake-park",
+      "qid": null,
+      "osm": true,
+      "name": "Hammonton Lake Park",
+      "kind": "park",
+      "lat": 39.62863,
+      "lon": -74.78996,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hammonton-lake-park-day.png",
+        "night": "assets/landmarks/hammonton-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hammonton, the town around this lake park, calls itself the Blueberry Capital of the World. Yum!",
+        "spot": "There's Hammonton Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "weymouth-furnace",
+      "qid": null,
+      "osm": true,
+      "name": "Weymouth Furnace",
+      "kind": "park",
+      "lat": 39.51812,
+      "lon": -74.77904,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/weymouth-furnace-day.png",
+        "night": "assets/landmarks/weymouth-furnace-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "These old stone ruins are all that is left of an ironworks from long, long ago. Now it is a quiet park by the Great Egg Harbor River.",
+        "spot": "Look, the old stone ruins of Weymouth Furnace!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "eagle-theatre",
+      "qid": null,
+      "osm": true,
+      "name": "Eagle Theatre",
+      "kind": "theatre",
+      "lat": 39.6354,
+      "lon": -74.80199,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "batsto-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/eagle-theatre-day.png",
+        "night": "assets/landmarks/eagle-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Eagle Theatre in Hammonton is more than 100 years old. It opened when movies had no sound, and now it puts on plays and musicals.",
+        "spot": "There's the Eagle Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fire-island-lighthouse",
+      "qid": null,
+      "osm": true,
+      "name": "Fire Island Lighthouse",
+      "kind": "lighthouse",
+      "lat": 40.63218,
+      "lon": -73.21918,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fire-island-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fire-island-lighthouse-day.png",
+        "night": "assets/landmarks/fire-island-lighthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This tall lighthouse wears black and white stripes so sailors can spot it in the daytime. At night its light shines out over the ocean.",
+        "spot": "Look, the stripy Fire Island Lighthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "robert-moses-state-park",
+      "qid": null,
+      "osm": true,
+      "name": "Robert Moses State Park",
+      "kind": "beach",
+      "lat": 40.62642,
+      "lon": -73.24433,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fire-island-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/robert-moses-state-park-day.png",
+        "night": "assets/landmarks/robert-moses-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This sandy beach is on Fire Island, a long, skinny island with a bay on one side and the big Atlantic Ocean on the other.",
+        "spot": "Look, Robert Moses beach and its tall water tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sagtikos-manor",
+      "qid": null,
+      "osm": true,
+      "name": "Sagtikos Manor",
+      "kind": "museum",
+      "lat": 40.70239,
+      "lon": -73.27528,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "fire-island-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sagtikos-manor-day.png",
+        "night": "assets/landmarks/sagtikos-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sagtikos Manor is a very old house. George Washington stayed the night here when he toured Long Island in 1790!",
+        "spot": "There's Sagtikos Manor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mount-tammany",
+      "qid": "Q6924032",
+      "osm": false,
+      "name": "Mount Tammany",
+      "kind": "park",
+      "lat": 40.96806,
+      "lon": -75.11317,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "delaware-water-gap-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mount-tammany-day.png",
+        "night": "assets/landmarks/mount-tammany-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Mount Tammany is a rocky mountain beside the Delaware Water Gap, where the Delaware River squeezes through a notch between two mountains.",
+        "spot": "Look, Mount Tammany by the Water Gap!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "land-of-make-believe",
+      "qid": "Q14705697",
+      "osm": false,
+      "name": "Land of Make Believe",
+      "kind": "park",
+      "lat": 40.90229,
+      "lon": -74.95805,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "delaware-water-gap-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/land-of-make-believe-day.png",
+        "night": "assets/landmarks/land-of-make-believe-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Land of Make Believe is a family amusement park with gentle rides and a splashy water park, just right for little ones!",
+        "spot": "Look, the Land of Make Believe!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "shawnee-playhouse",
+      "qid": "Q8037246",
+      "osm": false,
+      "name": "Shawnee Playhouse",
+      "kind": "theatre",
+      "lat": 41.01205,
+      "lon": -75.11012,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "delaware-water-gap-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/shawnee-playhouse-day.png",
+        "night": "assets/landmarks/shawnee-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Shawnee Playhouse is a theatre built more than 100 years ago. Families still come here to watch plays and musicals.",
+        "spot": "Look, the Shawnee Playhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pequest-trout-hatchery",
+      "qid": null,
+      "osm": true,
+      "name": "Pequest Trout Hatchery",
+      "kind": "museum",
+      "lat": 40.83618,
+      "lon": -74.94537,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackettstown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pequest-trout-hatchery-day.png",
+        "night": "assets/landmarks/pequest-trout-hatchery-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At the Pequest Trout Hatchery, workers raise lots and lots of trout in long pools, then set them free in New Jersey's rivers and lakes.",
+        "spot": "Look, the trout hatchery!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "waterloo-village",
+      "qid": "Q7974297",
+      "osm": false,
+      "name": "Waterloo Village",
+      "kind": "museum",
+      "lat": 40.91617,
+      "lon": -74.75569,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackettstown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/waterloo-village-day.png",
+        "night": "assets/landmarks/waterloo-village-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Waterloo Village is an old village beside the Morris Canal. Long ago, mules walked along the canal pulling boats full of coal.",
+        "spot": "Look, old Waterloo Village!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "palace-theatre",
+      "qid": null,
+      "osm": true,
+      "name": "Palace Theatre",
+      "kind": "theatre",
+      "lat": 40.90055,
+      "lon": -74.70426,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hackettstown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/palace-theatre-day.png",
+        "night": "assets/landmarks/palace-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The old Palace Theatre is home to The Growing Stage, a children's theatre where kids watch plays, and some even act in them!",
+        "spot": "Look, the Palace Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "smithville-park",
+      "qid": null,
+      "osm": true,
+      "name": "Smithville Park",
+      "kind": "park",
+      "lat": 39.9832,
+      "lon": -74.75209,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/smithville-park-day.png",
+        "night": "assets/landmarks/smithville-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, a factory village here built the Star bicycle, with a little wheel in front and a giant wheel behind. Now it's a park with a lake and a mansion.",
+        "spot": "Look, Smithville Park and its lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pennsbury-manor",
+      "qid": "Q7163518",
+      "osm": false,
+      "name": "Pennsbury Manor",
+      "kind": "museum",
+      "lat": 40.13284,
+      "lon": -74.76824,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pennsbury-manor-day.png",
+        "night": "assets/landmarks/pennsbury-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "William Penn, who started Pennsylvania, had his country home here by the Delaware River. Today you can visit the rebuilt house and its gardens.",
+        "spot": "Look, William Penn's house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "burlington-county-courthouse",
+      "qid": "Q48790163",
+      "osm": false,
+      "name": "Burlington County Courthouse",
+      "kind": "courthouse",
+      "lat": 39.99614,
+      "lon": -74.78902,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/burlington-county-courthouse-day.png",
+        "night": "assets/landmarks/burlington-county-courthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This handsome brick courthouse was built way back in 1796. Look for the little white tower on top of its roof!",
+        "spot": "Look, the old courthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "riverfront-promenade",
+      "qid": null,
+      "osm": true,
+      "name": "Riverfront Promenade",
+      "kind": "park",
+      "lat": 40.08103,
+      "lon": -74.86144,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "burlington-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/riverfront-promenade-day.png",
+        "night": "assets/landmarks/riverfront-promenade-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This walkway runs right beside the wide Delaware River. Across the water is Pennsylvania, and boats go by.",
+        "spot": "Look, the river walk by the Delaware!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-england-air-museum",
+      "qid": null,
+      "osm": true,
+      "name": "New England Air Museum",
+      "kind": "museum",
+      "lat": 41.94756,
+      "lon": -72.69144,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "windsor-locks-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-england-air-museum-day.png",
+        "night": "assets/landmarks/new-england-air-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is full of real airplanes and helicopters, from very old ones to big jets. Some have cockpits you can climb into!",
+        "spot": "Look, the New England Air Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-trolley-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Connecticut Trolley Museum",
+      "kind": "museum",
+      "lat": 41.93139,
+      "lon": -72.59472,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "windsor-locks-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-trolley-museum-day.png",
+        "night": "assets/landmarks/connecticut-trolley-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At this museum you can ride real old trolleys, the electric streetcars people rode around town long ago.",
+        "spot": "Look, the trolley museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bradley-international-airport",
+      "qid": "Q1420233",
+      "osm": false,
+      "name": "Bradley International Airport",
+      "kind": "airport",
+      "lat": 41.93917,
+      "lon": -72.68333,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "windsor-locks-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bradley-international-airport-day.png",
+        "night": "assets/landmarks/bradley-international-airport-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bradley is the biggest airport in Connecticut. Planes take off from here every day to cities all over the country.",
+        "spot": "Look up, maybe a plane from Bradley Airport!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wadsworth-mansion-at-long-hill",
+      "qid": "Q7959348",
+      "osm": false,
+      "name": "Wadsworth Mansion at Long Hill",
+      "kind": "landmark_building",
+      "lat": 41.53545,
+      "lon": -72.676,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "middletown-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wadsworth-mansion-at-long-hill-day.png",
+        "night": "assets/landmarks/wadsworth-mansion-at-long-hill-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This grand mansion with tall white columns is more than 100 years old, and the woods around it have trails to explore.",
+        "spot": "Look, the Wadsworth Mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "meriden-green",
+      "qid": "Q139740363",
+      "osm": false,
+      "name": "Meriden Green",
+      "kind": "park",
+      "lat": 41.53917,
+      "lon": -72.79907,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "middletown-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/meriden-green-day.png",
+        "night": "assets/landmarks/meriden-green-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Meriden Green is a big park in the middle of the city, with a winding brook, little bridges and lawns that help keep floods away.",
+        "spot": "Look, Meriden Green!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "slater-memorial-museum",
+      "qid": "Q7538903",
+      "osm": false,
+      "name": "Slater Memorial Museum",
+      "kind": "museum",
+      "lat": 41.53645,
+      "lon": -72.08113,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/slater-memorial-museum-day.png",
+        "night": "assets/landmarks/slater-memorial-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This big stone museum is filled with copies of famous statues from long ago, like ones from ancient Greece and Rome.",
+        "spot": "Look, the Slater Museum and its tall tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "leffingwell-house-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Leffingwell House Museum",
+      "kind": "museum",
+      "lat": 41.54489,
+      "lon": -72.08859,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/leffingwell-house-museum-day.png",
+        "night": "assets/landmarks/leffingwell-house-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This wooden house is more than 300 years old and was once a busy inn. Today it is a museum about life long ago.",
+        "spot": "Look, the old Leffingwell House!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "yantic-falls",
+      "qid": null,
+      "osm": true,
+      "name": "Yantic Falls",
+      "kind": "waterfall",
+      "lat": 41.53417,
+      "lon": -72.08987,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/yantic-falls-day.png",
+        "night": "assets/landmarks/yantic-falls-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Here the Yantic River crashes down a rocky waterfall into a deep, narrow gorge, with a footbridge high above it.",
+        "spot": "Look, Yantic Falls!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "dodd-stadium",
+      "qid": null,
+      "osm": true,
+      "name": "Dodd Stadium",
+      "kind": "stadium",
+      "lat": 41.57452,
+      "lon": -72.10611,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/dodd-stadium-day.png",
+        "night": "assets/landmarks/dodd-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Dodd Stadium is a baseball park where families come to cheer at summer games under the lights.",
+        "spot": "Look, Dodd Stadium, the ballpark!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tantaquidgeon-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Tantaquidgeon Museum",
+      "kind": "museum",
+      "lat": 41.47431,
+      "lon": -72.09954,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "norwich-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tantaquidgeon-museum-day.png",
+        "night": "assets/landmarks/tantaquidgeon-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This is the oldest museum in America owned and run by Native Americans. It shares the story of the Mohegan people.",
+        "spot": "Look, the Tantaquidgeon Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "roseland-cottage",
+      "qid": "Q7368220",
+      "osm": false,
+      "name": "Roseland Cottage",
+      "kind": "landmark_building",
+      "lat": 41.94909,
+      "lon": -71.97684,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/roseland-cottage-day.png",
+        "night": "assets/landmarks/roseland-cottage-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This bright pink house with pointy roofs was a summer home long ago. Its barn holds one of the oldest indoor bowling alleys in America!",
+        "spot": "Look, the pink Roseland Cottage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cargill-falls",
+      "qid": null,
+      "osm": true,
+      "name": "Cargill Falls",
+      "kind": "waterfall",
+      "lat": 41.915,
+      "lon": -71.91167,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cargill-falls-day.png",
+        "night": "assets/landmarks/cargill-falls-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Right in the middle of Putnam, the Quinebaug River pours over Cargill Falls, which once powered a big mill.",
+        "spot": "Look, Cargill Falls!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bradley-playhouse",
+      "qid": null,
+      "osm": true,
+      "name": "Bradley Playhouse",
+      "kind": "theatre",
+      "lat": 41.91552,
+      "lon": -71.90873,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bradley-playhouse-day.png",
+        "night": "assets/landmarks/bradley-playhouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old theatre has been putting on plays and shows for more than 100 years.",
+        "spot": "Look, the Bradley Playhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "roseland-park",
+      "qid": null,
+      "osm": true,
+      "name": "Roseland Park",
+      "kind": "park",
+      "lat": 41.95514,
+      "lon": -71.96206,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "putnam-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/roseland-park-day.png",
+        "night": "assets/landmarks/roseland-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Roseland Park has green lawns and big shade trees beside Roseland Lake, a lovely spot for a picnic.",
+        "spot": "Look, Roseland Park and the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "staatsburgh-state-historic-site",
+      "qid": "Q7595690",
+      "osm": false,
+      "name": "Staatsburgh State Historic Site",
+      "kind": "museum",
+      "lat": 41.85674,
+      "lon": -73.93077,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/staatsburgh-state-historic-site-day.png",
+        "night": "assets/landmarks/staatsburgh-state-historic-site-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Staatsburgh is a grand mansion with tall white columns, built more than 100 years ago, and you can tour its fancy rooms.",
+        "spot": "Look, a mansion with tall white columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "margaret-lewis-norrie-state-park",
+      "qid": "Q6759638",
+      "osm": false,
+      "name": "Margaret Lewis Norrie State Park",
+      "kind": "park",
+      "lat": 41.83963,
+      "lon": -73.94126,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/margaret-lewis-norrie-state-park-day.png",
+        "night": "assets/landmarks/margaret-lewis-norrie-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Norrie State Park sits right on the Hudson River, with woods to walk in and a dock reaching out over the water.",
+        "spot": "Can you see the park by the river?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "esopus-meadows-preserve",
+      "qid": null,
+      "osm": true,
+      "name": "Esopus Meadows Preserve",
+      "kind": "park",
+      "lat": 41.8647,
+      "lon": -73.95177,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/esopus-meadows-preserve-day.png",
+        "night": "assets/landmarks/esopus-meadows-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "From this riverside meadow you can see the little Esopus Meadows Lighthouse, a wooden lighthouse standing out in the Hudson River.",
+        "spot": "Look, a little lighthouse in the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kingston-point-park",
+      "qid": null,
+      "osm": true,
+      "name": "Kingston Point Park",
+      "kind": "beach",
+      "lat": 41.92709,
+      "lon": -73.96632,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kingston-point-park-day.png",
+        "night": "assets/landmarks/kingston-point-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Kingston Point Park has a small sandy beach where the Rondout Creek meets the wide Hudson River.",
+        "spot": "Can you spot the little beach on the river?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-state-capitol",
+      "qid": "Q1510431",
+      "osm": false,
+      "name": "New York State Capitol",
+      "kind": "landmark_building",
+      "lat": 42.65216,
+      "lon": -73.75769,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-state-capitol-day.png",
+        "night": "assets/landmarks/new-york-state-capitol-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York State Capitol looks like a giant castle! It took about 30 years to build, and the state's leaders still work inside.",
+        "spot": "Look, the Capitol looks like a castle!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "empire-state-plaza",
+      "qid": "Q5374148",
+      "osm": false,
+      "name": "Empire State Plaza",
+      "kind": "square",
+      "lat": 42.65035,
+      "lon": -73.75969,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/empire-state-plaza-day.png",
+        "night": "assets/landmarks/empire-state-plaza-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Empire State Plaza has tall white towers, a long reflecting pool and a round theatre called the Egg that really looks like one.",
+        "spot": "Can you find the building shaped like an egg?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-state-museum",
+      "qid": "Q3875588",
+      "osm": false,
+      "name": "New York State Museum",
+      "kind": "museum",
+      "lat": 42.64844,
+      "lon": -73.7616,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-state-museum-day.png",
+        "night": "assets/landmarks/new-york-state-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York State Museum has a giant mastodon skeleton, and an old carousel you can ride on the top floor.",
+        "spot": "Look, the big museum with the mastodon!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "albany-institute-of-history-and-art",
+      "qid": "Q4709330",
+      "osm": false,
+      "name": "Albany Institute of History & Art",
+      "kind": "museum",
+      "lat": 42.6558,
+      "lon": -73.7604,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/albany-institute-of-history-and-art-day.png",
+        "night": "assets/landmarks/albany-institute-of-history-and-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Albany Institute tells the story of Albany, and it even has two real mummies from ancient Egypt.",
+        "spot": "Look, the museum with the mummies!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "uncle-sam-monument",
+      "qid": null,
+      "osm": true,
+      "name": "Uncle Sam Monument",
+      "kind": "statue",
+      "lat": 42.7327,
+      "lon": -73.69016,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/uncle-sam-monument-day.png",
+        "night": "assets/landmarks/uncle-sam-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Troy is called the Home of Uncle Sam. The name came from Samuel Wilson, a Troy meat packer, and his statue wears a tall top hat.",
+        "spot": "Look for Uncle Sam in his tall top hat!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "albany-pine-bush-preserve",
+      "qid": "Q4709363",
+      "osm": false,
+      "name": "Albany Pine Bush Preserve",
+      "kind": "park",
+      "lat": 42.69977,
+      "lon": -73.83716,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/albany-pine-bush-preserve-day.png",
+        "night": "assets/landmarks/albany-pine-bush-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Pine Bush has sandy dunes and pitch pine trees, and it is home to the tiny Karner blue butterfly.",
+        "spot": "Can you see the sandy pine woods?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cohoes-falls-view-park",
+      "qid": "Q37992",
+      "osm": false,
+      "name": "Cohoes Falls View Park",
+      "kind": "waterfall",
+      "lat": 42.78598,
+      "lon": -73.71006,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cohoes-falls-view-park-day.png",
+        "night": "assets/landmarks/cohoes-falls-view-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cohoes Falls is a huge, wide waterfall on the Mohawk River, just before it joins the Hudson. In spring it roars!",
+        "spot": "Look, a giant wide waterfall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "congress-park",
+      "qid": null,
+      "osm": true,
+      "name": "Congress Park",
+      "kind": "park",
+      "lat": 43.07745,
+      "lon": -73.78436,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/congress-park-day.png",
+        "night": "assets/landmarks/congress-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Congress Park is Saratoga's green town park, with ducks on the pond, big shady trees and mineral springs you can taste.",
+        "spot": "Look, the park with the duck pond!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "congress-park-carousel",
+      "qid": null,
+      "osm": true,
+      "name": "Congress Park Carousel",
+      "kind": "carousel",
+      "lat": 43.0793,
+      "lon": -73.78413,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/congress-park-carousel-day.png",
+        "night": "assets/landmarks/congress-park-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old carousel in Congress Park has hand-carved wooden horses, and it has been going round for more than 100 years.",
+        "spot": "Can you see the carousel horses?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "saratoga-spa-state-park",
+      "qid": "Q7423371",
+      "osm": false,
+      "name": "Saratoga Spa State Park",
+      "kind": "park",
+      "lat": 43.03901,
+      "lon": -73.81069,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/saratoga-spa-state-park-day.png",
+        "night": "assets/landmarks/saratoga-spa-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Saratoga Spa State Park has fizzy mineral springs bubbling out of the ground, and one shoots water up like a little geyser.",
+        "spot": "Look, a spring that spouts like a geyser!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "saratoga-performing-arts-center",
+      "qid": "Q7423369",
+      "osm": false,
+      "name": "Saratoga Performing Arts Center",
+      "kind": "concert_hall",
+      "lat": 43.0553,
+      "lon": -73.8058,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/saratoga-performing-arts-center-day.png",
+        "night": "assets/landmarks/saratoga-performing-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "SPAC is a big open-air theatre in the woods, where ballet dancers and orchestras perform on summer nights.",
+        "spot": "Can you see the big open-air stage?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-museum-of-dance",
+      "qid": "Q1952244",
+      "osm": false,
+      "name": "National Museum of Dance",
+      "kind": "museum",
+      "lat": 43.06609,
+      "lon": -73.79026,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-museum-of-dance-day.png",
+        "night": "assets/landmarks/national-museum-of-dance-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is all about dancing, from ballet to tap, inside an old building where people once came to bathe in spring water.",
+        "spot": "Look, the dance museum! Can you twirl?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-baseball-hall-of-fame-and-museum",
+      "qid": "Q809892",
+      "osm": false,
+      "name": "National Baseball Hall of Fame and Museum",
+      "kind": "museum",
+      "lat": 42.69988,
+      "lon": -74.92312,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-baseball-hall-of-fame-and-museum-day.png",
+        "night": "assets/landmarks/national-baseball-hall-of-fame-and-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Baseball Hall of Fame is full of famous bats, balls and gloves, and plaques for baseball's greatest players.",
+        "spot": "Look, the Baseball Hall of Fame!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "farmers-museum",
+      "qid": "Q5435757",
+      "osm": false,
+      "name": "Farmers' Museum",
+      "kind": "museum",
+      "lat": 42.71236,
+      "lon": -74.92972,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/farmers-museum-day.png",
+        "night": "assets/landmarks/farmers-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Farmers' Museum is an old-time village with farm animals and a big stone barn. It also has the Empire State Carousel.",
+        "spot": "Can you see the big stone barn?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fenimore-art-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Fenimore Art Museum",
+      "kind": "museum",
+      "lat": 42.71571,
+      "lon": -74.92703,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fenimore-art-museum-day.png",
+        "night": "assets/landmarks/fenimore-art-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This art museum sits on a lawn that runs down to Otsego Lake, and it has a big collection of Native American art.",
+        "spot": "Look, the museum by the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-front-park",
+      "qid": "Q49513256",
+      "osm": false,
+      "name": "Lake Front Park",
+      "kind": "park",
+      "lat": 42.70237,
+      "lon": -74.92254,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-front-park-day.png",
+        "night": "assets/landmarks/lake-front-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lake Front Park sits on Otsego Lake, which the writer James Fenimore Cooper called Glimmerglass in his stories.",
+        "spot": "Can you see the long blue lake?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "glimmerglass-state-park",
+      "qid": "Q3895705",
+      "osm": false,
+      "name": "Glimmerglass State Park",
+      "kind": "beach",
+      "lat": 42.79323,
+      "lon": -74.87036,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/glimmerglass-state-park-day.png",
+        "night": "assets/landmarks/glimmerglass-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Glimmerglass State Park has a sandy swimming beach at the north end of Otsego Lake, with green hills all around.",
+        "spot": "Look, a sandy beach on the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hyde-hall-covered-bridge",
+      "qid": null,
+      "osm": true,
+      "name": "Hyde Hall Covered Bridge",
+      "kind": "bridge",
+      "lat": 42.7902,
+      "lon": -74.86353,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hyde-hall-covered-bridge-day.png",
+        "night": "assets/landmarks/hyde-hall-covered-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little wooden covered bridge was built in 1825, and it is one of the oldest covered bridges still standing in America.",
+        "spot": "Look, a bridge with a roof on it!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sybil-ludington-statue",
+      "qid": null,
+      "osm": true,
+      "name": "Sybil Ludington Statue",
+      "kind": "statue",
+      "lat": 41.42332,
+      "lon": -73.67876,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sybil-ludington-statue-day.png",
+        "night": "assets/landmarks/sybil-ludington-statue-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1777, 16-year-old Sybil Ludington rode her horse through the dark night to call soldiers to help. This statue shows her racing along on her horse.",
+        "spot": "Look, brave Sybil on her galloping horse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "putnam-county-courthouse",
+      "qid": "Q7262326",
+      "osm": false,
+      "name": "Putnam County Courthouse",
+      "kind": "courthouse",
+      "lat": 41.42631,
+      "lon": -73.67857,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/putnam-county-courthouse-day.png",
+        "night": "assets/landmarks/putnam-county-courthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This white courthouse with tall columns and a little bell tower has stood in Carmel for more than 200 years.",
+        "spot": "Look, the old white courthouse with columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "nimham-mountain-fire-tower",
+      "qid": null,
+      "osm": true,
+      "name": "Nimham Mountain Fire Tower",
+      "kind": "tower",
+      "lat": 41.46147,
+      "lon": -73.72518,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/nimham-mountain-fire-tower-day.png",
+        "night": "assets/landmarks/nimham-mountain-fire-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fire towers were built so watchers could spot smoke from far away. From the little room at the top you can see over the treetops for miles.",
+        "spot": "Look, a tall fire tower poking above the trees!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wonder-lake-state-park",
+      "qid": "Q8031751",
+      "osm": false,
+      "name": "Wonder Lake State Park",
+      "kind": "park",
+      "lat": 41.49328,
+      "lon": -73.64917,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wonder-lake-state-park-day.png",
+        "night": "assets/landmarks/wonder-lake-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Wonder Lake State Park is full of woods, ponds and walking trails, where you might spot frogs, turtles and birds.",
+        "spot": "Look, Wonder Lake State Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-william-henry",
+      "qid": "Q519254",
+      "osm": false,
+      "name": "Fort William Henry",
+      "kind": "fort",
+      "lat": 43.42023,
+      "lon": -73.71119,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-william-henry-day.png",
+        "night": "assets/landmarks/fort-william-henry-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort William Henry is a wooden log fort beside Lake George, first built in the 1750s. Today it is a museum with big old cannons.",
+        "spot": "Look, the log fort by the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-george-beach-state-park",
+      "qid": "Q49513263",
+      "osm": false,
+      "name": "Lake George Beach State Park",
+      "kind": "beach",
+      "lat": 43.41551,
+      "lon": -73.70287,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-george-beach-state-park-day.png",
+        "night": "assets/landmarks/lake-george-beach-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "People call this sandy beach the Million Dollar Beach. Lake George is famous for its clear, clean water and the mountains all around it.",
+        "spot": "Look, the Million Dollar Beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hyde-collection",
+      "qid": "Q7741188",
+      "osm": false,
+      "name": "The Hyde Collection",
+      "kind": "museum",
+      "lat": 43.31026,
+      "lon": -73.63444,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hyde-collection-day.png",
+        "night": "assets/landmarks/hyde-collection-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Hyde Collection is an art museum in a house built to look like an Italian villa. Inside are paintings by famous artists like Rembrandt and Picasso.",
+        "spot": "Look, the Hyde Collection art museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "coopers-cave",
+      "qid": null,
+      "osm": true,
+      "name": "Cooper's Cave",
+      "kind": "waterfall",
+      "lat": 43.30557,
+      "lon": -73.64065,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/coopers-cave-day.png",
+        "night": "assets/landmarks/coopers-cave-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cooper's Cave is a rocky cave in the middle of the Hudson River's waterfall. A famous old story, The Last of the Mohicans, has a scene set here.",
+        "spot": "Look, the rocky falls at Cooper's Cave!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-george-historical-association-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Lake George Historical Association Museum",
+      "kind": "museum",
+      "lat": 43.42593,
+      "lon": -73.71172,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-george-historical-association-museum-day.png",
+        "night": "assets/landmarks/lake-george-historical-association-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This history museum is inside the old brick county courthouse. Down below you can peek into the old jail cells!",
+        "spot": "Look, the old courthouse museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

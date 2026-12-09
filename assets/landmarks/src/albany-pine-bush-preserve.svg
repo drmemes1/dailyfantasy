@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Albany Pine Bush: rolling sand dunes with scrubby pitch pines and patches of blue lupine flowers, and the tiny Karner blue butterfly. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the sandy dunes -->
+  <path class="sand ln" d="M6 212 V150 C40 128 80 132 110 148 C140 124 196 120 250 146 V212 C180 224 76 224 6 212 Z"/>
+  <path class="grass ln" d="M6 212 V176 C40 166 70 172 100 182 C140 168 200 166 250 178 V212 C180 224 76 224 6 212 Z"/>
+  <path class="grass-dark" d="M6 200 C70 190 180 190 250 200 V212 C180 224 76 224 6 212 Z" opacity=".4"/>
+  <!-- the sandy path -->
+  <path class="sand ln" d="M116 214 C124 200 140 190 160 184 L170 186 C150 194 136 204 132 214 Z"/>
+  <!-- pitch pines -->
+  <g>
+    <path class="stone-dark ln" d="M48 170 h5 v-40 h-5 z M196 160 h5 v-44 h-5 z M124 172 h4 v-30 h-4 z M226 176 h4 v-24 h-4 z"/>
+    <g class="tree-dark ln">
+      <path d="M30 134 C30 116 46 108 52 112 C60 104 76 112 72 128 C78 138 64 146 52 140 C40 146 28 144 30 134 Z"/>
+      <path d="M176 120 C176 100 194 92 200 98 C210 88 228 98 222 114 C230 126 212 132 200 126 C188 132 174 130 176 120 Z"/>
+    </g>
+    <g class="tree ln">
+      <path d="M110 146 C108 134 118 128 126 132 C134 126 144 134 140 144 C142 152 130 154 126 150 C118 156 108 154 110 146 Z"/>
+      <path d="M216 156 C214 146 222 140 228 144 C236 140 242 148 238 156 C240 162 230 164 228 160 C222 166 214 162 216 156 Z"/>
+      <path d="M62 150 C60 142 68 138 74 140 C80 136 86 144 82 150 C84 156 76 158 72 156 C66 160 60 156 62 150 Z"/>
+    </g>
+  </g>
+  <!-- blue lupines -->
+  <g class="water-dark ln">
+    <path d="M30 200 c-3 -6 -3 -14 0 -20 c3 6 3 14 0 20 z M44 204 c-3 -6 -3 -14 0 -20 c3 6 3 14 0 20 z M90 200 c-3 -6 -3 -14 0 -20 c3 6 3 14 0 20 z M186 202 c-3 -6 -3 -14 0 -20 c3 6 3 14 0 20 z M200 198 c-3 -6 -3 -14 0 -20 c3 6 3 14 0 20 z M214 204 c-3 -6 -3 -14 0 -20 c3 6 3 14 0 20 z"/>
+  </g>
+  <!-- the little Karner blue butterfly, drawn big -->
+  <g>
+    <path class="water ln" d="M150 96 C140 80 120 80 120 94 C120 106 138 108 150 100 Z"/>
+    <path class="water ln" d="M150 96 C160 80 180 80 180 94 C180 106 162 108 150 100 Z"/>
+    <path class="water-dark ln" d="M150 102 C142 108 130 116 134 122 C140 126 148 114 150 106 Z"/>
+    <path class="water-dark ln" d="M150 102 C158 108 170 116 166 122 C160 126 152 114 150 106 Z"/>
+    <g class="flame"><circle cx="138" cy="116" r="1.8"/><circle cx="162" cy="116" r="1.8"/></g>
+    <path class="steel-dark ln" d="M148 90 h4 v22 h-4 z"/>
+    <path class="ln-thin" d="M149 90 L144 80 M151 90 L156 80"/>
+  </g>
+</svg>

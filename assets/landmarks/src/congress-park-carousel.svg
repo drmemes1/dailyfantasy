@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Congress Park Carousel: the old wooden carousel with its hand-carved horses, under a round open-sided pavilion with a peaked roof. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="22" cy="140" r="16"/><circle cx="234" cy="136" r="16"/></g>
+  <!-- the pavilion floor -->
+  <ellipse class="stone-side ln" cx="128" cy="196" rx="96" ry="16"/>
+  <ellipse class="stone ln" cx="128" cy="192" rx="94" ry="14"/>
+  <!-- the carousel platform and its centre -->
+  <ellipse class="roof-side ln" cx="128" cy="184" rx="78" ry="11"/>
+  <path class="gold ln" d="M112 182 V112 H144 V182 Z"/>
+  <path class="window" d="M116 120 h24 v50 h-24 z"/>
+  <path class="gold-dark" d="M116 140 h24 v3 h-24 z"/>
+  <!-- the horses on their poles -->
+  <g class="cable ln-thin"><path d="M64 110 V180 M96 108 V182 M160 108 V182 M192 110 V180"/></g>
+  <g class="light ln">
+    <path d="M52 156 C52 150 58 148 64 148 H72 L78 140 L82 142 L80 150 C80 156 76 160 70 160 H58 L54 168 L50 166 Z"/>
+    <path d="M84 150 C84 144 90 142 96 142 H104 L110 134 L114 136 L112 144 C112 150 108 154 102 154 H90 L86 162 L82 160 Z"/>
+    <path d="M204 156 C204 150 198 148 192 148 H184 L178 140 L174 142 L176 150 C176 156 180 160 186 160 H198 L202 168 L206 166 Z"/>
+    <path d="M172 150 C172 144 166 142 160 142 H152 L146 134 L142 136 L144 144 C144 150 148 154 154 154 H166 L170 162 L174 160 Z"/>
+  </g>
+  <g class="roof"><path d="M60 148 h10 v4 h-10 z M92 142 h10 v4 h-10 z M186 148 h10 v4 h-10 z M154 142 h10 v4 h-10 z"/></g>
+  <!-- the posts of the pavilion -->
+  <g class="stone ln"><path d="M36 194 V104 h6 V194 Z M214 194 V104 h6 V194 Z"/></g>
+  <!-- the scalloped canopy and peaked roof -->
+  <path class="gold ln" d="M40 108 H216 V100 H40 Z"/>
+  <path class="gold-dark" d="M40 108 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 Z"/>
+  <path class="roof ln" d="M30 102 L128 56 L226 102 Z"/>
+  <path class="roof-side" d="M128 56 L226 102 H200 Z" opacity=".8"/>
+  <path class="ln-thin" d="M128 56 L80 102 M128 56 L176 102"/>
+  <path class="gold ln" d="M126 56 V42 h4 V56 Z"/>
+  <circle class="gold ln" cx="128" cy="40" r="4"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mount Tammany: the Delaware Water Gap, two steep wooded ridges with bare rock cliffs, the river squeezing through the notch between them. Mount Tammany is the taller ridge on the right. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="120" ry="24" opacity=".35"/>
+  <!-- the left ridge (Mount Minsi) -->
+  <path class="grass-dark ln" d="M12 198 C26 160 50 112 76 86 C86 78 94 82 100 94 L120 172 C90 188 50 198 12 198 Z"/>
+  <path class="stone-side ln" d="M78 86 C88 80 94 86 100 96 L120 172 L106 174 L92 118 C88 104 84 94 78 86 Z"/>
+  <path class="ln-thin" d="M88 104 L102 150 M95 100 L110 150"/>
+  <g class="tree-dark ln"><circle cx="34" cy="176" r="10"/><circle cx="50" cy="150" r="10"/><circle cx="64" cy="124" r="9"/><circle cx="76" cy="104" r="7"/><circle cx="62" cy="170" r="10"/><circle cx="80" cy="144" r="9"/><circle cx="92" cy="176" r="8"/></g>
+  <!-- Mount Tammany on the right: a tall ridge with a bare rock face toward the gap -->
+  <path class="grass ln" d="M244 196 C230 150 206 92 184 60 C176 48 166 48 160 60 L136 172 C170 192 210 198 244 196 Z"/>
+  <path class="stone ln" d="M162 58 C168 48 178 50 184 60 L170 120 L154 176 L136 172 Z"/>
+  <path class="stone-side" d="M170 120 L184 60 C190 68 190 78 186 90 L174 132 L158 176 L154 176 Z"/>
+  <path class="stone-dark" d="M152 108 L172 106 L170 112 L151 114 Z M145 136 L166 134 L164 140 L144 142 Z M158 82 L177 80 L175 86 L157 88 Z" opacity=".6"/>
+  <path class="ln-thin" d="M152 108 L172 106 M145 136 L166 134 M158 82 L177 80"/>
+  <g class="tree ln"><circle cx="196" cy="84" r="9"/><circle cx="204" cy="108" r="10"/><circle cx="220" cy="132" r="10"/><circle cx="190" cy="124" r="10"/><circle cx="210" cy="156" r="11"/><circle cx="184" cy="158" r="10"/><circle cx="232" cy="172" r="10"/><circle cx="198" cy="184" r="9"/></g>
+  <g class="tree-dark ln"><circle cx="188" cy="100" r="6"/><circle cx="206" cy="134" r="7"/><circle cx="222" cy="186" r="7"/></g>
+  <!-- the Delaware River flowing out of the gap toward us -->
+  <path class="water ln" d="M118 170 L138 170 C146 190 170 204 200 212 C170 228 90 228 52 214 C86 204 110 190 118 170 Z"/>
+  <path class="ln-thin" d="M124 180 C120 194 104 204 84 212 M134 182 C140 196 156 206 176 212"/>
+  <path class="light" d="M120 196 h14 v2 h-14 z M136 212 h20 v2 h-20 z M96 212 h18 v2 h-18 z" opacity=".7"/>
+</svg>

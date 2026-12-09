@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Putnam County Courthouse: the old white courthouse in Carmel, with its columned front porch, triangle gable and little bell tower on the roof. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <path class="sand ln" d="M112 200 L144 200 L156 230 L100 230 Z" opacity=".9"/>
+  <!-- the bell tower -->
+  <path class="stone-side ln" d="M140 78 L146 74 V48 L140 52 Z"/>
+  <path class="stone ln" d="M116 78 V52 H140 V78 Z"/>
+  <path class="window" d="M121 58 h6 v14 h-6 z M130 58 h6 v14 h-6 z"/>
+  <path class="steel-side ln" d="M140 52 L148 46 L132 28 L128 32 Z"/>
+  <path class="steel ln" d="M112 52 L128 30 L144 52 Z"/>
+  <path class="ln" d="M128 30 V16" />
+  <path class="gold ln" d="M128 14 L134 18 L128 20 Z"/>
+  <!-- the main building: side roof, side wall, front -->
+  <path class="stone-side ln" d="M204 198 L218 189 V106 L204 115 Z"/>
+  <path class="steel-side ln" d="M52 115 L66 106 L132 80 L218 106 L204 115 L128 88 Z"/>
+  <path class="stone ln" d="M52 198 V115 L128 88 L204 115 V198 Z"/>
+  <path class="window" d="M64 128 h12 v18 h-12 z M180 128 h12 v18 h-12 z M64 166 h12 v20 h-12 z M180 166 h12 v20 h-12 z"/>
+  <path class="ln-thin" d="M70 128 v18 M64 137 h12 M186 128 v18 M180 137 h12 M70 166 v20 M64 176 h12 M186 166 v20 M180 176 h12"/>
+  <!-- the porch: gable and columns -->
+  <path class="stone ln" d="M84 118 L128 94 L172 118 Z"/>
+  <path class="stone-side ln" d="M80 122 V116 H176 V122 Z"/>
+  <circle class="window" cx="128" cy="109" r="5"/>
+  <g class="stone ln">
+    <path d="M86 196 V122 H96 V196 Z M108 196 V122 H118 V196 Z M138 196 V122 H148 V196 Z M160 196 V122 H170 V196 Z"/>
+  </g>
+  <g class="stone-side"><path d="M93 124 h3 v72 h-3 z M115 124 h3 v72 h-3 z M145 124 h3 v72 h-3 z M167 124 h3 v72 h-3 z"/></g>
+  <path class="window" d="M121 160 h14 v36 h-14 z"/>
+  <path class="window" d="M100 132 h4 v14 h-4 z M152 132 h4 v14 h-4 z M124 132 h8 v14 h-8 z"/>
+  <path class="stone-side ln" d="M78 196 H178 V202 H78 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="170" r="16"/><circle cx="232" cy="174" r="14"/></g>
+  <g class="tree ln"><circle cx="38" cy="190" r="11"/><circle cx="224" cy="194" r="10"/></g>
+</svg>

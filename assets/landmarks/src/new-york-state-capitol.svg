@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New York State Capitol: the huge pale granite castle-like building with steep red roofs on its corner towers, rows of arched windows and the grand stairway up the front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="24" opacity=".35"/>
+  <!-- the main block -->
+  <path class="stone-side ln" d="M226 194 L236 188 V96 L226 102 Z"/>
+  <path class="stone ln" d="M30 194 V102 H226 V194 Z"/>
+  <path class="roof ln" d="M54 102 L70 80 H186 L202 102 Z"/>
+  <path class="roof-side ln" d="M202 102 L186 80 L198 86 L210 98 Z"/>
+  <path class="stone-dark" d="M30 130 h196 v3 h-196 z M30 160 h196 v3 h-196 z" opacity=".5"/>
+  <!-- the corner towers with tall steep roofs -->
+  <path class="stone ln" d="M24 194 V92 H62 V194 Z"/>
+  <path class="roof ln" d="M20 92 L32 52 H54 L66 92 Z"/>
+  <path class="roof-side" d="M54 52 L66 92 H58 L48 56 Z" opacity=".8"/>
+  <path class="stone ln" d="M194 194 V92 H232 V194 Z"/>
+  <path class="stone-side ln" d="M232 194 L240 189 V87 L232 92 Z"/>
+  <path class="roof ln" d="M190 92 L202 52 H224 L236 92 Z"/>
+  <path class="roof-side ln" d="M236 92 L224 52 L232 56 L242 88 Z"/>
+  <!-- dormers on the roofs -->
+  <path class="stone ln" d="M38 76 h10 v-10 l-5 -6 l-5 6 z M208 76 h10 v-10 l-5 -6 l-5 6 z M96 96 h12 v-10 l-6 -6 l-6 6 z M148 96 h12 v-10 l-6 -6 l-6 6 z"/>
+  <!-- windows -->
+  <g class="window">
+    <path d="M32 104 h6 v14 h-6 z M46 104 h6 v14 h-6 z M32 140 h6 v14 h-6 z M46 140 h6 v14 h-6 z M32 168 h6 v14 h-6 z M46 168 h6 v14 h-6 z"/>
+    <path d="M202 104 h6 v14 h-6 z M216 104 h6 v14 h-6 z M202 140 h6 v14 h-6 z M216 140 h6 v14 h-6 z M202 168 h6 v14 h-6 z M216 168 h6 v14 h-6 z"/>
+    <path d="M72 110 h7 v14 h-7 z M88 110 h7 v14 h-7 z M104 110 h7 v14 h-7 z M145 110 h7 v14 h-7 z M161 110 h7 v14 h-7 z M177 110 h7 v14 h-7 z"/>
+    <path d="M72 138 V148 a3.5 3.5 0 0 1 7 0 V138 Z"/>
+    <path d="M72 140 h7 v14 h-7 z M88 140 h7 v14 h-7 z M161 140 h7 v14 h-7 z M177 140 h7 v14 h-7 z"/>
+  </g>
+  <!-- the centre with three big arches -->
+  <path class="stone ln" d="M110 162 V106 H146 V162 Z"/>
+  <path class="window" d="M116 112 h8 v22 h-8 z M132 112 h8 v22 h-8 z"/>
+  <path class="stone-dark ln" d="M98 172 V158 A10 10 0 0 1 118 158 V172 Z M118 172 V158 A10 10 0 0 1 138 158 V172 Z M138 172 V158 A10 10 0 0 1 158 158 V172 Z"/>
+  <!-- the grand stairway -->
+  <path class="stone ln" d="M86 172 H170 L184 204 H72 Z"/>
+  <path class="ln-thin" d="M84 178 H172 M81 184 H175 M78 190 H178 M75 196 H181"/>
+  <path class="stone-side ln" d="M170 172 L184 204 L190 200 L176 168 Z"/>
+</svg>

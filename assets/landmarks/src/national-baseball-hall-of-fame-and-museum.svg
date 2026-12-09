@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Baseball Hall of Fame: the red brick building on Main Street with its white columned porch and tall windows, a giant baseball and bat on the lawn out front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <path class="stone-side" d="M22 208 C70 214 186 214 234 208 L234 200 L22 200 Z" opacity=".7"/>
+  <!-- the brick building -->
+  <path class="brick-side ln" d="M214 194 L226 187 V86 L214 93 Z"/>
+  <path class="brick ln" d="M42 194 V93 H214 V194 Z"/>
+  <path class="stone ln" d="M36 93 L48 86 H226 L214 93 Z"/>
+  <path class="stone ln" d="M38 100 V92 H218 V100 Z"/>
+  <g class="window">
+    <path d="M52 108 h12 v22 h-12 z M74 108 h12 v22 h-12 z M170 108 h12 v22 h-12 z M192 108 h12 v22 h-12 z"/>
+    <path d="M52 148 h12 v26 h-12 z M74 148 h12 v26 h-12 z M170 148 h12 v26 h-12 z M192 148 h12 v26 h-12 z"/>
+  </g>
+  <path class="ln-thin" d="M58 108 V130 M80 108 V130 M176 108 V130 M198 108 V130 M58 148 V174 M80 148 V174 M176 148 V174 M198 148 V174"/>
+  <path class="stone" d="M42 138 h172 v3 h-172 z"/>
+  <!-- the white columned porch -->
+  <path class="stone ln" d="M92 106 L128 80 L164 106 Z"/>
+  <path class="stone-side" d="M128 80 L164 106 H154 L128 87 Z" opacity=".8"/>
+  <circle class="window" cx="128" cy="96" r="5"/>
+  <path class="stone ln" d="M94 112 V106 H162 V112 Z"/>
+  <path class="window" d="M112 194 V156 H144 V194 Z"/>
+  <path class="ln-thin" d="M128 156 V194"/>
+  <path class="window" d="M114 118 h28 v26 h-28 z"/>
+  <g class="stone ln"><path d="M96 192 V112 h8 V192 Z M152 192 V112 h8 V192 Z"/></g>
+  <path class="stone-side ln" d="M88 194 H168 L172 202 H84 Z"/>
+  <!-- the giant ball and bat on the lawn -->
+  <path class="roof-side ln" d="M180 214 L236 178 L240 182 L186 218 Z"/>
+  <circle class="light ln" cx="206" cy="210" r="11"/>
+  <path class="ln-thin cable" d="M199 202 C203 207 203 213 199 218 M213 202 C209 207 209 213 213 218"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Esopus Meadows: the little white wooden lighthouse with its red roof and lantern, standing on its pier out in the Hudson off the grassy riverside meadow. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the river -->
+  <path class="water ln" d="M4 132 C60 124 196 124 252 132 L248 214 C180 226 76 226 8 214 Z"/>
+  <path class="water-dark" d="M10 200 C80 212 180 212 246 200 L246 212 C180 224 76 224 10 212 Z" opacity=".5"/>
+  <path class="light" d="M30 150 h26 v2 h-26 z M200 156 h28 v2 h-28 z M60 172 h20 v2 h-20 z" opacity=".6"/>
+  <!-- far shore -->
+  <path class="grass-dark ln" d="M4 132 C50 112 100 118 140 124 C180 112 220 116 252 128 C196 124 60 124 4 132 Z"/>
+  <!-- the meadow shore in front -->
+  <path class="grass ln" d="M4 216 V186 C40 180 70 188 96 198 C120 206 160 210 200 206 C222 204 240 206 252 204 V216 C180 226 76 226 4 216 Z"/>
+  <g class="tree-dark ln"><circle cx="16" cy="176" r="14"/></g>
+  <g class="tree ln"><circle cx="34" cy="186" r="10"/><circle cx="236" cy="196" r="9"/></g>
+  <!-- the stone pier -->
+  <path class="stone-side ln" d="M98 166 L176 166 L186 160 L186 172 L176 180 L98 180 Z"/>
+  <path class="stone ln" d="M98 166 L176 166 L186 160 L108 160 Z"/>
+  <!-- the wooden house -->
+  <path class="stone-side ln" d="M168 164 L180 157 V112 L168 119 Z"/>
+  <path class="light ln" d="M106 164 V119 H168 V164 Z"/>
+  <path class="ln-thin" d="M106 128 H168 M106 137 H168 M106 146 H168 M106 155 H168"/>
+  <path class="window" d="M114 124 h10 v14 h-10 z M150 124 h10 v14 h-10 z M114 146 h10 v14 h-10 z M150 146 h10 v14 h-10 z"/>
+  <path class="steel-dark" d="M132 146 h10 v18 h-10 z"/>
+  <!-- the hipped roof -->
+  <path class="roof ln" d="M100 120 L120 96 H164 L174 120 Z"/>
+  <path class="roof-side ln" d="M174 120 L164 96 L184 108 L180 114 Z"/>
+  <!-- the lantern on top -->
+  <path class="steel-dark ln" d="M128 98 H156 L160 94 H132 Z"/>
+  <path class="steel-dark ln" d="M132 94 V78 H154 V94 Z"/>
+  <path class="window" d="M135 92 V81 H151 V92 Z"/>
+  <path class="ln-thin cable" d="M143 81 V92"/>
+  <path class="steel-dark ln" d="M128 78 Q143 62 158 78 Z"/>
+  <path class="steel-dark ln" d="M141 66 h4 v-8 h-4 z"/>
+</svg>

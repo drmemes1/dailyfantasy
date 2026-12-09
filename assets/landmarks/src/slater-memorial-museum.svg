@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Slater Memorial Museum: the heavy red-brown stone hall with its big round-arched entrance, a row of arched windows, a steep roof and the tall corner tower with its pointed cap. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="98" ry="14" opacity=".7"/>
+  <!-- the main hall -->
+  <path class="brick-side ln" d="M218 196 L230 188 V108 L218 116 Z"/>
+  <path class="brick ln" d="M86 196 V116 H218 V196 Z"/>
+  <path class="roof-side ln" d="M80 118 L112 82 H214 L234 108 L218 118 Z"/>
+  <path class="roof ln" d="M80 118 L112 82 H196 L218 118 Z"/>
+  <path class="ln-thin" d="M96 104 H206 M106 92 H200"/>
+  <path class="stone-side ln" d="M86 140 h132 v4 h-132 z M86 166 h132 v3 h-132 z"/>
+  <!-- arched upper windows -->
+  <g class="stone ln"><path d="M100 160 V130 A8 8 0 0 1 116 130 V160 Z M126 160 V130 A8 8 0 0 1 142 130 V160 Z M178 160 V130 A8 8 0 0 1 194 130 V160 Z M200 160 V130 A7 7 0 0 1 214 130 V160 Z"/></g>
+  <g class="window"><path d="M103 158 V131 A5 5 0 0 1 113 131 V158 Z M129 158 V131 A5 5 0 0 1 139 131 V158 Z M181 158 V131 A5 5 0 0 1 191 131 V158 Z M203 158 V131 A4 4 0 0 1 211 131 V158 Z"/></g>
+  <!-- the big round entrance arch -->
+  <path class="brick-side ln" d="M146 196 V168 A14 14 0 0 1 174 168 V196 Z"/>
+  <path class="stone ln" d="M146 168 A14 14 0 0 1 174 168 H170 A10 10 0 0 0 150 168 Z"/>
+  <path class="window" d="M151 196 V170 A9 9 0 0 1 169 170 V196 Z"/>
+  <path class="stone-side ln" d="M140 196 h40 v6 h-40 z"/>
+  <!-- the tall corner tower -->
+  <path class="brick-side ln" d="M86 198 L96 192 V62 L86 68 Z"/>
+  <path class="brick ln" d="M40 198 V68 H86 V198 Z"/>
+  <path class="stone-side ln" d="M40 92 h46 v4 h-46 z M40 150 h46 v4 h-46 z"/>
+  <g class="stone ln"><path d="M50 88 V74 A6 6 0 0 1 62 74 V88 Z M66 88 V74 A6 6 0 0 1 78 74 V88 Z"/></g>
+  <g class="window"><path d="M52 88 V75 A4 4 0 0 1 60 75 V88 Z M68 88 V75 A4 4 0 0 1 76 75 V88 Z M54 108 h6 v30 h-6 z M68 108 h6 v30 h-6 z M56 162 h12 v20 h-12 z"/></g>
+  <path class="roof ln" d="M36 68 L63 18 L90 68 Z"/>
+  <path class="roof-side ln" d="M63 18 L90 68 L100 62 Z"/>
+  <path class="ln-thin" d="M63 18 V8"/>
+  <circle class="gold ln" cx="63" cy="8" r="2.4"/>
+</svg>

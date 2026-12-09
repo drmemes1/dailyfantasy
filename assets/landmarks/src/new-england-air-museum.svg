@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New England Air Museum: the big round-roofed hangar with its wide sliding doors, a smaller hangar beside it, a striped windsock and a tall propeller on display. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="22" opacity=".35"/>
+  <path class="steel-dark ln" d="M20 214 L200 186 L222 194 L44 224 Z" opacity=".85"/>
+  <path class="light" d="M60 214 l14 -2.2 l.5 2 l-14 2.2 Z M110 206 l14 -2.2 l.5 2 l-14 2.2 Z M160 198 l14 -2.2 l.5 2 l-14 2.2 Z"/>
+  <!-- the small hangar at the back right -->
+  <path class="steel-side ln" d="M226 170 L238 163 V118 L226 125 Z"/>
+  <path class="steel ln" d="M170 170 V125 H226 V170 Z"/>
+  <path class="roof ln" d="M166 125 L180 112 H238 L226 125 Z"/>
+  <path class="roof-side ln" d="M226 125 L238 112 L238 118 Z"/>
+  <path class="steel-dark ln" d="M180 170 V140 H216 V170 Z"/>
+  <path class="ln-thin" d="M192 140 V170 M204 140 V170"/>
+  <!-- the big round hangar -->
+  <path class="steel-side ln" d="M160 92 C176 98 188 116 190 150 L204 142 C202 108 190 88 172 84 Z"/>
+  <path class="steel ln" d="M22 180 V150 C22 72 190 72 190 150 V180 Z"/>
+  <path class="light" d="M46 112 C60 92 86 82 110 80 C88 88 68 100 56 118 Z" opacity=".7"/>
+  <path class="ln-thin" d="M40 150 C40 102 172 102 172 150 M30 124 C60 90 152 90 182 124"/>
+  <path class="steel-side ln" d="M190 180 L204 172 V142 L190 150 Z"/>
+  <!-- wide hangar doors -->
+  <path class="steel-dark ln" d="M38 180 V140 H174 V180 Z"/>
+  <path class="ln-thin" d="M72 140 V180 M106 140 V180 M140 140 V180"/>
+  <g class="window"><path d="M44 146 h22 v10 h-22 z M78 146 h22 v10 h-22 z M112 146 h22 v10 h-22 z M146 146 h22 v10 h-22 z"/></g>
+  <!-- the propeller on its stand -->
+  <path class="stone-side ln" d="M28 200 h20 v6 h-20 z"/>
+  <path class="steel-dark ln" d="M36 200 V170 h4 V200 Z"/>
+  <path class="steel ln" d="M38 170 L32 138 C34 134 38 134 40 138 Z"/>
+  <path class="steel ln" d="M38 170 L66 186 C68 190 66 193 62 192 Z"/>
+  <path class="steel ln" d="M38 170 L12 188 C9 186 9 182 12 180 Z"/>
+  <circle class="roof ln" cx="38" cy="170" r="5"/>
+  <!-- the windsock -->
+  <path class="ln cable" d="M222 210 V178"/>
+  <path class="flame ln" d="M222 178 L244 182 L242 191 L222 188 Z"/>
+  <path class="light" d="M228 179 L232 180 L232 189.5 L228 189 Z M236 181 L239.5 181.6 L239 190.6 L236 190 Z"/>
+</svg>

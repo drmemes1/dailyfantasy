@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fire Island Lighthouse: the tall tapering tower in black and white bands, its lantern on top, the white keeper's house beside it, on the dunes by the boardwalk. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="96" ry="18"/>
+  <path class="sand ln" d="M14 210 C40 188 214 186 242 208 C214 226 44 228 14 210 Z"/>
+  <path class="grass" d="M28 204 C46 192 76 192 88 198 C72 206 44 210 28 204 Z M178 196 C200 190 226 196 232 204 C214 208 190 206 178 196 Z" opacity=".85"/>
+  <!-- the boardwalk -->
+  <path class="stone-dark ln" d="M58 222 L150 206 L156 210 L64 226 Z"/>
+  <path class="ln-thin" d="M76 219 L80 223 M96 215 L100 219 M116 212 L120 216 M136 208 L140 212"/>
+  <!-- the keeper's house -->
+  <path class="stone-side ln" d="M92 204 L102 198 V160 L92 166 Z"/>
+  <path class="stone ln" d="M44 204 V166 H92 V204 Z"/>
+  <path class="steel-dark ln" d="M40 168 L52 146 H90 L96 168 Z"/>
+  <path class="steel-dark ln" d="M96 168 L90 146 L98 142 L104 162 Z"/>
+  <path class="brick ln" d="M58 152 h7 v-14 h-7 z"/>
+  <path class="window" d="M52 174 h8 v10 h-8 z M76 174 h8 v10 h-8 z M64 190 h8 v14 h-8 z"/>
+  <!-- the tower: black and white bands, tapering -->
+  <path class="stone-side ln" d="M142 202 L150 198 L148.5 160 L140.5 164 Z"/>
+  <path class="stone-side ln" d="M139 126 L147 122 L145.5 84 L137.5 88 Z"/>
+  <path class="steel-dark ln" d="M140.5 164 L148.5 160 L147 122 L139 126 Z"/>
+  <path class="steel-dark ln" d="M137.5 88 L145.5 84 L144 46 L136 50 Z"/>
+  <path class="shadow" d="M140.5 164 L148.5 160 L147 122 L139 126 Z M137.5 88 L145.5 84 L144 46 L136 50 Z"/>
+  <path class="stone ln" d="M106 202 L142 202 L140.5 164 L108 164 Z"/>
+  <path class="steel-dark ln" d="M108 164 L140.5 164 L139 126 L110 126 Z"/>
+  <path class="stone ln" d="M110 126 L139 126 L137.5 88 L112 88 Z"/>
+  <path class="steel-dark ln" d="M112 88 L137.5 88 L136 50 L114 50 Z"/>
+  <path class="window" d="M121 104 h6 v9 h-6 z M120 178 h7 v10 h-7 z"/>
+  <path class="stone-dark" d="M121 140 h6 v9 h-6 z M122 64 h6 v9 h-6 z"/>
+  <!-- gallery, lantern and cap -->
+  <path class="stone ln" d="M106 50 L144 50 L150 45 L112 45 Z"/>
+  <path class="steel-dark ln" d="M110 45 V39 H146 V45"/>
+  <path class="steel-dark ln" d="M116 39 V22 H140 V39 Z"/>
+  <path class="window" d="M119 37 V25 H137 V37 Z"/>
+  <path class="ln-thin" d="M128 25 V37"/>
+  <path class="light" d="M124 27 h8 v8 h-8 z" opacity=".7"/>
+  <path class="steel-dark ln" d="M112 22 L144 22 L128 8 Z"/>
+  <circle class="steel-dark ln" cx="128" cy="7" r="3"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fenimore Art Museum: the stately pale stone house with its columned porch and slate roof, its lawn running down to the blue water of Otsego Lake. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the lake in front -->
+  <path class="water ln" d="M4 196 C60 186 196 186 252 196 L248 214 C180 226 76 226 8 214 Z"/>
+  <path class="light" d="M40 204 h24 v2 h-24 z M180 208 h28 v2 h-28 z" opacity=".6"/>
+  <!-- the lawn -->
+  <path class="grass ln" d="M4 196 V120 H252 V196 C196 186 60 186 4 196 Z"/>
+  <path class="grass-dark" d="M4 170 H252 V196 C196 186 60 186 4 196 Z" opacity=".3"/>
+  <g class="tree-dark ln"><circle cx="20" cy="112" r="18"/><circle cx="236" cy="110" r="18"/></g>
+  <g class="tree ln"><circle cx="36" cy="132" r="13"/><circle cx="220" cy="132" r="13"/></g>
+  <!-- the house -->
+  <path class="stone-side ln" d="M196 170 L208 163 V88 L196 95 Z"/>
+  <path class="stone ln" d="M58 170 V95 H196 V170 Z"/>
+  <path class="steel-side ln" d="M52 96 L72 72 H200 L210 90 L196 96 Z"/>
+  <path class="steel ln" d="M52 96 L72 72 H184 L196 96 Z"/>
+  <path class="stone ln" d="M80 72 V60 H90 V72 Z M164 72 V60 H174 V72 Z"/>
+  <path class="stone-dark" d="M58 130 h138 v3 h-138 z" opacity=".5"/>
+  <g class="window">
+    <path d="M66 104 h10 v18 h-10 z M84 104 h10 v18 h-10 z M160 104 h10 v18 h-10 z M178 104 h10 v18 h-10 z"/>
+    <path d="M66 142 h10 v20 h-10 z M84 142 h10 v20 h-10 z M160 142 h10 v20 h-10 z M178 142 h10 v20 h-10 z"/>
+  </g>
+  <!-- the columned porch -->
+  <path class="stone ln" d="M100 104 L127 84 L154 104 Z"/>
+  <path class="stone-side" d="M127 84 L154 104 H146 L127 90 Z" opacity=".8"/>
+  <path class="stone ln" d="M102 110 V104 H152 V110 Z"/>
+  <path class="window" d="M114 170 V138 H140 V170 Z"/>
+  <path class="window" d="M116 114 h22 v18 h-22 z"/>
+  <g class="stone ln"><path d="M104 168 V110 h6 V168 Z M144 168 V110 h6 V168 Z"/></g>
+  <path class="stone-side ln" d="M96 170 H158 L162 176 H92 Z"/>
+  <!-- the path down to the lake -->
+  <path class="sand ln" d="M120 176 H134 L146 192 H116 Z"/>
+</svg>

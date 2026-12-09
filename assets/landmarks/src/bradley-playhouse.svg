@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bradley Playhouse: the old brick theatre on the town's main street, its tall front with a stepped stone top, arched windows, and a glowing marquee of bulbs over the doors. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="208" rx="112" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="96" ry="14" opacity=".7"/>
+  <!-- neighbour buildings -->
+  <path class="stone ln" d="M18 198 V112 H58 V198 Z"/>
+  <path class="stone-side ln" d="M14 112 L22 106 H62 L58 112 Z"/>
+  <g class="window"><path d="M26 124 h8 v14 h-8 z M42 124 h8 v14 h-8 z M26 150 h8 v14 h-8 z M42 150 h8 v14 h-8 z"/></g>
+  <path class="steel-side ln" d="M198 198 V118 H236 V198 Z"/>
+  <path class="steel-dark ln" d="M196 118 L204 112 H240 L236 118 Z"/>
+  <g class="window"><path d="M206 130 h8 v14 h-8 z M222 130 h8 v14 h-8 z M206 156 h8 v14 h-8 z M222 156 h8 v14 h-8 z"/></g>
+  <!-- the theatre front -->
+  <path class="brick-side ln" d="M196 198 L206 192 V70 L196 76 Z"/>
+  <path class="brick ln" d="M60 198 V76 H196 V198 Z"/>
+  <!-- stepped stone top -->
+  <path class="stone ln" d="M56 80 V70 H86 V60 H110 V50 H146 V60 H170 V70 H200 V80 Z"/>
+  <path class="stone-side" d="M56 76 H200 V80 H56 Z"/>
+  <circle class="stone ln" cx="128" cy="66" r="7"/>
+  <circle class="window" cx="128" cy="66" r="3.5"/>
+  <!-- arched upper windows -->
+  <g class="stone ln"><path d="M74 132 V100 A10 10 0 0 1 94 100 V132 Z M118 132 V100 A10 10 0 0 1 138 100 V132 Z M162 132 V100 A10 10 0 0 1 182 100 V132 Z"/></g>
+  <g class="window"><path d="M77 130 V101 A7 7 0 0 1 91 101 V130 Z M121 130 V101 A7 7 0 0 1 135 101 V130 Z M165 130 V101 A7 7 0 0 1 179 101 V130 Z"/></g>
+  <path class="ln-thin" d="M84 94 V130 M128 94 V130 M172 94 V130"/>
+  <!-- the marquee -->
+  <path class="roof-side ln" d="M66 160 L72 140 H184 L190 160 Z"/>
+  <path class="gold ln" d="M72 142 H184 V156 H72 Z"/>
+  <g class="flame-hot ln-thin"><circle cx="76" cy="146" r="2"/><circle cx="76" cy="152" r="2"/><circle cx="180" cy="146" r="2"/><circle cx="180" cy="152" r="2"/></g>
+  <g class="light"><circle cx="86" cy="140" r="2"/><circle cx="100" cy="140" r="2"/><circle cx="114" cy="140" r="2"/><circle cx="128" cy="140" r="2"/><circle cx="142" cy="140" r="2"/><circle cx="156" cy="140" r="2"/><circle cx="170" cy="140" r="2"/><circle cx="80" cy="160" r="2"/><circle cx="96" cy="160" r="2"/><circle cx="112" cy="160" r="2"/><circle cx="128" cy="160" r="2"/><circle cx="144" cy="160" r="2"/><circle cx="160" cy="160" r="2"/><circle cx="176" cy="160" r="2"/></g>
+  <path class="ln-thin" d="M84 147 H172 M84 151 H172"/>
+  <!-- the doors -->
+  <g class="steel-dark ln"><path d="M80 198 V170 H104 V198 Z M116 198 V170 H140 V198 Z M152 198 V170 H176 V198 Z"/></g>
+  <g class="window"><path d="M84 174 h16 v10 h-16 z M120 174 h16 v10 h-16 z M156 174 h16 v10 h-16 z"/></g>
+  <path class="stone-side ln" d="M64 198 h128 v6 h-128 z"/>
+</svg>

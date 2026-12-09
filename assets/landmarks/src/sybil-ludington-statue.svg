@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sybil Ludington Statue: the bronze girl on her galloping horse, holding up a stick, on a tall rough stone block beside Lake Gleneida. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="18"/>
+  <!-- the lake and the far shore behind -->
+  <path class="water ln" d="M8 150 C60 140 196 140 248 150 V196 H8 Z"/>
+  <path class="water-dark" d="M8 176 C70 170 186 170 248 176 V196 H8 Z" opacity=".5"/>
+  <g class="tree-dark ln"><circle cx="24" cy="140" r="14"/><circle cx="54" cy="134" r="12"/><circle cx="210" cy="134" r="12"/><circle cx="238" cy="140" r="14"/></g>
+  <g class="tree ln"><circle cx="40" cy="146" r="10"/><circle cx="224" cy="146" r="10"/></g>
+  <!-- the grass in front -->
+  <path class="grass ln" d="M6 196 C60 188 196 188 250 196 L250 214 C180 226 76 226 6 214 Z"/>
+  <path class="grass-dark" d="M6 206 C76 214 180 214 250 206 L250 214 C180 226 76 226 6 214 Z" opacity=".35"/>
+  <!-- the rough stone block -->
+  <path class="stone-side ln" d="M170 208 L182 200 V146 L170 154 Z"/>
+  <path class="stone ln" d="M84 208 V154 H170 V208 Z"/>
+  <path class="stone ln" d="M84 154 L96 146 H182 L170 154 Z"/>
+  <path class="ln-thin" d="M92 172 L108 168 L116 174 M130 188 L148 184 L158 190 M98 198 L110 194 M140 164 L156 162"/>
+  <!-- the horse, in full gallop -->
+  <path class="copper-dark ln" d="M92 116 C80 112 72 122 68 136 C78 130 86 126 94 124 Z"/>
+  <path class="copper-dark ln" d="M98 126 L92 150 L100 150 L108 130 Z"/>
+  <path class="copper-dark ln" d="M148 124 L166 138 L172 132 L158 118 Z"/>
+  <path class="copper ln" d="M92 118 C92 104 104 100 120 100 L146 100 C154 100 158 92 160 84 L166 72 C170 66 178 68 182 74 L186 86 C187 91 183 94 178 92 L172 90 C170 100 166 110 160 116 C158 126 150 132 140 132 L110 132 C100 132 92 128 92 118 Z"/>
+  <path class="copper ln" d="M112 130 L114 150 L122 150 L122 132 Z"/>
+  <path class="copper ln" d="M140 130 L150 148 L158 146 L150 128 Z"/>
+  <path class="copper-dark ln" d="M166 72 L168 62 L174 70 Z"/>
+  <path class="copper-dark" d="M158 86 C152 92 152 98 160 100 C164 94 164 90 162 84 Z" opacity=".8"/>
+  <path class="copper-light" d="M100 108 C108 102 130 102 140 104 L138 108 C128 106 110 106 102 112 Z" opacity=".9"/>
+  <circle class="window" cx="176" cy="78" r="1.6"/>
+  <!-- the girl, riding and holding up her stick -->
+  <path class="copper-dark ln" d="M124 102 L128 122 L136 122 L134 102 Z"/>
+  <path class="copper ln" d="M118 104 C116 90 118 80 124 76 L134 78 C136 86 136 96 134 104 Z"/>
+  <path class="copper ln" d="M130 84 L116 62 L122 58 L136 80 Z"/>
+  <path class="ln" d="M119 60 L104 36" stroke-width="3.4"/>
+  <circle class="copper ln" cx="129" cy="68" r="7"/>
+  <path class="copper-dark ln" d="M121 66 C122 58 136 58 137 66 C132 62 126 62 121 66 Z"/>
+  <path class="copper-dark" d="M122 70 C118 76 118 82 120 86 L124 78 Z" opacity=".8"/>
+</svg>
