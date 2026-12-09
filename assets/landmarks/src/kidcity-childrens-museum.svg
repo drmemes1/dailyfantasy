@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kidcity Children's Museum: a tall old brick house on the main street, its door and windows painted bright, with a string of colourful flags, a striped awning and a big beach ball by the steps. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="98" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="206" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="114" ry="22" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="96" ry="14" opacity=".7"/>
+  <!-- the house -->
+  <path class="brick-side ln" d="M186 196 L200 188 V74 L186 82 Z"/>
+  <path class="brick ln" d="M62 196 V82 H186 V196 Z"/>
+  <path class="roof-side ln" d="M54 84 L72 60 H206 L200 74 L186 84 Z"/>
+  <path class="stone ln" d="M56 88 V82 H190 V88 Z"/>
+  <path class="ln-thin" d="M56 84 L74 62 H204"/>
+  <!-- a little round window in the gable -->
+  <path class="stone ln" d="M108 82 L124 58 L140 82 Z"/>
+  <circle class="glass ln" cx="124" cy="72" r="6"/>
+  <!-- bright windows -->
+  <g class="gold ln"><path d="M76 96 h22 v30 h-22 z M150 96 h22 v30 h-22 z M76 140 h22 v26 h-22 z M150 140 h22 v26 h-22 z"/></g>
+  <g class="window"><path d="M80 100 h14 v22 h-14 z M154 100 h14 v22 h-14 z M80 144 h14 v18 h-14 z M154 144 h14 v18 h-14 z"/></g>
+  <path class="copper ln" d="M112 96 h24 v30 h-24 z"/>
+  <path class="window" d="M116 100 h16 v22 h-16 z"/>
+  <!-- the striped awning over the door -->
+  <path class="light ln" d="M100 146 L148 146 L154 158 L94 158 Z"/>
+  <path class="roof" d="M100 146 h8 l-2 12 h-8 z M116 146 h8 l0 12 h-8 z M132 146 h8 l2 12 h-8 z M148 146 l6 12 h-8 z" opacity=".95"/>
+  <path class="ln-thin" d="M94 158 L100 146 H148 L154 158 Z"/>
+  <path class="copper-dark ln" d="M112 196 V164 A12 12 0 0 1 136 164 V196 Z"/>
+  <circle class="gold" cx="130" cy="180" r="2"/>
+  <path class="stone-side ln" d="M104 196 h40 v6 h-40 z"/>
+  <!-- the string of flags -->
+  <path class="ln-thin cable" d="M62 90 Q124 112 186 90"/>
+  <path class="roof ln" d="M74 95 l8 2 l-5 8 z"/>
+  <path class="gold ln" d="M92 100 l8 2 l-5 8 z"/>
+  <path class="copper ln" d="M110 103 l8 1 l-4 8 z"/>
+  <path class="glass ln" d="M130 103 l8 -1 l-3 9 z"/>
+  <path class="roof ln" d="M148 100 l8 -2 l-3 9 z"/>
+  <path class="gold ln" d="M166 96 l8 -2 l-3 8 z"/>
+  <!-- the big beach ball -->
+  <circle class="light ln" cx="168" cy="198" r="11"/>
+  <path class="roof" d="M168 187 A11 11 0 0 1 179 198 H168 Z"/>
+  <path class="glass" d="M168 209 A11 11 0 0 1 157 198 H168 Z"/>
+  <path class="gold" d="M157 198 A11 11 0 0 1 168 187 V198 Z"/>
+  <circle class="ln" cx="168" cy="198" r="11" fill="none"/>
+</svg>

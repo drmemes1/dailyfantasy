@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Leffingwell House Museum: the old wooden colonial inn, its long saltbox roof sloping down at the back, a big centre chimney, small square windows and a split-rail fence. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="102" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="118" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="118" ry="26" opacity=".35"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="118" r="18"/><circle cx="226" cy="108" r="16"/></g>
+  <g class="tree ln"><circle cx="46" cy="106" r="15"/><circle cx="212" cy="100" r="13"/></g>
+  <!-- the saltbox side -->
+  <path class="stone-side ln" d="M196 186 L222 170 V138 L196 96 Z"/>
+  <path class="roof-side ln" d="M196 96 L180 76 L232 132 L222 138 Z"/>
+  <!-- the front -->
+  <path class="stone ln" d="M54 186 V112 H196 V186 Z"/>
+  <path class="ln-thin" d="M54 124 H196 M54 136 H196 M54 148 H196 M54 160 H196 M54 172 H196"/>
+  <path class="roof ln" d="M46 114 L80 76 H180 L200 98 L196 114 Z"/>
+  <path class="ln-thin" d="M58 104 H190 M70 90 H186"/>
+  <!-- the big centre chimney -->
+  <path class="brick ln" d="M118 84 V58 H136 V84 Z"/>
+  <path class="brick-side ln" d="M136 84 L142 80 V54 L136 58 Z"/>
+  <path class="brick ln" d="M116 58 L122 54 H142 L136 58 Z"/>
+  <!-- small windows with shutters -->
+  <g class="stone-dark ln"><path d="M66 124 h18 v20 h-18 z M98 124 h18 v20 h-18 z M136 124 h18 v20 h-18 z M168 124 h18 v20 h-18 z M66 156 h18 v20 h-18 z M168 156 h18 v20 h-18 z M98 156 h18 v20 h-18 z"/></g>
+  <g class="window"><path d="M69 127 h12 v14 h-12 z M101 127 h12 v14 h-12 z M139 127 h12 v14 h-12 z M171 127 h12 v14 h-12 z M69 159 h12 v14 h-12 z M171 159 h12 v14 h-12 z M101 159 h12 v14 h-12 z"/></g>
+  <path class="ln-thin" d="M75 127 V141 M69 134 H81 M107 127 V141 M101 134 H113 M145 127 V141 M139 134 H151 M177 127 V141 M171 134 H183 M75 159 V173 M69 166 H81 M177 159 V173 M171 166 H183 M107 159 V173 M101 166 H113"/>
+  <!-- the door with its little hood -->
+  <path class="roof-side ln" d="M130 186 V158 H152 V186 Z"/>
+  <path class="stone ln" d="M126 158 L141 148 L156 158 Z"/>
+  <circle class="gold" cx="148" cy="174" r="1.6"/>
+  <path class="stone-side ln" d="M124 186 h34 v6 h-34 z"/>
+  <!-- split-rail fence -->
+  <path class="stone-dark ln" d="M14 206 h4 v-20 h-4 z M60 210 h4 v-20 h-4 z M190 210 h4 v-20 h-4 z M236 206 h4 v-20 h-4 z"/>
+  <path class="stone-dark ln" d="M14 192 L64 196 L64 199 L14 195 Z M14 200 L64 204 L64 207 L14 203 Z M190 196 L240 192 L240 195 L190 199 Z M190 204 L240 200 L240 203 L190 207 Z"/>
+</svg>

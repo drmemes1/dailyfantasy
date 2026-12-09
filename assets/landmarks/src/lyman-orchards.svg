@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lyman Orchards: the big red farm barn with its white trim, rows of round apple trees with red apples, and a bright field of sunflowers in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="200" rx="124" ry="38"/>
+  <ellipse class="grass-dark" cx="128" cy="208" rx="124" ry="30" opacity=".35"/>
+  <!-- apple trees behind -->
+  <g class="stone-dark ln"><path d="M24 132 h4 v16 h-4 z M52 128 h4 v16 h-4 z M206 128 h4 v16 h-4 z M232 132 h4 v16 h-4 z"/></g>
+  <g class="tree ln"><circle cx="26" cy="122" r="14"/><circle cx="54" cy="118" r="14"/><circle cx="208" cy="118" r="14"/><circle cx="234" cy="122" r="14"/></g>
+  <g class="roof"><circle cx="20" cy="118" r="2.4"/><circle cx="30" cy="126" r="2.4"/><circle cx="50" cy="112" r="2.4"/><circle cx="60" cy="122" r="2.4"/><circle cx="204" cy="112" r="2.4"/><circle cx="214" cy="122" r="2.4"/><circle cx="230" cy="118" r="2.4"/><circle cx="238" cy="128" r="2.4"/></g>
+  <!-- the barn -->
+  <path class="brick-side ln" d="M176 162 L194 152 V96 L176 106 Z"/>
+  <path class="brick ln" d="M80 162 V106 L96 78 H160 L176 106 V162 Z"/>
+  <path class="steel-dark ln" d="M74 108 L94 74 H162 L182 108 L176 108 L160 80 H96 L80 108 Z"/>
+  <path class="steel-side ln" d="M162 74 L180 64 L200 98 L182 108 Z"/>
+  <path class="ln-thin" d="M96 78 L114 64 H180 L162 74"/>
+  <path class="steel-dark ln" d="M96 78 L114 64 H180 L162 74 H94 Z"/>
+  <!-- loft door and big doors with white X trim -->
+  <path class="light ln" d="M118 90 h20 v16 h-20 z"/>
+  <path class="window" d="M121 93 h14 v10 h-14 z"/>
+  <path class="light ln" d="M104 162 V122 H152 V162 Z"/>
+  <path class="brick ln" d="M108 158 V126 H126 V158 Z M130 158 V126 H148 V158 Z"/>
+  <path class="ln-thin" d="M108 126 L126 158 M126 126 L108 158 M130 126 L148 158 M148 126 L130 158"/>
+  <!-- the sunflower field -->
+  <g class="tree-dark ln"><path d="M8 198 C60 176 196 176 248 198 L244 214 C180 222 76 222 12 214 Z"/></g>
+  <g class="ln-thin"><path d="M28 196 V184 M52 194 V176 M76 192 V180 M100 192 V174 M124 192 V180 M148 192 V174 M172 192 V180 M196 194 V176 M220 196 V184 M40 210 V196 M88 210 V194 M136 210 V196 M184 210 V194 M228 210 V198"/></g>
+  <g class="gold ln">
+    <circle cx="28" cy="182" r="7"/><circle cx="52" cy="174" r="7"/><circle cx="76" cy="178" r="7"/><circle cx="100" cy="172" r="7"/><circle cx="124" cy="178" r="7"/><circle cx="148" cy="172" r="7"/><circle cx="172" cy="178" r="7"/><circle cx="196" cy="174" r="7"/><circle cx="220" cy="182" r="7"/>
+    <circle cx="40" cy="194" r="8"/><circle cx="88" cy="192" r="8"/><circle cx="136" cy="194" r="8"/><circle cx="184" cy="192" r="8"/><circle cx="228" cy="196" r="7"/>
+  </g>
+  <g class="stone-dark">
+    <circle cx="28" cy="182" r="3"/><circle cx="52" cy="174" r="3"/><circle cx="76" cy="178" r="3"/><circle cx="100" cy="172" r="3"/><circle cx="124" cy="178" r="3"/><circle cx="148" cy="172" r="3"/><circle cx="172" cy="178" r="3"/><circle cx="196" cy="174" r="3"/><circle cx="220" cy="182" r="3"/>
+    <circle cx="40" cy="194" r="3.4"/><circle cx="88" cy="192" r="3.4"/><circle cx="136" cy="194" r="3.4"/><circle cx="184" cy="192" r="3.4"/><circle cx="228" cy="196" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mount Tammany: the Delaware Water Gap, two steep wooded ridges with bare rock cliffs, the river squeezing through the notch between them. Mount Tammany is the ridge on the right. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <!-- the far ridge (Mount Minsi, on the left) -->
+  <path class="grass-dark ln" d="M10 200 L10 128 C30 110 50 92 72 80 C84 74 92 78 100 90 L118 150 L112 200 Z"/>
+  <path class="stone-side ln" d="M74 84 C86 80 92 86 98 98 L112 150 L100 150 L88 108 C84 98 80 92 74 84 Z"/>
+  <path class="ln-thin" d="M84 100 L96 136 M90 96 L104 140"/>
+  <g class="tree-dark ln"><circle cx="26" cy="132" r="9"/><circle cx="44" cy="116" r="9"/><circle cx="60" cy="100" r="8"/><circle cx="34" cy="158" r="10"/><circle cx="58" cy="140" r="9"/><circle cx="74" cy="122" r="7"/></g>
+  <!-- Mount Tammany on the right: a tall ridge with a bare rock face toward the gap -->
+  <path class="grass ln" d="M246 200 L246 104 C226 84 206 64 184 52 C172 46 164 50 158 60 L136 150 L144 200 Z"/>
+  <path class="stone ln" d="M160 58 C166 50 174 50 182 56 L172 104 L160 150 L136 150 Z"/>
+  <path class="stone-side" d="M172 104 L182 56 C188 62 190 70 186 82 L176 122 L160 150 Z"/>
+  <path class="stone-dark" d="M150 102 L170 100 L168 106 L149 108 Z M143 128 L164 126 L162 132 L142 134 Z M156 78 L174 76 L172 82 L155 84 Z" opacity=".6"/>
+  <path class="ln-thin" d="M150 102 L170 100 M143 128 L164 126 M156 78 L174 76"/>
+  <g class="tree ln"><circle cx="196" cy="70" r="9"/><circle cx="214" cy="86" r="10"/><circle cx="232" cy="102" r="9"/><circle cx="200" cy="100" r="10"/><circle cx="222" cy="122" r="11"/><circle cx="190" cy="132" r="10"/><circle cx="236" cy="146" r="10"/><circle cx="210" cy="156" r="11"/><circle cx="184" cy="168" r="9"/></g>
+  <g class="tree-dark ln"><circle cx="186" cy="88" r="6"/><circle cx="206" cy="132" r="7"/><circle cx="228" cy="172" r="8"/></g>
+  <!-- the Delaware River flowing out of the gap toward us -->
+  <path class="water ln" d="M118 150 L136 150 C142 170 160 186 190 200 L246 200 L246 214 L10 214 L10 200 L60 200 C88 190 108 172 118 150 Z"/>
+  <path class="water-dark" d="M124 160 C120 176 100 192 70 202 M134 162 C140 178 160 192 188 204" fill="none"/>
+  <path class="ln-thin" d="M122 162 C118 176 104 188 84 196 M132 164 C138 178 152 188 172 196"/>
+  <path class="light" d="M118 180 h14 v2 h-14 z M146 196 h20 v2 h-20 z M90 198 h18 v2 h-18 z" opacity=".7"/>
+  <!-- the near riverbanks -->
+  <path class="grass-dark ln" d="M10 214 H246 V222 H10 Z"/>
+</svg>

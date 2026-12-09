@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Air Victory Museum: the hangar museum beside the small airport, its big round-roofed hangar with wide doors, a fighter jet on display out front and a windsock by the runway. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- the runway -->
+  <path class="steel-dark" d="M10 214 L40 196 H246 V214 Z" opacity=".35"/>
+  <path class="light" d="M60 206 h16 v3 h-16 z M100 206 h16 v3 h-16 z M140 206 h16 v3 h-16 z M180 206 h16 v3 h-16 z M220 206 h16 v3 h-16 z"/>
+  <!-- the hangar -->
+  <path class="steel-side ln" d="M190 168 L212 154 V104 C210 86 196 74 178 72 L160 82 C176 84 188 96 190 112 Z"/>
+  <path class="steel ln" d="M44 168 V112 C46 70 188 70 190 112 V168 Z"/>
+  <path class="steel-dark" d="M44 112 C46 82 188 82 190 112 Z" opacity=".2"/>
+  <path class="ln-thin" d="M44 112 H190 M70 84 V112 M117 74 V112 M164 84 V112"/>
+  <path class="steel-dark ln" d="M60 168 V124 H174 V168 Z"/>
+  <path class="ln-thin" d="M88 124 V168 M117 124 V168 M146 124 V168"/>
+  <g class="window"><path d="M64 128 h20 v8 h-20 z M92 128 h21 v8 h-21 z M121 128 h21 v8 h-21 z M150 128 h20 v8 h-20 z"/></g>
+  <!-- the fighter jet out front, nose up on a stand -->
+  <path class="steel-dark ln" d="M120 196 V176 h6 V196 Z"/>
+  <path class="stone-side ln" d="M110 196 H136 V200 H110 Z"/>
+  <path class="steel ln" d="M60 182 L82 174 L176 166 C190 165 200 168 204 172 C200 176 190 178 176 178 L82 184 Z"/>
+  <path class="steel-side ln" d="M92 178 L130 176 L106 200 L94 200 Z"/>
+  <path class="steel-side ln" d="M120 170 L134 168 L112 150 L104 150 Z"/>
+  <path class="steel-side ln" d="M60 182 L66 160 L74 160 L80 178 Z"/>
+  <path class="glass ln" d="M168 166 C174 160 186 161 192 168 Z"/>
+  <path class="roof" d="M196 170 C200 170 203 171 204 172 C202 174 199 175 196 175 Z"/>
+  <!-- windsock -->
+  <path class="steel-dark ln" d="M226 196 V150 h3 V196 Z"/>
+  <path class="flame ln" d="M229 150 L248 154 L248 162 L229 160 Z"/>
+  <path class="light" d="M236 151.5 l4 .8 v8.4 l-4 -.4 z"/>
+  <g class="tree ln"><circle cx="26" cy="160" r="12"/></g>
+  <g class="tree-dark ln"><circle cx="30" cy="140" r="10"/></g>
+</svg>

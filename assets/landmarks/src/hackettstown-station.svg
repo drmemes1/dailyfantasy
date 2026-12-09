@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hackettstown station: a long open platform with a peaked shelter on posts, a lamp post and the tracks running past. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="30" cy="112" r="14"/><circle cx="54" cy="100" r="12"/><circle cx="216" cy="104" r="13"/><circle cx="238" cy="118" r="11"/></g>
+  <g class="tree ln"><circle cx="44" cy="124" r="12"/><circle cx="226" cy="128" r="12"/></g>
+  <!-- the shelter -->
+  <path class="steel-side ln" d="M66 160 V124 M190 160 V124 M106 160 V124 M150 160 V124" fill="none"/>
+  <path class="ln" d="M66 160 V124 M106 160 V124 M150 160 V124 M190 160 V124"/>
+  <path class="glass ln" d="M108 158 V132 H148 V158 Z" opacity=".8"/>
+  <path class="ln-thin" d="M128 132 V158"/>
+  <path class="stone-side ln" d="M112 150 H144 V154 H112 Z"/>
+  <path class="roof-side ln" d="M52 126 L204 126 L214 118 L62 118 Z"/>
+  <path class="roof ln" d="M48 126 L76 98 H180 L208 126 Z"/>
+  <path class="roof-side" d="M48 126 H208 L204 122 H52 Z" opacity=".6"/>
+  <path class="ln-thin" d="M76 98 L72 126 M180 98 L184 126 M128 98 V126" opacity=".5"/>
+  <!-- the clock under the roof -->
+  <circle class="stone ln" cx="128" cy="112" r="7"/>
+  <path class="ln-thin" d="M128 112 V107 M128 112 H132"/>
+  <!-- lamp post -->
+  <path class="steel-dark ln" d="M224 160 V122 h3 V160 Z"/>
+  <path class="window ln" d="M220 122 h11 v-10 h-11 z"/>
+  <path class="steel-dark ln" d="M218 112 h15 l-7.5 -6 z"/>
+  <!-- the platform -->
+  <path class="stone ln" d="M26 172 L40 160 H238 L228 172 Z"/>
+  <path class="stone-side ln" d="M26 172 H228 V178 H26 Z"/>
+  <path class="gold" d="M38 168 L48 162 H232 L230 164 H50 L40 170 Z"/>
+  <!-- the tracks -->
+  <path class="steel-dark" d="M24 200 L38 186 H228 L222 200 Z" opacity=".35"/>
+  <path class="ln-thin" d="M44 186 l-6 14 M72 186 l-6 14 M100 186 l-6 14 M128 186 l-6 14 M156 186 l-6 14 M184 186 l-6 14" opacity=".5"/>
+  <path class="ln-thin cable" d="M28 196 L40 188 H230 M22 202 L34 192 H224"/>
+</svg>

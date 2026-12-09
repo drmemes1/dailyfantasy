@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brownstone Exploration and Discovery Park: the old quarry, steep red-brown stone cliffs around deep blue water, a zip line strung from the cliff top and floating play rafts. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="20"/>
+  <!-- trees on top -->
+  <g class="tree-dark ln"><circle cx="30" cy="66" r="14"/><circle cx="226" cy="56" r="15"/><circle cx="176" cy="60" r="12"/></g>
+  <g class="tree ln"><circle cx="48" cy="58" r="12"/><circle cx="208" cy="50" r="13"/><circle cx="92" cy="62" r="10"/></g>
+  <!-- the back cliff -->
+  <path class="brick-side ln" d="M14 150 L18 72 L70 66 L110 74 L150 64 L240 62 L244 150 Z"/>
+  <path class="brick ln" d="M18 150 L22 78 L70 72 L110 80 L150 70 L236 68 L238 150 Z"/>
+  <path class="ln-thin" d="M30 96 H96 M112 92 H220 M26 118 H80 M130 114 H230 M40 136 H120 M150 134 H234"/>
+  <path class="brick-side" d="M150 70 L236 68 L238 150 L196 150 C200 120 186 96 150 70 Z" opacity=".55"/>
+  <!-- the deep water -->
+  <path class="water ln" d="M8 150 H248 L240 204 C180 214 76 214 16 204 Z"/>
+  <path class="water-dark" d="M20 196 C80 206 176 206 236 196 L240 204 C180 214 76 214 16 204 Z" opacity=".7"/>
+  <path class="light" d="M54 166 h22 v2 h-22 z M150 172 h28 v2 h-28 z M96 186 h18 v2 h-18 z" opacity=".7"/>
+  <!-- front stone ledges -->
+  <path class="brick ln" d="M4 206 L18 196 L56 202 L64 214 L40 224 L8 220 Z"/>
+  <path class="brick-side ln" d="M200 214 L214 198 L248 196 L252 214 L232 224 Z"/>
+  <!-- the zip line -->
+  <path class="steel-dark ln" d="M38 82 V48 h4 V82 Z"/>
+  <path class="ln-thin cable" d="M40 52 L226 172"/>
+  <path class="steel-dark ln" d="M224 172 h4 v28 h-4 z"/>
+  <path class="ln cable" d="M140 115 V128"/>
+  <circle class="roof ln" cx="140" cy="131" r="4"/>
+  <!-- floating play rafts -->
+  <path class="gold ln" d="M70 180 h34 l-4 8 h-26 z"/>
+  <path class="roof ln" d="M150 188 h30 l-4 7 h-22 z"/>
+  <path class="copper ln" d="M118 166 l12 -10 l12 10 z"/>
+  <path class="copper-dark ln" d="M116 166 h28 l-3 6 h-22 z"/>
+</svg>

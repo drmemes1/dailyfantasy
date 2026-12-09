@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Burlington County Courthouse: the old brick courthouse of 1796 in Mount Holly, with a white-trimmed front gable, a fanlight, tall arched windows and a white cupola on the roof. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="114" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="96" ry="14" opacity=".7"/>
+  <!-- the side going back -->
+  <path class="brick-side ln" d="M176 194 L204 178 V112 L176 128 Z"/>
+  <path class="roof-side ln" d="M176 128 L204 112 L162 82 L128 96 Z"/>
+  <g class="window"><path d="M184 146 l8 -4 v18 l-8 4 z"/></g>
+  <!-- the front -->
+  <path class="brick ln" d="M80 194 V128 H176 V194 Z"/>
+  <path class="brick ln" d="M52 194 V128 H80 V194 Z"/>
+  <path class="brick-side ln" d="M80 194 V128" />
+  <path class="roof ln" d="M48 130 L56 116 H84 L80 130 Z"/>
+  <!-- the white gable and trim -->
+  <path class="stone ln" d="M74 132 L128 92 L182 132 Z"/>
+  <path class="brick ln" d="M86 126 L128 99 L170 126 Z"/>
+  <circle class="stone ln" cx="128" cy="116" r="6"/>
+  <circle class="window" cx="128" cy="116" r="3.5"/>
+  <path class="stone ln" d="M78 132 H178 V136 H78 Z"/>
+  <path class="stone ln" d="M50 160 H178 V163 H50 Z"/>
+  <!-- the white cupola -->
+  <path class="stone ln" d="M118 98 V74 H138 V92 Z"/>
+  <path class="stone-side ln" d="M138 92 L144 88 V70 L138 74 Z"/>
+  <path class="window" d="M123 78 h4 v10 h-4 z M130 78 h4 v10 h-4 z"/>
+  <path class="stone ln" d="M114 74 H142 L148 70 H120 Z"/>
+  <path class="stone ln" d="M118 74 C118 62 138 62 138 74 Z"/>
+  <path class="gold ln" d="M128 64 V54 M126 54 h4 l-2 -4 z"/>
+  <!-- upper arched windows -->
+  <g class="stone ln"><path d="M92 156 V144 A6 6 0 0 1 104 144 V156 Z M122 156 V144 A6 6 0 0 1 134 144 V156 Z M152 156 V144 A6 6 0 0 1 164 144 V156 Z M60 156 V146 A5 5 0 0 1 70 146 V156 Z"/></g>
+  <g class="window"><path d="M94.5 154 V144 A3.5 3.5 0 0 1 101.5 144 V154 Z M124.5 154 V144 A3.5 3.5 0 0 1 131.5 144 V154 Z M154.5 154 V144 A3.5 3.5 0 0 1 161.5 144 V154 Z M62.5 154 V146 A2.5 2.5 0 0 1 67.5 146 V154 Z"/></g>
+  <!-- lower windows and the door with its fanlight -->
+  <g class="stone ln"><path d="M90 186 V168 H106 V186 Z M150 186 V168 H166 V186 Z M58 186 V168 H72 V186 Z"/></g>
+  <g class="window"><path d="M93 171 h10 v12 h-10 z M153 171 h10 v12 h-10 z M61 171 h8 v12 h-8 z"/></g>
+  <path class="stone ln" d="M116 194 V176 A12 12 0 0 1 140 176 V194 Z"/>
+  <path class="window" d="M120 176 A8 8 0 0 1 136 176 Z"/>
+  <path class="steel-dark ln" d="M120 194 V178 H136 V194 Z"/>
+  <path class="stone-side ln" d="M110 194 H146 V200 H110 Z"/>
+  <g class="tree ln"><circle cx="30" cy="168" r="14"/><circle cx="224" cy="172" r="13"/></g>
+  <g class="tree-dark ln"><circle cx="34" cy="146" r="11"/><circle cx="228" cy="150" r="10"/></g>
+</svg>
