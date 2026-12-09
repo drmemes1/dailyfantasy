@@ -19489,6 +19489,710 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "staatsburgh-state-historic-site",
+      "qid": "Q7595690",
+      "osm": false,
+      "name": "Staatsburgh State Historic Site",
+      "kind": "museum",
+      "lat": 41.85674,
+      "lon": -73.93077,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/staatsburgh-state-historic-site-day.png",
+        "night": "assets/landmarks/staatsburgh-state-historic-site-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Staatsburgh is a grand mansion with tall white columns, built more than 100 years ago, and you can tour its fancy rooms.",
+        "spot": "Look, a mansion with tall white columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "margaret-lewis-norrie-state-park",
+      "qid": "Q6759638",
+      "osm": false,
+      "name": "Margaret Lewis Norrie State Park",
+      "kind": "park",
+      "lat": 41.83963,
+      "lon": -73.94126,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/margaret-lewis-norrie-state-park-day.png",
+        "night": "assets/landmarks/margaret-lewis-norrie-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Norrie State Park sits right on the Hudson River, with woods to walk in and a dock reaching out over the water.",
+        "spot": "Can you see the park by the river?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "esopus-meadows-preserve",
+      "qid": null,
+      "osm": true,
+      "name": "Esopus Meadows Preserve",
+      "kind": "park",
+      "lat": 41.8647,
+      "lon": -73.95177,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/esopus-meadows-preserve-day.png",
+        "night": "assets/landmarks/esopus-meadows-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "From this riverside meadow you can see the little Esopus Meadows Lighthouse, a wooden lighthouse standing out in the Hudson River.",
+        "spot": "Look, a little lighthouse in the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kingston-point-park",
+      "qid": null,
+      "osm": true,
+      "name": "Kingston Point Park",
+      "kind": "beach",
+      "lat": 41.92709,
+      "lon": -73.96632,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "rhinebeck-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kingston-point-park-day.png",
+        "night": "assets/landmarks/kingston-point-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Kingston Point Park has a small sandy beach where the Rondout Creek meets the wide Hudson River.",
+        "spot": "Can you spot the little beach on the river?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-state-capitol",
+      "qid": "Q1510431",
+      "osm": false,
+      "name": "New York State Capitol",
+      "kind": "landmark_building",
+      "lat": 42.65216,
+      "lon": -73.75769,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-state-capitol-day.png",
+        "night": "assets/landmarks/new-york-state-capitol-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York State Capitol looks like a giant castle! It took about 30 years to build, and the state's leaders still work inside.",
+        "spot": "Look, the Capitol looks like a castle!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "empire-state-plaza",
+      "qid": "Q5374148",
+      "osm": false,
+      "name": "Empire State Plaza",
+      "kind": "square",
+      "lat": 42.65035,
+      "lon": -73.75969,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/empire-state-plaza-day.png",
+        "night": "assets/landmarks/empire-state-plaza-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Empire State Plaza has tall white towers, a long reflecting pool and a round theatre called the Egg that really looks like one.",
+        "spot": "Can you find the building shaped like an egg?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-state-museum",
+      "qid": "Q3875588",
+      "osm": false,
+      "name": "New York State Museum",
+      "kind": "museum",
+      "lat": 42.64844,
+      "lon": -73.7616,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-state-museum-day.png",
+        "night": "assets/landmarks/new-york-state-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York State Museum has a giant mastodon skeleton, and an old carousel you can ride on the top floor.",
+        "spot": "Look, the big museum with the mastodon!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "albany-institute-of-history-and-art",
+      "qid": "Q4709330",
+      "osm": false,
+      "name": "Albany Institute of History & Art",
+      "kind": "museum",
+      "lat": 42.6558,
+      "lon": -73.7604,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/albany-institute-of-history-and-art-day.png",
+        "night": "assets/landmarks/albany-institute-of-history-and-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Albany Institute tells the story of Albany, and it even has two real mummies from ancient Egypt.",
+        "spot": "Look, the museum with the mummies!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "uncle-sam-monument",
+      "qid": null,
+      "osm": true,
+      "name": "Uncle Sam Monument",
+      "kind": "statue",
+      "lat": 42.7327,
+      "lon": -73.69016,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/uncle-sam-monument-day.png",
+        "night": "assets/landmarks/uncle-sam-monument-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Troy is called the Home of Uncle Sam. The name came from Samuel Wilson, a Troy meat packer, and his statue wears a tall top hat.",
+        "spot": "Look for Uncle Sam in his tall top hat!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "albany-pine-bush-preserve",
+      "qid": "Q4709363",
+      "osm": false,
+      "name": "Albany Pine Bush Preserve",
+      "kind": "park",
+      "lat": 42.69977,
+      "lon": -73.83716,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/albany-pine-bush-preserve-day.png",
+        "night": "assets/landmarks/albany-pine-bush-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Pine Bush has sandy dunes and pitch pine trees, and it is home to the tiny Karner blue butterfly.",
+        "spot": "Can you see the sandy pine woods?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "cohoes-falls-view-park",
+      "qid": "Q37992",
+      "osm": false,
+      "name": "Cohoes Falls View Park",
+      "kind": "waterfall",
+      "lat": 42.78598,
+      "lon": -73.71006,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "albany-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/cohoes-falls-view-park-day.png",
+        "night": "assets/landmarks/cohoes-falls-view-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cohoes Falls is a huge, wide waterfall on the Mohawk River, just before it joins the Hudson. In spring it roars!",
+        "spot": "Look, a giant wide waterfall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "congress-park",
+      "qid": null,
+      "osm": true,
+      "name": "Congress Park",
+      "kind": "park",
+      "lat": 43.07745,
+      "lon": -73.78436,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/congress-park-day.png",
+        "night": "assets/landmarks/congress-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Congress Park is Saratoga's green town park, with ducks on the pond, big shady trees and mineral springs you can taste.",
+        "spot": "Look, the park with the duck pond!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "congress-park-carousel",
+      "qid": null,
+      "osm": true,
+      "name": "Congress Park Carousel",
+      "kind": "carousel",
+      "lat": 43.0793,
+      "lon": -73.78413,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/congress-park-carousel-day.png",
+        "night": "assets/landmarks/congress-park-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old carousel in Congress Park has hand-carved wooden horses, and it has been going round for more than 100 years.",
+        "spot": "Can you see the carousel horses?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "saratoga-spa-state-park",
+      "qid": "Q7423371",
+      "osm": false,
+      "name": "Saratoga Spa State Park",
+      "kind": "park",
+      "lat": 43.03901,
+      "lon": -73.81069,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/saratoga-spa-state-park-day.png",
+        "night": "assets/landmarks/saratoga-spa-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Saratoga Spa State Park has fizzy mineral springs bubbling out of the ground, and one shoots water up like a little geyser.",
+        "spot": "Look, a spring that spouts like a geyser!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "saratoga-performing-arts-center",
+      "qid": "Q7423369",
+      "osm": false,
+      "name": "Saratoga Performing Arts Center",
+      "kind": "concert_hall",
+      "lat": 43.0553,
+      "lon": -73.8058,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/saratoga-performing-arts-center-day.png",
+        "night": "assets/landmarks/saratoga-performing-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "SPAC is a big open-air theatre in the woods, where ballet dancers and orchestras perform on summer nights.",
+        "spot": "Can you see the big open-air stage?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-museum-of-dance",
+      "qid": "Q1952244",
+      "osm": false,
+      "name": "National Museum of Dance",
+      "kind": "museum",
+      "lat": 43.06609,
+      "lon": -73.79026,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "saratoga-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-museum-of-dance-day.png",
+        "night": "assets/landmarks/national-museum-of-dance-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is all about dancing, from ballet to tap, inside an old building where people once came to bathe in spring water.",
+        "spot": "Look, the dance museum! Can you twirl?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "national-baseball-hall-of-fame-and-museum",
+      "qid": "Q809892",
+      "osm": false,
+      "name": "National Baseball Hall of Fame and Museum",
+      "kind": "museum",
+      "lat": 42.69988,
+      "lon": -74.92312,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/national-baseball-hall-of-fame-and-museum-day.png",
+        "night": "assets/landmarks/national-baseball-hall-of-fame-and-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Baseball Hall of Fame is full of famous bats, balls and gloves, and plaques for baseball's greatest players.",
+        "spot": "Look, the Baseball Hall of Fame!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "farmers-museum",
+      "qid": "Q5435757",
+      "osm": false,
+      "name": "Farmers' Museum",
+      "kind": "museum",
+      "lat": 42.71236,
+      "lon": -74.92972,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/farmers-museum-day.png",
+        "night": "assets/landmarks/farmers-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Farmers' Museum is an old-time village with farm animals and a big stone barn. It also has the Empire State Carousel.",
+        "spot": "Can you see the big stone barn?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fenimore-art-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Fenimore Art Museum",
+      "kind": "museum",
+      "lat": 42.71571,
+      "lon": -74.92703,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fenimore-art-museum-day.png",
+        "night": "assets/landmarks/fenimore-art-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This art museum sits on a lawn that runs down to Otsego Lake, and it has a big collection of Native American art.",
+        "spot": "Look, the museum by the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-front-park",
+      "qid": "Q49513256",
+      "osm": false,
+      "name": "Lake Front Park",
+      "kind": "park",
+      "lat": 42.70237,
+      "lon": -74.92254,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-front-park-day.png",
+        "night": "assets/landmarks/lake-front-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lake Front Park sits on Otsego Lake, which the writer James Fenimore Cooper called Glimmerglass in his stories.",
+        "spot": "Can you see the long blue lake?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "glimmerglass-state-park",
+      "qid": "Q3895705",
+      "osm": false,
+      "name": "Glimmerglass State Park",
+      "kind": "beach",
+      "lat": 42.79323,
+      "lon": -74.87036,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/glimmerglass-state-park-day.png",
+        "night": "assets/landmarks/glimmerglass-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Glimmerglass State Park has a sandy swimming beach at the north end of Otsego Lake, with green hills all around.",
+        "spot": "Look, a sandy beach on the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hyde-hall-covered-bridge",
+      "qid": null,
+      "osm": true,
+      "name": "Hyde Hall Covered Bridge",
+      "kind": "bridge",
+      "lat": 42.7902,
+      "lon": -74.86353,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "cooperstown-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hyde-hall-covered-bridge-day.png",
+        "night": "assets/landmarks/hyde-hall-covered-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little wooden covered bridge was built in 1825, and it is one of the oldest covered bridges still standing in America.",
+        "spot": "Look, a bridge with a roof on it!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

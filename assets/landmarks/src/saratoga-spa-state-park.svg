@@ -3,6 +3,7 @@
   <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
   <ellipse class="grass" cx="128" cy="206" rx="122" ry="32"/>
   <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="26" opacity=".35"/>
+  <path class="grass ln" d="M6 180 C6 140 40 122 128 120 C216 122 250 140 250 180 Z"/>
   <!-- the Hall of Springs behind -->
   <path class="brick-side ln" d="M210 128 L220 122 V76 L210 82 Z"/>
   <path class="brick ln" d="M120 128 V82 H210 V128 Z"/>
@@ -19,6 +20,7 @@
   <!-- the creek -->
   <path class="water ln" d="M6 176 C60 164 120 172 160 168 C200 164 230 166 250 170 L250 192 C200 186 160 196 120 194 C70 192 40 198 6 196 Z"/>
   <path class="light" d="M30 184 h20 v2 h-20 z M190 178 h24 v2 h-24 z" opacity=".6"/>
+  <g transform="translate(116 190) scale(1.45) translate(-116 -186)">
   <!-- the orange mineral mound -->
   <path class="flame ln" d="M86 184 C90 164 102 154 116 152 C130 154 142 164 146 184 C130 190 102 190 86 184 Z"/>
   <path class="brick-side" d="M120 154 C134 158 144 170 146 184 C138 186 130 188 124 188 C132 176 130 164 120 154 Z" opacity=".8"/>
@@ -27,4 +29,5 @@
   <path class="water ln" d="M112 152 C108 132 106 112 116 90 C126 112 124 132 120 152 Z"/>
   <path class="light" d="M114 146 C112 130 112 114 116 100 C118 114 118 130 118 146 Z" opacity=".8"/>
   <g class="water ln"><circle cx="100" cy="104" r="4"/><circle cx="132" cy="98" r="3.5"/><circle cx="96" cy="124" r="3"/><circle cx="136" cy="120" r="3"/></g>
+  </g>
 </svg>

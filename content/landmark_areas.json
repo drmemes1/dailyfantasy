@@ -1570,7 +1570,8 @@
         "Hyde Park",
         "Red Hook",
         "Staatsburg"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "albany-ny",
@@ -1585,7 +1586,8 @@
         "Troy",
         "Schenectady",
         "Rensselaer"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "saratoga-ny",
@@ -1599,7 +1601,8 @@
         "Saratoga Springs",
         "Schuylerville",
         "Ballston Spa"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "cooperstown-ny",
@@ -1613,7 +1616,8 @@
         "Cooperstown",
         "Oneonta",
         "Fly Creek"
-      ]
+      ],
+      "done": "2026-12-09"
     }
   ]
 }

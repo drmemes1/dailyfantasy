@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Farmers' Museum: the big old stone barn with its tall red roof and little cupola, a split-rail fence, a haystack and the round carousel pavilion beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="122" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="122" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="20" cy="128" r="16"/><circle cx="236" cy="120" r="16"/></g>
+  <!-- the stone barn -->
+  <path class="stone-side ln" d="M176 190 L190 182 V112 L176 120 Z"/>
+  <path class="stone ln" d="M44 190 V120 H176 V190 Z"/>
+  <path class="stone-dark" d="M52 134 h10 v5 h-10 z M70 146 h14 v5 h-14 z M96 132 h12 v5 h-12 z M140 140 h14 v5 h-14 z M60 168 h12 v5 h-12 z M150 170 h12 v5 h-12 z M118 154 h10 v5 h-10 z" opacity=".5"/>
+  <path class="roof ln" d="M36 122 L66 82 H156 L184 122 Z"/>
+  <path class="roof-side ln" d="M184 122 L156 82 L176 76 L196 114 Z"/>
+  <path class="ln-thin" d="M48 106 H172 M58 94 H164"/>
+  <!-- cupola -->
+  <path class="stone ln" d="M100 82 V68 H118 V82 Z"/>
+  <path class="window" d="M104 70 h10 v8 h-10 z"/>
+  <path class="roof ln" d="M96 70 L109 56 L122 70 Z"/>
+  <!-- big barn doors -->
+  <path class="roof-side ln" d="M90 190 V148 H130 V190 Z"/>
+  <path class="ln-thin" d="M110 148 V190 M90 148 L110 190 M130 148 L110 190"/>
+  <path class="window" d="M56 150 h14 v14 h-14 z M150 150 h14 v14 h-14 z"/>
+  <!-- the carousel pavilion -->
+  <path class="stone ln" d="M196 196 V158 h4 V196 Z M234 196 V158 h4 V196 Z"/>
+  <ellipse class="roof-side ln" cx="217" cy="194" rx="26" ry="6"/>
+  <path class="light ln" d="M206 184 C206 180 210 178 214 178 H220 L224 172 L227 174 L225 180 C225 184 222 186 218 186 Z"/>
+  <path class="gold ln" d="M190 160 L217 136 L244 160 Z"/>
+  <!-- haystack and fence -->
+  <path class="gold ln" d="M14 196 C14 176 24 166 32 166 C40 166 50 176 50 196 Z"/>
+  <path class="gold-dark" d="M36 168 C44 172 50 182 50 196 H42 C42 184 40 174 36 168 Z" opacity=".7"/>
+  <path class="roof-side ln" d="M58 204 h4 v-18 h-4 z M98 206 h4 v-18 h-4 z M138 206 h4 v-18 h-4 z M178 204 h4 v-18 h-4 z"/>
+  <path class="roof-side ln" d="M56 192 L184 190 L184 194 L56 196 Z M56 200 L184 198 L184 202 L56 204 Z"/>
+</svg>

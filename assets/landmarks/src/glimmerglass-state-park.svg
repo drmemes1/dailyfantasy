@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Glimmerglass State Park: the sandy swimming beach at the north end of Otsego Lake, a little bathhouse, swim buoys and the green hills around the water. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- hills -->
+  <path class="grass-dark ln" d="M4 116 C40 74 90 72 130 98 C170 70 220 76 252 112 V130 H4 Z"/>
+  <path class="tree-dark" d="M20 104 c6 -10 14 -10 18 -2 c6 -8 14 -6 16 2 Z M180 92 c6 -10 14 -10 18 -2 c6 -8 14 -6 16 2 Z" opacity=".8"/>
+  <!-- the lake -->
+  <path class="water ln" d="M4 122 C60 112 196 112 252 122 V178 C196 170 60 170 4 178 Z"/>
+  <path class="light" d="M40 134 h30 v2 h-30 z M160 130 h36 v2 h-36 z M100 148 h24 v2 h-24 z" opacity=".6"/>
+  <!-- swim buoys -->
+  <path class="ln-thin cable" d="M30 164 C80 152 176 152 226 164"/>
+  <g class="roof ln"><circle cx="54" cy="159" r="3"/><circle cx="92" cy="155" r="3"/><circle cx="128" cy="154" r="3"/><circle cx="164" cy="155" r="3"/><circle cx="202" cy="159" r="3"/></g>
+  <!-- the beach -->
+  <path class="sand ln" d="M4 216 V178 C60 170 196 170 252 178 V216 C180 226 76 226 4 216 Z"/>
+  <path class="light" d="M14 180 C70 174 186 174 242 180" stroke-width="2" opacity=".7"/>
+  <!-- the bathhouse -->
+  <path class="stone-side ln" d="M86 206 L96 200 V172 L86 178 Z"/>
+  <path class="stone ln" d="M30 206 V178 H86 V206 Z"/>
+  <path class="roof ln" d="M24 180 L40 162 H92 L94 180 Z"/>
+  <path class="roof-side ln" d="M94 180 L92 162 L102 172 L98 176 Z"/>
+  <path class="steel-dark" d="M40 188 h10 v18 h-10 z M66 188 h10 v18 h-10 z"/>
+  <!-- a beach umbrella and a towel -->
+  <path class="ln-thin" d="M186 206 V176"/>
+  <path class="roof ln" d="M164 180 C170 164 202 164 208 180 Z"/>
+  <path class="gold-dark" d="M180 180 C182 168 190 168 192 180 Z"/>
+  <path class="copper ln" d="M150 200 l26 -4 l4 8 l-26 4 z"/>
+  <g class="tree ln"><circle cx="236" cy="196" r="12"/></g>
+</svg>
