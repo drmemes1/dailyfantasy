@@ -1,6 +1,8 @@
 // Runs the browser tests and simulated drives against the built game in public/.
 //   node tests/browser/run.js            everything
 //   node tests/browser/run.js diagnostics    only tests whose name contains the word
+//   node tests/browser/run.js --quick    the screens and the location and safety tests only, no simulated drives
+//                                        (what CI runs on every push while the drives move to fast-forwarded time)
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -8,8 +10,10 @@ const { serve, ARGS, checker, PUBLIC } = require('./lib');
 
 (async () => {
   if (!fs.existsSync(path.join(PUBLIC, 'index.html'))) { console.error('public/ is missing: run `bash build.sh` first'); process.exit(2); }
-  const only = process.argv[2] || '';
-  const tests = [...require('./screens'), ...require('./location'), ...require('./surprises'), ...require('./saved'), ...require('./cloud'), ...require('../simulated-drives/drives'), ...require('../simulated-drives/cards'), ...require('../simulated-drives/voice')].filter(([name]) => name.includes(only));
+  const quick = process.argv.includes('--quick'), only = process.argv.slice(2).find(a => a !== '--quick') || '';
+  const all = quick ? [...require('./screens'), ...require('./location')]
+    : [...require('./screens'), ...require('./location'), ...require('./surprises'), ...require('./saved'), ...require('./cloud'), ...require('../simulated-drives/drives'), ...require('../simulated-drives/cards'), ...require('../simulated-drives/voice')];
+  const tests = all.filter(([name]) => name.includes(only));
   const server = await serve();
   const browser = await chromium.launch({ args: ARGS });
   const c = checker();
