@@ -172,7 +172,7 @@ async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
       const out = h('pre', { class: 'muted', id: 'teslaout' });
       body = h('div', {},
         h('p', { class: 'intro' }, 'Families link their Tesla on the account page; Groo then reads the gear and the route, live and read-only. Each read is a paid request to Tesla, stopped at the daily cap (the configuration key tesla.daily_requests).'),
-        usage ? h('div', { class: 'stats' }, stat('Requests today', usage.requests), stat('Daily cap', usage.cap), stat('Families linked', usage.families_linked)) : null,
+        usage ? h('div', { class: 'stats' }, stat('Requests today', usage.requests), stat('Daily cap', usage.cap), stat('Families linked', usage.families_linked), stat('Cars linked', usage.cars_linked ?? 0)) : null,
         h('h3', {}, 'Register with Tesla'),
         h('p', { class: 'muted' }, 'Once, before any family can link (and again if the site moves). Needs GROO_TESLA=on in Vercel and the public key live at /.well-known/appspecific/com.tesla.3p.public-key.pem.'),
         h('button', { class: 'primary', id: 'teslareg', disabled: !can(ctx.perms, 'config.manage'), onclick: async () => {

@@ -489,4 +489,23 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  // The marketing page at /home (it will become the landing page). Its cards and rides come from the game's content.
+  ['home page: the cards and rides come from content, nothing is missing, phone layout fits', async (b, U, c) => {
+    const p = await open(b, new URL('home.html', U).href);
+    await p.waitForSelector('#cards .card', { timeout: 20000 });
+    await p.waitForSelector('#rides .ride', { timeout: 20000 });
+    const got = await p.evaluate(() => fetch('content/bundle.json').then(r => r.json()).then(bd => ({
+      names: bd.items.filter(i => i.type === 'collectible').map(i => i.text),
+      shown: [...document.querySelectorAll('#cards h3')].map(h => h.textContent) })));
+    c.ok(got.shown.length === 5 && got.shown.every(n => got.names.includes(n)), 'five cards, each a real collectible: ' + got.shown.join(', '));
+    const rides = await p.evaluate(() => fetch('rides.json').then(r => r.json()).then(d => d.rides.filter(r => r.status === 'ready' && r.price).length));
+    c.ok(await p.$$eval('#rides .ride', e => e.length) === rides + 1, 'the starter ride and every ride with a price');
+    c.ok(await p.$$eval('img', im => im.every(i => i.complete && i.naturalWidth > 0)), 'every picture loaded');
+    c.ok(p.miss.length === 0, 'nothing missing ' + p.miss.join(' | '));
+    c.ok(await p.$$eval('a.btn.primary', a => a.some(x => x.getAttribute('href') === '/')), 'Start an adventure opens the game');
+    await p.setViewportSize({ width: 390, height: 844 });
+    c.ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'nothing runs off the side of a phone');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];
