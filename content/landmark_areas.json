@@ -1397,6 +1397,213 @@
         "Amenia"
       ],
       "done": "2026-12-09"
+    },
+    {
+      "id": "delaware-water-gap-nj",
+      "name": "Delaware Water Gap and Blairstown, New Jersey",
+      "lat": 40.96,
+      "lon": -75.08,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Blairstown",
+        "Columbia",
+        "Hope",
+        "Walpack"
+      ]
+    },
+    {
+      "id": "hackettstown-nj",
+      "name": "Hackettstown and Chester, New Jersey",
+      "lat": 40.853,
+      "lon": -74.829,
+      "radiusKm": 13,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Hackettstown",
+        "Chester",
+        "Long Valley",
+        "Washington"
+      ]
+    },
+    {
+      "id": "burlington-nj",
+      "name": "Burlington, Mount Holly and Bordentown, New Jersey",
+      "lat": 40.03,
+      "lon": -74.8,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Burlington",
+        "Mount Holly",
+        "Bordentown",
+        "Medford"
+      ]
+    },
+    {
+      "id": "millville-nj",
+      "name": "Millville, Bridgeton and Vineland, New Jersey",
+      "lat": 39.43,
+      "lon": -75.04,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Millville",
+        "Bridgeton",
+        "Vineland"
+      ]
+    },
+    {
+      "id": "batsto-nj",
+      "name": "Hammonton and Batsto, New Jersey",
+      "lat": 39.64,
+      "lon": -74.72,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Hammonton",
+        "Batsto",
+        "Egg Harbor City",
+        "Smithville"
+      ]
+    },
+    {
+      "id": "fire-island-ny",
+      "name": "Bay Shore, Sayville and Fire Island, New York",
+      "lat": 40.68,
+      "lon": -73.2,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Bay Shore",
+        "Islip",
+        "Sayville",
+        "West Islip"
+      ]
+    },
+    {
+      "id": "windsor-locks-ct",
+      "name": "Windsor Locks and Enfield, Connecticut",
+      "lat": 41.93,
+      "lon": -72.63,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Windsor Locks",
+        "Windsor",
+        "Enfield",
+        "Suffield"
+      ]
+    },
+    {
+      "id": "middletown-ct",
+      "name": "Middletown and Meriden, Connecticut",
+      "lat": 41.55,
+      "lon": -72.7,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Middletown",
+        "Meriden",
+        "Cromwell",
+        "Portland"
+      ]
+    },
+    {
+      "id": "norwich-ct",
+      "name": "Norwich, Connecticut",
+      "lat": 41.524,
+      "lon": -72.076,
+      "radiusKm": 10,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Norwich",
+        "Preston",
+        "Lisbon",
+        "Montville"
+      ]
+    },
+    {
+      "id": "putnam-ct",
+      "name": "Putnam and the Quiet Corner, Connecticut",
+      "lat": 41.91,
+      "lon": -71.91,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Putnam",
+        "Woodstock",
+        "Pomfret",
+        "Thompson"
+      ]
+    },
+    {
+      "id": "rhinebeck-ny",
+      "name": "Rhinebeck and Hyde Park, New York",
+      "lat": 41.88,
+      "lon": -73.92,
+      "radiusKm": 9,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Rhinebeck",
+        "Hyde Park",
+        "Red Hook",
+        "Staatsburg"
+      ]
+    },
+    {
+      "id": "albany-ny",
+      "name": "Albany, Troy and Schenectady, New York",
+      "lat": 42.68,
+      "lon": -73.8,
+      "radiusKm": 15,
+      "minLinks": 1,
+      "n": 8,
+      "towns": [
+        "Albany",
+        "Troy",
+        "Schenectady",
+        "Rensselaer"
+      ]
+    },
+    {
+      "id": "saratoga-ny",
+      "name": "Saratoga Springs, New York",
+      "lat": 43.08,
+      "lon": -73.78,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Saratoga Springs",
+        "Schuylerville",
+        "Ballston Spa"
+      ]
+    },
+    {
+      "id": "cooperstown-ny",
+      "name": "Cooperstown, New York",
+      "lat": 42.7,
+      "lon": -74.92,
+      "radiusKm": 12,
+      "minLinks": 1,
+      "n": 6,
+      "towns": [
+        "Cooperstown",
+        "Oneonta",
+        "Fly Creek"
+      ]
     }
   ]
 }
