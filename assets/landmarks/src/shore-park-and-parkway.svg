@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Shore Park and Parkway, Bay Ridge: the long waterfront promenade with its railing along the Narrows, lawns and trees beside it, and the Verrazzano-Narrows Bridge stretching across the water behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the Narrows -->
+  <path class="water ln" d="M6 120 Q6 100 30 100 H226 Q250 100 250 120 V176 H6 Z"/>
+  <path class="light ln-thin" d="M30 150 Q42 145 54 150 M150 160 Q162 155 174 160 M200 140 Q212 135 224 140" opacity=".9"/>
+  <!-- the bridge behind: deck, tower and cables -->
+  <path class="steel ln" d="M150 124 V40 H158 V124 Z M172 124 V40 H180 V124 Z"/>
+  <path class="steel ln" d="M148 44 H182 V50 H148 Z M150 76 H180 V81 H150 Z"/>
+  <path class="ln-thin cable" d="M6 60 Q90 122 165 44 Q215 104 250 70"/>
+  <path class="ln-thin cable" d="M34 84 V110 M62 96 V109 M90 100 V108 M118 92 V107 M140 72 V106 M192 82 V106 M220 88 V107 M244 76 V108"/>
+  <path class="steel-side ln" d="M6 112 Q128 102 250 112 V118 Q128 108 6 118 Z"/>
+  <!-- the promenade -->
+  <path class="stone-side ln" d="M6 176 H250 V186 H6 Z"/>
+  <path class="stone ln" d="M6 186 H250 L250 200 H6 Z"/>
+  <!-- the railing -->
+  <path class="ln-thin cable" d="M6 164 H250 M6 170 H250"/>
+  <path class="steel-dark ln-thin" d="M14 162 V178 M44 162 V178 M74 162 V178 M104 162 V178 M134 162 V178 M164 162 V178 M194 162 V178 M224 162 V178"/>
+  <!-- lawn and trees -->
+  <path class="grass ln" d="M6 200 H250 V210 Q128 228 6 210 Z"/>
+  <g class="tree-dark ln"><circle cx="26" cy="186" r="14"/><circle cx="214" cy="186" r="13"/></g>
+  <g class="tree ln"><circle cx="44" cy="196" r="13"/><circle cx="234" cy="196" r="14"/><circle cx="196" cy="200" r="10"/></g>
+  <!-- a bench -->
+  <path class="roof ln" d="M110 194 H146 V198 H110 Z"/>
+  <path class="roof-side ln" d="M112 186 H144 V190 H112 Z"/>
+  <path class="steel-dark ln-thin" d="M114 198 V204 M142 198 V204 M114 190 V194 M142 190 V194"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Seguine Mansion: the white Greek Revival house above Prince's Bay, with a tall two-storey porch of square columns under a wide triangular gable, on a green lawn. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="24" opacity=".35"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M30 190 v-20 h6 v20 z"/>
+  <circle class="tree ln" cx="33" cy="154" r="20"/>
+  <circle class="tree-dark ln" cx="228" cy="170" r="16"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M74 92 h10 v-20 h-10 z M172 92 h10 v-20 h-10 z"/>
+  <!-- side wall and roof -->
+  <path class="stone-side ln" d="M196 196 L212 187 V104 L196 113 Z"/>
+  <path class="steel-side ln" d="M60 104 L72 88 H198 L212 104 L196 113 H60 Z"/>
+  <!-- white house front -->
+  <path class="stone ln" d="M60 196 V108 H196 V196 Z"/>
+  <!-- windows behind the columns -->
+  <g class="window ln"><path d="M70 120 h12 v18 h-12 z M98 120 h12 v18 h-12 z M146 120 h12 v18 h-12 z M174 120 h12 v18 h-12 z M70 158 h12 v20 h-12 z M174 158 h12 v20 h-12 z M98 158 h12 v20 h-12 z M146 158 h12 v20 h-12 z"/></g>
+  <path class="copper-dark ln" d="M120 196 V160 H136 V196 Z"/>
+  <!-- the porch: gable and columns -->
+  <path class="stone ln" d="M52 110 L128 70 L204 110 Z"/>
+  <path class="stone-side ln" d="M66 104 L128 78 L190 104 Z"/>
+  <path class="stone ln" d="M52 110 H204 V118 H52 Z"/>
+  <path class="stone ln" d="M56 148 H200 V154 H56 Z"/>
+  <g class="stone ln"><path d="M60 196 V118 H70 V196 Z M88 196 V118 H98 V196 Z M158 196 V118 H168 V196 Z M186 196 V118 H196 V196 Z"/></g>
+  <g class="stone-side"><path d="M66 196 V118 H70 V196 Z M94 196 V118 H98 V196 Z M164 196 V118 H168 V196 Z M192 196 V118 H196 V196 Z"/></g>
+  <path class="stone-side ln" d="M50 196 H206 V204 H50 Z"/>
+</svg>

@@ -22241,6 +22241,262 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "alice-austen-house",
+      "qid": "Q4725724",
+      "osm": false,
+      "name": "Alice Austen House",
+      "kind": "museum",
+      "lat": 40.61512,
+      "lon": -74.06304,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-north",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/alice-austen-house-day.png",
+        "night": "assets/landmarks/alice-austen-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Alice Austen loved taking photographs over a hundred years ago. Her cozy little house by the water is now a museum full of her pictures.",
+        "spot": "There's Alice Austen's cottage by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "st-george-theatre",
+      "qid": null,
+      "osm": true,
+      "name": "St. George Theatre",
+      "kind": "theatre",
+      "lat": 40.64228,
+      "lon": -74.07754,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-north",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/st-george-theatre-day.png",
+        "night": "assets/landmarks/st-george-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The St. George Theatre opened in 1929. Inside, it is decorated like a fancy palace, with gold all around.",
+        "spot": "Look, the St. George Theatre and its tall sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wolfes-pond-park",
+      "qid": "Q2588966",
+      "osm": false,
+      "name": "Wolfe's Pond Park",
+      "kind": "park",
+      "lat": 40.52475,
+      "lon": -74.19462,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-south",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wolfes-pond-park-day.png",
+        "night": "assets/landmarks/wolfes-pond-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Wolfe's Pond Park has a sandy beach on the bay and a calm pond in the woods, so you can visit two kinds of water in one park.",
+        "spot": "Look, Wolfe's Pond Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "seguine-mansion",
+      "qid": "Q7446373",
+      "osm": false,
+      "name": "Seguine Mansion",
+      "kind": "museum",
+      "lat": 40.51521,
+      "lon": -74.19757,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-south",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/seguine-mansion-day.png",
+        "night": "assets/landmarks/seguine-mansion-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Seguine Mansion is a grand white house with tall columns, built in the 1830s near the water. Today it is a museum you can visit.",
+        "spot": "There's the big white Seguine Mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "blue-heron-park-preserve",
+      "qid": "Q4929218",
+      "osm": false,
+      "name": "Blue Heron Park Preserve",
+      "kind": "park",
+      "lat": 40.53193,
+      "lon": -74.18079,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "staten-island-south",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/blue-heron-park-preserve-day.png",
+        "night": "assets/landmarks/blue-heron-park-preserve-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Blue Heron Park has ponds, woods and wetlands. Tall blue herons come here to wade and fish in the shallow water.",
+        "spot": "Look for herons at Blue Heron Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sunset-park",
+      "qid": null,
+      "osm": true,
+      "name": "Sunset Park",
+      "kind": "park",
+      "lat": 40.64798,
+      "lon": -74.00375,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bay-ridge-sunset-park",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sunset-park-day.png",
+        "night": "assets/landmarks/sunset-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sunset Park sits on one of the highest hills in Brooklyn. From the top you can see the Statue of Liberty and the tall towers of Manhattan.",
+        "spot": "Look, Sunset Park up on its hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "shore-park-and-parkway",
+      "qid": "Q34861055",
+      "osm": false,
+      "name": "Shore Park and Parkway",
+      "kind": "park",
+      "lat": 40.62509,
+      "lon": -74.04104,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bay-ridge-sunset-park",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/shore-park-and-parkway-day.png",
+        "night": "assets/landmarks/shore-park-and-parkway-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This long park by the water runs right under the giant Verrazzano-Narrows Bridge. Big ships sail past on their way into the harbor.",
+        "spot": "Look, the long path beside the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "narrows-botanical-gardens",
+      "qid": "Q115815779",
+      "osm": false,
+      "name": "Narrows Botanical Gardens",
+      "kind": "garden",
+      "lat": 40.6374,
+      "lon": -74.03665,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "bay-ridge-sunset-park",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/narrows-botanical-gardens-day.png",
+        "night": "assets/landmarks/narrows-botanical-gardens-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Neighbors who volunteer look after the Narrows Botanical Gardens, a park full of flower beds right beside the water.",
+        "spot": "Look, the Narrows Botanical Gardens!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
