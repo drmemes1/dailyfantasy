@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- High Point Monument: the tall stone obelisk on the highest hill in New Jersey, with its narrow windows near the top, rising above the wooded ridge of Kittatinny Mountain. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <!-- the hilltop -->
+  <path class="grass ln" d="M8 210 C30 180 70 168 128 166 C186 168 226 180 248 210 Z"/>
+  <path class="grass-dark" d="M20 210 C50 196 90 190 128 190 C166 190 206 196 236 210 Z" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="34" cy="192" r="11"/><circle cx="56" cy="180" r="11"/><circle cx="210" cy="182" r="11"/><circle cx="232" cy="196" r="10"/></g>
+  <g class="tree ln"><circle cx="76" cy="186" r="12"/><circle cx="188" cy="190" r="12"/><circle cx="48" cy="200" r="9"/><circle cx="214" cy="202" r="9"/></g>
+  <!-- the stone base terrace -->
+  <path class="stone-side ln" d="M92 180 L164 180 L176 174 L176 168 L164 174 L92 174 Z"/>
+  <path class="stone ln" d="M80 174 L164 174 L176 168 L94 168 Z"/>
+  <path class="stone ln" d="M92 186 V174 H164 V186 Z"/>
+  <!-- the obelisk -->
+  <path class="stone-side ln" d="M140 172 L150 166 L144 40 L136 44 Z"/>
+  <path class="stone ln" d="M112 172 H140 L136 44 H120 Z"/>
+  <path class="stone ln" d="M120 44 L128 22 L136 44 Z"/>
+  <path class="stone-side ln" d="M136 44 L128 22 L144 40 Z"/>
+  <!-- courses of stone -->
+  <path class="stone-dark" d="M118 70 h20 v2 h-20 z M116 100 h22 v2 h-22 z M115 130 h24 v2 h-24 z" opacity=".5"/>
+  <!-- the little windows near the top and the door -->
+  <path class="window" d="M124 52 h8 v10 h-8 z"/>
+  <path class="window" d="M125 84 h6 v8 h-6 z M124 114 h8 v8 h-8 z"/>
+  <path class="steel-side ln" d="M120 172 V154 A6 6 0 0 1 132 154 V172 Z"/>
+</svg>

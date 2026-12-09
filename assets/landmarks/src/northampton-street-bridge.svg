@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Northampton Street Bridge (the Free Bridge): the steel cantilever truss over the Delaware River between Easton and Phillipsburg, its top chord peaking over the two stone piers and dipping in the middle, so it looks a little like a suspension bridge. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="112" ry="14"/>
+  <!-- the river -->
+  <path class="water ln" d="M6 160 C60 150 196 150 250 160 L250 206 C196 216 60 216 6 206 Z"/>
+  <path class="water-dark" d="M6 190 C60 200 196 200 250 190 L250 206 C196 216 60 216 6 206 Z" opacity=".7"/>
+  <path class="ln-thin" d="M40 184 h20 M118 188 h24 M196 182 h18" opacity=".6"/>
+  <!-- banks -->
+  <path class="grass ln" d="M2 146 L26 146 L32 200 L2 204 Z M230 146 L254 146 L254 204 L224 200 Z"/>
+  <path class="stone ln" d="M2 140 H26 V150 H2 Z M230 140 H254 V150 H230 Z"/>
+  <!-- stone piers -->
+  <g class="stone ln"><path d="M72 188 V150 H90 V188 Z M166 188 V150 H184 V188 Z"/></g>
+  <g class="stone-side ln"><path d="M90 188 L96 184 V148 L90 150 Z M184 188 L190 184 V148 L184 150 Z"/></g>
+  <!-- the truss body, filled softly -->
+  <path class="steel" opacity=".4" d="M14 140 L14 124 C40 112 62 96 81 70 C100 100 112 110 128 112 C144 110 156 100 175 70 C194 96 216 112 242 124 L242 140 Z"/>
+  <!-- the deck -->
+  <path class="steel-dark ln" d="M10 138 H246 V148 H10 Z"/>
+  <!-- the top chord: peaks over the piers, a dip in the middle -->
+  <path class="ln cable" fill="none" d="M14 140 L14 124 C40 112 62 96 81 70 C100 100 112 110 128 112 C144 110 156 100 175 70 C194 96 216 112 242 124 L242 140"/>
+  <!-- the posts over the piers and the webs -->
+  <path class="ln cable" d="M81 70 V140 M175 70 V140"/>
+  <path class="ln-thin cable" d="M30 117 V140 M46 109 V140 M62 97 V140 M96 92 V140 M112 105 V140 M128 112 V140 M144 105 V140 M160 92 V140 M194 97 V140 M210 109 V140 M226 117 V140"/>
+  <path class="ln-thin cable" d="M14 124 L30 140 M30 117 L46 140 M46 109 L62 140 M62 97 L81 140 M81 70 L96 140 M96 92 L112 140 M112 105 L128 140 M144 140 L128 112 M160 140 L144 105 M175 140 L160 92 M194 140 L175 70 M210 140 L194 97 M226 140 L210 109 M242 140 L226 117"/>
+  <!-- little finials on the peaks -->
+  <circle class="steel-dark ln" cx="81" cy="68" r="4"/>
+  <circle class="steel-dark ln" cx="175" cy="68" r="4"/>
+  <!-- lamp posts along the deck -->
+  <g class="light ln"><circle cx="46" cy="134" r="2.5"/><circle cx="128" cy="134" r="2.5"/><circle cx="210" cy="134" r="2.5"/></g>
+</svg>

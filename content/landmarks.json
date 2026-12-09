@@ -20193,6 +20193,294 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "sybil-ludington-statue",
+      "qid": null,
+      "osm": true,
+      "name": "Sybil Ludington Statue",
+      "kind": "statue",
+      "lat": 41.42332,
+      "lon": -73.67876,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sybil-ludington-statue-day.png",
+        "night": "assets/landmarks/sybil-ludington-statue-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "In 1777, 16-year-old Sybil Ludington rode her horse through the dark night to call soldiers to help. This statue shows her racing along on her horse.",
+        "spot": "Look, brave Sybil on her galloping horse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "putnam-county-courthouse",
+      "qid": "Q7262326",
+      "osm": false,
+      "name": "Putnam County Courthouse",
+      "kind": "courthouse",
+      "lat": 41.42631,
+      "lon": -73.67857,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/putnam-county-courthouse-day.png",
+        "night": "assets/landmarks/putnam-county-courthouse-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This white courthouse with tall columns and a little bell tower has stood in Carmel for more than 200 years.",
+        "spot": "Look, the old white courthouse with columns!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "nimham-mountain-fire-tower",
+      "qid": null,
+      "osm": true,
+      "name": "Nimham Mountain Fire Tower",
+      "kind": "tower",
+      "lat": 41.46147,
+      "lon": -73.72518,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/nimham-mountain-fire-tower-day.png",
+        "night": "assets/landmarks/nimham-mountain-fire-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fire towers were built so watchers could spot smoke from far away. From the little room at the top you can see over the treetops for miles.",
+        "spot": "Look, a tall fire tower poking above the trees!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wonder-lake-state-park",
+      "qid": "Q8031751",
+      "osm": false,
+      "name": "Wonder Lake State Park",
+      "kind": "park",
+      "lat": 41.49328,
+      "lon": -73.64917,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "carmel-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wonder-lake-state-park-day.png",
+        "night": "assets/landmarks/wonder-lake-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Wonder Lake State Park is full of woods, ponds and walking trails, where you might spot frogs, turtles and birds.",
+        "spot": "Look, Wonder Lake State Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-william-henry",
+      "qid": "Q519254",
+      "osm": false,
+      "name": "Fort William Henry",
+      "kind": "fort",
+      "lat": 43.42023,
+      "lon": -73.71119,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-william-henry-day.png",
+        "night": "assets/landmarks/fort-william-henry-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort William Henry is a wooden log fort beside Lake George, first built in the 1750s. Today it is a museum with big old cannons.",
+        "spot": "Look, the log fort by the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-george-beach-state-park",
+      "qid": "Q49513263",
+      "osm": false,
+      "name": "Lake George Beach State Park",
+      "kind": "beach",
+      "lat": 43.41551,
+      "lon": -73.70287,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-george-beach-state-park-day.png",
+        "night": "assets/landmarks/lake-george-beach-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "People call this sandy beach the Million Dollar Beach. Lake George is famous for its clear, clean water and the mountains all around it.",
+        "spot": "Look, the Million Dollar Beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hyde-collection",
+      "qid": "Q7741188",
+      "osm": false,
+      "name": "The Hyde Collection",
+      "kind": "museum",
+      "lat": 43.31026,
+      "lon": -73.63444,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hyde-collection-day.png",
+        "night": "assets/landmarks/hyde-collection-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Hyde Collection is an art museum in a house built to look like an Italian villa. Inside are paintings by famous artists like Rembrandt and Picasso.",
+        "spot": "Look, the Hyde Collection art museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "coopers-cave",
+      "qid": null,
+      "osm": true,
+      "name": "Cooper's Cave",
+      "kind": "waterfall",
+      "lat": 43.30557,
+      "lon": -73.64065,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/coopers-cave-day.png",
+        "night": "assets/landmarks/coopers-cave-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Cooper's Cave is a rocky cave in the middle of the Hudson River's waterfall. A famous old story, The Last of the Mohicans, has a scene set here.",
+        "spot": "Look, the rocky falls at Cooper's Cave!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-george-historical-association-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Lake George Historical Association Museum",
+      "kind": "museum",
+      "lat": 43.42593,
+      "lon": -73.71172,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "lake-george-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-george-historical-association-museum-day.png",
+        "night": "assets/landmarks/lake-george-historical-association-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This history museum is inside the old brick county courthouse. Down below you can peek into the old jail cells!",
+        "spot": "Look, the old courthouse museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

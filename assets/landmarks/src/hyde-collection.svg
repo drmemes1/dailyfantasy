@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Hyde Collection: the cream stucco Italian-style villa with a low red tile roof, an arched loggia in the middle, tall shuttered windows and tall dark cypress-like trees. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="22" opacity=".35"/>
+  <!-- the central raised block -->
+  <path class="stone-side ln" d="M166 120 L178 112 V78 L166 86 Z"/>
+  <path class="stone ln" d="M90 120 V86 H166 V120 Z"/>
+  <path class="roof-side ln" d="M162 88 L184 74 L170 62 L150 72 Z"/>
+  <path class="roof ln" d="M84 88 L104 70 H170 L184 74 L172 82 L162 88 Z"/>
+  <path class="window" d="M100 94 h10 v16 h-10 z M123 94 h10 v16 h-10 z M146 94 h10 v16 h-10 z"/>
+  <!-- the wings -->
+  <path class="stone-side ln" d="M214 198 L228 189 V114 L214 123 Z"/>
+  <path class="stone ln" d="M40 198 V123 H214 V198 Z"/>
+  <path class="roof-side ln" d="M214 125 L232 112 L222 104 L206 114 Z"/>
+  <path class="roof ln" d="M32 125 L50 110 H222 L232 112 L220 120 L214 125 Z"/>
+  <path class="stone-side" d="M40 158 h174 v3 h-174 z"/>
+  <!-- upper windows with shutters -->
+  <g class="window"><path d="M54 132 h10 v18 h-10 z M76 132 h10 v18 h-10 z M170 132 h10 v18 h-10 z M192 132 h10 v18 h-10 z"/></g>
+  <g class="copper ln"><path d="M50 132 h4 v18 h-4 z M64 132 h4 v18 h-4 z M72 132 h4 v18 h-4 z M86 132 h4 v18 h-4 z M166 132 h4 v18 h-4 z M180 132 h4 v18 h-4 z M188 132 h4 v18 h-4 z M202 132 h4 v18 h-4 z"/></g>
+  <!-- the arched loggia in the middle -->
+  <path class="stone-dark ln" d="M98 198 V136 H158 V198 Z" opacity=".55"/>
+  <g class="stone ln"><path d="M98 198 V136 H104 V198 Z M116 198 V146 H122 V198 Z M134 198 V146 H140 V198 Z M152 198 V136 H158 V198 Z"/></g>
+  <path class="stone ln" d="M98 140 H158 V136 H98 Z"/>
+  <g class="window"><path d="M104 198 V156 A6 6 0 0 1 116 156 V198 Z M122 198 V156 A6 6 0 0 1 134 156 V198 Z M140 198 V156 A6 6 0 0 1 152 156 V198 Z"/></g>
+  <!-- lower windows -->
+  <g class="window"><path d="M54 170 V178 h10 V170 A5 5 0 0 0 54 170 Z M76 170 V178 h10 V170 A5 5 0 0 0 76 170 Z M170 170 V178 h10 V170 A5 5 0 0 0 170 170 Z M192 170 V178 h10 V170 A5 5 0 0 0 192 170 Z"/></g>
+  <path class="window" d="M54 178 h10 v10 h-10 z M76 178 h10 v10 h-10 z M170 178 h10 v10 h-10 z M192 178 h10 v10 h-10 z"/>
+  <!-- tall slim trees -->
+  <g class="tree-dark ln"><path d="M18 200 C10 170 14 130 22 110 C30 130 34 170 26 200 Z"/><path d="M236 200 C228 170 232 136 240 116 C248 136 252 170 244 200 Z"/></g>
+  <g class="tree ln"><circle cx="34" cy="196" r="9"/><circle cx="224" cy="198" r="9"/></g>
+</svg>
