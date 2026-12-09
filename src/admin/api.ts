@@ -66,7 +66,7 @@ export interface AdminApi {
   flags(): Promise<Flag[]>;
   setFlag(key: string, enabled: boolean): Promise<void>;
   /** The family's Tesla (docs/TESLA.md): today's paid requests against the cap, and the one-time domain registration. */
-  teslaUsage(): Promise<{ requests: number; cap: number; families_linked: number }>;
+  teslaUsage(): Promise<{ requests: number; cap: number; families_linked: number; cars_linked?: number }>;
   teslaRegister(): Promise<{ ok: boolean; status: number; body: Row }>;
   staff(): Promise<StaffMember[]>;
   roles(): Promise<Role[]>;
@@ -166,7 +166,7 @@ export class LiveAdminApi implements AdminApi {
 
   async flags() { return check(await this.sb.from('feature_flags').select('key, description, enabled').order('key')) as Flag[]; }
   async setFlag(key: string, enabled: boolean) { check(await this.sb.from('feature_flags').update({ enabled }).eq('key', key).select().single()); }
-  async teslaUsage() { return check(await this.sb.rpc('tesla_usage_today')) as { requests: number; cap: number; families_linked: number }; }
+  async teslaUsage() { return check(await this.sb.rpc('tesla_usage_today')) as { requests: number; cap: number; families_linked: number; cars_linked?: number }; }
   async teslaRegister() {
     const { data } = await this.sb.auth.getSession();
     const r = await fetch('/api/tesla/register', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (data.session?.access_token ?? '') }, body: '{}' });

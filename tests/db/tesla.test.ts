@@ -80,3 +80,49 @@ describe('tesla link', () => {
     expect((await sudo(c, 'select count(*)::int as n from private.tesla_links where family_id = $1', [a.familyId]))[0].n).toBe(0);
   });
 });
+
+describe('a car\'s own tesla link (one tap, no family)', () => {
+  const T = (ch: string) => ch.repeat(43);
+
+  it('works only with the car\'s secret, keeps only its hash, and can be forgotten', async () => {
+    await sudo(c, 'delete from private.tesla_car_links');
+    await rpc(c, anon, 'tesla_car_create', { p_token: T('a'), p_sealed: BLOB });
+    expect(await rpc(c, anon, 'tesla_car_get', { p_token: T('a') })).toBe(BLOB);
+    expect(await rpc(c, anon, 'tesla_car_get', { p_token: T('b') })).toBeNull();
+    const rows = await sudo(c, 'select token_hash from private.tesla_car_links');
+    expect(rows).toHaveLength(1);
+    expect(Buffer.isBuffer(rows[0].token_hash)).toBe(true);
+    await rpc(c, anon, 'tesla_car_save', { p_token: T('a'), p_sealed: BLOB + 'y' });
+    expect(await rpc(c, anon, 'tesla_car_get', { p_token: T('a') })).toBe(BLOB + 'y');
+    await denied(rpc(c, anon, 'tesla_car_save', { p_token: T('b'), p_sealed: BLOB }));   // never creates
+    await denied(rpc(c, anon, 'tesla_car_spend', { p_token: T('b'), p_n: 1 }));
+    await denied(rpc(c, anon, 'tesla_car_create', { p_token: 'short', p_sealed: BLOB }), '22023');
+    await rpc(c, anon, 'tesla_car_forget', { p_token: T('b') });   // someone else's secret: nothing happens
+    expect(await rpc(c, anon, 'tesla_car_get', { p_token: T('a') })).toBe(BLOB + 'y');
+    await rpc(c, anon, 'tesla_car_forget', { p_token: T('a') });
+    expect(await rpc(c, anon, 'tesla_car_get', { p_token: T('a') })).toBeNull();
+    await denied(as(c, anon, () => c.query('select * from private.tesla_car_links')));
+  });
+
+  it('caps new links per hour and shares the daily request cap', async () => {
+    await sudo(c, 'delete from private.tesla_car_links');
+    await sudo(c, "insert into public.game_config_versions (key, version, value) values ('tesla.car_links_per_hour', 999, '2')");
+    await rpc(c, anon, 'tesla_car_create', { p_token: T('c'), p_sealed: BLOB });
+    await rpc(c, anon, 'tesla_car_create', { p_token: T('d'), p_sealed: BLOB });
+    await denied(rpc(c, anon, 'tesla_car_create', { p_token: T('e'), p_sealed: BLOB }));
+    await sudo(c, "insert into public.game_config_versions (key, version, value) values ('tesla.car_links_per_hour', 1000, '20')");
+    await sudo(c, 'delete from private.tesla_usage');
+    expect(await rpc(c, anon, 'tesla_car_spend', { p_token: T('c'), p_n: 2 })).toBe(true);
+    const dev = await newStaff(c, 'developer');
+    expect(await rpc(c, dev, 'tesla_usage_today')).toMatchObject({ requests: 2, cars_linked: 2 });
+  });
+
+  it('forgets a link nobody has used for 90 days', async () => {
+    await sudo(c, 'delete from private.tesla_car_links');
+    await rpc(c, anon, 'tesla_car_create', { p_token: T('f'), p_sealed: BLOB });
+    await sudo(c, "update private.tesla_car_links set used_at = now() - interval '91 days', linked_at = now() - interval '91 days'");
+    expect(await rpc(c, anon, 'tesla_car_get', { p_token: T('f') })).toBeNull();
+    await rpc(c, anon, 'tesla_car_create', { p_token: T('g'), p_sealed: BLOB });   // the next new link sweeps it away
+    expect((await sudo(c, 'select count(*)::int as n from private.tesla_car_links'))[0].n).toBe(1);
+  });
+});

@@ -3,8 +3,11 @@
 // Groo only reads: no commands, and it never wakes the car, so it needs no private key (docs/TESLA.md).
 //
 //   POST /api/tesla/login     a parent (Bearer) asks for Tesla's sign-in page for one family
-//   GET  /api/tesla/callback  Tesla sends the parent back; the tokens are sealed and handed to the account page
-//   POST /api/tesla/car       the game (a linked car, "Device <secret>", or a parent) asks for gear, speed and route
+//   GET  /api/tesla/login     the car itself, parked, opens Tesla's sign-in page (one tap, no account: "Connecting
+//                             from the car" in docs/TESLA.md)
+//   GET  /api/tesla/callback  Tesla sends the grown-up back; the tokens are sealed and saved for the family, or for the car
+//   POST /api/tesla/car       the game ("Car <secret>", "Device <secret>", or a parent) asks for gear, speed and route;
+//                             {forget:true} with "Car <secret>" removes that car's link
 //   POST /api/tesla/register  once, by an admin with config.manage: registers our domain with Tesla
 //
 // Tokens are sealed with AES-GCM under a key derived from TESLA_CLIENT_SECRET, bound to the family's id, so the
@@ -60,23 +63,32 @@ export async function unseal(env: Env, family: string, blob: string): Promise<Se
     return JSON.parse(dec.decode(pt)) as Sealed;
   } catch { return null; }
 }
-// The OAuth state: which family and parent asked, until when, signed so Tesla's redirect can't be forged.
-export async function makeState(env: Env, family: string, user: string, now: number) {
-  const body = b64u(enc.encode(JSON.stringify({ f: family, u: user, x: now + STATE_MS, n: b64u(crypto.getRandomValues(new Uint8Array(9))) })));
+// The OAuth state: which family and parent asked (or 'car' for a car linking itself), until when, and a one-time
+// value, signed so Tesla's redirect can't be forged. For a car, the one-time value is also in a cookie on that browser,
+// so a sign-in started anywhere else can't be finished in this car.
+export async function makeState(env: Env, family: string, user: string, now: number, nonce = b64u(crypto.getRandomValues(new Uint8Array(9)))) {
+  const body = b64u(enc.encode(JSON.stringify({ f: family, u: user, x: now + STATE_MS, n: nonce })));
   return body + '.' + b64u(new Uint8Array(await crypto.subtle.sign('HMAC', (await keys(env)).mac, enc.encode(body))));
 }
-export async function readState(env: Env, state: string, now: number): Promise<{ f: string; u: string } | null> {
+export async function readState(env: Env, state: string, now: number): Promise<{ f: string; u: string; n: string } | null> {
   const [body, sig] = String(state || '').split('.');
   if (!body || !sig) return null;
   try {
     if (!await crypto.subtle.verify('HMAC', (await keys(env)).mac, unb64u(sig), enc.encode(body))) return null;
     const s = JSON.parse(dec.decode(unb64u(body)));
-    return s.x > now && UUID.test(s.f) ? { f: s.f, u: s.u } : null;
+    return s.x > now && (UUID.test(s.f) || s.f === 'car') ? { f: s.f, u: s.u, n: String(s.n || '') } : null;
   } catch { return null; }
 }
+/** A car's own link is sealed and cached under 'car:' and the hash of its secret, never the secret itself. */
+export async function carKey(token: string) {
+  return 'car:' + b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(token)))).slice(0, 32);
+}
+const NONCE_COOKIE = 'groo_tesla_n';
+const cookie = (req: Request, name: string) => (req.headers.get('cookie') || '').split(/;\s*/).map(c => c.split('=')).find(([k]) => k === name)?.[1] || '';
 
 // ---------------------------------------------------------------------------------------------------- our database
-type Caller = { kind: 'parent'; jwt: string; user: string; family: string } | { kind: 'car'; token: string; family: string };
+// 'car': a car paired to a family; 'own': a car with its own one-tap link (family is then its carKey).
+type Caller = { kind: 'parent'; jwt: string; user: string; family: string } | { kind: 'car'; token: string; family: string } | { kind: 'own'; token: string; family: string };
 function db(env: Env, d: Deps) {
   const url = (env.SUPABASE_URL || env.VITE_SUPABASE_URL || '').replace(/\/$/, ''), key = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
   const call = async (fn: string, args: unknown, jwt?: string) => {
@@ -91,17 +103,24 @@ function db(env: Env, d: Deps) {
     user: async (jwt: string) => { const r = await (d.fetch ?? fetch)(url + '/auth/v1/user', { headers: { apikey: key, authorization: 'Bearer ' + jwt } }); return r.ok ? ((await r.json()) as { id?: string }).id || null : null; },
     status: (jwt: string, family: string) => call('tesla_link_status', { p_family: family }, jwt),
     permissions: (jwt: string) => call('my_admin_permissions', {}, jwt) as Promise<string[]>,
-    get: (c: Caller) => (c.kind === 'car' ? viaCar(c, 'tesla_get') : call('tesla_link_get', { p_family: c.family }, c.jwt)) as Promise<string | null>,
-    save: (c: Caller, blob: string) => c.kind === 'car' ? viaCar(c, 'tesla_save', { p_sealed: blob }) : call('tesla_link_save', { p_family: c.family, p_sealed: blob }, c.jwt),
-    spend: (c: Caller, n = 1) => (c.kind === 'car' ? viaCar(c, 'tesla_spend', { p_n: n }) : call('tesla_spend', { p_family: c.family, p_n: n }, c.jwt)) as Promise<boolean>,
+    get: (c: Caller) => (c.kind === 'own' ? call('tesla_car_get', { p_token: c.token }) : c.kind === 'car' ? viaCar(c, 'tesla_get') : call('tesla_link_get', { p_family: c.family }, c.jwt)) as Promise<string | null>,
+    save: (c: Caller, blob: string) => c.kind === 'own' ? call('tesla_car_save', { p_token: c.token, p_sealed: blob }) : c.kind === 'car' ? viaCar(c, 'tesla_save', { p_sealed: blob }) : call('tesla_link_save', { p_family: c.family, p_sealed: blob }, c.jwt),
+    spend: (c: Caller, n = 1) => (c.kind === 'own' ? call('tesla_car_spend', { p_token: c.token, p_n: n }) : c.kind === 'car' ? viaCar(c, 'tesla_spend', { p_n: n }) : call('tesla_spend', { p_family: c.family, p_n: n }, c.jwt)) as Promise<boolean>,
+    create: (token: string, blob: string) => call('tesla_car_create', { p_token: token, p_sealed: blob }),
+    forget: (token: string) => call('tesla_car_forget', { p_token: token }),
   };
 }
 
-/** Who is calling: a linked car ("Device <secret>") or a signed-in parent ("Bearer <session>") naming a family. */
+const TOKEN = /^[A-Za-z0-9_-]{40,200}$/;
+/** Who is calling: a car with its own link ("Car <secret>"), a paired car ("Device <secret>") or a signed-in parent ("Bearer <session>") naming a family. */
 async function caller(req: Request, env: Env, d: Deps, family?: string): Promise<Caller | Response> {
   const auth = req.headers.get('authorization') || '', D = db(env, d);
   if (!D.ready) return json(503, { error: 'accounts are not set up' });
   try {
+    if (auth.startsWith('Car ')) {
+      const token = auth.slice(4).trim();
+      return TOKEN.test(token) ? { kind: 'own', token, family: await carKey(token) } : json(401, { error: 'connect the Tesla again', state: 'not_linked' });
+    }
     if (auth.startsWith('Device ')) {
       const token = auth.slice(7).trim();
       if (!/^[A-Za-z0-9_-]{16,200}$/.test(token)) return json(401, { error: 'link this car again' });
@@ -134,27 +153,49 @@ async function fleet(d: Deps, region: string, path: string, access: string, init
 }
 const regionOf = (code: string) => { const r = code.split('_')[0].toLowerCase(); return FLEET[r] ? r : 'na'; };
 
+const signIn = async (env: Env, family: string, user: string, now: number, nonce?: string) => AUTHORIZE_URL + '?' + new URLSearchParams({
+  response_type: 'code', client_id: env.TESLA_CLIENT_ID!, redirect_uri: redirect(env), scope: SCOPES.join(' '),
+  state: await makeState(env, family, user, now, nonce), prompt_missing_scopes: 'true' });
+const toGame = (env: Env, q: string, frag = '', clear = false) => new Response(null, { status: 303, headers: {
+  location: site(env) + '/?tesla=' + q + frag, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer',
+  ...(clear ? { 'set-cookie': NONCE_COOKIE + '=; Path=/api/tesla; Max-Age=0; HttpOnly; Secure; SameSite=Lax' } : {}) } });
+
+// GET /api/tesla/login: the car itself, parked, opens this address (a plain link, no account). It goes straight to
+// Tesla's sign-in page, with a one-time value in a cookie that only this browser holds.
+export async function handleCarLogin(_req: Request, env: Env, d: Deps = {}): Promise<Response> {
+  if (off(env)) return toGame(env, 'off');
+  if (!db(env, d).ready) return toGame(env, 'off');
+  const nonce = b64u(crypto.getRandomValues(new Uint8Array(18)));
+  return new Response(null, { status: 303, headers: { location: await signIn(env, 'car', '', (d.now ?? Date.now)(), nonce), 'cache-control': 'no-store',
+    'referrer-policy': 'no-referrer', 'set-cookie': NONCE_COOKIE + '=' + nonce + '; Path=/api/tesla; Max-Age=600; HttpOnly; Secure; SameSite=Lax' } });
+}
+
 // POST /api/tesla/login {family}: the address of Tesla's sign-in page, for a parent of that family.
 export async function handleLogin(req: Request, env: Env, d: Deps = {}): Promise<Response> {
+  if (req.method === 'GET') return handleCarLogin(req, env, d);
   if (req.method !== 'POST') return json(405, { error: 'POST only' });
   if (off(env)) return json(503, { error: 'not switched on' });
   const b = await body(req), c = await caller(req, env, d, String(b.family || ''));
   if (c instanceof Response) return c;
   if (c.kind !== 'parent') return json(403, { error: 'a parent links the Tesla' });
   try { await db(env, d).status(c.jwt, c.family); } catch { return json(403, { error: 'only a parent or guardian of this family can link a Tesla' }); }
-  const q = new URLSearchParams({ response_type: 'code', client_id: env.TESLA_CLIENT_ID!, redirect_uri: redirect(env), scope: SCOPES.join(' '),
-    state: await makeState(env, c.family, c.user, (d.now ?? Date.now)()), prompt_missing_scopes: 'true' });
-  return json(200, { url: AUTHORIZE_URL + '?' + q });
+  return json(200, { url: await signIn(env, c.family, c.user, (d.now ?? Date.now)()) });
 }
 
-// GET /api/tesla/callback?code&state: swap the code for tokens, find the car, seal both and hand the blob to the
-// account page in the address's fragment (never sent to any server), which saves it with the parent's own session.
+// GET /api/tesla/callback?code&state: swap the code for tokens, find the car, seal both.
+//   * a family's link: the blob goes to the account page in the address's fragment (never sent to any server), which
+//     saves it with the parent's own session;
+//   * a car's own link: a new random secret for this car, the blob saved under its hash, and the secret handed to the
+//     game in the fragment, where it is kept on this device only.
 export async function handleCallback(req: Request, env: Env, d: Deps = {}): Promise<Response> {
-  const u = new URL(req.url), back = (q: string, frag = '') => new Response(null, { status: 303, headers: { location: site(env) + '/account?tesla=' + q + frag, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+  const u = new URL(req.url), st = await readState(env, u.searchParams.get('state') || '', (d.now ?? Date.now)()), code = u.searchParams.get('code') || '';
+  const own = st?.f === 'car';
+  const back = (q: string, frag = '') => own ? toGame(env, q, frag, true)
+    : new Response(null, { status: 303, headers: { location: site(env) + '/account?tesla=' + q + frag, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
   if (off(env)) return back('off');
   if (u.searchParams.get('error')) return back('declined');
-  const st = await readState(env, u.searchParams.get('state') || '', (d.now ?? Date.now)()), code = u.searchParams.get('code') || '';
   if (!st || !code) return back('expired');
+  if (own && (!st.n || cookie(req, NONCE_COOKIE) !== st.n)) return back('expired');
   const region = regionOf(code), t0 = Date.now();
   try {
     const t = await token(env, d, { grant_type: 'authorization_code', client_id: env.TESLA_CLIENT_ID!, client_secret: env.TESLA_CLIENT_SECRET!, code, audience: FLEET[region], redirect_uri: redirect(env) });
@@ -164,7 +205,13 @@ export async function handleCallback(req: Request, env: Env, d: Deps = {}): Prom
     metric({ service: 'tesla', provider: 'link', ok: r.ok, ms: Date.now() - t0, units: cars.length });
     const car = cars[0];
     if (!car || !(car.vin || car.id_s)) return back('nocar');
-    const blob = await seal(env, st.f, { r: t.refresh_token, a: t.access_token, e: (d.now ?? Date.now)() + t.expires_in * 1000, region, v: String(car.vin || car.id_s) });
+    const s: Sealed = { r: t.refresh_token, a: t.access_token, e: (d.now ?? Date.now)() + t.expires_in * 1000, region, v: String(car.vin || car.id_s) };
+    if (own) {
+      const secret = b64u(crypto.getRandomValues(new Uint8Array(32)));
+      try { await db(env, d).create(secret, await seal(env, await carKey(secret), s)); } catch { return back('busy'); }
+      return back('linked', '#tesla=' + secret);
+    }
+    const blob = await seal(env, st.f, s);
     return back('linked', '#' + st.f + '.' + blob);
   } catch { metric({ service: 'tesla', provider: 'link', ok: false, ms: Date.now() - t0 }); return back('failed'); }
 }
@@ -190,6 +237,11 @@ export async function handleCar(req: Request, env: Env, d: Deps = {}): Promise<R
   if (off(env)) return json(503, { error: 'not switched on' });
   const b = await body(req), c = await caller(req, env, d, String(b.family || ''));
   if (c instanceof Response) return c;
+  if (b.forget === true) {
+    if (c.kind !== 'own') return json(403, { error: 'unlink the Tesla on the account page' });
+    recent.delete(c.family);
+    try { await db(env, d).forget(c.token); return json(200, { state: 'not_linked' }); } catch { return json(502, { error: 'could not forget the link' }); }
+  }
   const now = (d.now ?? Date.now)(), hit = recent.get(c.family);
   if (hit && now - hit.at < CACHE_MS) return json(200, hit.out);
   const D = db(env, d), t0 = Date.now();
