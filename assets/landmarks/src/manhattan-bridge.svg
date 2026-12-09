@@ -15,7 +15,7 @@
     <path class="steel ln" d="M56 176 L64 176 L64 38 L56 38 Z"/>
     <path class="steel ln" d="M78 176 L86 176 L86 38 L78 38 Z"/>
     <path class="steel-dark ln" d="M64 60 L78 60 L78 66 L64 66 Z M64 108 L78 108 L78 114 L64 114 Z M64 152 L78 152 L78 158 L64 158 Z"/>
-    <path class="ln-thin" d="M64 66 L78 108 M78 66 L64 108 M64 114 L78 152 M78 114 L64 152"/>
+    <path class="ln-thin cable" d="M64 66 L78 108 M78 66 L64 108 M64 114 L78 152 M78 114 L64 152"/>
     <path class="steel ln" d="M52 38 L90 38 L96 34 L58 34 Z"/>
     <path class="steel ln" d="M52 38 L90 38 L90 30 Q71 14 52 30 Z"/>
     <path class="steel-dark" d="M64 37 Q71 26 78 37 Z"/>
@@ -25,19 +25,19 @@
     <path class="steel ln" d="M170 176 L178 176 L178 38 L170 38 Z"/>
     <path class="steel ln" d="M192 176 L200 176 L200 38 L192 38 Z"/>
     <path class="steel-dark ln" d="M178 60 L192 60 L192 66 L178 66 Z M178 108 L192 108 L192 114 L178 114 Z M178 152 L192 152 L192 158 L178 158 Z"/>
-    <path class="ln-thin" d="M178 66 L192 108 M192 66 L178 108 M178 114 L192 152 M192 114 L178 152"/>
+    <path class="ln-thin cable" d="M178 66 L192 108 M192 66 L178 108 M178 114 L192 152 M192 114 L178 152"/>
     <path class="steel ln" d="M166 38 L204 38 L210 34 L172 34 Z"/>
     <path class="steel ln" d="M166 38 L204 38 L204 30 Q185 14 166 30 Z"/>
     <path class="steel-dark" d="M178 37 Q185 26 192 37 Z"/>
   </g>
   <!-- main cables and suspenders -->
-  <path class="ln" fill="none" d="M71 32 Q128 160 185 32 M71 32 Q40 100 8 140 M185 32 Q216 100 248 140"/>
-  <path class="ln-thin" d="M92 82 V132 M106 104 V132 M120 115 V132 M136 115 V132 M150 104 V132 M164 82 V132 M50 64 V132 M32 96 V132 M206 64 V132 M224 96 V132"/>
+  <path class="ln cable" fill="none" d="M71 32 Q128 160 185 32 M71 32 Q40 100 8 140 M185 32 Q216 100 248 140"/>
+  <path class="ln-thin cable" d="M92 82 V132 M106 104 V132 M120 115 V132 M136 115 V132 M150 104 V132 M164 82 V132 M50 64 V132 M32 96 V132 M206 64 V132 M224 96 V132"/>
   <!-- the double deck -->
   <path class="steel ln" d="M6 132 L250 132 L252 126 L8 126 Z"/>
   <path class="steel-side ln" d="M6 132 L250 132 L250 150 L6 150 Z"/>
   <path class="steel-dark" d="M6 140 h244 v3 h-244 z"/>
-  <path class="ln-thin" d="M18 132 L30 150 L42 132 L54 150 M102 132 L114 150 L126 132 L138 150 L150 132 L162 150 M210 132 L222 150 L234 132 L246 150" opacity=".6"/>
+  <path class="ln-thin cable" d="M18 132 L30 150 L42 132 L54 150 M102 132 L114 150 L126 132 L138 150 L150 132 L162 150 M210 132 L222 150 L234 132 L246 150" opacity=".6"/>
   <!-- legs in front of the deck, down to the piers -->
   <path class="steel ln" d="M56 150 L64 150 L64 176 L56 176 Z M78 150 L86 150 L86 176 L78 176 Z"/>
   <path class="steel ln" d="M170 150 L178 150 L178 176 L170 176 Z M192 150 L200 150 L200 176 L192 176 Z"/>

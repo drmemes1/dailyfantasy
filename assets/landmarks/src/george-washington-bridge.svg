@@ -7,7 +7,7 @@
   <!-- the Palisades cliff on the New Jersey side -->
   <path class="stone-side ln" d="M6 212 L6 132 L44 126 L60 134 L64 214 Q30 224 6 212 Z"/>
   <path class="stone ln" d="M6 132 L44 126 L48 146 L40 216 Q20 220 6 212 Z"/>
-  <path class="ln-thin" d="M14 146 L18 204 M28 140 L30 206 M52 140 L54 208" opacity=".6"/>
+  <path class="ln-thin cable" d="M14 146 L18 204 M28 140 L30 206 M52 140 L54 208" opacity=".6"/>
   <circle class="tree-dark ln" cx="14" cy="124" r="9"/>
   <circle class="tree ln" cx="30" cy="118" r="10"/>
   <circle class="tree-dark ln" cx="56" cy="128" r="7"/>
@@ -15,27 +15,27 @@
   <g>
     <path class="steel-side ln" d="M218 196 L224 192 L224 30 L218 34 Z"/>
     <path class="steel ln" fill-rule="evenodd" d="M182 196 L218 196 L218 34 L182 34 Z M190 192 L210 192 L210 136 L190 136 Z M190 126 L210 126 L210 86 L190 86 Z M190 76 L210 76 L210 42 L190 42 Z"/>
-    <path class="ln-thin" d="M182 34 L190 42 M182 60 L190 50 M182 60 L190 70 M182 90 L190 100 M182 116 L190 106 M182 150 L190 160 M182 176 L190 166 M218 34 L210 42 M218 60 L210 50 M218 60 L210 70 M218 90 L210 100 M218 116 L210 106 M218 150 L210 160 M218 176 L210 166 M182 196 L190 190 M218 196 L210 190"/>
-    <path class="ln-thin" d="M190 42 L210 76 M210 42 L190 76 M190 86 L210 126 M210 86 L190 126" opacity=".7"/>
+    <path class="ln-thin cable" d="M182 34 L190 42 M182 60 L190 50 M182 60 L190 70 M182 90 L190 100 M182 116 L190 106 M182 150 L190 160 M182 176 L190 166 M218 34 L210 42 M218 60 L210 50 M218 60 L210 70 M218 90 L210 100 M218 116 L210 106 M218 150 L210 160 M218 176 L210 166 M182 196 L190 190 M218 196 L210 190"/>
+    <path class="ln-thin cable" d="M190 42 L210 76 M210 42 L190 76 M190 86 L210 126 M210 86 L190 126" opacity=".7"/>
   </g>
   <!-- the near tower -->
   <g>
     <path class="steel-side ln" d="M114 204 L120 200 L120 30 L114 34 Z"/>
     <path class="steel ln" fill-rule="evenodd" d="M78 204 L114 204 L114 34 L78 34 Z M86 200 L106 200 L106 136 L86 136 Z M86 126 L106 126 L106 86 L86 86 Z M86 76 L106 76 L106 42 L86 42 Z"/>
-    <path class="ln-thin" d="M78 60 L86 50 M78 60 L86 70 M78 90 L86 100 M78 116 L86 106 M78 150 L86 160 M78 176 L86 166 M114 60 L106 50 M114 60 L106 70 M114 90 L106 100 M114 116 L106 106 M114 150 L106 160 M114 176 L106 166"/>
-    <path class="ln-thin" d="M86 42 L106 76 M106 42 L86 76 M86 86 L106 126 M106 86 L86 126" opacity=".7"/>
+    <path class="ln-thin cable" d="M78 60 L86 50 M78 60 L86 70 M78 90 L86 100 M78 116 L86 106 M78 150 L86 160 M78 176 L86 166 M114 60 L106 50 M114 60 L106 70 M114 90 L106 100 M114 116 L106 106 M114 150 L106 160 M114 176 L106 166"/>
+    <path class="ln-thin cable" d="M86 42 L106 76 M106 42 L86 76 M86 86 L106 126 M106 86 L86 126" opacity=".7"/>
   </g>
   <!-- the big main cables -->
-  <path class="ln" fill="none" stroke-width="3.4" d="M96 30 Q148 150 200 30 M96 30 Q74 90 48 124 M200 30 Q222 96 250 136"/>
-  <path class="ln-thin" d="M120 92 V128 M134 110 V128 M148 116 V128 M162 110 V128 M176 92 V128 M74 92 V128 M62 114 V128 M224 92 V128 M238 114 V128"/>
+  <path class="ln cable" fill="none" stroke-width="3.4" d="M96 30 Q148 150 200 30 M96 30 Q74 90 48 124 M200 30 Q222 96 250 136"/>
+  <path class="ln-thin cable" d="M120 92 V128 M134 110 V128 M148 116 V128 M162 110 V128 M176 92 V128 M74 92 V128 M62 114 V128 M224 92 V128 M238 114 V128"/>
   <!-- the double deck -->
   <path class="steel ln" d="M44 128 L250 128 L252 122 L46 122 Z"/>
   <path class="steel-side ln" d="M40 128 L250 128 L250 136 L40 136 Z"/>
   <path class="steel-dark ln" d="M44 136 L250 136 L250 148 L44 148 Z"/>
-  <path class="ln-thin" d="M56 136 L66 148 L76 136 M120 136 L130 148 L140 136 L150 148 L160 136 L170 148 M226 136 L236 148 L246 136" opacity=".7"/>
+  <path class="ln-thin cable" d="M56 136 L66 148 L76 136 M120 136 L130 148 L140 136 L150 148 L160 136 L170 148 M226 136 L236 148 L246 136" opacity=".7"/>
   <!-- tower legs in front of the deck -->
   <path class="steel ln" d="M78 148 L86 148 L86 204 L78 204 Z M106 148 L114 148 L114 204 L106 204 Z"/>
   <path class="steel ln" d="M182 148 L190 148 L190 196 L182 196 Z M210 148 L218 148 L218 196 L210 196 Z"/>
   <path class="steel-side ln" d="M114 204 L120 200 L120 148 L114 148 Z M218 196 L224 192 L224 148 L218 148 Z"/>
-  <path class="ln-thin" d="M86 160 L106 160 M86 186 L106 186 M190 160 L210 160 M190 182 L210 182"/>
+  <path class="ln-thin cable" d="M86 160 L106 160 M86 186 L106 186 M190 160 L210 160 M190 182 L210 182"/>
 </svg>

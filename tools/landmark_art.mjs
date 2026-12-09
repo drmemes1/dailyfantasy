@@ -1,6 +1,6 @@
 // Renders the hand-drawn landmark art (assets/landmarks/src/<id>.svg) to the sprites the game draws:
 // assets/landmarks/<id>-day.png and <id>-night.png, 256 px (a 128 px sprite at 2x), transparent.
-// The drawings use class names only; the day and night palettes below give them their colours, so one drawing
+// The drawings use class names only ("cable" marks bridge cables, drawn light at night so they show on the dark map); the day and night palettes below give them their colours, so one drawing
 // makes both sprites. Run: node tools/landmark_art.mjs [id ...]   (add --sheet to write a preview sheet)
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -37,7 +37,7 @@ const PALETTE = {
 const css = mode => {
   const p = PALETTE[mode];
   const fills = Object.keys(p).filter(k => k !== 'line').map(k => `.${k}{fill:${p[k]}}`).join('');
-  return `${fills}.ln{stroke:${p.line};stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.ln-thin{stroke:${p.line};stroke-width:1.4;fill:none;stroke-linejoin:round;stroke-linecap:round}`;
+  return `${fills}.ln{stroke:${p.line};stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.ln-thin{stroke:${p.line};stroke-width:1.4;fill:none;stroke-linejoin:round;stroke-linecap:round}.cable{stroke:${mode === 'night' ? '#B3C3DE' : p.line}}`;
 };
 
 const args = process.argv.slice(2);

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lincoln Center: the opera house with its five tall glowing arched windows, the two colonnaded halls beside it and the round fountain on the plaza. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="116" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="116" ry="24" opacity=".35"/>
+  <ellipse class="stone" cx="128" cy="206" rx="104" ry="22"/>
+  <!-- the left hall -->
+  <path class="stone-side ln" d="M76 180 L84 175 V114 L76 119 Z"/>
+  <path class="stone ln" d="M14 119 L22 114 H84 L76 119 Z"/>
+  <path class="window ln" d="M14 180 V119 H76 V180 Z"/>
+  <path class="stone ln" d="M14 131 V119 H76 V131 Z"/>
+  <g class="stone ln">
+    <path d="M18 178 V131 h4 v47 z M30 178 V131 h4 v47 z M42 178 V131 h4 v47 z M54 178 V131 h4 v47 z M66 178 V131 h4 v47 z"/>
+  </g>
+  <path class="stone ln" d="M12 182 V177 H78 V182 Z"/>
+  <!-- the right hall -->
+  <path class="stone-side ln" d="M242 180 L250 175 V114 L242 119 Z"/>
+  <path class="stone ln" d="M180 119 L188 114 H250 L242 119 Z"/>
+  <path class="window ln" d="M180 180 V119 H242 V180 Z"/>
+  <path class="stone ln" d="M180 131 V119 H242 V131 Z"/>
+  <g class="stone ln">
+    <path d="M186 178 V131 h4 v47 z M198 178 V131 h4 v47 z M210 178 V131 h4 v47 z M222 178 V131 h4 v47 z M234 178 V131 h4 v47 z"/>
+  </g>
+  <path class="stone ln" d="M178 182 V177 H244 V182 Z"/>
+  <!-- the opera house -->
+  <path class="stone-side ln" d="M174 184 L184 178 V60 L174 66 Z"/>
+  <path class="stone ln" d="M78 62 L88 54 H190 L180 62 Z"/>
+  <path class="stone ln" d="M82 184 V70 H174 V184 Z"/>
+  <path class="stone ln" d="M78 72 V62 H180 V72 Z"/>
+  <g class="window">
+    <path d="M88.5 180 V96 A6.5 6.5 0 0 1 101.5 96 V180 Z M104.5 180 V96 A6.5 6.5 0 0 1 117.5 96 V180 Z M121.5 180 V96 A6.5 6.5 0 0 1 134.5 96 V180 Z M138.5 180 V96 A6.5 6.5 0 0 1 151.5 96 V180 Z M154.5 180 V96 A6.5 6.5 0 0 1 167.5 96 V180 Z"/>
+  </g>
+  <path class="gold" d="M90 120 h10 v14 h-10 z M155.5 120 h10 v14 h-10 z" opacity=".7"/>
+  <path class="ln-thin" d="M88.5 180 V96 A6.5 6.5 0 0 1 101.5 96 V180 M104.5 180 V96 A6.5 6.5 0 0 1 117.5 96 V180 M121.5 180 V96 A6.5 6.5 0 0 1 134.5 96 V180 M138.5 180 V96 A6.5 6.5 0 0 1 151.5 96 V180 M154.5 180 V96 A6.5 6.5 0 0 1 167.5 96 V180 M88 112 H168 M88 140 H168"/>
+  <path class="stone ln" d="M80 186 V180 H176 V186 Z"/>
+  <!-- the fountain -->
+  <ellipse class="stone-side ln" cx="128" cy="203" rx="46" ry="13"/>
+  <ellipse class="stone ln" cx="128" cy="199" rx="46" ry="13"/>
+  <ellipse class="water ln" cx="128" cy="199" rx="38" ry="9.5"/>
+  <ellipse class="water-dark" cx="128" cy="201" rx="26" ry="5" opacity=".8"/>
+  <g class="water ln">
+    <path d="M128 199 C123 186 125 172 128 164 C131 172 133 186 128 199 Z"/>
+    <path d="M110 200 C106 192 107 184 109 179 C112 184 113 192 110 200 Z"/>
+    <path d="M146 200 C143 192 144 184 147 179 C149 184 150 192 146 200 Z"/>
+  </g>
+  <path class="light" d="M128 167 C127 174 127 182 128 188 C129 182 129 174 128 167 Z M109 182 C108.5 186 108.6 190 109.5 193 C110 190 110 186 109 182 Z M147 182 C146 186 146 190 146.5 193 C147.4 190 147.5 186 147 182 Z"/>
+</svg>

@@ -29,7 +29,8 @@ module.exports = [
     // hooks for mapstyle.js (loading it when map_style_v2 or landmark_art is on, about 1 KB); the speech worker, the tester
     // page, the map style and landmark art are fetched only when used and not counted here.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 186300, `the start-up scripts did not grow (${bytes} bytes)`);
+    // Landmark discovery and the landmark fact panel (about 0.4 KB) run on every drive with landmark_art on.
+    c.ok(bytes <= 186700, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });

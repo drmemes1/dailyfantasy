@@ -30,7 +30,8 @@
   <ellipse class="stone" cx="128" cy="210" rx="92" ry="15"/>
   <path class="water ln" d="M86 216 L152 216 L158 205 L92 205 Z"/>
   <path class="water-dark" d="M95 212 h46 v1.6 h-46 z" opacity=".7"/>
-  <path class="gold ln" d="M164 216 C160 204 166 192 178 190 C172 196 170 206 172 216 Z"/>
+  <path class="gold ln" d="M164 216 L170 186 L176 216 Z"/>
+  <path class="gold-dark ln" d="M174 216 L180 196 L186 216 Z"/>
   <circle class="copper ln" cx="122" cy="200" r="7"/>
   <circle class="stone" cx="122" cy="200" r="3"/>
   <path class="tree-dark ln" d="M39 214 v-14 h4 v14 z"/>

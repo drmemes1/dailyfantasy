@@ -60,9 +60,17 @@
         "osm": "way/34633854",
         "description": "skyscraper located in Midtown Manhattan, New York City, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/empire-state-building-day.png",
+        "night": "assets/landmarks/empire-state-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -86,9 +94,17 @@
         "osm": "relation/3698894",
         "description": "art museum in New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/metropolitan-museum-of-art-day.png",
+        "night": "assets/landmarks/metropolitan-museum-of-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -112,9 +128,17 @@
         "osm": "way/427818536",
         "description": "public park at the center of Manhattan in New York City, New York, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/central-park-day.png",
+        "night": "assets/landmarks/central-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -137,9 +161,17 @@
         "height": 84,
         "description": "bridge in New York City, crossing the East River"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-bridge-day.png",
+        "night": "assets/landmarks/brooklyn-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -164,9 +196,17 @@
         "osm": "way/42500770",
         "description": "building in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/chrysler-building-day.png",
+        "night": "assets/landmarks/chrysler-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -191,9 +231,17 @@
         "osm": "relation/3599882",
         "description": "main building of the rebuilt World Trade Center complex in Lower Manhattan, New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/one-world-trade-center-day.png",
+        "night": "assets/landmarks/one-world-trade-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -217,9 +265,17 @@
         "osm": "relation/14942838",
         "description": "neighborhood and square in Manhattan, New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/times-square-day.png",
+        "night": "assets/landmarks/times-square-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -243,9 +299,17 @@
         "osm": "way/278346578",
         "description": "art museum in Manhattan in New York City, New York, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/museum-of-modern-art-day.png",
+        "night": "assets/landmarks/museum-of-modern-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -269,9 +333,17 @@
         "osm": "way/388436810",
         "description": "natural history museum in Manhattan, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/american-museum-of-natural-history-day.png",
+        "night": "assets/landmarks/american-museum-of-natural-history-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -294,9 +366,17 @@
         "osm": "way/138141251",
         "description": "multi-purpose indoor arena in New York City, located in Midtown Manhattan between 7th and 8th Avenues from 31st to 33rd Streets"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/madison-square-garden-day.png",
+        "night": "assets/landmarks/madison-square-garden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -320,9 +400,17 @@
         "osm": "way/170149134",
         "description": "art museum in New York, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/solomon-r-guggenheim-museum-day.png",
+        "night": "assets/landmarks/solomon-r-guggenheim-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -345,9 +433,17 @@
         "osm": "way/198597589",
         "description": "airport in Queens, New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/laguardia-airport-day.png",
+        "night": "assets/landmarks/laguardia-airport-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -370,9 +466,17 @@
         "osm": "way/27459262",
         "description": "island in New York Harbor in the United States of America"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/ellis-island-day.png",
+        "night": "assets/landmarks/ellis-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -396,9 +500,17 @@
         "osm": "relation/11171793",
         "description": "railway terminal in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/grand-central-terminal-day.png",
+        "night": "assets/landmarks/grand-central-terminal-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -421,9 +533,17 @@
         "osm": "way/24221553",
         "description": "football stadium in East Rutherford, New Jersey, home of the New York Giants and New York Jets"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/metlife-stadium-day.png",
+        "night": "assets/landmarks/metlife-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -448,9 +568,17 @@
         "osm": "way/264768896",
         "description": "skyscraper in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/flatiron-building-day.png",
+        "night": "assets/landmarks/flatiron-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -474,9 +602,17 @@
         "year": 1962,
         "description": "bridge in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/george-washington-bridge-day.png",
+        "night": "assets/landmarks/george-washington-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -500,9 +636,17 @@
         "osm": "way/250229991",
         "description": "art museum in Brooklyn, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-museum-day.png",
+        "night": "assets/landmarks/brooklyn-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -526,9 +670,17 @@
         "osm": "way/265148502",
         "description": "performing arts building in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/carnegie-hall-day.png",
+        "night": "assets/landmarks/carnegie-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -553,9 +705,17 @@
         "osm": "way/48869328",
         "description": "group of buildings in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/headquarters-of-the-united-nations-day.png",
+        "night": "assets/landmarks/headquarters-of-the-united-nations-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -579,9 +739,17 @@
         "osm": "relation/18351439",
         "description": "mixed-use building complex in New York City, New York, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/rockefeller-center-day.png",
+        "night": "assets/landmarks/rockefeller-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -606,9 +774,17 @@
         "osm": "way/277890516",
         "description": "building in Lower Manhattan, New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/7-world-trade-center-day.png",
+        "night": "assets/landmarks/7-world-trade-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -633,9 +809,17 @@
         "osm": "relation/14075749",
         "description": "bridge in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/manhattan-bridge-day.png",
+        "night": "assets/landmarks/manhattan-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -660,9 +844,17 @@
         "osm": "way/75363809",
         "description": "skyscraper in Manhattan, New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/woolworth-building-day.png",
+        "night": "assets/landmarks/woolworth-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -686,9 +878,17 @@
         "osm": "way/38839347",
         "description": "metropolitan zoo in the Bronx, New York City, New York, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/bronx-zoo-day.png",
+        "night": "assets/landmarks/bronx-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -713,9 +913,17 @@
         "osm": "way/278042253",
         "description": "Office skyscraper in Manhattan, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/40-wall-street-day.png",
+        "night": "assets/landmarks/40-wall-street-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -738,9 +946,17 @@
         "osm": "relation/2389564",
         "description": "island on East River in New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/roosevelt-island-day.png",
+        "night": "assets/landmarks/roosevelt-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -763,9 +979,17 @@
         "osm": "way/24801630",
         "description": "baseball stadium in the Bronx, New York City, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/yankee-stadium-day.png",
+        "night": "assets/landmarks/yankee-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
@@ -789,9 +1013,17 @@
         "osm": "relation/4626980",
         "description": "performing arts venue in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/lincoln-center-for-the-performing-arts-day.png",
+        "night": "assets/landmarks/lincoln-center-for-the-performing-arts-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09",
