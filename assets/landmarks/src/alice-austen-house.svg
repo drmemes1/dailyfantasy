@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Alice Austen House ("Clear Comfort"): the little white Victorian cottage on a lawn by the Narrows, with a steep roof, pointed dormers with lacy trim and a long shady front porch. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="100" ry="20"/>
+  <!-- the water behind -->
+  <path class="water ln" d="M6 140 Q6 118 34 118 H222 Q250 118 250 140 V190 H6 Z"/>
+  <path class="light ln-thin" d="M20 136 Q32 131 44 136 M206 132 Q218 127 230 132 M24 160 Q36 155 48 160" opacity=".9"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M222 186 v-20 h6 v20 z"/>
+  <circle class="tree ln" cx="225" cy="150" r="20"/>
+  <circle class="tree-dark ln" cx="32" cy="170" r="14"/>
+  <!-- chimney -->
+  <path class="brick ln" d="M150 92 h12 v-26 h-12 z"/>
+  <!-- side gable end -->
+  <path class="stone-side ln" d="M194 192 L208 184 V138 L194 146 Z"/>
+  <!-- steep roof -->
+  <path class="steel-side ln" d="M48 146 L82 96 H180 L198 146 Z"/>
+  <path class="steel-dark ln" d="M198 146 L208 138 L190 96 L180 96 Z"/>
+  <path class="ln-thin" d="M58 134 H194 M66 122 H190 M74 110 H186" opacity=".5"/>
+  <!-- white walls -->
+  <path class="stone ln" d="M56 192 V146 H194 V192 Z"/>
+  <!-- pointed dormers with lacy trim -->
+  <g>
+    <path class="stone ln" d="M76 132 V114 L90 96 L104 114 V132 Z"/>
+    <path class="stone ln" d="M140 132 V114 L154 96 L168 114 V132 Z"/>
+    <path class="window ln" d="M84 128 V116 H96 V128 Z M148 128 V116 H160 V128 Z"/>
+    <path class="ln-thin" d="M78 112 Q84 112 90 100 Q96 112 102 112 M142 112 Q148 112 154 100 Q160 112 166 112"/>
+    <path class="copper ln" d="M74 116 L90 94 L106 116 L102 116 L90 100 L78 116 Z M138 116 L154 94 L170 116 L166 116 L154 100 L142 116 Z"/>
+  </g>
+  <!-- long front porch -->
+  <path class="copper ln" d="M50 160 L60 152 H190 L200 160 Z"/>
+  <path class="ln-thin" d="M56 160 H196"/>
+  <path class="stone ln" d="M62 160 v32 M86 160 v32 M110 160 v32 M136 160 v32 M160 160 v32 M186 160 v32" fill="none"/>
+  <path class="ln-thin" d="M62 166 Q74 172 86 166 Q98 172 110 166 Q123 172 136 166 Q148 172 160 166 Q173 172 186 166"/>
+  <!-- windows and door under the porch -->
+  <g class="window ln"><path d="M68 172 h12 v16 h-12 z M92 172 h12 v16 h-12 z M142 172 h12 v16 h-12 z M166 172 h12 v16 h-12 z"/></g>
+  <path class="copper-dark ln" d="M116 192 V172 H130 V192 Z"/>
+  <path class="stone-side ln" d="M50 192 H200 V198 H50 Z"/>
+</svg>

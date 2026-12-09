@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- National Lighthouse Museum, St. George: the old red-brick lighthouse depot building on the waterfront, with arched windows, a big glass front and a golden lighthouse lens shining inside. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <!-- the harbour behind -->
+  <path class="water ln" d="M6 150 Q6 132 30 132 H226 Q250 132 250 150 V200 H6 Z"/>
+  <path class="light ln-thin" d="M18 150 Q30 145 42 150 M210 146 Q222 141 234 146 M214 166 Q226 161 238 166" opacity=".9"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="114" ry="20"/>
+  <ellipse class="stone" cx="128" cy="204" rx="112" ry="17"/>
+  <!-- side wall -->
+  <path class="brick-side ln" d="M196 198 L214 188 V104 L196 114 Z"/>
+  <!-- roof -->
+  <path class="roof-side ln" d="M52 114 L72 84 H200 L196 114 Z"/>
+  <path class="roof ln" d="M196 114 L214 104 L200 84 Z"/>
+  <path class="ln-thin" d="M60 102 H198 M66 93 H199" opacity=".5"/>
+  <!-- front brick wall -->
+  <path class="brick ln" d="M56 198 V114 H196 V198 Z"/>
+  <path class="stone" d="M56 150 h140 v4 h-140 z"/>
+  <path class="ln-thin" d="M56 150 H196 M56 154 H196"/>
+  <!-- upper arched windows -->
+  <g class="stone ln"><path d="M66 144 V128 A8 8 0 0 1 82 128 V144 Z M92 144 V128 A8 8 0 0 1 108 128 V144 Z M144 144 V128 A8 8 0 0 1 160 128 V144 Z M170 144 V128 A8 8 0 0 1 186 128 V144 Z"/></g>
+  <g class="window"><path d="M69 142 V129 A5 5 0 0 1 79 129 V142 Z M95 142 V129 A5 5 0 0 1 105 129 V142 Z M147 142 V129 A5 5 0 0 1 157 129 V142 Z M173 142 V129 A5 5 0 0 1 183 129 V142 Z"/></g>
+  <circle class="stone ln" cx="126" cy="132" r="9"/>
+  <circle class="window" cx="126" cy="132" r="5"/>
+  <!-- lower arched windows -->
+  <g class="stone ln"><path d="M66 190 V172 A8 8 0 0 1 82 172 V190 Z M170 190 V172 A8 8 0 0 1 186 172 V190 Z"/></g>
+  <g class="window"><path d="M69 188 V173 A5 5 0 0 1 79 173 V188 Z M173 188 V173 A5 5 0 0 1 183 173 V188 Z"/></g>
+  <!-- the big glass front with the lens inside -->
+  <path class="steel-dark ln" d="M92 198 V162 H160 V198 Z"/>
+  <path class="glass ln" d="M96 198 V166 H156 V198 Z"/>
+  <path class="gold-dark ln" d="M116 196 H136 L134 190 H118 Z"/>
+  <path class="gold ln" d="M118 190 C112 182 114 172 126 168 C138 172 140 182 134 190 Z"/>
+  <path class="ln-thin" d="M116 184 H136 M115 178 H137 M118 172 H134"/>
+  <path class="light" d="M121 186 C118 180 120 174 125 171 C123 176 123 181 124 186 Z" opacity=".8"/>
+  <path class="ln-thin" d="M108 166 V198 M144 166 V198"/>
+</svg>
