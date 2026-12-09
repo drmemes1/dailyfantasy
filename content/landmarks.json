@@ -3073,6 +3073,678 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "montclair-art-museum",
+      "qid": "Q6904586",
+      "osm": false,
+      "name": "Montclair Art Museum",
+      "kind": "museum",
+      "lat": 40.81861,
+      "lon": -74.22417,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/montclair-art-museum-day.png",
+        "night": "assets/landmarks/montclair-art-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Montclair Art Museum is full of American paintings, plus art made by Native American artists, from long ago and today.",
+        "spot": "Look, the Montclair Art Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "van-vleck-house-and-gardens",
+      "qid": null,
+      "osm": true,
+      "name": "Van Vleck House and Gardens",
+      "kind": "garden",
+      "lat": 40.82366,
+      "lon": -74.2221,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/van-vleck-house-and-gardens-day.png",
+        "night": "assets/landmarks/van-vleck-house-and-gardens-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Van Vleck Gardens is a peaceful garden around an old house, with winding paths, tall trees and flowers that bloom from spring to fall.",
+        "spot": "Look, it's Van Vleck Gardens!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "presby-memorial-iris-gardens",
+      "qid": null,
+      "osm": true,
+      "name": "Presby Memorial Iris Gardens",
+      "kind": "garden",
+      "lat": 40.85105,
+      "lon": -74.20571,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/presby-memorial-iris-gardens-day.png",
+        "night": "assets/landmarks/presby-memorial-iris-gardens-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Presby Iris Gardens has thousands of iris flowers in almost every color of the rainbow. Most of them bloom in May and June.",
+        "spot": "Look, the Iris Gardens!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "jersey-explorer-childrens-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Jersey Explorer Children's Museum",
+      "kind": "museum",
+      "lat": 40.78211,
+      "lon": -74.21019,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/jersey-explorer-childrens-museum-day.png",
+        "night": "assets/landmarks/jersey-explorer-childrens-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Jersey Explorer Children's Museum is a place where kids learn by touching, building and playing.",
+        "spot": "Look, a children's museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wellmont-theatre",
+      "qid": "Q7981582",
+      "osm": false,
+      "name": "Wellmont Theatre",
+      "kind": "theatre",
+      "lat": 40.8126,
+      "lon": -74.2166,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wellmont-theatre-day.png",
+        "night": "assets/landmarks/wellmont-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Wellmont Theatre opened about 100 years ago, when people came to watch movies. Now bands play music on its stage.",
+        "spot": "Look, the Wellmont Theatre!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "verona-park",
+      "qid": null,
+      "osm": true,
+      "name": "Verona Park",
+      "kind": "park",
+      "lat": 40.8273,
+      "lon": -74.24522,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/verona-park-day.png",
+        "night": "assets/landmarks/verona-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Verona Park has a big lake in the middle. In summer people ride paddle boats, and ducks paddle along beside them.",
+        "spot": "Look, Verona Park's lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "kips-castle",
+      "qid": null,
+      "osm": true,
+      "name": "Kip's Castle",
+      "kind": "castle",
+      "lat": 40.82897,
+      "lon": -74.22451,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/kips-castle-day.png",
+        "night": "assets/landmarks/kips-castle-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Kip's Castle is a stone house built over 100 years ago to look like a castle. It sits high on a ridge in the trees.",
+        "spot": "Look, it's Kip's Castle!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "yogi-berra-museum-and-learning-center",
+      "qid": null,
+      "osm": true,
+      "name": "Yogi Berra Museum and Learning Center",
+      "kind": "museum",
+      "lat": 40.86839,
+      "lon": -74.19464,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "montclair-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/yogi-berra-museum-and-learning-center-day.png",
+        "night": "assets/landmarks/yogi-berra-museum-and-learning-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This museum is all about Yogi Berra, a famous New York Yankees catcher who lived in Montclair. It sits right next to a ballpark!",
+        "spot": "Look, the Yogi Berra Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "paterson-great-falls",
+      "qid": "Q5599145",
+      "osm": false,
+      "name": "Paterson Great Falls",
+      "kind": "waterfall",
+      "lat": 40.91619,
+      "lon": -74.1816,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "paterson-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/paterson-great-falls-day.png",
+        "night": "assets/landmarks/paterson-great-falls-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Great Falls is one of the biggest waterfalls in the eastern United States. Its rushing water once powered Paterson's mills.",
+        "spot": "Look, the Great Falls!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hinchliffe-stadium",
+      "qid": null,
+      "osm": true,
+      "name": "Hinchliffe Stadium",
+      "kind": "stadium",
+      "lat": 40.91838,
+      "lon": -74.18132,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "paterson-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hinchliffe-stadium-day.png",
+        "night": "assets/landmarks/hinchliffe-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, stars of baseball's Negro Leagues played at Hinchliffe Stadium. It was fixed up and opened again in 2023.",
+        "spot": "Look, Hinchliffe Stadium!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lambert-castle",
+      "qid": "Q6481233",
+      "osm": false,
+      "name": "Lambert Castle",
+      "kind": "castle",
+      "lat": 40.9,
+      "lon": -74.17278,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "paterson-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lambert-castle-day.png",
+        "night": "assets/landmarks/lambert-castle-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lambert Castle was built in 1892 by a man who owned silk mills. It sits on Garret Mountain, looking out over Paterson.",
+        "spot": "Look, Lambert Castle!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "paterson-museum",
+      "qid": "Q7144599",
+      "osm": false,
+      "name": "Paterson Museum",
+      "kind": "museum",
+      "lat": 40.9135,
+      "lon": -74.179,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "paterson-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/paterson-museum-day.png",
+        "night": "assets/landmarks/paterson-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Paterson Museum has one of the very first submarines, built by John Holland. Its building was once a factory that made trains.",
+        "spot": "Look, the Paterson Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "morristown-national-historical-park",
+      "qid": "Q6914128",
+      "osm": false,
+      "name": "Morristown National Historical Park",
+      "kind": "museum",
+      "lat": 40.79639,
+      "lon": -74.46667,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/morristown-national-historical-park-day.png",
+        "night": "assets/landmarks/morristown-national-historical-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "George Washington lived in the Ford Mansion here during the very snowy winter of 1779 and 1780, while his army camped nearby.",
+        "spot": "Look, Washington's Headquarters!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-nonsense",
+      "qid": null,
+      "osm": true,
+      "name": "Fort Nonsense",
+      "kind": "fort",
+      "lat": 40.7936,
+      "lon": -74.48806,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-nonsense-day.png",
+        "night": "assets/landmarks/fort-nonsense-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "During the American Revolution, soldiers built a fort of dirt walls on this hill. Today it's a park with a big view over town.",
+        "spot": "Look, it's Fort Nonsense!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "morristown-green",
+      "qid": "Q6914122",
+      "osm": false,
+      "name": "Morristown Green",
+      "kind": "square",
+      "lat": 40.797,
+      "lon": -74.4811,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/morristown-green-day.png",
+        "night": "assets/landmarks/morristown-green-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Green has been the heart of Morristown since colonial times. George Washington knew it well during the American Revolution.",
+        "spot": "Look, the Morristown Green!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "frelinghuysen-arboretum",
+      "qid": null,
+      "osm": true,
+      "name": "Frelinghuysen Arboretum",
+      "kind": "garden",
+      "lat": 40.8027,
+      "lon": -74.45308,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/frelinghuysen-arboretum-day.png",
+        "night": "assets/landmarks/frelinghuysen-arboretum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Frelinghuysen Arboretum is a big garden full of trees from all over the world, around a white mansion built over 100 years ago.",
+        "spot": "Look, the Frelinghuysen Arboretum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "acorn-hall",
+      "qid": "Q4674550",
+      "osm": false,
+      "name": "Acorn Hall",
+      "kind": "museum",
+      "lat": 40.7967,
+      "lon": -74.4606,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/acorn-hall-day.png",
+        "night": "assets/landmarks/acorn-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Acorn Hall is an old house named after a giant oak tree that grew beside it. Today it's a museum with a pretty garden.",
+        "spot": "Look, it's Acorn Hall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fosterfields-living-historical-farm",
+      "qid": "Q105086212",
+      "osm": false,
+      "name": "Fosterfields Living Historical Farm",
+      "kind": "museum",
+      "lat": 40.80167,
+      "lon": -74.50444,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fosterfields-living-historical-farm-day.png",
+        "night": "assets/landmarks/fosterfields-living-historical-farm-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fosterfields is a real farm where you can see how families farmed about 100 years ago, with farm animals, a big barn and old tools.",
+        "spot": "Look, Fosterfields Farm!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "historic-speedwell",
+      "qid": null,
+      "osm": true,
+      "name": "Historic Speedwell",
+      "kind": "museum",
+      "lat": 40.814,
+      "lon": -74.48018,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/historic-speedwell-day.png",
+        "night": "assets/landmarks/historic-speedwell-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At Speedwell, Alfred Vail and Samuel Morse showed off the telegraph, which sent messages along a wire in dots and dashes!",
+        "spot": "Look, Historic Speedwell!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mayo-performing-arts-center",
+      "qid": "Q16894769",
+      "osm": false,
+      "name": "Mayo Performing Arts Center",
+      "kind": "theatre",
+      "lat": 40.7941,
+      "lon": -74.4781,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mayo-performing-arts-center-day.png",
+        "night": "assets/landmarks/mayo-performing-arts-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Mayo Performing Arts Center opened as a movie theater in 1937. Now families come to see shows, concerts and ballets.",
+        "spot": "Look, the Mayo Performing Arts Center!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "morris-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Morris Museum",
+      "kind": "museum",
+      "lat": 40.7961,
+      "lon": -74.44863,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "morristown-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/morris-museum-day.png",
+        "night": "assets/landmarks/morris-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Morris Museum has a big collection of music boxes and old machines that play music all by themselves!",
+        "spot": "Look, the Morris Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

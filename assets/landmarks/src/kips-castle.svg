@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kip's Castle: the grey stone castle-like mansion on its wooded ridge, with a tall battlemented tower, a round tower and a red-roofed hall. -->
+  <ellipse class="shadow" cx="150" cy="206" rx="100" ry="16"/>
+  <path class="grass ln" d="M12 206 C30 176 70 164 128 162 C186 164 226 176 244 206 Z"/>
+  <path class="grass-dark" d="M20 206 C60 190 196 190 236 206 Z" opacity=".35"/>
+  <!-- the hall -->
+  <path class="steel-dark ln" d="M188 172 L200 165 V104 L188 111 Z"/>
+  <path class="roof-side ln" d="M150 111 L166 86 L200 86 L188 111 Z"/>
+  <path class="steel ln" d="M98 172 V111 H188 V172 Z"/>
+  <path class="roof ln" d="M94 113 L122 84 H166 L150 113 Z"/>
+  <path class="roof ln" d="M146 113 L166 86 L192 113 Z"/>
+  <g class="window"><path d="M108 142 V128 A5 5 0 0 1 118 128 V142 Z M126 142 V128 A5 5 0 0 1 136 128 V142 Z M162 142 V128 A5 5 0 0 1 172 128 V142 Z"/></g>
+  <path class="steel-side ln" d="M144 172 V150 A9 9 0 0 1 162 150 V172 Z"/>
+  <path class="window" d="M147 172 V151 A6 6 0 0 1 159 151 V172 Z"/>
+  <path class="ln-thin" d="M98 124 H188 M98 158 H140"/>
+  <!-- the tall square tower -->
+  <path class="steel-side ln" d="M98 172 L104 168 V58 L98 62 Z"/>
+  <path class="steel ln" d="M62 172 V62 H98 V172 Z"/>
+  <path class="steel ln" d="M58 62 V48 H64 V54 H72 V48 H80 V54 H88 V48 H96 V54 H102 V62 Z"/>
+  <path class="steel-side" d="M58 62 H102 V66 H58 Z"/>
+  <g class="window"><path d="M74 88 V76 A6 6 0 0 1 86 76 V88 Z M74 124 V110 A6 6 0 0 1 86 110 V124 Z"/></g>
+  <path class="steel-dark ln" d="M70 172 V148 A10 10 0 0 1 90 148 V172 Z"/>
+  <!-- the round tower -->
+  <path class="steel ln" d="M188 172 V122 H214 V172 Z"/>
+  <path class="steel-side" d="M204 124 H214 V172 H204 Z" opacity=".9"/>
+  <path class="steel ln" d="M184 122 V112 H190 V116 H198 V112 H204 V116 H212 V112 H218 V122 Z"/>
+  <path class="window" d="M196 146 V136 A4 4 0 0 1 204 136 V146 Z"/>
+  <path class="ln-thin" d="M188 172 H214"/>
+  <!-- the stone wall and trees on the ridge -->
+  <path class="steel-side ln" d="M50 184 L206 184 L210 178 L54 178 Z"/>
+  <path class="steel ln" d="M44 190 H212 V184 H44 Z"/>
+  <g class="tree-dark ln"><circle cx="34" cy="160" r="15"/><circle cx="228" cy="164" r="14"/></g>
+  <g class="tree ln"><circle cx="24" cy="186" r="12"/><circle cx="236" cy="190" r="11"/></g>
+</svg>

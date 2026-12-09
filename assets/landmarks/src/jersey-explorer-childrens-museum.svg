@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jersey Explorer Children's Museum: a friendly two-storey brick building with big windows, a striped awning over the door, and a tower of play blocks on the lawn. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="24" opacity=".35"/>
+  <!-- the building -->
+  <path class="brick-side ln" d="M196 196 L210 187 V92 L196 101 Z"/>
+  <path class="stone-side ln" d="M60 101 L74 92 H210 L196 101 Z"/>
+  <path class="brick ln" d="M60 196 V101 H196 V196 Z"/>
+  <path class="stone ln" d="M57 109 V100 H199 V109 Z"/>
+  <path class="stone" d="M60 146 h136 v4 h-136 z"/>
+  <path class="ln-thin" d="M60 150 H196"/>
+  <!-- upper windows -->
+  <g class="stone ln"><path d="M72 138 V116 H98 V138 Z M115 138 V116 H141 V138 Z M158 138 V116 H184 V138 Z"/></g>
+  <g class="window"><path d="M75 135 V119 H95 V135 Z M118 135 V119 H138 V135 Z M161 135 V119 H181 V135 Z"/></g>
+  <!-- lower windows and the door -->
+  <g class="stone ln"><path d="M70 184 V160 H98 V184 Z M160 184 V160 H188 V184 Z"/></g>
+  <g class="window"><path d="M73 181 V163 H95 V181 Z M163 181 V163 H185 V181 Z"/></g>
+  <path class="stone ln" d="M110 196 V164 H146 V196 Z"/>
+  <path class="window" d="M114 196 V168 H142 V196 Z"/>
+  <path class="ln-thin" d="M128 168 V196"/>
+  <!-- the striped awning -->
+  <path class="gold ln" d="M104 166 L108 154 H148 L152 166 Z"/>
+  <path class="glass" d="M113 154 h7 l-2 12 h-7 z M129 154 h7 l1 12 h-7 z M143 154 h4 l4 12 h-6 z" opacity=".9"/>
+  <path class="ln-thin" d="M104 166 H152"/>
+  <!-- the tower of play blocks -->
+  <path class="glass-side ln" d="M44 206 L52 201 V185 L44 190 Z"/>
+  <path class="glass ln" d="M26 206 V190 H44 V206 Z"/>
+  <path class="glass ln" d="M26 190 L34 185 H52 L44 190 Z"/>
+  <path class="gold-dark ln" d="M42 190 L49 186 V172 L42 176 Z"/>
+  <path class="gold ln" d="M28 190 V176 H42 V190 Z"/>
+  <path class="gold ln" d="M28 176 L35 172 H49 L42 176 Z"/>
+  <path class="roof-side ln" d="M41 176 L46 173 V162 L41 165 Z"/>
+  <path class="roof ln" d="M31 176 V165 H41 V176 Z"/>
+  <path class="roof ln" d="M31 165 L36 162 H46 L41 165 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="226" cy="180" r="13"/></g>
+  <g class="tree ln"><circle cx="216" cy="198" r="10"/></g>
+</svg>

@@ -256,7 +256,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Montclair",
         "East Orange",
@@ -272,7 +272,7 @@
       "radiusKm": 5,
       "minLinks": 2,
       "n": 10,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Morristown",
         "Morris Township"
@@ -345,7 +345,7 @@
       "towns": [
         "Paterson"
       ],
-      "done": null
+      "done": "2026-12-09"
     },
     {
       "id": "fort-lee-nj",

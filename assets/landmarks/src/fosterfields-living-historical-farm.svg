@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fosterfields Living Historical Farm: the big red barn with its gambrel roof and white trim, a tall silo, a wooden fence round the pasture and a field of crops. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="106" ry="18"/>
+  <path class="grass ln" d="M8 150 L248 140 L248 206 L8 206 Z"/>
+  <!-- the crop field -->
+  <path class="gold ln" d="M150 148 L246 144 L246 168 L180 172 Z"/>
+  <path class="ln-thin" d="M164 150 L196 170 M180 148 L212 168 M196 148 L228 167 M212 147 L244 165" opacity=".6"/>
+  <!-- the silo -->
+  <path class="stone-side ln" d="M150 172 V76 H170 V172 Z"/>
+  <path class="stone-dark" d="M162 78 H170 V172 H162 Z" opacity=".6"/>
+  <path class="steel ln" d="M148 78 C148 62 172 62 172 78 Z"/>
+  <path class="ln-thin" d="M150 100 H170 M150 124 H170 M150 148 H170" opacity=".6"/>
+  <!-- the barn -->
+  <path class="brick-side ln" d="M140 186 L156 176 V116 L140 126 Z"/>
+  <path class="roof-side ln" d="M112 82 L128 72 L148 90 L156 116 L140 126 L132 98 Z"/>
+  <path class="brick ln" d="M40 186 V126 H140 V186 Z"/>
+  <path class="steel-dark ln" d="M34 128 L50 96 L90 80 L130 96 L146 128 Z"/>
+  <path class="steel-side" d="M50 96 L90 80 L130 96 Z" opacity=".7"/>
+  <path class="stone ln" d="M76 186 V146 H104 V186 Z"/>
+  <path class="ln-thin" d="M76 146 L104 186 M104 146 L76 186"/>
+  <path class="window" d="M82 106 h16 v12 h-16 z"/>
+  <path class="stone" d="M80 104 h20 v2 h-20 z"/>
+  <g class="window"><path d="M50 140 h10 v10 h-10 z M120 140 h10 v10 h-10 z"/></g>
+  <!-- the fence -->
+  <path class="roof-side ln" d="M12 200 V180 M40 202 V182 M68 204 V184 M96 204 V184 M124 204 V184 M152 202 V182 M180 200 V180 M208 198 V178 M236 196 V176"/>
+  <path class="roof-side ln" d="M10 186 C80 192 170 190 240 182 M10 196 C80 200 170 198 240 192"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="214" cy="120" r="16"/><circle cx="24" cy="132" r="12"/></g>
+  <g class="tree ln"><circle cx="232" cy="134" r="12"/></g>
+</svg>

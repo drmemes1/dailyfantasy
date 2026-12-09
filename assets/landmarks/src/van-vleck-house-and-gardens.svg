@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Van Vleck House and Gardens: the cream stucco Mediterranean-style villa with its red tile roof and arched loggia, above formal garden beds, hedges and a path. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="118" ry="38"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="26" opacity=".35"/>
+  <!-- the villa -->
+  <path class="stone-side ln" d="M196 148 L210 139 V82 L196 91 Z"/>
+  <path class="roof-side ln" d="M50 92 L70 70 H222 L210 84 L196 92 Z"/>
+  <path class="roof ln" d="M44 94 L68 70 L94 94 Z"/>
+  <path class="stone ln" d="M52 148 V92 H196 V148 Z"/>
+  <path class="roof ln" d="M46 96 L52 90 H200 L196 96 Z"/>
+  <!-- the tower at the left -->
+  <path class="stone ln" d="M52 148 V78 H86 V148 Z"/>
+  <path class="roof ln" d="M48 80 L69 60 L90 80 Z"/>
+  <path class="window" d="M63 102 V92 A6 6 0 0 1 75 92 V102 Z"/>
+  <!-- upper windows -->
+  <g class="window"><path d="M100 118 V104 H110 V118 Z M124 118 V104 H134 V118 Z M148 118 V104 H158 V118 Z M172 118 V104 H182 V118 Z"/></g>
+  <!-- the arched loggia -->
+  <g class="window">
+    <path d="M98 148 V134 A7 7 0 0 1 112 134 V148 Z M118 148 V134 A7 7 0 0 1 132 134 V148 Z M138 148 V134 A7 7 0 0 1 152 134 V148 Z M158 148 V134 A7 7 0 0 1 172 134 V148 Z"/>
+  </g>
+  <path class="ln-thin" d="M92 124 H190"/>
+  <path class="window" d="M62 148 V128 A7 7 0 0 1 76 128 V148 Z"/>
+  <!-- terrace -->
+  <path class="stone-side ln" d="M40 156 L52 148 H210 L198 156 Z"/>
+  <!-- the garden: path, hedges and flower beds -->
+  <path class="sand ln" d="M112 156 H136 L150 226 H100 Z"/>
+  <g class="tree-dark ln">
+    <path d="M34 166 H104 L100 176 H28 Z M146 166 H214 L222 176 H150 Z"/>
+  </g>
+  <g class="grass ln">
+    <path d="M26 182 H98 L94 210 H18 Z M154 182 H226 L234 210 H158 Z"/>
+  </g>
+  <g class="brick"><circle cx="36" cy="190" r="4"/><circle cx="52" cy="196" r="4"/><circle cx="70" cy="190" r="4"/><circle cx="86" cy="198" r="4"/><circle cx="168" cy="190" r="4"/><circle cx="186" cy="198" r="4"/><circle cx="204" cy="190" r="4"/><circle cx="220" cy="198" r="4"/></g>
+  <g class="gold"><circle cx="44" cy="202" r="3.5"/><circle cx="62" cy="202" r="3.5"/><circle cx="78" cy="204" r="3.5"/><circle cx="176" cy="204" r="3.5"/><circle cx="196" cy="204" r="3.5"/><circle cx="212" cy="190" r="3.5"/></g>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="24" cy="126" r="14"/><circle cx="232" cy="130" r="14"/></g>
+  <g class="tree ln"><circle cx="34" cy="146" r="12"/><circle cx="222" cy="150" r="12"/></g>
+</svg>

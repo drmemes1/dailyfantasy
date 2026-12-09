@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Montclair Art Museum: the pale neoclassical museum with its columned porch, triangular pediment and wide front steps, on a lawn with trees. -->
+  <ellipse class="shadow" cx="154" cy="214" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="114" ry="24" opacity=".35"/>
+  <!-- the main block -->
+  <path class="stone-side ln" d="M214 190 L228 181 V95 L214 104 Z"/>
+  <path class="stone-side ln" d="M28 104 L42 95 H228 L214 104 Z"/>
+  <path class="stone ln" d="M28 190 V104 H214 V190 Z"/>
+  <path class="stone ln" d="M25 113 V103 H217 V113 Z"/>
+  <path class="stone-dark" d="M28 176 h186 v4 h-186 z" opacity=".5"/>
+  <!-- tall windows in the wings -->
+  <g class="stone-side ln">
+    <path d="M38 166 V126 H56 V166 Z M62 166 V126 H76 V166 Z M166 166 V126 H180 V166 Z M186 166 V126 H204 V166 Z"/>
+  </g>
+  <g class="window">
+    <path d="M41 163 V129 H53 V163 Z M65 163 V129 H73 V163 Z M169 163 V129 H177 V163 Z M189 163 V129 H201 V163 Z"/>
+  </g>
+  <!-- the columned porch -->
+  <path class="stone-dark ln" d="M82 182 V118 H160 V182 Z"/>
+  <path class="window" d="M113 182 V150 A8 8 0 0 1 129 150 V182 Z"/>
+  <path class="stone-side ln" d="M74 116 L121 76 L168 116 Z"/>
+  <path class="stone ln" d="M86 111 L121 82 L156 111 Z"/>
+  <circle class="stone-side ln" cx="121" cy="100" r="5"/>
+  <path class="stone ln" d="M72 124 V114 H170 V124 Z"/>
+  <g class="stone ln">
+    <path d="M84 182 V124 H92 V182 Z M98 182 V124 H106 V182 Z M136 182 V124 H144 V182 Z M150 182 V124 H158 V182 Z"/>
+  </g>
+  <g class="stone-side" opacity=".8">
+    <path d="M89 180 V126 H92 V180 Z M103 180 V126 H106 V180 Z M141 180 V126 H144 V180 Z M155 180 V126 H158 V180 Z"/>
+  </g>
+  <!-- the front steps -->
+  <path class="stone ln" d="M78 188 V182 H164 V188 Z"/>
+  <path class="stone ln" d="M72 194 V188 H170 V194 Z"/>
+  <path class="stone-side ln" d="M66 200 V194 H176 V200 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="20" cy="178" r="13"/><circle cx="238" cy="186" r="12"/></g>
+  <g class="tree ln"><circle cx="30" cy="196" r="11"/><circle cx="226" cy="202" r="10"/></g>
+</svg>

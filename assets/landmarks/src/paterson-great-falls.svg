@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Paterson Great Falls: the wide curtain of the Passaic River pouring into a rocky chasm, white spray below, the footbridge over the gorge and an old brick mill on the bank. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <!-- the river above the falls -->
+  <path class="water ln" d="M40 70 C90 60 170 60 222 72 L214 104 L48 104 Z"/>
+  <path class="stone" d="M80 78 h20 v2 h-20 z M140 74 h24 v2 h-24 z" opacity=".7"/>
+  <!-- the far cliff (behind the falls) -->
+  <path class="stone-dark ln" d="M40 104 H216 L212 118 H44 Z"/>
+  <!-- the falls -->
+  <path class="water ln" d="M48 104 C90 98 170 98 214 104 L210 170 C196 178 186 168 174 176 C160 168 148 180 134 172 C120 180 104 168 92 176 C78 168 66 178 52 170 Z"/>
+  <g class="stone" opacity=".85"><path d="M64 108 h3 v60 h-3 z M86 108 h3 v52 h-3 z M108 108 h3 v62 h-3 z M132 108 h3 v56 h-3 z M156 108 h3 v62 h-3 z M180 108 h3 v54 h-3 z M200 108 h3 v60 h-3 z"/></g>
+  <path class="water-dark" d="M52 140 H210 V176 H52 Z" opacity=".4"/>
+  <!-- the spray and the pool below -->
+  <path class="water ln" d="M30 176 H226 L240 204 C180 214 80 214 16 204 Z"/>
+  <path class="water-dark" d="M24 198 C80 208 180 208 236 198 L240 204 C180 214 80 214 16 204 Z" opacity=".7"/>
+  <g class="stone" opacity=".9"><circle cx="64" cy="178" r="9"/><circle cx="88" cy="174" r="10"/><circle cx="114" cy="178" r="9"/><circle cx="138" cy="174" r="10"/><circle cx="164" cy="178" r="9"/><circle cx="188" cy="175" r="10"/><circle cx="208" cy="179" r="8"/></g>
+  <!-- the rocky sides of the gorge -->
+  <path class="stone-side ln" d="M8 206 L14 60 L48 68 L54 104 L50 178 L34 206 Z"/>
+  <path class="stone-dark" d="M20 120 L40 116 L44 140 L24 146 Z M18 170 L36 166 L38 188 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M248 206 L242 66 L214 72 L210 104 L212 178 L226 206 Z"/>
+  <path class="stone-dark" d="M226 120 L238 118 L240 150 L228 152 Z" opacity=".7"/>
+  <!-- the footbridge over the gorge -->
+  <path class="steel-side ln" d="M26 138 L236 138 L236 144 L26 144 Z"/>
+  <path class="cable ln-thin" d="M26 130 H236 M40 130 V138 M70 130 V138 M100 130 V138 M130 130 V138 M160 130 V138 M190 130 V138 M220 130 V138"/>
+  <!-- the old brick mill on the left bank -->
+  <path class="brick-side ln" d="M50 66 L58 61 V30 L50 35 Z"/>
+  <path class="brick ln" d="M16 66 V35 H50 V66 Z"/>
+  <path class="roof ln" d="M12 37 L20 28 H58 L50 37 Z"/>
+  <g class="window"><path d="M21 42 h6 v8 h-6 z M30 42 h6 v8 h-6 z M39 42 h6 v8 h-6 z M21 54 h6 v8 h-6 z M30 54 h6 v8 h-6 z M39 54 h6 v8 h-6 z"/></g>
+  <path class="brick ln" d="M52 28 V8 H60 V28 Z"/>
+  <!-- trees on the right bank -->
+  <g class="tree-dark ln"><circle cx="230" cy="54" r="14"/><circle cx="206" cy="52" r="11"/></g>
+  <g class="tree ln"><circle cx="242" cy="72" r="10"/></g>
+</svg>

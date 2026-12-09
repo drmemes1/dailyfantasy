@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mayo Performing Arts Center: the 1930s theatre with its pale front, tall windows, a bright marquee over the doors and a tall vertical sign, the big auditorium rising behind. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="98" ry="18" opacity=".7"/>
+  <!-- the auditorium behind -->
+  <path class="brick-side ln" d="M214 150 L226 143 V62 L214 69 Z"/>
+  <path class="roof-side ln" d="M110 69 L122 62 H226 L214 69 Z"/>
+  <path class="brick ln" d="M110 150 V69 H214 V150 Z"/>
+  <!-- the front -->
+  <path class="stone-side ln" d="M174 200 L186 193 V91 L174 98 Z"/>
+  <path class="stone-side ln" d="M50 98 L62 91 H186 L174 98 Z"/>
+  <path class="stone ln" d="M50 200 V98 H174 V200 Z"/>
+  <path class="stone-side" d="M50 98 H174 V106 H50 Z"/>
+  <path class="ln-thin" d="M50 106 H174"/>
+  <g class="stone-side ln"><path d="M66 144 V114 H84 V144 Z M103 144 V114 H121 V144 Z M140 144 V114 H158 V144 Z"/></g>
+  <g class="window"><path d="M69 141 V117 H81 V141 Z M106 141 V117 H118 V141 Z M143 141 V117 H155 V141 Z"/></g>
+  <!-- the marquee -->
+  <path class="steel-side ln" d="M176 172 L186 166 V152 L176 158 Z"/>
+  <path class="roof ln" d="M40 158 L50 152 H186 L176 158 Z"/>
+  <path class="roof-side ln" d="M40 172 V158 H176 V172 Z"/>
+  <path class="window" d="M48 161 h120 v8 h-120 z"/>
+  <!-- the doors -->
+  <path class="stone-dark ln" d="M62 200 V176 H162 V200 Z"/>
+  <g class="window"><path d="M70 200 V182 H86 V200 Z M94 200 V182 H110 V200 Z M116 200 V182 H132 V200 Z M140 200 V182 H156 V200 Z"/></g>
+  <!-- the tall vertical sign -->
+  <path class="roof-side ln" d="M104 150 L110 146 V52 L104 56 Z"/>
+  <path class="roof ln" d="M92 150 V56 H104 V150 Z"/>
+  <g class="window"><circle cx="98" cy="66" r="2.5"/><circle cx="98" cy="80" r="2.5"/><circle cx="98" cy="94" r="2.5"/><circle cx="98" cy="108" r="2.5"/><circle cx="98" cy="122" r="2.5"/><circle cx="98" cy="136" r="2.5"/></g>
+  <path class="gold ln" d="M90 56 L98 44 L106 56 Z"/>
+</svg>

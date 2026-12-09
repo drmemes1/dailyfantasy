@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hinchliffe Stadium: the curved cream Art Deco concrete grandstand with arched openings and a coloured tile band, wrapped round its green field and running track. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="106" ry="20"/>
+  <!-- the field and track inside -->
+  <ellipse class="sand ln" cx="128" cy="168" rx="104" ry="38"/>
+  <ellipse class="grass ln" cx="128" cy="170" rx="82" ry="26"/>
+  <path class="ln-thin" d="M128 144 V196"/>
+  <ellipse class="ln-thin" cx="128" cy="170" rx="12" ry="5"/>
+  <!-- the grandstand: seats seen from above, curving round the back -->
+  <path class="stone-side ln" d="M18 168 C18 118 238 118 238 168 L222 168 C222 136 34 136 34 168 Z"/>
+  <path class="steel ln" d="M34 168 C34 136 222 136 222 168 L210 168 C210 146 46 146 46 168 Z"/>
+  <path class="ln-thin" d="M40 156 C60 138 196 138 216 156"/>
+  <!-- the outer wall, raised above the seats -->
+  <path class="stone ln" d="M14 170 L14 118 C14 72 242 72 242 118 L242 170 L226 170 L226 124 C226 92 30 92 30 124 L30 170 Z"/>
+  <path class="brick" d="M15 120 C15 82 241 82 241 120 L241 128 C241 92 15 92 15 128 Z" opacity=".9"/>
+  <path class="gold" d="M30 128 C40 104 216 104 226 128 L226 132 C214 110 42 110 30 132 Z"/>
+  <!-- arched openings along the wall -->
+  <g class="window">
+    <path d="M18 166 V146 A4 4 0 0 1 26 146 V166 Z M230 166 V146 A4 4 0 0 1 238 146 V166 Z"/>
+    <path d="M44 100 V90 A4 4 0 0 1 52 90 V98 Z M72 90 V82 A4 4 0 0 1 80 82 V89 Z M100 86 V78 A4 4 0 0 1 108 78 V85 Z M124 85 V77 A4 4 0 0 1 132 77 V85 Z M148 85 V78 A4 4 0 0 1 156 78 V86 Z M176 89 V82 A4 4 0 0 1 184 82 V90 Z M204 98 V90 A4 4 0 0 1 212 90 V100 Z"/>
+  </g>
+  <path class="stone-side ln" d="M226 170 L242 170 L242 178 L226 178 Z M14 170 L30 170 L30 178 L14 178 Z"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Paterson Museum: the long red-brick locomotive works building with rows of arched windows, a raised roof lantern and a tall brick chimney. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="102" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="114" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="100" ry="18" opacity=".7"/>
+  <!-- the chimney -->
+  <path class="brick-side ln" d="M206 110 L212 106 V26 L206 30 Z"/>
+  <path class="brick ln" d="M192 110 V30 H206 V110 Z"/>
+  <path class="stone ln" d="M189 34 V26 H209 V34 Z"/>
+  <!-- the long building -->
+  <path class="brick-side ln" d="M210 196 L224 187 V107 L210 116 Z"/>
+  <path class="roof-side ln" d="M28 116 L44 98 H226 L210 116 Z"/>
+  <path class="brick ln" d="M28 196 V116 H210 V196 Z"/>
+  <!-- the roof lantern -->
+  <path class="brick ln" d="M64 107 V94 H190 V107 Z"/>
+  <path class="roof ln" d="M60 95 L72 86 H198 L190 95 Z"/>
+  <g class="window"><path d="M70 104 V98 H80 V104 Z M88 104 V98 H98 V104 Z M106 104 V98 H116 V104 Z M124 104 V98 H134 V104 Z M142 104 V98 H152 V104 Z M160 104 V98 H170 V104 Z M178 104 V98 H186 V104 Z"/></g>
+  <path class="stone" d="M28 150 h182 v4 h-182 z"/>
+  <path class="ln-thin" d="M28 154 H210"/>
+  <!-- upper arched windows -->
+  <g class="window">
+    <path d="M38 144 V128 A6 6 0 0 1 50 128 V144 Z M60 144 V128 A6 6 0 0 1 72 128 V144 Z M82 144 V128 A6 6 0 0 1 94 128 V144 Z M104 144 V128 A6 6 0 0 1 116 128 V144 Z M126 144 V128 A6 6 0 0 1 138 128 V144 Z M148 144 V128 A6 6 0 0 1 160 128 V144 Z M170 144 V128 A6 6 0 0 1 182 128 V144 Z M192 144 V128 A6 6 0 0 1 204 128 V144 Z"/>
+  </g>
+  <!-- lower windows and the big arched doorway -->
+  <g class="window">
+    <path d="M38 188 V170 A6 6 0 0 1 50 170 V188 Z M60 188 V170 A6 6 0 0 1 72 170 V188 Z M82 188 V170 A6 6 0 0 1 94 170 V188 Z M148 188 V170 A6 6 0 0 1 160 170 V188 Z M170 188 V170 A6 6 0 0 1 182 170 V188 Z M192 188 V170 A6 6 0 0 1 204 170 V188 Z"/>
+  </g>
+  <path class="stone ln" d="M104 196 V174 A15 15 0 0 1 134 174 V196 Z"/>
+  <path class="stone-dark ln" d="M108 196 V175 A11 11 0 0 1 130 175 V196 Z"/>
+</svg>
