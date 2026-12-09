@@ -1,13 +1,22 @@
 // Chest mini-games (docs/MINIGAMES.md): the games there are, and opening a chest. Built into surprises.js, so it loads
 // only with the surprises flag, and a chest starts a game only with the chestGames flag on.
-import { DEFAULT_CONFIG, pickGame, play, type Config, type GameDef, type Host, type Played, type Rarity } from './engine';
+import { ctxOf, DEFAULT_CONFIG, pickGame, play, type Config, type GameDef, type Host, type Item, type Played, type Rarity } from './engine';
 import { dice } from './games/dice';
+import { riddle } from './games/riddle';
+import { echo } from './games/echo';
+import { egg } from './games/egg';
+import { tune } from './games/tune';
+import { scrap } from './games/scrap';
+import { compass } from './games/compass';
+import { story } from './games/story';
+import { potion } from './games/potion';
+import { chicken } from './games/chicken';
 
 export * from './engine';
-export { sound, OWN_SOUNDS } from './sfx';
+export { sound, notes, OWN_SOUNDS, parseNotes } from './sfx';
 
 /** Every game. A new game is one definition added here plus its content: the engine does not change. */
-export const GAMES: GameDef<any>[] = [dice];
+export const GAMES: GameDef<any>[] = [dice, riddle, echo, egg, tune, scrap, compass, story, potion, chicken];
 
 /** Reads the config from content (content/minigames.json, or the Studio once it is published), over the defaults. */
 export function configFrom(c: Partial<Config> | null | undefined): Config {
@@ -18,12 +27,13 @@ export function configFrom(c: Partial<Config> | null | undefined): Config {
  * A chest opened: the loot table picks a game (never the last one again), and it is played to the end.
  * null when no game can be played (all off, or nothing to play); the chest then gives its usual prize.
  */
-export async function openChest(h: Host, o: { rarity: Rarity; key: string; cfg?: Config; game?: string; item?: unknown }): Promise<Played | null> {
+export async function openChest(h: Host, o: { rarity: Rarity; key: string; cfg?: Config; game?: string; item?: unknown; content?: Item }): Promise<Played | null> {
   const cfg = o.cfg ?? DEFAULT_CONFIG, saved = h.saved.get();
-  const probe = (g: GameDef<any>) => g.pick({ rarity: o.rarity, rand: () => h.rand(), results: [], saved, sound: async () => {} }) != null;
+  const probe = (g: GameDef<any>) => g.pick(ctxOf(h, o.rarity, [], saved)) != null;
   const game = o.game ? GAMES.find(g => g.id === o.game) ?? null : pickGame(o.rarity, GAMES, cfg, saved.last, () => h.rand(), probe);
   if (!game) return null;
-  const item = o.item ?? game.pick({ rarity: o.rarity, rand: () => h.rand(), results: [], saved, sound: async () => {} });
+  const ctx = ctxOf(h, o.rarity, [], saved);
+  const item = o.item ?? (o.content && game.from ? game.from(o.content, ctx) : null) ?? game.pick(ctx);
   if (item == null) return null;
   return play(h, game, item, { rarity: o.rarity, key: o.key, cfg });
 }

@@ -8,6 +8,8 @@
 // are switched off for the frame.
 import type { Ctx } from './catalog';
 import { card, empty, h, toast } from './ui';
+import { chestPanel } from './minigames';
+import type { Row } from './api';
 
 export interface RouteInfo { name: string; about: string; miles: number; minutes: number; parks: boolean }
 interface GameEvent { type: string; at: number; [k: string]: any }
@@ -78,6 +80,7 @@ export async function simulatorPage(_ctx: Ctx) {
   const seed = h('input', { type: 'number', min: '1', value: String(1 + Math.floor(Math.random() * 99999)), 'aria-label': 'Seed' });
   const withSpeed = h('input', { type: 'checkbox', checked: true, 'aria-label': 'The browser reports speed' });
   const offline = h('input', { type: 'checkbox', 'aria-label': 'Offline', disabled: true });
+  const chests = h('input', { type: 'checkbox', 'aria-label': 'Chest games on' });   // off by default, as for families today
   const about = h('p', { class: 'muted small' });
   const showAbout = () => {
     const r = routes.find(x => x.name === route.value)!;
@@ -98,14 +101,14 @@ export async function simulatorPage(_ctx: Ctx) {
   const end = () => {
     run?.stop(); run = null;
     stop.disabled = true; load.disabled = false; offline.disabled = true; offline.checked = false;
-    for (const el of [route, speed, seed, withSpeed]) el.disabled = false;
+    for (const el of [route, speed, seed, withSpeed, chests]) el.disabled = false;
   };
   load.onclick = () => {
     end();
     timeline.replaceChildren(); summary.replaceChildren();
-    run = new Run({ route: route.value, speed: Number(speed.value), seed: Number(seed.value) || 1, noSpeed: !withSpeed.checked }, stage, timeline, summary);
+    run = new Run({ route: route.value, speed: Number(speed.value), seed: Number(seed.value) || 1, noSpeed: !withSpeed.checked, chests: chests.checked }, stage, timeline, summary);
     stop.disabled = false; load.disabled = true; offline.disabled = false;
-    for (const el of [route, speed, seed, withSpeed]) el.disabled = true;
+    for (const el of [route, speed, seed, withSpeed, chests]) el.disabled = true;
   };
   stop.onclick = () => { end(); stage.replaceChildren(empty('Stopped. This browser\'s game data is back as it was.')); toast('Stopped: game data put back'); };
   offline.onchange = () => run?.setOffline(offline.checked);
@@ -117,12 +120,14 @@ export async function simulatorPage(_ctx: Ctx) {
     h('p', { class: 'intro' }, 'Drives the real game along a route, faster than real time, and shows what it does: encounters, Juniper\'s clips, parking and what happens without a network. Pick riders and chattiness in the game\'s own setup screen. Nothing here reaches families, and the game data on this browser is put back afterwards.'),
     card('Drive',
       h('div', { class: 'toolbar sim' }, lab('Route', route), lab('Speed', speed), lab('Seed (same seed, same drive)', seed),
-        h('label', { class: 'check' }, withSpeed, 'Browser reports speed'), h('label', { class: 'check' }, offline, 'Offline')),
+        h('label', { class: 'check' }, withSpeed, 'Browser reports speed'), h('label', { class: 'check' }, offline, 'Offline'),
+        h('label', { class: 'check', title: 'Turns on the surprises, chestGames and economy flags for this run' }, chests, 'Chest games')),
       about, h('div', { class: 'toolbar' }, load, stop)),
-    h('div', { class: 'sim-grid' }, stage, card('What happened', summary, timeline)));
+    h('div', { class: 'sim-grid' }, stage, card('What happened', summary, timeline)),
+    chestPanel(_ctx, o => !!run?.openChest(o)));
 }
 
-interface RunOptions { route: string; speed: number; seed: number; noSpeed: boolean }
+interface RunOptions { route: string; speed: number; seed: number; noSpeed: boolean; chests?: boolean }
 
 /** One simulated drive: the game in a frame, watched until stop(). */
 class Run {
@@ -139,6 +144,7 @@ class Run {
   constructor(private o: RunOptions, stage: HTMLElement, private list: HTMLElement, private summary: HTMLElement) {
     const q = new URLSearchParams({ sim: o.route, speed: String(o.speed), seed: String(o.seed) });
     if (o.noSpeed) q.set('nospeed', '1');
+    if (o.chests) q.set('flags', 'surprises,chestGames,economy');
     this.frame = h('iframe', { class: 'sim-frame', title: 'The game, simulated', src: `/?${q}`,
       allow: "microphone 'none'; geolocation 'none'; camera 'none'" }) as HTMLIFrameElement;
     stage.replaceChildren(h('p', { class: 'sim-tip' }, 'Set up riders and chattiness in the game below, then press its own Start the trip button: browsers only play Juniper\'s voice after a real tap.'), this.frame);
@@ -190,6 +196,19 @@ class Run {
     }
     this.seenResources = res.length;
     this.draw();
+  }
+
+  /** Opens a chest in the running game (src/surprises: GrooStudioChest), with a Library item as the game gets it. */
+  openChest(o: { rarity: string; game: string; item?: Row; answers: string; pool?: Row[] }): boolean {
+    const w = this.win();
+    if (!w || this.t0 == null || !this.o.chests) return false;
+    const it = o.item;
+    // as the content build hands an item to the game (tools/build_content.py, chest_item)
+    const asItem = (r: Row) => ({ id: r.id, type: r.type, text: String(r.data?.card ?? ''), answer: r.data?.answer ?? null, accept: r.data?.accept ?? [], difficulty: r.level ?? null, data: r.data ?? {} });
+    w.GrooStudioChest = { rarity: o.rarity, game: o.game, answers: o.answers, item: it ? asItem(it) : undefined,
+      pool: (o.pool ?? []).filter(r => r.id !== it?.id).map(asItem) };
+    this.add({ at: this.nowSafe(), kind: 'note', text: `Chest opened: ${o.game}${it ? ` with ${it.id}` : ''} (${o.rarity}, riders ${o.answers})` });
+    return true;
   }
 
   setOffline(on: boolean) {

@@ -32,7 +32,9 @@ module.exports = [
     // the page's one hook into the surprise layer (v:()=>voice), about 0.1 KB; the games are in surprises.js.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
     // Landmark discovery and the landmark fact panel (about 0.4 KB) run on every drive with landmark_art on; handing a chest to the mini-games, about 0.1 KB.
-    c.ok(bytes <= 186800, `the start-up scripts did not grow (${bytes} bytes)`);
+    // The chest games' type names (about 0.07 KB), so the start-up content check accepts published chest items; their
+    // descriptions stay out of the start-up code.
+    c.ok(bytes <= 186900, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -288,7 +290,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Library', 'an old #/questions address opens the Library');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,Library,World,Collections,Landmarks,Garage,Expeditions,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 244, 247)', 'light by default (the page colour #F3F4F7)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
@@ -421,7 +423,7 @@ module.exports = [
     await p.goto(U + 'admin?demo#/library/coverage/encounter');
     await p.waitForSelector('text=Encounters by type and difficulty');
     const enc = await p.$$eval('tbody tr', rows => rows.map(r => r.cells[0].textContent));
-    c.ok(enc.some(t => t.startsWith('trivia')) && enc.some(t => t.startsWith('place_fact')) && enc.some(t => /^riddle.*planned/.test(t)) && !enc.some(t => /^(line|callsign)/.test(t)),
+    c.ok(enc.some(t => t.startsWith('trivia')) && enc.some(t => t.startsWith('place_fact')) && enc.some(t => /^sound.*planned/.test(t)) && enc.some(t => /^riddle/.test(t) && !/planned/.test(t)) && !enc.some(t => /^(line|callsign)/.test(t)),
       'coverage by encounter type lists what the build carries, marks planned types, and leaves out Juniper\'s own lines');
 
     await p.goto(U + 'admin?demo#/library/requests');

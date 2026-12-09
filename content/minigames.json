@@ -1,26 +1,43 @@
 {
-  "about": "Chest mini-games (docs/MINIGAMES.md). lines: everything Juniper says in the games. Each id names its recording (never change an id once published); card is shown on the surprise card, say is spoken (recorded by the build). config: which games are on, which chest rarities drop each game and how often (weights), and the gems for a full game and for a game with no right answer. Never anything for speed.",
+  "about": "Chest mini-games (docs/MINIGAMES.md). lines: everything Juniper says in the games. Each id names its recording (never change an id once published); card is shown on the surprise card, say is spoken (recorded by the build). config: which games are on, which chest rarities drop each game and how often (weights), the gems for a full game and for a game with no right answer, and the bonus for a finished set. Never anything for speed.",
   "config": {
     "enabled": {
-      "dice": true
+      "dice": true,
+      "riddle": true,
+      "echo": true,
+      "egg": true,
+      "tune": true,
+      "scrap": true,
+      "compass": true,
+      "story": true,
+      "potion": true,
+      "chicken": true
     },
     "loot": {
       "common": {
         "dice": 3,
         "riddle": 3,
-        "echo": 2
+        "echo": 2,
+        "compass": 2,
+        "scrap": 2,
+        "potion": 2,
+        "story": 1,
+        "chicken": 1
       },
       "rare": {
         "riddle": 2,
         "echo": 2,
         "egg": 3,
         "tune": 3,
-        "dice": 1
+        "dice": 1,
+        "scrap": 2,
+        "story": 2
       },
       "golden": {
         "egg": 3,
         "tune": 3,
-        "echo": 1
+        "echo": 1,
+        "scrap": 2
       }
     },
     "gems": {
@@ -37,7 +54,8 @@
         "none": 3
       }
     },
-    "duplicateGems": 3
+    "duplicateGems": 3,
+    "setBonus": 10
   },
   "lines": {
     "mg_open_common": {
@@ -217,8 +235,8 @@
       "say": "The goblin bows. \"You win this one!\""
     },
     "mg_goblin_lose_2": {
-      "card": "The goblin claps his knobbly hands. \"Too quick for me!\"",
-      "say": "The goblin claps his knobbly hands. \"Too quick for me!\""
+      "card": "The goblin claps his knobbly hands. \"Too clever for me!\"",
+      "say": "The goblin claps his knobbly hands. \"Too clever for me!\""
     },
     "mg_goblin_lose_3": {
       "card": "The goblin tips his hat. \"Well done, well done!\"",
@@ -387,6 +405,378 @@
     "mg_n_36": {
       "card": "36",
       "say": "thirty-six"
+    },
+    "mg_set_done": {
+      "card": "A whole set!",
+      "say": "You finished the whole set! Here are bonus gems!"
+    },
+    "mg_vote_a": {
+      "card": "Cheer for…",
+      "say": "Cheer for…"
+    },
+    "mg_vote_b": {
+      "card": "…or cheer for…",
+      "say": "Or cheer for…"
+    },
+    "mg_vote_picked": {
+      "card": "The cheers say…",
+      "say": "The cheers say…"
+    },
+    "mg_riddle_intro": {
+      "card": "A locked box!",
+      "say": "A locked box! It only opens for a riddle. Ready?"
+    },
+    "mg_box_opens": {
+      "card": "The box clicks open!",
+      "say": "Click! The box pops open!"
+    },
+    "mg_box_opens_anyway": {
+      "card": "The box opens anyway!",
+      "say": "And the box opens anyway, because you tried so hard!"
+    },
+    "mg_riddle_end": {
+      "card": "Riddle masters!",
+      "say": "What riddle masters!"
+    },
+    "mg_echo_intro": {
+      "card": "An echo shell!",
+      "say": "An echo shell! I play some sounds, and you say them back in the same order."
+    },
+    "mg_echo_listen": {
+      "card": "Listen…",
+      "say": "That was…"
+    },
+    "mg_echo_your_go": {
+      "card": "Your go! Say them back.",
+      "say": "Your go! Say them back."
+    },
+    "mg_echo_first": {
+      "card": "It started with…",
+      "say": "It started with…"
+    },
+    "mg_echo_end": {
+      "card": "What great ears!",
+      "say": "What amazing ears you all have!"
+    },
+    "mg_egg_hum": {
+      "card": "Hum to warm the egg!",
+      "say": "Everybody hum or sing to warm it up. Any song you like!"
+    },
+    "mg_egg_hum_more": {
+      "card": "Keep humming!",
+      "say": "Keep humming! It's getting warmer."
+    },
+    "mg_egg_hum_louder": {
+      "card": "A bit more!",
+      "say": "A little more humming… nearly there!"
+    },
+    "mg_egg_crack": {
+      "card": "Crack… crack…",
+      "say": "Crack… crack… it's hatching!"
+    },
+    "mg_egg_hatch": {
+      "card": "It hatched!",
+      "say": "Look who it is!"
+    },
+    "mg_tune_intro": {
+      "card": "A music box!",
+      "say": "A music box! Listen to the tune. Do you know what it is?"
+    },
+    "mg_tune_what": {
+      "card": "What tune is it?",
+      "say": "What tune is it?"
+    },
+    "mg_tune_more": {
+      "card": "Here's a bit more…",
+      "say": "Here's a bit more…"
+    },
+    "mg_tune_more_2": {
+      "card": "A bit more…",
+      "say": "Listen, here's even more…"
+    },
+    "mg_tune_last": {
+      "card": "The whole tune!",
+      "say": "Here's the whole tune!"
+    },
+    "mg_tune_yes": {
+      "card": "Yes! It's…",
+      "say": "Yes! It's…"
+    },
+    "mg_tune_end": {
+      "card": "What music lovers!",
+      "say": "What wonderful music lovers you are!"
+    },
+    "mg_scrap_passengers": {
+      "card": "Spotting is for passengers.",
+      "say": "Spotting is just for passengers. The driver keeps their eyes on the road!"
+    },
+    "mg_scrap_found_it": {
+      "card": "Shout \"found it!\"",
+      "say": "Shout found it when you spot it!"
+    },
+    "mg_scrap_look": {
+      "card": "Keep looking!",
+      "say": "Keep looking out of your window. It might be just around the corner!"
+    },
+    "mg_scrap_next": {
+      "card": "On to the next clue!",
+      "say": "That one's hiding today. On to the next clue!"
+    },
+    "mg_scrap_yes": {
+      "card": "Found it!",
+      "say": "Found it! Brilliant spotting!"
+    },
+    "mg_scrap_end": {
+      "card": "The scrap is complete!",
+      "say": "You finished the scrap! It goes into your treasure map."
+    },
+    "mg_compass_intro": {
+      "card": "A magic compass!",
+      "say": "A magic compass! It spins and spins, and points at something."
+    },
+    "mg_spot_passengers": {
+      "card": "Passengers, look out!",
+      "say": "Passengers, look out of your windows. The driver keeps watching the road!"
+    },
+    "mg_compass_spy": {
+      "card": "I spy with my magic compass…",
+      "say": "I spy with my magic compass, something…"
+    },
+    "mg_side_left": {
+      "card": "on the left",
+      "say": "on the left"
+    },
+    "mg_side_right": {
+      "card": "on the right",
+      "say": "on the right"
+    },
+    "mg_side_ahead": {
+      "card": "up ahead",
+      "say": "up ahead"
+    },
+    "mg_side_outside": {
+      "card": "outside",
+      "say": "outside"
+    },
+    "mg_compass_starts": {
+      "card": "that starts with…",
+      "say": "that starts with…"
+    },
+    "mg_letter_a": {
+      "card": "A!",
+      "say": "the letter A!"
+    },
+    "mg_letter_b": {
+      "card": "B!",
+      "say": "the letter B!"
+    },
+    "mg_letter_c": {
+      "card": "C!",
+      "say": "the letter C!"
+    },
+    "mg_letter_d": {
+      "card": "D!",
+      "say": "the letter D!"
+    },
+    "mg_letter_e": {
+      "card": "E!",
+      "say": "the letter E!"
+    },
+    "mg_letter_f": {
+      "card": "F!",
+      "say": "the letter F!"
+    },
+    "mg_letter_g": {
+      "card": "G!",
+      "say": "the letter G!"
+    },
+    "mg_letter_h": {
+      "card": "H!",
+      "say": "the letter H!"
+    },
+    "mg_letter_i": {
+      "card": "I!",
+      "say": "the letter I!"
+    },
+    "mg_letter_j": {
+      "card": "J!",
+      "say": "the letter J!"
+    },
+    "mg_letter_k": {
+      "card": "K!",
+      "say": "the letter K!"
+    },
+    "mg_letter_l": {
+      "card": "L!",
+      "say": "the letter L!"
+    },
+    "mg_letter_m": {
+      "card": "M!",
+      "say": "the letter M!"
+    },
+    "mg_letter_n": {
+      "card": "N!",
+      "say": "the letter N!"
+    },
+    "mg_letter_o": {
+      "card": "O!",
+      "say": "the letter O!"
+    },
+    "mg_letter_p": {
+      "card": "P!",
+      "say": "the letter P!"
+    },
+    "mg_letter_q": {
+      "card": "Q!",
+      "say": "the letter Q!"
+    },
+    "mg_letter_r": {
+      "card": "R!",
+      "say": "the letter R!"
+    },
+    "mg_letter_s": {
+      "card": "S!",
+      "say": "the letter S!"
+    },
+    "mg_letter_t": {
+      "card": "T!",
+      "say": "the letter T!"
+    },
+    "mg_letter_u": {
+      "card": "U!",
+      "say": "the letter U!"
+    },
+    "mg_letter_v": {
+      "card": "V!",
+      "say": "the letter V!"
+    },
+    "mg_letter_w": {
+      "card": "W!",
+      "say": "the letter W!"
+    },
+    "mg_letter_x": {
+      "card": "X!",
+      "say": "the letter X!"
+    },
+    "mg_letter_y": {
+      "card": "Y!",
+      "say": "the letter Y!"
+    },
+    "mg_letter_z": {
+      "card": "Z!",
+      "say": "the letter Z!"
+    },
+    "mg_compass_end": {
+      "card": "What sharp eyes!",
+      "say": "The compass is very impressed with your sharp eyes!"
+    },
+    "mg_story_intro": {
+      "card": "A story stone!",
+      "say": "A story stone! I start a story, and you each add a bit. Here we go."
+    },
+    "mg_story_first": {
+      "card": "What happens next?",
+      "say": "What happens next? Tell us!"
+    },
+    "mg_story_next": {
+      "card": "And then what?",
+      "say": "Ooh! And then what happened?"
+    },
+    "mg_story_bit_1": {
+      "card": "Then a giant sandwich rolled by!",
+      "say": "Then a giant sandwich rolled by, wobbling all the way!"
+    },
+    "mg_story_bit_2": {
+      "card": "Then it started raining jellybeans!",
+      "say": "Then, all of a sudden, it started raining jellybeans!"
+    },
+    "mg_story_bit_3": {
+      "card": "Then a dancing cow appeared!",
+      "say": "Then a cow appeared, doing a very fancy dance!"
+    },
+    "mg_story_bit_4": {
+      "card": "Then everybody sneezed at once!",
+      "say": "Then everybody sneezed at exactly the same time!"
+    },
+    "mg_story_yes_1": {
+      "card": "What an idea!",
+      "say": "Ooh, what an idea!"
+    },
+    "mg_story_yes_2": {
+      "card": "I love that bit!",
+      "say": "I love that bit!"
+    },
+    "mg_story_yes_3": {
+      "card": "Brilliant!",
+      "say": "Brilliant! I didn't see that coming!"
+    },
+    "mg_story_wrap": {
+      "card": "And so…",
+      "say": "What a story! And so…"
+    },
+    "mg_story_end": {
+      "card": "Story time!",
+      "say": "You're all amazing storytellers!"
+    },
+    "mg_potion_intro": {
+      "card": "A potion bottle!",
+      "say": "A potion bottle! It fizzes. Which potion should the car drink?"
+    },
+    "mg_fx_tiny": {
+      "card": "Tiny!",
+      "say": "Tiny!"
+    },
+    "mg_fx_bouncy": {
+      "card": "Bouncy!",
+      "say": "Bouncy!"
+    },
+    "mg_fx_ghost": {
+      "card": "See-through!",
+      "say": "See-through!"
+    },
+    "mg_potion_drink": {
+      "card": "Glug glug glug!",
+      "say": "The car drinks the potion. Glug, glug, glug!"
+    },
+    "mg_fx_tiny_now": {
+      "card": "The car is tiny!",
+      "say": "Look at the map! The car is tiny for a while!"
+    },
+    "mg_fx_bouncy_now": {
+      "card": "The car is bouncy!",
+      "say": "Look at the map! The car is all bouncy for a while!"
+    },
+    "mg_fx_ghost_now": {
+      "card": "The car is see-through!",
+      "say": "Look at the map! The car is see-through, like a ghost, for a while!"
+    },
+    "mg_chicken_intro": {
+      "card": "A rubber chicken!",
+      "say": "It's… a rubber chicken!"
+    },
+    "mg_chicken_1": {
+      "card": "Why did the chicken cross the road?",
+      "say": "Why did the chicken cross the road? To get to the other chest!"
+    },
+    "mg_chicken_2": {
+      "card": "Squeak!",
+      "say": "The rubber chicken says: squeak! Which means, have a lovely day."
+    },
+    "mg_chicken_3": {
+      "card": "The chicken wants a high five.",
+      "say": "The rubber chicken would like a high five. It has no hands, so a wiggle will do."
+    },
+    "mg_chicken_4": {
+      "card": "A very important chicken.",
+      "say": "This is a very important chicken. It's the captain of all the rubber chickens."
+    },
+    "mg_chicken_5": {
+      "card": "The chicken did a dance!",
+      "say": "The rubber chicken does a little dance. Bok bok!"
+    },
+    "mg_chicken_6": {
+      "card": "Chickens can't drive.",
+      "say": "The rubber chicken asked to drive. I said no. Chickens can't reach the pedals."
     }
   }
 }

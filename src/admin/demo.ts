@@ -50,6 +50,8 @@ export class DemoAdminApi implements AdminApi {
   private async load() {
     const get = async (url: string) => { try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; } };
     const [bundle, rides, flags, library] = await Promise.all([get('/content/bundle.json'), get('/rides.json'), get('/flags.json'), get('/content/library.json')]);
+    const mg = bundle?.config?.minigames;
+    if (mg) this.cfg.push({ key: 'minigames.config', value_type: 'json', default_value: mg, min_value: null, max_value: null, description: 'Chest mini-games: which are on, which chest rarities drop each and how often, and the gems. Never anything for speed.', is_public: true, is_locked: false, value: mg, version: null });
     const stamp = now();
     // The Library's facts, surprise beats and Juniper's lines, as the seed puts them in the database (content/library.json).
     for (const it of library?.items ?? []) this.tables.content_items.push({ ...it, place_kinds: [], sources: [], content_version: 1, updated_at: stamp });
@@ -219,7 +221,7 @@ export class DemoAdminApi implements AdminApi {
     this.record('drafts.closed', 'draft_request', id);
   }
 
-  async config() { this.need('config.read'); return this.cfg.map(c => ({ ...c })); }
+  async config() { this.need('config.read'); await this.loaded; return this.cfg.map(c => ({ ...c })); }
   async configHistory(key: string) { this.need('config.read'); return [...(this.cfgVersions[key] ?? [])]; }
   async setConfig(key: string, value: unknown, note: string) {
     this.need('config.manage');

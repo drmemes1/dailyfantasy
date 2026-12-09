@@ -7,7 +7,7 @@ const q = (prompt: string, extra: Record<string, unknown> = {}) => ({ id: `q-${p
 
 describe('library types', () => {
   it('has every type the owner asked for, in order', () => {
-    expect(TYPES.map(t => t.label)).toEqual(['Questions', 'Facts', 'Gags', 'Dares', 'Silly voices', 'Would you rather', 'Shout moments', 'Juniper lines']);
+    expect(TYPES.map(t => t.label)).toEqual(['Questions', 'Facts', 'Gags', 'Dares', 'Silly voices', 'Would you rather', 'Shout moments', 'Juniper lines', 'Riddles', 'Sound packs', 'Eggs', 'Tunes', 'Map scraps', 'Things to spy', 'Story stones', 'Potions']);
   });
   it('lets new items be made except Juniper\'s lines and place facts, which the game and map name', () => {
     expect(TYPES.filter(t => !t.canCreate).map(t => t.id)).toEqual(['fact', 'line']);

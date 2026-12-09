@@ -135,6 +135,10 @@ def library_item(row, bc, current):
         it = dict(current, text=d.get('say') or '') if current and current['type'] == 'line' else \
             bc.item(id=rid or None, type='line', text=d.get('say') or '', ages=ages, voice={'say': rid}, origin=meta['origin'])
         return it, {rid: it['text']}
+    if t in bc.CHEST_TYPES:
+        # the chest games' content (docs/MINIGAMES.md): the same shape as content/chests.json
+        _, it, voices = bc.chest_item({**row, 'status': 'published'}, 'published')
+        return it, voices
     if t == 'fact' and current and current['type'] == 'place_fact':
         # A place fact keeps how the map finds it (data.match, icon); the Library changes its words.
         it = dict(current, text=d.get('plain') or current['text'], fact=d.get('fact') or current.get('fact'))
@@ -241,6 +245,15 @@ def merge_flags(local, rows, log=print):
             on = False
         out[k] = on
     return out
+
+
+def public_config(env=os.environ, fetch=None):
+    """The game's public settings (get_public_config): {key: value}. Empty if they can't be read."""
+    try:
+        c = (fetch or http_fetch(env))('POST', '/rest/v1/rpc/get_public_config', {})
+        return c if isinstance(c, dict) else {}
+    except Unavailable:
+        return {}
 
 
 def load(env=os.environ, fetch=None):

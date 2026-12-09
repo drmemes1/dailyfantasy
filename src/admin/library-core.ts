@@ -2,10 +2,11 @@
 // and their fields, reading and writing a field, the duplicate check, and reading rows pasted from a spreadsheet.
 import type { CatalogTable, Row } from './api';
 import SCHEMA from '../../content/schema.json';
+import { PACK_SOUNDS, POTION_EFFECTS, chestClips, chestProblems, type ChestType } from '../content/chests';
 
-export type LibType = 'questions' | 'fact' | 'gag' | 'dare' | 'voice' | 'wyr' | 'shout' | 'line';
+export type LibType = 'questions' | 'fact' | 'gag' | 'dare' | 'voice' | 'wyr' | 'shout' | 'line' | ChestType;
 export type Edit = 'text' | 'long' | 'list' | 'number' | 'select' | 'none';
-export interface ColDef { key: string; label: string; edit: Edit; options?: string[]; hint?: string }
+export interface ColDef { key: string; label: string; edit: Edit; options?: string[]; hint?: string; /** A list typed one per line (its items may hold commas). */ lines?: boolean }
 export interface TypeDef {
   id: LibType; label: string; singular: string; table: CatalogTable;
   /** The words that name an item: the question, the card, the fact or the line. */
@@ -21,6 +22,8 @@ export interface TypeDef {
   canCreate: boolean;
   /** The recordings the build makes for an item, in the order Juniper says them. */
   clips: (r: Row) => Array<{ clip: string; text: string }>;
+  /** A chest mini-game type (docs/MINIGAMES.md). */
+  chest?: boolean;
 }
 
 export const SOUNDS = SCHEMA.sounds as string[];
@@ -62,7 +65,33 @@ export const TYPES: TypeDef[] = [
   { id: 'line', label: 'Juniper lines', singular: 'line', table: 'content_items', main: 'data.say', mainLabel: 'Juniper says', placed: false,
     cols: [{ key: 'id', label: 'Moment', edit: 'none' }],
     required: ['data.say'], paste: [], canCreate: false, clips: r => say(r, 'say', r.id) },
+  // The chest mini-games' content (docs/MINIGAMES.md). Lists are typed one per line, or separated by commas.
+  chest('riddle', 'Riddles', 'riddle', 'Riddle', true, [col('data.say', 'Juniper says', 'long'), col('data.answer', 'Answer', 'text'),
+    col('data.accept', 'Also accepted', 'list', 'Other ways to say it'), col('data.hints', 'Three hints', 'list', 'Each easier than the last; the third nearly gives it away')],
+    ['data.card', 'data.say', 'data.answer', 'data.hints'], ['data.card', 'data.answer', 'level']),
+  chest('soundpack', 'Sound packs', 'sound pack', 'Pack', false, [col('data.say', 'Juniper says', 'long'),
+    col('data.sounds', 'Sounds', 'list', `sound=name, for example moo=cow. Sounds: ${PACK_SOUNDS.join(', ')}`)], ['data.card', 'data.say', 'data.sounds']),
+  chest('egg', 'Eggs', 'egg', 'Egg', false, [col('data.say', 'Juniper says', 'long'), col('data.creatures', 'Five creatures', 'list', 'An emoji and a name: 🐉 Ember'),
+    col('data.hatch', 'Five hatch lines', 'list', 'In the same order as the creatures')], ['data.card', 'data.say', 'data.creatures', 'data.hatch']),
+  chest('tune', 'Tunes', 'tune', 'Title', true, [col('data.say', 'Juniper says the title', 'text'), col('data.accept', 'Also accepted', 'list'),
+    col('data.notes', 'Notes', 'long', 'Public-domain tunes only. Notes like C4 D4 E4:2 (the number after : is beats; R is a rest)'), col('data.bpm', 'Speed (beats a minute)', 'number')],
+    ['data.card', 'data.say', 'data.notes']),
+  chest('scrap', 'Map scraps', 'map scrap', 'Scrap', false, [col('data.say', 'Juniper says', 'long'), col('data.clues', 'Three clues', 'list', 'Things a passenger can spot outside; never ask the driver')],
+    ['data.card', 'data.say', 'data.clues']),
+  chest('spy', 'Things to spy', 'thing to spy', 'Thing', false, [col('data.say', 'Juniper says', 'text'), col('data.hint', 'Hint', 'text'),
+    col('data.kind', 'Map place', 'select', 'A kind of place on the map, or none for something seen on most drives', ['', ...(SCHEMA as any).placeKinds ?? []])], ['data.card', 'data.say', 'data.hint']),
+  chest('story', 'Story stones', 'story stone', 'Story', false, [col('data.say', 'Juniper starts', 'long'), col('data.ending', 'Juniper ends', 'long')],
+    ['data.card', 'data.say', 'data.ending']),
+  chest('potion', 'Potions', 'potion', 'Card', false, [col('data.say', 'Juniper asks', 'long'),
+    col('data.a', 'First choice', 'select', 'What it does to the car on the map', [...POTION_EFFECTS]), col('data.b', 'Second choice', 'select', undefined, [...POTION_EFFECTS])],
+    ['data.card', 'data.say', 'data.a', 'data.b']),
 ];
+function col(key: string, label: string, edit: Edit, hint?: string, options?: string[]): ColDef { return { key, label, edit, hint, options, lines: edit === 'list' && key !== 'data.accept' }; }
+function chest(id: ChestType, label: string, singular: string, mainLabel: string, placed: boolean, cols: ColDef[], required: string[], paste: string[] = []): TypeDef {
+  return { id, label, singular, table: 'content_items', main: 'data.card', mainLabel, placed, cols, required, paste, canCreate: true,
+    clips: r => chestClips(r.id, id, r.data ?? {}).map(([clip, text]) => ({ clip, text })), chest: true };
+}
+export const isChest = (t: TypeDef) => !!t.chest;
 export const typeOf = (id: string) => TYPES.find(t => t.id === id) ?? TYPES[0];
 export const rowsOf = (t: TypeDef, rows: Row[]) => t.table === 'questions' ? rows : rows.filter(r => r.type === t.id);
 
@@ -130,6 +159,7 @@ export function itemProblems(t: TypeDef, r: Row): string[] {
   if (t.id === 'dare' && s !== undefined && s !== null && !(Number.isInteger(s) && s >= 10 && s <= 90)) out.push('seconds must be 10 to 90');
   if ((t.id === 'dare' || t.id === 'voice') && DARE_BANNED.test(`${main} ${show(r.data?.sub)}`)) out.push('a dare never involves seat belts, the driver, windows, doors, the screen or anyone outside the car');
   if (t.id === 'gag' && r.data?.sound && !SOUNDS.includes(r.data.sound)) out.push(`sound "${r.data.sound}" isn't one the game has`);
+  if (t.chest) for (const p of chestProblems(t.id, r.data ?? {}, main)) if (!out.some(o => o.startsWith('needs ' + p.slice(6)))) out.push(p);
   return out;
 }
 export const labelOf = (t: TypeDef, key: string) => key === t.main ? t.mainLabel : key === 'level' ? 'Level' : key === 'explanation' ? 'Juniper says after'
@@ -159,6 +189,7 @@ export function parsePaste(t: TypeDef, text: string, existing: Row[], makeId: (r
         if (v) { const s = Number(v); if (!Number.isInteger(s)) problems.push(`seconds "${v}" isn't a whole number`); else row = set(row, key, s); }
       } else if (v) row = set(row, key, v);
     });
+    if (t.chest && !row.data?.say && row.data?.card) row = set(row, 'data.say', row.data.card);   // Juniper says the card's words
     if (cells.length > t.paste.length) problems.push(`has ${cells.length} parts; expected at most ${t.paste.length}`);
     problems.push(...itemProblems(t, row).filter(p => !/Juniper to say after/.test(p)));
     const key = norm(show(get(row, t.main)));
