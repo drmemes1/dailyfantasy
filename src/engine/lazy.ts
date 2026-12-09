@@ -4,10 +4,16 @@ import type * as Screens from '../screens/index';
 import type * as Ai from './ai/index';
 import type * as Surprises from '../surprises/index';
 import type * as Tesla from '../tesla/index';
+import type * as Hear from '../hear/index';
+import type * as Shop from '../shop/index';
+import type * as Convert from '../convert/index';
 export type GrooScreens = typeof Screens;
 export type GrooAi = typeof Ai;
 export type GrooSurprises = typeof Surprises;
 export type GrooTesla = typeof Tesla;
+export type GrooHear = typeof Hear;
+export type GrooShop = typeof Shop;
+export type GrooConvert = typeof Convert;
 
 const loading = new Map<string, Promise<unknown>>();
 function load<T>(src: string, name: string): Promise<T> {
@@ -30,3 +36,9 @@ export const loadScreens = (src = 'screens.js') => load<GrooScreens>(src, 'GrooS
 export const loadAi = (src = 'ai.js') => load<GrooAi>(src, 'GrooAi');
 export const loadSurprises = (src = 'surprises.js') => load<GrooSurprises>(src, 'GrooSurprises');
 export const loadTesla = (src = 'tesla.js') => load<GrooTesla>(src, 'GrooTesla');
+/** On-device listening's recognizer (hear.js); GrooEngine.onDeviceSpeech() loads it on first use. */
+export const loadHear = (src = 'hear.js') => load<GrooHear>(src, 'GrooHear');
+/** The star shop (shop.js); the garage loads it when it opens. */
+export const loadShop = (src = 'shop.js') => load<GrooShop>(src, 'GrooShop');
+/** The one-off hearts-to-stars move (convert.js); loaded only when old counts exist. */
+export const loadConvert = (src = 'convert.js') => load<GrooConvert>(src, 'GrooConvert');

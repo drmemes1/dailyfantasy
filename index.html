@@ -301,9 +301,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="scrim"></div>
   <div class="pill" id="status"><span class="av"><svg><use href="#fox"/></svg></span><span class="dot"></span><span class="t"><small>Juniper</small><span id="jtext">Getting ready</span></span></div>
   <div class="pill" id="counts">
-    <span><svg class="ico" role="img" aria-label="Treasures" style="color:var(--amberInk)"><use href="#i-chest"/></svg><span id="ntreas">0</span></span>
-    <span><svg class="ico" role="img" aria-label="Calm stars" style="color:var(--amberInk)"><use href="#i-star"/></svg><span id="ncalm">0</span></span>
-    <span><svg class="ico" role="img" aria-label="Kindness hearts" style="color:var(--heartInk)"><use href="#i-heart"/></svg><span id="nheart">0</span></span>
+    <span><svg class="ico" role="img" aria-label="Stars" style="color:var(--amberInk)"><use href="#i-star"/></svg><span id="nstars">0</span></span>
     <span><svg class="ico" role="img" aria-label="Things spotted" viewBox="0 0 40 40" style="stroke:none"><use href="#spark"/></svg><span id="nspot">0</span></span>
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
@@ -360,23 +358,25 @@ const P=new URLSearchParams(location.search),SIM=P.get('sim'),SPEED=Math.max(1,M
 const E=GrooEngine.start(P),S=E.session,R={lines:E.rng.fork('lines'),questions:E.rng.fork('questions')};
 const Around=GrooEngine.fromTiles(Tiles);   // what kind of place the car is at (Surroundings, today read from the map tiles by tiles.js)
 const T=E.clock.now;
-// Groo Gems (economy flag): an append-only ledger in the economy engine. Gems are earned only for cards and kindness.
+// Stars, Groo's one currency: an append-only ledger in the economy engine. Earned for right answers, calm driving,
+// cards and kindness; spent in the star shop (shop.js, loaded by the garage) with the economy flag on.
 E.wallet=GrooEngine.createWallet({bus:E.bus,saved:E.saved,now:T});
-let ctx,out,ext='mp3',D={questions:[],treasures:[],missions:[],ask:[],far:[],near:{}},W=null,dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0,lastDiff=null;
+let ctx,out,ext='mp3',D={questions:[],missions:[],ask:[],far:[],near:{}},W=null,dist=0,nextAt=FIRST,prevAt=0,lastFixT=0,mic=null,voice=null,lastT=0,lastTick=0,lastDiff=null;
 // Questions carry a difficulty (easy, medium, hard), kept as the tiers e, b and g; the family's setting is easier, mixed or harder.
 const DT={easy:'e',medium:'b',hard:'g'},TD={e:'easy',b:'medium',g:'hard'};
 const level=()=>GrooEngine.levelOf(E.saved.get('level'));
 let PL=null,pois=[],poiTry=0,poiBusy=false,discovered=new Set(),discQueue=[],disc={},journal=[],journalOn=false,nickOn=true,here={kind:null,name:null,town:null},hereTry=0;
-let found=[],asked=[],calm=0,hearts=0,spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
+let found=[],asked=[],spotted=0,spies=[],spyDone=[],spyBusy=false,spyTry=0,lastSpyT=0,legGps=0,harsh=false;
 let mapOn=true,pos=null,heading=null,spot=null,lastPlace=null,shown='',ride=null;
 // Everything kept on this device goes through the saved-data store (E.saved, docs/ARCHITECTURE.md). It is read once IndexedDB is open.
 function loadSaved(){
-  found=E.saved.get('found');asked=E.saved.get('asked');const sc=E.saved.get('score');calm=sc.calm||0;hearts=sc.hearts||0;spotted=sc.spots||0;
+  found=E.saved.get('found');asked=E.saved.get('asked');const sc=E.saved.get('score');spotted=sc.spots||0;
+  if(sc.hearts||sc.calm)GrooEngine.loadConvert().then(m=>{m.convertOldScore(E.wallet,E.saved);loadSaved()},()=>{});   // hearts and calm points from before stars, once
   mapOn=E.saved.get('map')!=='off';disc=E.saved.get('disc');nickOn=E.saved.get('nick')!=='off';
   journalOn=E.saved.get('journalOn')==='on';journal=journalOn?E.saved.get('journal'):[];
   if(typeof Front!=='undefined')Front.draw();
 }
-const save=()=>{E.saved.set('disc',disc);E.saved.set('found',found);E.saved.set('asked',asked);E.saved.set('score',{calm,hearts,spots:spotted})};
+const save=()=>{E.saved.set('disc',disc);E.saved.set('found',found);E.saved.set('asked',asked);E.saved.set('score',{...E.saved.get('score'),spots:spotted})};
 // Travel journal: off unless a grown-up holds the button for two seconds (Grown-ups). Only place names and dates are kept, on this device.
 function saveJournal(){if(journalOn){E.saved.set('journalOn','on');E.saved.set('journal',journal.slice(-500))}else{E.saved.remove('journalOn');E.saved.remove('journal')}Front.drawGrown()}
 loadSaved();E.saved.ready.then(loadSaved);   // at once from the old keys, then again from IndexedDB
@@ -392,7 +392,6 @@ async function loadContent(){
   await Promise.all([Content.load(),Flags.load()]);
   const tier=i=>DT[i.difficulty]||(i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g');   // older cached content has only ages
   D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
-  D.treasures=Content.query('treasure').slice().sort((a,b)=>a.data.order-b.data.order).map(i=>({name:i.text,clip:i.voice.found}));
   D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));
   D.ask=Content.query('ask').map(i=>({id:i.data.key,icon:i.data.icon,ask:i.text,says:i.data.says}));
   D.far=Content.config('far')||[];
@@ -404,7 +403,7 @@ function draw(){
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
   $('#left').textContent=S.round()?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
   $('#nextname').textContent=here.town?'Near '+here.town:'Wherever we go';
-  $('#ntreas').textContent=found.length;$('#ncalm').textContent=calm;$('#nheart').textContent=hearts;$('#nspot').textContent=spotted;
+  $('#nstars').textContent=E.wallet.balance();$('#nspot').textContent=spotted;
 }
 const say=t=>{$('#jtext').textContent=t};
 function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95);return wait(900)}
@@ -512,25 +511,28 @@ async function treasure(enc){
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
   // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
   const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
-  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'I heard you!':'Let\'s find out!')+why});
+  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'Thanks for answering!':'Let\'s find out!')+why});
   await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
-  const ti=found.length%Math.max(1,D.treasures.length);
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   // "Tell me more": a short window after the answer, only with AI answers on.
   if(aiOn){$('#sttext').textContent='Say "tell me more" to hear more';const m=await hear(5000,undefined,who,enc&&enc.id);
     if(m.kind==='command'&&m.command==='more'){const t=await turn('more','');if(t)await juniper(t.say)}}
-  found.push(ti);save();draw();
-  reward('chest','You found the',(D.treasures[ti]||{}).name||'treasure');
-  if(D.treasures[ti])await clip(D.treasures[ti].clip);if(found.length%5===0)await clip('mile');
-  if(legGps>=.5&&!harsh){calm++;save();draw();reward('star','A calm star for','the driver');await clip('calm')}
+  // Stars: one for a right answer (only right counts; every try still gets praise above). The reward key is this
+  // treasure's encounter, so a replay never counts twice.
+  found.push(found.length);save();
+  const key=(enc&&enc.id)||('q'+q.id+':'+T());
+  if(said==='right'){E.bus.emit({type:'ANSWER_RIGHT',rewardKey:'answer:'+key,questionId:String(q.id),at:T()});draw();reward('star','You earned a','star!');await clip('star_won')}
+  if(found.length%5===0)await clip('mile');
+  // A calm, smooth stretch since the last treasure (never about speed): a star for the driver.
+  if(legGps>=.5&&!harsh){E.bus.emit({type:'CALM_LEG',rewardKey:'calm:'+key,at:T()});draw();reward('star','A calm star for','the driver');await clip('calm')}
   legGps=0;harsh=false;
   if(found.length%3===0&&D.missions&&D.missions.length){
     const mi=(found.length/3-1)%D.missions.length;
     await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi].text,st:''});
     await clip(D.missions[mi].clip);card('ask',{st:'Listening. Say it out loud when you have done it.'});
-    if(await listen(12000)){hearts++;save();draw();card('ask',{st:'That was kind!'});
-      if(enc)E.bus.emit({type:'KINDNESS_DONE',rewardKey:'kind:'+enc.id,at:T()});   // gems for kindness, when the economy flag is on
-      reward('heart',Flags.on('economy')?'+'+GrooEngine.GEMS.kindness+' gems and a':'You earned a','Kindness heart');await clip('kind')}
+    if(await listen(12000)){draw();card('ask',{st:'That was kind!'});
+      E.bus.emit({type:'KINDNESS_DONE',rewardKey:'kind:'+key,at:T()});draw();   // stars for kindness
+      reward('star','That was kind!','+'+GrooEngine.STARS.kindness+' stars');await clip('kind')}
     else{card('ask',{st:'We can try again later'});await clip('kindlater')}
   }
   await wait(2500);$('#card').classList.remove('on');$('#game').classList.remove('asking');say('Watching for treasure');
@@ -795,7 +797,7 @@ async function start(){
   draw();paintMapCar();
   try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
   await loadContent();
-  if(Flags.on('economy')&&!E.earning)E.earning=GrooEngine.earnGems(E.bus,E.wallet);
+  if(!E.earning)E.earning=GrooEngine.earnStars(E.bus,E.wallet);   // stars are on for everyone; spending needs the economy flag
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
   // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
@@ -804,7 +806,7 @@ async function start(){
     items:()=>Content.query('beat'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
     silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{if(h.silentMic)micSilent=true;return h.spoke}):Promise.resolve(null),   // loudness only
-    miles:()=>dist,gems:(k,n,r,ref)=>Flags.on('economy')&&E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,
+    miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept
     position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),marker:(el,la,lo)=>WorldMap.marker(el,la,lo),
     mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures'),v:()=>voice})).catch(e=>console.error(e));

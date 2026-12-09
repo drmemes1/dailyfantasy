@@ -202,7 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <span class="pin" style="left:76%;top:62%">🎁</span>
         <span class="pin" style="left:60%;top:16%">❓</span>
         <span class="tag" style="left:62%;top:36%">Owl Woods</span>
-        <span class="gems">💎 12</span>
+        <span class="gems">⭐ 12</span>
         <div class="found" id="heroFound"><span class="ic" id="heroIcon">🦉</span><span><small>New card</small><b id="heroName">Owl</b></span></div>
         <span class="attr">Illustration</span>
       </div>
@@ -213,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head">
         <h2>Build a collection that's all yours</h2>
-        <p>Every discovery becomes a card to keep: animals, fossils and landmarks, each with a true fact told by Juniper the fox. Find one twice and it turns into gems.</p>
+        <p>Every discovery becomes a card to keep: animals, fossils and landmarks, each with a true fact told by Juniper the fox. Find one twice and it turns into stars.</p>
       </div>
       <div class="cards" id="cards" aria-live="polite"></div>
     </div>
@@ -222,8 +222,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="rides">
     <div class="wrap">
       <div class="head center">
-        <h2>Earn gems. Unlock new rides.</h2>
-        <p>Start with a ride that matches the family car. Then save up gems from your discoveries for an ATV, a jet ski or a plane, and paint it any colour you like.</p>
+        <h2>Earn stars. Unlock new rides.</h2>
+        <p>Start with a ride that matches the family car. Then save up stars from right answers and discoveries for an ATV, a jet ski or a plane, and paint it any colour you like.</p>
       </div>
       <div class="rideline" id="rides"></div>
     </div>
@@ -235,8 +235,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="head"><h2>How an adventure goes</h2></div>
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Hop in and say who's riding</h3><p>While parked, tap who is in the car and pick a ride. Juniper the fox greets everyone by name.</p></div>
-        <div class="step"><span class="n">2</span><h3>Drive like you always do</h3><p>Groo follows the real map. Gems, creatures and mysteries appear in the world around you, with sounds to guess, questions to answer and games for the whole car.</p></div>
-        <div class="step"><span class="n">3</span><h3>Park and see what you found</h3><p>New cards go into the collection, and gems unlock new rides and paint in the garage.</p></div>
+        <div class="step"><span class="n">2</span><h3>Drive like you always do</h3><p>Groo follows the real map. Treasures, creatures and mysteries appear in the world around you, with sounds to guess, questions to answer and games for the whole car.</p></div>
+        <div class="step"><span class="n">3</span><h3>Park and see what you found</h3><p>New cards go into the collection, and stars unlock new rides, prizes and upgrades in the garage.</p></div>
       </div>
     </div>
   </section>
@@ -331,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const ready = d.rides.filter(r => r.status === 'ready');
     const show = [ready.find(r => !r.price), ...ready.filter(r => r.price)].filter(Boolean);
     document.getElementById('rides').innerHTML = show.map(r =>
-      `<div class="ride"><span class="price">${r.price ? '💎 ' + r.price + ' gems' : 'Starter'}</span>` +
+      `<div class="ride"><span class="price">${r.price ? '⭐ ' + r.price + ' stars' : 'Starter'}</span>` +
       `<img src="assets/cars/${esc(r.id)}-side.png" alt="${esc(r.name)}, the ${esc(r.kind.toLowerCase())}"></div>`).join('');
     document.getElementById('garageRow').innerHTML = ready.slice(0, 5).map((r, n) =>
       `<div class="${n ? '' : 'on'}"><img src="assets/cars/${esc(r.id)}-side.png" alt="">${esc(r.name)}</div>`).join('');

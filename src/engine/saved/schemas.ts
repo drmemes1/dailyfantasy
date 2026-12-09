@@ -62,14 +62,15 @@ export const SAVED = {
     }),
     empty: { owned: {}, keys: [] } as { owned: Record<string, { first: string; finds: number }>; keys: string[] },
   },
-  // The gem ledger (F4b): append-only, never trimmed, so the balance is always the sum of it.
+  // The stars ledger (called gems until December 2026, hence the key): append-only, never trimmed, so the balance is
+  // always the sum of it. Version 2 added the reasons 'answer' and 'calm'.
   gems: {
     old: 'groo_gems', json: true,
     schema: z.array(z.object({
       id: z.string(), rewardKey: z.string(), profileId: z.string(), amount: z.number().check(z.int()),
-      reason: z.enum(['discovery', 'duplicate', 'mission', 'kindness', 'purchase']), ref: z.string(), at: z.number(),
+      reason: z.enum(['answer', 'calm', 'discovery', 'duplicate', 'mission', 'kindness', 'purchase']), ref: z.string(), at: z.number(),
     })),
-    empty: [] as { id: string; rewardKey: string; profileId: string; amount: number; reason: 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }[],
+    empty: [] as { id: string; rewardKey: string; profileId: string; amount: number; reason: 'answer' | 'calm' | 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }[],
   },
   // The surprise layer's grown-ups settings: Silly sounds (off swaps rude sounds for tame ones) and Map treasures
   // (off, nearby only, everywhere). Both optional, so older saved values still read; unset means the default.

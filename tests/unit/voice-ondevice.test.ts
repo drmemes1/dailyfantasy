@@ -1,7 +1,8 @@
 // The game's on-device recognizer (docs/LISTENING.md stage 3): loads once in a worker, never blocks the game, and
 // falls back to loudness until it is ready.
 import { describe, it, expect } from 'vitest';
-import { onDeviceSpeech, trimSilence, createVoice, createGate } from '../../src/engine/voice';
+import { createVoice, createGate } from '../../src/engine/voice';
+import { onDeviceSpeech, trimSilence } from '../../src/engine/voice/ondevice';
 import { createBus } from '../../src/engine/events';
 
 class FakeWorker {

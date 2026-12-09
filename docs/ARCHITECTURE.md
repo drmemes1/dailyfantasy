@@ -248,23 +248,23 @@ collection.owned(), collection.progress()
 
 ### E. Economy engine (`src/engine/economy`)
 
-There is one spendable currency, **Groo Gems**. Gemstone cards are collectibles, not money.
+There is one currency, **stars** (renamed from Groo Gems, December 2026; the saved key and some field names still say `gems`). Gemstone cards are collectibles, not money.
 
 ```ts
-type Tx = { id: string; rewardKey: string; profileId: string; amount: number; reason: 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }
+type Tx = { id: string; rewardKey: string; profileId: string; amount: number; reason: 'answer' | 'calm' | 'discovery' | 'duplicate' | 'mission' | 'kindness' | 'purchase'; ref: string; at: number }
 interface Wallet { balance(profileId: string): number; apply(tx: Tx): Result; history(profileId: string): Tx[] }  // append-only ledger
 ```
 
 - The balance is always the sum of the ledger, never a stored number that a screen can edit.
 - Locally the ledger is in IndexedDB. Once cloud sync exists, the server function applies each transaction atomically, with `rewardKey` unique per profile, and the browser only reflects it.
-- Gems are never earned for speed or distance driven fast: only discovery, kindness, curiosity and calm.
+- Stars are never earned for speed or distance driven fast: only right answers, discovery, kindness, curiosity and calm.
 
-**Built in F4b** (`src/engine/economy`), behind the `economy` flag:
+**Built in F4b** (`src/engine/economy`). Earning and the star count are on for everyone; spending (the shop) stays behind the `economy` flag until prizes and upgrades are built out:
 
 - `wallet.apply({ rewardKey, amount, reason, ref, profileId })` appends one transaction, or refuses it: a reward key already used (`already`), a balance that would go below zero (`not_enough`), or an earning that subtracts, a purchase that adds, zero or a fraction (`bad`). It emits `GEMS_CHANGED`.
 - The ledger is `saved.gems`, never trimmed; the balance is always its sum. A tampered ledger fails its schema and is dropped as a whole.
-- Earning rules (`earnGems`): 5 gems for a new card, 2 for a card found again, 3 for a kindness mission (`KINDNESS_DONE`, reward key `kind:<encounter id>`). Gem reward keys are `gems:<the find's reward key>`. Nothing about driving earns gems, and a unit test checks that.
-- Garage: a ride can have a `price` in `rides.json` (the ATV 15, the jet ski 25, the plane 40). With the flag on, a priced ride is bought once (`buy:ride:<id>`), with a second tap to confirm. The ride the family has chosen is never taken away, and with the flag off every ride is free, as before.
+- Earning rules (`earnStars`, table `STARS`): 1 star for a right answer (`ANSWER_RIGHT`, reward key `star:answer:<encounter id>`; never for a wrong one), 1 for a calm leg (`CALM_LEG`, the driver's star), 5 for a new card, 2 for a card found again, 3 for a kindness mission (`KINDNESS_DONE`). Card reward keys are `gems:<the find's reward key>`. Nothing about speed or distance earns stars, and a unit test checks that. Old kindness hearts and calm points become stars once (`convert.js`, fetched only when old counts exist; reward keys `convert:hearts`, `convert:calm`), and the old counts are cleared.
+- The star shop (`createShop`, in `shop.js`, fetched when the garage opens): items of kind `ride`, `upgrade` or `prize`, each with a price and an optional `soon` status. `buy(kind, id)` is one wallet transaction with reward key `buy:<kind>:<id>`, so a double tap never buys twice; `owns` reads the ledger. Rides come from `rides.json` (the ATV 15, the jet ski 25, the plane 40), bought in the garage with a second tap to confirm. Upgrades and prizes plug into the same shop as content when they are built. The ride the family has chosen is never taken away, and with the flag off every ride is free, as before.
 - One wallet for the family on this device (profile `family`); per-child wallets wait for D2. Accessories wait for the garage engine.
 
 ### F. Garage engine (`src/engine/garage`)

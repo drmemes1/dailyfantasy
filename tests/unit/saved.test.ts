@@ -52,6 +52,7 @@ describe('upgrading a browser that has data from before F3', () => {
     expect(Object.keys(stored).length).toBe(Object.keys(snapshot).length);   // every key, plus the version, minus _about
   });
 
+
   test('the data survives when localStorage is cleared afterwards', async () => {
     const idb = new IDBFactory(), local = memoryLocal(snapshot);
     await createSaved({ idb, local }).ready;

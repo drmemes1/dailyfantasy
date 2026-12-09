@@ -3,7 +3,7 @@
 # Optional: topic, ages (4-6, 7-10, grown-up or all). Keep it kind, true and easy to say out loud.
 
 id: intro
-say: Welcome to Groo! I'm Juniper, your trail guide. As we drive, we will find treasures. Every treasure comes with a question. Say your answer out loud. Here we go!
+say: Welcome to Groo! I'm Juniper, your trail guide. As we drive, we will find treasures. Every treasure comes with a question. Say your answer out loud, and get it right to earn a star. Here we go!
 
 id: found1
 say: Treasure ahead! Here is your question.
@@ -15,13 +15,16 @@ id: heard1
 say: Thanks for answering! The answer is.
 
 id: heard2
-say: I heard you! Let's see. The answer is.
+say: Good thinking! Let's see. The answer is.
 
 id: time1
 say: Let's find out! The answer is.
 
 id: time2
 say: Here comes the answer!
+
+id: star_won
+say: You earned a star!
 
 id: mile
 say: Wow, five treasures! You are a super explorer.
@@ -30,7 +33,7 @@ id: calm
 say: That was a smooth, calm ride. A calm driving star for the driver!
 
 id: kind
-say: That was kind! You earned a kindness heart.
+say: That was kind! You earned three stars.
 
 id: kindlater
 say: That's okay. We can try again later.
@@ -303,7 +306,7 @@ id: box_open
 say: We reached the mystery box! Let's open it. Three, two, one.
 
 id: streak1
-say: Three in a row! Everybody joined in, so the car is glowing. Here are some bonus gems!
+say: Three in a row! Everybody joined in, so the car is glowing. Here are some bonus stars!
 
 id: streak2
 say: Another streak! You are the most joined-in car on the road.

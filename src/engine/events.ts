@@ -19,6 +19,11 @@ export type GameEvent =
   | { type: 'EXPLORE_CHANGED'; exploring: boolean; at: number }
   | { type: 'COLLECTIBLE_DISCOVERED'; collectibleId: string; profileIds: string[]; rewardKey: string; duplicate: boolean; at: number }
   | { type: 'KINDNESS_DONE'; rewardKey: string; at: number }
+  /** A question answered right: one star (economy engine). The reward key makes it count once. */
+  | { type: 'ANSWER_RIGHT'; rewardKey: string; questionId: string; at: number }
+  /** A calm, smooth stretch between treasures: one star for the driver. Never about speed. */
+  | { type: 'CALM_LEG'; rewardKey: string; at: number }
+  /** The stars balance changed (named before stars were called stars). */
   | { type: 'GEMS_CHANGED'; rewardKey: string; amount: number; reason: string; balance: number; at: number }
   | { type: 'VOICE_LISTENING'; open: boolean; encounterId: string | null; at: number }   // the microphone indicator follows this
   | { type: 'VOICE_UNDERSTOOD'; kind: 'command' | 'topic' | 'answer' | 'unclear'; detail: string; provider: string; encounterId: string | null; at: number }   // never the words themselves

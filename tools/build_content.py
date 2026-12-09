@@ -143,13 +143,6 @@ def read_juniper(path, where):
                                         **common(b)), {lid: b.get('say', '')}
 
 
-def read_treasures(path, where):
-    for i, (n, name) in enumerate(lines_of(path)):
-        tid = 'treasure-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
-        yield f'{where} line {n}', item(id=tid, type='treasure', text=name, rarity='common', voice={'found': tid},
-                                        data={'order': i}), {tid: f'You found the {name}!'}
-
-
 def read_world_places(path, where):
     w = json.load(open(path, encoding='utf-8'))
     for kind, info in w.get('places', {}).items():
@@ -413,7 +406,6 @@ SOURCES = [
     ('content/surprises.json', read_surprises),
     ('content/minigames.json', read_minigames),
     ('content/chests.json', read_chests),
-    ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
 ]

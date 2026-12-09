@@ -63,7 +63,7 @@ const Front = (() => {
       riders: Family.riders(),
       ride: today(),
       energy: Family.energy(), onEnergy: e => { Family.setEnergy(e); drawHome(); },
-      counts: { gems: on('economy') ? E.wallet.balance() : null, treasures: found.length, hearts },
+      counts: { stars: E.wallet.balance(), treasures: found.length },
       cards: Book.count(),
       onToggle: id => { const r = Family.riders().find(x => x.id === id); if (r) Family.put({ ...r, away: !r.away }); drawHome(); },
       onCollection: () => Book.openFromHome(),

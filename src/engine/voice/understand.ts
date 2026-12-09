@@ -1,7 +1,7 @@
 // Understanding what a player said, on the device (step F8, decision D4).
 //
 // This runs first on every transcript, from any speech-to-text provider. It is fast, free, private and works offline:
-// - commands: pause, resume, repeat, skip, a hint, "tell me more", how many gems, a different game, a topic wish;
+// - commands: pause, resume, repeat, skip, a hint, "tell me more", how many stars (the `gems` command), a different game, a topic wish;
 // - answers: by meaning, not exact words. "I think it's a dinosaur" matches "Dinosaur", and the matching forgives the way
 //   young children say words ("fwog" for frog, "wion" for lion) and how speech-to-text spells them.
 // Only what this can't settle goes to the conversation provider (src/engine/ai), inside the encounter's limits.
@@ -168,7 +168,7 @@ const has = (s: string, ...re: RegExp[]) => re.some(r => r.test(s));
 export function command(text: string): Understanding | null {
   const s = ' ' + normalize(text) + ' ';
   if (has(s, / (give|get|have|need|want) (me |us )?(a |another |one more )?(hint|clue)/, / hint /, / clue /, / help me /, / can you help /)) return { kind: 'command', command: 'hint' };
-  if (has(s, / how many (gems|jewels)/, / my gems /, / our gems /, / gems do (i|we) have/)) return { kind: 'command', command: 'gems' };
+  if (has(s, / how many (gems|jewels|stars)/, / my (gems|stars) /, / our (gems|stars) /, / (gems|stars) do (i|we) have/)) return { kind: 'command', command: 'gems' };
   if (has(s, / (different|another|other|new) game/, / play something else/, / something else to play/, / change (the )?game/)) return { kind: 'command', command: 'switch_game' };
   if (has(s, / tell (me|us) more/, / more about /, / why is (it|that)/, / how come /, / what else /)) return { kind: 'command', command: 'more' };
   if (has(s, / (say|read) (it|that) again/, / repeat /, / one more time /, / what did you say/, / pardon /, / come again /, /^ again $/)) return { kind: 'command', command: 'repeat' };

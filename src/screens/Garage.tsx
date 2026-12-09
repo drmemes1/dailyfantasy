@@ -11,11 +11,13 @@ export type GarageProps = {
   paints: { name: string; c: string }[];
   ride: Ride;
   hasDrawing: boolean;
-  /** The family's gems, or null when the economy is switched off. */
-  gems: number | null;
+  /** The family's stars. */
+  stars: number;
+  /** False until spending stars is switched on (economy flag): then every ride is open. */
+  canSpend: boolean;
   paint: (shape: string, view: 'side' | 'top', colour: string) => Promise<HTMLCanvasElement>;
   onRide: (r: Ride) => void;
-  /** Buys a ride. False when there are not enough gems. */
+  /** Buys a ride. False when there are not enough stars. */
   onBuy: (id: string) => boolean;
   /** Keeps an approved drawing. False if it could not be kept. */
   onDrawing: (url: string) => boolean;
@@ -24,7 +26,7 @@ export type GarageProps = {
   onBack?: (() => void) | null;
 };
 
-const EARN = 'Cards and kindness earn gems.';
+const EARN = 'Right answers, cards and kindness earn stars.';
 const W = 560, H = 260;
 
 function copy(to: HTMLCanvasElement | null, from: HTMLCanvasElement) {
@@ -126,9 +128,9 @@ export function Garage(p: GarageProps) {
 
   const choose = (s: GarageShape) => {
     if (s.locked) {
-      if (asked !== s.id) { setAsked(s.id); setNote(`Tap ${s.name} again to buy it for ${s.price} gems.`); return; }
+      if (asked !== s.id) { setAsked(s.id); setNote(`Tap ${s.name} again to buy it for ${s.price} stars.`); return; }
       setAsked(null);
-      if (!p.onBuy(s.id)) { setNote('Not enough gems yet. ' + EARN); return; }
+      if (!p.onBuy(s.id)) { setNote('Not enough stars yet. ' + EARN); return; }
       setNote(EARN);
     }
     setPad(false); p.onRide({ shape: s.id, paint });
@@ -145,7 +147,7 @@ export function Garage(p: GarageProps) {
         <div>
           <h1>Pick your ride</h1>
           <div className="sub">Match the car you are riding in, or use one you drew.</div>
-          {p.gems !== null && <div className="sub" id="gems"><b id="gemCount">{p.gems}</b> Groo Gems · <span id="gemNote">{note}</span></div>}
+          <div className="sub" id="stars"><b id="starCount">{p.stars}</b> stars · <span id="starNote">{p.canSpend ? note : 'Right answers earn stars. Prizes and upgrades are coming soon.'}</span></div>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>{p.onBack && <button className="soft" id="garageBack" onClick={p.onBack}>Back</button>}
           <button className="go" id="startTrip" onClick={p.onStart}>Start the trip</button></div>
@@ -163,7 +165,7 @@ export function Garage(p: GarageProps) {
           ? <button key={s.id} data-id={s.id} className="soon" disabled aria-label={s.name + ', coming soon'} aria-pressed={false}>
               <img alt="" src={s.img} onError={e => { e.currentTarget.style.display = 'none'; }} /><span>{s.name}</span><small>Coming soon</small></button>
           : <button key={s.id} data-id={s.id} className={s.locked ? 'locked' : ''} aria-pressed={!padOpen && s.id === shape} onClick={() => choose(s)}>
-              <img alt="" src={s.img} onError={e => { e.currentTarget.style.display = 'none'; }} /><span>{s.name}</span><small>{s.locked ? s.price + ' gems' : s.kind}</small></button>)}
+              <img alt="" src={s.img} onError={e => { e.currentTarget.style.display = 'none'; }} /><span>{s.name}</span><small>{s.locked ? s.price + ' stars' : s.kind}</small></button>)}
         <button data-id="draw" aria-pressed={padOpen || shape === 'draw'} onClick={drawButton}><svg className="ico"><use href="#i-pencil" /></svg>My drawing</button>
       </div></div>
       <div className="gfoot">

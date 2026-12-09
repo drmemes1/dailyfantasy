@@ -199,7 +199,7 @@ export interface Host {
   /** Quiet time, or the trip ended: wrap up. */
   over(): boolean;
   wait(ms: number): Promise<void>;
-  /** Adds gems with a reward key (counted once only). False when gems are off or the key was used. */
+  /** Adds stars (the one currency; `gems` is the old name) with a reward key, counted once only. False when the key was used. */
   gems(key: string, n: number, ref: string): boolean;
   saved: { get(): MiniSaved; set(v: MiniSaved): void };
   /** A sound made on the device (src/minigames/sfx.ts): fades in, below Juniper's voice, obeys Silly sounds. */

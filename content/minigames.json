@@ -1,5 +1,5 @@
 {
-  "about": "Chest mini-games (docs/MINIGAMES.md). lines: everything Juniper says in the games. Each id names its recording (never change an id once published); card is shown on the surprise card, say is spoken (recorded by the build). config: which games are on, which chest rarities drop each game and how often (weights), the gems for a full game and for a game with no right answer, and the bonus for a finished set. Never anything for speed.",
+  "about": "Chest mini-games (docs/MINIGAMES.md). lines: everything Juniper says in the games. Each id names its recording (never change an id once published); card is shown on the surprise card, say is spoken (recorded by the build). config: which games are on, which chest rarities drop each game and how often (weights), the stars for a full game and for a game with no right answer (the gems setting; stars are the one currency), and the bonus for a finished set. Never anything for speed.",
   "config": {
     "enabled": {
       "dice": true,
@@ -183,12 +183,12 @@
       "say": "Hold on a moment…"
     },
     "mg_gems": {
-      "card": "Gems for everyone!",
-      "say": "And here are some gems for playing!"
+      "card": "Stars for everyone!",
+      "say": "And here are some stars for playing!"
     },
     "mg_duplicate": {
       "card": "You have one already!",
-      "say": "You have one of those already, so it turns into gems!"
+      "say": "You have one of those already, so it turns into stars!"
     },
     "mg_dice_intro": {
       "card": "Goblin's dice!",
@@ -408,7 +408,7 @@
     },
     "mg_set_done": {
       "card": "A whole set!",
-      "say": "You finished the whole set! Here are bonus gems!"
+      "say": "You finished the whole set! Here are bonus stars!"
     },
     "mg_vote_a": {
       "card": "Cheer for…",

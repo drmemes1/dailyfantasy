@@ -73,10 +73,14 @@ export function routeSimulator(name: string, clock: Clock, opts: { noSpeed?: boo
         const now = clock.now(), dt = (now - lastEmit) / 1000;
         if (dt < 1) return;
         lastEmit = now;
-        let move = seg[i].mph * dt / 3600;
-        while (i < seg.length && into + move >= seg[i].len) { move -= seg[i].len - into; into = 0; i++; }
+        // Spend the time segment by segment, each at its own speed. A segment at mph 0 is a parking spot: the car
+        // stays there however far the clock jumps (a busy computer), and keeps reporting that it is still.
+        let t = dt;
+        while (i < seg.length && t > 0 && seg[i].mph > 0) {
+          const need = (seg[i].len - into) / seg[i].mph * 3600;
+          if (t >= need) { t -= need; into = 0; i++; } else { into += seg[i].mph * t / 3600; t = 0; }
+        }
         if (i >= seg.length) { if (iv) clearInterval(iv); return; }
-        into += move;
         const s = seg[i], f = into / s.len;
         onFix({ lat: s.a[0] + (s.b[0] - s.a[0]) * f, lon: s.a[1] + (s.b[1] - s.a[1]) * f, accuracy: 8,
           speed: opts.noSpeed ? null : s.mph / 2.23694, heading: opts.noSpeed ? null : s.hd, at: now });

@@ -58,6 +58,13 @@ Maintain a lightweight, performant experience on older Tesla hardware. Provide g
 
 Do not require Tesla ownership.
 
+### Start-up code (owner's standing rule, December 2026)
+
+* Start-up code holds only what every trip needs in its first seconds: the map, the car, Juniper's first line, the beat scheduler and star counting.
+* Everything else loads on demand: mini-games, the garage, the shop, the collection, Ask Groo, the Tesla layer, tester tools and parked screens.
+* Content (questions, gags, art, voice clips, landmark data) is never part of the start-up code. It loads and caches separately, by area and by need.
+* The world can grow without limit; the start-up size must not grow with it. The limit is checked on every push (`tests/browser/screens.js`). Raising it needs the owner's say-so each time, with the reason.
+
 ## 3. Gameplay modes
 
 Groo should have three distinct gameplay modes.
@@ -173,9 +180,9 @@ Players should never be forced to sacrifice permanent collectibles to obtain upg
 
 ## 7. Game economy and rewards
 
-Introduce a persistent virtual economy using gems, stones, coins, crafting materials and other collectible resources.
+**Stars are the one currency** (owner's decision, December 2026). Every reward in the game is stars: a right answer earns a star, a calm leg earns the driver a star, a new card earns stars, and so do kindness missions, chest games and surprises. A wrong answer or "I don't know" gets warm praise but no star. There are no other reward tokens (no acorns, gems or hearts to count); gemstone cards are collectibles, not money. Stars are shown to everyone, and are spent in the star shop in the garage, only while parked.
 
-Resources may be redeemed for:
+Stars may be exchanged for:
 
 * New vehicles.
 * Paint colors and finishes.

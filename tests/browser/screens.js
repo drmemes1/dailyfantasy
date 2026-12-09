@@ -34,7 +34,11 @@ module.exports = [
     // Landmark discovery and the landmark fact panel (about 0.4 KB) run on every drive with landmark_art on; handing a chest to the mini-games, about 0.1 KB.
     // The chest games' type names (about 0.07 KB), so the start-up content check accepts published chest items; their
     // descriptions stay out of the start-up code.
-    c.ok(bytes <= 186900, `the start-up scripts did not grow (${bytes} bytes)`);
+    // Stars, the one currency (December 2026, owner-approved +1,569 bytes): counting stars for right answers and calm legs
+    // (ANSWER_RIGHT, CALM_LEG), the stars count on Home and in the HUD, and the small handle that loads on-device
+    // listening. The star shop (shop.js), the hearts-to-stars move (convert.js) and the recognizer (hear.js) load on demand.
+    // Raising this needs the owner's say-so each time, with the reason (RULES.md section 2, Start-up code).
+    c.ok(bytes <= 188469, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
@@ -187,7 +191,9 @@ module.exports = [
 
   ['Ask Groo while parked', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
-    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
+    // Slow under load: Juniper's hello and the first treasure must finish before Ask Groo can open. (Its old timeouts
+    // were the route simulator driving past the parking spot when the clock jumped; fixed in providers.ts.)
+    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
     await p.click('#askbtn');
     c.ok(await p.isVisible('#ask'), 'the panel opens');
     const texts = {};

@@ -67,7 +67,7 @@ with Moonshine tiny for slow devices; the car's own bench decides.
 ## In the game (stage 3)
 
 With `onDeviceListening` on (the owner's tester mode, until the owner turns it on for everyone), the trip starts
-`GrooEngine.onDeviceSpeech()` (`src/engine/voice/ondevice.ts`): the worker and Moonshine base load while Juniper says
+`GrooEngine.onDeviceSpeech()` (a small handle in `ondevice-lazy.ts`; the recognizer, `src/engine/voice/ondevice.ts`, is in `hear.js`, fetched on first use): the worker and Moonshine base load while Juniper says
 hello. Each answer window records the clip (the gate allows it because it stays on the device), decodes it to 16 kHz,
 trims the silence, recognizes it in the worker and drops it. The words go straight to `understand()`, so Juniper says
 "You got it!" or "So close!" instead of "I heard you!". Until the model is ready, or if it fails to load, answers fall
