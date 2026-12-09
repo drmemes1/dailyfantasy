@@ -17,14 +17,15 @@
   <path class="ln-thin" d="M190 120 H244 M176 160 H246 M182 192 H246"/>
   <!-- the falls, in steps -->
   <path class="water ln" d="M80 104 H176 L170 126 H86 Z"/>
-  <path class="light ln" d="M86 126 H170 L166 150 H90 Z"/>
+  <path class="stone ln" d="M86 126 H170 L166 150 H90 Z"/>
   <path class="water-dark" d="M100 126 h4 v24 h-4 z M120 126 h4 v24 h-4 z M142 126 h4 v24 h-4 z M158 126 h3 v24 h-3 z" opacity=".55"/>
   <path class="stone-dark ln" d="M88 150 L168 150 L164 158 L92 158 Z"/>
-  <path class="light ln" d="M94 158 H162 L170 192 H86 Z"/>
+  <path class="stone ln" d="M94 158 H162 L170 192 H86 Z"/>
   <path class="water-dark" d="M106 160 h4 v30 h-4 z M126 160 h4 v30 h-4 z M146 160 h4 v30 h-4 z" opacity=".5"/>
   <!-- the pool below -->
   <path class="water ln" d="M60 196 C90 188 166 188 196 196 C206 206 176 216 128 216 C80 216 50 206 60 196 Z"/>
-  <path class="light" d="M84 196 C104 190 152 190 172 196 C152 200 104 200 84 196 Z" opacity=".85"/>
+  <path class="stone" d="M84 196 C104 190 152 190 172 196 C152 200 104 200 84 196 Z" opacity=".85"/>
+  <g class="stone ln"><circle cx="92" cy="192" r="7"/><circle cx="110" cy="194" r="8"/><circle cx="128" cy="192" r="7"/><circle cx="146" cy="194" r="8"/><circle cx="164" cy="192" r="7"/></g>
   <!-- the footbridge high above -->
   <path class="steel ln" d="M50 62 L206 62 L206 68 L50 68 Z"/>
   <path class="ln-thin cable" d="M50 52 H206 M60 52 V62 M76 52 V62 M92 52 V62 M108 52 V62 M124 52 V62 M140 52 V62 M156 52 V62 M172 52 V62 M188 52 V62 M204 52 V62"/>
