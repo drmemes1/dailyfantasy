@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Seven Presidents Oceanfront Park: a grassy park with a playground in front, a boardwalk path over the dunes and the wide ocean beach with a lifeguard stand behind. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the ocean -->
+  <path class="water ln" d="M8 70 C60 62 196 62 248 70 L248 118 L8 118 Z"/>
+  <path class="water-dark" d="M8 96 C60 90 196 90 248 96 L248 118 L8 118 Z" opacity=".5"/>
+  <path class="stone ln" d="M8 110 C30 102 52 114 74 106 C96 98 116 112 138 104 C160 96 180 110 202 102 C222 96 236 104 248 102 L248 118 L8 120 Z"/>
+  <path class="light" d="M36 80 h24 v2 h-24 z M140 76 h28 v2 h-28 z M198 88 h20 v2 h-20 z" opacity=".7"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M8 116 C60 112 196 112 248 116 L248 150 L8 150 Z"/>
+  <!-- lifeguard stand on the sand -->
+  <path class="ln" d="M182 142 L187 116 M204 142 L199 116 M184 132 H202" fill="none" stroke-width="3"/>
+  <path class="stone ln" d="M183 116 H203 V109 H183 Z"/>
+  <path class="roof ln" d="M179 105 Q193 92 207 105 Z"/>
+  <!-- dunes with beach grass -->
+  <path class="sand ln" d="M8 156 C30 138 60 136 86 148 C112 136 150 136 172 148 C196 136 226 138 248 152 L248 164 L8 164 Z"/>
+  <g class="grass-dark ln"><path d="M26 152 l4 -12 l2 12 l4 -10 l2 10 z M60 146 l4 -12 l2 12 l4 -10 l2 10 z M150 146 l4 -12 l2 12 l4 -10 l2 10 z M214 150 l4 -12 l2 12 l4 -10 l2 10 z"/></g>
+  <!-- the lawn in front -->
+  <path class="grass ln" d="M8 160 C60 156 196 156 248 160 L248 200 C200 224 56 224 8 200 Z"/>
+  <path class="grass-dark" d="M8 186 C60 182 196 182 248 186 L248 200 C200 224 56 224 8 200 Z" opacity=".35"/>
+  <!-- the boardwalk path over the dunes -->
+  <path class="stone-side ln" d="M98 214 L110 150 L130 150 L136 214 Z"/>
+  <path class="ln-thin" d="M101 200 H135 M104 186 H134 M106 172 H133 M108 160 H131"/>
+  <!-- the playground: a slide and a swing set -->
+  <path class="steel-side ln" d="M40 194 V170 H56 V194"/>
+  <path class="roof ln" d="M36 172 L48 160 L60 172 Z"/>
+  <path class="gold ln" d="M56 176 C66 180 72 190 80 196 L84 192 C76 186 70 176 58 172 Z"/>
+  <path class="ln" d="M158 198 L168 168 L178 198 M198 198 L208 168 L218 198 M166 168 H210" fill="none" stroke-width="3"/>
+  <path class="ln-thin cable" d="M178 168 V186 M186 168 V186 M192 168 V190 M200 168 V190"/>
+  <path class="roof ln" d="M175 186 h14 v4 h-14 z"/>
+  <path class="copper ln" d="M189 190 h14 v4 h-14 z"/>
+  <g class="tree ln"><circle cx="232" cy="176" r="11"/><circle cx="20" cy="178" r="9"/></g>
+</svg>

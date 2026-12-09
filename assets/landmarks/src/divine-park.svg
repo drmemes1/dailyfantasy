@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Divine Park, Spring Lake: the lake the town is named after, with a white arched wooden footbridge across it and big shady trees on the grassy banks. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <!-- grassy banks -->
+  <path class="grass ln" d="M8 96 C60 90 196 90 248 96 L248 198 C200 224 56 224 8 198 Z"/>
+  <path class="grass-dark" d="M8 180 C60 176 196 176 248 180 L248 198 C200 224 56 224 8 198 Z" opacity=".35"/>
+  <!-- trees along the far bank -->
+  <g class="tree-dark ln"><circle cx="30" cy="92" r="14"/><circle cx="96" cy="86" r="13"/><circle cx="170" cy="84" r="14"/><circle cx="232" cy="92" r="13"/></g>
+  <g class="tree ln"><circle cx="58" cy="94" r="14"/><circle cx="132" cy="90" r="15"/><circle cx="204" cy="94" r="13"/></g>
+  <!-- the lake -->
+  <path class="water ln" d="M12 130 C40 112 100 110 128 112 C170 114 224 112 246 128 C252 144 236 168 200 176 C160 184 96 186 52 178 C20 172 4 150 12 130 Z"/>
+  <path class="water-dark" d="M20 160 C40 176 100 182 140 180 C180 178 226 170 240 150 C236 170 200 182 150 186 C100 190 40 184 20 160 Z" opacity=".7"/>
+  <path class="light" d="M40 136 h22 v2 h-22 z M180 128 h24 v2 h-24 z" opacity=".7"/>
+  <!-- the reflection under the bridge -->
+  <path class="water-dark" d="M92 158 Q128 128 164 158 Z" opacity=".5"/>
+  <!-- the white arched footbridge: deck, arch and railings -->
+  <path class="stone-side ln" d="M70 160 Q128 112 186 160 L186 166 Q128 120 70 166 Z"/>
+  <path class="stone ln" d="M64 162 Q128 106 192 162 L186 162 Q128 118 70 162 Z"/>
+  <path class="stone ln" d="M70 146 Q128 98 186 146 L186 150 Q128 104 70 150 Z"/>
+  <path class="ln" d="M76 148 V156 M88 138 V148 M100 130 V140 M114 125 V134 M128 123 V131 M142 125 V134 M156 130 V140 M168 138 V148 M180 148 V156" fill="none" stroke-width="2.4"/>
+  <!-- bridge ends on the banks -->
+  <path class="stone-side ln" d="M54 166 h22 v6 h-22 z M180 166 h22 v6 h-22 z"/>
+  <!-- trees in front -->
+  <g class="tree ln"><circle cx="30" cy="190" r="12"/><circle cx="226" cy="188" r="13"/></g>
+  <g class="tree-dark ln"><circle cx="210" cy="200" r="9"/></g>
+</svg>

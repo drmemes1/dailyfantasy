@@ -21601,6 +21601,230 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "seven-presidents-oceanfront-park",
+      "qid": null,
+      "osm": true,
+      "name": "Seven Presidents Oceanfront Park",
+      "kind": "beach",
+      "lat": 40.31609,
+      "lon": -73.97696,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-branch-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/seven-presidents-oceanfront-park-day.png",
+        "night": "assets/landmarks/seven-presidents-oceanfront-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This beach park is named for seven American presidents who came to Long Branch for summer holidays by the sea.",
+        "spot": "Look, the beach park by the ocean!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "takanassee-lake-park",
+      "qid": "Q49568856",
+      "osm": false,
+      "name": "Takanassee Lake Park",
+      "kind": "park",
+      "lat": 40.27734,
+      "lon": -73.99833,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-branch-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/takanassee-lake-park-day.png",
+        "night": "assets/landmarks/takanassee-lake-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Takanassee Lake sits right beside the beach, so you can see a calm lake and the big ocean almost side by side!",
+        "spot": "Look, a lake right next to the ocean!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "great-lawn-long-branch",
+      "qid": null,
+      "osm": true,
+      "name": "The Great Lawn, Long Branch",
+      "kind": "park",
+      "lat": 40.30697,
+      "lon": -73.97827,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "long-branch-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/great-lawn-long-branch-day.png",
+        "night": "assets/landmarks/great-lawn-long-branch-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Great Lawn is a big grassy park next to the boardwalk and the ocean, a fine spot for picnics and flying kites.",
+        "spot": "Look, the big lawn by the boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "divine-park",
+      "qid": null,
+      "osm": true,
+      "name": "Divine Park",
+      "kind": "park",
+      "lat": 40.14894,
+      "lon": -74.02849,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "spring-lake-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/divine-park-day.png",
+        "night": "assets/landmarks/divine-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The town of Spring Lake is named after this little lake. White wooden footbridges cross the water, and ducks paddle below.",
+        "spot": "Look, the little white bridge over the lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "darlington-county-park",
+      "qid": "Q49481939",
+      "osm": false,
+      "name": "Darlington County Park",
+      "kind": "park",
+      "lat": 41.05843,
+      "lon": -74.17459,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mahwah-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/darlington-county-park-day.png",
+        "night": "assets/landmarks/darlington-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Darlington County Park has lakes with sandy beaches, where families come to swim and splash in the summer.",
+        "spot": "Look, the lake with a beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lafayette-theatre",
+      "qid": "Q6471546",
+      "osm": false,
+      "name": "Lafayette Theatre",
+      "kind": "theatre",
+      "lat": 41.11498,
+      "lon": -74.15015,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mahwah-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lafayette-theatre-day.png",
+        "night": "assets/landmarks/lafayette-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Lafayette is an old-time movie theatre from the 1920s. Before some films, a giant pipe organ plays music, just like long ago!",
+        "spot": "Look, the theatre with the sparkly lights!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ramsey-station",
+      "qid": "Q7290197",
+      "osm": false,
+      "name": "Ramsey station",
+      "kind": "station",
+      "lat": 41.0568,
+      "lon": -74.1422,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "mahwah-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ramsey-station-day.png",
+        "night": "assets/landmarks/ramsey-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little wooden train station with its pointy roof was built in the 1800s, and trains still stop here every day.",
+        "spot": "Look, the old train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
