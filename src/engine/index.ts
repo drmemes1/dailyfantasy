@@ -25,8 +25,8 @@ export { createWallet, earnGems, GEMS } from './economy';
 export { checkBundle } from '../content/schema';
 export { loadScreens, loadAi, loadSurprises, loadTesla } from './lazy';
 export { LEVELS, MIX, levelOf, nextDifficulty } from './questions/mix';
-export { createVoice, createGate, scriptedSpeech, serverSpeech, understand, matchAnswer, openMicrophone } from './voice';
-export type { BrowserMic, Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
+export { createVoice, createGate, scriptedSpeech, serverSpeech, onDeviceSpeech, understand, matchAnswer, openMicrophone } from './voice';
+export type { OnDeviceSpeech, BrowserMic, Voice, Gate, SpeechToText, Microphone, Audience, Result as VoiceResult, Understanding, Command } from './voice';
 export type { GrooScreens, GrooAi, GrooSurprises, GrooTesla } from './lazy';
 export type { Wallet, Tx, Reason } from './economy';
 

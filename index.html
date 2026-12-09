@@ -451,10 +451,10 @@ function listen(max,age){
 // counts as unknown, and unknown counts as a child, so no clip leaves the car.
 function audience(who){const rs=(who&&who.who)||Family.eligible();return{bands:rs.map(r=>r.band),known:rs.length>0}}
 const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
-let hearAge;
+let hearAge,onDev=null;
 // One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
 async function hear(max,expect,who,encId,again){
-  if(!(voice&&Flags.on('voice')))return{kind:'unclear',spoke:await listen(max)};
+  if(!(voice&&(Flags.on('voice')||onDev)))return{kind:'unclear',spoke:await listen(max)};
   const a=audience(who);hearAge=youngest(a);
   for(let n=0;;n++){
     const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
@@ -819,11 +819,14 @@ async function start(){
   const carToken=()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null};
   mic=E.saved.get('mic')==='off'?null:await GrooEngine.openMicrophone(ctx);   // Grown-ups can turn the microphone off
   const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
+  onDev=Flags.on('onDeviceListening')&&mic&&!said?GrooEngine.onDeviceSpeech():null;if(onDev)onDev.load();
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
       :mic?mic.asMicrophone(()=>hearAge,showLevel):async({maxMs})=>{await wait(Math.min(maxMs,7000));return{spoke:false,clip:null}},
     // Cloud speech (voiceCloud flag) goes through our own server with the car's link; the gate keeps children's voices on the device.
-    stt:said?GrooEngine.scriptedSpeech(said.split('|')):Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,timeoutMs:said?undefined:6000,
+    // On-device listening (onDeviceListening: the owner's tester mode for now) understands answers in the car itself:
+    // the clip is recognized in a worker and dropped, nothing leaves the device. It loads while Juniper says hello.
+    stt:said?GrooEngine.scriptedSpeech(said.split('|')):onDev?onDev:Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,timeoutMs:said?undefined:6000,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
   const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"

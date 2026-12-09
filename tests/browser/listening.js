@@ -1,10 +1,34 @@
 // On-device listening, part one (docs/LISTENING.md): owner tester mode and the speech bench on tester.html.
 // The bench must load every file from our own domain, and nothing it hears may reach the network or storage.
-const { open } = require('./lib');
+const { open, startTrip } = require('./lib');
 
 const setTester = (p, t) => p.evaluate(async t => { if (GrooEngine.saved.ready) await GrooEngine.saved.ready; GrooEngine.saved.set('tester', t); }, t);
 
 module.exports = [
+  ['listening: in the game, tester mode understands answers on the device; without it nothing loads', async (b, U, c) => {
+    // Without tester mode: no recognizer, no model download.
+    let p = await open(b, U, '?sim=park&speed=4');
+    let files = [];
+    p.on('request', r => files.push(new URL(r.url()).pathname));
+    await startTrip(p, { map: false });
+    await p.waitForTimeout(1500);
+    c.ok(!files.some(f => /listen-worker|\/models\//.test(f)), 'without tester mode the game loads no recognizer');
+    await p.close();
+    // With tester mode: the worker and model come from our own domain, and nothing is sent anywhere.
+    p = await open(b, U, '?sim=park&speed=4');
+    const hosts = new Set(), posts = []; files = [];
+    p.on('request', r => { const u = new URL(r.url()); hosts.add(u.host); files.push(u.pathname); if (r.method() !== 'GET') posts.push(r.url()); });
+    await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved, null, { timeout: 20000 });
+    await setTester(p, { uid: 'test-owner', until: Date.now() + 864e5 });
+    await p.reload();
+    await startTrip(p, { map: false });
+    await p.waitForFunction(() => typeof onDev !== 'undefined' && onDev && onDev.state() !== 'loading', null, { timeout: 120000 });
+    c.ok(await p.evaluate(() => onDev.state()) === 'ready', 'the recognizer is ready in the game');
+    c.ok(files.some(f => f.endsWith('/listen-worker.js')) && files.some(f => f.startsWith('/models/moonshine-base/')), 'it loaded the worker and the Moonshine base model');
+    c.ok([...hosts].every(h => h.startsWith('127.0.0.1')), 'every file came from our own domain: ' + [...hosts].join(', '));
+    c.ok(posts.length === 0, 'nothing was sent: no POST or other upload ' + posts.join(' '));
+    await p.close();
+  }],
   ['listening: tester tools stay hidden without tester mode', async (b, U, c) => {
     const p = await open(b, U, 'tester.html?sim=1');
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved, null, { timeout: 20000 });
