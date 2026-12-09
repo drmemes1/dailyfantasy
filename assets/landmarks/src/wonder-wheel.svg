@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Wonder Wheel: the tall steel Ferris wheel at Coney Island, with spokes, a ring of little cars, the A-frame legs and a ride stand at its feet. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="96" ry="18"/>
+  <ellipse class="sand" cx="128" cy="210" rx="110" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="214" rx="104" ry="20" opacity=".35"/>
+  <!-- the back legs -->
+  <path class="steel-side ln" d="M126 104 L150 206 L158 204 L132 100 Z"/>
+  <!-- the wheel rims -->
+  <circle class="ln cable" fill="none" stroke-width="4" cx="128" cy="104" r="84"/>
+  <circle class="ln cable" fill="none" cx="128" cy="104" r="74"/>
+  <circle class="ln cable" fill="none" cx="128" cy="104" r="36"/>
+  <!-- spokes -->
+  <path class="ln-thin cable" d="M128 20 V188 M44 104 H212 M69 45 L187 163 M187 45 L69 163 M96 26 L160 182 M160 26 L96 182 M50 72 L206 136 M50 136 L206 72"/>
+  <!-- the hub -->
+  <circle class="steel-dark ln" cx="128" cy="104" r="10"/>
+  <circle class="gold ln" cx="128" cy="104" r="4"/>
+  <!-- the cars around the rim -->
+  <g class="roof ln">
+    <path d="M122 14 h12 v12 h-12 z M182 38 h12 v12 h-12 z M206 98 h12 v12 h-12 z M182 158 h12 v12 h-12 z M62 158 h12 v12 h-12 z M30 98 h12 v12 h-12 z M62 38 h12 v12 h-12 z"/>
+  </g>
+  <g class="copper ln">
+    <path d="M152 20 h11 v11 h-11 z M199 68 h11 v11 h-11 z M199 129 h11 v11 h-11 z M152 176 h11 v11 h-11 z M93 176 h11 v11 h-11 z M46 129 h11 v11 h-11 z M46 68 h11 v11 h-11 z M93 20 h11 v11 h-11 z"/>
+  </g>
+  <path class="window" d="M124 17 h8 v4 h-8 z M184 41 h8 v4 h-8 z M208 101 h8 v4 h-8 z M184 161 h8 v4 h-8 z M64 161 h8 v4 h-8 z M32 101 h8 v4 h-8 z M64 41 h8 v4 h-8 z"/>
+  <!-- the front A-frame legs -->
+  <path class="steel ln" d="M124 104 L92 206 L102 206 L130 108 Z"/>
+  <path class="steel ln" d="M132 104 L164 206 L154 206 L126 108 Z"/>
+  <path class="steel-dark ln" d="M104 170 H152 V176 H104 Z"/>
+  <!-- the ride stand at its feet -->
+  <path class="stone-side ln" d="M198 210 L206 204 V176 L198 182 Z"/>
+  <path class="stone ln" d="M166 210 V182 H198 V210 Z"/>
+  <path class="roof ln" d="M162 182 L170 170 H210 L206 176 L198 182 Z"/>
+  <path class="window" d="M172 188 H192 V200 H172 Z"/>
+  <path class="stone-side ln" d="M86 212 H170 V208 H86 Z"/>
+</svg>
