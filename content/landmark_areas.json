@@ -1,0 +1,319 @@
+{
+  "about": "The areas landmark art covers, in the order they are added (docs/LANDMARKS.md, 'Daily expansion'). The daily landmark run takes the first area without 'done', finds its best-known public places (node tools/landmarks.mts area), draws them by hand, writes Juniper's facts and publishes them. towns: the places' English names on Wikidata; only places inside them count (if a town finds nothing, its name is probably different on Wikidata). minLinks: how many encyclopedia articles a place needs (lower for small towns). n: at most this many new places. When the list runs out, the run adds the next ring of neighbouring towns, nearest first.",
+  "areas": [
+    {
+      "id": "nyc-midtown",
+      "name": "Midtown Manhattan",
+      "lat": 40.7549,
+      "lon": -73.984,
+      "radiusKm": 16.09,
+      "minLinks": 12,
+      "n": 30,
+      "done": "2026-12-09"
+    },
+    {
+      "id": "brooklyn",
+      "name": "Brooklyn",
+      "lat": 40.6602,
+      "lon": -73.969,
+      "radiusKm": 11,
+      "minLinks": 6,
+      "n": 20,
+      "done": null,
+      "towns": [
+        "Brooklyn"
+      ]
+    },
+    {
+      "id": "westfield-nj",
+      "name": "Westfield, New Jersey",
+      "lat": 40.6589,
+      "lon": -74.3474,
+      "radiusKm": 4,
+      "minLinks": 2,
+      "n": 10,
+      "done": null,
+      "towns": [
+        "Westfield"
+      ]
+    },
+    {
+      "id": "cranford-nj",
+      "name": "Cranford, New Jersey",
+      "lat": 40.6584,
+      "lon": -74.2996,
+      "radiusKm": 3,
+      "minLinks": 2,
+      "n": 8,
+      "done": null,
+      "towns": [
+        "Cranford"
+      ]
+    },
+    {
+      "id": "scotch-plains-nj",
+      "name": "Scotch Plains and Fanwood, New Jersey",
+      "lat": 40.6365,
+      "lon": -74.3768,
+      "radiusKm": 4,
+      "minLinks": 2,
+      "n": 8,
+      "done": null,
+      "towns": [
+        "Scotch Plains",
+        "Fanwood"
+      ]
+    },
+    {
+      "id": "mountainside-nj",
+      "name": "Mountainside, New Jersey",
+      "lat": 40.6723,
+      "lon": -74.3574,
+      "radiusKm": 3,
+      "minLinks": 2,
+      "n": 8,
+      "done": null,
+      "towns": [
+        "Mountainside"
+      ]
+    },
+    {
+      "id": "summit-nj",
+      "name": "Summit and New Providence, New Jersey",
+      "lat": 40.7157,
+      "lon": -74.3646,
+      "radiusKm": 4,
+      "minLinks": 2,
+      "n": 10,
+      "done": null,
+      "towns": [
+        "Summit",
+        "New Providence"
+      ]
+    },
+    {
+      "id": "union-nj",
+      "name": "Union, Kenilworth and Springfield, New Jersey",
+      "lat": 40.6976,
+      "lon": -74.2632,
+      "radiusKm": 4,
+      "minLinks": 2,
+      "n": 10,
+      "done": null,
+      "towns": [
+        "Union Township",
+        "Kenilworth",
+        "Springfield Township"
+      ]
+    },
+    {
+      "id": "plainfield-nj",
+      "name": "Plainfield, New Jersey",
+      "lat": 40.6337,
+      "lon": -74.4074,
+      "radiusKm": 4,
+      "minLinks": 2,
+      "n": 8,
+      "done": null,
+      "towns": [
+        "Plainfield",
+        "North Plainfield",
+        "South Plainfield"
+      ]
+    },
+    {
+      "id": "clark-rahway-nj",
+      "name": "Clark and Rahway, New Jersey",
+      "lat": 40.6101,
+      "lon": -74.2896,
+      "radiusKm": 4,
+      "minLinks": 2,
+      "n": 8,
+      "done": null,
+      "towns": [
+        "Clark",
+        "Rahway"
+      ]
+    },
+    {
+      "id": "elizabeth-nj",
+      "name": "Elizabeth, New Jersey",
+      "lat": 40.664,
+      "lon": -74.2107,
+      "radiusKm": 5,
+      "minLinks": 3,
+      "n": 12,
+      "done": null,
+      "towns": [
+        "Elizabeth"
+      ]
+    },
+    {
+      "id": "millburn-nj",
+      "name": "Millburn, Short Hills, Maplewood and South Orange, New Jersey",
+      "lat": 40.729,
+      "lon": -74.306,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 10,
+      "done": null,
+      "towns": [
+        "Millburn",
+        "Maplewood",
+        "South Orange"
+      ]
+    },
+    {
+      "id": "berkeley-heights-nj",
+      "name": "Berkeley Heights and the Watchung Reservation, New Jersey",
+      "lat": 40.676,
+      "lon": -74.426,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 8,
+      "done": null,
+      "towns": [
+        "Berkeley Heights",
+        "Watchung"
+      ]
+    },
+    {
+      "id": "newark-nj",
+      "name": "Newark, New Jersey",
+      "lat": 40.7357,
+      "lon": -74.1724,
+      "radiusKm": 6,
+      "minLinks": 4,
+      "n": 15,
+      "done": null,
+      "towns": [
+        "Newark"
+      ]
+    },
+    {
+      "id": "jersey-city-nj",
+      "name": "Jersey City and Hoboken, New Jersey",
+      "lat": 40.7282,
+      "lon": -74.044,
+      "radiusKm": 5,
+      "minLinks": 4,
+      "n": 15,
+      "done": null,
+      "towns": [
+        "Jersey City",
+        "Hoboken"
+      ]
+    },
+    {
+      "id": "staten-island",
+      "name": "Staten Island",
+      "lat": 40.5795,
+      "lon": -74.1502,
+      "radiusKm": 9,
+      "minLinks": 4,
+      "n": 15,
+      "done": null,
+      "towns": [
+        "Staten Island"
+      ]
+    },
+    {
+      "id": "queens",
+      "name": "Queens",
+      "lat": 40.7282,
+      "lon": -73.7949,
+      "radiusKm": 10,
+      "minLinks": 6,
+      "n": 20,
+      "done": null,
+      "towns": [
+        "Queens"
+      ]
+    },
+    {
+      "id": "the-bronx",
+      "name": "The Bronx",
+      "lat": 40.8448,
+      "lon": -73.8648,
+      "radiusKm": 8,
+      "minLinks": 6,
+      "n": 15,
+      "done": null,
+      "towns": [
+        "The Bronx"
+      ]
+    },
+    {
+      "id": "montclair-nj",
+      "name": "Montclair and the Oranges, New Jersey",
+      "lat": 40.8259,
+      "lon": -74.209,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 10,
+      "done": null,
+      "towns": [
+        "Montclair",
+        "East Orange",
+        "West Orange",
+        "Orange"
+      ]
+    },
+    {
+      "id": "morristown-nj",
+      "name": "Morristown, New Jersey",
+      "lat": 40.7968,
+      "lon": -74.4815,
+      "radiusKm": 5,
+      "minLinks": 2,
+      "n": 10,
+      "done": null,
+      "towns": [
+        "Morristown",
+        "Morris Township"
+      ]
+    },
+    {
+      "id": "new-brunswick-nj",
+      "name": "New Brunswick and Piscataway, New Jersey",
+      "lat": 40.4862,
+      "lon": -74.4518,
+      "radiusKm": 6,
+      "minLinks": 3,
+      "n": 12,
+      "done": null,
+      "towns": [
+        "New Brunswick",
+        "Piscataway"
+      ]
+    },
+    {
+      "id": "yonkers-ny",
+      "name": "Yonkers, New York",
+      "lat": 40.9312,
+      "lon": -73.8987,
+      "radiusKm": 6,
+      "minLinks": 3,
+      "n": 12,
+      "done": null,
+      "towns": [
+        "Yonkers"
+      ]
+    },
+    {
+      "id": "long-island-west",
+      "name": "Western Nassau County, Long Island",
+      "lat": 40.726,
+      "lon": -73.6346,
+      "radiusKm": 10,
+      "minLinks": 3,
+      "n": 15,
+      "done": null,
+      "towns": [
+        "Hempstead",
+        "North Hempstead",
+        "Oyster Bay"
+      ]
+    }
+  ]
+}

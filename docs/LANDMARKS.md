@@ -78,3 +78,43 @@ Each landmark has a `kid` fact and a discovered line in `content/landmarks.json`
 - **Done:** the finder and the 30 NYC landmarks in `content/landmarks.json`; the server pipeline; the database and its tests; the Studio page; the build step; the game layers behind the flag.
 - **Done:** all 30 drawn by hand and published in the files, with facts and discovered lines.
 - **Next:** the 40 Tier B kind illustrations (same pipeline, one per kind), and orientation from the tiles.
+
+## Daily expansion
+
+A scheduled task runs every night and adds one more area, working outward from Manhattan, then Brooklyn, then Westfield, NJ and the towns around it. The order is `content/landmark_areas.json`. Each run follows these steps, and the owner flags anything wrong while testing.
+
+1. **Start from main.** Make a branch `claude/landmarks-<area id>`.
+2. **Find the places:** run the line below. It adds the area's best-known places as drafts (`area: <id>`) and lists what it left out.
+   ```bash
+   NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node --no-warnings tools/landmarks.mts area
+   ```
+   If a town finds nothing, its name is different on Wikidata. Fix `towns` and run again. When every area is done, add the next ring of neighbouring towns to `content/landmark_areas.json`, nearest first, then go on.
+3. **Curate.** Remove drafts that are not a good landmark for a family game:
+   - private homes and residential towers;
+   - small archives;
+   - places that no longer exist;
+   - neighbourhoods, and obscure places a child would not recognise;
+   - anything sensitive: worship, memorials, cemeteries, hospitals, schools, police and military.
+   Keep the ones a family would point at from the car: parks, bridges, museums, stadiums, zoos and aquariums, famous buildings, boardwalks and beaches, historic sites, statues.
+4. **Draw** each kept place by hand: `assets/landmarks/src/<id>.svg`. Follow the rules in "Hand-drawn art" above, and match three existing drawings (the Statue of Liberty, the Brooklyn Bridge, the Met). Render them all and look at the sheet:
+   ```bash
+   node tools/landmark_art.mjs <ids> --sheet /tmp/sheet.png
+   ```
+   Fix anything not recognisable at 128 px.
+5. **Write** each place's `kid` lines in `content/landmarks.json`: a `fact` (one or two sentences, 30 to 220 characters, a well-known true thing a child would enjoy) and a `spot` line (under 90 characters). Facts must be true. When unsure, use a simpler fact you are sure of. Never say where to drive.
+6. **Publish:** set `status: "published"` and `art` (`day`, `night`, `anchor` `[0.5, 0.86]`, `by`) on each place. Mark the area `done` with today's date.
+7. **Test:** run each of these.
+   ```bash
+   ./test.sh
+   ```
+   ```bash
+   bash build.sh
+   ```
+   ```bash
+   node tests/browser/run.js --quick
+   ```
+   A test that times out once under load and passes alone is fine.
+8. **Merge** to main, keeping history and never forcing. Fetch main, merge it into the branch, test again if anything changed, then push the branch and `HEAD:main`.
+9. **Report:** the area, the places added (and any left out with why), and the sheet.
+
+What it never does: spend money or call a paid image or AI service, change flags, touch files outside landmarks, or merge when a test fails. In that case it pushes the branch and reports.
