@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New London Harbor Light: the tall, slim, tapering white octagonal stone tower with its lantern, beside the white keeper's house on the harbor shore. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <path class="water ln" d="M4 200 C40 192 80 192 110 198 L4 222 Z"/>
+  <ellipse class="grass" cx="140" cy="206" rx="110" ry="26"/>
+  <ellipse class="grass-dark" cx="140" cy="212" rx="110" ry="20" opacity=".35"/>
+  <!-- the keeper's house -->
+  <path class="stone-side ln" d="M222 198 L232 192 V148 L222 154 Z"/>
+  <path class="stone ln" d="M148 198 V154 H222 V198 Z"/>
+  <path class="roof-side ln" d="M144 156 L162 132 H214 L234 148 L222 156 Z"/>
+  <path class="roof ln" d="M144 156 L162 132 H214 L226 156 Z"/>
+  <path class="stone-dark ln" d="M194 134 V120 h8 v14 Z"/>
+  <g class="window"><path d="M158 164 h12 v14 h-12 z M200 164 h12 v14 h-12 z M180 176 h12 v22 h-12 z"/></g>
+  <path class="ln-thin" d="M164 164 v14 M206 164 v14"/>
+  <!-- the tall tower -->
+  <path class="stone-side ln" d="M126 200 L134 196 L122 46 L118 48 Z"/>
+  <path class="stone ln" d="M86 200 L100 48 H118 L126 200 Z"/>
+  <path class="stone-side" d="M112 48 h6 l8 152 h-10 Z" opacity=".55"/>
+  <path class="ln-thin" d="M106 48 L106 200" opacity=".3"/>
+  <g class="window"><path d="M102 80 h6 v10 h-6 z M100 120 h7 v10 h-7 z M99 160 h8 v10 h-8 z"/></g>
+  <path class="stone-dark ln" d="M98 200 V186 a6 6 0 0 1 12 0 V200 Z"/>
+  <!-- gallery and lantern -->
+  <path class="steel-dark ln" d="M90 50 H130 L126 42 H94 Z"/>
+  <path class="cable ln-thin" d="M94 42 V34 H126 V42 M102 34 V42 M110 34 V42 M118 34 V42"/>
+  <path class="window ln" d="M99 42 V22 H121 V42 Z"/>
+  <path class="ln-thin" d="M106 22 V42 M114 22 V42"/>
+  <path class="steel-dark ln" d="M95 22 L110 8 L125 22 Z"/>
+  <circle class="steel-dark ln" cx="110" cy="7" r="2.5"/>
+  <g class="tree ln"><circle cx="48" cy="200" r="10"/><circle cx="238" cy="200" r="9"/></g>
+</svg>

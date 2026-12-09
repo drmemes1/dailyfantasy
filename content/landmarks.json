@@ -15937,6 +15937,710 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-state-capitol",
+      "qid": "Q1126213",
+      "osm": false,
+      "name": "Connecticut State Capitol",
+      "kind": "landmark_building",
+      "lat": 41.76414,
+      "lon": -72.68227,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-state-capitol-day.png",
+        "night": "assets/landmarks/connecticut-state-capitol-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Connecticut's leaders meet in this building to make the state's laws. Its shiny dome is covered in real gold leaf!",
+        "spot": "Look, the golden dome of the State Capitol!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bushnell-park",
+      "qid": "Q5001547",
+      "osm": false,
+      "name": "Bushnell Park",
+      "kind": "park",
+      "lat": 41.76538,
+      "lon": -72.68095,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bushnell-park-day.png",
+        "night": "assets/landmarks/bushnell-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Bushnell Park has an old merry-go-round with hand-carved wooden horses that families still ride today.",
+        "spot": "There's Bushnell Park, home of the old carousel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wadsworth-atheneum-museum-of-art",
+      "qid": "Q403080",
+      "osm": false,
+      "name": "Wadsworth Atheneum Museum of Art",
+      "kind": "museum",
+      "lat": 41.76346,
+      "lon": -72.6729,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wadsworth-atheneum-museum-of-art-day.png",
+        "night": "assets/landmarks/wadsworth-atheneum-museum-of-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Wadsworth Atheneum is the oldest public art museum in the United States. Its old stone building looks like a little castle.",
+        "spot": "Look, the Wadsworth, a castle full of art!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-science-center",
+      "qid": "Q5161605",
+      "osm": false,
+      "name": "Connecticut Science Center",
+      "kind": "museum",
+      "lat": 41.76481,
+      "lon": -72.66899,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-science-center-day.png",
+        "night": "assets/landmarks/connecticut-science-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "At the Connecticut Science Center kids can try science for themselves. Its wavy roof reaches out like a flying carpet!",
+        "spot": "Look, the Science Center's flying-carpet roof!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "mark-twain-house",
+      "qid": "Q4165331",
+      "osm": false,
+      "name": "Mark Twain House",
+      "kind": "museum",
+      "lat": 41.76714,
+      "lon": -72.7005,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/mark-twain-house-day.png",
+        "night": "assets/landmarks/mark-twain-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Mark Twain wrote The Adventures of Tom Sawyer while he lived in this big, fancy house with colourful brick patterns.",
+        "spot": "Look, Mark Twain's storybook house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-state-house",
+      "qid": null,
+      "osm": true,
+      "name": "Old State House",
+      "kind": "museum",
+      "lat": 41.76609,
+      "lon": -72.6727,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-state-house-day.png",
+        "night": "assets/landmarks/old-state-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Old State House is more than 200 years old. Connecticut's leaders used to meet here, and now it's a museum you can visit.",
+        "spot": "There's the Old State House and its white cupola!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "elizabeth-park",
+      "qid": "Q5363310",
+      "osm": false,
+      "name": "Elizabeth Park",
+      "kind": "garden",
+      "lat": 41.77611,
+      "lon": -72.71889,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/elizabeth-park-day.png",
+        "night": "assets/landmarks/elizabeth-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Elizabeth Park has a giant rose garden with thousands of roses climbing over arches. In June it smells wonderful!",
+        "spot": "Look, Elizabeth Park and its rose garden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hartford-union-station",
+      "qid": "Q5674558",
+      "osm": false,
+      "name": "Hartford Union Station",
+      "kind": "station",
+      "lat": 41.7686,
+      "lon": -72.6822,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "hartford-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hartford-union-station-day.png",
+        "night": "assets/landmarks/hartford-union-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Hartford Union Station is built of brown stone, and trains and buses still stop here every day.",
+        "spot": "Look, Hartford's old brownstone train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "gillette-castle-state-park",
+      "qid": "Q1524551",
+      "osm": false,
+      "name": "Gillette Castle State Park",
+      "kind": "castle",
+      "lat": 41.42216,
+      "lon": -72.42859,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "essex-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/gillette-castle-state-park-day.png",
+        "night": "assets/landmarks/gillette-castle-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Gillette Castle was built by an actor who was famous for playing Sherlock Holmes. It's made of rough stone and sits high above the river.",
+        "spot": "Look, a real stone castle on the hill!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "essex-steam-train-and-riverboat",
+      "qid": "Q7912179",
+      "osm": false,
+      "name": "Essex Steam Train & Riverboat",
+      "kind": "station",
+      "lat": 41.35033,
+      "lon": -72.40553,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "essex-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/essex-steam-train-and-riverboat-day.png",
+        "night": "assets/landmarks/essex-steam-train-and-riverboat-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Essex Steam Train is pulled by a real old steam engine that puffs smoke and toots its whistle. There's a riverboat ride too!",
+        "spot": "Look, the Essex Steam Train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "connecticut-river-museum",
+      "qid": "Q5161592",
+      "osm": false,
+      "name": "Connecticut River Museum",
+      "kind": "museum",
+      "lat": 41.3518,
+      "lon": -72.3851,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "essex-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/connecticut-river-museum-day.png",
+        "night": "assets/landmarks/connecticut-river-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Connecticut River Museum is in an old steamboat dock on the river. Inside is a copy of the Turtle, one of the very first submarines!",
+        "spot": "There's the Connecticut River Museum on the dock!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lynde-point-light",
+      "qid": "Q6708625",
+      "osm": false,
+      "name": "Lynde Point Light",
+      "kind": "lighthouse",
+      "lat": 41.27137,
+      "lon": -72.34325,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "essex-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lynde-point-light-day.png",
+        "night": "assets/landmarks/lynde-point-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lynde Point Light is a tall white lighthouse where the Connecticut River flows into Long Island Sound.",
+        "spot": "Look, the tall white Lynde Point Lighthouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "saybrook-breakwater-light",
+      "qid": "Q3378379",
+      "osm": false,
+      "name": "Saybrook Breakwater Light",
+      "kind": "lighthouse",
+      "lat": 41.2632,
+      "lon": -72.34276,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "essex-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/saybrook-breakwater-light-day.png",
+        "night": "assets/landmarks/saybrook-breakwater-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Saybrook Breakwater Light stands out in the water at the end of a long line of rocks, on a round iron base.",
+        "spot": "Look, the lighthouse at the end of the rocks!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "florence-griswold-museum",
+      "qid": "Q5460633",
+      "osm": false,
+      "name": "Florence Griswold Museum",
+      "kind": "museum",
+      "lat": 41.32574,
+      "lon": -72.32687,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "essex-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/florence-griswold-museum-day.png",
+        "night": "assets/landmarks/florence-griswold-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, painters stayed in this big white house and painted pictures right on its walls and doors! Now it's an art museum.",
+        "spot": "There's the Florence Griswold house of painters!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "uss-nautilus",
+      "qid": "Q827360",
+      "osm": false,
+      "name": "USS Nautilus",
+      "kind": "museum",
+      "lat": 41.38714,
+      "lon": -72.08827,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/uss-nautilus-day.png",
+        "night": "assets/landmarks/uss-nautilus-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "USS Nautilus was the first submarine to run on nuclear power and the first to travel under the North Pole. You can walk inside it!",
+        "spot": "Look, a real submarine, the USS Nautilus!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-trumbull",
+      "qid": "Q5472197",
+      "osm": false,
+      "name": "Fort Trumbull",
+      "kind": "fort",
+      "lat": 41.34364,
+      "lon": -72.09349,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-trumbull-day.png",
+        "night": "assets/landmarks/fort-trumbull-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Trumbull is a big granite fort by the water, built long ago to guard New London's harbor.",
+        "spot": "There's Fort Trumbull, guarding the harbor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-griswold",
+      "qid": "Q5471260",
+      "osm": false,
+      "name": "Fort Griswold",
+      "kind": "fort",
+      "lat": 41.35395,
+      "lon": -72.08012,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-griswold-day.png",
+        "night": "assets/landmarks/fort-griswold-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Griswold is an old fort on a hill in Groton from the American Revolution. Next to it is a very tall stone tower you can see from far away.",
+        "spot": "Look, the tall stone tower at Fort Griswold!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-london-ledge-light",
+      "qid": "Q12063850",
+      "osm": false,
+      "name": "New London Ledge Light",
+      "kind": "lighthouse",
+      "lat": 41.30612,
+      "lon": -72.07729,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-london-ledge-light-day.png",
+        "night": "assets/landmarks/new-london-ledge-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "New London Ledge Light looks like a red brick house sitting right in the middle of the water!",
+        "spot": "Look, a lighthouse that looks like a house in the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-london-harbor-light",
+      "qid": "Q7009889",
+      "osm": false,
+      "name": "New London Harbor Light",
+      "kind": "lighthouse",
+      "lat": 41.31666,
+      "lon": -72.08997,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-london-harbor-light-day.png",
+        "night": "assets/landmarks/new-london-harbor-light-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "New London Harbor Light is a tall white stone lighthouse that has been guiding ships into the harbor for more than 200 years.",
+        "spot": "There's New London Harbor Light!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ocean-beach-park",
+      "qid": null,
+      "osm": true,
+      "name": "Ocean Beach Park",
+      "kind": "beach",
+      "lat": 41.30869,
+      "lon": -72.10023,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ocean-beach-park-day.png",
+        "night": "assets/landmarks/ocean-beach-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Ocean Beach Park has a sandy beach, a long wooden boardwalk and a big swimming pool right next to the sea.",
+        "spot": "Look, Ocean Beach and its boardwalk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "harkness-memorial-state-park",
+      "qid": "Q5658220",
+      "osm": false,
+      "name": "Harkness Memorial State Park",
+      "kind": "park",
+      "lat": 41.31185,
+      "lon": -72.12093,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/harkness-memorial-state-park-day.png",
+        "night": "assets/landmarks/harkness-memorial-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Harkness Memorial State Park has a big old mansion called Eolia, with pretty gardens and lawns that roll down to the sea.",
+        "spot": "There's the Harkness mansion by the sea!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "gold-star-memorial-bridge",
+      "qid": "Q5578868",
+      "osm": false,
+      "name": "Gold Star Memorial Bridge",
+      "kind": "bridge",
+      "lat": 41.3642,
+      "lon": -72.0875,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "new-london-ct",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/gold-star-memorial-bridge-day.png",
+        "night": "assets/landmarks/gold-star-memorial-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Gold Star Memorial Bridge carries cars high over the Thames River, between New London and Groton.",
+        "spot": "Look, the big bridge over the Thames River!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

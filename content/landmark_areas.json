@@ -1127,7 +1127,8 @@
         "West Hartford",
         "East Hartford",
         "Wethersfield"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "essex-ct",
@@ -1144,7 +1145,8 @@
         "East Haddam",
         "Deep River",
         "Chester"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "new-london-ct",
@@ -1158,7 +1160,8 @@
         "New London",
         "Waterford",
         "Groton"
-      ]
+      ],
+      "done": "2026-12-09"
     },
     {
       "id": "kingston-ny",

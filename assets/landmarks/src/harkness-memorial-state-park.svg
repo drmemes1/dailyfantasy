@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Harkness Memorial State Park: Eolia, the big pale Italian-style mansion with its red tile roofs, garden beds and pergola, and lawns running down to the sea. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <path class="water ln" d="M4 200 C60 192 196 192 252 200 V224 C196 232 60 232 4 224 Z"/>
+  <path class="water-dark" d="M24 216 C64 212 110 212 140 216 M160 222 C190 218 220 218 236 222" opacity=".6"/>
+  <!-- the lawn -->
+  <path class="grass ln" d="M10 206 C40 180 80 168 128 166 C176 168 216 180 246 206 C200 212 60 212 10 206 Z"/>
+  <path class="grass-dark" d="M30 204 C70 196 186 196 226 204" opacity=".35"/>
+  <!-- the mansion: main block -->
+  <path class="stone-side ln" d="M178 172 L188 166 V98 L178 104 Z"/>
+  <path class="stone ln" d="M78 172 V104 H178 V172 Z"/>
+  <path class="roof-side ln" d="M72 106 L90 84 H176 L194 98 L180 106 Z"/>
+  <path class="roof ln" d="M72 106 L90 84 H176 L184 106 Z"/>
+  <path class="stone-dark ln" d="M100 88 V72 h8 v16 Z M150 88 V72 h8 v16 Z"/>
+  <g class="window"><path d="M88 116 h10 v14 h-10 z M110 116 h10 v14 h-10 z M136 116 h10 v14 h-10 z M158 116 h10 v14 h-10 z M88 146 V136 a5 5 0 0 1 10 0 V146 Z M158 146 V136 a5 5 0 0 1 10 0 V146 Z"/></g>
+  <!-- the arched loggia -->
+  <path class="stone-side ln" d="M106 172 V136 H150 V172 Z"/>
+  <g class="window"><path d="M110 172 V148 a6 6 0 0 1 12 0 V172 Z M134 172 V148 a6 6 0 0 1 12 0 V172 Z"/></g>
+  <!-- the side wing -->
+  <path class="stone ln" d="M30 172 V126 H78 V172 Z"/>
+  <path class="roof ln" d="M26 128 L38 114 H78 V128 Z"/>
+  <g class="window"><path d="M38 140 h10 v14 h-10 z M58 140 h10 v14 h-10 z"/></g>
+  <!-- the little tower -->
+  <path class="stone ln" d="M188 172 V112 H214 V172 Z"/>
+  <path class="stone-side ln" d="M214 172 L222 168 V108 L214 112 Z"/>
+  <path class="roof ln" d="M184 114 L201 96 L218 114 Z"/>
+  <path class="roof-side" d="M201 96 L218 114 L222 110 Z" opacity=".8"/>
+  <path class="window" d="M196 124 h10 v14 h-10 z M196 150 h10 v14 h-10 z"/>
+  <!-- the gardens in front -->
+  <path class="sand ln" d="M40 190 C80 182 176 182 220 190 L216 196 C176 188 80 188 44 196 Z"/>
+  <g class="roof ln"><circle cx="62" cy="184" r="4"/><circle cx="94" cy="180" r="4"/><circle cx="162" cy="180" r="4"/><circle cx="194" cy="184" r="4"/></g>
+  <g class="gold ln"><circle cx="78" cy="182" r="3.5"/><circle cx="178" cy="182" r="3.5"/><circle cx="128" cy="180" r="3.5"/></g>
+  <g class="tree-dark ln"><circle cx="20" cy="164" r="12"/><circle cx="238" cy="168" r="12"/></g>
+</svg>
