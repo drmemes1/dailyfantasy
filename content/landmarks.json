@@ -15233,6 +15233,710 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "hopatcong-state-park",
+      "qid": "Q5898995",
+      "osm": false,
+      "name": "Hopatcong State Park",
+      "kind": "park",
+      "lat": 40.91635,
+      "lon": -74.66379,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "parsippany-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hopatcong-state-park-day.png",
+        "night": "assets/landmarks/hopatcong-state-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Lake Hopatcong is the biggest lake in New Jersey. At this park by its shore, families swim, picnic and see an old stone lock from the Morris Canal.",
+        "spot": "Look, the beach on Lake Hopatcong!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tourne-county-park",
+      "qid": "Q7769718",
+      "osm": false,
+      "name": "Tourne County Park",
+      "kind": "park",
+      "lat": 40.9076,
+      "lon": -74.44238,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "parsippany-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tourne-county-park-day.png",
+        "night": "assets/landmarks/tourne-county-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "A trail winds up the Tourne, a round wooded hill. On a clear day you can see the skyscrapers of New York City from the top!",
+        "spot": "Look, the round hill with a view of New York City!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "stickley-museum-craftsman-farms",
+      "qid": "Q5180575",
+      "osm": false,
+      "name": "The Stickley Museum at Craftsman Farms",
+      "kind": "museum",
+      "lat": 40.85719,
+      "lon": -74.48026,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "parsippany-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/stickley-museum-craftsman-farms-day.png",
+        "night": "assets/landmarks/stickley-museum-craftsman-farms-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Gustav Stickley, a famous furniture maker, built this big log house more than a hundred years ago. Now it's a museum full of his sturdy wooden furniture.",
+        "spot": "Look, a big log house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wildcat-ridge-hawk-watch",
+      "qid": null,
+      "osm": true,
+      "name": "Wildcat Ridge Hawk Watch",
+      "kind": "observation_deck",
+      "lat": 40.94711,
+      "lon": -74.4721,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "parsippany-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wildcat-ridge-hawk-watch-day.png",
+        "night": "assets/landmarks/wildcat-ridge-hawk-watch-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Every autumn, bird watchers sit up on this rocky lookout and count the hawks and eagles flying south for the winter.",
+        "spot": "Look up there, the hawk lookout on the ridge!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "dover-station",
+      "qid": "Q5302463",
+      "osm": false,
+      "name": "Dover station",
+      "kind": "station",
+      "lat": 40.8836,
+      "lon": -74.5556,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "parsippany-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/dover-station-day.png",
+        "night": "assets/landmarks/dover-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Trains have stopped in Dover for well over a hundred years. Today you can ride a train from here all the way to New York City.",
+        "spot": "Look, Dover's train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hugh-force-canal-park",
+      "qid": "Q91626925",
+      "osm": false,
+      "name": "Hugh Force Canal Park",
+      "kind": "park",
+      "lat": 40.90196,
+      "lon": -74.59395,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "parsippany-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hugh-force-canal-park-day.png",
+        "night": "assets/landmarks/hugh-force-canal-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, mules pulled boats full of coal along the Morris Canal. Here a piece of the old canal and its stone lock still hold water.",
+        "spot": "Look, a piece of the old Morris Canal!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sterling-hill-mining-museum",
+      "qid": "Q7611425",
+      "osm": false,
+      "name": "Sterling Hill Mining Museum",
+      "kind": "museum",
+      "lat": 41.08344,
+      "lon": -74.60426,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sparta-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sterling-hill-mining-museum-day.png",
+        "night": "assets/landmarks/sterling-hill-mining-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Sterling Hill was a zinc mine. Visitors walk through a real tunnel deep in the hill and see rocks that glow bright colours under special lights.",
+        "spot": "Look, the old mine with its tall tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "franklin-mineral-museum",
+      "qid": "Q14705501",
+      "osm": false,
+      "name": "Franklin Mineral Museum",
+      "kind": "museum",
+      "lat": 41.11332,
+      "lon": -74.58839,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sparta-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/franklin-mineral-museum-day.png",
+        "night": "assets/landmarks/franklin-mineral-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Franklin is called the Fluorescent Mineral Capital of the World. At this museum, rocks glow bright green and red under special lamps.",
+        "spot": "Look, the museum of glowing rocks!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "lake-mohawk-boardwalk",
+      "qid": null,
+      "osm": true,
+      "name": "Lake Mohawk Boardwalk",
+      "kind": "boardwalk",
+      "lat": 41.0328,
+      "lon": -74.64275,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sparta-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/lake-mohawk-boardwalk-day.png",
+        "night": "assets/landmarks/lake-mohawk-boardwalk-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "People made Lake Mohawk about a hundred years ago by building a dam. A wooden boardwalk runs along its shore by White Deer Plaza.",
+        "spot": "Look, the boardwalk on Lake Mohawk!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "newton-theatre",
+      "qid": "Q43020842",
+      "osm": false,
+      "name": "Newton Theatre",
+      "kind": "theatre",
+      "lat": 41.05609,
+      "lon": -74.75008,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sparta-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/newton-theatre-day.png",
+        "night": "assets/landmarks/newton-theatre-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Newton Theatre is an old-fashioned theatre in the middle of Newton, where people come to see films, concerts and shows.",
+        "spot": "Look, the theatre with the bright sign!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "sussex-county-fairgrounds",
+      "qid": "Q127976404",
+      "osm": false,
+      "name": "Sussex County Fairgrounds",
+      "kind": "park",
+      "lat": 41.13355,
+      "lon": -74.71493,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "sparta-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/sussex-county-fairgrounds-day.png",
+        "night": "assets/landmarks/sussex-county-fairgrounds-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Every summer the New Jersey State Fair comes here, with farm animals, horse shows, fairground rides and lots of tasty food.",
+        "spot": "Look, the fairgrounds!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "skylands",
+      "qid": "Q3486457",
+      "osm": false,
+      "name": "New Jersey Botanical Garden at Skylands",
+      "kind": "garden",
+      "lat": 41.125,
+      "lon": -74.2372,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "ringwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/skylands-day.png",
+        "night": "assets/landmarks/skylands-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Skylands is New Jersey's own botanical garden. A big stone manor house stands among gardens full of lilacs, magnolias and daffodils.",
+        "spot": "Look, the stone manor and its gardens!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "ringwood-manor",
+      "qid": "Q7335021",
+      "osm": false,
+      "name": "Ringwood Manor",
+      "kind": "museum",
+      "lat": 41.13896,
+      "lon": -74.25543,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "ringwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/ringwood-manor-day.png",
+        "night": "assets/landmarks/ringwood-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Ringwood Manor is a huge old house where families who ran iron mines and forges lived long ago. Now it is a museum.",
+        "spot": "Look, the long old manor house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "long-pond-ironworks",
+      "qid": "Q6673113",
+      "osm": false,
+      "name": "Long Pond Ironworks",
+      "kind": "landmark_building",
+      "lat": 41.14525,
+      "lon": -74.31178,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "ringwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/long-pond-ironworks-day.png",
+        "night": "assets/landmarks/long-pond-ironworks-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Long ago, workers made iron here. You can still see the old stone furnaces and giant water wheels by the river.",
+        "spot": "Look, the old iron furnace and water wheel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bearfort-fire-tower",
+      "qid": "Q86924852",
+      "osm": false,
+      "name": "Bearfort Fire Tower",
+      "kind": "tower",
+      "lat": 41.10422,
+      "lon": -74.41739,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "ringwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bearfort-fire-tower-day.png",
+        "night": "assets/landmarks/bearfort-fire-tower-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "High on Bearfort Mountain, a fire watcher climbs this tall steel tower to look out over the forest for smoke.",
+        "spot": "Look, the fire tower on the mountain!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wanaque-reservoir",
+      "qid": "Q14705913",
+      "osm": false,
+      "name": "Wanaque Reservoir",
+      "kind": "park",
+      "lat": 41.04609,
+      "lon": -74.26242,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "ringwood-nj",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wanaque-reservoir-day.png",
+        "night": "assets/landmarks/wanaque-reservoir-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Wanaque Reservoir is a giant lake in the mountains that stores drinking water for lots of homes in New Jersey.",
+        "spot": "Look, the giant reservoir lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "john-jay-homestead",
+      "qid": "Q6241707",
+      "osm": false,
+      "name": "John Jay Homestead State Historic Site",
+      "kind": "museum",
+      "lat": 41.24955,
+      "lon": -73.65869,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "katonah-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/john-jay-homestead-day.png",
+        "night": "assets/landmarks/john-jay-homestead-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "John Jay helped start the United States and was its first Chief Justice. He lived on this farm when he was older.",
+        "spot": "Look, John Jay's farmhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "katonah-museum-of-art",
+      "qid": "Q6377782",
+      "osm": false,
+      "name": "Katonah Museum of Art",
+      "kind": "museum",
+      "lat": 41.26275,
+      "lon": -73.67328,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "katonah-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/katonah-museum-of-art-day.png",
+        "night": "assets/landmarks/katonah-museum-of-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This art museum puts on new art shows all through the year, and has big sculptures out on its lawn too.",
+        "spot": "Look, the art museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "muscoot-farm",
+      "qid": "Q49529944",
+      "osm": false,
+      "name": "Muscoot Farm",
+      "kind": "park",
+      "lat": 41.26264,
+      "lon": -73.71502,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "katonah-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/muscoot-farm-day.png",
+        "night": "assets/landmarks/muscoot-farm-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Muscoot Farm is an old-time farm park where you can meet cows, pigs, goats, sheep and chickens.",
+        "spot": "Look, the big barn at Muscoot Farm!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "old-bet-elephant-statue",
+      "qid": null,
+      "osm": true,
+      "name": "Old Bet Elephant Statue",
+      "kind": "statue",
+      "lat": 41.328,
+      "lon": -73.68577,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "katonah-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/old-bet-elephant-statue-day.png",
+        "night": "assets/landmarks/old-bet-elephant-statue-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Old Bet was one of the first elephants ever brought to America, and she toured with a travelling show from Somers. A golden elephant stands on a tall post here.",
+        "spot": "Look, a golden elephant up on a tall post!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "trailside-nature-museum",
+      "qid": null,
+      "osm": true,
+      "name": "Trailside Nature Museum",
+      "kind": "museum",
+      "lat": 41.25747,
+      "lon": -73.58904,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "katonah-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/trailside-nature-museum-day.png",
+        "night": "assets/landmarks/trailside-nature-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little nature museum sits in Ward Pound Ridge Reservation, the biggest park in Westchester County, full of woods and trails.",
+        "spot": "Look, the nature museum in the woods!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hammond-museum",
+      "qid": "Q29469806",
+      "osm": false,
+      "name": "Hammond Museum and Japanese Stroll Garden",
+      "kind": "garden",
+      "lat": 41.33136,
+      "lon": -73.58197,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "katonah-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hammond-museum-day.png",
+        "night": "assets/landmarks/hammond-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Hammond Museum has a peaceful Japanese stroll garden with a pond, mossy rocks and stone lanterns.",
+        "spot": "Look, the Japanese garden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
