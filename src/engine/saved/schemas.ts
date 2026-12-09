@@ -78,6 +78,14 @@ export const SAVED = {
     schema: z.object({ silly: z.optional(onOff), treasures: z.optional(z.enum(['off', 'nearby', 'everywhere'])) }),
     empty: {} as { silly?: 'on' | 'off'; treasures?: 'off' | 'nearby' | 'everywhere' },
   },
+  // Chest mini-games (docs/MINIGAMES.md): the last game, how many were played, and the set pieces found. Nothing about
+  // who played or what was said. Only the overall shape is checked here (it sits in every trip's start-up scripts); the
+  // mini-games read it defensively. New key, no old data, so it needs no migration.
+  minigames: {
+    old: 'groo_minigames', json: true,
+    schema: z.record(z.string(), z.unknown()),
+    empty: {} as { last?: string; played?: number; sets?: Record<string, string[]> },
+  },
   // Owner tester mode (docs/LISTENING.md): switched on from the tester page by the owner's account (an admin with every
   // permission), on this device only, until the date given; the page checks the account again on every visit. It makes
   // on-device features and the test tools available; it never turns on any cloud speech for children. New key, no old

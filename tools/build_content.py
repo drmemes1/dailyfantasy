@@ -245,6 +245,26 @@ def beat_item(b, where):
                                               fact=b.get('pick'), voice=voice, data=data, **common(meta)), {v: b[k] for k, v in voice.items()}
 
 
+def read_minigames(path, where):
+    """Chest mini-games (docs/MINIGAMES.md): Juniper's lines in the games. card is shown on the surprise card, say is spoken."""
+    f = json.load(open(path, encoding='utf-8'))
+    for lid, b in (f.get('lines') or {}).items():
+        yield f'{where} line {lid}', item(id=lid, type='line', text=b.get('card') or b.get('say', ''), voice={'say': lid}, topic='fun'), {lid: b.get('say', '')}
+
+
+def minigame_config():
+    """The "config" in content/minigames.json (which games are on, loot tables, gems), checked. Returns (config, problems)."""
+    c = json.load(open(P('content', 'minigames.json'), encoding='utf-8')).get('config') or {}
+    bad = []
+    for r, table in (c.get('loot') or {}).items():
+        if r not in ('common', 'rare', 'golden') or not isinstance(table, dict) or any(not isinstance(w, (int, float)) or not 0 <= w <= 10 for w in table.values()):
+            bad.append('config.loot must be common, rare and golden, each with game weights from 0 to 10')
+    for r, g in (c.get('gems') or {}).items():
+        if r not in ('common', 'rare', 'golden') or not all(isinstance(g.get(k), int) and 0 <= g.get(k) <= 30 for k in ('all', 'none')) or g['none'] < 1 or g['none'] > g['all']:
+            bad.append('config.gems needs whole numbers all and none for each rarity, with none at least 1 (a miss still gets a prize) and at most all')
+    return c, ['content/minigames.json: ' + b for b in bad]
+
+
 def read_names(path=None):
     """Juniper's names list for the names pack: {key: name}. The key is the name in lower case without accents."""
     path = path or P('content', 'names.txt')
@@ -275,6 +295,7 @@ SOURCES = [
     ('content/games.json', read_games),
     ('content/collectibles.json', read_collectibles),
     ('content/surprises.json', read_surprises),
+    ('content/minigames.json', read_minigames),
     ('content/treasures.txt', read_treasures),
     ('world.json', read_world_places),
     ('places.json', read_places),
@@ -457,7 +478,7 @@ def compile_all(sources=SOURCES, everything=False):
                     items.append(dict(it, file=rel))
         except Bad as e:
             problems.append(str(e))
-    problems += treasure_config()[1]
+    problems += treasure_config()[1] + minigame_config()[1]
     return items, narration, problems
 
 
@@ -496,7 +517,7 @@ def bundle(items):
         'version': now[:10] + '-' + slug(body),   # changes whenever the content changes
         'built': now,
         'counts': {t: sum(1 for i in items if i['type'] == t) for t in sorted({i['type'] for i in items})},
-        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0]},
+        'config': {'far': far, 'placeLimits': places.get('limits', {}), 'treasures': treasure_config()[0], 'minigames': minigame_config()[0]},
         'items': items,
     }
 
