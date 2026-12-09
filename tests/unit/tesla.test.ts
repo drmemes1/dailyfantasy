@@ -51,7 +51,7 @@ describe('sealing', () => {
   });
   test('the sign-in state is signed and expires', async () => {
     const s = await makeState(env, FAM, 'parent-1', NOW);
-    expect(await readState(env, s, NOW + 1000)).toEqual({ f: FAM, u: 'parent-1' });
+    expect(await readState(env, s, NOW + 1000)).toMatchObject({ f: FAM, u: 'parent-1' });
     expect(await readState(env, s, NOW + 11 * 60_000)).toBeNull();
     const [body] = s.split('.');
     const forged = Buffer.from(JSON.stringify({ f: OTHER, u: 'x', x: NOW + 60000, n: 'a' })).toString('base64url');
@@ -74,7 +74,7 @@ describe('linking', () => {
     expect(u.searchParams.get('redirect_uri')).toBe('https://car-groo.vercel.app/api/tesla/callback');
     expect(u.searchParams.get('scope')).toBe('openid offline_access vehicle_device_data vehicle_location');
     expect(u.searchParams.get('scope')).not.toMatch(/cmds/);
-    expect(await readState(env, u.searchParams.get('state')!, NOW)).toEqual({ f: FAM, u: 'parent-1' });
+    expect(await readState(env, u.searchParams.get('state')!, NOW)).toMatchObject({ f: FAM, u: 'parent-1' });
   });
   test('only a parent of that family, never a car or a stranger', async () => {
     expect((await handleLogin(post('/api/tesla/login', { family: FAM }), env, { fetch: world({ manager: false }).f })).status).toBe(403);

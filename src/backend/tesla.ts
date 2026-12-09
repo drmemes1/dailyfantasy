@@ -37,3 +37,49 @@ export function teslaCar(o: { token: () => string | null; fetch?: typeof fetch; 
     stopped: () => stopped,
   };
 }
+
+// ---------------------------------------------------------------------------------------------------- the car's own link
+// One tap in Grown-ups, while parked (docs/TESLA.md, "Connecting from the car"): the game sends the browser to
+// CONNECT_URL; Tesla asks the grown-up to sign in and allow; the server sends the car back to /?tesla=<outcome>, and
+// on success with #tesla=<secret> in the fragment. The game keeps that secret on this device only (GrooEngine.saved)
+// and gives teslaCar() the token "Car <secret>". No family, no account, no pairing code.
+export const CONNECT_URL = '/api/tesla/login';
+export type ConnectOutcome = 'linked' | 'declined' | 'expired' | 'nocar' | 'busy' | 'failed' | 'off';
+
+/**
+ * Reads the outcome Tesla's round trip left in the address, and removes it from the address at once (so the secret
+ * isn't bookmarked, shared or kept in history). null when the address carries none.
+ */
+export function takeConnectResult(loc: Pick<Location, 'search' | 'hash' | 'pathname'>, hist?: Pick<History, 'replaceState'>):
+  null | { outcome: ConnectOutcome; secret: string | null } {
+  const q = new URLSearchParams(loc.search), outcome = q.get('tesla');
+  if (!outcome) return null;
+  const m = /(?:^#|&)tesla=([A-Za-z0-9_-]{40,200})(?:&|$)/.exec(loc.hash || '');
+  q.delete('tesla');
+  try { hist?.replaceState(null, '', loc.pathname + (q.toString() ? '?' + q : '')); } catch { /* keep going */ }
+  const known: ConnectOutcome[] = ['linked', 'declined', 'expired', 'nocar', 'busy', 'failed', 'off'];
+  const o = (known as string[]).includes(outcome) ? outcome as ConnectOutcome : 'failed';
+  return o === 'linked' ? (m ? { outcome: 'linked', secret: m[1] } : { outcome: 'failed', secret: null }) : { outcome: o, secret: null };
+}
+
+/** What to tell the grown-up after the round trip. */
+export const CONNECT_SAYS: Record<ConnectOutcome, string> = {
+  linked: 'Your Tesla is connected. Groo can now tell when you are in Park and follow your route.',
+  declined: 'No problem: the Tesla was not connected.',
+  expired: 'That took a little too long. Tap Connect your Tesla to try again.',
+  nocar: 'That Tesla account has no car on it.',
+  busy: 'Lots of cars are connecting right now. Please try again in an hour.',
+  failed: 'Tesla did not finish connecting. Please try again.',
+  off: 'Connecting a Tesla is not switched on yet.',
+};
+
+/** The header teslaCar() sends for a car's own link. */
+export const carToken = (secret: string | null | undefined) => (secret ? 'Car ' + secret : null);
+
+/** Disconnect: our server forgets this car's link. The game then drops the secret from GrooEngine.saved. */
+export async function forgetCarLink(secret: string, f: typeof fetch = fetch): Promise<boolean> {
+  try {
+    const r = await f('/api/tesla/car', { method: 'POST', headers: { authorization: 'Car ' + secret, 'content-type': 'application/json' }, body: '{"forget":true}' });
+    return r.ok;
+  } catch { return false; }
+}
