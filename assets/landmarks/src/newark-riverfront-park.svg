@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Newark Riverfront Park: the bright orange boardwalk with its railing running along the Passaic River, green lawns and trees, and the far bank beyond. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="110" ry="16"/>
+  <!-- the far bank -->
+  <path class="grass-dark ln" d="M8 104 Q128 86 248 100 V118 H8 Z"/>
+  <g class="tree-dark ln"><circle cx="30" cy="98" r="8"/><circle cx="96" cy="92" r="7"/><circle cx="168" cy="92" r="8"/><circle cx="226" cy="96" r="7"/></g>
+  <path class="brick-side ln" d="M60 100 L66 97 V76 L60 79 Z"/>
+  <path class="brick ln" d="M42 100 V79 H60 V100 Z"/>
+  <path class="steel-side ln" d="M206 100 L212 97 V70 L206 73 Z"/>
+  <path class="steel ln" d="M190 100 V73 H206 V100 Z"/>
+  <path class="window" d="M46 84 h4 v5 h-4 z M53 84 h4 v5 h-4 z M194 80 h4 v5 h-4 z M200 80 h3 v5 h-3 z M194 90 h4 v5 h-4 z"/>
+  <!-- the river -->
+  <path class="water ln" d="M4 112 Q128 98 252 110 V146 Q128 134 4 150 Z"/>
+  <path class="water-dark" d="M4 140 Q128 126 252 138 V146 Q128 134 4 150 Z" opacity=".7"/>
+  <path class="light" d="M40 124 h22 v2 h-22 z M130 118 h18 v2 h-18 z M196 126 h20 v2 h-20 z" opacity=".7"/>
+  <!-- the near bank -->
+  <path class="grass ln" d="M4 150 Q128 134 252 146 V206 H4 Z"/>
+  <path class="stone-side ln" d="M4 206 H252 V212 H4 Z"/>
+  <!-- the orange boardwalk and its railing -->
+  <path class="roof-side ln" d="M4 160 Q128 144 252 156 V162 Q128 150 4 166 Z"/>
+  <path class="roof ln" d="M4 152 Q128 136 252 148 V156 Q128 144 4 160 Z"/>
+  <path class="ln-thin cable" d="M4 144 Q128 128 252 140"/>
+  <path class="ln-thin cable" d="M14 151 V142 M44 147 V138 M74 144 V135 M104 142 V133 M134 141 V132 M164 141 V132 M194 142 V133 M224 144 V135"/>
+  <!-- a shade canopy on the lawn -->
+  <path class="steel-side ln" d="M150 196 V174 H154 V196 Z M186 196 V174 H190 V196 Z"/>
+  <path class="roof ln" d="M140 176 L200 176 L194 166 L146 166 Z"/>
+  <!-- the winding lawn path -->
+  <path class="sand ln" d="M30 204 C60 186 90 176 120 172 L124 176 C96 180 66 190 40 206 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="20" cy="178" r="11"/><circle cx="226" cy="184" r="12"/><circle cx="96" cy="196" r="9"/></g>
+  <g class="tree ln"><circle cx="40" cy="172" r="9"/><circle cx="210" cy="172" r="9"/><circle cx="118" cy="194" r="8"/><circle cx="242" cy="170" r="7"/></g>
+</svg>

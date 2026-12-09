@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Seated Lincoln: the bronze Abraham Lincoln sitting at one end of a long granite bench, his top hat resting beside him, with room for a visitor. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="26"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="20" opacity=".35"/>
+  <!-- trees behind -->
+  <circle class="tree-dark ln" cx="40" cy="104" r="22"/>
+  <circle class="tree ln" cx="34" cy="98" r="14"/>
+  <circle class="tree-dark ln" cx="226" cy="96" r="20"/>
+  <circle class="tree ln" cx="220" cy="90" r="12"/>
+  <!-- the stone plinth and long bench -->
+  <path class="stone-dark ln" d="M24 204 V194 H232 V204 Z"/>
+  <path class="stone-side ln" d="M220 194 L234 186 V140 L220 148 Z"/>
+  <path class="stone ln" d="M32 148 L46 140 H234 L220 148 Z"/>
+  <path class="stone ln" d="M32 194 V148 H220 V194 Z"/>
+  <path class="stone-side" d="M32 186 H220 V194 H32 Z" opacity=".8"/>
+  <!-- the top hat beside him -->
+  <ellipse class="copper-dark ln" cx="112" cy="146" rx="15" ry="4"/>
+  <path class="copper-dark ln" d="M101 146 V118 H123 V146 Z"/>
+  <ellipse class="copper ln" cx="112" cy="118" rx="11" ry="3.5"/>
+  <path class="copper" d="M104 140 h4 v-20 h-4 z" opacity=".7"/>
+  <!-- Lincoln's lower legs and big shoes -->
+  <path class="copper-dark ln" d="M150 160 V188 H162 V160 Z M172 160 V188 H184 V160 Z"/>
+  <path class="copper-dark ln" d="M146 192 Q146 184 158 186 L164 192 Z M168 192 Q168 184 180 186 L188 192 Z"/>
+  <!-- his long coat and knees -->
+  <path class="copper ln" d="M140 150 C138 124 144 100 152 90 H190 C198 100 202 124 200 150 Z"/>
+  <path class="copper-dark" d="M182 92 C192 104 196 126 196 150 H186 C186 128 184 108 178 94 Z" opacity=".8"/>
+  <path class="copper ln" d="M144 148 Q144 140 152 140 H188 Q196 140 196 148 V162 H144 Z"/>
+  <path class="copper-dark" d="M144 156 H196 V162 H144 Z" opacity=".7"/>
+  <path class="ln-thin" d="M170 140 V162"/>
+  <!-- his arm resting on the bench and his hand on his knee -->
+  <path class="copper ln" d="M152 96 C142 108 136 124 134 142 L142 144 C144 128 150 114 158 104 Z"/>
+  <ellipse class="copper-light ln" cx="137" cy="144" rx="6" ry="4"/>
+  <path class="copper ln" d="M188 98 C196 112 196 128 190 140 L182 138 C186 128 186 114 182 104 Z"/>
+  <ellipse class="copper-light ln" cx="184" cy="141" rx="6" ry="4"/>
+  <!-- collar, head and beard -->
+  <path class="copper-light ln" d="M160 92 L171 102 L182 92 Z"/>
+  <path class="copper ln" d="M165 92 V84 H177 V92 Z"/>
+  <ellipse class="copper ln" cx="171" cy="72" rx="11" ry="13"/>
+  <path class="copper-dark ln" d="M160 74 Q160 90 171 92 Q182 90 182 74 Q178 84 171 84 Q164 84 160 74 Z"/>
+  <path class="copper-dark ln" d="M160 70 Q160 56 171 57 Q182 56 182 70 Q178 62 171 63 Q164 62 160 70 Z"/>
+  <path class="copper-light" d="M164 68 q2 -3 4 0 z M174 68 q2 -3 4 0 z"/>
+</svg>

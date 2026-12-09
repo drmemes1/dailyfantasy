@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Weequahic Park: a very big lake with a wooded island and a path all the way around it, trees on the shore and a golf green with its flag. -->
+  <ellipse class="shadow" cx="146" cy="218" rx="114" ry="18"/>
+  <ellipse class="grass-dark ln" cx="128" cy="170" rx="122" ry="50"/>
+  <ellipse class="grass ln" cx="128" cy="164" rx="122" ry="48"/>
+  <!-- the path around the lake -->
+  <ellipse class="sand ln" cx="134" cy="158" rx="98" ry="36"/>
+  <ellipse class="grass" cx="134" cy="158" rx="92" ry="32"/>
+  <path class="ln-thin" d="M42 158 A92 32 0 0 1 226 158 A92 32 0 0 1 42 158 Z"/>
+  <!-- the lake -->
+  <path class="water ln" d="M52 156 C54 138 96 130 136 130 C176 130 216 138 218 156 C220 174 180 184 134 184 C92 184 50 174 52 156 Z"/>
+  <path class="water-dark" d="M62 166 C80 180 120 184 150 182 C116 188 74 182 62 166 Z" opacity=".8"/>
+  <path class="light" d="M76 146 h18 v2 h-18 z M176 168 h18 v2 h-18 z M120 172 h14 v2 h-14 z" opacity=".7"/>
+  <!-- the wooded island -->
+  <ellipse class="grass-dark ln" cx="150" cy="152" rx="22" ry="8"/>
+  <circle class="tree-dark ln" cx="144" cy="144" r="8"/>
+  <circle class="tree ln" cx="156" cy="142" r="9"/>
+  <!-- the golf green and its flag -->
+  <ellipse class="grass-dark ln" cx="40" cy="198" rx="20" ry="7"/>
+  <path class="ln" d="M44 198 V170"/>
+  <path class="roof ln" d="M44 170 L60 175 L44 180 Z"/>
+  <ellipse class="steel-dark" cx="44" cy="198" rx="3" ry="1.4"/>
+  <!-- trees on the shore -->
+  <g class="tree-dark ln">
+    <circle cx="24" cy="146" r="11"/><circle cx="232" cy="150" r="11"/><circle cx="70" cy="118" r="9"/><circle cx="196" cy="116" r="10"/><circle cx="214" cy="196" r="10"/><circle cx="96" cy="206" r="8"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="38" cy="130" r="10"/><circle cx="216" cy="132" r="10"/><circle cx="104" cy="114" r="8"/><circle cx="160" cy="112" r="8"/><circle cx="186" cy="204" r="9"/><circle cx="238" cy="176" r="8"/><circle cx="130" cy="208" r="7"/>
+  </g>
+</svg>
