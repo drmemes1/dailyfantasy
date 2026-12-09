@@ -13,12 +13,15 @@ const { serve, ARGS, checker, PUBLIC } = require('./lib');
   const quick = process.argv.includes('--quick'), only = process.argv.slice(2).find(a => a !== '--quick') || '';
   const all = quick ? [...require('./screens'), ...require('./location'), ...require('./listening')]
     : [...require('./screens'), ...require('./location'), ...require('./surprises'), ...require('./saved'), ...require('./cloud'), ...require('./listening'), ...require('../simulated-drives/drives'), ...require('../simulated-drives/cards'), ...require('../simulated-drives/voice')];
-  const tests = all.filter(([name]) => name.includes(only));
+  // A test marked { slow: true } (its third entry) runs last, with three times its waits: c.t(ms) in the test.
+  const matching = all.filter(([name]) => name.includes(only));
+  const tests = [...matching.filter(t => !t[2]?.slow), ...matching.filter(t => t[2]?.slow)];
   const server = await serve();
   const browser = await chromium.launch({ args: ARGS });
   const c = checker();
-  for (const [name, run] of tests) {
-    console.log(name);
+  for (const [name, run, opts] of tests) {
+    console.log(name + (opts?.slow ? ' (slow: waits stretched)' : ''));
+    c.scale = opts?.slow ? 3 : 1;
     try { await run(browser, server.url, c); } catch (e) { c.ok(false, `${name}: ${e.message.split('\n')[0]}`); }
   }
   await browser.close(); server.close();

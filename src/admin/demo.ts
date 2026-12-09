@@ -2,6 +2,7 @@
 // tab's memory and is gone on reload; nothing is sent anywhere. The questions and rides come from the game's own
 // content files, so the demo never holds content of its own. The rules it imitates (permissions, review before
 // publishing, reasons for support lookups) mirror the database; the database remains the authority.
+import DRAFTS from './demo-drafts.json';
 import type {
   AdminApi, AuditEntry, CatalogTable, ConfigEntry, ConfigVersion, DeletionRequest, DraftAsk, DraftRequest, Flag, ManifestWarning, Overview, Preview, Publication, Revision,
   Role, Row, StaffMember, Status,
@@ -60,6 +61,8 @@ export class DemoAdminApi implements AdminApi {
         level: it.difficulty ?? 'medium', difficulty: 2, category_id: it.topic, place_kinds: it.place?.kind ? [it.place.kind] : [], origin: it.origin ?? 'team',
         reviewed: it.reviewed ?? [], status: it.status === 'published' ? 'published' : 'draft', content_version: 1, updated_at: stamp });
     }
+    // The nightly task's drafts waiting for review (a copy of the real ones: src/admin/demo-drafts.json).
+    for (const q of DRAFTS.questions) this.tables.questions.push({ ...q, content_version: 1, updated_at: q.created_at });
     (rides?.rides ?? []).forEach((r: any, i: number) => this.tables.vehicles.push({ id: r.id, name: r.name, category: String(r.kind ?? 'other').toLowerCase(),
       description: '', legacy_sprite: r.id, map_width: r.mapWidth ?? 84, price_gems: 0, default_owned: true, rarity: 'common', sort_order: i + 1,
       status: r.status === 'ready' ? 'published' : 'draft', content_version: 1, updated_at: stamp }));

@@ -1,0 +1,466 @@
+{
+ "about": "A copy of the 15 questions the nightly task left in review on 2026-12-09 (questions tagged nightly, run-2026-12-09), so the demo Studio and the review queue's tests use the real drafts. Demo only: the live Studio reads the database.",
+ "questions": [
+  {
+   "id": "t-0b1fb6a0",
+   "kind": "trivia",
+   "prompt": "What toy flies high in the wind on the end of a long string?",
+   "answer": "A kite",
+   "accepted_answers": [
+    "kite",
+    "a kite",
+    "the kite",
+    "kites",
+    "kyte"
+   ],
+   "explanation": "A kite! Hooray. Kites first became popular in China nearly three thousand years ago, made from silk and bamboo.",
+   "difficulty": 1,
+   "level": "medium",
+   "category_id": "fun",
+   "place_kinds": [
+    "park",
+    "coast"
+   ],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.britannica.com/topic/kite-aeronautics"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-26bf037b",
+   "kind": "trivia",
+   "prompt": "Twelve apples are shared equally between four friends. How many apples does each friend get?",
+   "answer": "Three",
+   "accepted_answers": [
+    "three",
+    "3",
+    "three apples",
+    "3 apples",
+    "three each"
+   ],
+   "explanation": "Three! Brilliant sharing. Twelve split into four equal groups makes three in each, because four threes are twelve.",
+   "difficulty": 3,
+   "level": "medium",
+   "category_id": "numbers",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-283e6fbd",
+   "kind": "trivia",
+   "prompt": "Which famous canyon in Arizona was carved by the Colorado River?",
+   "answer": "The Grand Canyon",
+   "accepted_answers": [
+    "grand canyon",
+    "the grand canyon",
+    "a grand canyon",
+    "grand canyon national park",
+    "gran canyon"
+   ],
+   "explanation": "The Grand Canyon! Great remembering. The Colorado River has been carving away its rock for about five to six million years.",
+   "difficulty": 3,
+   "level": "medium",
+   "category_id": "places",
+   "place_kinds": [
+    "river"
+   ],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://home.nps.gov/grca/learn/nature/grca-geology.htm",
+    "https://www.britannica.com/place/Grand-Canyon"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-332cdf20",
+   "kind": "trivia",
+   "prompt": "What do we call the rumbling sound that comes after a flash of lightning?",
+   "answer": "Thunder",
+   "accepted_answers": [
+    "thunder",
+    "the thunder",
+    "a thunder",
+    "thunderclap",
+    "funder",
+    "thunda"
+   ],
+   "explanation": "Thunder! Good listening. Light travels much faster than sound, so we always see the flash before we hear the rumble.",
+   "difficulty": 1,
+   "level": "medium",
+   "category_id": "weather",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.weather.gov/safety/lightning-science-thunder",
+    "https://nssl.noaa.gov/education/svrwx101/lightning/"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-45266889",
+   "kind": "trivia",
+   "prompt": "What is the opposite of hot?",
+   "answer": "Cold",
+   "accepted_answers": [
+    "cold",
+    "the cold",
+    "chilly",
+    "cool",
+    "code"
+   ],
+   "explanation": "Cold! Well done. Words that mean the opposite of each other, like hot and cold, have a special name: antonyms.",
+   "difficulty": 1,
+   "level": "medium",
+   "category_id": "words",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.merriam-webster.com/dictionary/antonym"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-474cfa8f",
+   "kind": "trivia",
+   "prompt": "What two kind words do we say when someone gives us a gift?",
+   "answer": "Thank you",
+   "accepted_answers": [
+    "thank you",
+    "thanks",
+    "thank you very much",
+    "thanks a lot",
+    "fank you",
+    "tank you"
+   ],
+   "explanation": "Thank you! What lovely manners. In sign language, you say thank you by touching your fingers to your lips and tipping your hand forward.",
+   "difficulty": 1,
+   "level": "medium",
+   "category_id": "kindness",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.canr.msu.edu/news/teaching_table_manners_to_young_children",
+    "https://www.canr.msu.edu/news/teaching_thankfulness_and_gratitude"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-4f95538f",
+   "kind": "trivia",
+   "prompt": "What is two plus three?",
+   "answer": "Five",
+   "accepted_answers": [
+    "five",
+    "5",
+    "fife"
+   ],
+   "explanation": "Five! Lovely adding. Two plus three makes five, the same as the fingers on one hand.",
+   "difficulty": 1,
+   "level": "medium",
+   "category_id": "numbers",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-65ee7019",
+   "kind": "trivia",
+   "prompt": "Which word starting with E means understanding and sharing how someone else feels?",
+   "answer": "Empathy",
+   "accepted_answers": [
+    "empathy",
+    "the empathy",
+    "empathetic",
+    "empathize",
+    "empafy"
+   ],
+   "explanation": "Empathy! Wonderful. It means noticing and sharing how another person feels. The word is only a little over a hundred years old.",
+   "difficulty": 3,
+   "level": "medium",
+   "category_id": "kindness",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.merriam-webster.com/dictionary/empathy"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-837d71f2",
+   "kind": "trivia",
+   "prompt": "What do scientists call melted rock while it is still under the ground?",
+   "answer": "Magma",
+   "accepted_answers": [
+    "magma",
+    "the magma",
+    "mag ma",
+    "magmar"
+   ],
+   "explanation": "Magma! Fantastic. When that melted rock comes out onto the surface, scientists give it a new name: lava.",
+   "difficulty": 3,
+   "level": "medium",
+   "category_id": "science",
+   "place_kinds": [
+    "mountain"
+   ],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.usgs.gov/media/audio/what-difference-between-magma-and-lava"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-ad4eb841",
+   "kind": "trivia",
+   "prompt": "What do we call a person whose job is to design buildings?",
+   "answer": "An architect",
+   "accepted_answers": [
+    "architect",
+    "an architect",
+    "the architect",
+    "a architect",
+    "architects",
+    "arkitect",
+    "arcitect"
+   ],
+   "explanation": "An architect! Smart thinking. Architects plan houses, schools and offices, and make sure they are safe and strong.",
+   "difficulty": 3,
+   "level": "medium",
+   "category_id": "people",
+   "place_kinds": [
+    "town"
+   ],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.bls.gov/ooh/architecture-and-engineering/architects.htm"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-bb1c2f0c",
+   "kind": "trivia",
+   "prompt": "What do we call the sandy place by the sea where you can build sandcastles?",
+   "answer": "A beach",
+   "accepted_answers": [
+    "beach",
+    "a beach",
+    "the beach",
+    "beaches",
+    "seaside",
+    "the seaside",
+    "beech"
+   ],
+   "explanation": "A beach! Nicely done. Beaches change with the seasons. Many are wider in summer and narrower in winter.",
+   "difficulty": 1,
+   "level": "medium",
+   "category_id": "places",
+   "place_kinds": [
+    "coast"
+   ],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://education.nationalgeographic.org/resource/beach/",
+    "https://www.britannica.com/summary/beach"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-c22f3860",
+   "kind": "trivia",
+   "prompt": "What do we call a boat that carries people and cars across the water?",
+   "answer": "A ferry",
+   "accepted_answers": [
+    "ferry",
+    "a ferry",
+    "the ferry",
+    "ferry boat",
+    "ferryboat",
+    "car ferry",
+    "a car ferry",
+    "fairy"
+   ],
+   "explanation": "A ferry! Well done. Some ferries are wide enough for four lanes of cars to park side by side.",
+   "difficulty": 2,
+   "level": "medium",
+   "category_id": "vehicles",
+   "place_kinds": [
+    "coast",
+    "river",
+    "lake"
+   ],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.britannica.com/technology/ferryboat",
+    "https://www.britannica.com/technology/ship/Ferries"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-cffa7a04",
+   "kind": "trivia",
+   "prompt": "What is seven times eight?",
+   "answer": "Fifty six",
+   "accepted_answers": [
+    "fifty six",
+    "fifty-six",
+    "56",
+    "five six"
+   ],
+   "explanation": "Fifty six! Super multiplying. Here is a trick to remember it: five, six, seven, eight. Fifty six is seven times eight.",
+   "difficulty": 3,
+   "level": "medium",
+   "category_id": "numbers",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-dced0515",
+   "kind": "trivia",
+   "prompt": "Which part of a plant grows down into the soil and drinks up water?",
+   "answer": "The roots",
+   "accepted_answers": [
+    "roots",
+    "the roots",
+    "root",
+    "the root",
+    "a root",
+    "woots"
+   ],
+   "explanation": "The roots! Great job. Roots also hold a plant steady in the ground, and a carrot is a root that we can eat.",
+   "difficulty": 1,
+   "level": "medium",
+   "category_id": "science",
+   "place_kinds": [
+    "park",
+    "forest",
+    "farm"
+   ],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://kids.britannica.com/students/article/root/334917",
+    "https://askdruniverse.wsu.edu/2016/05/23/plants-hold-dirt/"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  },
+  {
+   "id": "t-dd7474c2",
+   "kind": "trivia",
+   "prompt": "What do we call a word that reads the same forwards and backwards, like level?",
+   "answer": "A palindrome",
+   "accepted_answers": [
+    "palindrome",
+    "a palindrome",
+    "the palindrome",
+    "palindromes",
+    "pallindrome",
+    "palindrone"
+   ],
+   "explanation": "A palindrome! Clever you. Numbers can be palindromes too, like 1881, which reads the same both ways.",
+   "difficulty": 3,
+   "level": "medium",
+   "category_id": "words",
+   "place_kinds": [],
+   "tags": [
+    "nightly",
+    "run-2026-12-09"
+   ],
+   "origin": "ai",
+   "reviewed": [],
+   "sources": [
+    "https://www.merriam-webster.com/dictionary/palindrome"
+   ],
+   "status": "review",
+   "created_at": "2026-12-09T08:26:43Z"
+  }
+ ]
+}

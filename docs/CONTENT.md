@@ -59,6 +59,16 @@ The build enforces this: an AI-written item cannot be published without the AI r
 
 The first batch (2026-12-08) added 86 questions: grown-up questions, farm, coast and mountain questions, more questions for each kind of place, and questions for each expedition. The reviewer passed 60, fixed 26 and rejected 2 (a place name that is politically disputed, and a third beaver question).
 
+## Reviewing in Groo Studio
+
+**Review** (the second section of the Studio, made for a phone first) shows the questions waiting in `review`, newest nightly run first, one at a time. Fix anything where it stands: the level (when the writer's difficulty and the level disagree, the card says so), the question, the answer, the other answers Juniper accepts, what she says after, the category and the places it suits; **Hear it** reads the card aloud with the phone's own voice. Then:
+
+- **Approve** adds `human <date>` to its reviews. It is published at once if nothing blocks it; AI-written items still need the AI review, so until then they wait as `approved`.
+- **Send back** returns it to `draft` with the reason in its tags (`back: <reason>`) for the next writer.
+- **Reject** archives it (nothing is deleted) with the reason in its tags (`rejected: <reason>`).
+
+The last decision can be undone. The database checks the review rules and permissions again on every save.
+
 ## The content studio
 
 ```

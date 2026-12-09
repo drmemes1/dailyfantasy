@@ -187,7 +187,7 @@ module.exports = [
 
   ['Ask Groo while parked', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
-    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
+    await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: c.t(120000) });
     await p.click('#askbtn');
     c.ok(await p.isVisible('#ask'), 'the panel opens');
     const texts = {};
@@ -200,7 +200,7 @@ module.exports = [
     c.ok(!(await p.isVisible('#ask')) && !(await p.isVisible('#askbtn')), 'moving off closes Ask Groo and hides the button');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
-  }],
+  }, { slow: true }],
 
   ['map switched off: nothing is fetched from the map server', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=10'); await startTrip(p, { mode: 'e', map: false });
@@ -276,6 +276,29 @@ module.exports = [
     await p.close();
   }],
 
+  ['studio review: the nightly drafts on a phone, one at a time, with undo', async (b, U, c) => {
+    const p = await open(b, U, 'admin?demo#/review', { viewport: { width: 390, height: 844 } });
+    await p.waitForSelector('.rv-card');
+    c.ok(/Nightly Dec 9 · 15/.test(await p.textContent('.rv-groups')), 'the 15 drafts from the nightly run are waiting');
+    c.ok(/meant this as easy/.test(await p.textContent('.rv-card')), 'a level the writer meant differently is flagged');
+    const box = await p.$eval('.rv-actions', e => { const r = e.getBoundingClientRect(); return { bottom: r.bottom, h: innerHeight }; });
+    c.ok(Math.abs(box.bottom - box.h) < 2, 'the decisions stay at the bottom of the phone screen');
+    c.ok(await p.$eval('body', e => e.scrollWidth <= innerWidth), 'nothing is wider than the phone');
+    await p.click('.rv-levels button:has-text("Easy")');
+    await p.click('button[aria-label="Stop accepting kyte"]');
+    await p.click('.rv-actions button:has-text("Approve")');
+    await p.waitForSelector('.rv-undo');
+    c.ok(/AI review/.test(await p.textContent('.rv-undo')) && /1 of 14/.test(await p.textContent('.rv-count')), 'approving moves on and says it still needs the AI review');
+    await p.click('.rv-actions button:has-text("Send back")');
+    await p.click('.rv-reasons button:has-text("Check the fact")');
+    await p.waitForFunction(() => /Sent back: Check the fact/.test(document.querySelector('.rv-undo')?.textContent || ''));
+    await p.click('.rv-undo button');
+    await p.waitForFunction(() => /1 of 14/.test(document.querySelector('.rv-count')?.textContent || '') && !document.querySelector('.rv-undo'));
+    c.ok(true, 'undo puts the last one back in the queue');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
+
   ['admin dashboard: sign-in gate, demo editing, review rules, permissions', async (b, U, c) => {
     // This build has no backend configured, so /admin says so and offers the demo.
     let p = await open(b, U, 'admin');
@@ -290,7 +313,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Library', 'an old #/questions address opens the Library');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,Review,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 244, 247)', 'light by default (the page colour #F3F4F7)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
@@ -363,7 +386,8 @@ module.exports = [
     c.ok(/q-bird-sleep-/.test(pub) && /nothing for Juniper to say/.test(pub), 'the preview warns about a question Juniper has nothing to say after');
     c.ok(/content files/.test(pub), 'it says this deployment carries the content files');
     const qrow = await p.$$eval('.card tbody tr', rows => rows.map(r => [...r.cells].map(td => td.textContent.trim())).find(c => c[0] === 'Questions'));
-    c.ok(qrow && qrow[3] === '1' && Number(qrow[1]) + Number(qrow[2]) === 194, 'Publishing shows readiness: one question blocked, the rest ready or unfinished: ' + qrow);
+    // blocked: the one with nothing to say after, and the 15 nightly drafts waiting for the AI review (src/admin/demo-drafts.json)
+    c.ok(qrow && qrow[3] === '16' && Number(qrow[1]) + Number(qrow[2]) === 194, 'Publishing shows readiness: 16 questions blocked, the rest ready or unfinished: ' + qrow);
     await p.fill('input[aria-label="What changed"]', 'first publish');
     await p.click('text=Publish now');
     await p.waitForSelector('text=Nothing has changed since the live version');
@@ -487,9 +511,9 @@ module.exports = [
     let p = await open(b, U, 'admin?demo#/library/questions');
     await p.waitForSelector('#libgrid tbody tr');
     const counts = await p.$$eval('.type-switch a', as => as.map(a => a.textContent.replace(/\s+/g, ' ').trim()));
-    c.ok(['Questions 194', 'Gags 30', 'Dares 30', 'Silly voices 15', 'Would you rather 25', 'Shout moments 12'].every(t => counts.includes(t))
+    c.ok(['Questions 209', 'Gags 30', 'Dares 30', 'Silly voices 15', 'Would you rather 25', 'Shout moments 12'].every(t => counts.includes(t))
       && counts.some(t => /^Facts \d+/.test(t)) && counts.some(t => /^Juniper lines \d+/.test(t)), 'the type switcher lists every type with its count: ' + counts.join(', '));
-    c.ok(/Showing 194 of 194/.test(await p.textContent('#libfoot')), 'every question is shown');
+    c.ok(/Showing 209 of 209/.test(await p.textContent('#libfoot')), 'every question is shown (194 and the 15 nightly drafts)');
     c.ok((await p.$$eval('#libgrid thead th', ths => ths.map(t => t.textContent.trim()))).slice(1, 6).join('|') === 'Question|Answer|Also accepted|Heard right|Status', 'the question columns');
 
     // Grid editing: type into a cell, Tab saves and moves right, Enter saves and moves down, Escape cancels.
@@ -521,7 +545,7 @@ module.exports = [
     c.ok(hard > 0 && hard < 194 && (await p.$$('#libgrid tbody .lvl-easy')).length === 0, 'the level filter shows only hard questions');
     await p.selectOption('select[aria-label=Level]', '');
     await p.selectOption('select[aria-label=Place]', 'coast');
-    c.ok((await p.$$eval('#libgrid tbody tr', rs => rs.length)) === 5, 'the place filter: five coast questions');
+    c.ok((await p.$$eval('#libgrid tbody tr', rs => rs.length)) === 8, 'the place filter: eight coast questions (five, and three nightly drafts)');
     await p.selectOption('select[aria-label=Place]', '');
     await p.click('#libgrid thead button.sort:has-text("Answer")');
     const answers = await p.$$eval('#libgrid tbody tr .cell[data-col="1"]', cs => cs.slice(0, 5).map(x => x.textContent.trim().toLowerCase()));

@@ -26,7 +26,10 @@ function serve() {
 const ARGS = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required', '--enable-unsafe-swiftshader'];
 
 function checker() {
-  const c = { fails: [], passes: 0 };
+  // c.t(ms): a test's wait, stretched for tests marked slow (they wait on the simulated drive, which crawls when the
+  // machine is busy); the runner sets c.scale while one runs.
+  const c = { fails: [], passes: 0, scale: 1 };
+  c.t = ms => ms * c.scale;
   c.ok = (cond, msg) => { console.log((cond ? '  PASS ' : '  FAIL ') + msg); if (cond) c.passes++; else c.fails.push(msg); };
   return c;
 }

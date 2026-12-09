@@ -5,6 +5,7 @@ import type { ConfigEntry, Preview } from './api';
 import { catalogPage } from './catalog';
 import { simulatorPage } from './simulator';
 import { minigamesPage } from './minigames';
+import { reviewPage } from './review';
 import { landmarksPage } from './landmarks';
 import { library } from './library';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
@@ -361,6 +362,7 @@ function simulator(ctx: Ctx, rewards: any[], vehicles: any[], cap: number) {
 // The Studio's sections, in the owner's order. A section appears only once it does something real.
 export const PAGES: Page[] = [
   { id: 'overview', label: 'Overview', icon: '◎', allowed: p => can(p, 'analytics.read'), render: overview },
+  { id: 'review', label: 'Review', icon: '✓', allowed: p => can(p, 'content.read'), render: reviewPage },
   { id: 'library', label: 'Library', icon: '?', allowed: p => can(p, 'content.read'), render: c => library(c) },
   { id: 'world', label: 'World', icon: '◍', allowed: p => can(p, 'content.read'), render: world },
   { id: 'collections', label: 'Collections', icon: '◆', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'collectibles', 'The cards in the family card book, drawn here as the game draws them. Finding one again gives a few gems; nothing depends on speed or distance. Hints say where a card lives, never where to drive.') },

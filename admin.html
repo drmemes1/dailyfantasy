@@ -238,6 +238,61 @@
     .secret { word-break: break-all; }
     .msg { min-height: 1.5em; color: var(--muted); }
 
+    /* Review: one card at a time, made for a phone first; the decisions stay at the bottom of the screen. */
+    .review { max-width: 1100px; padding-bottom: 96px; }
+    .rv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -8px 0 12px; }
+    .rv-top .rv-groups { flex: 1; min-width: 0; }
+    .rv-title { margin: 0; }
+    .rv-nav { display: flex; gap: 6px; }
+    .rv-nav button { min-width: 48px; min-height: 48px; font-size: 22px; }
+    .rv-groups { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
+    .rv-groups button { white-space: nowrap; border-radius: 999px; min-height: 40px; padding: 0 16px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-weight: 700; }
+    .rv-groups button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .rv-undo { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--info-soft); color: var(--info); border-radius: var(--radius-s); padding: 6px 6px 6px 14px; margin-bottom: 12px; font-weight: 700; }
+    .rv-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+    .rv-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: grid; gap: 14px; }
+    @media (max-width: 860px) { .review { margin: 0 -4px; } .rv-card { padding: 14px; } }
+    .rv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rv-count { font-family: var(--head); font-weight: 700; font-size: 18px; margin-right: auto; }
+    .rv-hear { min-height: 40px; }
+    .rv-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .rv-levels button { min-height: 48px; border-radius: var(--radius-s); border: 2px solid var(--line); background: var(--panel); color: var(--muted); font-weight: 800; font-size: 16px; }
+    .rv-levels button.on.lvl-easy { border-color: var(--easy); background: var(--easy-soft); color: var(--easy); }
+    .rv-levels button.on.lvl-medium { border-color: var(--medium); background: var(--medium-soft); color: var(--medium); }
+    .rv-levels button.on.lvl-hard { border-color: var(--hard); background: var(--hard-soft); color: var(--hard); }
+    .rv-warn { margin: -6px 0 0; background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 10px 14px; font-weight: 700; }
+    .rv-field { display: grid; gap: 6px; }
+    .rv-field > span { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .rv-field textarea, .rv-field input, .rv-field select { font-size: 17px; width: 100%; }
+    .rv-field textarea { resize: none; overflow: hidden; line-height: 1.4; }
+    .rv-card textarea[aria-label="Question"] { font-family: var(--head); font-size: 20px; font-weight: 600; }
+    .rv-accept .chip { font-size: 15px; padding: 4px 4px 4px 14px; }
+    .rv-accept .chip-x { min-width: 32px; min-height: 32px; font-size: 18px; }
+    .rv-add { display: flex; gap: 8px; } .rv-add input { flex: 1; }
+    .rv-places button.chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); padding: 6px 14px; min-height: 36px; }
+    .rv-places button.chip.on { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+    .rv-sources { margin: 0; padding-left: 18px; } .rv-sources li { padding: 4px 0; }
+    .rv-problems { margin: 0; padding: 10px 14px 10px 30px; background: var(--bad-soft); color: var(--bad); border-radius: var(--radius-s); font-weight: 700; }
+    .rv-problems .r-missing { color: var(--warn); }
+    .rv-dirty { font-size: 13px; color: var(--accent-text); font-weight: 700; }
+    .rv-list { display: none; }
+    .rv-actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(31, 36, 64, .08); }
+    .rv-actions button { min-height: 52px; font-size: 16px; font-weight: 800; white-space: nowrap; padding: 0 8px; }
+    .rv-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--panel); border-radius: var(--radius) var(--radius) 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -12px 40px rgba(31, 36, 64, .25); display: grid; gap: 10px; max-width: 640px; margin: 0 auto; }
+    .rv-sheet h3 { margin: 0; font-family: var(--head); }
+    .rv-reasons { display: grid; gap: 8px; } .rv-reasons button { min-height: 48px; text-align: left; font-size: 16px; }
+    .rv-other { display: flex; gap: 8px; } .rv-other input { flex: 1; font-size: 16px; }
+    @media (min-width: 1000px) {
+      .rv-body { grid-template-columns: minmax(0, 640px) minmax(260px, 1fr); }
+      .rv-list { display: block; margin: 0; padding: 0; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; max-height: 70vh; overflow: auto; }
+      .rv-list button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: var(--radius-s); padding: 8px 10px; color: var(--text); font-weight: 600; min-height: 0; }
+      .rv-list button.on { background: var(--accent-soft); }
+      .rv-flag { color: var(--warn); }
+      .rv-actions { position: sticky; left: auto; right: auto; max-width: 640px; border: 1px solid var(--line); border-radius: var(--radius); margin-top: 18px; }
+    }
+
     @media (max-width: 860px) {
       .app { grid-template-columns: minmax(0, 1fr); }
       .side { min-width: 0; position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
