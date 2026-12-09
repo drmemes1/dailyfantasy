@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Trenton Thunder Ballpark: the riverside baseball park, the green outfield and sandy diamond, the curved grandstand behind home plate under its roof, and tall light towers. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="110" ry="18"/>
+  <!-- the outfield -->
+  <path class="grass ln" d="M128 206 L18 116 C60 78 196 78 238 116 Z"/>
+  <path class="grass-dark" d="M128 206 L40 134 C80 104 176 104 216 134 Z M30 124 C70 92 186 92 226 124 L238 116 C196 78 60 78 18 116 Z" opacity=".3"/>
+  <path class="stone-dark ln" d="M18 116 C60 78 196 78 238 116 L244 110 C200 70 56 70 12 110 Z"/>
+  <!-- the infield diamond -->
+  <path class="sand ln" d="M128 202 L78 162 C96 136 160 136 178 162 Z"/>
+  <path class="grass ln" d="M128 186 L104 166 L128 148 L152 166 Z"/>
+  <g class="light ln"><path d="M124 186 h8 v6 h-8 z M100 162 h7 v7 h-7 z M124 144 h7 v7 h-7 z M149 162 h7 v7 h-7 z"/></g>
+  <circle class="sand ln" cx="128" cy="168" r="5"/>
+  <path class="ln-thin cable" d="M128 192 L18 116 M128 192 L238 116"/>
+  <!-- the grandstand curved behind home plate -->
+  <path class="steel-side ln" d="M44 196 C70 232 186 232 212 196 L212 206 C186 242 70 242 44 206 Z"/>
+  <path class="steel ln" d="M44 196 C70 232 186 232 212 196 L198 190 C176 216 80 216 58 190 Z"/>
+  <path class="ln-thin" d="M52 194 C76 222 180 222 204 194 M56 192 C80 216 176 216 200 192"/>
+  <path class="roof ln" d="M38 198 C66 240 190 240 218 198 L224 204 C194 248 62 248 32 204 Z"/>
+  <!-- the scoreboard -->
+  <path class="steel-dark ln" d="M126 74 h4 v-10 h-4 z"/>
+  <path class="steel-dark ln" d="M106 44 H150 V66 H106 Z"/>
+  <path class="window" d="M110 48 H146 V62 H110 Z"/>
+  <!-- light towers -->
+  <path class="ln cable" d="M22 112 V40 M234 112 V40"/>
+  <g class="steel ln"><path d="M12 32 H32 V42 H12 Z M224 32 H244 V42 H224 Z"/></g>
+  <g class="light"><path d="M15 35 h4 v4 h-4 z M21 35 h4 v4 h-4 z M27 35 h3 v4 h-3 z M227 35 h4 v4 h-4 z M233 35 h4 v4 h-4 z M239 35 h3 v4 h-3 z"/></g>
+</svg>

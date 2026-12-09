@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New York State Pavilion: three concrete towers with flying-saucer tops, and the yellow ring of the Tent of Tomorrow on its tall columns. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="22" opacity=".35"/>
+  <!-- the tallest tower -->
+  <path class="stone ln" d="M186 196 V48 H192 V196 Z M204 196 V48 H210 V196 Z"/>
+  <path class="stone-side ln" d="M192 196 V48 H195 V196 Z M210 196 V48 H213 V196 Z"/>
+  <path class="ln-thin" d="M192 80 H204 M192 120 H204 M192 160 H204"/>
+  <path class="ln-thin cable" d="M196 196 V48"/>
+  <path class="stone-side ln" d="M168 46 C168 40 228 40 228 46 L228 50 C228 56 168 56 168 50 Z"/>
+  <ellipse class="stone ln" cx="198" cy="44" rx="30" ry="6"/>
+  <path class="window" d="M176 48 C190 52 206 52 220 48 L220 50 C206 54 190 54 176 50 Z"/>
+  <path class="stone ln" d="M190 38 C190 32 206 32 206 38 Z"/>
+  <!-- the middle tower -->
+  <path class="stone ln" d="M228 200 V98 H232 V200 Z M242 200 V98 H246 V200 Z"/>
+  <path class="stone-side ln" d="M220 96 C220 92 254 92 254 96 L254 99 C254 103 220 103 220 99 Z"/>
+  <ellipse class="stone ln" cx="237" cy="95" rx="17" ry="4"/>
+  <path class="window" d="M224 99 C232 101 242 101 250 99 L250 100 C242 102 232 102 224 100 Z"/>
+  <!-- the short tower -->
+  <path class="stone ln" d="M166 200 V138 H170 V200 Z M178 200 V138 H182 V200 Z"/>
+  <path class="stone-side ln" d="M156 136 C156 132 192 132 192 136 L192 139 C192 143 156 143 156 139 Z"/>
+  <ellipse class="stone ln" cx="174" cy="135" rx="18" ry="4"/>
+  <!-- the Tent of Tomorrow: a ring of columns holding up the yellow ring -->
+  <ellipse class="stone-side ln" cx="84" cy="196" rx="74" ry="16"/>
+  <ellipse class="stone-dark" cx="84" cy="194" rx="66" ry="12" opacity=".5"/>
+  <g class="ln-thin cable">
+    <path d="M14 104 L154 104 M34 96 L134 112 M134 96 L34 112 M84 92 V116 M14 104 L84 104" opacity=".7"/>
+  </g>
+  <g class="stone ln">
+    <path d="M42 192 V106 H48 V194 Z M120 194 V106 H126 V192 Z M62 194 V110 H68 V196 Z M100 196 V110 H106 V194 Z M82 196 V112 H88 V196 Z"/>
+  </g>
+  <g class="stone ln">
+    <path d="M14 186 V102 H22 V186 Z M146 186 V102 H154 V186 Z"/>
+  </g>
+  <path class="stone-side" d="M19 186 V102 H22 V186 Z M151 186 V102 H154 V186 Z"/>
+  <path class="gold ln" fill-rule="evenodd" d="M8 104 C8 92 42 84 84 84 C126 84 160 92 160 104 C160 116 126 124 84 124 C42 124 8 116 8 104 Z M20 104 C20 112 50 118 84 118 C118 118 148 112 148 104 C148 96 118 90 84 90 C50 90 20 96 20 104 Z"/>
+  <path class="gold-dark" d="M8 104 C8 116 42 124 84 124 C126 124 160 116 160 104 L160 110 C160 122 126 130 84 130 C42 130 8 122 8 110 Z"/>
+  <path class="ln" fill="none" d="M8 104 V110 C8 122 42 130 84 130 C126 130 160 122 160 110 V104"/>
+</svg>

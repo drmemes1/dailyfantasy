@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Squan Beach Life Saving Station: the old shingled station by the dunes, with a red roof, a little lookout tower on top and the wide boat-house doors. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <path class="sand ln" d="M4 212 Q20 180 80 186 Q160 176 252 190 V212 Q128 230 4 212 Z"/>
+  <path class="grass" d="M14 196 q4 -10 8 0 q4 -12 8 0 q4 -10 8 0 Z M214 196 q4 -10 8 0 q4 -12 8 0 q4 -10 8 0 Z"/>
+  <path class="ln-thin" d="M14 196 q4 -10 8 0 q4 -12 8 0 q4 -10 8 0 M214 196 q4 -10 8 0 q4 -12 8 0 q4 -10 8 0"/>
+  <!-- the station -->
+  <path class="brick-side ln" d="M198 200 L212 190 V128 L198 138 Z"/>
+  <path class="sand ln" d="M50 200 V138 H198 V200 Z"/>
+  <path class="ln-thin" d="M50 148 H198 M50 158 H198 M50 168 H198 M50 178 H198 M50 188 H198" opacity=".4"/>
+  <!-- the red roof -->
+  <path class="roof ln" d="M38 140 L80 98 H168 L214 132 L198 140 Z"/>
+  <path class="roof-side" d="M168 98 L214 132 L198 140 L156 106 Z" opacity=".8"/>
+  <path class="ln" fill="none" d="M38 140 H198"/>
+  <path class="stone ln" d="M36 140 H200 V145 H36 Z"/>
+  <!-- the lookout tower -->
+  <path class="sand ln" d="M108 104 V76 H140 V104 Z"/>
+  <path class="window" d="M112 80 h24 v12 h-24 z"/>
+  <path class="ln-thin" d="M120 80 V92 M128 80 V92"/>
+  <path class="roof ln" d="M102 78 L124 56 L146 78 Z"/>
+  <path class="stone ln" d="M122 56 V44 h4 V56 Z"/>
+  <path class="roof ln" d="M126 44 L138 48 L126 52 Z"/>
+  <!-- the wide boat doors -->
+  <path class="stone ln" d="M66 200 V160 H118 V200 Z"/>
+  <path class="roof-side" d="M70 200 V164 H114 V200 Z" opacity=".75"/>
+  <path class="ln-thin" d="M92 164 V200 M70 176 H114 M70 188 H114"/>
+  <!-- windows -->
+  <path class="stone ln" d="M136 160 h18 v20 h-18 z M166 160 h18 v20 h-18 z"/>
+  <path class="window" d="M139 163 h12 v14 h-12 z M169 163 h12 v14 h-12 z"/>
+  <!-- the boat ramp -->
+  <path class="brick-side ln" d="M70 200 H114 L120 216 H64 Z"/>
+</svg>

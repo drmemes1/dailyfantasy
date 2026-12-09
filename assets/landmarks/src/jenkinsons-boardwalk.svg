@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jenkinson's Boardwalk: the wooden boardwalk beside the beach and the sea, with striped game stands, flags and a spinning swing ride. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <!-- the sea and the beach -->
+  <path class="water ln" d="M4 150 H252 V176 H4 Z"/>
+  <path class="ln-thin" d="M20 160 q8 -5 16 0 M120 166 q8 -5 16 0 M210 158 q8 -5 16 0"/>
+  <path class="sand ln" d="M4 172 Q128 164 252 172 V214 Q128 230 4 214 Z"/>
+  <!-- the boardwalk -->
+  <path class="brick-side ln" d="M4 190 H252 V198 H4 Z"/>
+  <path class="sand ln" d="M4 182 H252 V190 H4 Z"/>
+  <path class="ln-thin" d="M24 182 v16 M48 182 v16 M72 182 v16 M96 182 v16 M120 182 v16 M144 182 v16 M168 182 v16 M192 182 v16 M216 182 v16 M240 182 v16"/>
+  <path class="brick-side ln" d="M16 198 v12 M60 198 v12 M104 198 v12 M148 198 v12 M192 198 v12 M236 198 v12"/>
+  <!-- the swing ride -->
+  <path class="steel-dark ln" d="M84 182 V58 h8 V182 Z"/>
+  <path class="stone-side ln" d="M60 182 H116 V176 H60 Z"/>
+  <path class="stone ln" d="M40 74 L88 46 L136 74 Q88 84 40 74 Z"/>
+  <path class="roof" d="M40 74 L88 46 L56 78 Z M88 46 L80 82 L96 82 Z M88 46 L120 78 L136 74 Z"/>
+  <path class="ln" fill="none" d="M40 74 L88 46 L136 74 Q88 84 40 74 Z"/>
+  <path class="gold ln" d="M40 74 Q88 84 136 74 V80 Q88 90 40 80 Z"/>
+  <circle class="gold ln" cx="88" cy="42" r="5"/>
+  <path class="cable ln-thin" d="M44 80 L28 124 M66 84 L58 130 M110 84 L118 130 M132 80 L148 124"/>
+  <g class="copper ln"><path d="M22 124 h12 v5 h-12 z M52 130 h12 v5 h-12 z M112 130 h12 v5 h-12 z M142 124 h12 v5 h-12 z"/></g>
+  <!-- striped game stands -->
+  <path class="stone-side ln" d="M206 182 L216 176 V136 L206 142 Z"/>
+  <path class="stone ln" d="M156 182 V142 H206 V182 Z"/>
+  <path class="window" d="M162 150 H200 V168 H162 Z"/>
+  <path class="stone ln" d="M150 142 L160 128 H212 L220 136 L206 142 Z"/>
+  <path class="roof" d="M150 142 L160 128 H168 L160 142 Z M176 142 L182 128 H190 L186 142 Z M200 142 L204 128 H212 L206 142 Z"/>
+  <path class="ln" fill="none" d="M150 142 L160 128 H212 L220 136 L206 142 Z"/>
+  <!-- flags -->
+  <path class="steel-dark ln" d="M232 182 V108 h3 V182 Z"/>
+  <path class="roof ln" d="M235 108 L252 114 L235 120 Z"/>
+  <path class="steel-dark ln" d="M16 182 V118 h3 V182 Z"/>
+  <path class="copper ln" d="M19 118 L34 124 L19 130 Z"/>
+</svg>

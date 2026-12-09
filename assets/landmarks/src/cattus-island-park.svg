@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cattus Island Park: the salt marsh and pine woods beside the bay, a wooden boardwalk trail across the marsh, and an osprey nest on a tall pole. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <!-- the bay -->
+  <path class="water ln" d="M4 124 H252 V170 H4 Z"/>
+  <path class="ln-thin" d="M30 136 q8 -5 16 0 M180 140 q8 -5 16 0"/>
+  <!-- pine woods on the far shore -->
+  <g class="tree-dark ln"><path d="M150 128 l10 -34 l10 34 Z M172 128 l12 -40 l12 40 Z M198 128 l10 -32 l10 32 Z M222 128 l12 -38 l12 38 Z"/></g>
+  <!-- the marsh -->
+  <path class="grass ln" d="M4 150 Q60 140 128 146 Q200 140 252 150 V212 Q128 230 4 212 Z"/>
+  <path class="grass-dark" d="M4 196 Q128 214 252 196 V212 Q128 230 4 212 Z" opacity=".35"/>
+  <path class="water ln" d="M40 176 C70 168 100 182 140 178 C110 188 70 186 40 176 Z"/>
+  <g class="grass-dark ln"><path d="M14 160 l3 -16 l3 16 Z M22 162 l3 -20 l3 20 Z M196 168 l3 -16 l3 16 Z M204 170 l3 -20 l3 20 Z M212 168 l3 -14 l3 14 Z M150 192 l3 -16 l3 16 Z M158 194 l3 -18 l3 18 Z"/></g>
+  <!-- the boardwalk trail -->
+  <path class="brick-side ln" d="M30 214 L150 160 L160 164 L44 218 Z"/>
+  <path class="sand ln" d="M26 208 L146 154 L158 160 L40 214 Z"/>
+  <path class="ln-thin" d="M50 197 l11 6 M74 186 l11 6 M98 175 l11 6 M122 165 l11 6"/>
+  <path class="cable ln-thin" d="M26 200 L146 146 M26 200 V208 M66 182 V190 M106 164 V172 M146 146 V154"/>
+  <!-- the osprey nest pole -->
+  <path class="brick-side ln" d="M206 196 V60 h5 V196 Z"/>
+  <path class="stone-side ln" d="M192 60 H226 V66 H192 Z"/>
+  <path class="brick-side ln" d="M190 60 Q208 46 228 60 Z"/>
+  <path class="ln-thin" d="M194 58 L202 52 M206 50 L214 56 M218 52 L224 58"/>
+  <!-- the osprey -->
+  <path class="stone ln" d="M204 48 Q208 38 214 44 L212 50 Z"/>
+  <path class="steel-dark" d="M211 42 l4 1 l-3 2 Z"/>
+</svg>

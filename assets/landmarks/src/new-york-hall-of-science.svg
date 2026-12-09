@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New York Hall of Science: the Great Hall, a tall wavy concrete wall set with little blue glass panes, and the real space rockets standing outside in Rocket Park. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="22" opacity=".35"/>
+  <!-- the low hall at the back -->
+  <path class="stone-side ln" d="M168 178 L182 170 V140 L168 148 Z"/>
+  <path class="stone ln" d="M24 178 V148 H168 V178 Z"/>
+  <path class="stone-side ln" d="M20 148 L34 140 H182 L168 148 Z"/>
+  <path class="window" d="M30 158 h132 v10 h-132 z" opacity=".8"/>
+  <!-- the wavy Great Hall -->
+  <path class="stone-side ln" d="M150 196 L162 188 V62 C156 56 152 56 150 60 Z"/>
+  <path class="stone ln" d="M40 196 V70 C46 54 56 54 62 70 C68 86 78 86 84 70 C90 54 100 54 106 70 C112 86 122 86 128 70 C134 54 144 54 150 60 V196 Z"/>
+  <path class="stone-dark" d="M50 82 C56 96 70 96 74 84 L74 196 L62 196 Z M94 82 C100 96 114 96 118 84 L118 196 L106 196 Z M138 82 C142 92 146 92 150 86 V196 H144 Z" opacity=".25"/>
+  <g class="glass">
+    <path d="M48 84 h5 v5 h-5 z M58 92 h5 v5 h-5 z M70 90 h5 v5 h-5 z M50 104 h5 v5 h-5 z M62 110 h5 v5 h-5 z M74 104 h5 v5 h-5 z M46 124 h5 v5 h-5 z M60 130 h5 v5 h-5 z M72 124 h5 v5 h-5 z M52 146 h5 v5 h-5 z M66 152 h5 v5 h-5 z M78 144 h5 v5 h-5 z"/>
+    <path d="M90 80 h5 v5 h-5 z M102 90 h5 v5 h-5 z M114 84 h5 v5 h-5 z M92 104 h5 v5 h-5 z M106 110 h5 v5 h-5 z M118 102 h5 v5 h-5 z M88 126 h5 v5 h-5 z M100 130 h5 v5 h-5 z M114 124 h5 v5 h-5 z M94 148 h5 v5 h-5 z M108 152 h5 v5 h-5 z M120 144 h5 v5 h-5 z"/>
+    <path d="M134 80 h5 v5 h-5 z M144 88 h4 v5 h-4 z M136 104 h5 v5 h-5 z M132 126 h5 v5 h-5 z M142 132 h5 v5 h-5 z M138 150 h5 v5 h-5 z"/>
+  </g>
+  <g class="window">
+    <path d="M48 168 h4 v4 h-4 z M86 162 h4 v4 h-4 z M128 168 h4 v4 h-4 z M64 176 h4 v4 h-4 z M106 178 h4 v4 h-4 z"/>
+  </g>
+  <path class="glass ln" d="M82 196 V180 H110 V196 Z"/>
+  <path class="ln-thin" d="M96 180 V196"/>
+  <!-- the rockets -->
+  <path class="stone-dark" d="M196 202 C206 206 222 206 230 200" opacity=".5"/>
+  <path class="steel-side ln" d="M218 200 L222 198 V58 L218 60 Z"/>
+  <path class="steel ln" d="M206 200 H218 V60 H206 Z"/>
+  <path class="steel ln" d="M206 60 H218 L216 46 H208 Z"/>
+  <path class="steel-dark ln" d="M208 46 H216 L212 30 Z"/>
+  <path class="ln-thin cable" d="M212 30 V20"/>
+  <path class="steel-dark ln" d="M202 200 L206 186 V200 Z M222 200 L218 186 V200 Z"/>
+  <path class="ln-thin" d="M206 120 H218 M206 160 H218"/>
+  <path class="stone-side ln" d="M190 204 L194 202 V96 L190 98 Z"/>
+  <path class="stone ln" d="M178 204 H190 V98 H178 Z"/>
+  <path class="stone ln" d="M178 98 H190 L188 86 H180 Z"/>
+  <path class="steel-dark ln" d="M180 86 H188 L184 72 Z"/>
+  <path class="steel-dark" d="M178 132 h12 v6 h-12 z M178 170 h12 v6 h-12 z"/>
+  <path class="ln-thin" d="M178 132 h12 M178 138 h12 M178 170 h12 M178 176 h12"/>
+</svg>

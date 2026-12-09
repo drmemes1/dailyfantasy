@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Sunset Park in Asbury Park: the calm lake curving through green lawns, a little arched footbridge, old lamp posts and shady trees, a few streets from the sea. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="180" rx="124" ry="50"/>
+  <ellipse class="grass-dark" cx="128" cy="196" rx="124" ry="36" opacity=".3"/>
+  <!-- the lake -->
+  <path class="water ln" d="M10 156 C40 136 90 140 128 150 C170 160 210 140 246 148 C250 166 220 176 180 176 C140 176 120 186 80 188 C40 190 6 176 10 156 Z"/>
+  <path class="water-dark" d="M30 178 C60 188 100 186 130 178 C100 192 50 194 30 178 Z" opacity=".7"/>
+  <!-- ducks -->
+  <g class="stone ln"><path d="M60 164 q6 -6 12 0 q-2 4 -12 0 Z M84 172 q6 -6 12 0 q-2 4 -12 0 Z"/></g>
+  <circle class="stone ln" cx="71" cy="160" r="2.5"/>
+  <circle class="stone ln" cx="95" cy="168" r="2.5"/>
+  <!-- the arched footbridge -->
+  <path class="stone-side ln" d="M138 178 Q158 146 182 172 L182 178 Q158 154 138 184 Z"/>
+  <path class="stone ln" d="M136 172 Q158 140 184 166 L182 172 Q158 148 138 178 Z"/>
+  <path class="cable ln-thin" d="M138 164 Q158 132 182 158 M146 160 V170 M158 148 V156 M170 150 V160"/>
+  <!-- lamp posts -->
+  <path class="steel-dark ln" d="M40 204 V130 h4 V204 Z M214 204 V128 h4 V204 Z"/>
+  <path class="window ln" d="M36 130 H48 L46 120 H38 Z M210 128 H222 L220 118 H212 Z"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M98 128 v-16 h6 v16 z M196 124 v-16 h6 v16 z"/>
+  <circle class="tree ln" cx="101" cy="100" r="20"/>
+  <circle class="tree-dark ln" cx="199" cy="98" r="18"/>
+  <g class="tree ln"><circle cx="20" cy="200" r="12"/><circle cx="240" cy="196" r="12"/><circle cx="130" cy="206" r="10"/></g>
+  <path class="sand ln" d="M60 214 Q100 196 140 194 L140 200 Q100 202 66 218 Z"/>
+</svg>

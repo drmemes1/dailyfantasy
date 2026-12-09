@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Rutgers Gardens: the big public garden, with its tall bamboo grove, colourful flower beds along a winding path, a little garden gazebo and shady trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="16"/>
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M34 110 L222 110 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M26 140 L230 140 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- the bamboo forest -->
+  <g class="copper ln">
+    <path d="M30 150 V40 h6 V150 Z M44 156 V30 h6 V156 Z M58 150 V46 h6 V150 Z M72 156 V36 h6 V156 Z M86 150 V52 h6 V150 Z"/>
+  </g>
+  <path class="ln-thin" d="M30 70 h6 M30 100 h6 M30 128 h6 M44 60 h6 M44 92 h6 M44 124 h6 M58 76 h6 M58 108 h6 M58 134 h6 M72 64 h6 M72 98 h6 M72 130 h6 M86 82 h6 M86 112 h6"/>
+  <g class="copper-dark ln">
+    <path d="M36 48 C46 42 50 46 54 40 C46 50 42 50 36 52 Z M50 38 C38 30 34 34 28 30 C38 40 42 40 50 42 Z M64 54 C76 48 78 52 84 46 C76 56 70 56 64 58 Z M78 44 C66 36 62 40 56 36 C66 46 70 46 78 48 Z M92 60 C102 54 106 58 108 52 C102 62 98 62 92 64 Z"/>
+  </g>
+  <!-- the gazebo -->
+  <path class="steel-side ln" d="M150 104 L178 84 L206 104 Z"/>
+  <path class="roof ln" d="M146 106 L178 80 L178 106 Z"/>
+  <path class="stone ln" d="M152 106 h4 v34 h-4 z M176 106 h4 v34 h-4 z M200 106 h4 v34 h-4 z"/>
+  <path class="stone-side ln" d="M146 140 H210 V146 H146 Z"/>
+  <path class="ln-thin" d="M152 126 H204"/>
+  <!-- the path and flower beds -->
+  <path class="sand ln" d="M118 200 C120 180 140 168 170 160 C190 154 196 150 190 146 L200 146 C206 152 200 162 176 168 C150 176 134 186 134 200 Z"/>
+  <ellipse class="grass-dark ln" cx="74" cy="178" rx="40" ry="14"/>
+  <g class="roof"><circle cx="50" cy="176" r="5"/><circle cx="66" cy="182" r="5"/><circle cx="84" cy="184" r="5"/><circle cx="100" cy="176" r="5"/></g>
+  <g class="gold"><circle cx="58" cy="170" r="5"/><circle cx="76" cy="172" r="5"/><circle cx="94" cy="168" r="5"/></g>
+  <g class="light"><circle cx="66" cy="174" r="2"/><circle cx="86" cy="176" r="2"/></g>
+  <ellipse class="grass-dark ln" cx="200" cy="182" rx="36" ry="12"/>
+  <g class="flame"><circle cx="180" cy="180" r="5"/><circle cx="198" cy="186" r="5"/><circle cx="216" cy="182" r="5"/></g>
+  <g class="roof"><circle cx="190" cy="176" r="5"/><circle cx="208" cy="174" r="5"/><circle cx="224" cy="178" r="4"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="224" cy="128" r="14"/><circle cx="120" cy="126" r="10"/></g>
+  <g class="tree ln"><circle cx="234" cy="150" r="10"/><circle cx="124" cy="146" r="9"/></g>
+</svg>

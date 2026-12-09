@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Morven Museum and Garden: the old cream Georgian mansion with a pillared front porch, low wings on each side, a tall chimney pair and a formal garden of flower beds in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="210" rx="122" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="26" cy="112" r="16"/><circle cx="232" cy="108" r="16"/></g>
+  <!-- the wings -->
+  <path class="stone ln" d="M20 164 V128 H70 V164 Z M186 164 V128 H236 V164 Z"/>
+  <path class="stone-side ln" d="M236 164 L244 158 V124 L236 128 Z"/>
+  <path class="steel-side ln" d="M16 128 L28 114 H66 L74 128 Z M182 128 L190 114 H232 L244 124 L236 128 Z"/>
+  <g class="window"><path d="M28 138 h10 v14 h-10 z M52 138 h10 v14 h-10 z M194 138 h10 v14 h-10 z M218 138 h10 v14 h-10 z"/></g>
+  <!-- the main house -->
+  <path class="brick ln" d="M84 76 h10 v-18 h-10 z M162 76 h10 v-18 h-10 z"/>
+  <path class="stone-side ln" d="M186 168 L196 160 V96 L186 104 Z"/>
+  <path class="steel-side ln" d="M66 104 L92 76 H170 L196 96 L186 104 Z"/>
+  <path class="stone ln" d="M70 168 V104 H186 V168 Z"/>
+  <path class="stone-side" d="M70 104 h116 v4 h-116 z"/>
+  <g class="window">
+    <path d="M80 112 h10 v14 h-10 z M100 112 h10 v14 h-10 z M146 112 h10 v14 h-10 z M166 112 h10 v14 h-10 z"/>
+    <path d="M80 140 h10 v16 h-10 z M166 140 h10 v16 h-10 z"/>
+  </g>
+  <g class="ln-thin"><path d="M85 112 V126 M105 112 V126 M151 112 V126 M171 112 V126 M85 140 V156 M171 140 V156"/></g>
+  <!-- the pillared porch -->
+  <path class="steel ln" d="M96 132 L128 112 L160 132 Z"/>
+  <path class="stone ln" d="M94 132 H162 V138 H94 Z"/>
+  <g class="stone ln"><path d="M100 138 h5 v30 h-5 z M118 138 h5 v30 h-5 z M133 138 h5 v30 h-5 z M151 138 h5 v30 h-5 z"/></g>
+  <path class="roof-side ln" d="M123 168 V146 H133 V168 Z"/>
+  <path class="stone-side ln" d="M90 168 H166 V174 H90 Z"/>
+  <!-- the garden in front -->
+  <path class="sand ln" d="M120 174 H136 L142 212 H114 Z"/>
+  <path class="grass-dark ln" d="M36 182 H110 L106 206 H28 Z M146 182 H220 L228 206 H150 Z"/>
+  <g class="roof"><circle cx="46" cy="190" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="80" cy="190" r="4"/><circle cx="96" cy="198" r="4"/><circle cx="160" cy="190" r="4"/><circle cx="176" cy="198" r="4"/><circle cx="194" cy="190" r="4"/><circle cx="210" cy="198" r="4"/></g>
+  <g class="gold"><circle cx="54" cy="200" r="4"/><circle cx="72" cy="186" r="4"/><circle cx="88" cy="194" r="4"/><circle cx="168" cy="186" r="4"/><circle cx="186" cy="194" r="4"/><circle cx="202" cy="186" r="4"/></g>
+</svg>

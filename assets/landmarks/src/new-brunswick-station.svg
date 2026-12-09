@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Brunswick station: the 1903 brick station up on its embankment, with a red tile hipped roof, cream trim, a long platform canopy and the busy rails beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="16"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="26"/>
+  <g class="tree-dark ln"><circle cx="28" cy="116" r="15"/><circle cx="232" cy="96" r="14"/></g>
+  <g class="tree ln"><circle cx="42" cy="128" r="11"/></g>
+  <!-- the embankment wall -->
+  <path class="stone-side ln" d="M14 176 H242 V196 H14 Z"/>
+  <path class="ln-thin" d="M14 186 H242 M40 176 V186 M70 186 V196 M100 176 V186 M130 186 V196 M160 176 V186 M190 186 V196 M220 176 V186"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M80 86 h10 v-18 h-10 z M150 86 h10 v-18 h-10 z"/>
+  <path class="stone ln" d="M78 70 h14 v-5 h-14 z M148 70 h14 v-5 h-14 z"/>
+  <!-- station walls -->
+  <path class="brick-side ln" d="M178 150 L190 142 V110 L178 118 Z"/>
+  <path class="brick ln" d="M56 150 V112 H178 V150 Z"/>
+  <path class="stone ln" d="M56 122 H178 V126 H56 Z"/>
+  <g class="stone ln"><path d="M66 148 V134 A6 6 0 0 1 78 134 V148 Z M88 148 V134 A6 6 0 0 1 100 134 V148 Z M134 148 V134 A6 6 0 0 1 146 134 V148 Z M156 148 V134 A6 6 0 0 1 168 134 V148 Z"/></g>
+  <g class="window"><path d="M69 146 V134 A3 3 0 0 1 75 134 V146 Z M91 146 V134 A3 3 0 0 1 97 134 V146 Z M137 146 V134 A3 3 0 0 1 143 134 V146 Z M159 146 V134 A3 3 0 0 1 165 134 V146 Z"/></g>
+  <path class="stone ln" d="M110 150 V130 A7 7 0 0 1 124 130 V150 Z"/>
+  <path class="window" d="M113 150 V131 A4 4 0 0 1 121 131 V150 Z"/>
+  <!-- the red tile hipped roof -->
+  <path class="roof-side ln" d="M168 84 L204 112 L188 118 Z"/>
+  <path class="roof ln" d="M38 114 L74 84 L168 84 L200 114 Z"/>
+  <path class="roof-side" d="M42 110 L196 110 L200 114 L38 114 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M38 114 H200 V118 H38 Z"/>
+  <!-- the platform canopy -->
+  <path class="roof-side ln" d="M188 128 L246 128 L246 134 L188 134 Z"/>
+  <path class="roof ln" d="M190 122 L246 122 L246 128 L188 128 Z"/>
+  <path class="steel-dark ln" d="M200 134 h3 v20 h-3 z M234 134 h3 v20 h-3 z"/>
+  <!-- the platform and the rails on top of the embankment -->
+  <path class="stone ln" d="M14 150 H242 V158 H14 Z"/>
+  <path class="steel-dark" d="M10 162 H246 V174 H10 Z" opacity=".55"/>
+  <path class="ln-thin cable" d="M18 160 V176 M34 160 V176 M50 160 V176 M66 160 V176 M82 160 V176 M98 160 V176 M114 160 V176 M130 160 V176 M146 160 V176 M162 160 V176 M178 160 V176 M194 160 V176 M210 160 V176 M226 160 V176 M242 160 V176"/>
+  <path class="ln cable" d="M10 163 H246 M10 172 H246"/>
+</svg>

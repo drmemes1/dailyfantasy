@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Jersey State House: the cream stone capitol with its shining gold dome on a tall drum ringed with columns, a small lantern on top, and the pillared front porch. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="204" rx="100" ry="16" opacity=".7"/>
+  <!-- the wings -->
+  <path class="stone-side ln" d="M226 192 L236 186 V128 L226 134 Z"/>
+  <path class="stone-side ln" d="M20 134 L30 128 H236 L226 134 Z"/>
+  <path class="stone ln" d="M20 192 V134 H226 V192 Z"/>
+  <path class="stone-side" d="M20 160 h206 v3 h-206 z"/>
+  <g class="window"><path d="M30 142 h8 v12 h-8 z M46 142 h8 v12 h-8 z M62 142 h8 v12 h-8 z M186 142 h8 v12 h-8 z M202 142 h8 v12 h-8 z M30 170 h8 v14 h-8 z M46 170 h8 v14 h-8 z M62 170 h8 v14 h-8 z M186 170 h8 v14 h-8 z M202 170 h8 v14 h-8 z M30 170 h8 v14 h-8 z"/></g>
+  <!-- the drum -->
+  <path class="stone-side ln" d="M162 116 L168 112 V82 L162 86 Z"/>
+  <path class="stone ln" d="M94 116 V86 H162 V116 Z"/>
+  <g class="stone-side ln"><path d="M100 112 V90 h5 v22 Z M114 112 V90 h5 v22 Z M128 112 V90 h5 v22 Z M142 112 V90 h5 v22 Z M154 112 V90 h5 v22 Z"/></g>
+  <g class="window"><path d="M107 108 V96 h5 v12 Z M121 108 V96 h5 v12 Z M135 108 V96 h5 v12 Z M148 108 V96 h4 v12 Z"/></g>
+  <path class="stone ln" d="M90 88 V82 H166 V88 Z"/>
+  <!-- the gold dome -->
+  <path class="gold ln" d="M96 82 C96 50 112 34 128 34 C144 34 160 50 160 82 Z"/>
+  <path class="gold-dark" d="M136 36 C150 44 158 60 160 82 L146 82 C146 62 142 46 136 36 Z" opacity=".8"/>
+  <path class="flame-hot" d="M106 76 C106 58 114 46 122 40 C116 50 112 62 112 76 Z" opacity=".8"/>
+  <path class="ln-thin" d="M112 82 C112 56 120 40 128 34 M144 82 C144 56 136 40 128 34"/>
+  <!-- the lantern -->
+  <path class="stone ln" d="M120 36 V24 H136 V36 Z"/>
+  <path class="window" d="M124 27 h3 v7 h-3 z M129 27 h3 v7 h-3 z"/>
+  <path class="gold ln" d="M118 24 C120 16 136 16 138 24 Z"/>
+  <path class="ln-thin" d="M128 17 V10"/>
+  <!-- the centre block and portico -->
+  <path class="stone ln" d="M86 192 V122 H170 V192 Z"/>
+  <path class="stone-side ln" d="M84 124 L128 106 L172 124 Z"/>
+  <path class="stone ln" d="M82 124 H174 V132 H82 Z"/>
+  <g class="stone ln"><path d="M92 132 h7 v46 h-7 z M108 132 h7 v46 h-7 z M124 132 h7 v46 h-7 z M140 132 h7 v46 h-7 z M156 132 h7 v46 h-7 z"/></g>
+  <g class="window"><path d="M101 150 h5 v20 h-5 z M117 150 h5 v20 h-5 z M133 150 h5 v20 h-5 z M149 150 h5 v20 h-5 z"/></g>
+  <path class="stone-side ln" d="M82 178 H174 V184 H82 Z M76 184 H180 V192 H76 Z"/>
+</svg>

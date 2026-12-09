@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Seaside Heights Carousel: the old hand-carved merry-go-round inside its many-sided seaside pavilion, with tall windows, a golden-rimmed roof and carved horses on brass poles. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="102" ry="20"/>
+  <ellipse class="sand" cx="128" cy="208" rx="118" ry="28"/>
+  <!-- the pavilion walls -->
+  <path class="stone-side ln" d="M206 198 L222 188 V100 L206 110 Z"/>
+  <path class="stone ln" d="M36 198 V110 H206 V198 Z"/>
+  <path class="ln-thin" d="M70 110 V198 M104 110 V198 M138 110 V198 M172 110 V198"/>
+  <!-- the roof -->
+  <path class="copper ln" d="M26 112 L76 66 H180 L230 104 L206 112 Z"/>
+  <path class="copper-dark" d="M180 66 L230 104 L206 112 L170 76 Z" opacity=".8"/>
+  <path class="ln" fill="none" d="M26 112 H206"/>
+  <path class="gold ln" d="M24 112 H208 V118 H24 Z"/>
+  <path class="copper ln" d="M100 66 L116 48 H150 L162 66 Z"/>
+  <path class="gold ln" d="M128 48 V36 h6 V48 Z"/>
+  <path class="roof ln" d="M134 36 L146 40 L134 44 Z"/>
+  <!-- the carousel seen through the big open bays -->
+  <path class="window" d="M42 124 H200 V192 H42 Z"/>
+  <path class="ln-thin" d="M70 118 V198 M104 118 V198 M138 118 V198 M172 118 V198"/>
+  <!-- canopy of the carousel inside -->
+  <path class="roof ln" d="M54 136 Q121 120 188 136 V144 Q121 132 54 144 Z"/>
+  <path class="gold" d="M54 144 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0 q7 6 14 0 Z"/>
+  <!-- brass poles -->
+  <path class="gold ln" d="M76 146 V188 h3 V146 Z M120 146 V190 h3 V146 Z M164 146 V188 h3 V146 Z"/>
+  <!-- horses -->
+  <g class="stone ln">
+    <path d="M62 172 Q62 164 70 164 H84 Q88 164 90 160 L92 152 Q94 148 99 150 L102 154 L98 158 L96 158 L94 168 Q92 178 84 178 H70 Q62 178 62 172 Z"/>
+    <path d="M106 176 Q106 168 114 168 H128 Q132 168 134 164 L136 156 Q138 152 143 154 L146 158 L142 162 L140 162 L138 172 Q136 182 128 182 H114 Q106 182 106 176 Z"/>
+    <path d="M150 172 Q150 164 158 164 H172 Q176 164 178 160 L180 152 Q182 148 187 150 L190 154 L186 158 L184 158 L182 168 Q180 178 172 178 H158 Q150 178 150 172 Z"/>
+  </g>
+  <g class="roof ln"><path d="M72 164 h10 v8 h-10 z M160 164 h10 v8 h-10 z"/></g>
+  <path class="copper ln" d="M116 168 h10 v8 h-10 z"/>
+  <!-- the base -->
+  <path class="stone-side ln" d="M32 198 H210 V204 H32 Z"/>
+</svg>

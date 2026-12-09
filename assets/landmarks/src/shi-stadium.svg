@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- SHI Stadium: Rutgers' big football bowl, a ring of grey stands round a green striped field, with the tall press box on one side, the scoreboard at the end and light towers. -->
+  <ellipse class="shadow" cx="150" cy="214" rx="110" ry="20"/>
+  <!-- the outer bowl -->
+  <path class="steel-side ln" d="M12 170 C12 210 244 210 244 170 L244 178 C244 220 12 220 12 178 Z"/>
+  <ellipse class="steel ln" cx="128" cy="166" rx="116" ry="42"/>
+  <ellipse class="steel-side" cx="128" cy="166" rx="100" ry="34" opacity=".8"/>
+  <path class="ln-thin" d="M24 160 C40 132 216 132 232 160 M36 182 C70 200 186 200 220 182"/>
+  <!-- the field -->
+  <ellipse class="grass ln" cx="128" cy="168" rx="84" ry="24"/>
+  <path class="grass-dark" d="M68 156 L82 154 L80 182 L64 180 Z M98 152 L114 151 L114 185 L98 184 Z M130 151 L146 152 L148 184 L132 185 Z M162 154 L178 156 L182 180 L166 182 Z" opacity=".45"/>
+  <path class="ln-thin cable" d="M128 145 V191"/>
+  <path class="roof" d="M48 162 L60 158 L60 178 L48 174 Z M196 158 L208 162 L208 174 L196 178 Z" opacity=".9"/>
+  <!-- the press box tower on the far side -->
+  <path class="steel-side ln" d="M168 132 L178 126 V84 L168 90 Z"/>
+  <path class="steel ln" d="M88 132 V90 H168 V132 Z"/>
+  <path class="steel-dark ln" d="M84 92 L96 84 H180 L168 92 Z"/>
+  <path class="glass ln" d="M92 116 V100 H164 V116 Z"/>
+  <path class="ln-thin" d="M110 100 V116 M128 100 V116 M146 100 V116"/>
+  <path class="roof ln" d="M88 124 H168 V130 H88 Z"/>
+  <!-- the scoreboard -->
+  <path class="steel-dark ln" d="M226 126 h4 v32 h-4 z"/>
+  <path class="steel-dark ln" d="M206 104 H246 V128 H206 Z"/>
+  <path class="window" d="M210 108 H242 V124 H210 Z"/>
+  <!-- light towers -->
+  <path class="ln cable" d="M30 154 V70 M60 132 V60"/>
+  <g class="steel ln"><path d="M20 62 H40 V72 H20 Z M50 52 H70 V62 H50 Z"/></g>
+  <g class="light"><path d="M23 65 h4 v4 h-4 z M29 65 h4 v4 h-4 z M35 65 h3 v4 h-3 z M53 55 h4 v4 h-4 z M59 55 h4 v4 h-4 z M65 55 h3 v4 h-3 z"/></g>
+</svg>

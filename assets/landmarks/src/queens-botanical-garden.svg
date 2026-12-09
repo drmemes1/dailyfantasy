@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Queens Botanical Garden: rows of bright flower beds, a round fountain pool, a rose arbor and trees, with the green-roofed visitor centre behind. -->
+  <ellipse class="shadow" cx="146" cy="204" rx="108" ry="12"/>
+  <!-- the visitor centre with its sweeping roof -->
+  <path class="glass-side ln" d="M196 120 L208 114 V86 L196 92 Z"/>
+  <path class="glass ln" d="M110 120 V92 H196 V120 Z"/>
+  <path class="ln-thin" d="M128 92 V120 M146 92 V120 M164 92 V120 M182 92 V120"/>
+  <path class="grass-dark ln" d="M96 94 L196 80 L222 84 L210 90 L110 96 Z"/>
+  <path class="tree ln" d="M106 92 C130 80 170 76 214 82 L196 84 C166 82 132 86 110 94 Z"/>
+  <!-- the garden -->
+  <path class="grass ln" d="M16 196 L240 196 L216 116 L40 116 Z"/>
+  <path class="grass-dark" d="M24 170 L232 170 L240 196 L16 196 Z" opacity=".3"/>
+  <!-- paths -->
+  <path class="sand ln" d="M118 196 L124 116 H132 L138 196 Z"/>
+  <path class="sand ln" d="M30 160 L226 160 L228 168 L28 168 Z"/>
+  <!-- flower beds -->
+  <g class="ln">
+    <path class="roof" d="M40 152 L112 152 L114 136 L50 136 Z"/>
+    <path class="gold" d="M144 152 L216 152 L208 136 L142 136 Z"/>
+    <path class="flame" d="M32 186 L110 186 L112 174 L36 174 Z"/>
+    <path class="brick" d="M146 186 L224 186 L220 174 L144 174 Z"/>
+  </g>
+  <g class="light">
+    <circle cx="60" cy="144" r="2"/><circle cx="76" cy="142" r="2"/><circle cx="92" cy="146" r="2"/><circle cx="104" cy="141" r="2"/>
+    <circle cx="160" cy="144" r="2"/><circle cx="176" cy="141" r="2"/><circle cx="192" cy="146" r="2"/>
+    <circle cx="50" cy="180" r="2"/><circle cx="70" cy="178" r="2"/><circle cx="90" cy="181" r="2"/>
+    <circle cx="164" cy="180" r="2"/><circle cx="184" cy="178" r="2"/><circle cx="204" cy="181" r="2"/>
+  </g>
+  <!-- the fountain pool -->
+  <ellipse class="stone ln" cx="128" cy="164" rx="22" ry="8"/>
+  <ellipse class="water ln" cx="128" cy="163" rx="16" ry="5"/>
+  <path class="light" d="M126 162 Q128 148 130 162 Z"/>
+  <!-- the rose arbor -->
+  <path class="ln cable" fill="none" stroke-width="3" d="M112 196 V128 A16 16 0 0 1 144 128 V196"/>
+  <g class="tree-dark ln"><circle cx="112" cy="132" r="6"/><circle cx="144" cy="132" r="6"/><circle cx="128" cy="114" r="6"/></g>
+  <g class="roof"><circle cx="111" cy="130" r="2"/><circle cx="145" cy="134" r="2"/><circle cx="129" cy="112" r="2"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="126" r="14"/><circle cx="232" cy="130" r="13"/></g>
+  <g class="tree ln"><circle cx="48" cy="114" r="12"/><circle cx="20" cy="192" r="9"/><circle cx="238" cy="190" r="9"/></g>
+  <path class="stone-side ln" d="M16 196 L240 196 L240 204 L16 204 Z"/>
+</svg>

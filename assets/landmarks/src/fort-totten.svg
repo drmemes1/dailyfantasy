@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fort Totten: the old granite water battery, a curving wall of big grey stones with arched openings, standing at the water's edge under a grassy hill with trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="water" cx="128" cy="208" rx="124" ry="28"/>
+  <ellipse class="water-dark" cx="128" cy="214" rx="124" ry="20" opacity=".45"/>
+  <path class="light" d="M40 222 h24 M180 224 h26" opacity=".5"/>
+  <!-- the grassy hill behind -->
+  <path class="grass ln" d="M10 132 C40 96 96 84 140 86 C190 88 234 104 248 128 L248 150 L10 150 Z"/>
+  <path class="grass-dark" d="M10 140 C60 124 190 120 248 136 V150 H10 Z" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="60" cy="100" r="13"/><circle cx="196" cy="96" r="12"/></g>
+  <g class="tree ln"><circle cx="76" cy="92" r="12"/><circle cx="210" cy="104" r="11"/><circle cx="128" cy="84" r="10"/></g>
+  <!-- the curving stone wall -->
+  <path class="stone-side ln" d="M8 196 C60 206 196 206 248 190 L248 142 C196 156 60 156 8 146 Z"/>
+  <path class="stone ln" d="M8 146 C60 156 196 156 248 142 L248 134 C196 148 60 148 8 138 Z"/>
+  <path class="stone" d="M8 150 C60 160 120 162 160 160 L160 200 C110 204 50 202 8 196 Z" opacity=".9"/>
+  <path class="ln-thin" d="M8 166 C60 176 196 176 248 162 M8 182 C60 192 196 192 248 178"/>
+  <path class="ln-thin" d="M30 152 V168 M60 156 V172 M96 158 V176 M134 158 V176 M170 158 V176 M206 154 V170 M236 148 V164 M44 172 V188 M78 176 V192 M116 178 V194 M152 178 V194 M188 176 V192 M222 170 V186"/>
+  <!-- the arched openings -->
+  <g class="stone-dark ln">
+    <path d="M34 192 V178 A8 8 0 0 1 50 178 V194 Z M74 196 V182 A8 8 0 0 1 90 182 V197 Z M116 198 V184 A8 8 0 0 1 132 184 V198 Z M158 197 V182 A8 8 0 0 1 174 182 V196 Z M200 193 V178 A8 8 0 0 1 216 178 V191 Z"/>
+  </g>
+  <g class="window">
+    <path d="M37 192 V179 A5 5 0 0 1 47 179 V193 Z M77 196 V183 A5 5 0 0 1 87 183 V196 Z M119 197 V185 A5 5 0 0 1 129 185 V197 Z M161 196 V183 A5 5 0 0 1 171 183 V195 Z M203 192 V179 A5 5 0 0 1 213 179 V191 Z"/>
+  </g>
+  <path class="stone-side ln" d="M8 196 C60 206 196 206 248 190 L248 196 C196 212 60 212 8 202 Z"/>
+</svg>

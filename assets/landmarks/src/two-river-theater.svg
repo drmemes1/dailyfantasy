@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Two River Theater: the modern red-brick playhouse with its tall glass lobby at the corner, glowing at night, and a low flat roof. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="208" rx="116" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="116" ry="22" opacity=".35"/>
+  <!-- the tall stage house behind -->
+  <path class="brick-side ln" d="M196 120 L210 112 V52 L196 60 Z"/>
+  <path class="brick-side ln" d="M130 60 L144 52 H210 L196 60 Z"/>
+  <path class="brick ln" d="M130 120 V60 H196 V120 Z"/>
+  <path class="stone" d="M130 66 h66 v3 h-66 z" opacity=".8"/>
+  <!-- the long brick wing -->
+  <path class="brick-side ln" d="M220 198 L234 190 V112 L220 120 Z"/>
+  <path class="stone ln" d="M100 120 L114 112 H234 L220 120 Z"/>
+  <path class="brick ln" d="M100 198 V120 H220 V198 Z"/>
+  <path class="stone ln" d="M98 126 V119 H222 V126 Z"/>
+  <path class="window" d="M150 136 h10 v22 h-10 z M170 136 h10 v22 h-10 z M190 136 h10 v22 h-10 z M150 168 h10 v22 h-10 z M170 168 h10 v22 h-10 z M190 168 h10 v22 h-10 z"/>
+  <path class="ln-thin" d="M140 130 V198"/>
+  <!-- the tall glass lobby on the corner -->
+  <path class="glass-side ln" d="M120 200 L130 194 V82 L120 88 Z"/>
+  <path class="steel ln" d="M26 88 L36 82 H130 L120 88 Z"/>
+  <path class="glass ln" d="M26 200 V88 H120 V200 Z"/>
+  <path class="window" d="M30 92 H116 V196 H30 Z" opacity=".55"/>
+  <path class="ln-thin" d="M50 88 V200 M74 88 V200 M98 88 V200 M26 116 H120 M26 144 H120 M26 172 H120"/>
+  <path class="steel ln" d="M22 92 V84 H124 V92 Z"/>
+  <!-- a canopy over the doors -->
+  <path class="steel-dark ln" d="M40 176 H112 L118 170 H46 Z"/>
+  <path class="stone-dark ln" d="M58 200 V180 H90 V200 Z"/>
+  <path class="ln-thin" d="M74 180 V200"/>
+  <!-- little trees along the street -->
+  <g class="tree ln"><circle cx="16" cy="190" r="10"/><circle cx="240" cy="200" r="10"/></g>
+</svg>

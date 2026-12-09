@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Princeton Battlefield State Park: the wide open battle meadow, the white colonial Thomas Clarke House at the edge of the field, and the row of four tall stone columns that stands by the field. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="16"/>
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M34 120 L222 120 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M26 150 L230 150 L246 200 L10 200 Z" opacity=".25"/>
+  <path class="ln-thin" d="M40 160 C90 154 160 156 220 166 M30 182 C100 172 170 176 236 188" opacity=".5"/>
+  <!-- the woods behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="108" r="16"/><circle cx="56" cy="100" r="14"/><circle cx="226" cy="104" r="16"/><circle cx="200" cy="98" r="12"/></g>
+  <!-- the Thomas Clarke House -->
+  <path class="brick ln" d="M84 92 h8 v-14 h-8 z M138 92 h8 v-14 h-8 z"/>
+  <path class="stone-side ln" d="M150 140 L160 134 V100 L150 106 Z"/>
+  <path class="steel-side ln" d="M72 106 L90 88 H142 L160 100 L150 106 Z"/>
+  <path class="stone ln" d="M72 140 V106 H150 V140 Z"/>
+  <path class="ln-thin" d="M72 116 H150 M72 126 H150"/>
+  <g class="window"><path d="M80 110 h8 v10 h-8 z M96 110 h8 v10 h-8 z M118 110 h8 v10 h-8 z M134 110 h8 v10 h-8 z M80 126 h8 v10 h-8 z M134 126 h8 v10 h-8 z"/></g>
+  <path class="steel-dark ln" d="M106 140 V124 H116 V140 Z"/>
+  <path class="stone ln" d="M100 124 L111 118 L122 124 Z"/>
+  <!-- the colonnade of four columns -->
+  <path class="stone-side ln" d="M150 190 H232 V196 H150 Z"/>
+  <path class="stone ln" d="M146 190 L154 184 H236 L232 190 Z"/>
+  <path class="stone-side ln" d="M226 128 L236 122 V112 L226 118 Z"/>
+  <path class="stone ln" d="M150 118 L160 112 H236 L226 118 Z"/>
+  <path class="stone ln" d="M150 128 V118 H226 V128 Z"/>
+  <g class="stone ln"><path d="M156 184 V128 h10 V184 Z M176 184 V128 h10 V184 Z M196 184 V128 h10 V184 Z M214 184 V128 h10 V184 Z"/></g>
+  <g class="stone-side"><path d="M162 130 h3 v52 h-3 z M182 130 h3 v52 h-3 z M202 130 h3 v52 h-3 z M220 130 h3 v52 h-3 z"/></g>
+  <g class="stone ln"><path d="M154 128 h14 v4 h-14 z M174 128 h14 v4 h-14 z M194 128 h14 v4 h-14 z M212 128 h14 v4 h-14 z"/></g>
+  <!-- a big old oak in the meadow -->
+  <path class="brick-side ln" d="M48 184 h8 v-24 h-8 z"/>
+  <g class="tree ln"><circle cx="52" cy="146" r="22"/></g>
+  <g class="tree-dark ln"><circle cx="40" cy="158" r="12"/></g>
+</svg>

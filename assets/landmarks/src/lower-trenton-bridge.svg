@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Lower Trenton Bridge: the steel truss bridge over the Delaware River on stone piers, with the long row of big letters on its side that glows at night (shown as plain blocks, no text). -->
+  <ellipse class="shadow" cx="150" cy="214" rx="112" ry="14"/>
+  <!-- the river -->
+  <path class="water ln" d="M6 160 C60 150 196 150 250 160 L250 206 C196 216 60 216 6 206 Z"/>
+  <path class="water-dark" d="M6 190 C60 200 196 200 250 190 L250 206 C196 216 60 216 6 206 Z" opacity=".7"/>
+  <path class="ln-thin" d="M40 182 h20 M120 186 h24 M196 180 h18" opacity=".6"/>
+  <!-- banks -->
+  <path class="grass ln" d="M2 150 L24 150 L30 200 L2 204 Z M232 150 L254 150 L254 204 L226 200 Z"/>
+  <!-- stone piers -->
+  <g class="stone ln"><path d="M74 186 V150 H90 V186 Z M166 186 V150 H182 V186 Z"/></g>
+  <g class="stone-side ln"><path d="M90 186 L96 182 V148 L90 150 Z M182 186 L188 182 V148 L182 150 Z"/></g>
+  <!-- the deck -->
+  <path class="steel-dark ln" d="M10 140 H246 V150 H10 Z"/>
+  <!-- the trusses: three spans with their diagonal webs -->
+  <path class="steel ln" d="M14 140 L22 96 H74 L82 140 Z M90 140 L96 96 H160 L166 140 Z M174 140 L182 96 H234 L242 140 Z" opacity=".35"/>
+  <path class="ln cable" fill="none" d="M14 140 L22 96 H74 L82 140 M90 140 L96 96 H160 L166 140 M174 140 L182 96 H234 L242 140"/>
+  <path class="ln-thin cable" d="M22 96 L35 140 L48 96 L61 140 L74 96 M96 96 L112 140 L128 96 L144 140 L160 96 M182 96 L195 140 L208 96 L221 140 L234 96 M35 96 V140 M61 96 V140 M112 96 V140 M144 96 V140 M195 96 V140 M221 96 V140"/>
+  <!-- the sign rail along the middle span and its letter blocks -->
+  <path class="steel-dark ln" d="M24 102 H232 V122 H24 Z"/>
+  <g class="window">
+    <path d="M30 106 h7 v12 h-7 z M40 106 h7 v12 h-7 z M50 106 h7 v12 h-7 z M60 106 h7 v12 h-7 z M70 106 h7 v12 h-7 z M80 106 h7 v12 h-7 z M90 106 h7 v12 h-7 z"/>
+    <path d="M108 106 h7 v12 h-7 z M118 106 h7 v12 h-7 z M128 106 h7 v12 h-7 z M138 106 h7 v12 h-7 z M148 106 h7 v12 h-7 z"/>
+    <path d="M166 106 h7 v12 h-7 z M176 106 h7 v12 h-7 z M186 106 h7 v12 h-7 z"/>
+    <path d="M204 106 h7 v12 h-7 z M214 106 h7 v12 h-7 z M224 106 h5 v12 h-5 z"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Alley Pond Park: the Queens Giant, a huge old tulip tree towering over the woods, with a pond, marsh grass and a wooden boardwalk. -->
+  <ellipse class="shadow" cx="152" cy="214" rx="104" ry="20"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="122" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="22" opacity=".35"/>
+  <!-- the pond -->
+  <path class="water ln" d="M138 196 C140 184 166 178 196 180 C226 182 240 190 234 200 C226 210 190 214 164 210 C146 208 136 204 138 196 Z"/>
+  <path class="water-dark" d="M146 204 C170 212 210 210 230 200 C214 214 168 214 146 204 Z" opacity=".7"/>
+  <!-- marsh reeds -->
+  <path class="ln-thin" d="M146 188 L144 176 M150 188 L152 174 M154 189 L156 178 M222 186 L220 174 M226 187 L230 176"/>
+  <g class="tree-dark"><ellipse cx="144" cy="175" rx="1.6" ry="4"/><ellipse cx="152" cy="173" rx="1.6" ry="4"/><ellipse cx="220" cy="173" rx="1.6" ry="4"/><ellipse cx="230" cy="175" rx="1.6" ry="4"/></g>
+  <!-- the boardwalk -->
+  <path class="sand ln" d="M14 206 L134 186 L136 192 L18 214 Z"/>
+  <path class="ln-thin" d="M34 203 l2 6 M54 199 l2 6 M74 196 l2 6 M94 193 l2 6 M114 189 l2 6"/>
+  <!-- the woods -->
+  <g class="tree-dark ln"><circle cx="24" cy="168" r="16"/><circle cx="196" cy="154" r="16"/><circle cx="232" cy="160" r="14"/></g>
+  <g class="tree ln"><circle cx="44" cy="180" r="13"/><circle cx="212" cy="168" r="12"/><circle cx="176" cy="168" r="11"/></g>
+  <!-- the Queens Giant -->
+  <path class="stone-dark ln" d="M98 196 C104 180 106 150 106 120 L118 120 C118 150 120 180 128 196 Z"/>
+  <path class="stone-side" d="M112 196 C114 178 114 150 113 120 L118 120 C118 150 120 180 128 196 Z" opacity=".5"/>
+  <path class="stone-dark ln" d="M108 140 C98 130 90 118 86 104 M116 134 C126 126 132 112 134 100"/>
+  <path class="tree-dark ln" d="M60 104 C50 84 60 60 82 58 C84 36 108 22 128 28 C146 18 172 30 172 52 C192 56 200 80 188 96 C194 114 176 128 158 120 C146 132 120 132 108 122 C90 130 64 124 60 104 Z"/>
+  <path class="tree ln" d="M70 96 C64 80 74 66 90 66 C94 48 112 40 128 44 C144 36 162 46 162 62 C176 66 180 84 172 94 C166 104 152 108 142 102 C132 112 114 112 106 104 C92 110 74 108 70 96 Z"/>
+  <g class="gold"><circle cx="96" cy="78" r="2.4"/><circle cx="124" cy="58" r="2.4"/><circle cx="148" cy="80" r="2.4"/><circle cx="112" cy="94" r="2.4"/><circle cx="160" cy="70" r="2.4"/><circle cx="82" cy="90" r="2.4"/></g>
+</svg>

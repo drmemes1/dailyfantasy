@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Palmer Square: Princeton's town square, a row of colonial-style brick and stone buildings with the white cupola of the old inn, facing a lawn with a tall evergreen tree. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="16"/>
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="stone ln" d="M24 136 L232 136 L246 200 L10 200 Z"/>
+  <!-- buildings along the back -->
+  <path class="brick ln" d="M14 136 V92 H70 V136 Z"/>
+  <path class="roof-side ln" d="M12 92 L22 78 H62 L72 92 Z"/>
+  <g class="window"><path d="M22 100 h8 v10 h-8 z M38 100 h8 v10 h-8 z M54 100 h8 v10 h-8 z M22 118 h8 v10 h-8 z M54 118 h8 v10 h-8 z"/></g>
+  <path class="stone ln" d="M38 136 V118 H46 V136 Z"/>
+  <!-- the inn in the middle, with its cupola -->
+  <path class="stone-dark ln" d="M70 136 V84 H186 V136 Z"/>
+  <path class="steel-side ln" d="M66 84 L82 66 H174 L190 84 Z"/>
+  <path class="stone ln" d="M118 66 V54 H138 V66 Z"/>
+  <path class="steel-dark ln" d="M114 54 L128 40 L142 54 Z"/>
+  <path class="ln-thin" d="M128 40 V32"/>
+  <path class="window" d="M124 57 h8 v7 h-8 z"/>
+  <g class="window"><path d="M80 92 h10 v12 h-10 z M98 92 h10 v12 h-10 z M148 92 h10 v12 h-10 z M166 92 h10 v12 h-10 z M80 114 h10 v12 h-10 z M166 114 h10 v12 h-10 z"/></g>
+  <path class="stone ln" d="M110 136 V104 H146 V136 Z"/>
+  <path class="stone ln" d="M106 104 L128 92 L150 104 Z"/>
+  <path class="window" d="M120 136 V114 H136 V136 Z"/>
+  <path class="stone-side ln" d="M110 108 h4 v28 h-4 z M142 108 h4 v28 h-4 z"/>
+  <!-- the right-hand building -->
+  <path class="brick-side ln" d="M240 136 L246 132 V94 L240 98 Z"/>
+  <path class="brick ln" d="M186 136 V98 H240 V136 Z"/>
+  <path class="roof-side ln" d="M184 98 L194 86 H236 L246 98 Z"/>
+  <g class="window"><path d="M194 106 h8 v10 h-8 z M210 106 h8 v10 h-8 z M226 106 h8 v10 h-8 z"/></g>
+  <path class="stone ln" d="M208 136 V122 H220 V136 Z"/>
+  <!-- the green and its big tree -->
+  <path class="grass ln" d="M50 158 L206 158 L218 194 L38 194 Z"/>
+  <path class="grass-dark" d="M44 176 L212 176 L218 194 L38 194 Z" opacity=".3"/>
+  <path class="tree-dark ln" d="M128 82 L162 140 L148 140 L172 178 L84 178 L108 140 L94 140 Z"/>
+  <path class="tree ln" d="M128 82 L108 140 L94 140 L128 92 Z M128 128 L84 178 L108 178 Z" opacity=".9"/>
+  <path class="brick-side ln" d="M122 178 h12 v10 h-12 z"/>
+  <g class="gold"><circle cx="128" cy="78" r="5"/></g>
+  <g class="window"><circle cx="120" cy="116" r="2.5"/><circle cx="138" cy="122" r="2.5"/><circle cx="110" cy="156" r="2.5"/><circle cx="130" cy="150" r="2.5"/><circle cx="150" cy="160" r="2.5"/><circle cx="100" cy="170" r="2.5"/><circle cx="160" cy="172" r="2.5"/></g>
+  <g class="tree ln"><circle cx="56" cy="180" r="9"/><circle cx="200" cy="180" r="9"/></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Breakwater Beach: the water park by the boardwalk, with a tall slide tower, bright twisting water slides and a splash pool at the bottom. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="stone" cx="128" cy="206" rx="120" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="214" rx="120" ry="22" opacity=".5"/>
+  <!-- the splash pool -->
+  <path class="water ln" d="M24 200 Q20 180 70 178 H200 Q236 180 232 200 Q128 220 24 200 Z"/>
+  <path class="water-dark" d="M30 200 Q128 214 226 200 Q128 222 30 200 Z" opacity=".6"/>
+  <path class="stone" d="M70 190 h16 v2 h-16 z M160 194 h20 v2 h-20 z" opacity=".8"/>
+  <!-- the slide tower -->
+  <path class="steel-dark ln" d="M110 182 V48 M148 182 V48"/>
+  <path class="cable ln-thin" d="M110 80 L148 112 M148 80 L110 112 M110 120 L148 150 M148 120 L110 150"/>
+  <path class="stone-side ln" d="M104 56 H154 V48 H104 Z"/>
+  <path class="stone ln" d="M100 48 L110 36 H148 L158 48 Z"/>
+  <path class="roof ln" d="M98 38 L129 18 L160 38 Z"/>
+  <path class="gold ln" d="M128 18 V8 h4 V18 Z"/>
+  <!-- a twisting tube slide -->
+  <path class="roof ln" d="M150 52 C200 56 214 84 186 96 C158 108 156 124 196 130 C230 136 230 168 196 182 L184 176 C214 164 214 144 192 140 C146 132 148 100 180 88 C202 80 192 64 150 60 Z"/>
+  <path class="roof-side" d="M184 176 C214 164 214 144 192 140 L196 136 C226 146 222 168 196 182 Z" opacity=".8"/>
+  <!-- a straight drop slide -->
+  <path class="copper ln" d="M106 54 C70 70 60 120 40 182 L56 182 C74 124 84 76 110 64 Z"/>
+  <path class="copper-light" d="M104 60 C76 76 66 120 48 180 L52 180 C70 122 80 78 106 64 Z" opacity=".8"/>
+  <!-- a wavy open slide -->
+  <path class="gold ln" d="M110 100 C90 110 96 130 80 140 C66 150 82 166 72 182 L84 182 C94 166 80 152 92 144 C108 132 102 114 114 108 Z"/>
+  <!-- umbrellas -->
+  <path class="steel-dark ln" d="M224 204 V180 M30 210 V186"/>
+  <path class="roof ln" d="M210 182 Q224 166 238 182 Z"/>
+  <path class="copper ln" d="M16 188 Q30 172 44 188 Z"/>
+</svg>

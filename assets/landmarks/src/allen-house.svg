@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Allen House: the old colonial house and tavern, white clapboard with a steep shingled roof, big brick chimneys and a hanging tavern sign. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- the house -->
+  <path class="stone-side ln" d="M196 196 L210 186 V118 L196 128 Z"/>
+  <path class="stone ln" d="M60 196 V128 H196 V196 Z"/>
+  <path class="ln-thin" d="M60 138 H196 M60 148 H196 M60 158 H196 M60 168 H196 M60 178 H196 M60 188 H196" opacity=".5"/>
+  <!-- the roof -->
+  <path class="roof-side ln" d="M52 130 L88 86 H180 L214 120 L204 130 Z"/>
+  <path class="roof ln" d="M52 130 L88 86 L124 130 Z"/>
+  <path class="ln" fill="none" d="M88 86 H180 L214 120"/>
+  <path class="roof ln" d="M50 132 H204 V128 H50 Z"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M94 92 V66 H108 V92 Z"/>
+  <path class="brick ln" d="M162 92 V66 H176 V92 Z"/>
+  <path class="stone-dark ln" d="M92 68 V62 H110 V68 Z M160 68 V62 H178 V68 Z"/>
+  <!-- windows with shutters -->
+  <g class="copper-dark ln"><path d="M68 140 h5 v16 h-5 z M91 140 h5 v16 h-5 z M160 140 h5 v16 h-5 z M183 140 h5 v16 h-5 z M68 168 h5 v16 h-5 z M91 168 h5 v16 h-5 z M160 168 h5 v16 h-5 z M183 168 h5 v16 h-5 z"/></g>
+  <g class="window"><path d="M74 140 h16 v16 h-16 z M166 140 h16 v16 h-16 z M74 168 h16 v16 h-16 z M166 168 h16 v16 h-16 z M120 140 h16 v16 h-16 z"/></g>
+  <path class="ln-thin" d="M82 140 V156 M74 148 H90 M174 140 V156 M166 148 H182 M82 168 V184 M74 176 H90 M174 168 V184 M166 176 H182 M128 140 V156 M120 148 H136"/>
+  <!-- the door -->
+  <path class="roof-side ln" d="M118 196 V166 H138 V196 Z"/>
+  <path class="stone-side ln" d="M112 200 H144 V196 H112 Z"/>
+  <!-- the tavern sign on its post -->
+  <path class="brick-side ln" d="M28 204 V120 h5 V204 Z M33 124 H56 V128 H33 Z"/>
+  <path class="ln-thin" d="M38 128 V136 M52 128 V136"/>
+  <path class="gold ln" d="M34 136 H56 V160 H34 Z"/>
+  <path class="gold-dark ln" d="M38 140 H52 V156 H38 Z"/>
+  <!-- a tree -->
+  <path class="tree-dark ln" d="M226 200 v-20 h6 v20 z"/>
+  <circle class="tree ln" cx="229" cy="164" r="18"/>
+</svg>

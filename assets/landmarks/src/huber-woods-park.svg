@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Huber Woods Park: the old Swiss-style house that holds the nature centre, with dark timbers and a steep roof, deep in the hilly woods. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <!-- the wooded hills -->
+  <path class="grass ln" d="M4 212 Q20 120 90 116 Q140 112 170 128 Q220 110 252 140 V212 Q128 232 4 212 Z"/>
+  <path class="grass-dark" d="M4 212 Q60 190 128 196 Q200 190 252 212 Q128 232 4 212 Z" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="30" cy="140" r="18"/><circle cx="62" cy="126" r="16"/><circle cx="196" cy="126" r="16"/><circle cx="232" cy="138" r="18"/></g>
+  <g class="tree ln"><circle cx="20" cy="176" r="16"/><circle cx="236" cy="176" r="16"/><circle cx="212" cy="160" r="12"/></g>
+  <!-- the house -->
+  <path class="stone-side ln" d="M182 200 L194 192 V140 L182 148 Z"/>
+  <path class="stone ln" d="M66 200 V148 H182 V200 Z"/>
+  <!-- timber framing -->
+  <path class="brick-side" d="M66 172 h116 v4 h-116 z M66 148 h4 v52 h-4 z M178 148 h4 v52 h-4 z M108 148 h4 v52 h-4 z M136 148 h4 v52 h-4 z"/>
+  <path class="ln-thin" d="M70 148 L108 172 M108 148 L70 172 M140 148 L178 172 M178 148 L140 172"/>
+  <path class="window" d="M78 180 h10 v12 h-10 z M154 180 h10 v12 h-10 z"/>
+  <path class="ln-thin" d="M83 180 V192 M159 180 V192"/>
+  <path class="brick-side ln" d="M116 200 V180 H134 V200 Z"/>
+  <!-- the steep gabled roof with wide eaves -->
+  <path class="roof ln" d="M52 150 L124 98 L196 150 Z"/>
+  <path class="roof-side ln" d="M196 150 L206 144 L136 92 L124 98 Z"/>
+  <path class="stone ln" d="M102 136 L124 120 L146 136 Z"/>
+  <path class="window" d="M118 134 V126 h12 v8 Z"/>
+  <path class="brick-side" d="M100 150 L124 132 L148 150 h-6 L124 137 L106 150 Z"/>
+  <!-- the balcony -->
+  <path class="brick-side ln" d="M92 150 H156 V156 H92 Z"/>
+  <path class="ln-thin" d="M98 150 V156 M108 150 V156 M118 150 V156 M128 150 V156 M138 150 V156 M148 150 V156"/>
+  <path class="brick ln" d="M152 118 V100 H162 V126 Z"/>
+  <!-- the path -->
+  <path class="sand ln" d="M116 200 H134 L150 230 H100 Z"/>
+</svg>

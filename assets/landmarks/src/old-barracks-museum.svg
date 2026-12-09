@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Old Barracks Museum: the long grey fieldstone barracks from colonial times, with a steep shingle roof, rows of chimneys, white two-storey porches and a parade ground in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="28"/>
+  <path class="sand ln" d="M40 214 C70 196 190 196 220 214 C190 224 70 224 40 214 Z"/>
+  <!-- chimneys -->
+  <g class="stone-dark ln"><path d="M48 84 h10 v-18 h-10 z M96 84 h10 v-18 h-10 z M150 84 h10 v-18 h-10 z M198 84 h10 v-18 h-10 z"/></g>
+  <!-- the long fieldstone walls -->
+  <path class="stone-dark ln" d="M232 190 L242 184 V112 L232 118 Z"/>
+  <path class="roof-side ln" d="M212 86 L242 112 L232 118 Z"/>
+  <path class="roof ln" d="M20 118 L44 86 H212 L232 118 Z"/>
+  <path class="roof-side" d="M24 114 L228 114 L232 118 L20 118 Z" opacity=".7"/>
+  <path class="stone-side ln" d="M20 190 V118 H232 V190 Z"/>
+  <g class="stone-dark" opacity=".7">
+    <ellipse cx="30" cy="126" rx="5" ry="3"/><ellipse cx="60" cy="130" rx="6" ry="3"/><ellipse cx="96" cy="126" rx="5" ry="3"/><ellipse cx="140" cy="128" rx="6" ry="3"/><ellipse cx="186" cy="126" rx="5" ry="3"/><ellipse cx="220" cy="130" rx="6" ry="3"/>
+    <ellipse cx="44" cy="184" rx="6" ry="3"/><ellipse cx="120" cy="186" rx="5" ry="3"/><ellipse cx="208" cy="184" rx="6" ry="3"/>
+  </g>
+  <g class="window"><path d="M30 128 h10 v12 h-10 z M74 128 h10 v12 h-10 z M118 128 h10 v12 h-10 z M162 128 h10 v12 h-10 z M206 128 h10 v12 h-10 z"/></g>
+  <!-- the white porches, upstairs and down -->
+  <path class="stone ln" d="M20 150 H232 V156 H20 Z"/>
+  <path class="ln-thin" d="M20 146 H232"/>
+  <g class="ln-thin"><path d="M26 146 V150 M36 146 V150 M46 146 V150 M56 146 V150 M66 146 V150 M76 146 V150 M86 146 V150 M96 146 V150 M106 146 V150 M116 146 V150 M126 146 V150 M136 146 V150 M146 146 V150 M156 146 V150 M166 146 V150 M176 146 V150 M186 146 V150 M196 146 V150 M206 146 V150 M216 146 V150 M226 146 V150"/></g>
+  <g class="stone ln"><path d="M22 156 h4 v34 h-4 z M70 156 h4 v34 h-4 z M124 156 h4 v34 h-4 z M178 156 h4 v34 h-4 z M226 156 h4 v34 h-4 z M22 118 h4 v28 h-4 z M70 118 h4 v28 h-4 z M124 118 h4 v28 h-4 z M178 118 h4 v28 h-4 z M226 118 h4 v28 h-4 z"/></g>
+  <g class="roof-side ln"><path d="M40 190 V166 H52 V190 Z M94 190 V166 H106 V190 Z M146 190 V166 H158 V190 Z M198 190 V166 H210 V190 Z"/></g>
+  <g class="window"><path d="M80 166 h10 v12 h-10 z M132 166 h10 v12 h-10 z M186 166 h10 v12 h-10 z"/></g>
+  <path class="stone-side ln" d="M16 190 H236 V196 H16 Z"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cadwalader Park: Trenton's big Olmsted park of rolling lawns, a pond and old trees, with Ellarslie, the Italianate mansion with its square rooftop lookout, on the hill. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="16"/>
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M34 122 L222 122 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M26 150 L230 150 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- Ellarslie mansion -->
+  <path class="stone-side ln" d="M180 132 L190 126 V76 L180 82 Z"/>
+  <path class="stone ln" d="M100 132 V82 H180 V132 Z"/>
+  <path class="steel-side ln" d="M94 84 L104 74 H184 L192 78 L182 84 Z"/>
+  <!-- the square lookout on the roof -->
+  <path class="stone ln" d="M124 74 V56 H156 V74 Z"/>
+  <path class="stone-side ln" d="M156 74 L162 70 V52 L156 56 Z"/>
+  <path class="steel-side ln" d="M120 56 L126 50 H162 L166 52 L156 56 Z"/>
+  <g class="window"><path d="M130 60 h6 v10 h-6 z M144 60 h6 v10 h-6 z"/></g>
+  <g class="window"><path d="M108 90 V102 h10 V90 Q113 84 108 90 Z M128 90 V102 h10 V90 Q133 84 128 90 Z M142 90 V102 h10 V90 Q147 84 142 90 Z M162 90 V102 h10 V90 Q167 84 162 90 Z M108 112 V126 h10 V112 Q113 106 108 112 Z M162 112 V126 h10 V112 Q167 106 162 112 Z"/></g>
+  <path class="stone ln" d="M124 132 V112 H156 V132 Z"/>
+  <path class="steel-side ln" d="M120 112 H160 V108 H120 Z"/>
+  <path class="roof-side ln" d="M134 132 V118 H146 V132 Z"/>
+  <!-- the pond -->
+  <path class="water ln" d="M24 158 C40 146 84 146 100 156 C112 164 100 176 78 178 C56 180 18 176 24 158 Z"/>
+  <path class="water-dark" d="M28 168 C46 178 84 178 100 166 C96 176 80 180 60 180 C40 180 26 176 28 168 Z" opacity=".7"/>
+  <!-- the path -->
+  <path class="sand ln" d="M112 200 C118 176 140 160 140 132 L148 132 C150 160 132 178 128 200 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="114" r="18"/><circle cx="214" cy="110" r="16"/><circle cx="214" cy="170" r="12"/></g>
+  <g class="tree ln"><circle cx="62" cy="126" r="13"/><circle cx="84" cy="114" r="11"/><circle cx="198" cy="132" r="12"/><circle cx="232" cy="150" r="11"/><circle cx="176" cy="184" r="12"/><circle cx="24" cy="190" r="9"/></g>
+</svg>

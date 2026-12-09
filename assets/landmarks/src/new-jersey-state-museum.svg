@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New Jersey State Museum: the long modern museum building with its band of windows, and the round white planetarium dome beside it, with a dinosaur skeleton shape in the big front window. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="22" opacity=".35"/>
+  <!-- the planetarium dome -->
+  <path class="stone-side ln" d="M150 190 L162 184 V138 L150 144 Z" />
+  <path class="stone-side ln" d="M150 144 V190 H236 V144 Z"/>
+  <path class="stone ln" d="M150 144 C150 92 236 92 236 144 Z"/>
+  <path class="stone-side" d="M206 104 C226 114 236 128 236 144 L216 144 C216 128 212 114 206 104 Z" opacity=".8"/>
+  <path class="ln-thin" d="M166 116 C182 108 206 108 222 118 M156 130 C180 120 210 120 232 132"/>
+  <g class="gold"><path d="M172 126 l2 4 l4 1 l-4 1 l-2 4 l-2 -4 l-4 -1 l4 -1 z M196 112 l1.5 3 l3 1 l-3 1 l-1.5 3 l-1.5 -3 l-3 -1 l3 -1 z M214 128 l1.5 3 l3 1 l-3 1 l-1.5 3 l-1.5 -3 l-3 -1 l3 -1 z"/></g>
+  <path class="steel-side ln" d="M150 160 H236 V166 H150 Z"/>
+  <g class="window"><path d="M180 172 h28 v18 h-28 z"/></g>
+  <!-- the main museum building -->
+  <path class="stone-side ln" d="M150 190 L158 186 V102 L150 106 Z"/>
+  <path class="stone-side ln" d="M20 106 L28 102 H158 L150 106 Z"/>
+  <path class="stone ln" d="M20 190 V106 H150 V190 Z"/>
+  <path class="glass ln" d="M24 112 H146 V128 H24 Z"/>
+  <path class="ln-thin" d="M44 112 V128 M64 112 V128 M84 112 V128 M104 112 V128 M124 112 V128"/>
+  <path class="stone-side" d="M20 134 h130 v3 h-130 z"/>
+  <!-- the big front window with a dinosaur skeleton -->
+  <path class="glass ln" d="M32 190 V144 H118 V190 Z"/>
+  <path class="glass-side" d="M96 144 H118 V190 H96 Z" opacity=".6"/>
+  <g class="window ln">
+    <path d="M44 184 L48 164 L52 164 L52 184 Z M66 184 L64 164 L68 164 L72 184 Z"/>
+    <path d="M40 166 C46 154 70 152 80 160 C88 154 96 152 104 152 L104 156 C94 158 88 162 82 168 C74 172 50 172 40 166 Z"/>
+    <path d="M40 166 C34 160 34 154 38 152 L46 156 Z"/>
+  </g>
+  <path class="steel-dark ln" d="M128 190 V156 H144 V190 Z"/>
+  <path class="stone-side ln" d="M14 190 H240 V196 H14 Z"/>
+</svg>
