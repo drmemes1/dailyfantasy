@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Empire State Building: the wide base, the tall Art Deco shaft with its stepped setbacks, the crown and the mast. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="84" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="96" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="96" ry="24" opacity=".35"/>
+  <ellipse class="stone-side ln" cx="126" cy="207" rx="62" ry="14"/>
+  <ellipse class="stone ln" cx="126" cy="204" rx="62" ry="14"/>
+  <path class="shadow" d="M150 206 L206 196 L214 210 L160 218 Z"/>
+  <path class="stone-side ln" d="M152 208 L172 198 L172 166 L152 176 Z"/>
+  <path class="stone ln" d="M88 176 L152 176 L172 166 L108 166 Z"/>
+  <path class="stone ln" d="M88 176 L152 176 L152 208 L88 208 Z"/>
+  <path class="window" d="M92.4 182 h3 v22 h-3 z M99.9 182 h3 v22 h-3 z M107.3 182 h3 v22 h-3 z M114.8 182 h3 v22 h-3 z M122.2 182 h3 v22 h-3 z M129.7 182 h3 v22 h-3 z M137.1 182 h3 v22 h-3 z M144.6 182 h3 v22 h-3 z"/>
+  <path class="window" opacity=".8" d="M155.2 180.4 L157.6 179.2 L157.6 201.2 L155.2 202.4 Z M160.8 177.6 L163.2 176.4 L163.2 198.4 L160.8 199.6 Z M166.4 174.8 L168.8 173.6 L168.8 195.6 L166.4 196.8 Z"/>
+  <path class="stone-side ln" d="M142 178 L158 170 L158 100 L142 108 Z"/>
+  <path class="stone ln" d="M98 108 L142 108 L158 100 L114 100 Z"/>
+  <path class="stone ln" d="M98 108 L142 108 L142 178 L98 178 Z"/>
+  <path class="window" d="M101.7 114 h3 v60 h-3 z M108.4 114 h3 v60 h-3 z M115.1 114 h3 v60 h-3 z M121.9 114 h3 v60 h-3 z M128.6 114 h3 v60 h-3 z M135.3 114 h3 v60 h-3 z"/>
+  <path class="window" opacity=".8" d="M145.7 112.1 L148.1 110.9 L148.1 170.9 L145.7 172.1 Z M151.9 109.1 L154.3 107.9 L154.3 167.9 L151.9 169.1 Z"/>
+  <path class="stone-side ln" d="M138 110 L152 103 L152 57 L138 64 Z"/>
+  <path class="stone ln" d="M102 64 L138 64 L152 57 L116 57 Z"/>
+  <path class="stone ln" d="M102 64 L138 64 L138 110 L102 110 Z"/>
+  <path class="window" d="M105.5 70 h3 v36 h-3 z M112 70 h3 v36 h-3 z M118.5 70 h3 v36 h-3 z M125 70 h3 v36 h-3 z M131.5 70 h3 v36 h-3 z"/>
+  <path class="window" opacity=".8" d="M141.1 68.5 L143.5 67.3 L143.5 103.3 L141.1 104.5 Z M146.5 65.7 L148.9 64.5 L148.9 100.5 L146.5 101.7 Z"/>
+  <path class="stone-side ln" d="M133 66 L144 60.5 L144 42.5 L133 48 Z"/>
+  <path class="stone ln" d="M107 48 L133 48 L144 42.5 L118 42.5 Z"/>
+  <path class="stone ln" d="M107 48 L133 48 L133 66 L107 66 Z"/>
+  <path class="window" d="M111.3 52 h3 v11 h-3 z M118.5 52 h3 v11 h-3 z M125.8 52 h3 v11 h-3 z"/>
+  <path class="stone-side ln" d="M129 50 L138 45.5 L138 31.5 L129 36 Z"/>
+  <path class="stone ln" d="M111 36 L129 36 L138 31.5 L120 31.5 Z"/>
+  <path class="stone ln" d="M111 36 L129 36 L129 50 L111 50 Z"/>
+  <path class="steel-side ln" d="M126 38 L133 34.5 L133 22.5 L126 26 Z"/>
+  <path class="steel ln" d="M114 26 L126 26 L133 22.5 L121 22.5 Z"/>
+  <path class="steel ln" d="M114 26 L126 26 L126 38 L114 38 Z"/>
+  <path class="steel-dark" d="M116 28 h2 v9 h-2 z M122 28 h2 v9 h-2 z" opacity=".8"/>
+  <path class="steel-side ln" d="M123.5 27 L128.5 24.5 L128.5 9.5 L123.5 12 Z"/>
+  <path class="steel ln" d="M116.5 12 L123.5 12 L128.5 9.5 L121.5 9.5 Z"/>
+  <path class="steel ln" d="M116.5 12 L123.5 12 L123.5 27 L116.5 27 Z"/>
+  <path class="steel ln" d="M115.5 20 h9 l2.5 -1.2 v2.4 l-2.5 1.2 h-9 z"/>
+  <path class="steel ln" d="M118.5 12 L120 4 L122 4 L123 11 Z"/>
+  <path class="ln-thin" d="M121 4 V0.5"/>
+</svg>

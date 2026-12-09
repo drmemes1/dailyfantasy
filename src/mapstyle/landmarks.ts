@@ -5,7 +5,8 @@
 //   Tier C  the map style itself (Stage 1): nothing is added
 // The pack comes with the build and is cached with the content, so it works offline.
 
-export interface PackPlace { id: string; name: string; kind: string; lat: number; lon: number; rot: number | null; notability: number; anchor: number[]; day: string; night: string }
+export interface PackPlace { id: string; name: string; kind: string; lat: number; lon: number; rot: number | null; notability: number; anchor: number[]; day: string; night: string;
+  fact?: string; spot?: string; clips?: { fact?: string; spot?: string } }
 export interface PackKind { kind: string; art: { day: string; night: string; anchor?: number[] } }
 export interface Pack { places: PackPlace[]; kinds: PackKind[] }
 export type Tier = { tier: 'A'; place: PackPlace } | { tier: 'B'; kind: PackKind; name: string } | { tier: 'C' };
@@ -52,6 +53,15 @@ export function inView(pack: Pack, centre: { lat: number; lon: number }, radiusM
   return pack.places.filter(l => metres(l, centre) < radiusM).sort((a, b) => b.notability - a.notability).slice(0, n);
 }
 
+let shown: Pack | null = null;
+
+/** The landmark drawn on the map nearest to a point, within `metres` (a landmark is discovered by driving past it). */
+export function near(lat: number, lon: number, within = 500): PackPlace | null {
+  let best: PackPlace | null = null, bd = within;
+  for (const l of shown?.places ?? []) { const d = metres({ lat, lon }, l); if (d <= bd) { bd = d; best = l; } }
+  return best;
+}
+
 /**
  * Adds the landmark layers: Tier A sprites standing on their spot with a name pill, Tier B illustrations on the map's
  * own places of a known kind. Sprites switch with day and night. Labels never cover the answer card (Stage 1 keeps
@@ -60,6 +70,12 @@ export function inView(pack: Pack, centre: { lat: number; lon: number }, radiusM
 export function attachLandmarks(map: any, o: { mode: () => 'day' | 'night'; pack: Pack; base?: string }) {
   const { pack } = o, base = o.base ?? '';
   if (!pack.places.length && !pack.kinds.length) return;
+  shown = pack;
+  // A tap on a sprite opens its fact; index.html sets window.lmTap and allows it only while parked.
+  map.on('click', 'landmark-art', (e: any) => {
+    const l = pack.places.find(p => p.id === e.features?.[0]?.properties?.id);
+    if (l) (window as any).lmTap?.(l);
+  });
   const loaded = new Set<string>();
   const ensure = async (id: string, url: string) => {
     if (loaded.has(id) || map.hasImage(id)) return;

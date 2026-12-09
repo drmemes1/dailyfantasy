@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Headquarters of the United Nations: the tall thin green-glass Secretariat, the low domed General Assembly building and a row of flagpoles. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- the Secretariat -->
+  <path class="stone-side ln" d="M156 198 L170 190 V14 L156 22 Z"/>
+  <path class="stone ln" d="M100 22 L114 14 H170 L156 22 Z"/>
+  <path class="glass ln" d="M100 198 V22 H156 V198 Z"/>
+  <path class="glass-side" d="M140 23 H155 V197 H140 Z" opacity=".6"/>
+  <path class="stone" d="M101 23 h3 v174 h-3 z M152 23 h3 v174 h-3 z"/>
+  <path class="glass-side ln" d="M100 30 V22 H156 V30 Z M100 82 V74 H156 V82 Z M100 140 V132 H156 V140 Z"/>
+  <g class="window">
+    <path d="M110 40 h6 v4 h-6 z M124 48 h6 v4 h-6 z M138 40 h6 v4 h-6 z M114 58 h6 v4 h-6 z M132 64 h6 v4 h-6 z"/>
+    <path d="M110 92 h6 v4 h-6 z M128 100 h6 v4 h-6 z M140 92 h6 v4 h-6 z M118 110 h6 v4 h-6 z M136 118 h6 v4 h-6 z"/>
+    <path d="M112 150 h6 v4 h-6 z M130 158 h6 v4 h-6 z M120 168 h6 v4 h-6 z M140 176 h6 v4 h-6 z M110 184 h6 v4 h-6 z"/>
+  </g>
+  <path class="ln-thin" d="M104 38 H152 M104 46 H152 M104 54 H152 M104 62 H152 M104 70 H152 M104 90 H152 M104 98 H152 M104 106 H152 M104 114 H152 M104 122 H152 M104 148 H152 M104 156 H152 M104 164 H152 M104 172 H152 M104 180 H152 M104 188 H152"/>
+  <!-- the General Assembly building -->
+  <path class="stone-side ln" d="M96 198 L106 191 V150 L96 156 Z"/>
+  <path class="stone ln" d="M24 198 V154 Q60 170 96 156 V198 Z"/>
+  <path class="window" d="M30 180 Q60 186 90 182 V190 Q60 194 30 188 Z"/>
+  <path class="stone-side ln" d="M44 165 A16 11 0 0 1 76 165 Z"/>
+  <path class="stone" d="M48 163 A12 8 0 0 1 60 155 A14 10 0 0 0 52 164 Z"/>
+  <path class="ln" d="M60 154 V148"/>
+  <!-- the flagpoles -->
+  <path class="stone-side ln" d="M150 216 L234 208 L232 202 L152 210 Z"/>
+  <path class="ln" d="M158 210 V168 M168 209 V167 M178 208 V166 M188 207 V165 M198 206 V164 M208 205 V163 M218 204 V162 M228 203 V161"/>
+  <path class="roof" d="M159 168 h8 v6 h-8 z M199 164 h8 v6 h-8 z"/>
+  <path class="gold" d="M169 167 h8 v6 h-8 z M209 163 h8 v6 h-8 z"/>
+  <path class="copper" d="M179 166 h8 v6 h-8 z M219 162 h8 v6 h-8 z"/>
+  <path class="glass-side" d="M189 165 h8 v6 h-8 z M229 161 h8 v6 h-8 z"/>
+  <path class="tree-dark ln" d="M38 214 v-12 h4 v12 z"/>
+  <circle class="tree ln" cx="40" cy="198" r="11"/>
+  <path class="tree-dark" d="M43 189 A9 9 0 0 1 44 207 A11 11 0 0 0 43 189 Z" opacity=".9"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Carnegie Hall: the warm brick Renaissance-style hall with arched windows and stone trim, and the tall tower behind it. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="110" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="110" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="96" ry="18" opacity=".7"/>
+  <!-- the tower behind -->
+  <path class="brick-side ln" d="M202 100 L214 93 V24 L202 31 Z"/>
+  <path class="stone ln" d="M156 31 L168 24 H214 L202 31 Z"/>
+  <path class="brick ln" d="M156 100 V31 H202 V100 Z"/>
+  <path class="stone ln" d="M154 37 V31 H204 V37 Z"/>
+  <path class="stone" d="M156 60 h46 v3 h-46 z"/>
+  <g class="window">
+    <path d="M163 42 h6 v12 h-6 z M176 42 h6 v12 h-6 z M189 42 h6 v12 h-6 z"/>
+    <path d="M163 68 h6 v12 h-6 z M176 68 h6 v12 h-6 z M189 68 h6 v12 h-6 z"/>
+  </g>
+  <!-- the hall -->
+  <path class="brick-side ln" d="M200 198 L214 189 V89 L200 98 Z"/>
+  <path class="stone-side ln" d="M40 98 L54 89 H214 L200 98 Z"/>
+  <path class="brick ln" d="M40 198 V98 H200 V198 Z"/>
+  <path class="stone ln" d="M37 106 V97 H203 V106 Z"/>
+  <path class="stone" d="M40 118 h160 v3 h-160 z M40 161 h160 v4 h-160 z"/>
+  <path class="ln-thin" d="M40 118 H200 M40 165 H200"/>
+  <!-- small attic windows -->
+  <path class="window" d="M50 108 h6 v7 h-6 z M66 108 h6 v7 h-6 z M82 108 h6 v7 h-6 z M98 108 h6 v7 h-6 z M114 108 h6 v7 h-6 z M130 108 h6 v7 h-6 z M146 108 h6 v7 h-6 z M162 108 h6 v7 h-6 z M178 108 h6 v7 h-6 z"/>
+  <!-- the tall arched windows -->
+  <g class="stone ln">
+    <path d="M62 158 V136 A10 10 0 0 1 82 136 V158 Z M86 158 V136 A10 10 0 0 1 106 136 V158 Z M110 158 V136 A10 10 0 0 1 130 136 V158 Z M134 158 V136 A10 10 0 0 1 154 136 V158 Z M158 158 V136 A10 10 0 0 1 178 136 V158 Z"/>
+  </g>
+  <g class="window">
+    <path d="M65 156 V136 A7 7 0 0 1 79 136 V156 Z M89 156 V136 A7 7 0 0 1 103 136 V156 Z M113 156 V136 A7 7 0 0 1 127 136 V156 Z M137 156 V136 A7 7 0 0 1 151 136 V156 Z M161 156 V136 A7 7 0 0 1 175 136 V156 Z"/>
+  </g>
+  <circle class="stone ln" cx="50" cy="140" r="6"/>
+  <circle class="window" cx="50" cy="140" r="3"/>
+  <circle class="stone ln" cx="190" cy="140" r="6"/>
+  <circle class="window" cx="190" cy="140" r="3"/>
+  <!-- the arched entrances -->
+  <g class="stone ln">
+    <path d="M61 198 V182 A11 11 0 0 1 83 182 V198 Z M85 198 V182 A11 11 0 0 1 107 182 V198 Z M109 198 V182 A11 11 0 0 1 131 182 V198 Z M133 198 V182 A11 11 0 0 1 155 182 V198 Z M157 198 V182 A11 11 0 0 1 179 182 V198 Z"/>
+  </g>
+  <g class="window">
+    <path d="M64 198 V182 A8 8 0 0 1 80 182 V198 Z M88 198 V182 A8 8 0 0 1 104 182 V198 Z M112 198 V182 A8 8 0 0 1 128 182 V198 Z M136 198 V182 A8 8 0 0 1 152 182 V198 Z M160 198 V182 A8 8 0 0 1 176 182 V198 Z"/>
+  </g>
+</svg>

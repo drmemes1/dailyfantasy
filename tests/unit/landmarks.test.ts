@@ -128,3 +128,28 @@ describe('choosing the art tier in the game', () => {
     expect(inView(pack, { lat: 40.6, lon: -74.2 }, 2000)).toEqual([]);
   });
 });
+
+import { attachLandmarks, near } from '../../src/mapstyle/landmarks';
+import landmarksDoc from '../../content/landmarks.json';
+
+describe('discovering a landmark by driving past it', () => {
+  test('the nearest landmark on the map within 500 m, none further away', () => {
+    const map = { on: () => {}, isStyleLoaded: () => false, getSource: () => null };
+    const l = (id: string, lat: number, lon: number) => ({ id, name: id, kind: 'statue', lat, lon, rot: null, notability: 1, anchor: [0.5, 0.86], day: '', night: '' });
+    const realSetInterval = globalThis.setInterval;
+    (globalThis as any).setInterval = () => 0;
+    attachLandmarks(map, { mode: () => 'day', pack: { places: [l('a', 40.7, -74), l('b', 40.703, -74)], kinds: [] } });
+    globalThis.setInterval = realSetInterval;
+    expect(near(40.7001, -74)?.id).toBe('a');
+    expect(near(40.7028, -74)?.id).toBe('b');
+    expect(near(40.72, -74)).toBeNull();
+  });
+  test('every landmark has a short fact and a discovered line for Juniper', () => {
+    for (const p of (landmarksDoc as any).places) {
+      expect(p.kid.fact.length, p.id).toBeGreaterThan(30);
+      expect(p.kid.fact.length, p.id).toBeLessThan(220);
+      expect(p.kid.spot.length, p.id).toBeLessThan(90);
+      expect(/\b(drive|go) to\b/i.test(p.kid.fact + p.kid.spot), p.id).toBe(false);   // never where to drive
+    }
+  });
+});

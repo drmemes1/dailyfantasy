@@ -32,7 +32,13 @@ This asks Wikidata (query.wikidata.org) for places within the home area's radius
 
 Two records within 120 m count as one spot, the less notable one is dropped, and an island merges with what stands on it. For example, Liberty Island goes into the Statue of Liberty.
 
-## 2. Drawing (server only)
+## 2a. Hand-drawn art (the default)
+
+Each landmark is drawn by hand as an SVG in `assets/landmarks/src/<id>.svg`, with no outside service. The drawings use class names only (`stone`, `steel-side`, `glass`, `window`, `copper` and so on). `node tools/landmark_art.mjs [id ...] [--sheet out.png]` renders each one twice, with the day and night palettes in that file, to `assets/landmarks/<id>-day.png` and `<id>-night.png` (256 px, transparent). Windows glow at night by themselves. The style is the one in `content/landmarks.json` (`style`): flat storybook, the map's tilt, lit from the upper left, one soft shadow, no text, logos or people.
+
+A place with `art` and `status: published` in `content/landmarks.json` goes straight into the build. The owner flags anything that looks wrong while testing.
+
+## 2b. Drawing on the server (optional)
 
 `POST /api/landmarks` (`src/server/landmarks.ts`). It runs only on the server, and no key ever reaches a browser.
 
@@ -63,13 +69,12 @@ The build reads `current_landmarks()` when `GROO_CONTENT_SOURCE=published` (`too
 
 ## In the game
 
-When `landmark_art` is on, `map.js` loads `mapstyle.js` and the pack. Tier A sprites stand on their spot at the map's tilt, with the name under them, switching with day and night. Tier B illustrations go on the map's own named places of a known kind, once kind art exists. Nothing is tappable.
+When `landmark_art` is on, `map.js` loads `mapstyle.js` and the pack. Tier A sprites stand on their spot at the map's tilt, with the name under them, switching with day and night. Tier B illustrations go on the map's own named places of a known kind, once kind art exists.
+
+Each landmark has a `kid` fact and a discovered line in `content/landmarks.json`, recorded in Juniper's voice at build time (`lm_<id>_fact`, `lm_<id>_spot`). Driving within 500 m of a landmark on the map discovers it, once a drive, the same way as a place with an icon: a sparkle and the discovered line. While parked, tapping the sprite opens the place panel with the fact, and Juniper reads it out.
 
 ## Status
 
 - **Done:** the finder and the 30 NYC landmarks in `content/landmarks.json`; the server pipeline; the database and its tests; the Studio page; the build step; the game layers behind the flag.
-- **Owner steps** before the first drafts:
-  1. Set `GROO_ART=on` in Vercel.
-  2. Apply the migration to the Supabase project.
-  3. Open Studio → Landmarks, then Load the 30 found places, then Draw drafts.
-- **Next, after the first review:** the 40 Tier B kind illustrations (same pipeline, one per kind), and orientation from the tiles.
+- **Done:** all 30 drawn by hand and published in the files, with facts and discovered lines.
+- **Next:** the 40 Tier B kind illustrations (same pipeline, one per kind), and orientation from the tiles.

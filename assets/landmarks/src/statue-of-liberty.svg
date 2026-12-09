@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Statue of Liberty: the island, the star fort, the pedestal and the statue, raising the torch. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="84" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="96" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="96" ry="24" opacity=".35"/>
+  <!-- the star-shaped fort -->
+  <path class="stone ln" d="M128 184 L146 192 L170 190 L160 202 L170 214 L146 212 L128 222 L110 212 L86 214 L96 202 L86 190 L110 192 Z"/>
+  <path class="stone-side" d="M128 222 L146 212 L170 214 L160 202 L164 206 L170 214 L146 216 L128 226 Z" opacity=".9"/>
+  <!-- pedestal -->
+  <path class="stone-side ln" d="M146 206 L158 200 L156 140 L144 146 Z"/>
+  <path class="stone ln" d="M108 206 L146 206 L144 146 L110 146 Z"/>
+  <path class="stone-dark" d="M112 160 h30 v4 h-30 z M113 182 h29 v3 h-29 z" opacity=".55"/>
+  <path class="window" d="M121 168 h12 v9 h-12 z"/>
+  <path class="stone ln" d="M106 146 L148 146 L158 140 L116 140 Z"/>
+  <!-- robe -->
+  <path class="copper ln" d="M114 140 C113 120 116 96 119 82 L137 82 C141 96 143 120 144 140 Z"/>
+  <path class="copper-dark" d="M134 84 C139 100 141 122 142 140 L134 140 C134 122 133 100 130 86 Z" opacity=".8"/>
+  <path class="copper-light" d="M119 92 C118 108 118 124 119 138 L123 138 C122 122 122 106 123 92 Z" opacity=".8"/>
+  <!-- tablet in the left arm -->
+  <path class="copper-dark ln" d="M136 92 L148 96 L144 120 L132 116 Z"/>
+  <!-- raised right arm and torch -->
+  <path class="copper ln" d="M119 88 C115 70 110 52 108 40 L118 38 C120 52 124 68 129 85 Z"/>
+  <path class="flame-cup ln" d="M106 38 L121 36 L119 31 L108 32 Z"/>
+  <path class="flame-glow" d="M113 4 C124 12 126 24 114 32 C102 24 104 12 113 4 Z" opacity=".55"/>
+  <path class="flame ln" d="M113 10 C120 16 121 25 114 31 C106 25 107 17 113 10 Z"/>
+  <path class="flame-hot" d="M113.5 18 C117 21 117 26 114 29 C111 26 111 22 113.5 18 Z"/>
+  <!-- head and crown -->
+  <g class="copper ln">
+    <path d="M128 64 L128 46 L131 63 Z M123 65 L116 49 L127 63 Z M133 65 L141 50 L130 63 Z M120 68 L106 58 L122 66 Z M136 68 L149 59 L134 66 Z"/>
+  </g>
+  <circle class="copper ln" cx="128" cy="72" r="9"/>
+  <path class="copper-dark" d="M131 64 A9 9 0 0 1 131 80 A11 11 0 0 0 131 64 Z" opacity=".8"/>
+  <path class="copper-light ln" d="M118 68 Q128 61 138 68 L137 71 Q128 65 119 71 Z"/>
+</svg>

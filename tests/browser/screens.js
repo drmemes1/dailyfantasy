@@ -31,7 +31,8 @@ module.exports = [
     // Chest mini-games (docs/MINIGAMES.md): their saved-data schema (the `minigames` key, required in the saved store) and
     // the page's one hook into the surprise layer (v:()=>voice), about 0.1 KB; the games are in surprises.js.
     // Raise this only for code every trip needs, never for React; lower it as screens move out.
-    c.ok(bytes <= 186400, `the start-up scripts did not grow (${bytes} bytes)`);
+    // Landmark discovery and the landmark fact panel (about 0.4 KB) run on every drive with landmark_art on.
+    c.ok(bytes <= 186800, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });

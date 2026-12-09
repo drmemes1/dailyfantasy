@@ -685,19 +685,21 @@ function checkPois(){
     if(discovered.has(key)||miles(pos,{la:p.lat,lo:p.lon})*1609>PL.limits.discoverMetres)continue;
     discovered.add(key);discQueue.push(Object.assign({t:T()},p));if(discQueue.length>2)discQueue.shift();
   }
+  const lm=window.GrooMapStyle&&GrooMapStyle.landmarkNear&&GrooMapStyle.landmarkNear(pos.la,pos.lo);   // landmark art (landmark_art)
+  if(lm&&!discovered.has('lm|'+lm.id)){discovered.add('lm|'+lm.id);discQueue.push({t:T(),type:'landmark',name:lm.name,lm})}
   discQueue=discQueue.filter(p=>T()-p.t<90000);
 }
 async function discover(p){
   lastSpyT=T();Together.spotted();
   say('Discovered '+plabel(p)+'!');
-  await sparkle();await clip('poi_'+p.type+'_spot');
+  await sparkle();await clip(p.lm?p.lm.clips.spot:'poi_'+p.type+'_spot');
   spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
   if(journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
   say('Watching for treasure');lastSpyT=T();
 }
 function openPoi(p){
   if(!parked()||S.round()||S.panel()==='ask')return;
-  const t=ptype(p.type);if(!t)return;
+  const t=p.lm?{icon:'',plain:'Landmark',fact:p.lm.fact}:ptype(p.type);if(!t)return;
   S.openPanel('poi',p);hush();
   $('#poiicon').setAttribute('d',t.icon);$('#poiname').textContent=plabel(p);
   $('#poikind').textContent=p.name?t.plain:'';
@@ -705,8 +707,8 @@ function openPoi(p){
   $('#poifact').textContent=t.fact;$('#game').classList.add('poiopen');say('Look what I found');
 }
 function closePoi(){if(S.panel()==='poi')S.closePanel();hush();$('#game').classList.remove('poiopen');if(!S.round())say('Watching for treasure')}
-$('#poiclose').onclick=closePoi;
-$('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling');await clip('poi_'+p.type+'_fact');if(S.panel()==='poi')say('Look what I found')};
+$('#poiclose').onclick=closePoi;window.lmTap=l=>openPoi({type:'landmark',name:l.name,lm:l});
+$('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling');await clip(p.lm?p.lm.clips.fact:'poi_'+p.type+'_fact');if(S.panel()==='poi')say('Look what I found')};
 // Explore: only while parked. The map can be dragged and zoomed to find places; moving off locks it and follows the car again.
 function startExplore(){
   if(!parked()||S.round()||S.panel()==='ask'||!mapOn||WorldMap.tier()!=='gl')return;

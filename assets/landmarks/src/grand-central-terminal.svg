@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Grand Central Terminal: the Beaux-Arts front with three great arched windows, columns, the clock and the sculpture group on top. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="98" ry="22"/>
+  <ellipse class="stone" cx="126" cy="210" rx="110" ry="30"/>
+  <ellipse class="stone-dark" cx="126" cy="216" rx="110" ry="24" opacity=".35"/>
+  <path class="shadow" d="M204 204 L236 190 L238 214 L200 222 Z"/>
+  <path class="stone-side ln" d="M204 204 L226 193 L226 85 L204 96 Z"/>
+  <path class="stone ln" d="M36 96 L204 96 L226 85 L58 85 Z"/>
+  <path class="stone ln" d="M36 96 L204 96 L204 204 L36 204 Z"/>
+  <path class="window" d="M44 119.5 h9 v14 h-9 z M57 119.5 h9 v14 h-9 z M44 141 h9 v14 h-9 z M57 141 h9 v14 h-9 z M44 162.5 h9 v14 h-9 z M57 162.5 h9 v14 h-9 z"/>
+  <path class="window" d="M174 119.5 h9 v14 h-9 z M187 119.5 h9 v14 h-9 z M174 141 h9 v14 h-9 z M187 141 h9 v14 h-9 z M174 162.5 h9 v14 h-9 z M187 162.5 h9 v14 h-9 z"/>
+  <path class="window" opacity=".85" d="M207.3 110.4 L210.3 108.9 L210.3 180.9 L207.3 182.4 Z M213.5 107.3 L216.5 105.8 L216.5 177.8 L213.5 179.3 Z M219.8 104.1 L222.8 102.6 L222.8 174.6 L219.8 176.1 Z"/>
+  <path class="stone ln" d="M72 204 V104 H168 V204 Z"/>
+  <path class="stone-dark ln" d="M83 186 V128 A11 12 0 0 1 105 128 V186 Z M109 186 V128 A11 12 0 0 1 131 128 V186 Z M135 186 V128 A11 12 0 0 1 157 128 V186 Z"/>
+  <path class="window" d="M83 186 V128 A11 12 0 0 1 105 128 V186 Z M109 186 V128 A11 12 0 0 1 131 128 V186 Z M135 186 V128 A11 12 0 0 1 157 128 V186 Z" opacity=".9"/>
+  <path class="ln-thin" d="M94 118 V186 M83 150 H105 M83 168 H105 M120 118 V186 M109 150 H131 M109 168 H131 M146 118 V186 M135 150 H157 M135 168 H157"/>
+  <path class="stone ln" d="M77.4 186 V112 h3.2 V186 Z M81.4 186 V112 h3.2 V186 Z M103.4 186 V112 h3.2 V186 Z M107.4 186 V112 h3.2 V186 Z M129.4 186 V112 h3.2 V186 Z M133.4 186 V112 h3.2 V186 Z M155.4 186 V112 h3.2 V186 Z M159.4 186 V112 h3.2 V186 Z"/>
+  <path class="stone-side ln" d="M70 112 H170 V106 H70 Z"/>
+  <path class="stone-side ln" d="M70 192 H170 V186 H70 Z"/>
+  <path class="stone-side ln" d="M33 96 H207 V91 H33 Z"/>
+  <path class="stone-side ln" d="M207 96 L229 85 V80 L207 91 Z"/>
+  <path class="stone ln" d="M76 91 V78 H164 V91 Z"/>
+  <path class="stone-side ln" d="M164 91 L172 87 V74 L164 78 Z"/>
+  <path class="stone ln" d="M76 78 L84 74 H172 L164 78 Z"/>
+  <path class="stone-side ln" d="M92 78 C92 66 102 60 108 62 C112 52 118 46 120 34 C124 40 124 50 126 56 C132 52 142 58 146 66 C150 70 150 74 150 78 Z"/>
+  <circle class="stone-side ln" cx="120" cy="32" r="4"/>
+  <path class="stone-side ln" d="M116 34 L108 26 L111 24 L118 31 Z M124 32 L128 22 L131 23 L127 34 Z"/>
+  <circle class="gold ln" cx="120" cy="70" r="9"/>
+  <circle class="gold-dark" cx="120" cy="70" r="5.5" opacity=".6"/>
+  <path class="ln-thin" d="M120 70 V64 M120 70 L124 72"/>
+</svg>

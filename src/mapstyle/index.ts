@@ -6,7 +6,7 @@
 
 import { bridgesFrom, type Line } from './bridges';
 import { attachLandmarks, loadPack } from './landmarks';
-export { attachLandmarks, loadPack, tierFor } from './landmarks';
+export { attachLandmarks, loadPack, tierFor, near as landmarkNear } from './landmarks';
 
 declare const Flags: { on(k: string): boolean } | undefined;
 const flag = (k: string) => typeof Flags !== 'undefined' && !!Flags?.on(k);

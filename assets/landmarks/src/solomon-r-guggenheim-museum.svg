@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Solomon R. Guggenheim Museum: the white spiral of four widening bands with dark window strips, the small rotunda and the tower beside it. -->
+  <ellipse class="shadow" cx="156" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- the tower behind -->
+  <path class="stone-side ln" d="M84 188 L94 181 V43 L84 50 Z"/>
+  <path class="stone ln" d="M30 50 L40 43 H94 L84 50 Z"/>
+  <path class="stone ln" d="M30 188 V50 H84 V188 Z"/>
+  <g class="window">
+    <path d="M37 58 h10 v8 h-10 z M52 58 h10 v8 h-10 z M67 58 h10 v8 h-10 z"/>
+    <path d="M37 76 h10 v8 h-10 z M52 76 h10 v8 h-10 z M67 76 h10 v8 h-10 z"/>
+    <path d="M37 94 h10 v8 h-10 z M52 94 h10 v8 h-10 z M67 94 h10 v8 h-10 z"/>
+    <path d="M37 112 h10 v8 h-10 z M52 112 h10 v8 h-10 z M67 112 h10 v8 h-10 z"/>
+  </g>
+  <!-- the small rotunda -->
+  <path class="stone ln" d="M28 146 V190 A34 9 0 0 0 96 190 V146 A34 9 0 0 1 28 146 Z"/>
+  <path class="window ln" d="M28 158 A34 9 0 0 0 96 158 V168 A34 9 0 0 1 28 168 Z"/>
+  <path class="stone-side" d="M79 154.5 A34 9 0 0 0 96 146 V190 A34 9 0 0 1 79 198.5 Z" opacity=".8"/>
+  <path class="ln" fill="none" d="M28 146 V190 A34 9 0 0 0 96 190 V146"/>
+  <ellipse class="stone ln" cx="62" cy="146" rx="34" ry="9"/>
+  <!-- window strips between the bands -->
+  <path class="window ln" d="M90 70 A62 11 0 0 0 214 70 L210 168 A58 10 0 0 1 94 168 Z"/>
+  <!-- the four bands of the spiral, narrow at the bottom -->
+  <g>
+    <path class="stone" d="M104 162 A48 10 0 0 0 200 162 L198 186 A46 10 0 0 1 106 186 Z"/>
+    <path class="stone-side" d="M176 170.7 A48 10 0 0 0 200 162 L198 186 A46 10 0 0 1 175 194.7 Z"/>
+    <path class="ln" fill="none" d="M104 162 A48 10 0 0 0 200 162 L198 186 A46 10 0 0 1 106 186 Z"/>
+    <path class="stone" d="M96 126 A56 10 0 0 0 208 126 L206 150 A54 10 0 0 1 98 150 Z"/>
+    <path class="stone-side" d="M180 134.7 A56 10 0 0 0 208 126 L206 150 A54 10 0 0 1 179 158.7 Z"/>
+    <path class="ln" fill="none" d="M96 126 A56 10 0 0 0 208 126 L206 150 A54 10 0 0 1 98 150 Z"/>
+    <path class="stone" d="M88 90 A64 10 0 0 0 216 90 L214 114 A62 10 0 0 1 90 114 Z"/>
+    <path class="stone-side" d="M184 98.7 A64 10 0 0 0 216 90 L214 114 A62 10 0 0 1 183 122.7 Z"/>
+    <path class="ln" fill="none" d="M88 90 A64 10 0 0 0 216 90 L214 114 A62 10 0 0 1 90 114 Z"/>
+    <path class="stone" d="M80 54 A72 12 0 0 0 224 54 L222 78 A70 11 0 0 1 82 78 Z"/>
+    <path class="stone-side" d="M188 64.4 A72 12 0 0 0 224 54 L222 78 A70 11 0 0 1 187 87.5 Z"/>
+    <path class="ln" fill="none" d="M80 54 A72 12 0 0 0 224 54 L222 78 A70 11 0 0 1 82 78 Z"/>
+  </g>
+  <!-- the roof and its glass dome -->
+  <ellipse class="stone ln" cx="152" cy="54" rx="72" ry="12"/>
+  <ellipse class="stone-side" cx="152" cy="54" rx="62" ry="8.5"/>
+  <ellipse class="glass ln" cx="152" cy="52" rx="24" ry="6"/>
+  <path class="ln-thin" d="M140 47 L136 57 M152 46 V58 M164 47 L168 57"/>
+  <!-- the ground floor band -->
+  <path class="stone-side ln" d="M226 200 L234 195 V183 L226 188 Z"/>
+  <path class="stone ln" d="M24 200 V188 H226 V200 Z"/>
+  <path class="window" d="M30 192 h190 v4 h-190 z"/>
+</svg>

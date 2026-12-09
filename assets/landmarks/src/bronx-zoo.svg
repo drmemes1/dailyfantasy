@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bronx Zoo: the stone arch gateway with its ironwork gates, trees on each side and a friendly giraffe peeking over. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <path class="tree-dark ln" d="M30 200 v-30 h6 v30 z M220 200 v-30 h6 v30 z"/>
+  <circle class="tree ln" cx="33" cy="146" r="25"/>
+  <path class="tree-dark" d="M38 123 A22 22 0 0 1 40 169 A25 25 0 0 0 38 123 Z" opacity=".9"/>
+  <circle class="tree ln" cx="223" cy="144" r="25"/>
+  <path class="tree-dark" d="M228 121 A22 22 0 0 1 230 167 A25 25 0 0 0 228 121 Z" opacity=".9"/>
+  <!-- the giraffe, peeking over -->
+  <path class="gold ln" d="M142 104 C144 84 152 66 158 52 L171 56 C165 70 160 86 160 104 Z"/>
+  <path class="gold-dark" d="M148 92 c3 -3 7 -2 8 1 c-1 4 -6 5 -8 -1 z M152 76 c3 -2 6 -1 7 2 c-2 3 -6 3 -7 -2 z M157 64 c2 -2 5 -1 6 1 c-1 3 -5 3 -6 -1 z M153 100 c2 -3 6 -2 6 0 c-1 3 -5 3 -6 0 z"/>
+  <path class="gold-dark ln" d="M158 52 C152 66 146 84 144 102 L141 102 C143 82 150 64 155 52 Z"/>
+  <path class="gold ln" d="M162 32 l-1 -10 M171 31 l1 -10"/>
+  <circle class="gold-dark ln" cx="161" cy="21" r="3"/>
+  <circle class="gold-dark ln" cx="172" cy="20" r="3"/>
+  <path class="gold ln" d="M156 40 C148 36 144 38 142 42 C147 45 152 45 157 44 Z"/>
+  <path class="gold ln" d="M155 50 C152 38 160 30 172 31 C183 32 192 40 194 48 C195 55 189 59 182 57 C174 55 164 58 155 50 Z"/>
+  <path class="sand ln" d="M181 44 C189 44 195 48 194 53 C193 58 186 58 181 55 Z"/>
+  <path class="ln-thin" d="M166 42 q3 -3 6 0 M187 50 h2"/>
+  <path class="gold-dark" d="M162 50 c2 -2 5 -1 5 1 c-1 2 -4 2 -5 -1 z"/>
+  <!-- the gateway -->
+  <path class="tree-dark" d="M80 200 V150 A48 40 0 0 1 176 150 V200 Z"/>
+  <path class="grass" d="M80 200 V184 H176 V200 Z"/>
+  <path class="sand ln" d="M106 200 H150 L170 226 H86 Z"/>
+  <path class="ln" d="M86 200 V150 M94 200 V134 M102 200 V124 M110 200 V118 M118 200 V114 M126 200 V112 M134 200 V112 M142 200 V114 M150 200 V118 M158 200 V124 M166 200 V134 M172 200 V146 M80 172 H176 M80 194 H176"/>
+  <g class="ln-thin">
+    <circle cx="98" cy="183" r="5"/>
+    <circle cx="114" cy="183" r="5"/>
+    <circle cx="142" cy="183" r="5"/>
+    <circle cx="158" cy="183" r="5"/>
+  </g>
+  <path class="copper ln" d="M128 200 V112" fill="none"/>
+  <path class="stone ln" d="M80 92 H176 V150 A48 40 0 0 0 80 150 Z"/>
+  <path class="copper ln" d="M118 98 h20 v8 h-20 z"/>
+  <path class="stone ln" d="M122 108 H134 L132 117 H124 Z"/>
+  <!-- the two pillars -->
+  <path class="stone ln" d="M44 202 V96 H82 V202 Z"/>
+  <path class="stone-side" d="M74 200 V98 H81 V200 Z"/>
+  <path class="stone-side ln" d="M212 202 L220 196 V90 L212 96 Z"/>
+  <path class="stone ln" d="M174 202 V96 H212 V202 Z"/>
+  <path class="stone-side" d="M204 200 V98 H211 V200 Z"/>
+  <path class="stone-dark" d="M44 130 h38 v3 h-38 z M174 130 h38 v3 h-38 z" opacity=".55"/>
+  <path class="stone ln" d="M38 96 V86 H88 V96 Z M168 96 V86 H218 V96 Z"/>
+  <path class="stone ln" d="M54 86 V80 H72 V86 Z M184 86 V80 H202 V86 Z"/>
+  <circle class="copper ln" cx="63" cy="72" r="8"/>
+  <circle class="copper ln" cx="193" cy="72" r="8"/>
+  <path class="copper-light" d="M58 70 a5 5 0 0 1 5 -5 a6 6 0 0 0 -3 7 z M188 70 a5 5 0 0 1 5 -5 a6 6 0 0 0 -3 7 z"/>
+</svg>

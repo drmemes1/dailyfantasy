@@ -1,5 +1,5 @@
 {
-  "about": "Landmark art (Stage 2, docs/LANDMARKS.md). places: the landmarks found near the home area, best first (node tools/landmarks.mts find). Each keeps its Wikidata id (qid), its kind (the Tier B type), notability (0 to 1, from the number of encyclopedia articles), facts, and art once a person approved it in the Studio. kinds: the Tier B illustrations, one per type, shown with the real name. Only places whose art a person approved are drawn in the game (flag landmark_art).",
+  "about": "Landmark art (Stage 2, docs/LANDMARKS.md). places: the landmarks found near the home area, best first (node tools/landmarks.mts find). Each keeps its Wikidata id (qid), its kind (the Tier B type), notability (0 to 1, from the number of encyclopedia articles), facts, and art once a person approved it in the Studio. kid: the fact Juniper tells and the line she says when the landmark is discovered. kinds: the Tier B illustrations, one per type, shown with the real name. Only places whose art a person approved are drawn in the game (flag landmark_art).",
   "home": {
     "name": "Midtown Manhattan",
     "lat": 40.7549,
@@ -25,12 +25,24 @@
         "osm": "way/32965412",
         "description": "monument in New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/statue-of-liberty-day.png",
+        "night": "assets/landmarks/statue-of-liberty-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Statue of Liberty was a gift from France in 1886. She's covered in copper, and over the years she turned green, just like an old penny!",
+        "spot": "There's the Statue of Liberty, holding her torch up high!"
+      }
     },
     {
       "id": "empire-state-building",
@@ -48,12 +60,24 @@
         "osm": "way/34633854",
         "description": "skyscraper located in Midtown Manhattan, New York City, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/empire-state-building-day.png",
+        "night": "assets/landmarks/empire-state-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Empire State Building has 102 floors! At night its top lights up in different colours for holidays and celebrations.",
+        "spot": "Look up! It's the Empire State Building!"
+      }
     },
     {
       "id": "metropolitan-museum-of-art",
@@ -70,12 +94,24 @@
         "osm": "relation/3698894",
         "description": "art museum in New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/metropolitan-museum-of-art-day.png",
+        "night": "assets/landmarks/metropolitan-museum-of-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Met is one of the biggest art museums in the world. Inside there's a real temple from ancient Egypt, the Temple of Dendur!",
+        "spot": "We found the Metropolitan Museum of Art!"
+      }
     },
     {
       "id": "central-park",
@@ -92,12 +128,24 @@
         "osm": "way/427818536",
         "description": "public park at the center of Manhattan in New York City, New York, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/central-park-day.png",
+        "night": "assets/landmarks/central-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Central Park has a zoo, a little castle called Belvedere Castle, and about eighteen thousand trees!",
+        "spot": "Hello, Central Park! A giant park right in the middle of the city."
+      }
     },
     {
       "id": "brooklyn-bridge",
@@ -113,12 +161,24 @@
         "height": 84,
         "description": "bridge in New York City, crossing the East River"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-bridge-day.png",
+        "night": "assets/landmarks/brooklyn-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "A year after the Brooklyn Bridge opened, twenty-one elephants marched across it to show everyone how strong it was!",
+        "spot": "It's the Brooklyn Bridge, with its big stone arches!"
+      }
     },
     {
       "id": "chrysler-building",
@@ -136,12 +196,24 @@
         "osm": "way/42500770",
         "description": "building in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/chrysler-building-day.png",
+        "night": "assets/landmarks/chrysler-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Chrysler Building's shiny top is made of stainless steel, and eagle heads stick out from its corners, like gargoyles!",
+        "spot": "Look, the Chrysler Building, with its sparkly pointy top!"
+      }
     },
     {
       "id": "one-world-trade-center",
@@ -159,12 +231,24 @@
         "osm": "relation/3599882",
         "description": "main building of the rebuilt World Trade Center complex in Lower Manhattan, New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/one-world-trade-center-day.png",
+        "night": "assets/landmarks/one-world-trade-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "One World Trade Center is 1,776 feet tall. That number is the year America was born!",
+        "spot": "There's One World Trade Center, the tallest building around!"
+      }
     },
     {
       "id": "times-square",
@@ -181,12 +265,24 @@
         "osm": "relation/14942838",
         "description": "neighborhood and square in Manhattan, New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/times-square-day.png",
+        "night": "assets/landmarks/times-square-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Times Square has so many bright screens that it can look like daytime at midnight! On New Year's Eve, a giant sparkly ball drops here.",
+        "spot": "Wow, Times Square! Look at all those lights!"
+      }
     },
     {
       "id": "museum-of-modern-art",
@@ -203,12 +299,24 @@
         "osm": "way/278346578",
         "description": "art museum in Manhattan in New York City, New York, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/museum-of-modern-art-day.png",
+        "night": "assets/landmarks/museum-of-modern-art-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Museum of Modern Art has The Starry Night, Vincent van Gogh's famous painting with a swirly blue sky!",
+        "spot": "We found the Museum of Modern Art!"
+      }
     },
     {
       "id": "american-museum-of-natural-history",
@@ -225,12 +333,24 @@
         "osm": "way/388436810",
         "description": "natural history museum in Manhattan, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/american-museum-of-natural-history-day.png",
+        "night": "assets/landmarks/american-museum-of-natural-history-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Museum of Natural History has a giant blue whale hanging from the ceiling, longer than two school buses, and a huge T. rex skeleton!",
+        "spot": "It's the Museum of Natural History, home of the dinosaurs!"
+      }
     },
     {
       "id": "madison-square-garden",
@@ -246,12 +366,24 @@
         "osm": "way/138141251",
         "description": "multi-purpose indoor arena in New York City, located in Midtown Manhattan between 7th and 8th Avenues from 31st to 33rd Streets"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/madison-square-garden-day.png",
+        "night": "assets/landmarks/madison-square-garden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Madison Square Garden is a giant round arena for basketball, hockey and concerts, and it sits right on top of a train station!",
+        "spot": "There's Madison Square Garden!"
+      }
     },
     {
       "id": "solomon-r-guggenheim-museum",
@@ -268,12 +400,24 @@
         "osm": "way/170149134",
         "description": "art museum in New York, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/solomon-r-guggenheim-museum-day.png",
+        "night": "assets/landmarks/solomon-r-guggenheim-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Guggenheim Museum is shaped like a giant spiral. Inside, you walk along one long ramp that curls around and around!",
+        "spot": "Look, the Guggenheim, the museum shaped like a spiral!"
+      }
     },
     {
       "id": "laguardia-airport",
@@ -289,12 +433,24 @@
         "osm": "way/198597589",
         "description": "airport in Queens, New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/laguardia-airport-day.png",
+        "night": "assets/landmarks/laguardia-airport-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "LaGuardia Airport sits right next to the water, and hundreds of planes take off and land here every day!",
+        "spot": "We found LaGuardia Airport! Can you spot a plane?"
+      }
     },
     {
       "id": "ellis-island",
@@ -310,12 +466,24 @@
         "osm": "way/27459262",
         "description": "island in New York Harbor in the United States of America"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/ellis-island-day.png",
+        "night": "assets/landmarks/ellis-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "About twelve million people coming to live in America first stepped onto land at Ellis Island!",
+        "spot": "There's Ellis Island, out in the harbour!"
+      }
     },
     {
       "id": "grand-central-terminal",
@@ -332,12 +500,24 @@
         "osm": "relation/11171793",
         "description": "railway terminal in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/grand-central-terminal-day.png",
+        "night": "assets/landmarks/grand-central-terminal-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Grand Central's ceiling is painted like the night sky with golden stars, and the famous clock in the middle has four faces!",
+        "spot": "It's Grand Central Terminal, the giant train station!"
+      }
     },
     {
       "id": "metlife-stadium",
@@ -353,12 +533,24 @@
         "osm": "way/24221553",
         "description": "football stadium in East Rutherford, New Jersey, home of the New York Giants and New York Jets"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/metlife-stadium-day.png",
+        "night": "assets/landmarks/metlife-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "MetLife Stadium is home to two football teams, the Giants and the Jets, and more than eighty thousand fans can cheer here at once!",
+        "spot": "Look, MetLife Stadium!"
+      }
     },
     {
       "id": "flatiron-building",
@@ -376,12 +568,24 @@
         "osm": "way/264768896",
         "description": "skyscraper in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/flatiron-building-day.png",
+        "night": "assets/landmarks/flatiron-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Flatiron Building is shaped like a triangle. People thought it looked like an old clothes iron, and that's how it got its name!",
+        "spot": "There's the Flatiron Building, shaped like a slice of pie!"
+      }
     },
     {
       "id": "george-washington-bridge",
@@ -398,12 +602,24 @@
         "year": 1962,
         "description": "bridge in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/george-washington-bridge-day.png",
+        "night": "assets/landmarks/george-washington-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The George Washington Bridge is one of the busiest bridges in the world, and it has two levels for cars, one on top of the other!",
+        "spot": "It's the George Washington Bridge, stretching across the river!"
+      }
     },
     {
       "id": "brooklyn-museum",
@@ -420,12 +636,24 @@
         "osm": "way/250229991",
         "description": "art museum in Brooklyn, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-museum-day.png",
+        "night": "assets/landmarks/brooklyn-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Brooklyn Museum is one of the biggest museums in the country, and it has real mummies from ancient Egypt!",
+        "spot": "We found the Brooklyn Museum!"
+      }
     },
     {
       "id": "carnegie-hall",
@@ -442,12 +670,24 @@
         "osm": "way/265148502",
         "description": "performing arts building in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/carnegie-hall-day.png",
+        "night": "assets/landmarks/carnegie-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Carnegie Hall is one of the most famous concert halls in the world. Musicians dream of playing on its stage!",
+        "spot": "There's Carnegie Hall, where the music lives!"
+      }
     },
     {
       "id": "headquarters-of-the-united-nations",
@@ -465,12 +705,24 @@
         "osm": "way/48869328",
         "description": "group of buildings in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/headquarters-of-the-united-nations-day.png",
+        "night": "assets/landmarks/headquarters-of-the-united-nations-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "At the United Nations, people from almost every country in the world meet to talk and solve problems together. The flags out front come from all those countries!",
+        "spot": "Look, the United Nations, with all its flags!"
+      }
     },
     {
       "id": "rockefeller-center",
@@ -487,12 +739,24 @@
         "osm": "relation/18351439",
         "description": "mixed-use building complex in New York City, New York, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/rockefeller-center-day.png",
+        "night": "assets/landmarks/rockefeller-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Every winter, Rockefeller Center puts up a giant Christmas tree, with an ice skating rink right below it!",
+        "spot": "It's Rockefeller Center!"
+      }
     },
     {
       "id": "7-world-trade-center",
@@ -510,12 +774,24 @@
         "osm": "way/277890516",
         "description": "building in Lower Manhattan, New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/7-world-trade-center-day.png",
+        "night": "assets/landmarks/7-world-trade-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "7 World Trade Center is a tall glass tower. Its shiny walls work like mirrors, reflecting the sky and the clouds!",
+        "spot": "There's 7 World Trade Center, shining like a mirror!"
+      }
     },
     {
       "id": "manhattan-bridge",
@@ -533,12 +809,24 @@
         "osm": "relation/14075749",
         "description": "bridge in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/manhattan-bridge-day.png",
+        "night": "assets/landmarks/manhattan-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Manhattan Bridge carries cars, bikes, people walking and even subway trains across the East River, all on one bridge!",
+        "spot": "Look, the Manhattan Bridge!"
+      }
     },
     {
       "id": "woolworth-building",
@@ -556,12 +844,24 @@
         "osm": "way/75363809",
         "description": "skyscraper in Manhattan, New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/woolworth-building-day.png",
+        "night": "assets/landmarks/woolworth-building-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Woolworth Building was once the tallest building in the whole world! It was finished in 1913, more than a hundred years ago.",
+        "spot": "It's the Woolworth Building, with its pointy green roof!"
+      }
     },
     {
       "id": "bronx-zoo",
@@ -578,12 +878,24 @@
         "osm": "way/38839347",
         "description": "metropolitan zoo in the Bronx, New York City, New York, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/bronx-zoo-day.png",
+        "night": "assets/landmarks/bronx-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "The Bronx Zoo is one of the biggest city zoos in the world, with thousands of animals, from gorillas to snow leopards!",
+        "spot": "We found the Bronx Zoo! Who lives there?"
+      }
     },
     {
       "id": "40-wall-street",
@@ -601,12 +913,24 @@
         "osm": "way/278042253",
         "description": "Office skyscraper in Manhattan, New York"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/40-wall-street-day.png",
+        "night": "assets/landmarks/40-wall-street-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "40 Wall Street raced the Chrysler Building to be the tallest in the world. It was winning, until the Chrysler Building secretly raised its spire and won!",
+        "spot": "There's 40 Wall Street, with its green pointy top!"
+      }
     },
     {
       "id": "roosevelt-island",
@@ -622,12 +946,24 @@
         "osm": "relation/2389564",
         "description": "island on East River in New York City, United States"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/roosevelt-island-day.png",
+        "night": "assets/landmarks/roosevelt-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Roosevelt Island is a skinny island in the middle of the river, and you can get there in a cable car that rides high up in the air!",
+        "spot": "Look, Roosevelt Island, right in the middle of the river!"
+      }
     },
     {
       "id": "yankee-stadium",
@@ -643,12 +979,24 @@
         "osm": "way/24801630",
         "description": "baseball stadium in the Bronx, New York City, USA"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/yankee-stadium-day.png",
+        "night": "assets/landmarks/yankee-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Yankee Stadium is home to the New York Yankees, the baseball team that has won the World Series more times than any other team!",
+        "spot": "It's Yankee Stadium! Batter up!"
+      }
     },
     {
       "id": "lincoln-center-for-the-performing-arts",
@@ -665,12 +1013,24 @@
         "osm": "relation/4626980",
         "description": "performing arts venue in New York City"
       },
-      "status": "draft",
+      "status": "published",
       "brief": null,
-      "art": null,
+      "art": {
+        "day": "assets/landmarks/lincoln-center-for-the-performing-arts-day.png",
+        "night": "assets/landmarks/lincoln-center-for-the-performing-arts-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
       "reviewed": [],
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "kid": {
+        "fact": "Lincoln Center is where ballet dancers, opera singers and orchestras perform, and its big fountain dances with water!",
+        "spot": "We found Lincoln Center!"
+      }
     }
   ],
   "found": {

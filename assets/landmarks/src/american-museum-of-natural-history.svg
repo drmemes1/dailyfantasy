@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- American Museum of Natural History: the granite Roosevelt entrance, its great arch between tall columns, a dinosaur skeleton inside and the wide steps. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="100" ry="19" opacity=".7"/>
+  <!-- the wings -->
+  <path class="stone-side ln" d="M228 196 L238 189 V117 L228 124 Z"/>
+  <path class="stone ln" d="M28 124 L38 117 H238 L228 124 Z"/>
+  <path class="stone ln" d="M28 196 V124 H80 V196 Z M176 196 V124 H228 V196 Z"/>
+  <path class="stone-dark" d="M28 130 h52 v3 h-52 z M176 130 h52 v3 h-52 z" opacity=".55"/>
+  <g class="window">
+    <path d="M36 158 V146 A4.5 4.5 0 0 1 45 146 V158 Z M50 158 V146 A4.5 4.5 0 0 1 59 146 V158 Z M64 158 V146 A4.5 4.5 0 0 1 73 146 V158 Z"/>
+    <path d="M183 158 V146 A4.5 4.5 0 0 1 192 146 V158 Z M197 158 V146 A4.5 4.5 0 0 1 206 146 V158 Z M211 158 V146 A4.5 4.5 0 0 1 220 146 V158 Z"/>
+    <path d="M36 168 h9 v16 h-9 z M50 168 h9 v16 h-9 z M64 168 h9 v16 h-9 z M183 168 h9 v16 h-9 z M197 168 h9 v16 h-9 z M211 168 h9 v16 h-9 z"/>
+  </g>
+  <!-- the central arch block -->
+  <path class="stone-side ln" d="M186 198 L196 191 V63 L186 70 Z"/>
+  <path class="stone ln" d="M70 70 L80 63 H196 L186 70 Z"/>
+  <path class="stone ln" d="M70 198 V70 H186 V198 Z"/>
+  <!-- the great arch, with a dinosaur inside -->
+  <path class="stone-side ln" d="M100 198 V128 A28 28 0 0 1 156 128 V198 Z"/>
+  <path class="stone-dark ln" d="M106 198 V128 A22 22 0 0 1 150 128 V198 Z"/>
+  <g class="light">
+    <path d="M127 166 C121 150 115 134 114 121 L120 120 C122 133 127 148 135 162 Z"/>
+    <path d="M108 118 C110 113 118 112 122 116 C120 120 113 122 108 121 Z"/>
+    <ellipse cx="138" cy="168" rx="13" ry="8.5"/>
+    <path d="M148 164 C156 168 154 180 148 192 L144.5 190.5 C149 180 150 172 145 169 Z"/>
+    <path d="M129 174 h4 v22 h-4 z M135 174 h4 v22 h-4 z M141 174 h4 v22 h-4 z"/>
+  </g>
+  <path class="ln-thin" d="M132 162 V174 M136 160 V176 M140 160 V176 M144 162 V174 M118 128 L123 127 M121 138 L126 136 M124 148 L129 146"/>
+  <path class="stone ln" d="M122 99 H134 L132 108 H124 Z"/>
+  <!-- four tall columns -->
+  <g class="stone ln">
+    <path d="M76 190 V94 H88 V190 Z M90 190 V94 H102 V190 Z M154 190 V94 H166 V190 Z M168 190 V94 H180 V190 Z"/>
+  </g>
+  <path class="stone-side" d="M84 189 V95 H87 V189 Z M98 189 V95 H101 V189 Z M162 189 V95 H165 V189 Z M176 189 V95 H179 V189 Z"/>
+  <g class="stone ln">
+    <path d="M73 94 V88 H105 V94 Z M151 94 V88 H183 V94 Z"/>
+    <path d="M73 196 V190 H105 V196 Z M151 196 V190 H183 V196 Z"/>
+    <path d="M66 88 V80 H190 V88 Z"/>
+    <!-- the four plinths on top of the columns -->
+    <path d="M77 70 V58 H87 V70 Z M91 70 V58 H101 V70 Z M155 70 V58 H165 V70 Z M169 70 V58 H179 V70 Z"/>
+  </g>
+  <path class="ln-thin" d="M76 91 a2.5 2.5 0 1 0 0.1 0 M88 91 a2.5 2.5 0 1 0 0.1 0 M90 91 a2.5 2.5 0 1 0 0.1 0 M102 91 a2.5 2.5 0 1 0 0.1 0 M154 91 a2.5 2.5 0 1 0 0.1 0 M166 91 a2.5 2.5 0 1 0 0.1 0 M168 91 a2.5 2.5 0 1 0 0.1 0 M180 91 a2.5 2.5 0 1 0 0.1 0"/>
+  <!-- the wide steps -->
+  <path class="stone ln" d="M60 216 L196 216 L188 198 L68 198 Z"/>
+  <path class="ln-thin" d="M65 204 H191 M62 210 H194"/>
+  <path class="stone-side" d="M196 216 L188 198 L190 198 L199 216 Z" opacity=".9"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Chrysler Building: the tall tower, the stainless-steel sunburst crown with its triangular windows, and the spire. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="84" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="96" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="96" ry="24" opacity=".35"/>
+  <ellipse class="stone-side ln" cx="126" cy="207" rx="62" ry="14"/>
+  <ellipse class="stone ln" cx="126" cy="204" rx="62" ry="14"/>
+  <path class="shadow" d="M150 206 L206 196 L214 210 L160 218 Z"/>
+  <path class="stone-side ln" d="M152 208 L172 198 L172 166 L152 176 Z"/>
+  <path class="stone ln" d="M88 176 L152 176 L172 166 L108 166 Z"/>
+  <path class="stone ln" d="M88 176 L152 176 L152 208 L88 208 Z"/>
+  <path class="window" d="M92.4 182 h3 v22 h-3 z M99.9 182 h3 v22 h-3 z M107.3 182 h3 v22 h-3 z M114.8 182 h3 v22 h-3 z M122.2 182 h3 v22 h-3 z M129.7 182 h3 v22 h-3 z M137.1 182 h3 v22 h-3 z M144.6 182 h3 v22 h-3 z"/>
+  <path class="window" opacity=".8" d="M155.2 180.4 L157.6 179.2 L157.6 201.2 L155.2 202.4 Z M160.8 177.6 L163.2 176.4 L163.2 198.4 L160.8 199.6 Z M166.4 174.8 L168.8 173.6 L168.8 195.6 L166.4 196.8 Z"/>
+  <path class="stone-side ln" d="M142 178 L160 169 L160 89 L142 98 Z"/>
+  <path class="stone ln" d="M98 98 L142 98 L160 89 L116 89 Z"/>
+  <path class="stone ln" d="M98 98 L142 98 L142 178 L98 178 Z"/>
+  <path class="window" d="M101.7 104 h3 v70 h-3 z M108.4 104 h3 v70 h-3 z M115.1 104 h3 v70 h-3 z M121.9 104 h3 v70 h-3 z M128.6 104 h3 v70 h-3 z M135.3 104 h3 v70 h-3 z"/>
+  <path class="window" opacity=".8" d="M146.4 101.8 L148.8 100.6 L148.8 170.6 L146.4 171.8 Z M153.2 98.4 L155.6 97.2 L155.6 167.2 L153.2 168.4 Z"/>
+  <path class="stone-dark" d="M98 140 h44 v3 h-44 z M98 118 h44 v3 h-44 z" opacity=".7"/>
+  <path class="steel ln" d="M98 100 L90 104 L98 106 Z M142 100 L150 104 L142 106 Z"/>
+  <g transform="translate(127 50) skewY(-26.57)"><path class="steel-side ln" d="M0 50 V0 A2.8 18 0 0 1 5.6 0 V50 Z"/></g>
+  <path class="steel ln" d="M113 100 V50 A7 18 0 0 1 127 50 V100 Z"/>
+  <path class="window" d="M114.6 46.1 L110.2 44.6 L113.9 40.8 Z M122.1 37.6 L117.9 37.6 L120 33.3 Z M129.8 44.6 L125.4 46.1 L126.1 40.8 Z"/>
+  <g transform="translate(130 58) skewY(-26.57)"><path class="steel-side ln" d="M0 42 V0 A4 19 0 0 1 8 0 V42 Z"/></g>
+  <path class="steel ln" d="M110 100 V58 A10 19 0 0 1 130 58 V100 Z"/>
+  <path class="window" d="M112.3 54.7 L107 53 L111.4 48.4 Z M122.4 45.4 L117.6 45.4 L120 40.4 Z M133 53 L127.7 54.7 L128.6 48.4 Z"/>
+  <g transform="translate(133.5 68) skewY(-26.57)"><path class="steel-side ln" d="M0 32 V0 A5.4 21 0 0 1 10.8 0 V32 Z"/></g>
+  <path class="steel ln" d="M106.5 100 V68 A13.5 21 0 0 1 133.5 68 V100 Z"/>
+  <path class="window" d="M109.3 64.2 L103.7 62.2 L108.5 57.4 Z M122.7 54.2 L117.3 54.2 L120 48.6 Z M136.3 62.2 L130.7 64.2 L131.5 57.4 Z"/>
+  <g transform="translate(137.5 78) skewY(-26.57)"><path class="steel-side ln" d="M0 22 V0 A7 22 0 0 1 14 0 V22 Z"/></g>
+  <path class="steel ln" d="M102.5 100 V78 A17.5 22 0 0 1 137.5 78 V100 Z"/>
+  <path class="window" d="M105.9 74.2 L99.9 72 L105.2 66.9 Z M113.4 67 L107.4 65.8 L111.7 60.2 Z M123 64 L117 64 L120 57.8 Z M132.6 65.8 L126.6 67 L128.3 60.2 Z M140.1 72 L134.1 74.2 L134.8 66.9 Z"/>
+  <g transform="translate(142 88) skewY(-26.57)"><path class="steel-side ln" d="M0 12 V0 A8.8 22 0 0 1 17.6 0 V12 Z"/></g>
+  <path class="steel ln" d="M98 100 V88 A22 22 0 0 1 142 88 V100 Z"/>
+  <path class="window" d="M109.7 78.6 L105.5 82.6 L103.4 76.3 Z M115.9 74.8 L110.2 77.1 L110.7 70.1 Z M123.1 74.3 L116.9 74.3 L120 67.9 Z M129.8 77.1 L124.1 74.8 L129.3 70.1 Z M134.5 82.6 L130.3 78.6 L136.6 76.3 Z"/>
+  <path class="steel ln" d="M118 34 L120 2 L122 34 Z"/>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Times Square: tall buildings covered in big bright blank screens, the red stairs in the middle and One Times Square at the front. -->
+  <ellipse class="shadow" cx="148" cy="216" rx="104" ry="18"/>
+  <ellipse class="stone" cx="128" cy="208" rx="120" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="214" rx="120" ry="22" opacity=".5"/>
+  <!-- the street, narrowing to the bow-tie waist -->
+  <path class="stone-dark" d="M104 150 L152 150 L178 214 L78 214 Z" opacity=".2"/>
+  <!-- buildings on the left -->
+  <path class="steel-side ln" d="M60 196 L72 190 L72 30 L60 36 Z"/>
+  <path class="steel ln" d="M26 196 L60 196 L60 36 L26 36 Z"/>
+  <path class="steel-side ln" d="M98 150 L106 146 L106 50 L98 54 Z"/>
+  <path class="steel ln" d="M72 150 L98 150 L98 54 L72 54 Z"/>
+  <path class="stone-side ln" d="M26 200 L36 196 L36 92 L26 96 Z"/>
+  <path class="stone ln" d="M6 200 L26 200 L26 96 L6 96 Z"/>
+  <!-- buildings on the right -->
+  <path class="steel-side ln" d="M222 196 L232 190 L232 40 L222 46 Z"/>
+  <path class="steel ln" d="M188 196 L222 196 L222 46 L188 46 Z"/>
+  <path class="steel-side ln" d="M182 150 L188 147 L188 44 L182 47 Z"/>
+  <path class="steel ln" d="M158 150 L182 150 L182 47 L158 47 Z"/>
+  <path class="stone-side ln" d="M246 200 L252 196 L252 98 L246 102 Z"/>
+  <path class="stone ln" d="M228 200 L246 200 L246 102 L228 102 Z"/>
+  <!-- blank glowing screens -->
+  <path class="gold ln" d="M29 44 h28 v26 h-28 z"/>
+  <path class="glass ln" d="M29 76 h28 v18 h-28 z"/>
+  <path class="roof ln" d="M29 100 h28 v30 h-28 z"/>
+  <path class="copper-light ln" d="M29 136 h28 v20 h-28 z"/>
+  <path class="window ln" d="M75 60 h20 v20 h-20 z"/>
+  <path class="copper ln" d="M75 86 h20 v26 h-20 z"/>
+  <path class="gold ln" d="M75 118 h20 v14 h-20 z"/>
+  <path class="glass ln" d="M9 104 h14 v24 h-14 z"/>
+  <path class="gold ln" d="M9 134 h14 v14 h-14 z"/>
+  <path class="copper-light ln" d="M191 54 h28 v22 h-28 z"/>
+  <path class="roof ln" d="M191 82 h28 v28 h-28 z"/>
+  <path class="gold ln" d="M191 116 h28 v18 h-28 z"/>
+  <path class="glass ln" d="M191 140 h28 v18 h-28 z"/>
+  <path class="glass ln" d="M161 54 h18 v24 h-18 z"/>
+  <path class="window ln" d="M161 84 h18 v18 h-18 z"/>
+  <path class="roof ln" d="M161 108 h18 v24 h-18 z"/>
+  <path class="window ln" d="M231 108 h12 v20 h-12 z"/>
+  <path class="copper ln" d="M231 134 h12 v14 h-12 z"/>
+  <path class="window" d="M30 164 h6 v8 h-6 z M40 164 h6 v8 h-6 z M50 164 h6 v8 h-6 z M30 178 h6 v8 h-6 z M40 178 h6 v8 h-6 z M50 178 h6 v8 h-6 z M192 166 h6 v8 h-6 z M202 166 h6 v8 h-6 z M212 166 h6 v8 h-6 z M192 180 h6 v8 h-6 z M202 180 h6 v8 h-6 z M212 180 h6 v8 h-6 z"/>
+  <!-- One Times Square at the front -->
+  <path class="stone-side ln" d="M146 206 L154 200 L154 50 L146 56 Z"/>
+  <path class="stone ln" d="M110 206 L146 206 L146 56 L110 56 Z"/>
+  <path class="stone ln" d="M110 56 L146 56 L154 50 L118 50 Z"/>
+  <path class="stone ln" d="M118 50 L148 50 L148 42 L118 42 Z"/>
+  <path class="ln-thin" d="M133 42 V24"/>
+  <circle class="gold ln" cx="133" cy="24" r="3"/>
+  <path class="glass ln" d="M113 62 h30 v18 h-30 z"/>
+  <path class="gold ln" d="M113 84 h30 v24 h-30 z"/>
+  <path class="roof ln" d="M113 112 h30 v20 h-30 z"/>
+  <path class="copper-light ln" d="M113 136 h30 v18 h-30 z"/>
+  <path class="window ln" d="M113 158 h30 v22 h-30 z"/>
+  <path class="steel-dark ln" d="M116 206 L116 186 L140 186 L140 206 Z"/>
+  <!-- the red stairs, rising towards the back -->
+  <path class="roof-side ln" d="M106 206 L112 202 L112 166 L106 170 Z"/>
+  <path class="roof ln" d="M58 206 L106 206 L106 170 L98 170 L98 176 L90 176 L90 182 L82 182 L82 188 L74 188 L74 194 L66 194 L66 200 L58 200 Z"/>
+  <path class="roof-side" d="M66 200 h40 v2 h-40 z M74 194 h32 v2 h-32 z M82 188 h24 v2 h-24 z M90 182 h16 v2 h-16 z M98 176 h8 v2 h-8 z"/>
+</svg>

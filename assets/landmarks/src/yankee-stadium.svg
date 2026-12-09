@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Yankee Stadium: the limestone facade with tall arches, the white frieze on the roof rim and the green diamond inside. -->
+  <ellipse class="shadow" cx="148" cy="214" rx="108" ry="18"/>
+  <ellipse class="stone-dark" cx="128" cy="206" rx="122" ry="28" opacity=".55"/>
+  <!-- the stands behind, curving round the field -->
+  <path class="steel-side ln" d="M20 140 L20 96 C40 62 216 62 236 96 L236 140 Z"/>
+  <path class="steel-dark" d="M28 132 L30 100 C52 72 204 72 226 100 L228 132 Z" opacity=".6"/>
+  <!-- the white frieze on the roof rim -->
+  <path class="light ln" d="M14 98 C36 56 220 56 242 98 L236 104 C214 66 42 66 20 104 Z"/>
+  <path class="ln-thin" d="M30 88 l6 6 l4 -10 l6 6 l4 -9 l6 6 l5 -8 l6 5 l5 -7 l6 5 l6 -6 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 6 l5 -6 l6 7 l5 -6 l6 8 l4 -6 l6 9 l4 -6 l6 10" opacity=".7"/>
+  <!-- the field and the diamond -->
+  <path class="grass ln" d="M36 140 C50 96 206 96 220 140 Z"/>
+  <path class="grass-dark" d="M60 140 C76 112 180 112 196 140 Z" opacity=".35"/>
+  <path class="sand ln" d="M128 140 L98 124 C112 110 144 110 158 124 Z"/>
+  <path class="grass" d="M128 136 L108 125 L128 116 L148 125 Z"/>
+  <g class="light ln"><path d="M126 135 h4 v3 h-4 z M106 124 h4 v3 h-4 z M126 114 h4 v3 h-4 z M146 124 h4 v3 h-4 z"/></g>
+  <circle class="sand ln" cx="128" cy="126" r="3"/>
+  <!-- the facade: limestone with tall arches -->
+  <path class="stone-side ln" d="M234 204 L242 196 L242 140 L234 146 Z"/>
+  <path class="stone ln" d="M14 146 L234 146 L242 140 L22 140 Z"/>
+  <path class="stone ln" d="M14 204 L234 204 L234 146 L14 146 Z"/>
+  <path class="stone-dark" d="M14 152 h220 v3 h-220 z" opacity=".6"/>
+  <g class="steel-dark ln">
+    <path d="M22 198 V176 Q22 162 30 162 Q38 162 38 176 V198 Z"/>
+    <path d="M46 198 V176 Q46 162 54 162 Q62 162 62 176 V198 Z"/>
+    <path d="M70 198 V176 Q70 162 78 162 Q86 162 86 176 V198 Z"/>
+    <path d="M94 198 V176 Q94 162 102 162 Q110 162 110 176 V198 Z"/>
+    <path d="M146 198 V176 Q146 162 154 162 Q162 162 162 176 V198 Z"/>
+    <path d="M170 198 V176 Q170 162 178 162 Q186 162 186 176 V198 Z"/>
+    <path d="M194 198 V176 Q194 162 202 162 Q210 162 210 176 V198 Z"/>
+    <path d="M218 198 V176 Q218 162 226 162 Q232 162 230 176 V198 Z"/>
+  </g>
+  <!-- the main gate in the middle, a little taller -->
+  <path class="stone ln" d="M112 204 L112 140 L144 140 L144 204 Z"/>
+  <path class="stone ln" d="M110 140 L146 140 L146 134 L110 134 Z"/>
+  <path class="window ln" d="M118 198 V170 Q118 154 128 154 Q138 154 138 170 V198 Z"/>
+  <path class="ln-thin" d="M128 154 V198 M118 176 h20"/>
+  <path class="gold ln" d="M120 146 h16 v4 h-16 z"/>
+  <!-- the plaza step -->
+  <path class="stone-side ln" d="M8 204 L240 204 L240 210 L8 210 Z"/>
+</svg>

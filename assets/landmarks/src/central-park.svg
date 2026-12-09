@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Central Park: the long green park with its lake, winding path, Bethesda fountain and trees, skyscrapers along the far edge. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="104" ry="16"/>
+  <!-- skyscrapers along the back edge -->
+  <path class="steel-side ln" d="M66 112 L74 108 L74 40 L66 44 Z"/>
+  <path class="steel ln" d="M48 112 L66 112 L66 44 L48 44 Z"/>
+  <path class="glass-side ln" d="M110 110 L118 106 L118 22 L110 26 Z"/>
+  <path class="glass ln" d="M88 110 L110 110 L110 26 L88 26 Z"/>
+  <path class="stone ln" d="M93 26 L105 26 L105 16 L99 8 L93 16 Z"/>
+  <path class="steel-side ln" d="M150 110 L158 106 L158 32 L150 36 Z"/>
+  <path class="steel ln" d="M128 110 L150 110 L150 36 L128 36 Z"/>
+  <path class="ln-thin" d="M139 36 V18"/>
+  <path class="stone-side ln" d="M200 112 L208 108 L208 50 L200 54 Z"/>
+  <path class="stone ln" d="M178 112 L200 112 L200 54 L178 54 Z"/>
+  <path class="glass-side ln" d="M224 114 L230 111 L230 66 L224 69 Z"/>
+  <path class="glass ln" d="M210 114 L224 114 L224 69 L210 69 Z"/>
+  <path class="window" d="M52 52 h4 v6 h-4 z M60 52 h4 v6 h-4 z M52 66 h4 v6 h-4 z M60 66 h4 v6 h-4 z M52 80 h4 v6 h-4 z M60 80 h4 v6 h-4 z M52 94 h4 v6 h-4 z M60 94 h4 v6 h-4 z"/>
+  <path class="window" d="M93 36 h4 v6 h-4 z M101 36 h4 v6 h-4 z M93 52 h4 v6 h-4 z M101 52 h4 v6 h-4 z M93 68 h4 v6 h-4 z M101 68 h4 v6 h-4 z M93 84 h4 v6 h-4 z M101 84 h4 v6 h-4 z"/>
+  <path class="window" d="M133 46 h4 v6 h-4 z M141 46 h4 v6 h-4 z M133 62 h4 v6 h-4 z M141 62 h4 v6 h-4 z M133 78 h4 v6 h-4 z M141 78 h4 v6 h-4 z M133 94 h4 v6 h-4 z M141 94 h4 v6 h-4 z"/>
+  <path class="window" d="M183 64 h4 v6 h-4 z M191 64 h4 v6 h-4 z M183 80 h4 v6 h-4 z M191 80 h4 v6 h-4 z M183 96 h4 v6 h-4 z M191 96 h4 v6 h-4 z"/>
+  <path class="window" d="M214 78 h3 v5 h-3 z M219 78 h3 v5 h-3 z M214 92 h3 v5 h-3 z M219 92 h3 v5 h-3 z"/>
+  <!-- the park: a tilted rectangle with a low stone wall -->
+  <path class="stone-side ln" d="M10 200 L246 200 L246 208 L10 208 Z"/>
+  <path class="grass ln" d="M36 112 L220 112 L246 200 L10 200 Z"/>
+  <path class="grass-dark" d="M28 140 L228 140 L246 200 L10 200 Z" opacity=".25"/>
+  <!-- the lake -->
+  <path class="water ln" d="M128 124 C150 118 186 120 196 132 C204 142 188 150 172 148 C160 146 156 156 140 156 C122 156 112 146 116 136 C118 130 120 126 128 124 Z"/>
+  <path class="water-dark" d="M120 146 C130 154 150 152 160 146 C150 156 124 156 120 146 Z" opacity=".7"/>
+  <!-- the winding path -->
+  <path class="sand ln" d="M40 194 C60 176 70 170 92 168 C114 166 112 158 104 150 C96 140 70 136 60 124 L66 122 C78 132 102 136 112 148 C122 160 118 172 94 174 C74 176 66 182 50 196 Z"/>
+  <path class="sand ln" d="M124 196 C130 184 142 176 162 174 C190 172 206 166 214 152 L220 154 C212 172 196 178 166 180 C146 182 136 188 132 196 Z"/>
+  <!-- Bethesda fountain on its terrace -->
+  <ellipse class="stone ln" cx="94" cy="186" rx="20" ry="8"/>
+  <ellipse class="water ln" cx="94" cy="185" rx="14" ry="5"/>
+  <path class="stone ln" d="M90 185 L98 185 L96 172 L92 172 Z"/>
+  <ellipse class="stone ln" cx="94" cy="172" rx="6" ry="2.5"/>
+  <path class="copper ln" d="M92 170 L96 170 L95 162 Q94 158 93 162 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln">
+    <circle cx="46" cy="134" r="9"/><circle cx="208" cy="122" r="8"/><circle cx="34" cy="172" r="10"/><circle cx="226" cy="178" r="10"/><circle cx="150" cy="190" r="8"/><circle cx="96" cy="126" r="7"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="60" cy="146" r="10"/><circle cx="82" cy="124" r="8"/><circle cx="214" cy="140" r="10"/><circle cx="196" cy="186" r="11"/><circle cx="174" cy="192" r="8"/><circle cx="22" cy="190" r="8"/><circle cx="234" cy="158" r="8"/><circle cx="120" cy="176" r="8"/><circle cx="70" cy="190" r="7"/>
+  </g>
+</svg>

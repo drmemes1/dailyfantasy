@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 7 World Trade Center: a sleek, plain glass box tower. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="84" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="96" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="96" ry="24" opacity=".35"/>
+  <ellipse class="stone-side ln" cx="126" cy="207" rx="62" ry="14"/>
+  <ellipse class="stone ln" cx="126" cy="204" rx="62" ry="14"/>
+  <path class="shadow" d="M150 206 L210 194 L218 210 L160 218 Z"/>
+  <path class="glass-side ln" d="M150 206 L176 193 L176 49 L150 62 Z"/>
+  <path class="steel ln" d="M94 62 L150 62 L176 49 L120 49 Z"/>
+  <path class="glass ln" d="M94 62 L150 62 L150 206 L94 206 Z"/>
+  <path class="window" opacity=".45" d="M98 72 h48 v2.4 h-48 z M98 83 h48 v2.4 h-48 z M98 94 h48 v2.4 h-48 z M98 105 h48 v2.4 h-48 z M98 116 h48 v2.4 h-48 z M98 127 h48 v2.4 h-48 z M98 138 h48 v2.4 h-48 z M98 149 h48 v2.4 h-48 z M98 160 h48 v2.4 h-48 z M98 171 h48 v2.4 h-48 z M98 182 h48 v2.4 h-48 z M98 193 h48 v2.4 h-48 z"/>
+  <path class="window" opacity=".35" d="M152 71 L174 60 L174 62.4 L152 73.4 Z M152 82 L174 71 L174 73.4 L152 84.4 Z M152 93 L174 82 L174 84.4 L152 95.4 Z M152 104 L174 93 L174 95.4 L152 106.4 Z M152 115 L174 104 L174 106.4 L152 117.4 Z M152 126 L174 115 L174 117.4 L152 128.4 Z M152 137 L174 126 L174 128.4 L152 139.4 Z M152 148 L174 137 L174 139.4 L152 150.4 Z M152 159 L174 148 L174 150.4 L152 161.4 Z M152 170 L174 159 L174 161.4 L152 172.4 Z M152 181 L174 170 L174 172.4 L152 183.4 Z M152 192 L174 181 L174 183.4 L152 194.4 Z"/>
+  <path class="light" opacity=".4" d="M102 66 h8 L104 202 h-6 Z"/>
+  <path class="steel ln" d="M94 196 h56 v10 h-56 z"/>
+  <path class="steel-side ln" d="M150 196 L176 183 V193 L150 206 Z"/>
+</svg>
