@@ -4865,6 +4865,518 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "unisphere",
+      "qid": "Q717956",
+      "osm": false,
+      "name": "Unisphere",
+      "kind": "monument",
+      "lat": 40.74639,
+      "lon": -73.845,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/unisphere-day.png",
+        "night": "assets/landmarks/unisphere-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Unisphere is a giant steel globe of the whole Earth, built for the 1964 World's Fair. Fountains splash all around it.",
+        "spot": "Look, a giant globe of the Earth!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "citi-field",
+      "qid": "Q1072882",
+      "osm": false,
+      "name": "Citi Field",
+      "kind": "stadium",
+      "lat": 40.75699,
+      "lon": -73.84578,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/citi-field-day.png",
+        "night": "assets/landmarks/citi-field-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Citi Field is the home of the New York Mets baseball team. When a Mets player hits a home run, a big red apple pops up!",
+        "spot": "Look, the Mets' ballpark!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "arthur-ashe-stadium",
+      "qid": "Q609551",
+      "osm": false,
+      "name": "Arthur Ashe Stadium",
+      "kind": "stadium",
+      "lat": 40.74989,
+      "lon": -73.84703,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/arthur-ashe-stadium-day.png",
+        "night": "assets/landmarks/arthur-ashe-stadium-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Arthur Ashe Stadium is the biggest tennis stadium in the world. The best players come here every year to play in the US Open.",
+        "spot": "Look, the giant tennis stadium!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "queens-zoo",
+      "qid": "Q901214",
+      "osm": false,
+      "name": "Queens Zoo",
+      "kind": "zoo",
+      "lat": 40.74538,
+      "lon": -73.84913,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/queens-zoo-day.png",
+        "night": "assets/landmarks/queens-zoo-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Queens Zoo has sea lions, bears and bald eagles. Its bird house is a big dome left over from the 1964 World's Fair.",
+        "spot": "Look, the zoo! Can you hear the sea lions?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-hall-of-science",
+      "qid": "Q2306200",
+      "osm": false,
+      "name": "New York Hall of Science",
+      "kind": "museum",
+      "lat": 40.74738,
+      "lon": -73.85162,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-hall-of-science-day.png",
+        "night": "assets/landmarks/new-york-hall-of-science-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York Hall of Science is a museum where kids can touch and try hundreds of experiments. Real space rockets stand outside!",
+        "spot": "Look, the science museum with the rockets!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "queens-museum",
+      "qid": "Q1320229",
+      "osm": false,
+      "name": "Queens Museum",
+      "kind": "museum",
+      "lat": 40.74583,
+      "lon": -73.84667,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/queens-museum-day.png",
+        "night": "assets/landmarks/queens-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Queens Museum has a giant model of the whole of New York City, with hundreds of thousands of tiny buildings.",
+        "spot": "Look, the Queens Museum!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-state-pavilion",
+      "qid": "Q4571746",
+      "osm": false,
+      "name": "New York State Pavilion",
+      "kind": "landmark_building",
+      "lat": 40.74352,
+      "lon": -73.84472,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-state-pavilion-day.png",
+        "night": "assets/landmarks/new-york-state-pavilion-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York State Pavilion has tall towers with round tops that look like flying saucers. It was built for the 1964 World's Fair.",
+        "spot": "Look, the flying-saucer towers!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "queens-botanical-garden",
+      "qid": "Q7270732",
+      "osm": false,
+      "name": "Queens Botanical Garden",
+      "kind": "garden",
+      "lat": 40.75028,
+      "lon": -73.82944,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/queens-botanical-garden-day.png",
+        "night": "assets/landmarks/queens-botanical-garden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Queens Botanical Garden is full of flowers, trees and ponds. It began as a flower show at the 1939 World's Fair.",
+        "spot": "Look, the Queens Botanical Garden!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "john-f-kennedy-international-airport",
+      "qid": "Q8685",
+      "osm": false,
+      "name": "John F. Kennedy International Airport",
+      "kind": "airport",
+      "lat": 40.64,
+      "lon": -73.78,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/john-f-kennedy-international-airport-day.png",
+        "night": "assets/landmarks/john-f-kennedy-international-airport-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "JFK Airport is named after President John F. Kennedy. Planes fly from here to countries all around the world.",
+        "spot": "Look, JFK Airport's tall control tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "twa-flight-center",
+      "qid": "Q29257",
+      "osm": false,
+      "name": "TWA Flight Center",
+      "kind": "landmark_building",
+      "lat": 40.64583,
+      "lon": -73.77754,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/twa-flight-center-day.png",
+        "night": "assets/landmarks/twa-flight-center-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The TWA Flight Center has a curvy roof shaped like a bird spreading its wings. It was once an airport terminal and is now a hotel.",
+        "spot": "Look, the building shaped like a bird!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "louis-armstrong-house",
+      "qid": "Q6686652",
+      "osm": false,
+      "name": "Louis Armstrong House",
+      "kind": "museum",
+      "lat": 40.75474,
+      "lon": -73.86151,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/louis-armstrong-house-day.png",
+        "night": "assets/landmarks/louis-armstrong-house-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Jazz star Louis Armstrong lived in this house. He played the trumpet and sang the song 'What a Wonderful World'.",
+        "spot": "Look, Louis Armstrong's house!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "forest-park-carousel",
+      "qid": "Q5469051",
+      "osm": false,
+      "name": "Forest Park Carousel",
+      "kind": "carousel",
+      "lat": 40.70039,
+      "lon": -73.85673,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/forest-park-carousel-day.png",
+        "night": "assets/landmarks/forest-park-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The carousel in Forest Park has beautiful wooden horses that were carved by hand more than 100 years ago.",
+        "spot": "Look, the Forest Park Carousel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "alley-pond-park",
+      "qid": "Q4732198",
+      "osm": false,
+      "name": "Alley Pond Park",
+      "kind": "park",
+      "lat": 40.75032,
+      "lon": -73.74212,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/alley-pond-park-day.png",
+        "night": "assets/landmarks/alley-pond-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Alley Pond Park is home to the Queens Giant, a huge tulip tree that may be the oldest living thing in New York City.",
+        "spot": "Look, Alley Pond Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "queens-county-farm-museum",
+      "qid": "Q7270755",
+      "osm": false,
+      "name": "Queens County Farm Museum",
+      "kind": "museum",
+      "lat": 40.74818,
+      "lon": -73.72189,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/queens-county-farm-museum-day.png",
+        "night": "assets/landmarks/queens-county-farm-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Queens County Farm has been a working farm for more than 300 years. Kids can visit goats, sheep and cows there!",
+        "spot": "Look, a real farm in the city!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-totten",
+      "qid": "Q5472190",
+      "osm": false,
+      "name": "Fort Totten",
+      "kind": "fort",
+      "lat": 40.79342,
+      "lon": -73.7788,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-totten-day.png",
+        "night": "assets/landmarks/fort-totten-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Totten is an old stone fort beside the water. Long ago, soldiers there watched over the ships sailing into New York.",
+        "spot": "Look, the old stone fort by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "king-manor",
+      "qid": "Q6411871",
+      "osm": false,
+      "name": "King Manor",
+      "kind": "museum",
+      "lat": 40.70316,
+      "lon": -73.80375,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "queens",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/king-manor-day.png",
+        "night": "assets/landmarks/king-manor-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "King Manor was the home of Rufus King, who signed the United States Constitution. Today it is a museum in a park.",
+        "spot": "Look, King Manor!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {
