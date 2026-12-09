@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Stamford Harbor Ledge Light: a round iron "sparkplug" lighthouse standing right in the water on its big round base. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="96" ry="14"/>
+  <!-- the water -->
+  <ellipse class="water ln" cx="128" cy="204" rx="118" ry="28"/>
+  <path class="light ln-thin" d="M30 204 Q42 200 54 204 M196 214 Q208 210 220 214 M70 222 Q82 218 94 222" opacity=".9"/>
+  <!-- rocks -->
+  <g class="stone-dark ln">
+    <path d="M74 206 Q76 196 88 196 Q98 198 96 208 Q84 212 74 206 Z"/>
+    <path d="M164 208 Q166 196 180 198 Q188 202 186 210 Q174 214 164 208 Z"/>
+  </g>
+  <!-- the lantern's beams -->
+  <path class="flame-glow" d="M128 50 L250 28 L250 68 Z M128 50 L6 28 L6 68 Z" opacity=".6"/>
+  <!-- the round iron caisson -->
+  <path class="steel-dark ln" d="M88 204 V150 H168 V204 Q128 214 88 204 Z"/>
+  <path class="steel-side" d="M150 150 H168 V204 Q160 207 150 208 Z" opacity=".5"/>
+  <ellipse class="steel ln" cx="128" cy="150" rx="44" ry="9"/>
+  <path class="ln-thin cable" d="M86 144 Q128 156 170 144 M90 136 V146 M108 140 V151 M128 142 V153 M148 140 V151 M166 136 V146"/>
+  <!-- the keeper's tower -->
+  <path class="roof ln" d="M100 150 V96 H156 V150 Z"/>
+  <path class="roof-side" d="M140 96 H156 V150 H140 Z" opacity=".8"/>
+  <ellipse class="roof-side ln" cx="128" cy="96" rx="30" ry="6"/>
+  <path class="window" d="M108 114 h8 v12 h-8 z M124 110 h8 v12 h-8 z M140 114 h8 v12 h-8 z M124 132 h8 v12 h-8 z"/>
+  <!-- the gallery and lantern -->
+  <path class="steel-dark ln" d="M104 92 V84 H152 V92 Z"/>
+  <path class="ln-thin cable" d="M106 84 V76 H150 V84 M118 76 V84 M128 76 V84 M138 76 V84"/>
+  <path class="steel-dark ln" d="M114 76 V56 H142 V76 Z"/>
+  <path class="light ln" d="M118 73 V59 H138 V73 Z"/>
+  <path class="flame-hot" d="M124 69 C124 63 132 63 132 69 Z"/>
+  <path class="steel-dark ln" d="M110 56 Q128 36 146 56 Z"/>
+  <path class="ln" d="M128 42 V32"/>
+</svg>

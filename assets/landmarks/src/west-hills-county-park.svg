@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- West Hills County Park: Jayne's Hill, the highest point on Long Island, a wooded green hill with a big boulder on its top and a trail winding up to it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="18"/>
+  <!-- the hill -->
+  <path class="grass ln" d="M6 210 C40 170 80 92 128 82 C176 92 216 170 250 210 Q128 228 6 210 Z"/>
+  <path class="grass-dark" d="M128 82 C176 92 216 170 250 210 Q200 218 150 220 C170 180 160 120 128 82 Z" opacity=".45"/>
+  <!-- the trail winding up -->
+  <path class="sand ln" d="M96 218 C120 204 150 196 164 182 C176 168 140 160 116 150 C98 142 110 126 124 112 L130 114 C118 128 110 140 122 146 C146 156 186 166 170 186 C156 202 128 210 108 220 Z"/>
+  <!-- the summit boulder -->
+  <path class="stone-side ln" d="M110 92 C108 76 120 66 134 68 C146 70 152 80 148 92 Z"/>
+  <path class="stone ln" d="M110 92 C108 76 120 66 132 68 C136 74 136 84 134 92 Z"/>
+  <path class="stone-dark" d="M112 92 H148 V95 H112 Z" opacity=".6"/>
+  <!-- trees on the slopes -->
+  <g class="tree-dark ln">
+    <circle cx="60" cy="168" r="12"/><circle cx="196" cy="160" r="12"/><circle cx="84" cy="128" r="10"/><circle cx="176" cy="124" r="10"/><circle cx="226" cy="196" r="10"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="40" cy="188" r="11"/><circle cx="78" cy="150" r="10"/><circle cx="214" cy="180" r="11"/><circle cx="160" cy="104" r="9"/><circle cx="98" cy="108" r="9"/><circle cx="190" cy="140" r="9"/><circle cx="64" cy="200" r="9"/>
+  </g>
+</svg>

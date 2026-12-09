@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Hudson Park: the waterfront park on Long Island Sound, with its curved sandy beach, a seaside pavilion, a lifeguard chair, a stone jetty and big shade trees. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <!-- the Sound -->
+  <path class="water ln" d="M8 200 C4 150 20 124 60 118 Q128 106 196 118 C236 124 252 150 248 200 Z"/>
+  <path class="water-dark" d="M14 140 Q128 120 242 140 L246 154 Q128 136 10 156 Z" opacity=".5"/>
+  <path class="light" d="M30 128 h18 v2 h-18 z M150 122 h22 v2 h-22 z M210 132 h16 v2 h-16 z" opacity=".6"/>
+  <!-- the stone jetty -->
+  <path class="stone-side ln" d="M188 172 L240 136 L246 140 L194 178 Z"/>
+  <path class="stone ln" d="M186 168 L238 132 L240 136 L188 172 Z"/>
+  <!-- the beach and lawn -->
+  <path class="grass ln" d="M8 198 C6 186 8 178 14 172 Q60 150 128 158 Q196 166 248 184 C252 196 250 204 244 208 Q128 232 12 210 Z"/>
+  <path class="sand ln" d="M10 196 Q70 162 130 168 Q190 176 236 200 Q140 222 12 210 Z"/>
+  <path class="ln-thin" d="M30 196 Q80 176 130 180 Q170 184 200 196" opacity=".5"/>
+  <!-- the pavilion -->
+  <path class="stone-side ln" d="M140 176 L150 170 V140 L140 146 Z"/>
+  <path class="stone ln" d="M84 176 V146 H140 V176 Z"/>
+  <path class="window" d="M92 176 V158 A6 6 0 0 1 104 158 V176 Z M108 176 V158 A6 6 0 0 1 120 158 V176 Z M124 176 V158 A6 6 0 0 1 136 158 V176 Z"/>
+  <path class="roof-side ln" d="M140 148 L154 140 L142 120 L132 124 Z"/>
+  <path class="roof ln" d="M76 148 L96 122 H134 L146 148 Z"/>
+  <path class="stone ln" d="M108 122 V112 H120 V122 Z"/>
+  <path class="roof ln" d="M104 112 L114 100 L124 112 Z"/>
+  <!-- the lifeguard chair -->
+  <path class="ln" fill="none" d="M182 200 L188 170 M200 200 L194 170 M184 190 H198"/>
+  <path class="light ln" d="M184 170 H198 V162 H184 Z"/>
+  <path class="roof ln" d="M180 162 L191 152 L202 162 Z"/>
+  <!-- big shade trees -->
+  <g class="tree-dark ln"><circle cx="34" cy="160" r="20"/><circle cx="228" cy="170" r="14"/></g>
+  <g class="tree ln"><circle cx="46" cy="170" r="14"/><circle cx="60" cy="156" r="12"/></g>
+  <path class="ln" d="M40 186 V176 M228 186 V182"/>
+</svg>

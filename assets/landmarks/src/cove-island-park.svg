@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cove Island Park: a sandy beach on Long Island Sound, a wooden boardwalk across the marsh to the wildlife sanctuary, tall reeds and a white egret wading. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="16"/>
+  <!-- the Sound -->
+  <path class="water ln" d="M6 130 Q6 104 36 104 H220 Q250 104 250 130 V170 H6 Z"/>
+  <path class="light ln-thin" d="M30 124 Q42 120 54 124 M180 118 Q192 114 204 118" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 214 V150 Q80 138 140 150 Q200 160 250 150 V214 Q128 230 6 214 Z"/>
+  <!-- the marsh with its pool -->
+  <path class="grass ln" d="M120 214 Q126 176 190 172 Q246 170 250 190 V214 Q190 226 120 214 Z"/>
+  <ellipse class="water ln" cx="200" cy="196" rx="28" ry="8"/>
+  <!-- the boardwalk -->
+  <path class="roof-side ln" d="M60 196 L150 166 L156 170 L66 202 Z"/>
+  <path class="ln-thin" d="M72 192 L76 196 M88 186 L92 191 M104 181 L108 186 M120 176 L124 180 M136 170 L140 175"/>
+  <path class="ln-thin cable" d="M60 188 L150 158 M64 186 V194 M96 176 V184 M128 165 V173"/>
+  <!-- reeds -->
+  <path class="ln-thin" d="M166 190 V170 M170 190 V166 M174 190 V172 M228 186 V164 M232 186 V160 M236 186 V166"/>
+  <g class="roof-side"><ellipse cx="170" cy="164" rx="2" ry="5"/><ellipse cx="232" cy="158" rx="2" ry="5"/><ellipse cx="166" cy="168" rx="2" ry="4"/><ellipse cx="236" cy="164" rx="2" ry="4"/></g>
+  <!-- the egret -->
+  <path class="ln" d="M196 196 L194 182 M202 196 L202 182"/>
+  <path class="light ln" d="M188 176 Q192 164 206 166 Q214 170 210 180 Q198 186 188 176 Z"/>
+  <path class="light ln" d="M206 168 Q210 150 204 142 Q210 136 216 142"/>
+  <circle class="light ln" cx="213" cy="140" r="5"/>
+  <path class="gold ln" d="M217 139 L230 142 L217 143 Z"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M30 190 v-22 h6 v22 z"/>
+  <circle class="tree ln" cx="33" cy="154" r="20"/>
+  <path class="tree-dark" d="M38 136 A18 18 0 0 1 40 172 A20 20 0 0 0 38 136 Z" opacity=".9"/>
+  <circle class="tree-dark ln" cx="64" cy="164" r="12"/>
+</svg>

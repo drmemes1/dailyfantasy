@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Old Westbury Gardens: Westbury House, the red-brick mansion with white stone trim, tall chimneys and a columned porch, above its formal flower garden and hedges. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- chimneys -->
+  <path class="brick ln" d="M62 72 V48 H74 V72 Z M182 72 V48 H194 V72 Z M110 64 V44 H120 V64 Z M136 64 V44 H146 V64 Z"/>
+  <path class="stone ln" d="M60 50 V44 H76 V50 Z M180 50 V44 H196 V50 Z M108 46 V40 H122 V46 Z M134 46 V40 H148 V46 Z"/>
+  <!-- the roof -->
+  <path class="roof-side ln" d="M204 100 L216 92 L200 62 L188 70 Z"/>
+  <path class="roof ln" d="M38 100 L56 70 H200 L216 100 Z"/>
+  <path class="roof-side ln" d="M38 100 L56 70 H200 L188 70 Z" opacity=".0"/>
+  <g class="stone ln"><path d="M92 92 V82 H104 V92 Z M126 92 V82 H138 V92 Z M160 92 V82 H172 V92 Z"/></g>
+  <g class="window"><path d="M95 91 V85 H101 V91 Z M129 91 V85 H135 V91 Z M163 91 V85 H169 V91 Z"/></g>
+  <!-- the house -->
+  <path class="brick-side ln" d="M216 170 L228 162 V92 L216 100 Z"/>
+  <path class="brick ln" d="M40 170 V100 H216 V170 Z"/>
+  <path class="stone ln" d="M36 106 V98 H220 V106 Z"/>
+  <path class="stone" d="M40 100 h6 v70 h-6 z M210 100 h6 v70 h-6 z M40 134 h176 v3 h-176 z"/>
+  <!-- windows with white frames -->
+  <g class="stone ln">
+    <path d="M54 130 V110 H66 V130 Z M76 130 V110 H88 V130 Z M168 130 V110 H180 V130 Z M190 130 V110 H202 V130 Z"/>
+    <path d="M54 164 V144 H66 V164 Z M76 164 V144 H88 V164 Z M168 164 V144 H180 V164 Z M190 164 V144 H202 V164 Z"/>
+  </g>
+  <g class="window">
+    <path d="M56 128 V112 H64 V128 Z M78 128 V112 H86 V128 Z M170 128 V112 H178 V128 Z M192 128 V112 H200 V128 Z"/>
+    <path d="M56 162 V146 H64 V162 Z M78 162 V146 H86 V162 Z M170 162 V146 H178 V162 Z M192 162 V146 H200 V162 Z"/>
+  </g>
+  <!-- the columned porch -->
+  <path class="stone ln" d="M100 112 L128 96 L156 112 Z"/>
+  <path class="stone ln" d="M100 170 V112 H156 V170 Z"/>
+  <g class="stone-side ln"><path d="M106 170 V118 H112 V170 Z M118 170 V118 H124 V170 Z M132 170 V118 H138 V170 Z M144 170 V118 H150 V170 Z"/></g>
+  <path class="window" d="M124 170 V152 A4 4 0 0 1 132 152 V170 Z"/>
+  <!-- the formal garden -->
+  <path class="sand ln" d="M40 196 L56 176 H200 L216 196 Z"/>
+  <path class="tree-dark ln" d="M46 192 L58 180 H92 L86 192 Z M210 192 L198 180 H164 L170 192 Z"/>
+  <ellipse class="water ln" cx="128" cy="186" rx="18" ry="6"/>
+  <g class="roof ln"><circle cx="62" cy="188" r="3"/><circle cx="72" cy="186" r="3"/><circle cx="194" cy="188" r="3"/><circle cx="184" cy="186" r="3"/></g>
+  <g class="gold ln"><circle cx="80" cy="188" r="3"/><circle cx="176" cy="188" r="3"/></g>
+  <g class="tree ln"><circle cx="24" cy="160" r="12"/><circle cx="232" cy="176" r="11"/><circle cx="20" cy="190" r="9"/></g>
+</svg>

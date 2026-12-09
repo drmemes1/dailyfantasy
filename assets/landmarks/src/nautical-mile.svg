@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Freeport's Nautical Mile: a row of colourful seafood shacks on wooden docks over the canal, with tall pilings, a flag and a seagull. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the canal -->
+  <path class="water ln" d="M6 214 V170 Q128 160 250 170 V214 Q128 228 6 214 Z"/>
+  <path class="water-dark" d="M6 200 Q128 214 250 200 V214 Q128 228 6 214 Z" opacity=".6"/>
+  <path class="light ln-thin" d="M30 200 Q42 194 54 200 M120 206 Q132 200 144 206 M196 200 Q208 194 220 200" opacity=".9"/>
+  <!-- the dock -->
+  <path class="roof-side ln" d="M10 176 H246 V184 H10 Z"/>
+  <path class="ln-thin" d="M30 176 V184 M60 176 V184 M90 176 V184 M120 176 V184 M150 176 V184 M180 176 V184 M210 176 V184"/>
+  <g class="brick-side ln"><path d="M18 196 V150 H26 V196 Z M124 198 V150 H132 V198 Z M232 196 V150 H240 V196 Z"/></g>
+  <g class="stone"><path d="M18 150 h8 v3 h-8 z M124 150 h8 v3 h-8 z M232 150 h8 v3 h-8 z"/></g>
+  <!-- shack one: coral -->
+  <path class="stone-side ln" d="M66 176 L74 172 V132 L66 136 Z"/>
+  <path class="glass ln" d="M30 176 V136 H66 V176 Z"/>
+  <path class="roof ln" d="M26 138 L48 112 L70 138 Z"/>
+  <path class="roof-side ln" d="M48 112 L56 108 L78 134 L70 138 Z"/>
+  <path class="stone ln" d="M36 168 V148 H60 V168 Z"/>
+  <path class="window" d="M38 166 V150 H58 V166 Z"/>
+  <!-- shack two: gold, a tall one in the middle -->
+  <path class="stone-side ln" d="M168 176 L178 170 V118 L168 124 Z"/>
+  <path class="gold ln" d="M88 176 V124 H168 V176 Z"/>
+  <path class="copper ln" d="M82 126 L104 96 H152 L174 126 Z"/>
+  <path class="copper-dark ln" d="M152 96 L162 90 L184 120 L174 126 Z"/>
+  <path class="stone ln" d="M80 146 H176 L170 138 H86 Z"/>
+  <g class="window"><path d="M96 170 V152 H114 V170 Z M142 170 V152 H160 V170 Z M118 112 h20 v8 h-20 z"/></g>
+  <path class="stone ln" d="M120 176 V154 H136 V176 Z"/>
+  <!-- shack three: sky blue -->
+  <path class="stone-side ln" d="M226 176 L234 172 V136 L226 140 Z"/>
+  <path class="glass-side ln" d="M188 176 V140 H226 V176 Z"/>
+  <path class="roof ln" d="M184 142 L206 118 L230 142 Z"/>
+  <path class="window" d="M196 170 V152 H218 V170 Z"/>
+  <!-- the flag -->
+  <path class="ln-thin" d="M128 96 V64"/>
+  <path class="roof ln" d="M128 64 L148 70 L128 76 Z"/>
+  <!-- a seagull -->
+  <path class="ln-thin" d="M196 60 Q202 54 208 60 Q214 54 220 60"/>
+  <path class="ln-thin" d="M40 80 Q45 75 50 80 Q55 75 60 80"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Marble Schoolhouse: the little one-room school from long ago, built of rough grey-white marble stones, with a steep roof, a chimney, tall windows and a door in the gable end. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="112" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="112" ry="22" opacity=".35"/>
+  <!-- trees behind -->
+  <circle class="tree-dark ln" cx="44" cy="112" r="24"/>
+  <circle class="tree ln" cx="38" cy="104" r="14"/>
+  <circle class="tree-dark ln" cx="220" cy="118" r="20"/>
+  <!-- the long side wall -->
+  <path class="stone-side ln" d="M134 200 L206 168 V118 L134 150 Z"/>
+  <g class="stone-dark" opacity=".55">
+    <path d="M142 160 h12 v-6 h-12 z M160 166 h14 v-6 h-14 z M180 150 h12 v-6 h-12 z M146 182 h12 v-6 h-12 z M170 176 h14 v-6 h-14 z M190 162 h10 v-6 h-10 z M188 140 h10 v-6 h-10 z"/>
+  </g>
+  <path class="window" d="M146 172 L160 166 V146 L146 152 Z M176 158 L190 152 V132 L176 138 Z"/>
+  <path class="ln-thin" d="M153 169 V149 M183 155 V135"/>
+  <!-- the roof -->
+  <path class="roof-side ln" d="M134 150 L206 118 L176 84 L104 116 Z"/>
+  <path class="ln-thin" d="M120 133 L192 101 M112 124 L184 92"/>
+  <path class="brick ln" d="M176 94 V76 H186 V90 Z"/>
+  <!-- the gable end with the door -->
+  <path class="stone ln" d="M66 200 V150 L104 112 L134 150 V200 Z"/>
+  <g class="stone-side" opacity=".7">
+    <path d="M72 158 h14 v-7 h-14 z M92 166 h16 v-7 h-16 z M114 158 h14 v-7 h-14 z M70 176 h12 v-7 h-12 z M114 182 h14 v-7 h-14 z M94 140 h14 v-7 h-14 z M72 192 h10 v-6 h-10 z"/>
+  </g>
+  <path class="ln" fill="none" d="M62 154 L104 110 L138 152"/>
+  <path class="roof-side ln" d="M88 200 V170 A12 12 0 0 1 112 170 V200 Z"/>
+  <path class="ln-thin" d="M100 160 V200"/>
+  <circle class="window" cx="100" cy="134" r="6"/>
+  <!-- the step -->
+  <path class="stone-dark ln" d="M84 204 V200 H116 V204 Z"/>
+</svg>

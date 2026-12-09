@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Theodore Roosevelt Memorial Park: the waterfront park on Oyster Bay harbour, with a little sandy beach, a white gazebo on the lawn, a wooden pier on pilings and trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <!-- the harbour -->
+  <path class="water ln" d="M6 128 Q6 96 36 96 H220 Q250 96 250 128 V160 H6 Z"/>
+  <path class="light ln-thin" d="M30 114 Q42 108 54 114 M90 124 Q102 118 114 124 M200 110 Q212 104 224 110" opacity=".9"/>
+  <!-- far shore -->
+  <path class="grass-dark ln" d="M6 112 Q6 96 36 96 H220 Q250 96 250 112 Q200 102 150 108 Q90 100 6 112 Z"/>
+  <!-- the lawn and beach -->
+  <path class="grass ln" d="M6 214 V156 Q128 142 250 156 V214 Q128 230 6 214 Z"/>
+  <path class="sand ln" d="M6 172 V156 Q70 146 130 150 Q100 162 60 168 Q30 172 6 172 Z"/>
+  <!-- the pier -->
+  <path class="roof-side ln" d="M168 152 L196 112 H208 L184 152 Z"/>
+  <path class="ln-thin" d="M174 144 H188 M180 136 H194 M186 128 H200 M192 120 H204"/>
+  <g class="brick-side ln"><path d="M168 158 V150 H172 V158 Z M196 118 V108 H200 V118 Z M180 140 V130 H184 V140 Z"/></g>
+  <!-- the gazebo -->
+  <path class="stone ln" d="M96 196 L104 188 H156 L164 196 Z"/>
+  <path class="stone-side ln" d="M96 196 H164 V200 H96 Z"/>
+  <g class="stone ln"><path d="M106 188 V158 H110 V188 Z M128 188 V158 H132 V188 Z M150 188 V158 H154 V188 Z"/></g>
+  <path class="ln-thin" d="M108 176 H152"/>
+  <path class="roof ln" d="M96 160 L130 132 L164 160 Z"/>
+  <path class="roof-side ln" d="M130 132 L164 160 L170 156 L138 128 Z"/>
+  <path class="ln-thin" d="M130 132 V122"/>
+  <circle class="gold ln" cx="130" cy="121" r="3"/>
+  <!-- path -->
+  <path class="sand ln" d="M124 200 H136 C140 208 150 214 160 218 H140 C132 214 126 208 124 200 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="36" cy="188" r="12"/><circle cx="226" cy="168" r="11"/></g>
+  <g class="tree ln"><circle cx="58" cy="196" r="11"/><circle cx="212" cy="194" r="12"/><circle cx="236" cy="190" r="9"/></g>
+</svg>

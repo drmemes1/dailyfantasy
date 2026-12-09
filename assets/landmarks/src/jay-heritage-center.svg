@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Jay Heritage Center: the 1838 Peter Augustus Jay House, a pale Greek Revival mansion with a tall columned porch and triangular pediment, on the wide lawn where John Jay grew up, with the Sound beyond. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="108" ry="18"/>
+  <ellipse class="water ln" cx="128" cy="176" rx="122" ry="30"/>
+  <ellipse class="grass ln" cx="128" cy="204" rx="120" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="20" opacity=".35"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="150" r="18"/><circle cx="228" cy="150" r="16"/></g>
+  <g class="tree ln"><circle cx="40" cy="162" r="12"/></g>
+  <!-- the house -->
+  <path class="stone-side ln" d="M196 196 L212 188 V106 L196 114 Z"/>
+  <path class="stone ln" d="M60 196 V114 H196 V196 Z"/>
+  <path class="roof-side ln" d="M54 114 L74 98 H212 L196 114 Z"/>
+  <path class="stone-dark ln" d="M54 118 V112 H198 V118 Z"/>
+  <path class="brick ln" d="M76 98 V86 H86 V98 Z M172 98 V86 H182 V98 Z"/>
+  <!-- side windows -->
+  <path class="window" d="M68 132 h10 v16 h-10 z M68 166 h10 v16 h-10 z M178 132 h10 v16 h-10 z M178 166 h10 v16 h-10 z"/>
+  <path class="ln-thin" d="M73 132 V148 M73 166 V182 M183 132 V148 M183 166 V182"/>
+  <!-- the portico -->
+  <path class="stone ln" d="M86 122 L128 84 L170 122 Z"/>
+  <path class="stone-side" d="M98 116 L128 90 L158 116 Z" opacity=".7"/>
+  <path class="stone ln" d="M84 128 V122 H172 V128 Z"/>
+  <path class="window" d="M100 196 V140 H156 V196 Z" opacity=".55"/>
+  <path class="roof-side ln" d="M120 196 V170 H136 V196 Z"/>
+  <g class="stone ln">
+    <path d="M88 196 V128 H96 V196 Z M106 196 V128 H114 V196 Z M142 196 V128 H150 V196 Z M160 196 V128 H168 V196 Z"/>
+  </g>
+  <path class="stone-side" d="M93 128 h3 v68 h-3 z M111 128 h3 v68 h-3 z M147 128 h3 v68 h-3 z M165 128 h3 v68 h-3 z"/>
+  <path class="stone-dark ln" d="M80 204 V196 H176 V204 Z"/>
+</svg>

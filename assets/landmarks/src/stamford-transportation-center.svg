@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Stamford Transportation Center: the big station with its glass hall, the covered platform beside the rails and the glass footbridge over the tracks. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="104" ry="18"/>
+  <ellipse class="stone-side" cx="128" cy="206" rx="120" ry="28"/>
+  <!-- the station hall -->
+  <path class="steel-side ln" d="M120 172 L134 164 V70 L120 78 Z"/>
+  <path class="steel ln" d="M24 78 L38 70 H134 L120 78 Z"/>
+  <path class="stone ln" d="M24 172 V78 H120 V172 Z"/>
+  <path class="glass ln" d="M34 164 V96 H110 V164 Z"/>
+  <path class="glass-side" d="M92 96 H110 V164 H92 Z" opacity=".6"/>
+  <path class="ln-thin" d="M53 96 V164 M72 96 V164 M91 96 V164 M34 130 H110"/>
+  <circle class="light ln" cx="72" cy="87" r="6"/>
+  <path class="ln-thin" d="M72 87 V83 M72 87 H75"/>
+  <!-- the footbridge from the hall over the tracks to the stair tower -->
+  <path class="steel-side ln" d="M226 196 L236 190 V100 L226 106 Z"/>
+  <path class="steel ln" d="M206 196 V106 H226 V196 Z"/>
+  <path class="glass ln" d="M210 190 V150 H222 V190 Z"/>
+  <path class="glass ln" d="M120 104 H206 V124 H120 Z"/>
+  <path class="ln-thin" d="M140 104 V124 M160 104 V124 M180 104 V124 M200 104 V124"/>
+  <path class="steel ln" d="M118 98 H210 V104 H118 Z"/>
+  <path class="steel-side ln" d="M118 124 H208 V129 H118 Z"/>
+  <path class="steel ln" d="M202 100 H230 L236 96 H210 Z"/>
+  <!-- the platform canopy -->
+  <path class="steel ln" d="M120 150 H206 V156 H120 Z"/>
+  <path class="steel-side ln" d="M120 156 H206 V160 H120 Z"/>
+  <path class="ln" d="M140 160 V176 M186 160 V176"/>
+  <path class="stone ln" d="M6 176 H250 V182 H6 Z"/>
+  <!-- the tracks -->
+  <path class="steel-dark ln" d="M6 184 H250 V206 Q128 220 6 206 Z"/>
+  <path class="ln-thin" d="M20 186 V208 M44 186 V210 M68 186 V212 M92 186 V213 M116 186 V214 M140 186 V214 M164 186 V213 M188 186 V212 M212 186 V210 M236 186 V208" opacity=".55"/>
+  <path class="ln-thin cable" d="M6 190 H250 M6 200 H250"/>
+</svg>

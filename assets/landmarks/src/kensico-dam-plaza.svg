@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kensico Dam Plaza: the huge cut-granite wall of Kensico Dam, with its carved cornice and tall stone panels holding back the reservoir, and the wide green plaza with a round fountain at its foot. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="110" ry="16"/>
+  <!-- the reservoir peeking over the top -->
+  <path class="water ln" d="M10 74 Q128 58 246 74 V84 H10 Z"/>
+  <!-- the dam wall -->
+  <path class="stone-side ln" d="M236 170 L248 162 V80 L236 88 Z"/>
+  <path class="stone ln" d="M8 170 V88 H236 V170 Z"/>
+  <path class="stone-dark ln" d="M4 96 V84 H240 V96 Z"/>
+  <path class="stone-side" d="M8 96 H236 V102 H8 Z" opacity=".8"/>
+  <!-- carved panels and buttresses -->
+  <g class="stone-side ln">
+    <path d="M24 170 V102 H36 V170 Z M74 170 V102 H86 V170 Z M124 170 V102 H136 V170 Z M174 170 V102 H186 V170 Z M218 170 V102 H230 V170 Z"/>
+  </g>
+  <g class="ln-thin">
+    <path d="M36 120 H74 M36 138 H74 M36 156 H74 M86 120 H124 M86 138 H124 M86 156 H124 M136 120 H174 M136 138 H174 M136 156 H174 M186 120 H218 M186 138 H218 M186 156 H218"/>
+    <path d="M55 102 V120 M48 120 V138 M62 120 V138 M55 138 V156 M105 102 V120 M98 120 V138 M112 120 V138 M105 138 V156 M155 102 V120 M148 120 V138 M162 120 V138 M155 138 V156 M202 102 V120 M196 120 V138 M208 120 V138 M202 138 V156"/>
+  </g>
+  <!-- the little stone pavilions on top at each end -->
+  <path class="stone ln" d="M14 84 V68 H40 V84 Z M216 84 V68 H242 V84 Z"/>
+  <path class="roof ln" d="M10 68 L27 56 L44 68 Z M212 68 L229 56 L246 68 Z"/>
+  <path class="window" d="M23 84 V76 A4 4 0 0 1 31 76 V84 Z M225 84 V76 A4 4 0 0 1 233 76 V84 Z"/>
+  <!-- the plaza lawn -->
+  <path class="grass ln" d="M4 170 H252 L240 214 Q128 230 16 214 Z"/>
+  <path class="grass-dark" d="M10 196 H246 L240 214 Q128 230 16 214 Z" opacity=".35"/>
+  <path class="sand ln" d="M112 170 H144 L156 220 Q128 224 100 220 Z"/>
+  <!-- the round fountain -->
+  <ellipse class="stone ln" cx="128" cy="196" rx="30" ry="9"/>
+  <ellipse class="water ln" cx="128" cy="195" rx="23" ry="6"/>
+  <path class="light" d="M128 194 C124 184 126 176 128 172 C130 176 132 184 128 194 Z" opacity=".9"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="40" cy="186" r="12"/><circle cx="216" cy="186" r="12"/></g>
+  <g class="tree ln"><circle cx="70" cy="196" r="9"/><circle cx="186" cy="196" r="9"/></g>
+</svg>

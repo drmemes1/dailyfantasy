@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bruce Museum: the old cream hilltop museum with its red tile roof and arched windows, its new glass wing beside it, and the trees of Bruce Park. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="112" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="112" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <circle class="tree-dark ln" cx="34" cy="150" r="22"/>
+  <circle class="tree ln" cx="226" cy="140" r="24"/>
+  <path class="tree-dark" d="M231 118 A22 22 0 0 1 233 162 A24 24 0 0 0 231 118 Z" opacity=".9"/>
+  <!-- the new glass wing -->
+  <path class="steel-side ln" d="M224 200 L234 194 V132 L224 138 Z"/>
+  <path class="steel ln" d="M160 138 L170 132 H234 L224 138 Z"/>
+  <path class="glass ln" d="M160 200 V138 H224 V200 Z"/>
+  <path class="glass-side" d="M200 200 V138 H224 V200 Z" opacity=".6"/>
+  <path class="ln-thin" d="M176 138 V200 M192 138 V200 M208 138 V200 M160 168 H224"/>
+  <path class="steel ln" d="M156 142 V136 H228 V142 Z"/>
+  <!-- the old museum -->
+  <path class="stone-side ln" d="M150 200 L164 192 V112 L150 120 Z"/>
+  <path class="stone ln" d="M40 200 V120 H150 V200 Z"/>
+  <path class="roof-side ln" d="M150 120 L164 112 L146 88 L132 96 Z"/>
+  <path class="roof ln" d="M34 122 L60 96 H132 L156 122 Z"/>
+  <path class="roof-side" d="M60 96 H132 L136 100 H62 Z" opacity=".8"/>
+  <path class="ln-thin" d="M48 114 H144 M56 106 H138"/>
+  <!-- the tower over the entrance -->
+  <path class="stone-side ln" d="M110 120 L118 115 V70 L110 75 Z"/>
+  <path class="stone ln" d="M80 120 V75 H110 V120 Z"/>
+  <path class="roof ln" d="M76 77 L95 58 L114 77 Z"/>
+  <path class="roof-side ln" d="M114 77 L122 72 L103 53 L95 58 Z"/>
+  <path class="window" d="M89 104 V92 A6 6 0 0 1 101 92 V104 Z"/>
+  <!-- arched windows -->
+  <g class="window">
+    <path d="M52 156 V140 A7 7 0 0 1 66 140 V156 Z M126 156 V140 A7 7 0 0 1 140 140 V156 Z"/>
+    <path d="M52 190 V176 A7 7 0 0 1 66 176 V190 Z M126 190 V176 A7 7 0 0 1 140 176 V190 Z"/>
+  </g>
+  <!-- the arched doorway -->
+  <path class="stone-dark ln" d="M80 200 V160 A15 15 0 0 1 110 160 V200 Z"/>
+  <path class="window" d="M85 200 V161 A10 10 0 0 1 105 161 V200 Z"/>
+  <path class="stone ln" d="M72 206 L76 200 H114 L118 206 Z"/>
+</svg>

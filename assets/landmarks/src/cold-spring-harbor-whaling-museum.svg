@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cold Spring Harbor Whaling Museum: the small white clapboard museum by the harbour, with a whale's tail rising from the water beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <!-- the harbour -->
+  <path class="water ln" d="M6 214 V130 Q6 110 36 110 H220 Q250 110 250 130 V214 Q128 230 6 214 Z"/>
+  <path class="water-dark" d="M6 196 Q128 212 250 196 V214 Q128 230 6 214 Z" opacity=".6"/>
+  <path class="light ln-thin" d="M200 140 Q212 134 224 140 M180 196 Q192 190 204 196" opacity=".9"/>
+  <!-- the lawn the museum stands on -->
+  <path class="grass ln" d="M6 214 V160 Q60 150 140 156 Q150 190 120 222 Q60 224 6 214 Z"/>
+  <!-- the museum -->
+  <path class="stone-side ln" d="M120 186 L132 178 V122 L120 130 Z"/>
+  <path class="stone ln" d="M26 186 V130 H120 V186 Z"/>
+  <path class="ln-thin" d="M26 142 H120 M26 154 H120 M26 166 H120 M26 178 H120"/>
+  <path class="roof-side ln" d="M96 96 L108 90 L134 124 L122 130 Z"/>
+  <path class="steel-dark ln" d="M18 132 L48 96 H96 L124 132 Z"/>
+  <path class="stone ln" d="M50 130 L73 104 L96 130 Z"/>
+  <circle class="window" cx="73" cy="120" r="5"/>
+  <g class="stone-side ln"><path d="M36 172 V146 H52 V172 Z M94 172 V146 H110 V172 Z"/></g>
+  <g class="window"><path d="M38 170 V148 H50 V170 Z M96 170 V148 H108 V170 Z"/></g>
+  <path class="steel-dark ln" d="M64 186 V150 H82 V186 Z"/>
+  <path class="stone ln" d="M58 152 H88 L84 146 H62 Z"/>
+  <!-- the whale's tail -->
+  <path class="steel-side ln" d="M186 178 C186 160 190 148 196 138 C186 132 172 128 162 116 C178 116 192 120 202 130 C212 120 226 116 242 116 C232 128 218 132 208 138 C214 148 218 160 218 178 Z"/>
+  <path class="steel" d="M190 176 C190 160 194 148 198 140 C190 134 178 130 170 120 C182 122 194 126 202 134 C206 128 212 124 220 122 C212 128 206 134 204 142 C206 154 208 164 208 176 Z" opacity=".8"/>
+  <path class="light ln" d="M176 180 Q202 170 228 180 Q202 188 176 180 Z"/>
+  <path class="light" d="M172 126 l4 -6 2 6 z M232 122 l4 -6 2 6 z" opacity=".9"/>
+</svg>

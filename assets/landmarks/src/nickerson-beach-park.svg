@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Nickerson Beach Park: a wide sandy ocean beach with a tall white lifeguard chair, striped umbrellas, low dunes and black-and-white shorebirds. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the ocean -->
+  <path class="water ln" d="M6 140 Q6 116 36 116 H220 Q250 116 250 140 V168 H6 Z"/>
+  <path class="water-dark" d="M6 150 H250 V168 H6 Z" opacity=".35"/>
+  <path class="light ln" d="M6 160 Q30 150 54 160 Q78 150 102 160 Q126 150 150 160 Q174 150 198 160 Q222 150 250 160 V168 H6 Z"/>
+  <path class="light ln-thin" d="M40 132 Q52 126 64 132 M170 130 Q182 124 194 130" opacity=".9"/>
+  <!-- the beach -->
+  <path class="sand ln" d="M6 214 L6 166 Q128 156 250 166 L250 214 Q128 230 6 214 Z"/>
+  <!-- low dunes at the front -->
+  <path class="stone-side ln" d="M6 214 V200 C30 190 56 192 76 202 C100 192 126 194 146 206 Q100 222 6 214 Z" opacity=".9"/>
+  <path class="grass-dark" d="M20 200 Q26 188 32 200 Z M60 198 Q66 186 72 198 Z M110 202 Q116 190 122 202 Z" opacity=".9"/>
+  <!-- the lifeguard chair -->
+  <path class="stone ln" d="M144 198 L156 120 H164 L152 198 Z"/>
+  <path class="stone ln" d="M196 198 L184 120 H192 L204 198 Z"/>
+  <path class="ln" d="M150 168 H198 M154 146 H194" fill="none"/>
+  <path class="stone ln" d="M150 124 H198 V116 H150 Z"/>
+  <path class="stone-side ln" d="M198 124 L206 118 V110 L198 116 Z"/>
+  <path class="stone ln" d="M154 116 V96 H194 V116 Z"/>
+  <path class="roof ln" d="M146 96 Q174 74 202 96 Z"/>
+  <path class="ln-thin" d="M174 82 V66"/>
+  <path class="roof ln" d="M174 66 L188 70 L174 74 Z"/>
+  <!-- umbrellas -->
+  <path class="ln-thin" d="M48 192 V170 M98 194 V172 M226 196 V174"/>
+  <path class="roof ln" d="M34 172 Q48 156 62 172 Z"/>
+  <path class="light" d="M44 170 Q48 160 52 170 Z" opacity=".9"/>
+  <path class="glass ln" d="M84 174 Q98 158 112 174 Z"/>
+  <path class="light" d="M94 172 Q98 162 102 172 Z" opacity=".9"/>
+  <path class="gold ln" d="M212 176 Q226 160 240 176 Z"/>
+  <!-- black skimmers resting on the sand -->
+  <g class="steel-dark ln">
+    <path d="M112 182 C114 176 128 174 132 180 L126 184 Z"/>
+    <path d="M216 204 C218 198 232 196 236 202 L230 206 Z"/>
+  </g>
+  <path class="flame" d="M132 179 l8 2 -8 1.5 z M236 201 l8 2 -8 1.5 z"/>
+  <path class="ln-thin" d="M120 184 V190 M224 206 V212"/>
+</svg>

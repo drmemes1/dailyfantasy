@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Walt Whitman Birthplace: the plain old shingled farmhouse with a simple gable roof, a big central chimney and small-paned windows, behind a split-rail fence. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- the chimney -->
+  <path class="brick ln" d="M118 82 V52 H138 V82 Z"/>
+  <path class="brick-side ln" d="M116 54 V48 H140 V54 Z"/>
+  <!-- the roof -->
+  <path class="roof-side ln" d="M198 116 L212 106 L190 76 L176 84 Z"/>
+  <path class="steel-dark ln" d="M36 118 L64 80 H190 L210 112 L198 118 Z"/>
+  <path class="steel-side" d="M36 118 L64 80 H76 L52 118 Z" opacity=".6"/>
+  <path class="ln-thin" d="M56 100 H200 M46 110 H206"/>
+  <!-- the house: weathered shingles -->
+  <path class="stone-side ln" d="M200 194 L212 186 V110 L200 118 Z"/>
+  <path class="stone-dark ln" d="M40 194 V118 H200 V194 Z"/>
+  <path class="ln-thin" d="M40 130 H200 M40 142 H200 M40 154 H200 M40 166 H200 M40 178 H200"/>
+  <!-- small-paned windows with white frames -->
+  <g class="stone ln"><path d="M54 152 V124 H76 V152 Z M92 152 V124 H114 V152 Z M144 152 V124 H166 V152 Z M54 188 V160 H76 V188 Z M144 188 V160 H166 V188 Z"/></g>
+  <g class="window"><path d="M57 149 V127 H73 V149 Z M95 149 V127 H111 V149 Z M147 149 V127 H163 V149 Z M57 185 V163 H73 V185 Z M147 185 V163 H163 V185 Z"/></g>
+  <path class="ln-thin" d="M65 127 V149 M57 138 H73 M103 127 V149 M95 138 H111 M155 127 V149 M147 138 H163 M65 163 V185 M57 174 H73 M155 163 V185 M147 174 H163"/>
+  <path class="stone ln" d="M98 194 V160 H122 V194 Z"/>
+  <path class="steel-dark" d="M101 194 V163 H119 V194 Z"/>
+  <!-- split-rail fence -->
+  <g class="brick-side ln"><path d="M14 216 V194 H19 V216 Z M70 216 V196 H75 V216 Z M130 218 V198 H135 V218 Z M190 216 V196 H195 V216 Z M238 214 V194 H243 V214 Z"/></g>
+  <path class="roof-side ln" d="M16 200 L72 202 L132 204 L192 202 L240 200 V204 L192 206 L132 208 L72 206 L16 204 Z"/>
+  <path class="roof-side ln" d="M16 208 L72 210 L132 212 L192 210 L240 208 V212 L192 214 L132 216 L72 214 L16 212 Z"/>
+  <g class="tree ln"><circle cx="224" cy="160" r="14"/><circle cx="22" cy="166" r="11"/></g>
+  <g class="tree-dark ln"><circle cx="234" cy="140" r="10"/></g>
+</svg>

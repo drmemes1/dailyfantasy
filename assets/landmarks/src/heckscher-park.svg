@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Heckscher Park: the town park with its duck pond and trees, and the small white columned Heckscher Museum of Art at the far end. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <ellipse class="grass ln" cx="128" cy="180" rx="122" ry="40"/>
+  <ellipse class="grass-dark" cx="128" cy="190" rx="118" ry="30" opacity=".3"/>
+  <!-- the museum -->
+  <path class="stone-side ln" d="M188 140 L200 132 V82 L188 90 Z"/>
+  <path class="stone ln" d="M68 140 V90 H188 V140 Z"/>
+  <path class="stone-side ln" d="M64 92 L74 82 H196 L188 92 Z"/>
+  <path class="stone ln" d="M62 98 V90 H192 V98 Z"/>
+  <!-- the columned porch -->
+  <path class="stone ln" d="M96 98 L128 78 L160 98 Z"/>
+  <path class="stone-side" d="M108 96 L128 84 L148 96 Z" opacity=".6"/>
+  <g class="stone-side ln"><path d="M100 140 V100 H106 V140 Z M114 140 V100 H120 V140 Z M136 140 V100 H142 V140 Z M150 140 V100 H156 V140 Z"/></g>
+  <path class="steel-dark ln" d="M122 140 V114 H134 V140 Z"/>
+  <path class="stone-dark" d="M68 112 h28 v3 h-28 z M160 112 h28 v3 h-28 z" opacity=".55"/>
+  <g class="window"><path d="M76 134 V120 H88 V134 Z M168 134 V120 H180 V134 Z"/></g>
+  <path class="stone ln" d="M60 146 V140 H196 V146 Z"/>
+  <!-- the pond -->
+  <path class="water ln" d="M40 178 C40 162 80 156 128 156 C176 156 214 162 214 178 C214 196 176 204 128 204 C80 204 40 196 40 178 Z"/>
+  <path class="water-dark" d="M50 188 C70 200 110 202 140 200 C100 206 60 200 50 188 Z" opacity=".7"/>
+  <path class="light ln-thin" d="M150 170 Q160 166 170 170" opacity=".9"/>
+  <!-- ducks -->
+  <g class="stone ln"><path d="M94 180 C94 174 108 174 110 180 Z"/><path d="M120 190 C120 184 134 184 136 190 Z"/></g>
+  <g class="copper ln"><circle cx="96" cy="174" r="3.5"/><circle cx="122" cy="184" r="3.5"/></g>
+  <path class="gold" d="M90 173 l3 1.5 -3 1.5 z M116 183 l3 1.5 -3 1.5 z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="150" r="14"/><circle cx="228" cy="150" r="13"/></g>
+  <g class="tree ln"><circle cx="46" cy="132" r="13"/><circle cx="214" cy="130" r="12"/><circle cx="232" cy="184" r="11"/><circle cx="22" cy="184" r="10"/></g>
+</svg>

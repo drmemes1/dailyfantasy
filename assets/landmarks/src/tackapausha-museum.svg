@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Tackapausha Museum and Preserve: the small nature museum tucked into the woods, beside a pond with a turtle on a log and trails into the trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="118" ry="24" opacity=".35"/>
+  <!-- woods behind -->
+  <g class="tree-dark ln">
+    <circle cx="36" cy="112" r="20"/><circle cx="82" cy="92" r="22"/><circle cx="180" cy="90" r="22"/><circle cx="224" cy="114" r="20"/>
+  </g>
+  <g class="tree ln">
+    <circle cx="58" cy="104" r="18"/><circle cx="130" cy="84" r="22"/><circle cx="204" cy="102" r="18"/>
+  </g>
+  <!-- the museum -->
+  <path class="stone-side ln" d="M174 172 L188 164 V116 L174 124 Z"/>
+  <path class="brick ln" d="M66 172 V124 H174 V172 Z"/>
+  <path class="roof-side ln" d="M150 96 L182 126 L196 118 L164 88 Z"/>
+  <path class="roof ln" d="M58 126 L90 96 H150 L182 126 Z"/>
+  <path class="stone ln" d="M62 130 V124 H178 V130 Z"/>
+  <g class="stone ln"><path d="M76 160 V138 H96 V160 Z M144 160 V138 H164 V160 Z"/></g>
+  <g class="window"><path d="M78 158 V140 H94 V158 Z M146 158 V140 H162 V158 Z"/></g>
+  <path class="stone ln" d="M110 172 V140 H130 V172 Z"/>
+  <path class="steel-dark" d="M113 172 V143 H127 V172 Z"/>
+  <!-- trail -->
+  <path class="sand ln" d="M112 172 L130 172 C136 186 150 196 176 204 L160 210 C134 200 116 190 112 172 Z"/>
+  <!-- pond with a turtle on a log -->
+  <ellipse class="water ln" cx="70" cy="196" rx="44" ry="14"/>
+  <path class="water-dark" d="M32 200 Q70 214 108 200 Q70 210 32 200 Z" opacity=".7"/>
+  <path class="brick-side ln" d="M50 196 L88 190 L90 195 L52 201 Z"/>
+  <path class="copper ln" d="M62 194 C62 186 80 184 82 192 Z"/>
+  <circle class="copper ln" cx="85" cy="190" r="3"/>
+  <path class="ln-thin" d="M66 192 L72 187 M72 192 L77 187"/>
+  <g class="tree ln"><circle cx="222" cy="176" r="12"/><circle cx="200" cy="188" r="9"/></g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Glen Island Park: the island in Long Island Sound with its old stone castle towers and battlements on the hill, a sandy beach in front and water all around. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="18"/>
+  <ellipse class="water ln" cx="128" cy="204" rx="124" ry="30"/>
+  <ellipse class="water-dark" cx="128" cy="214" rx="120" ry="18" opacity=".5"/>
+  <path class="light" d="M14 208 h16 v2 h-16 z M222 200 h18 v2 h-18 z M200 222 h16 v2 h-16 z" opacity=".6"/>
+  <!-- the island -->
+  <path class="grass ln" d="M24 196 C30 150 80 132 128 130 C180 130 226 150 234 194 C200 206 60 208 24 196 Z"/>
+  <path class="grass-dark" d="M30 184 C80 194 180 194 230 182 L234 194 C200 206 60 208 24 196 Z" opacity=".4"/>
+  <!-- the sandy beach -->
+  <path class="sand ln" d="M40 196 C70 184 130 182 196 188 C210 190 222 194 228 198 C190 212 70 212 40 196 Z"/>
+  <!-- back wall of the castle -->
+  <path class="stone-side ln" d="M76 150 V118 H180 V150 Z"/>
+  <path class="stone-dark" d="M76 118 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 Z" opacity=".8"/>
+  <!-- the left round tower -->
+  <path class="stone-side ln" d="M94 166 V84 H106 V166 Z"/>
+  <path class="stone ln" d="M66 166 V84 H94 V166 Z"/>
+  <path class="stone ln" d="M62 84 V72 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v12 Z"/>
+  <path class="stone-side" d="M98 72 h6 v12 h-6 z" opacity=".9"/>
+  <path class="window" d="M76 96 V90 A4 4 0 0 1 84 90 V96 Z M76 124 V116 A4 4 0 0 1 84 116 V124 Z"/>
+  <path class="ln-thin" d="M66 108 H106 M66 140 H106"/>
+  <!-- the tall middle tower -->
+  <path class="stone-side ln" d="M150 170 L158 166 V56 L150 60 Z"/>
+  <path class="stone ln" d="M118 170 V60 H150 V170 Z"/>
+  <path class="stone ln" d="M114 60 V46 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v14 Z"/>
+  <path class="stone-side" d="M152 46 h6 v14 h-6 z" opacity=".9"/>
+  <path class="window" d="M129 80 V72 A5 5 0 0 1 139 72 V80 Z M129 112 V104 A5 5 0 0 1 139 104 V112 Z"/>
+  <path class="stone-dark ln" d="M126 170 V148 A8 8 0 0 1 142 148 V170 Z"/>
+  <path class="ln-thin" d="M118 92 H150 M118 126 H150"/>
+  <!-- the right low tower -->
+  <path class="stone-side ln" d="M196 170 L204 166 V100 L196 104 Z"/>
+  <path class="stone ln" d="M166 170 V104 H196 V170 Z"/>
+  <path class="stone ln" d="M162 104 V92 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v12 Z"/>
+  <path class="window" d="M176 124 V116 A5 5 0 0 1 186 116 V124 Z"/>
+  <path class="ln-thin" d="M166 140 H196"/>
+  <!-- low wall in front -->
+  <path class="stone ln" d="M60 176 V164 H206 V176 Z"/>
+  <path class="stone-side" d="M60 172 H206 V176 H60 Z" opacity=".8"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="42" cy="168" r="12"/><circle cx="218" cy="166" r="12"/></g>
+  <g class="tree ln"><circle cx="52" cy="176" r="9"/><circle cx="226" cy="176" r="9"/></g>
+</svg>

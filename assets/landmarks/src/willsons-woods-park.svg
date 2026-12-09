@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Willson's Woods Park: the big wave pool in the woods, its blue water rolling in stripes of waves toward the shallow end, with lifeguard chairs and tall trees all around. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="110" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="26" opacity=".35"/>
+  <!-- woods behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="110" r="22"/><circle cx="76" cy="96" r="24"/><circle cx="128" cy="90" r="22"/><circle cx="180" cy="96" r="24"/><circle cx="226" cy="110" r="22"/></g>
+  <g class="tree ln"><circle cx="52" cy="112" r="16"/><circle cx="104" cy="104" r="16"/><circle cx="154" cy="104" r="16"/><circle cx="204" cy="112" r="16"/></g>
+  <!-- the pool deck -->
+  <path class="stone ln" d="M14 206 L40 124 H216 L242 206 Z"/>
+  <path class="stone-side ln" d="M14 206 H242 V214 H14 Z"/>
+  <!-- the deep end wall that makes the waves -->
+  <path class="stone-side ln" d="M50 130 H206 V122 H50 Z"/>
+  <!-- the pool and its waves -->
+  <path class="water ln" d="M32 198 L52 132 H204 L224 198 Z"/>
+  <path class="water-dark" d="M52 132 H204 L208 146 H48 Z" opacity=".8"/>
+  <g class="copper-light" opacity=".9">
+    <path d="M48 150 Q62 144 76 150 T104 150 T132 150 T160 150 T188 150 T210 150 V155 Q196 149 182 155 T154 155 T126 155 T98 155 T70 155 T46 155 Z"/>
+    <path d="M43 168 Q58 161 73 168 T103 168 T133 168 T163 168 T193 168 T215 168 V173 Q200 166 185 173 T155 173 T125 173 T95 173 T65 173 T41 173 Z"/>
+    <path d="M37 186 Q53 179 69 186 T101 186 T133 186 T165 186 T197 186 T221 186 V191 Q205 184 189 191 T157 191 T125 191 T93 191 T61 191 T35 191 Z"/>
+  </g>
+  <!-- ladders -->
+  <path class="ln-thin cable" d="M70 132 V142 M78 132 V142 M70 137 H78 M178 132 V142 M186 132 V142 M178 137 H186"/>
+  <!-- lifeguard chairs -->
+  <path class="ln" fill="none" d="M22 206 L26 184 M34 206 L30 184 M222 206 L226 184 M234 206 L230 184"/>
+  <path class="roof ln" d="M22 184 H34 V176 H22 Z M222 184 H234 V176 H222 Z"/>
+</svg>

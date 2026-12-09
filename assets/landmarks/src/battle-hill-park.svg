@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Battle Hill Park: the green hilltop where the Battle of White Plains was fought in 1776, with an old cannon, a stone marker and big trees on the slope. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="108" ry="16"/>
+  <!-- the hill -->
+  <path class="grass ln" d="M6 212 C30 150 70 104 128 100 C186 104 226 150 250 212 Q128 232 6 212 Z"/>
+  <path class="grass-dark" d="M128 100 C186 104 226 150 250 212 Q200 222 160 222 C190 180 180 130 128 100 Z" opacity=".35"/>
+  <!-- path up the hill -->
+  <path class="sand ln" d="M108 224 C120 196 96 176 118 150 C128 138 132 126 128 110 L134 110 C140 128 136 142 126 156 C108 180 132 198 124 224 Z"/>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="48" cy="150" r="20"/><circle cx="210" cy="152" r="18"/></g>
+  <g class="tree ln"><circle cx="40" cy="142" r="12"/><circle cx="62" cy="166" r="12"/><circle cx="200" cy="146" r="10"/></g>
+  <path class="ln" d="M48 170 V186 M210 170 V184"/>
+  <!-- the stone marker -->
+  <path class="stone-side ln" d="M178 192 L184 188 V156 L178 160 Z"/>
+  <path class="stone ln" d="M160 192 V160 H178 V192 Z"/>
+  <path class="stone ln" d="M158 160 L169 150 L180 160 Z"/>
+  <path class="copper ln" d="M164 168 h10 v10 h-10 z"/>
+  <!-- the old cannon on top -->
+  <path class="steel-dark ln" d="M92 104 L150 82 L154 92 L98 114 Z"/>
+  <circle class="steel-dark ln" cx="152" cy="87" r="5"/>
+  <circle class="steel-dark ln" cx="92" cy="109" r="5"/>
+  <path class="roof-side ln" d="M98 118 L126 106 L130 114 L102 126 Z"/>
+  <circle class="roof ln" cx="104" cy="122" r="13"/>
+  <circle class="roof-side ln" cx="104" cy="122" r="4"/>
+  <path class="ln-thin" d="M104 109 V135 M91 122 H117 M95 113 L113 131 M113 113 L95 131"/>
+  <circle class="roof ln" cx="126" cy="114" r="11"/>
+  <circle class="roof-side ln" cx="126" cy="114" r="3.5"/>
+  <path class="ln-thin" d="M126 103 V125 M115 114 H137"/>
+  <!-- a small pile of cannonballs -->
+  <g class="steel-dark ln"><circle cx="146" cy="118" r="3.5"/><circle cx="153" cy="118" r="3.5"/><circle cx="149.5" cy="112" r="3.5"/></g>
+</svg>

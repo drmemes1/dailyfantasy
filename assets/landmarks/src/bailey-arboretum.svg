@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bailey Arboretum: giant old trees of many shapes, a tall pointed evergreen, a wide spreading oak and a weeping tree, along a winding path past a little house. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="204" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="120" ry="24" opacity=".35"/>
+  <!-- the little house -->
+  <path class="stone-side ln" d="M200 178 L208 174 V150 L200 154 Z"/>
+  <path class="stone ln" d="M164 178 V154 H200 V178 Z"/>
+  <path class="roof ln" d="M158 156 L182 136 L206 156 Z"/>
+  <path class="roof-side ln" d="M182 136 L206 156 L212 152 L190 132 Z"/>
+  <path class="window" d="M172 172 V162 H182 V172 Z M188 178 V164 H194 V178 Z"/>
+  <!-- the tall pointed evergreen -->
+  <path class="brick-side ln" d="M50 196 V168 H58 V196 Z"/>
+  <path class="tree-dark ln" d="M54 24 L78 84 H66 L86 132 H72 L92 172 H16 L36 132 H22 L42 84 H30 Z"/>
+  <path class="tree" d="M54 24 L42 84 H48 L36 132 H42 L30 168 H54 Z" opacity=".45"/>
+  <!-- the wide spreading oak -->
+  <path class="brick-side ln" d="M118 200 V150 C112 140 104 134 96 132 L104 128 C112 132 118 138 122 144 C126 138 132 132 140 128 L146 132 C138 136 132 142 128 150 V200 Z"/>
+  <path class="tree ln" d="M70 120 C62 98 84 80 104 86 C110 66 146 62 156 82 C176 76 196 94 186 116 C196 130 178 146 160 138 C148 150 118 150 108 140 C90 148 66 138 70 120 Z"/>
+  <path class="tree-dark" d="M80 128 C96 140 120 142 132 136 C146 144 168 142 180 128 C176 140 160 146 150 140 C138 150 116 150 106 142 C94 146 82 140 80 128 Z" opacity=".6"/>
+  <!-- the weeping tree -->
+  <path class="brick-side ln" d="M222 200 V170 H228 V200 Z"/>
+  <path class="copper ln" d="M196 196 C192 160 202 132 225 132 C248 132 256 160 252 196 C246 184 242 176 238 172 C236 186 232 190 230 196 C228 186 222 180 216 176 C214 186 210 192 206 196 C204 186 202 180 196 196 Z"/>
+  <path class="ln-thin" d="M212 150 C208 162 208 174 210 184 M224 146 V184 M238 150 C242 162 242 174 240 184"/>
+  <!-- the path -->
+  <path class="sand ln" d="M88 220 C100 206 112 200 126 198 C146 196 156 190 164 180 L172 182 C164 196 150 202 130 204 C116 206 106 212 100 222 Z"/>
+</svg>
