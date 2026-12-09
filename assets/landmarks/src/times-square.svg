@@ -4,7 +4,7 @@
   <ellipse class="stone" cx="128" cy="208" rx="120" ry="28"/>
   <ellipse class="stone-side" cx="128" cy="214" rx="120" ry="22" opacity=".5"/>
   <!-- the street, narrowing to the bow-tie waist -->
-  <path class="stone-dark" d="M104 150 L152 150 L178 214 L78 214 Z" opacity=".35"/>
+  <path class="stone-dark" d="M104 150 L152 150 L178 214 L78 214 Z" opacity=".2"/>
   <!-- buildings on the left -->
   <path class="steel-side ln" d="M60 196 L72 190 L72 30 L60 36 Z"/>
   <path class="steel ln" d="M26 196 L60 196 L60 36 L26 36 Z"/>

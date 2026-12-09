@@ -6,32 +6,32 @@
   <ellipse class="stone-side ln" cx="128" cy="203" rx="74" ry="20"/>
   <ellipse class="stone ln" cx="128" cy="200" rx="74" ry="20"/>
   <path class="shadow" d="M156 184 L210 176 L216 190 L168 196 Z"/>
-  <path class="stone-side ln" d="M168 186 L180 180 L180 152 L168 158 Z"/>
-  <path class="stone ln" d="M86 158 L168 158 L180 152 L98 152 Z"/>
-  <path class="stone ln" d="M86 158 L168 158 L168 186 L86 186 Z"/>
-  <path class="window" d="M90.7 164 h3 v18 h-3 z M98.5 164 h3 v18 h-3 z M106.2 164 h3 v18 h-3 z M113.9 164 h3 v18 h-3 z M121.6 164 h3 v18 h-3 z M129.4 164 h3 v18 h-3 z M137.1 164 h3 v18 h-3 z M144.8 164 h3 v18 h-3 z M152.5 164 h3 v18 h-3 z M160.3 164 h3 v18 h-3 z"/>
-  <path class="stone-side ln" d="M160 160 L172 154 L172 104 L160 110 Z"/>
-  <path class="stone ln" d="M96 110 L160 110 L172 104 L108 104 Z"/>
-  <path class="stone ln" d="M96 110 L160 110 L160 160 L96 160 Z"/>
-  <path class="window" d="M99.7 116 h3 v40 h-3 z M106.4 116 h3 v40 h-3 z M113.1 116 h3 v40 h-3 z M119.8 116 h3 v40 h-3 z M126.5 116 h3 v40 h-3 z M133.2 116 h3 v40 h-3 z M139.9 116 h3 v40 h-3 z M146.6 116 h3 v40 h-3 z M153.3 116 h3 v40 h-3 z"/>
-  <path class="stone-side ln" d="M152 112 L164 106 L164 56 L152 62 Z"/>
-  <path class="stone ln" d="M104 62 L152 62 L164 56 L116 56 Z"/>
-  <path class="stone ln" d="M104 62 L152 62 L152 112 L104 112 Z"/>
-  <path class="window" d="M107.4 68 h3 v40 h-3 z M113.8 68 h3 v40 h-3 z M120.1 68 h3 v40 h-3 z M126.5 68 h3 v40 h-3 z M132.9 68 h3 v40 h-3 z M139.3 68 h3 v40 h-3 z M145.6 68 h3 v40 h-3 z"/>
-  <path class="stone-side ln" d="M146 64 L158 58 L158 6 L146 12 Z"/>
-  <path class="stone ln" d="M110 12 L146 12 L158 6 L122 6 Z"/>
-  <path class="stone ln" d="M110 12 L146 12 L146 64 L110 64 Z"/>
-  <path class="window" d="M113.5 18 h3 v42 h-3 z M120 18 h3 v42 h-3 z M126.5 18 h3 v42 h-3 z M133 18 h3 v42 h-3 z M139.5 18 h3 v42 h-3 z"/>
-  <path class="window" opacity=".8" d="M148.4 16.8 L150.8 15.6 L150.8 57.6 L148.4 58.8 Z M153.2 14.4 L155.6 13.2 L155.6 55.2 L153.2 56.4 Z"/>
-  <path class="window" opacity=".8" d="M154.4 66.8 L156.8 65.6 L156.8 105.6 L154.4 106.8 Z M159.2 64.4 L161.6 63.2 L161.6 103.2 L159.2 104.4 Z"/>
-  <path class="window" opacity=".8" d="M162.4 114.8 L164.8 113.6 L164.8 153.6 L162.4 154.8 Z M167.2 112.4 L169.6 111.2 L169.6 151.2 L167.2 152.4 Z"/>
-  <path class="window" opacity=".8" d="M170.4 162.8 L172.8 161.6 L172.8 179.6 L170.4 180.8 Z M175.2 160.4 L177.6 159.2 L177.6 177.2 L175.2 178.4 Z"/>
+  <path class="stone-side ln" d="M168 186 L180 180 L180 154 L168 160 Z"/>
+  <path class="stone ln" d="M84 160 L168 160 L180 154 L96 154 Z"/>
+  <path class="stone ln" d="M84 160 L168 160 L168 186 L84 186 Z"/>
+  <path class="window" d="M88.3 166 h3 v16 h-3 z M95.5 166 h3 v16 h-3 z M102.8 166 h3 v16 h-3 z M110 166 h3 v16 h-3 z M117.3 166 h3 v16 h-3 z M124.5 166 h3 v16 h-3 z M131.8 166 h3 v16 h-3 z M139 166 h3 v16 h-3 z M146.3 166 h3 v16 h-3 z M153.5 166 h3 v16 h-3 z M160.8 166 h3 v16 h-3 z"/>
+  <path class="window" opacity=".8" d="M170.4 164.8 L172.8 163.6 L172.8 179.6 L170.4 180.8 Z M175.2 162.4 L177.6 161.2 L177.6 177.2 L175.2 178.4 Z"/>
+  <path class="stone-side ln" d="M158 162 L170 156 L170 118 L158 124 Z"/>
+  <path class="stone ln" d="M94 124 L158 124 L170 118 L106 118 Z"/>
+  <path class="stone ln" d="M94 124 L158 124 L158 162 L94 162 Z"/>
+  <path class="window" d="M98.4 130 h3 v28 h-3 z M105.9 130 h3 v28 h-3 z M113.3 130 h3 v28 h-3 z M120.8 130 h3 v28 h-3 z M128.2 130 h3 v28 h-3 z M135.7 130 h3 v28 h-3 z M143.1 130 h3 v28 h-3 z M150.6 130 h3 v28 h-3 z"/>
+  <path class="window" opacity=".8" d="M160.4 128.8 L162.8 127.6 L162.8 155.6 L160.4 156.8 Z M165.2 126.4 L167.6 125.2 L167.6 153.2 L165.2 154.4 Z"/>
+  <path class="stone-side ln" d="M150 126 L162 120 L162 74 L150 80 Z"/>
+  <path class="stone ln" d="M102 80 L150 80 L162 74 L114 74 Z"/>
+  <path class="stone ln" d="M102 80 L150 80 L150 126 L102 126 Z"/>
+  <path class="window" d="M106.3 86 h3 v36 h-3 z M113.6 86 h3 v36 h-3 z M120.9 86 h3 v36 h-3 z M128.1 86 h3 v36 h-3 z M135.4 86 h3 v36 h-3 z M142.7 86 h3 v36 h-3 z"/>
+  <path class="window" opacity=".8" d="M152.4 84.8 L154.8 83.6 L154.8 119.6 L152.4 120.8 Z M157.2 82.4 L159.6 81.2 L159.6 117.2 L157.2 118.4 Z"/>
+  <path class="stone-side ln" d="M144 82 L156 76 L156 4 L144 10 Z"/>
+  <path class="stone ln" d="M108 10 L144 10 L156 4 L120 4 Z"/>
+  <path class="stone ln" d="M108 10 L144 10 L144 82 L108 82 Z"/>
+  <path class="window" d="M111.5 16 h3 v62 h-3 z M118 16 h3 v62 h-3 z M124.5 16 h3 v62 h-3 z M131 16 h3 v62 h-3 z M137.5 16 h3 v62 h-3 z"/>
+  <path class="window" opacity=".8" d="M146.4 14.8 L148.8 13.6 L148.8 75.6 L146.4 76.8 Z M151.2 12.4 L153.6 11.2 L153.6 73.2 L151.2 74.4 Z"/>
   <ellipse class="stone-side ln" cx="128" cy="203" rx="34" ry="9"/>
   <ellipse class="water" cx="128" cy="205" rx="29" ry="6.5"/>
   <path class="stone ln" d="M115 205 h26 v-4 h-26 z"/>
-  <path class="gold ln" d="M116 201 C118 192 126 188 132 190 C138 188 142 192 140 197 C135 194 130 195 127 198 Z"/>
-  <circle class="gold ln" cx="135" cy="186" r="3.4"/>
-  <path class="gold ln" d="M126 191 L120 184 L118 186 L124 193 Z"/>
+  <path class="gold ln" fill-rule="evenodd" d="M128 176 A14 14 0 1 1 127.9 176 Z M128 180.5 A9.5 9.5 0 1 0 128.1 180.5 Z"/>
+  <path class="gold ln" d="M118 196 C121 188 128 186 134 188 L139 183 L141 186 L136 191 C134 195 128 196 124 199 Z"/>
+  <circle class="gold ln" cx="137" cy="187" r="3.2"/>
   <path class="steel ln" d="M77 214 V184 h2 V214 Z"/>
   <circle class="gold ln" cx="78" cy="183" r="1.8"/>
   <path class="steel ln" d="M89 219 V189 h2 V219 Z"/>

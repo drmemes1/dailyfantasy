@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The Museum of Modern Art: a clean glass-and-stone block with one big glass wall, a slim tower behind and the sculpture garden in front. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="96" ry="22"/>
+  <ellipse class="grass" cx="128" cy="210" rx="108" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="108" ry="24" opacity=".35"/>
+  <!-- the slim tower behind -->
+  <path class="steel-side ln" d="M184 80 L194 74 V22 L184 28 Z"/>
+  <path class="steel ln" d="M148 28 L158 22 H194 L184 28 Z"/>
+  <path class="steel ln" d="M148 80 V28 H184 V80 Z"/>
+  <path class="ln-thin" d="M148 28 L184 64 M184 28 L148 64 M148 46 L166 64 L184 46 M148 46 L166 28 L184 46"/>
+  <!-- the main block -->
+  <path class="stone-side ln" d="M172 196 L188 186 V70 L172 80 Z"/>
+  <path class="stone ln" d="M44 80 L60 70 H188 L172 80 Z"/>
+  <path class="stone ln" d="M44 196 V80 H98 V196 Z"/>
+  <path class="stone-dark" d="M44 86 h54 v3 h-54 z" opacity=".55"/>
+  <g class="window">
+    <path d="M52 98 h9 v10 h-9 z M66 98 h9 v10 h-9 z M80 98 h9 v10 h-9 z"/>
+    <path d="M52 120 h9 v10 h-9 z M66 120 h9 v10 h-9 z M80 120 h9 v10 h-9 z"/>
+    <path d="M52 142 h9 v10 h-9 z M66 142 h9 v10 h-9 z M80 142 h9 v10 h-9 z"/>
+  </g>
+  <!-- the entrance canopy and lobby -->
+  <path class="window" d="M48 196 V174 H98 V196 Z"/>
+  <path class="steel-dark ln" d="M42 174 V168 H100 V174 Z"/>
+  <!-- the big glass wall -->
+  <path class="glass ln" d="M98 196 V80 H172 V196 Z"/>
+  <path class="glass-side" d="M152 81 H171 V195 H152 Z" opacity=".7"/>
+  <path class="window" d="M99 172 H171 V195 H99 Z M117 126 h18 v22 h-18 z M136 104 h17 v21 h-17 z"/>
+  <path class="ln-thin" d="M116.5 80 V196 M135 80 V196 M153.5 80 V196 M98 103 H172 M98 126 H172 M98 149 H172 M98 172 H172"/>
+  <!-- the sculpture garden -->
+  <ellipse class="stone" cx="128" cy="210" rx="92" ry="15"/>
+  <path class="water ln" d="M86 216 L152 216 L158 205 L92 205 Z"/>
+  <path class="water-dark" d="M95 212 h46 v1.6 h-46 z" opacity=".7"/>
+  <path class="gold ln" d="M164 216 C160 204 166 192 178 190 C172 196 170 206 172 216 Z"/>
+  <circle class="copper ln" cx="122" cy="200" r="7"/>
+  <circle class="stone" cx="122" cy="200" r="3"/>
+  <path class="tree-dark ln" d="M39 214 v-14 h4 v14 z"/>
+  <circle class="tree ln" cx="41" cy="190" r="15"/>
+  <path class="tree-dark" d="M44 179 A13 13 0 0 1 46 203 A15 15 0 0 0 44 179 Z" opacity=".9"/>
+  <path class="tree-dark ln" d="M211 216 v-14 h4 v14 z"/>
+  <circle class="tree ln" cx="213" cy="192" r="15"/>
+  <path class="tree-dark" d="M216 181 A13 13 0 0 1 218 205 A15 15 0 0 0 216 181 Z" opacity=".9"/>
+</svg>

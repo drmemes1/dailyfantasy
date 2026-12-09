@@ -31,7 +31,6 @@
   <path class="roof ln" d="M211 112 L225 112 L218 104 Z"/>
   <!-- tram towers -->
   <path class="steel-side ln" d="M34 158 L40 158 L36 64 L33 64 Z"/>
-  <path class="steel ln" d="M18 158 L28 158 L31 64 L28 64 Z M28 158 L34 158 L33 64 Z"/>
   <path class="steel ln" d="M20 158 L40 158 L34 64 L28 64 Z"/>
   <path class="ln-thin" d="M24 142 L36 120 M36 142 L24 120 M26 116 L34 96 M34 116 L26 96 M28 92 L33 76 M33 92 L28 76"/>
   <path class="steel-dark ln" d="M22 66 L42 66 L42 58 L22 58 Z"/>
@@ -41,8 +40,8 @@
   <path class="steel-dark ln" d="M148 82 L168 82 L168 74 L148 74 Z"/>
   <!-- the cables and the red cabin -->
   <path class="ln-thin" d="M32 60 Q96 88 158 76 M32 64 Q96 92 158 80"/>
-  <path class="ln" d="M100 86 V96"/>
-  <path class="steel-dark ln" d="M96 84 L104 86 L104 90 L96 88 Z"/>
+  <path class="ln" d="M100 82 V96"/>
+  <path class="steel-dark ln" d="M95 78 L105 79 L105 84 L95 83 Z"/>
   <path class="roof-side ln" d="M116 98 L120 96 L120 118 L116 122 Z"/>
   <path class="roof ln" d="M84 98 L116 98 L116 122 L84 122 Z"/>
   <path class="roof ln" d="M84 98 L116 98 L120 96 L88 94 Z"/>
