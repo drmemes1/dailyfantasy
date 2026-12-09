@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Cheney Hall: the grand Victorian brick hall built by Manchester's silk-mill family, with a steep slate mansard roof, tall arched windows and a small tower on the front. -->
+  <ellipse class="shadow" cx="154" cy="216" rx="98" ry="20"/>
+  <ellipse class="grass" cx="128" cy="210" rx="114" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="216" rx="114" ry="24" opacity=".35"/>
+  <ellipse class="stone-side" cx="128" cy="208" rx="96" ry="16" opacity=".7"/>
+  <!-- the hall -->
+  <path class="brick-side ln" d="M208 198 L222 189 V110 L208 119 Z"/>
+  <path class="brick ln" d="M36 198 V119 H208 V198 Z"/>
+  <path class="stone" d="M36 156 h172 v4 h-172 z"/>
+  <path class="ln-thin" d="M36 160 H208"/>
+  <!-- the mansard roof -->
+  <path class="steel-dark ln" d="M30 120 L44 84 H200 L214 120 Z"/>
+  <path class="steel-side ln" d="M200 84 L214 120 L226 111 L212 78 Z"/>
+  <path class="steel ln" d="M44 84 L56 78 H212 L200 84 Z"/>
+  <g class="stone ln"><path d="M56 118 V100 A6 6 0 0 1 68 100 V118 Z M80 118 V100 A6 6 0 0 1 92 100 V118 Z M152 118 V100 A6 6 0 0 1 164 100 V118 Z M176 118 V100 A6 6 0 0 1 188 100 V118 Z"/></g>
+  <path class="window" d="M58 116 V101 A4 4 0 0 1 66 101 V116 Z M82 116 V101 A4 4 0 0 1 90 101 V116 Z M154 116 V101 A4 4 0 0 1 162 101 V116 Z M178 116 V101 A4 4 0 0 1 186 101 V116 Z"/>
+  <!-- the front tower -->
+  <path class="brick-side ln" d="M144 198 L150 194 V66 L144 70 Z"/>
+  <path class="brick ln" d="M100 198 V70 H144 V198 Z"/>
+  <path class="steel-dark ln" d="M96 72 L104 44 H140 L148 72 Z"/>
+  <path class="steel-side ln" d="M140 44 L148 72 L154 68 L146 42 Z"/>
+  <path class="steel ln" d="M104 44 L114 30 H130 L140 44 Z"/>
+  <path class="ln" d="M122 30 V18" fill="none"/>
+  <path class="stone ln" d="M112 64 V54 A10 10 0 0 1 132 54 V64 Z"/>
+  <path class="window" d="M115 63 V55 A7 7 0 0 1 129 55 V63 Z"/>
+  <!-- tall arched windows -->
+  <g class="stone ln">
+    <path d="M46 150 V128 A7 7 0 0 1 60 128 V150 Z M68 150 V128 A7 7 0 0 1 82 128 V150 Z M162 150 V128 A7 7 0 0 1 176 128 V150 Z M184 150 V128 A7 7 0 0 1 198 128 V150 Z M112 150 V96 A10 10 0 0 1 132 96 V150 Z"/>
+    <path d="M46 190 V172 A7 7 0 0 1 60 172 V190 Z M68 190 V172 A7 7 0 0 1 82 172 V190 Z M162 190 V172 A7 7 0 0 1 176 172 V190 Z M184 190 V172 A7 7 0 0 1 198 172 V190 Z"/>
+  </g>
+  <g class="window">
+    <path d="M49 148 V129 A4 4 0 0 1 57 129 V148 Z M71 148 V129 A4 4 0 0 1 79 129 V148 Z M165 148 V129 A4 4 0 0 1 173 129 V148 Z M187 148 V129 A4 4 0 0 1 195 129 V148 Z M115 148 V97 A7 7 0 0 1 129 97 V148 Z"/>
+    <path d="M49 188 V173 A4 4 0 0 1 57 173 V188 Z M71 188 V173 A4 4 0 0 1 79 173 V188 Z M165 188 V173 A4 4 0 0 1 173 173 V188 Z M187 188 V173 A4 4 0 0 1 195 173 V188 Z"/>
+  </g>
+  <!-- the doors -->
+  <path class="stone ln" d="M108 198 V174 A14 14 0 0 1 136 174 V198 Z"/>
+  <path class="roof-side ln" d="M112 198 V175 A10 10 0 0 1 132 175 V198 Z"/>
+  <path class="ln-thin" d="M122 165 V198"/>
+</svg>
