@@ -33,11 +33,27 @@ It never reads the car's own position into the game, never sends a command, and 
 
 Unlinking deletes the blob at once. Parents can also remove Groo in the Tesla app (Security & Privacy → Third-Party Apps), which stops the tokens on Tesla's side. Changing `TESLA_CLIENT_SECRET` makes every blob unreadable: families link again.
 
+## Connecting from the car (one tap, no account)
+
+The simple way, for a family that just wants Groo to know their Tesla. Nothing to sign up for, no pairing code, no phone.
+
+1. Parked, in **Grown-ups**, the grown-up taps **Connect your Tesla**. The game sends the browser to `GET /api/tesla/login` (`CONNECT_URL` in `src/backend/tesla.ts`).
+2. The server puts a one-time value in an `HttpOnly; Secure; SameSite=Lax` cookie on `/api/tesla` (ten minutes) and sends the browser to Tesla's sign-in page with a signed state saying "car" and that value.
+3. Tesla asks the grown-up to sign in and allow vehicle information and location, then sends them to `/api/tesla/callback`. The server checks the state and that the cookie matches, so a sign-in started on another browser can't be finished in this car.
+4. It swaps the code for tokens, finds the car, makes a new random secret for this car (32 bytes), seals the tokens bound to the secret's hash, and saves them with `tesla_car_create` (only the hash of the secret is stored, in `private.tesla_car_links`). Then it sends the car to `/?tesla=linked#tesla=<secret>`.
+5. The game reads it with `takeConnectResult()`, which also cleans the address, keeps the secret on this device only (`GrooEngine.saved`), and gives `teslaCar` the token `carToken(secret)`, which is `Car <secret>`. It tells the grown-up the outcome (`CONNECT_SAYS`): linked, declined, expired, nocar, busy or failed.
+
+**Disconnect** in Grown-ups calls `forgetCarLink(secret)` (`POST /api/tesla/car {forget:true}` with `Car <secret>`), and then the game drops the secret. Clearing the browser's data also loses the secret; the link is then never used and is forgotten after 90 days. The grown-up can also remove Groo in the Tesla app.
+
+**Limits.** These functions are callable signed out, so each needs the car's secret. New links are capped per hour for everyone together (config `tesla.car_links_per_hour`, default 20), so nobody can fill the table, and reads share the same daily request cap as family links. A link nobody has used for 90 days stops working and is deleted at the next new link. The Studio's Tesla tab counts **Cars linked**.
+
+**Personal data.** No name, email or account; only Tesla's tokens (sealed) and the VIN inside the sealed blob. The car's position is never returned to the game, as for family links.
+
 ## Reading the car
 
-`POST /api/tesla/car`, from a car the family linked to Groo (`Device <secret>`) or a parent (`Bearer`, with `{family}`):
+`POST /api/tesla/car`, from a car with its own link (`Car <secret>`), a car the family linked to Groo (`Device <secret>`), or a parent (`Bearer`, with `{family}`):
 
-1. one answer per family per 20 seconds, from memory;
+1. one answer per family (or car) per 20 seconds, from memory;
 2. refresh the access token when it is about to expire (Tesla rotates refresh tokens, so the new pair is sealed and saved at once);
 3. count one request against today's budget (`tesla_spend`); over the cap → `429 {state:'budget'}` and Tesla is not asked;
 4. `GET /api/1/vehicles/{vin}/vehicle_data?endpoints=drive_state;location_data`. Asleep → `{state:'asleep'}` (408, never woken). Otherwise `{state:'online', gear, mph, heading, route}`.
