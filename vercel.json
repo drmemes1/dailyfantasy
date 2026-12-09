@@ -13,6 +13,10 @@
       "destination": "/account.html"
     },
     {
+      "source": "/home",
+      "destination": "/home.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     }
