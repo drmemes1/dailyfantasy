@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Prospect Park Carousel: an old merry-go-round with hand-carved horses inside an open-sided pavilion with a two-tier roof and a little cupola, under the park's trees. -->
+  <ellipse class="shadow" cx="152" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="208" rx="118" ry="30"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="118" ry="24" opacity=".35"/>
+  <g class="tree-dark ln"><circle cx="24" cy="146" r="18"/><circle cx="232" cy="142" r="18"/></g>
+  <g class="tree ln"><circle cx="16" cy="176" r="14"/><circle cx="240" cy="174" r="14"/></g>
+  <!-- the pavilion floor -->
+  <path class="stone-side ln" d="M34 188 L222 188 L222 196 L34 196 Z"/>
+  <path class="stone ln" d="M40 180 L216 180 L222 188 L34 188 Z"/>
+  <!-- inside: the carousel's round canopy and centre -->
+  <path class="steel-dark" d="M50 112 H206 V180 H50 Z" opacity=".55"/>
+  <path class="gold ln" d="M56 120 Q128 132 200 120 V128 Q128 140 56 128 Z"/>
+  <path class="roof ln" d="M114 132 H142 V178 H114 Z"/>
+  <g class="gold ln"><path d="M72 130 V178 h3 V130 Z M96 134 V178 h3 V134 Z M157 134 V178 h3 V134 Z M181 130 V178 h3 V130 Z"/></g>
+  <!-- the wooden horses -->
+  <g class="stone ln">
+    <path d="M60 156 C60 148 68 145 76 146 L82 140 C84 137 88 137 88 140 L87 147 C88 152 86 158 82 160 L82 168 H79 L78 162 L68 162 L67 170 H64 L64 160 C61 160 59 159 60 156 Z"/>
+    <path d="M196 156 C196 148 188 145 180 146 L174 140 C172 137 168 137 168 140 L169 147 C168 152 170 158 174 160 L174 168 H177 L178 162 L188 162 L189 170 H192 L192 160 C195 160 197 159 196 156 Z"/>
+  </g>
+  <g class="brick ln">
+    <path d="M86 164 C86 156 94 153 102 154 L108 148 C110 145 114 145 114 148 L113 155 C114 160 112 166 108 168 L108 176 H105 L104 170 L94 170 L93 178 H90 L90 168 C87 168 85 167 86 164 Z"/>
+    <path d="M170 164 C170 156 162 153 154 154 L148 148 C146 145 142 145 142 148 L143 155 C142 160 144 166 148 168 L148 176 H151 L152 170 L162 170 L163 178 H166 L166 168 C169 168 171 167 170 164 Z"/>
+  </g>
+  <!-- the pavilion posts -->
+  <g class="stone ln"><path d="M40 180 V108 h8 V180 Z M208 180 V108 h8 V180 Z"/></g>
+  <g class="stone-side"><path d="M44 108 h4 v72 h-4 z M212 108 h4 v72 h-4 z"/></g>
+  <!-- the lower roof -->
+  <path class="roof ln" d="M22 112 L64 80 H192 L234 112 Z"/>
+  <path class="roof-side" d="M192 80 L234 112 H200 L170 80 Z" opacity=".8"/>
+  <path class="stone ln" d="M22 112 H234 V118 H22 Z"/>
+  <!-- the upper roof with a row of little windows -->
+  <path class="stone ln" d="M78 80 V64 H178 V80 Z"/>
+  <g class="window"><path d="M86 68 h10 v8 h-10 z M104 68 h10 v8 h-10 z M122 68 h10 v8 h-10 z M140 68 h10 v8 h-10 z M158 68 h10 v8 h-10 z"/></g>
+  <path class="roof ln" d="M68 64 L100 42 H156 L188 64 Z"/>
+  <path class="roof-side" d="M156 42 L188 64 H164 L140 42 Z" opacity=".8"/>
+  <!-- the cupola -->
+  <path class="stone ln" d="M114 42 V32 H142 V42 Z"/>
+  <path class="roof ln" d="M110 32 L128 18 L146 32 Z"/>
+  <path class="gold ln" d="M126 18 V8 h4 V18 Z"/>
+</svg>

@@ -21825,6 +21825,230 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-heights-promenade",
+      "qid": "Q15205111",
+      "osm": false,
+      "name": "Brooklyn Heights Promenade",
+      "kind": "park",
+      "lat": 40.69737,
+      "lon": -73.99739,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "downtown-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-heights-promenade-day.png",
+        "night": "assets/landmarks/brooklyn-heights-promenade-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Promenade is a long walkway high above the water, built right on top of a big road. From it you can see the Manhattan skyline and the Statue of Liberty!",
+        "spot": "Look up high, the Brooklyn Heights Promenade!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-borough-hall",
+      "qid": "Q929403",
+      "osm": false,
+      "name": "Brooklyn Borough Hall",
+      "kind": "city_hall",
+      "lat": 40.69277,
+      "lon": -73.9903,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "downtown-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-borough-hall-day.png",
+        "night": "assets/landmarks/brooklyn-borough-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Brooklyn Borough Hall looks like an old Greek temple, with tall white columns, lots of steps and a little dome on top. Brooklyn's leaders work here.",
+        "spot": "Spot the white columns of Brooklyn Borough Hall!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-academy-of-music",
+      "qid": "Q72912",
+      "osm": false,
+      "name": "Brooklyn Academy of Music",
+      "kind": "opera_house",
+      "lat": 40.68665,
+      "lon": -73.97795,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "downtown-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-academy-of-music-day.png",
+        "night": "assets/landmarks/brooklyn-academy-of-music-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Brooklyn Academy of Music, called BAM, is a grand old theatre with big arched windows. People come here to see plays, dancing, music and movies.",
+        "spot": "Look, the big arched windows of BAM!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "brooklyn-central-library",
+      "qid": "Q5061358",
+      "osm": false,
+      "name": "Central Library, Brooklyn Public Library",
+      "kind": "library",
+      "lat": 40.67213,
+      "lon": -73.96819,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "park-slope-grand-army",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/brooklyn-central-library-day.png",
+        "night": "assets/landmarks/brooklyn-central-library-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Brooklyn's Central Library is shaped like an open book! Its tall front doors are covered in golden pictures of animals and characters from stories.",
+        "spot": "Can you see the library shaped like an open book?"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "prospect-park-carousel",
+      "qid": null,
+      "osm": true,
+      "name": "Prospect Park Carousel",
+      "kind": "carousel",
+      "lat": 40.66374,
+      "lon": -73.96423,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "park-slope-grand-army",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/prospect-park-carousel-day.png",
+        "night": "assets/landmarks/prospect-park-carousel-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This old merry-go-round in Prospect Park has wooden horses carved by hand more than 100 years ago. Round and round they go!",
+        "spot": "Look, the Prospect Park Carousel!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "marine-park",
+      "qid": "Q4120890",
+      "osm": false,
+      "name": "Marine Park",
+      "kind": "park",
+      "lat": 40.60558,
+      "lon": -73.9342,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "south-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/marine-park-day.png",
+        "night": "assets/landmarks/marine-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Marine Park is the biggest park in Brooklyn! Much of it is salt marsh, a watery meadow where crabs, fish and wading birds live.",
+        "spot": "Look for birds in the marsh at Marine Park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "plumb-beach",
+      "qid": null,
+      "osm": true,
+      "name": "Plumb Beach",
+      "kind": "beach",
+      "lat": 40.58356,
+      "lon": -73.92205,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "south-brooklyn",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/plumb-beach-day.png",
+        "night": "assets/landmarks/plumb-beach-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Plumb Beach is a small sandy beach on the bay. In late spring, horseshoe crabs crawl up onto the sand here to lay their eggs.",
+        "spot": "Look, the sand and dunes of Plumb Beach!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

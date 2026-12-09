@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Brooklyn Academy of Music: the grand old opera house with tall arched windows, colourful terra cotta trim, a deep cornice and a glass canopy over the doors. -->
+  <ellipse class="shadow" cx="154" cy="218" rx="100" ry="18"/>
+  <ellipse class="grass" cx="128" cy="210" rx="118" ry="28"/>
+  <ellipse class="stone-side" cx="128" cy="207" rx="100" ry="16" opacity=".7"/>
+  <!-- the building -->
+  <path class="stone-side ln" d="M220 198 L234 189 V62 L220 71 Z"/>
+  <path class="stone-side ln" d="M22 71 L36 62 H234 L220 71 Z"/>
+  <path class="stone ln" d="M22 198 V71 H220 V198 Z"/>
+  <!-- the cornice and the decorated band below it -->
+  <path class="stone ln" d="M18 82 V68 H224 V82 Z"/>
+  <path class="copper ln" d="M22 82 H220 V92 H22 Z"/>
+  <g class="gold"><circle cx="38" cy="87" r="3"/><circle cx="62" cy="87" r="3"/><circle cx="86" cy="87" r="3"/><circle cx="110" cy="87" r="3"/><circle cx="134" cy="87" r="3"/><circle cx="158" cy="87" r="3"/><circle cx="182" cy="87" r="3"/><circle cx="206" cy="87" r="3"/></g>
+  <g class="stone-dark"><path d="M24 74 h4 v6 h-4 z M44 74 h4 v6 h-4 z M64 74 h4 v6 h-4 z M84 74 h4 v6 h-4 z M104 74 h4 v6 h-4 z M124 74 h4 v6 h-4 z M144 74 h4 v6 h-4 z M164 74 h4 v6 h-4 z M184 74 h4 v6 h-4 z M204 74 h4 v6 h-4 z"/></g>
+  <!-- pilasters between the bays -->
+  <g class="stone-side ln"><path d="M24 92 h10 v68 h-10 z M74 92 h10 v68 h-10 z M118 92 h10 v68 h-10 z M162 92 h10 v68 h-10 z M208 92 h10 v68 h-10 z"/></g>
+  <g class="roof"><path d="M24 100 h10 v5 h-10 z M74 100 h10 v5 h-10 z M118 100 h10 v5 h-10 z M162 100 h10 v5 h-10 z M208 100 h10 v5 h-10 z"/></g>
+  <!-- the tall arched windows with coloured surrounds -->
+  <g class="roof ln">
+    <path d="M38 156 V114 A16 16 0 0 1 70 114 V156 Z M86 156 V112 A16 16 0 0 1 116 112 V156 Z M130 156 V112 A16 16 0 0 1 160 112 V156 Z M174 156 V114 A16 16 0 0 1 206 114 V156 Z"/>
+  </g>
+  <g class="window">
+    <path d="M43 156 V115 A11 11 0 0 1 65 115 V156 Z M91 156 V113 A10 10 0 0 1 111 113 V156 Z M135 156 V113 A10 10 0 0 1 155 113 V156 Z M179 156 V115 A11 11 0 0 1 201 115 V156 Z"/>
+  </g>
+  <path class="ln-thin" d="M54 104 V156 M101 102 V156 M145 102 V156 M190 104 V156 M43 132 H65 M91 132 H111 M135 132 H155 M179 132 H201"/>
+  <!-- the band over the ground floor -->
+  <path class="copper ln" d="M20 160 H222 V168 H20 Z"/>
+  <!-- ground floor doors -->
+  <g class="window"><path d="M42 176 h14 v22 h-14 z M70 176 h14 v22 h-14 z M98 176 h14 v22 h-14 z M130 176 h14 v22 h-14 z M158 176 h14 v22 h-14 z M186 176 h14 v22 h-14 z"/></g>
+  <!-- the glass canopy -->
+  <path class="glass ln" d="M56 168 H186 L196 180 H46 Z"/>
+  <path class="steel-dark ln" d="M46 180 H196 V184 H46 Z"/>
+</svg>

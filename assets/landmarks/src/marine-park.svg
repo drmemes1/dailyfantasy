@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Marine Park: Brooklyn's biggest park, a wide salt marsh of tall grasses with a winding creek, a wooden lookout walk and a white heron wading in the shallows. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="16"/>
+  <!-- the marsh -->
+  <path class="grass ln" d="M8 118 C60 104 196 104 248 118 L248 200 C190 214 66 214 8 200 Z"/>
+  <path class="grass-dark" d="M8 160 C70 150 190 150 248 160 L248 200 C190 214 66 214 8 200 Z" opacity=".35"/>
+  <!-- the creek winding through -->
+  <path class="water ln" d="M110 108 C100 124 130 132 150 140 C176 150 170 166 130 172 C96 178 70 186 60 206 L96 210 C104 196 124 190 150 186 C196 178 206 152 176 136 C156 126 132 122 136 108 Z"/>
+  <path class="water-dark" d="M68 204 C80 190 104 184 140 180 C110 188 92 196 86 208 Z" opacity=".6"/>
+  <!-- trees along the far edge -->
+  <g class="tree-dark ln"><circle cx="20" cy="110" r="10"/><circle cx="62" cy="104" r="10"/><circle cx="190" cy="104" r="10"/><circle cx="236" cy="110" r="10"/></g>
+  <g class="tree ln"><circle cx="40" cy="108" r="9"/><circle cx="84" cy="104" r="8"/><circle cx="170" cy="104" r="8"/><circle cx="214" cy="106" r="9"/></g>
+  <!-- tufts of tall marsh grass -->
+  <g class="ln-thin">
+    <path d="M24 150 L20 130 M28 150 L28 126 M32 150 L36 130 M44 168 L40 148 M48 168 L48 144 M52 168 L56 148 M200 170 L196 150 M204 170 L204 146 M208 170 L212 150 M222 140 L218 122 M226 140 L226 118 M230 140 L234 122 M30 196 L26 176 M34 196 L34 172 M38 196 L42 176 M190 200 L186 182 M194 200 L194 178 M198 200 L202 182"/>
+  </g>
+  <g class="gold"><path d="M26 128 h4 v4 h-4 z M46 142 h4 v4 h-4 z M202 144 h4 v4 h-4 z M224 116 h4 v4 h-4 z M32 170 h4 v4 h-4 z M192 176 h4 v4 h-4 z"/></g>
+  <!-- the wooden lookout walk -->
+  <path class="brick-side ln" d="M150 128 L214 128 L214 134 L150 134 Z"/>
+  <g class="brick-side ln"><path d="M154 134 v12 h4 v-12 z M178 134 v12 h4 v-12 z M206 134 v12 h4 v-12 z"/></g>
+  <path class="ln cable" fill="none" d="M150 120 H214 M150 120 V128 M172 120 V128 M194 120 V128 M214 120 V128"/>
+  <!-- a white heron in the shallows -->
+  <path class="ln-thin" d="M118 176 V162 M124 176 V162"/>
+  <path class="light ln" d="M110 160 C110 150 122 146 132 152 L128 162 C122 164 114 164 110 160 Z"/>
+  <path class="light ln" d="M128 154 C130 144 128 136 132 130 C134 126 140 126 140 130 L138 134 C134 138 134 146 132 154 Z"/>
+  <path class="gold ln" d="M139 129 L150 132 L139 133 Z"/>
+</svg>
