@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- High Bridge: New York City's oldest bridge, built to carry the Croton Aqueduct water; tall stone piers with round arches at each end and one wide steel arch over the Harlem River in the middle, with a walkway on top. -->
+  <ellipse class="shadow" cx="146" cy="216" rx="108" ry="18"/>
+  <ellipse class="grass" cx="128" cy="206" rx="124" ry="30"/>
+  <path class="water ln" d="M58 230 C80 206 176 206 198 230 C170 236 86 236 58 230 Z"/>
+  <path class="water ln" d="M66 214 C92 196 166 196 190 214 L198 228 C170 218 86 218 58 228 Z"/>
+  <path class="water-dark" d="M70 222 C100 214 160 214 188 222 L196 228 C170 220 88 220 60 228 Z" opacity=".5"/>
+  <!-- the walkway deck on top -->
+  <path class="stone ln" d="M4 96 H252 L256 90 H8 Z"/>
+  <path class="stone-side ln" d="M4 96 H252 V104 H4 Z"/>
+  <path class="ln-thin cable" d="M8 84 H252 M20 84 V90 M40 84 V90 M60 84 V90 M80 84 V90 M100 84 V90 M120 84 V90 M140 84 V90 M160 84 V90 M180 84 V90 M200 84 V90 M220 84 V90 M240 84 V90"/>
+  <!-- the steel arch over the river -->
+    <path class="steel ln" d="M80 214 C80 160 100 116 128 112 C156 116 176 160 176 214 L168 214 C168 166 150 126 128 122 C106 126 88 166 88 214 Z"/>
+  <path class="steel-side" d="M168 214 C168 166 150 126 128 122 L128 117 C153 121 172 162 172 214 Z" opacity=".8"/>
+  <path class="ln-thin cable" d="M94 104 V146 M106 104 V128 M117 104 V118 M139 104 V118 M150 104 V128 M162 104 V146"/>
+  <!-- stone arches at each end -->
+  <path class="stone ln" fill-rule="evenodd" d="M4 104 H80 V214 H4 Z M10 214 V150 A10 10 0 0 1 30 150 V214 Z M44 214 V150 A10 10 0 0 1 64 150 V214 Z"/>
+  <path class="stone ln" fill-rule="evenodd" d="M176 104 H252 V214 H176 Z M192 214 V150 A10 10 0 0 1 212 150 V214 Z M226 214 V150 A10 10 0 0 1 246 150 V214 Z"/>
+  <path class="stone-side" d="M30 214 V150 A10 10 0 0 0 27 143 V214 Z M64 214 V150 A10 10 0 0 0 61 143 V214 Z M212 214 V150 A10 10 0 0 0 209 143 V214 Z M246 214 V150 A10 10 0 0 0 243 143 V214 Z" opacity=".9"/>
+  <path class="stone-dark" d="M4 120 h76 v3 h-76 z M176 120 h76 v3 h-76 z" opacity=".5"/>
+  <path class="stone-side ln" d="M80 104 H84 V214 H80 Z M172 104 H176 V214 H172 Z"/>
+</svg>

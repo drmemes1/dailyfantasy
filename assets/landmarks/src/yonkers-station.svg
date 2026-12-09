@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Yonkers station: the grand 1911 Beaux-Arts station by the Hudson; pale walls, a red tile hipped roof, three tall arched windows and stone trim, with the train tracks and the river beside it. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <!-- the river behind -->
+  <path class="water ln" d="M12 176 C10 158 40 146 128 146 C216 146 246 158 244 176 Z"/>
+  <path class="light" d="M30 162 h20 M204 160 h20" stroke-width="1.6" opacity=".6"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="28"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="22" opacity=".35"/>
+  <!-- the station -->
+  <path class="stone-side ln" d="M196 184 L210 175 V96 L196 105 Z"/>
+  <path class="stone ln" d="M60 184 V105 H196 V184 Z"/>
+  <path class="stone-side ln" d="M56 109 V101 H200 V109 Z"/>
+  <path class="stone-dark" d="M60 170 h136 v4 h-136 z" opacity=".5"/>
+  <!-- the red tile hipped roof -->
+  <path class="roof ln" d="M50 101 H206 L180 66 H76 Z"/>
+  <path class="roof-side ln" d="M206 101 L218 93 L192 60 L180 66 Z"/>
+  <path class="ln-thin" d="M70 90 H186 M80 78 H176" opacity=".4"/>
+  <!-- three tall arched windows with stone surrounds -->
+  <g class="stone-side ln"><path d="M72 170 V132 A13 13 0 0 1 98 132 V170 Z M115 170 V128 A13 13 0 0 1 141 128 V170 Z M158 170 V132 A13 13 0 0 1 184 132 V170 Z"/></g>
+  <g class="window"><path d="M76 168 V132 A9 9 0 0 1 94 132 V168 Z M119 168 V128 A9 9 0 0 1 137 128 V168 Z M162 168 V132 A9 9 0 0 1 180 132 V168 Z"/></g>
+  <path class="ln-thin" d="M76 146 H94 M119 144 H137 M162 146 H180 M85 132 V168 M128 128 V168 M171 132 V168"/>
+  <path class="stone ln" d="M122 119 L128 113 L134 119 Z"/>
+  <!-- the platform and tracks in front -->
+  <path class="stone-side ln" d="M30 184 H226 L232 194 H24 Z"/>
+  <path class="steel-dark ln" d="M18 198 H238 L242 214 H14 Z"/>
+  <path class="ln-thin cable" d="M16 203 H240 M15 209 H241"/>
+  <path class="ln-thin" d="M30 198 L28 214 M50 198 L49 214 M70 198 L69 214 M90 198 L90 214 M110 198 L110 214 M130 198 L130 214 M150 198 L150 214 M170 198 L171 214 M190 198 L191 214 M210 198 L211 214 M228 198 L230 214" opacity=".5"/>
+</svg>

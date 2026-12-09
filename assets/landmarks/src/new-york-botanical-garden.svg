@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- New York Botanical Garden: the white Victorian glasshouse (the Haupt Conservatory) with its big glass dome and curved glass wings, a reflecting pool and flower beds in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="122" ry="34"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="122" ry="26" opacity=".35"/>
+  <!-- the wings: long curved glass roofs on white walls -->
+  <path class="stone-side ln" d="M226 170 L236 164 V140 L226 146 Z"/>
+  <path class="stone ln" d="M20 170 V146 H226 V170 Z"/>
+  <path class="glass-side ln" d="M226 146 L236 140 C236 128 230 120 220 118 L210 124 Z"/>
+  <path class="glass ln" d="M20 146 C20 132 30 124 46 124 H210 C220 124 226 132 226 146 Z"/>
+  <path class="ln-thin" d="M36 146 V128 M56 146 V124 M76 146 V124 M180 146 V124 M200 146 V124 M216 146 V130"/>
+  <path class="light" d="M30 138 C32 132 38 128 46 128 H70 V131 H46 C40 131 34 134 33 138 Z" opacity=".6"/>
+  <g class="window"><path d="M28 152 h8 v12 h-8 z M44 152 h8 v12 h-8 z M60 152 h8 v12 h-8 z M76 152 h8 v12 h-8 z M172 152 h8 v12 h-8 z M188 152 h8 v12 h-8 z M204 152 h8 v12 h-8 z"/></g>
+  <!-- the central drum and dome -->
+  <path class="stone-side ln" d="M164 172 L172 167 V112 L164 117 Z"/>
+  <path class="stone ln" d="M92 172 V117 H164 V172 Z"/>
+  <g class="glass ln"><path d="M98 166 V124 H110 V166 Z M116 166 V124 H128 V166 Z M134 166 V124 H146 V166 Z M152 166 V124 H160 V166 Z"/></g>
+  <path class="stone ln" d="M88 118 H168 V110 H88 Z"/>
+  <path class="glass ln" d="M94 110 C94 74 108 50 128 50 C148 50 162 74 162 110 Z"/>
+  <path class="glass-side" d="M140 54 C154 62 160 84 160 110 H146 C146 86 144 66 140 54 Z"/>
+  <path class="ln-thin" d="M128 50 V110 M112 58 C106 74 104 92 105 110 M144 58 C150 74 152 92 151 110 M98 90 H158 M95 102 H161 M106 70 H150"/>
+  <path class="light" d="M104 92 C104 76 110 64 118 58 C114 70 110 82 110 96 Z" opacity=".6"/>
+  <!-- the little lantern on top -->
+  <path class="stone ln" d="M121 50 V40 H135 V50 Z"/>
+  <path class="glass ln" d="M120 40 C120 32 136 32 136 40 Z"/>
+  <path class="ln-thin" d="M128 33 V26"/>
+  <!-- the reflecting pool and flower beds -->
+  <path class="stone ln" d="M70 196 L186 196 L196 184 L80 184 Z"/>
+  <path class="water ln" d="M78 193 L182 193 L189 186 L85 186 Z"/>
+  <path class="light" d="M100 190 h20 M140 189 h18" stroke-width="1.5" opacity=".7"/>
+  <g class="roof ln"><ellipse cx="44" cy="190" rx="18" ry="6"/><ellipse cx="214" cy="190" rx="18" ry="6"/></g>
+  <g class="gold"><circle cx="36" cy="189" r="2.5"/><circle cx="46" cy="191" r="2.5"/><circle cx="54" cy="188" r="2"/><circle cx="206" cy="189" r="2.5"/><circle cx="216" cy="191" r="2.5"/><circle cx="224" cy="188" r="2"/></g>
+</svg>

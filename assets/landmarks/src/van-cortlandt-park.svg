@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Van Cortlandt Park: the old fieldstone Van Cortlandt House from the 1700s with its brick window trim, beside the park lake among big trees. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="18"/>
+  <ellipse class="grass" cx="128" cy="204" rx="122" ry="38"/>
+  <ellipse class="grass-dark" cx="128" cy="212" rx="122" ry="28" opacity=".3"/>
+  <!-- the lake in front -->
+  <path class="water ln" d="M24 206 C30 188 70 182 110 186 C150 190 190 186 214 196 C230 204 214 220 180 222 C130 226 70 226 38 220 C26 216 22 212 24 206 Z"/>
+  <path class="water-dark" d="M40 216 C80 222 140 222 196 216 C186 222 120 226 60 222 Z" opacity=".7"/>
+  <path class="light" d="M70 200 h20 M150 204 h18" stroke-width="1.5" opacity=".7"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="34" cy="110" r="18"/><circle cx="222" cy="104" r="18"/></g>
+  <g class="tree ln"><circle cx="54" cy="122" r="16"/><circle cx="204" cy="120" r="16"/></g>
+  <!-- the stone house -->
+  <path class="stone-dark ln" d="M182 176 L194 168 V112 L182 120 Z"/>
+  <path class="stone-side ln" d="M70 176 V120 H182 V176 Z"/>
+  <g class="stone" opacity=".9"><path d="M74 126 h14 v6 h-14 z M96 130 h12 v6 h-12 z M150 126 h14 v6 h-14 z M168 134 h10 v6 h-10 z M76 148 h10 v6 h-10 z M160 156 h14 v6 h-14 z M74 164 h16 v6 h-16 z M122 164 h10 v6 h-10 z M100 160 h8 v5 h-8 z"/></g>
+  <!-- the roof with dormers -->
+  <path class="roof ln" d="M64 120 H188 L172 92 H80 Z"/>
+  <path class="roof-side ln" d="M188 120 L198 112 L182 86 L172 92 Z"/>
+  <g><path class="stone ln" d="M98 106 V96 L106 90 L114 96 V106 Z M142 106 V96 L150 90 L158 96 V106 Z"/>
+     <path class="window" d="M102 106 V98 h8 v8 z M146 106 V98 h8 v8 z"/></g>
+  <path class="stone-side ln" d="M84 92 V80 H94 V92 Z M162 92 V80 H172 V92 Z"/>
+  <!-- windows with brick trim -->
+  <g class="brick ln"><path d="M80 128 h16 v20 h-16 z M114 128 h16 v20 h-16 z M154 128 h16 v20 h-16 z M80 152 h16 v20 h-16 z M154 152 h16 v20 h-16 z"/></g>
+  <g class="window"><path d="M83 131 h10 v14 h-10 z M117 131 h10 v14 h-10 z M157 131 h10 v14 h-10 z M83 155 h10 v14 h-10 z M157 155 h10 v14 h-10 z"/></g>
+  <path class="brick ln" d="M114 176 V154 H134 V176 Z"/>
+  <path class="copper-dark ln" d="M118 176 V158 H130 V176 Z"/>
+  <path class="stone ln" d="M110 176 H138 V180 H110 Z"/>
+</svg>

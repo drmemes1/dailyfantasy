@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Philipse Manor Hall: the colonial Georgian manor house; red brick walls, white window trim, a tall hipped roof with dormers and a white railing along the top, chimneys, on a lawn with old trees. -->
+  <ellipse class="shadow" cx="152" cy="216" rx="100" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="24" opacity=".35"/>
+  <!-- trees -->
+  <path class="tree-dark ln" d="M22 196 v-22 h6 v22 z M228 196 v-22 h6 v22 z"/>
+  <circle class="tree ln" cx="25" cy="150" r="22"/>
+  <circle class="tree ln" cx="231" cy="150" r="20"/>
+  <!-- the brick house -->
+  <path class="brick-side ln" d="M200 196 L214 187 V102 L200 111 Z"/>
+  <path class="brick ln" d="M56 196 V111 H200 V196 Z"/>
+  <path class="ln-thin" d="M56 126 H200 M56 141 H200 M56 156 H200 M56 171 H200 M56 186 H200" opacity=".15"/>
+  <path class="stone ln" d="M52 115 V108 H204 V115 Z"/>
+  <path class="stone" d="M56 151 h144 v4 h-144 z"/>
+  <!-- the hipped roof, dormers and railing -->
+  <path class="steel-side ln" d="M48 108 H208 L184 78 H72 Z"/>
+  <path class="steel-dark ln" d="M208 108 L220 100 L196 72 L184 78 Z"/>
+  <path class="stone ln" d="M72 78 H184 V73 H72 Z"/>
+  <path class="ln-thin" d="M74 73 V66 M86 73 V66 M98 73 V66 M110 73 V66 M122 73 V66 M134 73 V66 M146 73 V66 M158 73 V66 M170 73 V66 M182 73 V66 M72 66 H184"/>
+  <g class="stone ln"><path d="M86 102 V90 L94 84 L102 90 V102 Z M120 102 V90 L128 84 L136 90 V102 Z M154 102 V90 L162 84 L170 90 V102 Z"/></g>
+  <g class="window"><path d="M90 102 V92 h8 v10 z M124 102 V92 h8 v10 z M158 102 V92 h8 v10 z"/></g>
+  <path class="brick ln" d="M76 72 V54 H88 V72 Z M168 72 V54 H180 V72 Z"/>
+  <!-- white-trimmed windows -->
+  <g class="stone ln"><path d="M66 120 h18 v26 h-18 z M96 120 h18 v26 h-18 z M142 120 h18 v26 h-18 z M172 120 h18 v26 h-18 z M119 120 h18 v26 h-18 z M66 162 h18 v26 h-18 z M96 162 h18 v26 h-18 z M142 162 h18 v26 h-18 z M172 162 h18 v26 h-18 z"/></g>
+  <g class="window"><path d="M69 123 h12 v20 h-12 z M99 123 h12 v20 h-12 z M145 123 h12 v20 h-12 z M175 123 h12 v20 h-12 z M122 123 h12 v20 h-12 z M69 165 h12 v20 h-12 z M99 165 h12 v20 h-12 z M145 165 h12 v20 h-12 z M175 165 h12 v20 h-12 z"/></g>
+  <path class="ln-thin" d="M69 133 H81 M99 133 H111 M145 133 H157 M175 133 H187 M122 133 H134 M69 175 H81 M99 175 H111 M145 175 H157 M175 175 H187"/>
+  <!-- the white front door with its little roof -->
+  <path class="stone ln" d="M116 196 V164 H140 V196 Z"/>
+  <path class="copper-dark ln" d="M120 196 V168 H136 V196 Z"/>
+  <path class="stone ln" d="M112 164 L128 154 L144 164 Z"/>
+  <path class="stone-side ln" d="M52 196 H204 V202 H52 Z"/>
+  <path class="stone-dark ln" d="M114 202 H142 V208 H114 Z"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bartow-Pell Mansion: the grey stone house from the 1840s with a low roof, tall windows and a pillared doorway, and the walled formal garden with its round fountain in front. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="104" ry="20"/>
+  <ellipse class="grass" cx="128" cy="206" rx="120" ry="32"/>
+  <ellipse class="grass-dark" cx="128" cy="214" rx="120" ry="24" opacity=".35"/>
+  <!-- trees behind -->
+  <g class="tree-dark ln"><circle cx="30" cy="110" r="18"/><circle cx="226" cy="108" r="18"/></g>
+  <!-- the stone house -->
+  <path class="stone-side ln" d="M196 160 L210 151 V66 L196 75 Z"/>
+  <path class="stone ln" d="M60 160 V75 H196 V160 Z"/>
+  <path class="ln-thin" d="M60 90 H196 M60 105 H196 M60 120 H196 M60 135 H196 M60 150 H196" opacity=".2"/>
+  <!-- low roof and cornice -->
+  <path class="steel-side ln" d="M56 75 H200 L188 62 H68 Z"/>
+  <path class="steel-dark ln" d="M200 75 L212 67 L200 56 L188 62 Z"/>
+  <path class="stone ln" d="M54 79 V73 H202 V79 Z"/>
+  <path class="stone-side ln" d="M90 62 V52 H100 V62 Z M156 62 V52 H166 V62 Z"/>
+  <!-- three rows of windows -->
+  <g class="window">
+    <path d="M70 84 h12 v8 h-12 z M98 84 h12 v8 h-12 z M146 84 h12 v8 h-12 z M174 84 h12 v8 h-12 z M122 84 h12 v8 h-12 z"/>
+    <path d="M70 100 h12 v20 h-12 z M98 100 h12 v20 h-12 z M122 100 h12 v20 h-12 z M146 100 h12 v20 h-12 z M174 100 h12 v20 h-12 z"/>
+    <path d="M70 130 h12 v22 h-12 z M98 130 h12 v22 h-12 z M146 130 h12 v22 h-12 z M174 130 h12 v22 h-12 z"/>
+  </g>
+  <!-- the pillared doorway -->
+  <path class="stone ln" d="M112 128 H144 V124 H112 Z"/>
+  <g class="stone ln"><path d="M114 160 V128 h4 v32 z M138 160 V128 h4 v32 z"/></g>
+  <path class="copper-dark ln" d="M122 160 V132 H134 V160 Z"/>
+  <path class="stone-side ln" d="M56 160 H200 V166 H56 Z"/>
+  <!-- the walled garden and fountain -->
+  <path class="stone-side ln" d="M28 210 L50 172 H206 L228 210 Z"/>
+  <path class="grass ln" d="M36 206 L55 176 H201 L220 206 Z"/>
+  <path class="sand" d="M120 176 H136 L140 206 H116 Z M48 190 H208 L211 194 H45 Z" opacity=".9"/>
+  <ellipse class="stone ln" cx="128" cy="192" rx="22" ry="8"/>
+  <ellipse class="water ln" cx="128" cy="191" rx="16" ry="5"/>
+  <path class="water ln" d="M126 191 C124 180 132 180 130 191 Z"/>
+  <g class="roof"><circle cx="70" cy="182" r="3"/><circle cx="84" cy="182" r="3"/><circle cx="172" cy="182" r="3"/><circle cx="186" cy="182" r="3"/><circle cx="66" cy="200" r="3"/><circle cx="82" cy="200" r="3"/><circle cx="174" cy="200" r="3"/><circle cx="190" cy="200" r="3"/></g>
+</svg>

@@ -4353,6 +4353,518 @@
       "reviewed": [],
       "created": "2026-12-09",
       "updated": "2026-12-09"
+    },
+    {
+      "id": "new-york-botanical-garden",
+      "qid": "Q636275",
+      "osm": false,
+      "name": "New York Botanical Garden",
+      "kind": "garden",
+      "lat": 40.86361,
+      "lon": -73.87833,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/new-york-botanical-garden-day.png",
+        "night": "assets/landmarks/new-york-botanical-garden-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The New York Botanical Garden has a giant glass greenhouse full of plants from all over the world, from desert cactuses to rainforest trees.",
+        "spot": "Look, a giant glass greenhouse!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "pelham-bay-park",
+      "qid": "Q2915654",
+      "osm": false,
+      "name": "Pelham Bay Park",
+      "kind": "park",
+      "lat": 40.8656,
+      "lon": -73.8083,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/pelham-bay-park-day.png",
+        "night": "assets/landmarks/pelham-bay-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Pelham Bay Park is the biggest park in New York City, more than three times as big as Central Park, and it even has its own beach.",
+        "spot": "Look, the city's biggest park!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "van-cortlandt-park",
+      "qid": "Q2915656",
+      "osm": false,
+      "name": "Van Cortlandt Park",
+      "kind": "park",
+      "lat": 40.8978,
+      "lon": -73.8839,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/van-cortlandt-park-day.png",
+        "night": "assets/landmarks/van-cortlandt-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Van Cortlandt Park is one of the biggest parks in New York City. It has a lake, woods and an old stone house from the 1700s that you can visit.",
+        "spot": "Look, Van Cortlandt Park and its lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bronx-whitestone-bridge",
+      "qid": "Q125543",
+      "osm": false,
+      "name": "Bronx–Whitestone Bridge",
+      "kind": "suspension_bridge",
+      "lat": 40.80111,
+      "lon": -73.82917,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bronx-whitestone-bridge-day.png",
+        "night": "assets/landmarks/bronx-whitestone-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Bronx–Whitestone Bridge is a suspension bridge: its road hangs from huge cables strung between two tall towers, joining the Bronx to Queens.",
+        "spot": "Look, the Whitestone Bridge and its tall towers!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "city-island",
+      "qid": "Q5123248",
+      "osm": false,
+      "name": "City Island",
+      "kind": "island",
+      "lat": 40.84722,
+      "lon": -73.78611,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/city-island-day.png",
+        "night": "assets/landmarks/city-island-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "City Island is a little island in the Bronx that feels like a seaside village, with boats, docks and lots of seafood restaurants.",
+        "spot": "Look, City Island, a little seaside village!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "high-bridge",
+      "qid": "Q5754953",
+      "osm": false,
+      "name": "High Bridge",
+      "kind": "arch_bridge",
+      "lat": 40.84231,
+      "lon": -73.93019,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/high-bridge-day.png",
+        "night": "assets/landmarks/high-bridge-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The High Bridge is the oldest bridge in New York City. It was built to carry fresh water into the city, and today people walk across it.",
+        "spot": "Look, the High Bridge and its stone arches!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "edgar-allan-poe-cottage",
+      "qid": "Q2998596",
+      "osm": false,
+      "name": "Edgar Allan Poe Cottage",
+      "kind": "museum",
+      "lat": 40.86551,
+      "lon": -73.89426,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/edgar-allan-poe-cottage-day.png",
+        "night": "assets/landmarks/edgar-allan-poe-cottage-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "This little white farmhouse was the home of Edgar Allan Poe, the writer of a famous spooky poem about a talking raven.",
+        "spot": "Look, Edgar Allan Poe's little white cottage!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "wave-hill",
+      "qid": "Q3089144",
+      "osm": false,
+      "name": "Wave Hill",
+      "kind": "garden",
+      "lat": 40.89861,
+      "lon": -73.91306,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/wave-hill-day.png",
+        "night": "assets/landmarks/wave-hill-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Wave Hill is a hilltop garden with a grand old house, greenhouses and a wide view across the Hudson River to the tall Palisades cliffs.",
+        "spot": "Look, Wave Hill's gardens above the river!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "fort-schuyler",
+      "qid": "Q5471994",
+      "osm": false,
+      "name": "Fort Schuyler",
+      "kind": "fort",
+      "lat": 40.80527,
+      "lon": -73.79102,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/fort-schuyler-day.png",
+        "night": "assets/landmarks/fort-schuyler-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Fort Schuyler is an old stone fort with five sides, built long ago to guard the water path into New York City. Today it has a museum about ships.",
+        "spot": "Look, an old stone fort by the water!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "crotona-park",
+      "qid": "Q5188994",
+      "osm": false,
+      "name": "Crotona Park",
+      "kind": "park",
+      "lat": 40.83881,
+      "lon": -73.8924,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/crotona-park-day.png",
+        "night": "assets/landmarks/crotona-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Crotona Park has a lake called Indian Lake, lots of trees and one of the biggest outdoor swimming pools in the city.",
+        "spot": "Look, Crotona Park and Indian Lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "bartow-pell-mansion",
+      "qid": "Q4865770",
+      "osm": false,
+      "name": "Bartow-Pell Mansion",
+      "kind": "museum",
+      "lat": 40.87178,
+      "lon": -73.80564,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "the-bronx",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/bartow-pell-mansion-day.png",
+        "night": "assets/landmarks/bartow-pell-mansion-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Bartow-Pell Mansion is a grand stone house from the 1800s, with a walled garden and a fountain, inside Pelham Bay Park.",
+        "spot": "Look, a grand old stone mansion!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "hudson-river-museum",
+      "qid": "Q5928856",
+      "osm": false,
+      "name": "Hudson River Museum",
+      "kind": "museum",
+      "lat": 40.95397,
+      "lon": -73.89624,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "yonkers-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/hudson-river-museum-day.png",
+        "night": "assets/landmarks/hudson-river-museum-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "The Hudson River Museum has a planetarium where you can see the night sky on a dome, and a grand old stone mansion called Glenview.",
+        "spot": "Look, the Hudson River Museum and its tower!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "untermyer-park",
+      "qid": "Q7897589",
+      "osm": false,
+      "name": "Untermyer Park and Gardens",
+      "kind": "garden",
+      "lat": 40.96667,
+      "lon": -73.88778,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "yonkers-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/untermyer-park-day.png",
+        "night": "assets/landmarks/untermyer-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Untermyer Gardens has a big walled garden inspired by old Persian gardens, with long pools of water, and a tiny round Temple of Love on the rocks.",
+        "spot": "Look, Untermyer Gardens!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "yonkers-station",
+      "qid": "Q3098103",
+      "osm": false,
+      "name": "Yonkers station",
+      "kind": "station",
+      "lat": 40.9356,
+      "lon": -73.9023,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "yonkers-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/yonkers-station-day.png",
+        "night": "assets/landmarks/yonkers-station-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Yonkers station is a grand old train station right beside the Hudson River, where trains roll along by the water.",
+        "spot": "Look, the grand old Yonkers train station!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "philipse-manor-hall",
+      "qid": "Q7185547",
+      "osm": false,
+      "name": "Philipse Manor Hall",
+      "kind": "museum",
+      "lat": 40.93582,
+      "lon": -73.89936,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "yonkers-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/philipse-manor-hall-day.png",
+        "night": "assets/landmarks/philipse-manor-hall-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Philipse Manor Hall is a very old house from colonial times, built long before the United States became a country. Now it is a museum.",
+        "spot": "Look, a house from colonial times!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "tibbetts-brook-park",
+      "qid": "Q7800329",
+      "osm": false,
+      "name": "Tibbetts Brook Park",
+      "kind": "park",
+      "lat": 40.92131,
+      "lon": -73.87926,
+      "rot": null,
+      "notability": 0.3,
+      "links": 0,
+      "facts": {},
+      "area": "yonkers-ny",
+      "status": "published",
+      "brief": null,
+      "art": {
+        "day": "assets/landmarks/tibbetts-brook-park-day.png",
+        "night": "assets/landmarks/tibbetts-brook-park-night.png",
+        "anchor": [
+          0.5,
+          0.86
+        ],
+        "by": "hand-drawn (tools/landmark_art.mjs)"
+      },
+      "kid": {
+        "fact": "Tibbetts Brook Park has a lake with ducks and a big summer pool with water slides.",
+        "spot": "Look, Tibbetts Brook Park and its lake!"
+      },
+      "reviewed": [],
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "found": {

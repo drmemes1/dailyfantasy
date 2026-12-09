@@ -243,7 +243,7 @@
       "radiusKm": 8,
       "minLinks": 6,
       "n": 15,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "The Bronx"
       ]
@@ -300,7 +300,7 @@
       "radiusKm": 6,
       "minLinks": 3,
       "n": 12,
-      "done": null,
+      "done": "2026-12-09",
       "towns": [
         "Yonkers"
       ]

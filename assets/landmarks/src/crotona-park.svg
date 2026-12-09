@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Crotona Park: Indian Lake with its rocky shore and trees, and the big 1930s brick bathhouse beside the outdoor swimming pool. -->
+  <ellipse class="shadow" cx="150" cy="216" rx="106" ry="18"/>
+  <path class="grass ln" d="M10 120 C40 98 214 96 246 120 L248 198 C200 216 56 216 8 198 Z"/>
+  <path class="grass-dark" d="M10 172 C60 184 200 182 246 170 L248 198 C200 216 56 216 8 198 Z" opacity=".3"/>
+  <!-- the brick bathhouse with its tall arched middle -->
+  <path class="brick-side ln" d="M226 136 L234 131 V104 L226 109 Z"/>
+  <path class="brick ln" d="M120 136 V109 H226 V136 Z"/>
+  <path class="stone ln" d="M117 112 V106 H229 V112 Z"/>
+  <path class="brick-side ln" d="M188 136 L194 132 V78 L188 82 Z"/>
+  <path class="brick ln" d="M156 136 V82 H188 V136 Z"/>
+  <path class="stone ln" d="M153 86 V80 H191 V86 Z"/>
+  <path class="stone ln" d="M162 136 V104 A10 10 0 0 1 182 104 V136 Z"/>
+  <path class="window" d="M165 136 V104 A7 7 0 0 1 179 104 V136 Z"/>
+  <g class="window"><path d="M128 116 h8 v12 h-8 z M142 116 h8 v12 h-8 z M196 116 h8 v12 h-8 z M210 116 h8 v12 h-8 z"/></g>
+  <!-- the swimming pool -->
+  <path class="stone ln" d="M124 172 H238 L232 140 H130 Z"/>
+  <path class="water ln" d="M132 166 H230 L226 146 H136 Z"/>
+  <path class="ln-thin cable" d="M150 146 L148 166 M168 146 L167 166 M186 146 L186 166 M204 146 L205 166" opacity=".6"/>
+  <path class="light" d="M140 156 h14 M196 152 h14" stroke-width="1.5" opacity=".7"/>
+  <!-- Indian Lake -->
+  <path class="water ln" d="M24 156 C24 138 50 128 76 130 C100 132 112 146 108 162 C104 180 86 194 60 194 C36 194 24 174 24 156 Z"/>
+  <path class="water-dark" d="M28 172 C40 186 70 192 96 180 C88 192 72 196 58 196 C40 194 30 184 28 172 Z" opacity=".7"/>
+  <g class="stone-side ln"><ellipse cx="92" cy="140" rx="9" ry="5"/><ellipse cx="34" cy="186" rx="7" ry="4"/></g>
+  <!-- ducks -->
+  <g class="stone ln"><ellipse cx="62" cy="160" rx="6" ry="3.5"/><ellipse cx="80" cy="170" rx="5" ry="3"/></g>
+  <g class="stone ln"><circle cx="57" cy="156" r="2.5"/><circle cx="76" cy="167" r="2.2"/></g>
+  <g class="gold"><path d="M53 156 l-3 1 l3 1 z M72 167 l-3 1 l3 1 z"/></g>
+  <!-- trees -->
+  <g class="tree-dark ln"><circle cx="30" cy="116" r="14"/><circle cx="96" cy="108" r="12"/><circle cx="112" cy="190" r="10"/></g>
+  <g class="tree ln"><circle cx="54" cy="110" r="13"/><circle cx="20" cy="196" r="9"/><circle cx="234" cy="188" r="10"/><circle cx="140" cy="194" r="8"/></g>
+</svg>

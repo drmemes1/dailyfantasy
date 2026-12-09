@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Untermyer Park and Gardens: the walled garden inspired by old Persian gardens, with its long crossing water channels, tall slim trees along the walls, an open columned pavilion at the far end and the little round Temple of Love on its rocks. -->
+  <ellipse class="shadow" cx="150" cy="218" rx="106" ry="18"/>
+  <!-- the walled garden floor -->
+  <path class="grass ln" d="M24 206 L64 118 H192 L232 206 Z"/>
+  <path class="grass-dark" d="M30 194 L44 162 H212 L226 194 Z" opacity=".25"/>
+  <!-- the crossing water channels -->
+  <path class="stone ln" d="M120 118 H136 L146 206 H110 Z"/>
+  <path class="water ln" d="M123 118 H133 L140 206 H116 Z"/>
+  <path class="stone ln" d="M46 160 H210 L214 170 H42 Z"/>
+  <path class="water ln" d="M48 162 H208 L211 168 H45 Z"/>
+  <ellipse class="stone ln" cx="128" cy="165" rx="16" ry="6"/>
+  <ellipse class="water ln" cx="128" cy="165" rx="11" ry="3.5"/>
+  <!-- the walls -->
+  <path class="stone-side ln" d="M24 206 L64 118 L64 104 L20 196 Z"/>
+  <path class="stone ln" d="M64 118 H192 V104 H64 Z"/>
+  <path class="stone-side ln" d="M232 206 L192 118 L192 104 L236 196 Z"/>
+  <path class="stone-dark ln" d="M60 104 H196 L194 100 H62 Z"/>
+  <!-- the columned pavilion at the far end -->
+  <path class="stone ln" d="M100 104 V96 H156 V104 Z"/>
+  <g class="stone ln"><path d="M104 96 V70 h5 v26 z M118 96 V70 h5 v26 z M133 96 V70 h5 v26 z M147 96 V70 h5 v26 z"/></g>
+  <path class="stone ln" d="M98 70 H158 V63 H98 Z"/>
+  <path class="stone ln" d="M98 63 L128 50 L158 63 Z"/>
+  <!-- tall slim trees along the walls -->
+  <g class="tree-dark ln">
+    <path d="M44 140 C38 130 40 110 46 98 C52 110 54 130 48 140 Z"/>
+    <path d="M30 172 C24 162 26 142 32 130 C38 142 40 162 34 172 Z"/>
+    <path d="M208 140 C202 130 204 110 210 98 C216 110 218 130 212 140 Z"/>
+    <path d="M222 172 C216 162 218 142 224 130 C230 142 232 162 226 172 Z"/>
+  </g>
+  <!-- the little round Temple of Love on its rocks -->
+  <path class="stone-side ln" d="M180 214 C176 200 186 190 200 190 C214 188 230 196 234 210 C220 218 196 220 180 214 Z"/>
+  <path class="stone-dark" d="M196 206 C204 198 220 198 228 206 C220 212 204 212 196 206 Z" opacity=".5"/>
+  <path class="water ln" d="M196 192 C194 200 192 208 190 214 L196 214 C198 206 200 198 202 192 Z"/>
+  <ellipse class="stone ln" cx="212" cy="190" rx="16" ry="5"/>
+  <g class="stone ln"><path d="M199 190 V172 h3 v18 z M208 191 V172 h3 v19 z M217 191 V172 h3 v19 z M224 190 V172 h3 v18 z"/></g>
+  <path class="copper ln" d="M196 172 C196 160 228 160 228 172 Z"/>
+  <path class="stone ln" d="M195 172 H229 V175 H195 Z"/>
+</svg>
