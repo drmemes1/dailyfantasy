@@ -215,7 +215,10 @@ describe('Hey Groo: the tester car and the monthly cap', () => {
     const f = { ask: 'followup', heard: 'tell me more', age: '4-6', encounter: { kind: 'heygroo', question: 'why is the sky blue', fact: 'Sunlight scatters. Blue scatters most!' } };
     const r2 = await handleAi(post(f, tester), env, { ask: async (req) => { sent = userTurn(req); return { say: 'Air is made of tiny bits. They bounce blue light around. More here.', verdict: 'none', end: true }; }, fetch: s.f });
     expect((await r2.json()).say).toBe('Air is made of tiny bits. They bounce blue light around.');
-    expect(sent).toMatch(/grown-up asked for more/); expect(sent).toMatch(/Sunlight scatters/);
+    const t = JSON.parse(sent);
+    expect(t.task).toMatch(/DIFFERENT true fact/);
+    expect(t.alreadySaid).toBe('Sunlight scatters. Blue scatters most!');   // the last answer, as what was already said
+    expect(t.encounter.fact).toBeUndefined();                              // not as the fact to tell (that made her repeat it)
   });
   test('the speech endpoint does not take a tester pass', async () => {
     const { handleStt } = await import('../../src/server/stt');

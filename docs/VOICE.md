@@ -146,7 +146,8 @@ voice. The owner approved this for their own car first, with a $10 monthly cap.
   the second sentence (`firstSentences` in `src/engine/ai`), whatever the model sends.
 - **"Tell me more" for grown-ups.** After each answer a 5-second window opens ("Grown-ups: say "tell me more"" on screen).
   "Tell me more", "why…", "how…" or "explain…" sends `ask: 'followup'` with the question and Juniper's last answer (names
-  out); Juniper explains one new thing in two more sentences, still pitched at the youngest rider. One per answer, and it
+  out). The last answer goes as `alreadySaid` (not as the encounter's fact, which made her repeat it) and the task asks
+  for a different fact, one step further or sideways; Juniper says it in two more sentences, pitched at the youngest rider. One per answer, and it
   counts toward the 30. The last answer is held in memory only until that window closes.
 - **A thinking clip** (`hey_think`) plays at once while the answer is fetched; `hey_sorry` if it fails or is dropped.
 - **Limits:** 30 questions a trip (`hey_limit`), and every paid call from the tester car checks the month's spending first
