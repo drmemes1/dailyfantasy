@@ -410,7 +410,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Library', 'an old #/questions address opens the Library');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Finances,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 244, 247)', 'light by default (the page colour #F3F4F7)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
