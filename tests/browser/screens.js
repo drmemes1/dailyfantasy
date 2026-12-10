@@ -433,7 +433,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Library', 'an old #/questions address opens the Library');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,Review,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,Review,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Finances,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 244, 247)', 'light by default (the page colour #F3F4F7)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
@@ -478,21 +478,27 @@ module.exports = [
 
     // Configuration: range checked, note required, history kept, rollback works; locked keys can't change.
     await p.goto(U + 'admin?demo#/settings/config');
-    await p.click('text=economy.daily_earn_cap');
-    await p.fill('.modal input[aria-label="New value"]', '999999');
-    await p.fill('.modal input[aria-label=Note]', 'testing the range');
+    // Each setting is a card with its own value box, note and Save; saving asks to confirm first.
+    const cap = '#cfg-economy-daily-earn-cap';
+    await p.waitForSelector(cap);
+    await p.fill(`${cap} input[aria-label="New value for economy.daily_earn_cap"]`, '999999');
+    await p.fill(`${cap} input[aria-label="Note for economy.daily_earn_cap"]`, 'testing the range');
     await p.evaluate(() => document.querySelectorAll('.toast').forEach(t => t.remove()));
-    await p.click('.modal footer button.primary');
+    await p.click(`${cap} button:has-text("Save")`);
     await p.waitForSelector('.toast.bad');
-    c.ok(/from 0 to 5000/.test(await p.textContent('.toast.bad')), 'out-of-range value is refused');
-    await p.fill('.modal input[aria-label="New value"]', '250');
+    c.ok(/from 0 to 5000/.test(await p.textContent('.toast.bad')) && !(await p.$('.modal')), 'out-of-range value is refused before any confirmation');
+    await p.fill(`${cap} input[aria-label="New value for economy.daily_earn_cap"]`, '250');
+    await p.click(`${cap} button:has-text("Save")`);
+    await p.waitForSelector('.modal');
+    c.ok(/to 250/.test(await p.textContent('.modal')), 'the confirmation says what the value changes to: ' + await p.textContent('.modal'));
     await p.click('.modal footer button.primary');
     await p.waitForSelector('.modal', { state: 'detached' });
-    await p.waitForFunction(() => document.querySelector('tbody')?.textContent.includes('250'));
-    c.ok((await p.textContent('tbody')).includes('v1'), 'a valid value is saved as version 1');
-    await p.click('text=privacy.child_cloud_sync');
-    c.ok(/Locked/.test(await p.textContent('.modal')) && !(await p.$('.modal input[aria-label="New value"]')), 'the D2 switch is locked in the dashboard');
-    await p.click('.modal footer button');
+    await p.waitForFunction(s => /Changed \(version 1\)/.test(document.querySelector(s)?.textContent ?? '') && /Now: 250/.test(document.querySelector(s)?.textContent ?? ''), cap);
+    c.ok(true, 'a valid value is saved as version 1');
+    const locked = '#cfg-privacy-child-cloud-sync';
+    c.ok(/Locked/.test(await p.textContent(locked)) && !(await p.$(`${locked} input`)), 'the D2 switch is locked in the dashboard');
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    c.ok(wide, 'the settings fit the screen without sideways scrolling');
     await p.goto(U + 'admin?demo#/settings/audit');
     await p.waitForSelector('tbody tr');
     const log = await p.textContent('tbody');

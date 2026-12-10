@@ -1,56 +1,165 @@
-// POST /api/tts: speaks one of Juniper's checked replies with a cloud voice (Hey Groo, owner's decision, December 2026).
+// POST /api/tts: speaks one of Juniper's (or another character's) checked lines (owner's decision, December 2026).
 //
-// - One interface, CloudVoice: the endpoint never knows which provider speaks. GROO_TTS_PROVIDER picks one.
-// - The voice is a placeholder until the owner picks one from the samples: OpenAI tts-1, "nova", using the existing
-//   OPENAI_API_KEY. Changing it means adding a provider here, nothing else.
-// - Only Juniper's words go out: short text that passes the same checks as an AI reply. Never what a child said,
+// - One interface, CloudVoice: speak(text, { character, style, mode }) -> audio. The endpoint never knows the provider.
+// - ElevenLabs voices every character (ELEVENLABS_API_KEY, server only). Its best model for recorded lines, its fastest
+//   for live answers, the same voice in both. OpenAI's gpt-4o-mini-tts is the fallback only, when an ElevenLabs call fails.
+// - The Studio's narration settings (game_config_keys narration.*, read through get_public_config): the provider, a voice
+//   ID per character, the two models and their prices. A character without a voice ID speaks in Juniper's voice.
+// - Only the characters' words go out: short text that passes the same checks as an AI reply. Never what a child said,
 //   never audio, never a name. Nothing is stored; the server log gets counts and timings only.
 // - Behind the GROO_TTS kill switch, and the tester car's monthly cap (guard.ts) when the tester car calls.
+// - No key ever reaches the browser or the log.
 import { checkReply } from '../engine/ai/index.js';
 import { guard, json, metric, spend, type Env } from './guard.js';
+
+export const CHARACTERS = ['juniper', 'goblin', 'creature', 'narrator'] as const;
+export type Character = typeof CHARACTERS[number];
+export type Mode = 'recorded' | 'live';
+export interface SpeakOptions { character?: Character; style?: string; mode?: Mode }
 
 export interface CloudVoice {
   readonly name: string;
   /** Speaks the text: the audio, its type, and what it cost in millionths of a dollar. */
-  speak(text: string): Promise<{ audio: ArrayBuffer; type: string; micro: number }>;
+  speak(text: string, o?: SpeakOptions): Promise<{ audio: ArrayBuffer; type: string; micro: number; provider: string }>;
 }
 
-/** The placeholder: OpenAI's tts-1 ($15 per million characters). */
-export function openaiVoice(key: string, voice = 'nova', f: typeof fetch = fetch): CloudVoice {
+/** How Juniper speaks (owner's brief). OpenAI takes it as an instruction; ElevenLabs gets it as voice settings. */
+export const JUNIPER_STYLE = 'warm, playful storyteller for young children, unhurried, smiling, natural pauses';
+/** OpenAI's built-in voices (the fallback). */
+export const VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse', 'marin', 'cedar'] as const;
+export const TTS_MODEL = 'gpt-4o-mini-tts';
+/** gpt-4o-mini-tts: about $0.015 a minute, counted at $20 per million characters. */
+export const MICRO_PER_CHAR = 20;
+
+/** The Studio's narration settings, with the defaults the migration sets. */
+export interface Narration {
+  provider: string; model_recorded: string; model_live: string;
+  voices: Record<Character, string>; recorded_usd_per_1k: number; live_usd_per_1k: number; monthly_cap_usd: number;
+}
+export const NARRATION_DEFAULTS: Narration = {
+  provider: 'elevenlabs', model_recorded: 'eleven_v3', model_live: 'eleven_flash_v2_5',
+  voices: { juniper: '', goblin: '', creature: '', narrator: '' }, recorded_usd_per_1k: 0.10, live_usd_per_1k: 0.05, monthly_cap_usd: 20,
+};
+const VOICE_ID = /^[A-Za-z0-9]{10,40}$/, MODEL_ID = /^[a-z0-9_]{3,40}$/;
+export function narrationFrom(c: Record<string, unknown>): Narration {
+  const str = (k: string, d: string, re?: RegExp) => { const v = c['narration.' + k]; return typeof v === 'string' && (!re || re.test(v)) ? v : d; };
+  const num = (k: string, d: number) => { const v = c['narration.' + k]; return typeof v === 'number' && v >= 0 ? v : d; };
+  const D = NARRATION_DEFAULTS;
   return {
-    name: 'openai:tts-1:' + voice,
-    async speak(text) {
-      const r = await f('https://api.openai.com/v1/audio/speech', {
-        method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
-        body: JSON.stringify({ model: 'tts-1', voice, input: text, response_format: 'mp3' }),
+    provider: str('provider', D.provider), model_recorded: str('model_recorded', D.model_recorded, MODEL_ID), model_live: str('model_live', D.model_live, MODEL_ID),
+    voices: Object.fromEntries(CHARACTERS.map(ch => [ch, str('voice_' + ch, '', VOICE_ID)])) as Record<Character, string>,
+    recorded_usd_per_1k: num('recorded_usd_per_1k', D.recorded_usd_per_1k), live_usd_per_1k: num('live_usd_per_1k', D.live_usd_per_1k),
+    monthly_cap_usd: num('monthly_cap_usd', D.monthly_cap_usd),
+  };
+}
+/** A character's ElevenLabs voice: its own, else Juniper's. Empty when Juniper has none yet. */
+export const voiceFor = (n: Narration, ch: Character = 'juniper') => n.voices[ch] || n.voices.juniper;
+
+let cached: { at: number; n: Narration } | null = null;
+/** The narration settings from the Studio (cached a minute per server instance). The defaults if they can't be read. */
+export async function narration(env: Env, f: typeof fetch = fetch): Promise<Narration> {
+  if (cached && Date.now() - cached.at < 60000) return cached.n;
+  const url = env.SUPABASE_URL || env.VITE_SUPABASE_URL, key = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  let n = NARRATION_DEFAULTS;
+  try {
+    if (url && key) {
+      const r = await f(url.replace(/\/$/, '') + '/rest/v1/rpc/get_public_config', { method: 'POST', headers: { apikey: key, 'content-type': 'application/json' }, body: '{}' });
+      if (r.ok) n = narrationFrom(await r.json() as Record<string, unknown>);
+    }
+  } catch { /* the defaults */ }
+  cached = { at: Date.now(), n };
+  return n;
+}
+export const _resetNarrationCache = () => { cached = null; };
+
+/** ElevenLabs: the character's voice, the recorded or the live model. */
+export function elevenVoice(key: string, n: Narration, f: typeof fetch = fetch): CloudVoice {
+  return {
+    name: 'elevenlabs',
+    async speak(text, o = {}) {
+      const voice = voiceFor(n, o.character), live = o.mode === 'live', model = live ? n.model_live : n.model_recorded;
+      if (!key || !voice) throw new Error('elevenlabs not set up');
+      const r = await f(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
+        method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
+        // Warm and lively without drifting: a little below the middle for stability, some style.
+        body: JSON.stringify({ text, model_id: model, voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true } }),
       });
-      if (!r.ok) throw new Error('tts ' + r.status);
-      return { audio: await r.arrayBuffer(), type: 'audio/mpeg', micro: text.length * 15 };
+      if (!r.ok) throw new Error('elevenlabs ' + r.status);
+      const per1k = live ? n.live_usd_per_1k : n.recorded_usd_per_1k;
+      return { audio: await r.arrayBuffer(), type: 'audio/mpeg', micro: Math.round(text.length * per1k * 1000), provider: `elevenlabs:${model}:${voice}` };
     },
   };
 }
 
-export function pickVoice(env: Env, f?: typeof fetch): CloudVoice {
-  const p = env.GROO_TTS_PROVIDER || 'openai';
-  if (p === 'openai') return openaiVoice(env.OPENAI_API_KEY || '', env.GROO_TTS_VOICE || 'nova', f);
-  throw new Error('unknown voice provider ' + p);
+/** OpenAI's gpt-4o-mini-tts, told how Juniper speaks: the fallback. */
+export function openaiVoice(key: string, voice = 'coral', f: typeof fetch = fetch): CloudVoice {
+  return {
+    name: `openai:${TTS_MODEL}:${voice}`,
+    async speak(text, o = {}) {
+      const r = await f('https://api.openai.com/v1/audio/speech', {
+        method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
+        body: JSON.stringify({ model: TTS_MODEL, voice, input: text, instructions: o.style || JUNIPER_STYLE, response_format: 'mp3' }),
+      });
+      if (!r.ok) throw new Error('tts ' + r.status);
+      return { audio: await r.arrayBuffer(), type: 'audio/mpeg', micro: text.length * MICRO_PER_CHAR, provider: `openai:${TTS_MODEL}:${voice}` };
+    },
+  };
+}
+
+/** The first voice that answers: ElevenLabs, then OpenAI (fallback only). */
+export function withFallback(...vs: CloudVoice[]): CloudVoice {
+  return {
+    name: vs.map(v => v.name).join('>'),
+    async speak(text, o) {
+      let last: unknown;
+      for (const v of vs) { try { return await v.speak(text, o); } catch (e) { last = e; } }
+      throw last ?? new Error('no voice');
+    },
+  };
+}
+
+export async function pickVoice(env: Env, f?: typeof fetch): Promise<CloudVoice> {
+  const n = await narration(env, f);
+  const fallback = openaiVoice(env.OPENAI_API_KEY || '', env.GROO_TTS_VOICE || 'coral', f);
+  return n.provider === 'elevenlabs' ? withFallback(elevenVoice(env.ELEVENLABS_API_KEY || '', n, f), fallback) : fallback;
+}
+
+/** The owner's tester car only: ElevenLabs' current text-to-speech models (free to call), so the Studio's model settings
+ *  can name them exactly. Never returns the key. */
+async function listModels(env: Env, f: typeof fetch = fetch): Promise<Response> {
+  if (!env.ELEVENLABS_API_KEY) return json(503, { error: 'ElevenLabs is not set up' });
+  try {
+    const r = await f('https://api.elevenlabs.io/v1/models', { headers: { 'xi-api-key': env.ELEVENLABS_API_KEY } });
+    if (!r.ok) return json(502, { error: 'elevenlabs ' + r.status });
+    const list = await r.json() as Record<string, unknown>[];
+    return json(200, list.filter(m => m.can_do_text_to_speech !== false).map(m => ({
+      model_id: m.model_id, name: m.name, description: typeof m.description === 'string' ? m.description.slice(0, 300) : undefined,
+      max_characters: m.maximum_text_length_per_request ?? m.max_characters_request_subscribed_user, rates: m.model_rates, cost_factor: m.token_cost_factor,
+    })));
+  } catch { return json(502, { error: 'provider failed' }); }
 }
 
 export async function handleTts(req: Request, env: Env, deps: { voice?: CloudVoice; fetch?: typeof fetch } = {}): Promise<Response> {
   const g = await guard(req, env, 'TTS', { maxBytes: 2048, fetch: deps.fetch, tester: true });
   if (!g.ok) return json(g.status, { error: g.error });
-  let text = '';
-  try { const b = await req.json() as { text?: unknown }; text = typeof b.text === 'string' ? b.text.replace(/\s+/g, ' ').trim() : ''; }
-  catch { return json(400, { error: 'bad request' }); }
+  let text = '', o: SpeakOptions = {};
+  try {
+    const b = await req.json() as { text?: unknown; character?: unknown; mode?: unknown; models?: unknown };
+    if (b.models === true) return g.tester ? listModels(env, deps.fetch) : json(403, { error: 'tester car only' });
+    text = typeof b.text === 'string' ? b.text.replace(/\s+/g, ' ').trim() : '';
+    if (b.character != null) { if (!(CHARACTERS as readonly unknown[]).includes(b.character)) return json(400, { error: 'bad request' }); o.character = b.character as Character; }
+    if (b.mode != null) { if (b.mode !== 'recorded' && b.mode !== 'live') return json(400, { error: 'bad request' }); o.mode = b.mode; }
+    else o.mode = 'live';
+  } catch { return json(400, { error: 'bad request' }); }
   if (!text || text.length > 300) return json(400, { error: 'bad request' });
   const c = checkReply({ say: text, verdict: 'none', end: true }, { ask: 'chat', heard: '', age: 'all', encounter: { kind: 'tts' } });
   if (!c.ok) { metric({ service: 'tts', provider: 'filter', ok: false, ms: 0, why: c.why }); return json(422, { error: 'not spoken', why: c.why }); }
-  const v = deps.voice ?? pickVoice(env, deps.fetch), t0 = Date.now();
+  const v = deps.voice ?? await pickVoice(env, deps.fetch), t0 = Date.now();
   try {
-    const out = await v.speak(text);
+    const out = await v.speak(text, o);
     if (g.tester) await spend(env, g.tester, 'tts', out.micro, deps.fetch);
-    metric({ service: 'tts', provider: v.name, ok: true, ms: Date.now() - t0, units: text.length });
-    return new Response(out.audio, { status: 200, headers: { 'content-type': out.type, 'cache-control': 'no-store' } });
+    metric({ service: 'tts', provider: out.provider, ok: true, ms: Date.now() - t0, units: text.length });
+    return new Response(out.audio, { status: 200, headers: { 'content-type': out.type, 'cache-control': 'no-store', 'x-groo-voice': out.provider.split(':').slice(0, 2).join(':') } });
   } catch {
     metric({ service: 'tts', provider: v.name, ok: false, ms: Date.now() - t0, why: 'provider failed' });
     return json(502, { error: 'provider failed' });

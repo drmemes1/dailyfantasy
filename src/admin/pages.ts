@@ -7,6 +7,7 @@ import { simulatorPage } from './simulator';
 import { minigamesPage } from './minigames';
 import { reviewPage } from './review';
 import { landmarksPage } from './landmarks';
+import { financesPage } from './finances';
 import { library } from './library';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
 import { verdict } from './readiness';
@@ -120,31 +121,58 @@ async function families(ctx: Ctx) {
   return out;
 }
 
+/** One card per setting, stacked so it fits any screen: what it is, its current value, the right control for its type,
+ *  a note, Save (with a confirmation) and its history. */
 function configTable(ctx: Ctx, rows: ConfigEntry[]) {
   const manage = can(ctx.perms, 'config.manage');
-  return table([
-    { label: 'Setting', cell: c => h('div', {}, h('code', {}, c.key), h('div', { class: 'muted' }, c.description)) },
-    { label: 'Value', cell: c => h('strong', {}, JSON.stringify(c.value)) },
-    { label: '', cell: c => c.is_locked ? h('span', { class: 'muted', title: 'Changed only by a migration' }, 'Locked') : c.version ? `v${c.version}` : 'default' },
-  ], rows, c => {
-    const input = h('input', { value: JSON.stringify(c.value), 'aria-label': 'New value' });
-    const note = h('input', { placeholder: 'Why (kept in the history)', 'aria-label': 'Note' });
+  const show = (v: unknown) => typeof v === 'string' ? (v ? v : '(empty)') : typeof v === 'boolean' ? (v ? 'On' : 'Off') : JSON.stringify(v);
+  const list = h('div', { class: 'settings-list' });
+  for (const c of rows) {
+    const id = 'cfg-' + c.key.replace(/[^a-z0-9]/g, '-');
+    const status = c.is_locked ? 'Locked: changes only by a migration' : c.version ? `Changed (version ${c.version})` : 'Default';
+    const box = h('div', { class: 'setting', id }, h('div', { class: 'setting-head' }, h('code', {}, c.key), h('span', { class: 'muted small' }, status)),
+      h('p', { class: 'muted' }, c.description, c.min_value != null ? ` Allowed: ${c.min_value} to ${c.max_value}.` : ''),
+      h('p', {}, 'Now: ', h('strong', {}, show(c.value))));
+    if (manage && !c.is_locked) {
+      const input = c.value_type === 'boolean'
+        ? h('input', { type: 'checkbox', checked: c.value === true, 'aria-label': 'New value for ' + c.key }) as HTMLInputElement
+        : h('input', { type: c.value_type === 'string' || c.value_type === 'json' ? 'text' : 'number', value: c.value_type === 'string' ? String(c.value ?? '') : JSON.stringify(c.value),
+            step: c.value_type === 'integer' ? '1' : 'any', min: c.min_value ?? undefined, max: c.max_value ?? undefined, 'aria-label': 'New value for ' + c.key }) as HTMLInputElement;
+      const note = h('input', { placeholder: 'Why you changed it (kept in the history)', 'aria-label': 'Note for ' + c.key }) as HTMLInputElement;
+      const read = (): { ok: true; v: unknown } | { ok: false; why: string } => {
+        if (c.value_type === 'boolean') return { ok: true, v: input.checked };
+        if (c.value_type === 'string') return { ok: true, v: input.value.trim() };
+        if (c.value_type === 'json') { try { return { ok: true, v: JSON.parse(input.value) }; } catch { return { ok: false, why: 'That is not valid JSON.' }; } }
+        const n = Number(input.value);
+        if (input.value.trim() === '' || !isFinite(n)) return { ok: false, why: 'Enter a number.' };
+        if (c.value_type === 'integer' && !Number.isInteger(n)) return { ok: false, why: 'Enter a whole number.' };
+        if ((c.min_value != null && n < c.min_value) || (c.max_value != null && n > c.max_value)) return { ok: false, why: `Enter a number from ${c.min_value} to ${c.max_value}.` };
+        return { ok: true, v: n };
+      };
+      const save = h('button', { class: 'primary small', onclick: () => {
+        const r = read();
+        if (!r.ok) { toast(r.why, true); return; }
+        if (JSON.stringify(r.v) === JSON.stringify(c.value)) { toast('That is already the value.'); return; }
+        if (note.value.trim().length < 5) { toast('Add a short note saying why (5 letters or more).', true); note.focus(); return; }
+        modal('Change this setting?', h('div', {}, h('p', {}, h('code', {}, c.key)), h('p', {}, `From ${show(c.value)} to ${show(r.v)}.`), h('p', { class: 'muted' }, note.value)),
+          [{ label: 'Cancel' }, { label: 'Save', primary: true, run: async () => {
+            if (!await succeeded(() => ctx.api.setConfig(c.key, r.v, note.value.trim()), 'Saved')) return false;
+            void render();
+          } }]);
+      } }, 'Save');
+      box.append(h('div', { class: 'setting-edit' }, h('label', {}, 'New value', input), h('label', {}, 'Note', note), save));
+    }
     const hist = h('div', { class: 'history' });
-    void ctx.api.configHistory(c.key).then(vs => hist.replaceChildren(h('h3', {}, 'History'), vs.length
-      ? h('ol', {}, ...vs.map(v => h('li', {}, `v${v.version}: ${JSON.stringify(v.value)} · ${v.note} · ${when(v.created_at)} `,
-          manage && v.version !== c.version ? h('button', { class: 'quiet small', onclick: async () => { if (await succeeded(() => ctx.api.rollbackConfig(c.key, v.version), 'Rolled back')) { document.querySelector('.modal-back')?.remove(); void render(); } } }, 'Use this') : null)))
-      : empty('Never changed: using the default.')));
-    modal(c.key, h('div', { class: 'form' }, h('p', { class: 'muted' }, c.description,
-        c.min_value != null ? ` Allowed: ${c.min_value} to ${c.max_value}.` : ''),
-      ...(manage && !c.is_locked ? [h('label', {}, 'New value'), input, h('label', {}, 'Note'), note] : [h('p', {}, c.is_locked ? 'Locked: this changes only by a migration, after the owner decides.' : 'You can see this setting but not change it.')]),
-      hist),
-    manage && !c.is_locked ? [{ label: 'Cancel' }, { label: 'Save', primary: true, run: async () => {
-      let v: unknown;
-      try { v = JSON.parse(input.value); } catch { toast('The value must be JSON: a number, true/false, or "text" in quotes', true); return false; }
-      if (!await succeeded(() => ctx.api.setConfig(c.key, v, note.value), 'Saved')) return false;
-      void render();
-    } }] : [{ label: 'Close' }]);
-  });
+    box.append(h('button', { class: 'quiet small', onclick: () => {
+      void ctx.api.configHistory(c.key).then(vs => hist.replaceChildren(vs.length
+        ? h('ol', {}, ...vs.map(v => h('li', {}, `v${v.version}: ${show(v.value)} · ${v.note} · ${when(v.created_at)} `,
+            manage && !c.is_locked && v.version !== c.version ? h('button', { class: 'quiet small', onclick: () => modal('Go back to version ' + v.version + '?', h('p', {}, `${c.key}: ${show(v.value)}`),
+              [{ label: 'Cancel' }, { label: 'Use this', primary: true, run: async () => { if (!await succeeded(() => ctx.api.rollbackConfig(c.key, v.version), 'Rolled back')) return false; void render(); } }]) }, 'Use this') : null)))
+        : empty('Never changed: using the default.')));
+    } }, 'History'), hist);
+    list.append(box);
+  }
+  return list;
 }
 
 async function settings(ctx: Ctx, tab = location.hash.split('/')[2] ?? '') {
@@ -372,6 +400,7 @@ export const PAGES: Page[] = [
   { id: 'minigames', label: 'Mini-games', icon: '✦', allowed: p => can(p, 'config.read') || can(p, 'content.read'), render: minigamesPage },
   { id: 'economy', label: 'Economy', icon: '◇', allowed: p => can(p, 'economy.read') || can(p, 'content.read'), render: economy },
   { id: 'simulator', label: 'Simulator', icon: '▶', allowed: p => can(p, 'content.read'), render: simulatorPage },
+  { id: 'finances', label: 'Finances', icon: '$', allowed: p => can(p, 'config.read'), render: financesPage },
   { id: 'families', label: 'Families', icon: '♥', allowed: p => can(p, 'families.read') || can(p, 'privacy.manage'), render: families },
   { id: 'publishing', label: 'Publishing', icon: '↑', allowed: p => can(p, 'content.read'), render: publishing },
   { id: 'settings', label: 'Settings', icon: '⚙', allowed: () => true, render: c => settings(c) },

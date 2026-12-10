@@ -56,7 +56,50 @@ async function drawMode() {
   $('#hey-state').textContent = t.car ? 'On for this car.' : 'Off.';
   $('#hey-on').hidden = !on || !!t.car || !user;
   $('#hey-off').hidden = !t.car;
+  $('#voices').hidden = !on || !t.car;
+  if (on && t.car) drawVoices(t.car);
   if (on) drawBench();
+}
+
+// ---------------------------------------------------------------- voice samples
+// Juniper's ElevenLabs voice saying the same three lines with the best model and the fast model (api/tts, the car's pass).
+const SAMPLE_MODES: [string, 'recorded' | 'live'][] = [['Best model (recorded lines)', 'recorded'], ['Fast model (live answers)', 'live']];
+const SAMPLE_LINES: [string, string][] = [
+  ['Greeting', "Hi, explorers! I'm Juniper. Ready for an adventure? Let's see what we can find out there today."],
+  ['Question', "Ooh, here's a good one. Which animal can sleep standing up? Is it a horse, a fish, or a snake?"],
+  ['Silly gag', 'Uh-oh. I think a cow just winked at me. Did anyone else see that? No? Just me, then!'],
+];
+const sampleCache = new Map<string, { url: string; voice: string }>();
+let voicesDrawn = false;
+function drawVoices(pass: string) {
+  if (voicesDrawn) return; voicesDrawn = true;
+  const list = $('#voice-list');
+  for (const [title, mode] of SAMPLE_MODES) {
+    const row = document.createElement('div'); row.className = 'voice';
+    const h = document.createElement('h3'); h.textContent = title; row.appendChild(h);
+    for (const [label, text] of SAMPLE_LINES) {
+      const b = document.createElement('button'); b.className = 'quiet'; b.textContent = '▶ ' + label;
+      b.addEventListener('click', () => playSample(pass, mode, text, b)); row.appendChild(b);
+    }
+    list.appendChild(row);
+  }
+}
+let playing: HTMLAudioElement | null = null;
+async function playSample(pass: string, mode: string, text: string, b: HTMLButtonElement) {
+  const key = mode + '|' + text, msg = $('#voice-msg');
+  let hit = sampleCache.get(key);
+  if (!hit) {
+    b.disabled = true; msg.textContent = 'Making the sample…';
+    try {
+      const r = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Tester ' + pass }, body: JSON.stringify({ text, mode, character: 'juniper' }) });
+      if (!r.ok) { msg.textContent = r.status === 429 ? 'The monthly cap is reached.' : r.status === 401 ? 'Turn Hey Groo on for this car again.' : 'Could not make the sample (' + r.status + ').'; return; }
+      hit = { url: URL.createObjectURL(await r.blob()), voice: r.headers.get('x-groo-voice') || '' }; sampleCache.set(key, hit);
+    } catch { msg.textContent = 'No connection.'; return; }
+    finally { b.disabled = false; }
+  }
+  msg.textContent = hit.voice.startsWith('elevenlabs') ? 'Spoken by ElevenLabs (' + hit.voice.split(':')[1] + ').' : 'Spoken by the OpenAI fallback: ElevenLabs is not set up yet.';
+  if (playing) playing.pause();
+  playing = new Audio(hit.url); playing.play().catch(() => { msg.textContent = 'Tap again to play.'; });
 }
 
 function wireMode() {

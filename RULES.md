@@ -17,6 +17,17 @@ These are stricter than some sections below and win wherever they differ (notabl
 * No contact of any kind between contributors and children.
 * Real place names are shown. Keep the map attribution visible.
 
+Voices and names (owner's decisions, December 2026, as the parent and the owner):
+
+* Every word the characters speak comes from a voice service (ElevenLabs; OpenAI only as the fallback). Only the
+  characters' own lines go to it as text, never what anyone said and never audio.
+* Riders' names: the owner, as their parent, allows their own family's first names to be sent as text to the voice
+  service so they can be recorded (three tones: excited, curious, gentle). For any other family a rider's name is
+  recorded only if a parent opts in; otherwise Juniper uses the bundled public names list (matched on the device) or
+  says no name. A name recorded this way is never linked to the child, a family id or a place on the server.
+* Live "Hey Groo" answers (the AI and the live voice) are on only for the owner's car and for families whose parent opts
+  in. The recorded library is on for everyone.
+
 What this changes below:
 
 * Section 9: accounts are for adults only (parents, contributors, reviewers, admins). Children are profiles inside a parent's family account, synced only as above.

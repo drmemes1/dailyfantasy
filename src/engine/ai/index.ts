@@ -93,9 +93,13 @@ export function userTurn(r: TurnRequest): string {
       // "Hey Groo": a player's own question. Exactly two short sentences (the server also cuts anything after the second).
       question: 'Answer the player\'s question in exactly two short sentences for a child, 30 words at most in all. No third sentence and no question back. If it is outside your topics, say so kindly and suggest something to look for outside.',
       // "Tell me more": a grown-up asks for more about the last answer (encounter.question was asked, encounter.fact is what you said).
-      followup: 'A grown-up asked for more about your last answer (encounter.fact) to the question in encounter.question; playerSaid is what they asked. Explain one new thing a child can follow, in exactly two short sentences, 30 words at most in all. Do not repeat your last answer. No third sentence and no question back.' }[r.ask],
+      followup: 'A grown-up wants to know more about encounter.question; alreadySaid is your last answer and playerSaid is what they asked. ' +
+        'Give a DIFFERENT true fact that goes one step further or sideways (for the sky: why sunsets are orange, or what colour the sky is on Mars). ' +
+        'Do not explain the same idea again or reuse its words. Exactly two short sentences a child can follow, 30 words at most. No third sentence and no question back.' }[r.ask],
     age: r.age, hintsGiven: r.hintsGiven ?? 0,
-    encounter: { kind: e.kind, question: e.question, answer: e.answer, acceptable: e.accept, fact: e.fact, topic: e.topic },
+    // A follow-up's last answer goes as alreadySaid, not as the fact to tell (that made Juniper say it again).
+    ...(r.ask === 'followup' ? { alreadySaid: e.fact } : {}),
+    encounter: { kind: e.kind, question: e.question, answer: e.answer, acceptable: e.accept, fact: r.ask === 'followup' ? undefined : e.fact, topic: e.topic },
     playerSaid: r.heard,
   });
 }
