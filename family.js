@@ -11,7 +11,9 @@ const Family = (() => {
 
   // Keeps only what a profile is allowed to hold, so nothing else can slip into storage.
   function clean(r, i) {
-    const name = String(r.name || '').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    // Shown with a capital at the start of each word ("mia jo" reads "Mia Jo"); the rest stays as typed ("McKay").
+    const name = String(r.name || '').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20)
+      .replace(/(^|[\s-])(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
     return {
       id: /^[a-z0-9]{1,12}$/.test(r.id || '') ? r.id : 'r' + Date.now().toString(36).slice(-5) + (n++) + (i || 0),
       name: name || 'Explorer',
