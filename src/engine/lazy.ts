@@ -47,6 +47,8 @@ export const loadWelcome = (src = 'welcome.js') => load<GrooWelcome>(src, 'GrooW
 export const loadTogether = (src = 'together.js') => load<unknown>(src, 'GrooTogether');
 // The tester overlay (overlay.js): seconds since the last beat, the longest gap, what was heard. Tester mode only.
 export const loadOverlay = (src = 'overlay.js') => load<{ start(o: unknown): void }>(src, 'GrooOverlay');
+// Hey Groo (heygroo.js): a player's own question, answered by Juniper's AI and cloud voice. Only on the owner's tester car.
+export const loadHeyGroo = (src = 'heygroo.js') => load<{ create(o: unknown): unknown }>(src, 'GrooHeyGroo');
 export const loadAsk = (src = 'ask.js') => load<{ open(): void; close(): void }>(src, 'GrooAsk');
 /** The garage screen's rules (garage.js, a plain script that sets window.GrooGarage); fetched the first time it opens. */
 export const loadGarage = (src = 'garage.js') => load<{ show(): Promise<void>; startWith(f: () => void): void; backTo(f: (() => void) | null): void; trip(back: () => void): Promise<void>; close(): void }>(src, 'GrooGarage');

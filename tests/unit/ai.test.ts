@@ -168,3 +168,56 @@ describe('names never leave', () => {
     expect(withoutNames('Joanna says hi', ['Jo'])).toBe('Joanna says hi');
   });
 });
+
+describe('Hey Groo: the tester car and the monthly cap', () => {
+  const pass = 'a'.repeat(64), tester = { authorization: 'Tester ' + pass };
+  const hq = { ask: 'question', heard: 'why is the sky blue', age: 'all', encounter: { kind: 'heygroo' } };
+  // A fake Supabase: the budget answer, and a record of what was added to the ledger.
+  const supa = (budget: object) => {
+    const spent: { service: string; micro: number }[] = [];
+    const f: typeof fetch = async (u, init) => {
+      const url = String(u);
+      if (url.endsWith('/tester_car_budget')) return new Response(JSON.stringify(budget), { status: 200 });
+      if (url.endsWith('/tester_car_spend')) { const b = JSON.parse(String(init!.body)); spent.push({ service: b.p_service, micro: b.p_micro }); return new Response('{}', { status: 200 }); }
+      return new Response('{}', { status: 401 });
+    };
+    return { f, spent };
+  };
+  const answer: import('../../src/server/ai').AskModel = async (_r, _m, onUsage) => {
+    onUsage?.({ input_tokens: 1000, output_tokens: 60 });
+    return { say: 'Sunlight bounces off tiny bits of air. Blue light bounces the most!', verdict: 'none', end: true };
+  };
+  test('a tester car is answered without signing in, and the cost goes in the ledger', async () => {
+    const s = supa({ ok: true, car: 'c1', spent_micro: 0 });
+    const r = await handleAi(post(hq, tester), env, { ask: answer, fetch: s.f });
+    expect(r.status).toBe(200);
+    expect(s.spent).toEqual([{ service: 'ai', micro: 130 }]);   // Haiku 5.5: 1000 x $0.10 + 60 x $0.50 per million
+  });
+  test('the monthly cap stops it', async () => {
+    const s = supa({ ok: false, car: 'c1', why: 'monthly cap reached' });
+    expect((await handleAi(post(hq, tester), env, { ask: answer, fetch: s.f })).status).toBe(429);
+  });
+  test('an unknown pass is refused', async () => {
+    const s = supa({ ok: false, why: 'not a tester car' });
+    expect((await handleAi(post(hq, tester), env, { ask: answer, fetch: s.f })).status).toBe(401);
+    expect((await handleAi(post(hq, { authorization: 'Tester short' }), env, { ask: answer, fetch: s.f })).status).toBe(401);
+  });
+  test('the speech endpoint does not take a tester pass', async () => {
+    const { handleStt } = await import('../../src/server/stt');
+    const s = supa({ ok: true, car: 'c1' });
+    const r = await handleStt(new Request('https://g/api/stt', { method: 'POST', headers: { 'content-type': 'audio/webm', ...tester }, body: new Uint8Array(500) }), env, { fetch: s.f });
+    expect(r.status).toBe(401);
+  });
+  test('the cloud voice speaks a checked reply, counts its cost, and refuses anything else', async () => {
+    const { handleTts } = await import('../../src/server/tts');
+    const s = supa({ ok: true, car: 'c1' }), tenv = { ...env, GROO_TTS: 'on' };
+    const voice = { name: 'fake', speak: async (t: string) => ({ audio: new ArrayBuffer(8), type: 'audio/mpeg', micro: t.length * 15 }) };
+    const tp = (text: string) => new Request('https://g/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', ...tester }, body: JSON.stringify({ text }) });
+    const r = await handleTts(tp('Look for a red barn!'), tenv, { voice, fetch: s.f });
+    expect(r.status).toBe(200); expect(r.headers.get('content-type')).toBe('audio/mpeg');
+    expect(s.spent).toEqual([{ service: 'tts', micro: 300 }]);
+    expect((await handleTts(tp('visit www.example.com'), tenv, { voice, fetch: s.f })).status).toBe(422);
+    expect((await handleTts(tp('x'.repeat(301)), tenv, { voice, fetch: s.f })).status).toBe(400);
+    expect((await handleTts(tp('Hello'), env, { voice, fetch: s.f })).status).toBe(503);
+  });
+});

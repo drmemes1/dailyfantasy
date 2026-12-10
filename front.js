@@ -150,4 +150,4 @@ const Garage = {
 
 // Start the front page (riders, chattiness and the settings) once flags, content and saved data are ready.
 // together.js used to start it; it now loads only when a trip starts.
-Promise.all([Flags.load(), Content.load(), E.saved.ready]).then(() => { Family.load(); Front.init(); });
+Promise.all([Flags.load(), Content.load(), E.saved.ready]).then(() => { Family.load(); Front.init(); window.warmListening && warmListening(); });   // the speech model downloads on the start screen

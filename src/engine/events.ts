@@ -4,7 +4,7 @@
 import type { Fix } from './world/motion';
 
 export type Mode = 'car' | 'passenger' | 'explore';
-export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible' | 'beat' | 'surprise' | 'arrival';
+export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible' | 'beat' | 'surprise' | 'arrival' | 'question';
 export type Outcome = 'answered' | 'quiet' | 'skipped' | 'done';
 export type Panel = 'ask' | 'poi' | 'book' | 'garage';   // garage: opened from the parked menu (closes on moving)
 

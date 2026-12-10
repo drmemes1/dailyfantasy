@@ -70,17 +70,12 @@ const Content = (() => {
   return { load, query, get, text, config, version: () => bundle && bundle.version, source: () => from, _use: use };
 })();
 
-const TESTER_FLAGS = ['surprises', 'chestGames', 'energy', 'familyGames', 'turnTaking', 'rollCall', 'collection', 'economy',
-  'welcomeTiers', 'onDeviceListening'];
 const Flags = (() => {
   let flags = {};
   async function load() {
     try { flags = (await (await fetch('flags.json', { cache: 'no-cache' })).json()).flags || {}; } catch (e) { flags = {}; }
     const q = new URLSearchParams(location.search).get('flags');
     if (q) for (const f of q.split(',')) { const n = f.trim(); if (n) flags[n.replace(/^-/, '')] = !n.startsWith('-'); }
-    // Tester mode (the owner's, set on tester.html, this device only, until it expires): the finished layers, so the owner
-    // can try the whole game in the car. Never any cloud speech for children (childVoiceCloud, voiceCloud stay as they are).
-    try { if (GrooEngine.saved.get("tester").until > Date.now()) for (const f of TESTER_FLAGS) flags[f] = true } catch (e) { }
     return flags;
   }
   return { load, on: name => !!flags[name], all: () => ({ ...flags }), _set: f => { flags = f; } };

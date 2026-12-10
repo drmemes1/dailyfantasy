@@ -133,10 +133,18 @@ export class LiveAdminApi implements AdminApi {
       .eq('entity', table).eq('entity_id', id).order('version', { ascending: false }).limit(50)) as Revision[];
   }
 
-  async publish(note: string) { return check(await this.sb.rpc('publish_content_manifest', { p_note: note })) as any; }
+  async publish(note: string) { const r = check(await this.sb.rpc('publish_content_manifest', { p_note: note })) as any; await this.rebuild(); return r; }
+
+  /** After a publish: ask api/publish-hook to rebuild production, so the published pack goes live without a code change. */
+  private async rebuild() {
+    try {
+      const { data } = await this.sb.auth.getSession();
+      await fetch('/api/publish-hook', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (data.session?.access_token ?? '') }, body: '{}' });
+    } catch { /* published either way; the next deploy picks it up */ }
+  }
 
   async preview() { return check(await this.sb.rpc('admin_preview_manifest')) as Preview; }
-  async republish(version: string, note: string) { return check(await this.sb.rpc('admin_republish', { p_version: version, p_note: note })) as any; }
+  async republish(version: string, note: string) { const r = check(await this.sb.rpc('admin_republish', { p_version: version, p_note: note })) as any; await this.rebuild(); return r; }
 
   async draftRequests() {
     return check(await this.sb.from('draft_requests').select('*').order('created_at', { ascending: false }).limit(200)) as DraftRequest[];

@@ -115,11 +115,11 @@ export const SAVED = {
   // Owner tester mode (docs/LISTENING.md): switched on from the tester page by the owner's account (an admin with every
   // permission), on this device only, until the date given; the page checks the account again on every visit. It makes
   // on-device features and the test tools available; it never turns on any cloud speech for children. New key, no old
-  // data, so it needs no migration.
+  // data, so it needs no migration. car: the Hey Groo pass for this car (tester.html), optional, so older values still fit.
   tester: {
     old: 'groo_tester', json: true,
-    schema: z.object({ uid: z.optional(z.string()), until: z.optional(z.number()) }),
-    empty: {} as { uid?: string; until?: number },
+    schema: z.object({ uid: z.optional(z.string()), until: z.optional(z.number()), car: z.optional(z.string()) }),
+    empty: {} as { uid?: string; until?: number; car?: string },
   },
 } as const;
 

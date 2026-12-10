@@ -7,7 +7,7 @@ D = json.load(open("narration.json"))
 S = ".stage"
 shutil.rmtree(S + "/audio", ignore_errors=True)   # no stale recordings from earlier builds
 os.makedirs(S + "/audio", exist_ok=True)
-for f in ("tiles.js", "map.js", "cars.js", "garage.js", "ask.js", "world.json", "rides.json", "places.json", "content.js", "family.js", "together.js", "book.js", "front.js", "overlay.js"):
+for f in ("tiles.js", "map.js", "cars.js", "garage.js", "ask.js", "world.json", "rides.json", "places.json", "content.js", "family.js", "together.js", "book.js", "front.js", "overlay.js", "heygroo.js"):
     shutil.copy(f, f"{S}/{f}")
 for d in ("routes", "vendor", "assets", ".well-known", "bench"):   # .well-known: the Tesla public key (docs/TESLA.md)
     if os.path.isdir(d):   # assets/cars is optional: without it the game draws a simple car

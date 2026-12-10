@@ -24,7 +24,7 @@ export type { Card, Collection, Where, Find, Category } from './collections';
 export { createWallet, earnStars, earnGems, STARS, GEMS } from './economy';
 export type { Shop, ShopItem } from './economy/shop';
 export { checkBundle } from '../content/schema';
-export { loadScreens, loadAi, loadSurprises, loadTesla, loadShop, loadConvert, loadGarage, loadAsk, loadWelcome, loadTogether, loadOverlay } from './lazy';
+export { loadScreens, loadAi, loadSurprises, loadTesla, loadShop, loadConvert, loadGarage, loadAsk, loadWelcome, loadTogether, loadOverlay, loadHeyGroo } from './lazy';
 export { gapsFrom } from './beats/scheduler';
 export { LEVELS, MIX, levelOf, nextDifficulty } from './questions/mix';
 export { createVoice, createGate, scriptedSpeech, serverSpeech, onDeviceSpeech, understand, matchAnswer, openMicrophone } from './voice';

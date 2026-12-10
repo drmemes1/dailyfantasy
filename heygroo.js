@@ -1,0 +1,68 @@
+// Hey Groo (owner's decision, December 2026): a player says "Hey Groo" or "Juniper", then a question, and Juniper
+// answers in two short sentences with her cloud voice. Only on the owner's tester car for now (tester.html issues the
+// car's pass), never for anyone else. Loaded by the game page only when that pass is on this device.
+//
+// - Listening stays in short windows with the indicator showing: a few seconds after each beat, and inside any answer
+//   window. Recognition is on the device; only the question's text is sent, with riders' names taken out.
+// - A thinking clip plays at once while the answer is fetched. At most 30 questions a trip; the server also stops at
+//   the monthly cap. Nothing asked or answered is kept, on the device or on the server.
+(() => {
+  const LIMIT = 30;
+  // How "Hey Groo" tends to come out of the recognizer, then the question after it.
+  const WAKE = /^\s*(?:(?:hey|hi|okay|ok|a|hay)[\s,]+(?:groo|grew|grow|group|gru|groot|crew|drew|true)|juniper)\b[\s,.!?]*/i;
+
+  // It uses the game page's own names (E, voice, onDev, lastBeat, beatGap, clip, say, juniper, audience, youngest, Family),
+  // as together.js does, so the page itself carries only the loader and the wake check in hear().
+  function create(pass) {
+    const o = {
+      pass, clip, juniper, say, encounters: E.encounters, now: () => E.clock.now(),
+      ready: () => !!onDev && onDev.state() === 'ready', pace: () => [lastBeat, beatGap],
+      age: () => youngest(audience()), names: () => Family.riders().map(x => x.name || ''),
+      listen: async ms => { const r = await voice.listen({ maxMs: ms, audience: audience(), encounterId: 'hey' }); return r && r.transcript ? r.transcript.text : ''; },
+    };
+    let asked = 0;
+    const auth = () => ({ 'content-type': 'application/json', authorization: 'Tester ' + o.pass });
+    const voice = {   // the cloud voice behind api/tts (one interface, CloudVoice, on the server)
+      async speak(text) {
+        const r = await fetch('/api/tts', { method: 'POST', headers: auth(), body: JSON.stringify({ text }) });
+        return r.ok ? r.blob() : null;
+      },
+    };
+    /** The question part when the text starts with the wake phrase: '' for the phrase alone, null when it isn't there. */
+    function wake(text) {
+      const t = String(text || ''); const m = t.match(WAKE);
+      return m ? t.slice(m[0].length).trim() : null;
+    }
+    async function answer(q) {
+      if (!q) { await o.clip('hey_yes'); q = (await o.listen(7000)) || ''; const w = wake(q); if (w != null) q = w; }
+      if (!q.trim()) return false;
+      if (asked >= LIMIT) { await o.clip('hey_limit'); return true; }
+      asked++;
+      let names = []; try { names = o.names(); } catch (e) { /* no riders set up */ }
+      const heard = names.reduce((t, n) => n && n.length > 1 ? t.replace(new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'friend') : t, q);
+      const reply = fetch('/api/ai', { method: 'POST', headers: auth(), body: JSON.stringify({ ask: 'question', heard, age: o.age(), encounter: { kind: 'heygroo' } }) })
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+      await o.clip('hey_think');   // at once, while the answer is on its way
+      const r = await reply;
+      if (!r || typeof r.say !== 'string') { await o.clip('hey_sorry'); return true; }
+      await o.juniper(r.say, voice);
+      return true;
+    }
+    // The wake window: a few seconds after a beat, once per gap, with the listening indicator on. A window where nobody
+    // says "Hey Groo" ends 'quiet', and the game page leaves the pace as it was, so it never adds to a quiet gap.
+    let win = 0;
+    o.encounters.register({ kind: 'question', priority: 5,
+      check: now => { const [last, gap] = o.pace(); return o.ready() && win < last && now - last >= 3000 && gap - (now - last) > 6000 && 'window'; },
+      run: async () => {
+        win = o.now(); o.say('Say "Hey Groo" to ask me anything');
+        const w = wake(await o.listen(4000)); o.say('Watching for treasure');
+        if (w == null) return 'quiet';
+        await answer(w); return 'done';
+      } });
+    return {
+      wake, answer, voice,
+      asked: () => asked,
+    };
+  }
+  window.GrooHeyGroo = { create, WAKE };
+})();

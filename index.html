@@ -434,10 +434,10 @@ async function aiTurn(r){
   r={...r,heard:Ai.withoutNames(r.heard||'',names)};
   try{return ai.safeTurn?await ai.safeTurn(r):await ai.turn(r)}catch(e){return null}
 }
-async function juniper(text){
+async function juniper(text,v){   // v: another voice for this answer (Hey Groo's cloud voice)
   if(!aiHello){aiHello=true;await clip('v_ai_hello')}
   say(text);$('#sttext').textContent=text;
-  let b=null;try{b=tts&&await tts.speak(text)}catch(e){}
+  v=v||tts;let b=null;try{b=v&&await v.speak(text)}catch(e){}
   if(b){try{await playBuf(await b.arrayBuffer());return}catch(e){}}
   await wait(Math.min(7000,1800+text.length*60));   // no voice: time to read it out
 }
@@ -459,6 +459,11 @@ function listen(max,age){
 function audience(who){const rs=(who&&who.who)||Family.eligible();return{bands:rs.map(r=>r.band),known:rs.length>0}}
 const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
 let hearAge,onDev=null;
+// On-device listening (on for everyone, owner's decision, December 2026): one recognizer for the page. The start screen
+// begins the model download while the family gets ready (front.js); until it is ready, listening is loudness only.
+// Nothing a child says leaves the device: the clip is recognized in a worker and dropped.
+const speech=()=>onDev||(onDev=GrooEngine.onDeviceSpeech());
+window.warmListening=()=>{if(Flags.on('onDeviceListening')&&!P.get('say'))speech().load()};
 // One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
 async function hear(max,expect,who,encId,again){
   if(!(voice&&(Flags.on('voice')||onDev)))return{kind:'unclear',spoke:await listen(max)};
@@ -467,6 +472,8 @@ async function hear(max,expect,who,encId,again){
     const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
     if(r.silentMic)micSilent=true;
     if(window.GrooOverlay)GrooOverlay.heard(r,expect);   // tester overlay: what was heard, on screen only
+    const w=hey&&r.transcript?hey.wake(r.transcript.text):null;   // "Hey Groo, …" inside an answer window
+    if(w!=null&&n<3){await hey.answer(w);if(again)await clip(again);continue}
     if(r.kind==='command'&&r.command==='repeat'&&again&&n<2){card('ask',{st:'Here it is again'});await clip('v_again');await clip(again);continue}
     if(r.kind==='command'&&r.command==='howto'&&n<2&&Flags.on('welcomeTiers')){await GrooEngine.loadWelcome().then(w=>w.howto(clip),()=>{});if(again)await clip(again);continue}   // "how do I play?"
     return r;
@@ -791,6 +798,9 @@ E.encounters.register({kind:'treasure',priority:30,   // by distance on whatever
   check:now=>{const due=dist>=nextAt,X=window.GrooSurprises;   // with the surprise layer on, a question is one of its beats
     return(X&&X.active()?X.question(now):Together.encounterOk(now,due,beatDue(now,due)))&&'treasure'},
   run:(_,enc)=>treasure(enc)});
+// Hey Groo (heygroo.js, the owner's tester car only; it registers its own short wake window as an encounter).
+let hey=null;
+const heyPass=()=>{try{const t=E.saved.get('tester');return t.until>Date.now()&&t.car||null}catch(e){return null}};
 E.encounters.register({kind:'place_info',priority:99,check:()=>null,   // only on demand: Groo.tellAbout(place)
   run:async p=>{say(plabel(p));await clip('poi_'+p.type+'_fact');say('Watching for treasure')}});
 // Pacing (owner's decision, December 2026): the next beat comes one quiet gap after the last one ended: 15 to 25 s on
@@ -803,7 +813,7 @@ const gaps=()=>GrooEngine.gapsFrom(Content.config('pacing'))[Family.energy()]||[
 function beatEnded(){const g=gaps();lastBeat=T();beatGap=(g[0]+(g[1]-g[0])*RP.next())*1000}
 const beatDue=(now,due)=>now-lastBeat>=beatGap||(!!due&&now-lastBeat>=gaps()[0]*1000);
 // When any encounter ends, the screens catch up at once (the parked-only buttons may come back).
-E.bus.on('CHALLENGE_COMPLETED',()=>{beatEnded();draw();setParked()});
+E.bus.on('CHALLENGE_COMPLETED',e=>{if(!(e.kind==='question'&&e.outcome==='quiet'))beatEnded();draw();setParked()});
 async function start(){
   S.begin('car',E.seed);
   await E.saved.ready;
@@ -838,12 +848,12 @@ async function start(){
   const carToken=()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null};
   mic=E.saved.get('mic')==='off'?null:await GrooEngine.openMicrophone(ctx);   // Grown-ups can turn the microphone off
   const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
-  onDev=Flags.on('onDeviceListening')&&mic&&!said?GrooEngine.onDeviceSpeech():null;if(onDev)onDev.load();
+  if(Flags.on('onDeviceListening')&&mic&&!said)speech().load();else onDev=null;   // already downloading since the start screen
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
       :mic?mic.asMicrophone(()=>hearAge,showLevel):async({maxMs})=>{await wait(Math.min(maxMs,7000));return{spoke:false,clip:null}},
     // Cloud speech (voiceCloud flag) goes through our own server with the car's link; the gate keeps children's voices on the device.
-    // On-device listening (onDeviceListening: the owner's tester mode for now) understands answers in the car itself:
+    // On-device listening (onDeviceListening, on for everyone) understands answers in the car itself:
     // the clip is recognized in a worker and dropped, nothing leaves the device. It loads while Juniper says hello.
     stt:said?GrooEngine.scriptedSpeech(said.split('|')):onDev?onDev:Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,timeoutMs:said?undefined:6000,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
@@ -860,6 +870,8 @@ async function start(){
   say('Saying hello');await chime();if(!(Flags.on('welcomeTiers')&&await GrooEngine.loadWelcome().then(w=>w.greet(clip),()=>0)))await clip('intro');await Together.rollCall();say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
   lastT=T()-20000;beatEnded();beatGap/=2;S.ready();   // the first beat comes half a gap after the welcome
+  // Hey Groo: only with the owner's tester-car pass on this device (tester.html), and on-device listening.
+  if(heyPass()&&onDev&&!said)GrooEngine.loadHeyGroo().then(h=>{hey=h.create(heyPass())}).catch(()=>{});
   if(tester())GrooEngine.loadOverlay().then(o=>o.start({bus:E.bus,now:T,gaps,energy:()=>Family.energy(),moving:()=>!parked()})).catch(()=>{});   // tester overlay
 }
 // Start screen, then Pick your ride, then the trip. All of this happens while parked.

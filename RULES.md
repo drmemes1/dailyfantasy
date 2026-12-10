@@ -403,6 +403,12 @@ Explicit approval is still required before:
 * Changing production domains or critical infrastructure.
 * Making irreversible changes to user data.
 
+**Gameplay ships on by default** (owner's decision, December 2026). A gameplay feature is on for everyone once its
+checks pass (the tests, the build and the quick browser tests). A flag that stays off is only for something that
+touches other people's data, money, an outside service, or needs legal review (for example `childVoiceCloud`,
+`cloudSync`, `voiceCloud`, `voiceAi`, `accounts`, `teslaLink`). A flag can still turn a finished feature off for a
+test (`?flags=-name`). Tester mode adds only the tester overlay and the test tools, never a feature.
+
 Continue to test features on desktop browsers and real Tesla hardware where possible.
 
 Clearly distinguish verified functionality from assumptions.
