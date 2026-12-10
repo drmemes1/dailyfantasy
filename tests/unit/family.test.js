@@ -21,9 +21,17 @@ test('profiles keep only allowed fields and are stored on this device only', () 
   const c = fresh();
   c.Family.put({ name: 'Mia <b>', band: '4-6', avatar: 'owl', email: 'x@y.z', callsign: 'cs-rocket', driver: false });
   const saved = JSON.parse(c.store.groo_family);
-  assert.strictEqual(saved.riders[0].name, 'Mia b');
+  assert.strictEqual(saved.riders[0].name, 'Mia B');   // tags stripped; each word starts with a capital
   assert.strictEqual(saved.riders[0].email, undefined);
   assert.deepStrictEqual(Object.keys(saved.riders[0]).sort(), ['avatar', 'away', 'band', 'callsign', 'driver', 'id', 'joins', 'name', 'ride']);
+});
+
+test('names show with a capital at the start of each word, the rest as typed', () => {
+  const c = fresh();
+  for (const [typed, shown] of [['mia', 'Mia'], ['anne-marie jo', 'Anne-Marie Jo'], ['McKay', 'McKay'], ['élodie', 'Élodie']]) {
+    c.Family.put({ name: typed, band: '4-6' });
+    assert.strictEqual(c.Family.riders().at(-1).name, shown);
+  }
 });
 
 test('only one driver, and the driver is never asked unless they play along', () => {
