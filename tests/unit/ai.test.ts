@@ -202,6 +202,21 @@ describe('Hey Groo: the tester car and the monthly cap', () => {
     expect((await handleAi(post(hq, tester), env, { ask: answer, fetch: s.f })).status).toBe(401);
     expect((await handleAi(post(hq, { authorization: 'Tester short' }), env, { ask: answer, fetch: s.f })).status).toBe(401);
   });
+  test('answers are cut to two sentences, and a grown-up\'s "tell me more" gets two more', async () => {
+    const { firstSentences } = await import('../../src/engine/ai');
+    expect(firstSentences('Sunlight scatters. Blue scatters most! Keep looking up.', 2)).toBe('Sunlight scatters. Blue scatters most!');
+    expect(firstSentences('Just one sentence with no stop', 2)).toBe('Just one sentence with no stop');
+    expect(firstSentences('"Wow!" said the fox. It ran. Then it hid.', 2)).toBe('"Wow!" said the fox. It ran.');
+    const three: import('../../src/server/ai').AskModel = async () => ({ say: 'One. Two! Three?', verdict: 'none', end: true });
+    const s = supa({ ok: true, car: 'c1' });
+    const r = await handleAi(post(hq, tester), env, { ask: three, fetch: s.f });
+    expect((await r.json()).say).toBe('One. Two!');
+    let sent = '';
+    const f = { ask: 'followup', heard: 'tell me more', age: '4-6', encounter: { kind: 'heygroo', question: 'why is the sky blue', fact: 'Sunlight scatters. Blue scatters most!' } };
+    const r2 = await handleAi(post(f, tester), env, { ask: async (req) => { sent = userTurn(req); return { say: 'Air is made of tiny bits. They bounce blue light around. More here.', verdict: 'none', end: true }; }, fetch: s.f });
+    expect((await r2.json()).say).toBe('Air is made of tiny bits. They bounce blue light around.');
+    expect(sent).toMatch(/grown-up asked for more/); expect(sent).toMatch(/Sunlight scatters/);
+  });
   test('the speech endpoint does not take a tester pass', async () => {
     const { handleStt } = await import('../../src/server/stt');
     const s = supa({ ok: true, car: 'c1' });

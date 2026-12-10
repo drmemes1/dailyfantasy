@@ -12,7 +12,7 @@ import * as z from 'zod/mini';
 import { CONTACT } from '../../content/schema.js';
 import { matchAnswer } from '../voice/understand.js';
 
-export type Ask = 'judge' | 'hint' | 'more' | 'wish' | 'chat' | 'question';
+export type Ask = 'judge' | 'hint' | 'more' | 'wish' | 'chat' | 'question' | 'followup';
 export type TurnRequest = {
   ask: Ask;
   /** What the player said, as transcribed. Never a name: the game removes riders' names before sending. */
@@ -30,7 +30,7 @@ export const ReplySchema = z.object({
   end: z.boolean(),
 });
 export const RequestSchema = z.object({
-  ask: z.enum(['judge', 'hint', 'more', 'wish', 'chat', 'question']),
+  ask: z.enum(['judge', 'hint', 'more', 'wish', 'chat', 'question', 'followup']),
   heard: z.string().check(z.maxLength(400)),
   age: z.enum(['4-6', '7-10', 'grown-up', 'all']),
   encounter: z.object({
@@ -90,8 +90,10 @@ export function userTurn(r: TurnRequest): string {
     task: { judge: 'Judge the answer and react in one or two sentences, then say the answer.', hint: 'Give one new clue without the answer.',
       more: 'Tell one more fascinating, true thing about this, for a child.', wish: 'Respond to the wish and say what adventure comes next.',
       chat: 'Reply briefly and steer back to the adventure.',
-      // "Hey Groo": a player's own question. Two short sentences; outside the topics, a kind steer back.
-      question: 'Answer the player\'s question in two short sentences for a child. If it is outside your topics, say so kindly and suggest something to look for outside.' }[r.ask],
+      // "Hey Groo": a player's own question. Exactly two short sentences (the server also cuts anything after the second).
+      question: 'Answer the player\'s question in exactly two short sentences for a child, 30 words at most in all. No third sentence and no question back. If it is outside your topics, say so kindly and suggest something to look for outside.',
+      // "Tell me more": a grown-up asks for more about the last answer (encounter.question was asked, encounter.fact is what you said).
+      followup: 'A grown-up asked for more about your last answer (encounter.fact) to the question in encounter.question; playerSaid is what they asked. Explain one new thing a child can follow, in exactly two short sentences, 30 words at most in all. Do not repeat your last answer. No third sentence and no question back.' }[r.ask],
     age: r.age, hintsGiven: r.hintsGiven ?? 0,
     encounter: { kind: e.kind, question: e.question, answer: e.answer, acceptable: e.accept, fact: e.fact, topic: e.topic },
     playerSaid: r.heard,
@@ -133,8 +135,18 @@ export function checkReply(raw: unknown, req: TurnRequest): { ok: true; reply: T
     const a = matchAnswer(r.say, { answer: req.encounter.answer, accept: req.encounter.accept });
     if (a.verdict === 'right') return { ok: false, why: 'the hint gives the answer away' };
   }
-  if (req.ask !== 'judge' && r.verdict !== 'none') return { ok: true, reply: { ...r, verdict: 'none' } };
+  const say = req.ask === 'question' || req.ask === 'followup' ? firstSentences(r.say, 2) : r.say;
+  if (req.ask !== 'judge' && (r.verdict !== 'none' || say !== r.say)) return { ok: true, reply: { ...r, say, verdict: 'none' } };
   return { ok: true, reply: r };
+}
+
+/** The first n sentences of what Juniper says ("Hey Groo" answers are two sentences, however the model replies). */
+export function firstSentences(say: string, n: number): string {
+  // A sentence ends at . ! or ? (and any closing quote) followed by the end or a capital letter: "Wow!" said the fox.
+  const t = say.trim(), ends = /[.!?]+["'\u2019\u201d)]*(?=\s+["'\u2018\u201c]?[A-Z0-9]|\s*$)/g;
+  let m: RegExpExecArray | null, count = 0;
+  while ((m = ends.exec(t))) if (++count === n) return t.slice(0, m.index + m[0].length);
+  return t;
 }
 
 /** Answers from the content alone: no network, no key. For tests, the Voice Studio and Classic mode. */
@@ -152,6 +164,7 @@ export function mockConversation(): Conversation {
         return { say: first ? `Here's a clue: it starts with the letter ${first.toUpperCase()}.` : 'Here is a clue: think about where we are!', verdict: 'none', end: false };
       }
       if (r.ask === 'more') return { say: e.fact || 'There is always more to discover. Keep your eyes open!', verdict: 'none', end: true };
+      if (r.ask === 'question' || r.ask === 'followup') return { say: 'What a great thing to wonder about! Let\'s look for clues out the window.', verdict: 'none', end: true };
       if (r.ask === 'wish') return { say: `Ooh, ${e.topic || 'that'}! I'll look out for something about ${e.topic || 'that'} next.`, verdict: 'none', end: true };
       return { say: "Let's keep exploring! Watch for the next treasure.", verdict: 'none', end: true };
     },

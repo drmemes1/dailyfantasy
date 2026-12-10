@@ -142,6 +142,12 @@ voice. The owner approved this for their own car first, with a $10 monthly cap.
 - **Only text leaves the car:** the question's words, with riders' names replaced by "friend", to `api/ai` (`ask:
   'question'`, Claude Haiku 5.5, the same character prompt and checks), then Juniper's checked reply to `api/tts`. Never
   audio, never a name. Nothing is stored; the server log has counts, timings and cost only.
+- **Exactly two sentences.** The prompt asks for two short sentences, 30 words at most, and the server cuts anything after
+  the second sentence (`firstSentences` in `src/engine/ai`), whatever the model sends.
+- **"Tell me more" for grown-ups.** After each answer a 5-second window opens ("Grown-ups: say "tell me more"" on screen).
+  "Tell me more", "why…", "how…" or "explain…" sends `ask: 'followup'` with the question and Juniper's last answer (names
+  out); Juniper explains one new thing in two more sentences, still pitched at the youngest rider. One per answer, and it
+  counts toward the 30. The last answer is held in memory only until that window closes.
 - **A thinking clip** (`hey_think`) plays at once while the answer is fetched; `hey_sorry` if it fails or is dropped.
 - **Limits:** 30 questions a trip (`hey_limit`), and every paid call from the tester car checks the month's spending first
   (`tester_car_budget`, `GROO_MONTHLY_CAP_USD`, $10 unless set) and adds its cost afterwards (`tester_car_spend`, table

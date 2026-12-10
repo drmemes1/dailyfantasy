@@ -76,7 +76,7 @@ export async function handleAi(req: Request, env: Env, deps: { ask?: AskModel; f
 }
 
 const Report = z.object({
-  ask: z.enum(['judge', 'hint', 'more', 'wish', 'chat', 'question']), age: z.string().max(10),
+  ask: z.enum(['judge', 'hint', 'more', 'wish', 'chat', 'question', 'followup']), age: z.string().max(10),
   encounter: z.object({ kind: z.string().max(40), question: z.string().max(300).optional(), answer: z.string().max(80).optional() }).passthrough(),
   say: z.string().max(400), reason: z.string().max(200),
 });

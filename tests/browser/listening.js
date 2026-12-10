@@ -117,15 +117,19 @@ module.exports = [
       const heardType = typeof (await Promise.race([h.listen(500), new Promise(r => setTimeout(() => r('timeout'), 8000))]));
       Family.riders = () => [{ name: 'Mia' }];
       await h.answer('why does Mia see a blue sky');
+      const before = sent.length;
+      await h.more('tell me more about Mia\'s sky', { q: 'why does friend see a blue sky', say: 'Sunlight scatters in the air. Blue scatters most!' });
+      const follow = sent.slice(before).find(x => x.u.endsWith('/api/ai'));
       window.fetch = real; window.juniper = oldJ;
-      return { w, heardType, sent, said };
+      return { w, heardType, sent, said, follow: follow && follow.body };
     });
     c.ok(JSON.stringify(r.w) === JSON.stringify(['why is the sky blue', 'how far is the moon?', null, '']), 'the wake phrase is found and the question kept: ' + JSON.stringify(r.w));
     c.ok(r.heardType === 'string', 'its listening window uses the game\'s listener');
     const ai = r.sent.find(x => x.u.endsWith('/api/ai'));
     c.ok(ai && ai.auth === 'Tester ' + 'a'.repeat(64) && /"ask":"question"/.test(ai.body), 'the question goes to api/ai with the tester pass');
     c.ok(ai && !/Mia/.test(ai.body) && /friend/.test(ai.body), 'riders\' names are taken out before it is sent');
-    c.ok(r.said.length === 1 && r.said[0][1], 'Juniper says the answer with the cloud voice');
+    c.ok(r.said.length >= 1 && r.said[0][1], 'Juniper says the answer with the cloud voice');
+    c.ok(r.follow && /"ask":"followup"/.test(r.follow) && /Blue scatters most/.test(r.follow) && !/Mia/.test(r.follow), '"tell me more" sends the last answer, names out: ' + r.follow);
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
