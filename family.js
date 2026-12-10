@@ -11,14 +11,11 @@ const Family = (() => {
 
   // Keeps only what a profile is allowed to hold, so nothing else can slip into storage.
   function clean(r, i) {
-    // Shown with a capital at the start of each word ("mia jo" reads "Mia Jo"); the rest stays as typed ("McKay").
-    const name = String(r.name || '').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20)
-      .replace(/(^|[\s-])(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
+    const name = String(r.name || '').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20).replace(/(^|[ -])\p{Ll}/gu, c => c.toUpperCase());
     return {
       id: /^[a-z0-9]{1,12}$/.test(r.id || '') ? r.id : 'r' + Date.now().toString(36).slice(-5) + (n++) + (i || 0),
       name: name || 'Explorer',
-      // Part A: a rider is an Explorer (kept as '4-6': the longest listening pause, the most forgiving matching, and always a
-      // child for the privacy gate) or a Grown-up. Riders saved as '7-10' before then become explorers.
+      // An Explorer (kept as '4-6': longest pause, most forgiving matching, a child for the privacy gate) or a Grown-up.
       band: r.band === 'grown-up' ? 'grown-up' : '4-6',
       avatar: AVATARS.includes(r.avatar) ? r.avatar : AVATARS[(i || 0) % AVATARS.length],
       callsign: /^cs-[a-z0-9-]{1,40}$/.test(r.callsign || '') ? r.callsign : null,
