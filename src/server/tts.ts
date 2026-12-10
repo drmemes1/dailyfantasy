@@ -15,7 +15,9 @@ import { guard, json, metric, spend, type Env } from './guard.js';
 export const CHARACTERS = ['juniper', 'goblin', 'creature', 'narrator'] as const;
 export type Character = typeof CHARACTERS[number];
 export type Mode = 'recorded' | 'live';
-export interface SpeakOptions { character?: Character; style?: string; mode?: Mode }
+export interface SpeakOptions { character?: Character; style?: string; mode?: Mode; format?: Format }
+/** ElevenLabs output formats Groo uses: live answers at full quality, the recorded library smaller (it is downloaded). */
+export type Format = 'mp3_44100_128' | 'mp3_44100_64' | 'mp3_22050_32';
 
 export interface CloudVoice {
   readonly name: string;
@@ -79,7 +81,7 @@ export function elevenVoice(key: string, n: Narration, f: typeof fetch = fetch):
     async speak(text, o = {}) {
       const voice = voiceFor(n, o.character), live = o.mode === 'live', model = live ? n.model_live : n.model_recorded;
       if (!key || !voice) throw new Error('elevenlabs not set up');
-      const r = await f(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
+      const r = await f(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=${o.format ?? 'mp3_44100_128'}`, {
         method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
         // Warm and lively without drifting: a little below the middle for stability, some style.
         body: JSON.stringify({ text, model_id: model, voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true } }),

@@ -214,6 +214,36 @@ voice. The owner approved this for their own car first, with a $10 monthly cap.
 | `GROO_TTS_VOICE` | the OpenAI fallback's voice (default `coral`) |
 | `GROO_MONTHLY_CAP_USD` | the tester car's monthly cap on paid calls (default 10) |
 
+## Recording the library (ElevenLabs, owner's decision, December 2026)
+
+Content changes daily for a while, so recording is cheap to redo.
+
+- **Draft or final.** Every line is a draft (the fast model, `narration.model_live`) or final (the best model,
+  `narration.model_recorded`), always in Juniper's voice (`narration.voice_juniper`). `content/recording.json` lists what
+  starts final: greetings, praise and reactions, prompts, numbers, roll call, tutorial lines, mini-game rules. Names are
+  always final. Everything else starts as a draft. **Mark final / Mark draft** in the Studio (Library, in bulk; Voice, per
+  line) overrides it (table `voice_line_status`).
+- **Cache by exact text + voice + model.** A recording's id is sha256 of `text|voice|model`
+  (`src/voice/plan.ts`, mirrored in `tools/voice_clips.py`). The audio is in the public-assets bucket at
+  `voice/<hash>.mp3` and listed in `voice_clips`. Editing a line re-records only that line; an unchanged line is never
+  recorded again, whatever deploys or rebuilds happen. The build keeps downloads in `.cache/voice-clips/`.
+- **Recording is a Studio action, never automatic.** The Voice page shows what is waiting (new, edited, final upgrades,
+  voice or model changes) with characters and cost. Record sends chunks of up to 20 lines (5,000 characters) to
+  `api/record`, which calls ElevenLabs with the server's key, uploads with the staff member's own session and files the
+  recording. A batch over 20,000 characters asks for an explicit OK with the count and cost. If ElevenLabs fails, the line
+  stays unrecorded: the OpenAI fallback never enters the library. The month's cap is `narration.monthly_cap_usd`.
+- **A voice or model change is a full re-record.** Settings warns with the total lines, characters and cost before saving,
+  and nothing records until someone starts it on the Voice page. Until then the build keeps the earlier recordings
+  (listed as "old voice").
+- **What the game plays.** The build takes, for each line, the recording for its exact words: its own model in the current
+  voice, else the other model, else an earlier voice. Lines nobody has recorded are spoken by Piper. The old-voice check is
+  in the build log and in `voice/report.json` (shown on the Voice page). Recorded lines are 64 kbps, names 32 kbps; audio
+  loads by need, so the start-up size does not change.
+- **Landmarks.** Only those near home (`content/landmarks.json` home area) are recorded in batches; the rest are recorded
+  the first time a trip comes near them.
+- **Overview.** Characters recorded this month, split into new lines, edited lines and final upgrades (and re-records and
+  landmarks), from `admin_voice_usage()`.
+
 ## Grown-up test (OpenAI listening, Anthropic thinking)
 
 For adult testers only. Children's voices never leave the car: the gate refuses whenever anyone riding is an Explorer

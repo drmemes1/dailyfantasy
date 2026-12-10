@@ -8,6 +8,7 @@ import type {
 } from './api';
 import { AdminError } from './api';
 import { demoLandmarks } from './landmarks';
+import { demoVoice } from './voice';
 import SCHEMA from '../../content/schema.json';
 
 const now = () => new Date().toISOString();
@@ -24,6 +25,8 @@ export class DemoAdminApi implements AdminApi {
   readonly mode = 'demo' as const;
   private lm = demoLandmarks();
   landmarks() { return this.lm; }
+  private vo = demoVoice();
+  voice() { return this.vo; }
   private tables: Record<CatalogTable, Row[]> = {
     questions: [], vehicles: [], collectibles: [], expeditions: [], reward_definitions: [], question_categories: [], collectible_categories: [],
     content_items: [],
@@ -41,6 +44,9 @@ export class DemoAdminApi implements AdminApi {
         { service: 'Vercel', plan: 'Pro', monthly: 20, from: '2026-12', to: null, note: 'Hosting' },
         { service: 'ElevenLabs', plan: '', monthly: 1, from: '2026-12', to: '2026-12', note: 'Voice: first month' },
         { service: 'ElevenLabs', plan: '', monthly: 6, from: '2027-01', to: null, note: 'Voice' }] } },
+    { key: 'narration.voice_juniper', value_type: 'string', default_value: '', min_value: null, max_value: null, description: 'Juniper\'s ElevenLabs voice ID', is_public: true, is_locked: false, value: 'DemoVoice1234', version: null },
+    { key: 'narration.model_recorded', value_type: 'string', default_value: 'eleven_v3', min_value: null, max_value: null, description: 'ElevenLabs model for final lines', is_public: true, is_locked: false, value: 'eleven_v3', version: null },
+    { key: 'narration.model_live', value_type: 'string', default_value: 'eleven_flash_v2_5', min_value: null, max_value: null, description: 'ElevenLabs model for drafts and live answers', is_public: true, is_locked: false, value: 'eleven_flash_v2_5', version: null },
     { key: 'game.maintenance_mode', value_type: 'boolean', default_value: false, min_value: null, max_value: null, description: 'Show a maintenance note on parked screens', is_public: true, is_locked: false, value: false, version: null },
   ];
   private cfgVersions: Record<string, ConfigVersion[]> = {};

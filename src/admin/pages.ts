@@ -7,6 +7,7 @@ import { simulatorPage } from './simulator';
 import { minigamesPage } from './minigames';
 import { landmarksPage } from './landmarks';
 import { financesPage } from './finances';
+import { voicePage, rerecordWarning } from './voice';
 import { library } from './library';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
 import { verdict } from './readiness';
@@ -33,7 +34,13 @@ async function overview(ctx: Ctx) {
   );
   const p = o.latest_publication;
   const review = await attempt(() => ctx.api.list('questions', { status: 'review', limit: 8 })) ?? [];
-  return h('div', {}, stats,
+  // Juniper's recordings this month (Voice page): quiet if the recordings table isn't there yet.
+  const v = await ctx.api.voice().usage().catch(() => null), vb = v?.by_reason ?? {};
+  const voice = v ? card('Juniper\'s recordings this month', h('div', { class: 'stats' },
+    stat('Characters', v.chars.toLocaleString('en'), v.month), stat('New lines', (vb.new ?? 0).toLocaleString('en')),
+    stat('Edited lines', (vb.edited ?? 0).toLocaleString('en')), stat('Final upgrades', (vb.final ?? 0).toLocaleString('en'))),
+    h('a', { class: 'button quiet', href: '#/voice' }, 'Voice')) : h('span');
+  return h('div', {}, stats, voice,
     h('div', { class: 'grid2' },
       card('Live content',
         p ? h('p', {}, 'Version ', h('code', {}, p.version), ` published ${when(p.published_at)}: `,
@@ -153,11 +160,12 @@ function configTable(ctx: Ctx, rows: ConfigEntry[]) {
         if (!r.ok) { toast(r.why, true); return; }
         if (JSON.stringify(r.v) === JSON.stringify(c.value)) { toast('That is already the value.'); return; }
         if (note.value.trim().length < 5) { toast('Add a short note saying why (5 letters or more).', true); note.focus(); return; }
-        modal('Change this setting?', h('div', {}, h('p', {}, h('code', {}, c.key)), h('p', {}, `From ${show(c.value)} to ${show(r.v)}.`), h('p', { class: 'muted' }, note.value)),
+        void rerecordWarning(ctx, c.key).then(warn => modal('Change this setting?', h('div', {}, h('p', {}, h('code', {}, c.key)), h('p', {}, `From ${show(c.value)} to ${show(r.v)}.`), h('p', { class: 'muted' }, note.value),
+          warn ? h('p', { class: 'bad' }, warn) : h('span')),
           [{ label: 'Cancel' }, { label: 'Save', primary: true, run: async () => {
             if (!await succeeded(() => ctx.api.setConfig(c.key, r.v, note.value.trim()), 'Saved')) return false;
             void render();
-          } }]);
+          } }]));
       } }, 'Save');
       box.append(h('div', { class: 'setting-edit' }, h('label', {}, 'New value', input), h('label', {}, 'Note', note), save));
     }
@@ -393,6 +401,7 @@ export const PAGES: Page[] = [
   { id: 'world', label: 'World', icon: '◍', allowed: p => can(p, 'content.read'), render: world },
   { id: 'collections', label: 'Collections', icon: '◆', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'collectibles', 'The cards in the family card book, drawn here as the game draws them. Finding one again gives a few gems; nothing depends on speed or distance. Hints say where a card lives, never where to drive.') },
   { id: 'landmarks', label: 'Landmarks', icon: '⌂', allowed: p => can(p, 'content.read'), render: c => landmarksPage(c, () => void render()) },
+  { id: 'voice', label: 'Voice', icon: '♪', allowed: p => can(p, 'content.read'), render: c => voicePage(c, () => void render()) },
   { id: 'garage', label: 'Garage', icon: '▣', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'vehicles', 'The rides children pick. Pictures live in assets/cars/ until the asset library arrives.') },
   { id: 'expeditions', label: 'Expeditions', icon: '⚑', allowed: p => can(p, 'content.read'), render: c => catalogPage(c, 'expeditions', 'Themed journeys. They stay drafts until the expedition feature is switched on.') },
   { id: 'minigames', label: 'Mini-games', icon: '✦', allowed: p => can(p, 'config.read') || can(p, 'content.read'), render: minigamesPage },

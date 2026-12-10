@@ -29,7 +29,7 @@ describe('schema', () => {
     // A car's own Tesla link works the same way, with its own secret (tests/db/tesla.test.ts), and so does the owner's
     // tester car pass for Hey Groo (tests/db/tester-car.test.ts).
     expect(callable.map(r => r.proname)).toEqual(['current_content_manifest', 'current_landmarks', 'device_call', 'device_unlink', 'get_public_config', 'pair_start', 'pair_status',
-      'tesla_car_forget', 'tesla_car_get', 'tesla_car_save', 'tesla_car_spend', 'tester_car_budget', 'tester_car_spend']);
+      'tesla_car_forget', 'tesla_car_get', 'tesla_car_save', 'tesla_car_spend', 'tester_car_budget', 'tester_car_spend', 'voice_line_statuses', 'voice_recorded']);
   });
 
   it('keeps the writing helpers away from the browser roles', async () => {

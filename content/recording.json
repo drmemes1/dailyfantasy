@@ -1,0 +1,12 @@
+{
+  "about": "Which recorded lines start as final (owner's decision, December 2026). A final line is recorded with the best model; every other line is a draft, recorded with the fast model in the same voice. The Studio's Library can mark any line final or draft (kept in the database, table voice_line_status), which overrides these rules. Each rule is a regular expression matched against the line's id; names in the names pack are always final.",
+  "final": [
+    { "what": "greetings", "match": "^(w_|intro$|hello\\d*$|crew_intro$|arrive_)" },
+    { "what": "praise and reactions", "match": "^(praise\\d*|v_|heard\\d*|time\\d*|found\\d*|star_won|kind$|kindlater|golden\\d*|voice_|dare_done|mile$|calm$|streak\\d*|card_|hey_|mg_right|mg_miss|mg_unsure|mg_reveal|mg_was|mg_goblin_(win|lose|end)|mg_story_yes|wyr_mine)" },
+    { "what": "prompts", "match": "^(to_|first_person|next_person|your_turn|story_next|memory_next|fact_more_ask|fact_skip|quiet_|mg_vote|mg_dice_hint|game_end|moment_saved)" },
+    { "what": "numbers", "match": "^mg_n_" },
+    { "what": "roll call", "match": "^cs-" },
+    { "what": "tutorial lines", "match": "^(w_howto|w_tip|w_first)" },
+    { "what": "mini-game rules", "match": "^(mg_[a-z]+_intro|g-[a-z]+_intro)$" }
+  ]
+}
