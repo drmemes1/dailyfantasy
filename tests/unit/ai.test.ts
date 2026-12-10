@@ -220,21 +220,38 @@ describe('Hey Groo: the tester car and the monthly cap', () => {
     expect(t.alreadySaid).toBe('Sunlight scatters. Blue scatters most!');   // the last answer, as what was already said
     expect(t.encounter.fact).toBeUndefined();                              // not as the fact to tell (that made her repeat it)
   });
-  test('the cloud voice: gpt-4o-mini-tts with Juniper\'s style; a sample may pick a voice from the list only', async () => {
-    const { handleTts, JUNIPER_STYLE } = await import('../../src/server/tts');
+  test('voices: ElevenLabs per character and per mode, Juniper\'s voice by default, OpenAI only when ElevenLabs fails', async () => {
+    const T = await import('../../src/server/tts');
     const voiceFile = JSON.parse((await import('node:fs')).readFileSync('content/voice.json', 'utf8'));
-    expect(voiceFile.style).toBe(JUNIPER_STYLE);   // the recorded library and Hey Groo speak alike
-    const s = supa({ ok: true, car: 'c1' }), calls: any[] = [];
+    expect(voiceFile.style).toBe(T.JUNIPER_STYLE);
+    T._resetNarrationCache();
+    const s = supa({ ok: true, car: 'c1' }), calls: { u: string; key?: string; body: any }[] = [];
+    let elevenDown = false;
+    const config = { 'narration.provider': 'elevenlabs', 'narration.model_recorded': 'eleven_v3', 'narration.model_live': 'eleven_flash_v2_5',
+      'narration.voice_juniper': 'JuniperVoice0001', 'narration.voice_goblin': 'GoblinVoice00001', 'narration.voice_creature': '' };
     const f: typeof fetch = async (u, init) => {
-      if (String(u).startsWith('https://api.openai.com/')) { calls.push(JSON.parse(String(init!.body))); return new Response(new Uint8Array(4)); }
+      const url = String(u), h = (init?.headers ?? {}) as Record<string, string>;
+      if (url.endsWith('/get_public_config')) return new Response(JSON.stringify(config));
+      if (url.startsWith('https://api.elevenlabs.io/')) { calls.push({ u: url, key: h['xi-api-key'], body: JSON.parse(String(init!.body)) }); return elevenDown ? new Response('', { status: 500 }) : new Response(new Uint8Array(4)); }
+      if (url.startsWith('https://api.openai.com/')) { calls.push({ u: url, body: JSON.parse(String(init!.body)) }); return new Response(new Uint8Array(4)); }
       return s.f(u, init);
     };
-    const tenv = { ...env, GROO_TTS: 'on', OPENAI_API_KEY: 'k', GROO_TTS_VOICE: 'sage' };
+    const tenv = { ...env, GROO_TTS: 'on', OPENAI_API_KEY: 'k', ELEVENLABS_API_KEY: 'e', SUPABASE_URL: 'https://db', SUPABASE_PUBLISHABLE_KEY: 'p' };
     const tp = (b: object) => new Request('https://g/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', ...tester }, body: JSON.stringify(b) });
-    expect((await handleTts(tp({ text: 'Hello there!' }), tenv, { fetch: f })).status).toBe(200);
-    expect((await handleTts(tp({ text: 'Hello there!', voice: 'marin' }), tenv, { fetch: f })).status).toBe(200);
-    expect((await handleTts(tp({ text: 'Hello there!', voice: 'someone-else' }), tenv, { fetch: f })).status).toBe(400);
-    expect(calls.map(c => [c.model, c.voice, c.instructions])).toEqual([['gpt-4o-mini-tts', 'sage', JUNIPER_STYLE], ['gpt-4o-mini-tts', 'marin', JUNIPER_STYLE]]);
+    const r1 = await T.handleTts(tp({ text: 'Hello there!' }), tenv, { fetch: f });
+    expect(r1.status).toBe(200); expect(r1.headers.get('x-groo-voice')).toBe('elevenlabs:eleven_flash_v2_5');
+    await T.handleTts(tp({ text: 'Hello there!', mode: 'recorded', character: 'goblin' }), tenv, { fetch: f });
+    await T.handleTts(tp({ text: 'Hello there!', character: 'creature' }), tenv, { fetch: f });   // no voice of its own yet
+    expect(calls.map(c => [c.u.split('/v1/text-to-speech/')[1]?.split('?')[0], c.body.model_id, c.key])).toEqual([
+      ['JuniperVoice0001', 'eleven_flash_v2_5', 'e'], ['GoblinVoice00001', 'eleven_v3', 'e'], ['JuniperVoice0001', 'eleven_flash_v2_5', 'e']]);
+    elevenDown = true; calls.length = 0;
+    const r2 = await T.handleTts(tp({ text: 'Hello there!' }), tenv, { fetch: f });
+    expect(r2.status).toBe(200); expect(r2.headers.get('x-groo-voice')).toBe('openai:gpt-4o-mini-tts');
+    expect(calls.map(c => c.u.startsWith('https://api.openai.com/'))).toEqual([false, true]);
+    expect((await T.handleTts(tp({ text: 'Hello there!', character: 'dragon' }), tenv, { fetch: f })).status).toBe(400);
+    expect((await T.handleTts(tp({ text: 'Hello there!', mode: 'fast' }), tenv, { fetch: f })).status).toBe(400);
+    expect(T.narrationFrom({ 'narration.voice_juniper': 'bad id!', 'narration.model_live': 'X Y' })).toMatchObject({ voices: { juniper: '' }, model_live: 'eleven_flash_v2_5' });
+    T._resetNarrationCache();
   });
   test('the speech endpoint does not take a tester pass', async () => {
     const { handleStt } = await import('../../src/server/stt');
@@ -245,7 +262,7 @@ describe('Hey Groo: the tester car and the monthly cap', () => {
   test('the cloud voice speaks a checked reply, counts its cost, and refuses anything else', async () => {
     const { handleTts } = await import('../../src/server/tts');
     const s = supa({ ok: true, car: 'c1' }), tenv = { ...env, GROO_TTS: 'on' };
-    const voice = { name: 'fake', speak: async (t: string) => ({ audio: new ArrayBuffer(8), type: 'audio/mpeg', micro: t.length * 15 }) };
+    const voice = { name: 'fake', speak: async (t: string) => ({ audio: new ArrayBuffer(8), type: 'audio/mpeg', micro: t.length * 15, provider: 'fake' }) };
     const tp = (text: string) => new Request('https://g/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', ...tester }, body: JSON.stringify({ text }) });
     const r = await handleTts(tp('Look for a red barn!'), tenv, { voice, fetch: s.f });
     expect(r.status).toBe(200); expect(r.headers.get('content-type')).toBe('audio/mpeg');

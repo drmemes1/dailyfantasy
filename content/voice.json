@@ -1,7 +1,5 @@
 {
-  "about": "Juniper's recorded voice (owner's brief, December 2026). provider 'piper' is the old open-source voice; 'openai' records every line with OpenAI's speech model in this voice and style. The style must match JUNIPER_STYLE in src/server/tts.ts (a test checks).",
+  "about": "Narration (owner's decision, December 2026): ElevenLabs voices every character; OpenAI gpt-4o-mini-tts is the fallback only; 'piper' is the old open-source voice, used until the ElevenLabs library is recorded. Models and voice IDs are the Studio's narration settings (game_config_keys narration.*). style must match JUNIPER_STYLE in src/server/tts.ts (a test checks).",
   "provider": "piper",
-  "model": "gpt-4o-mini-tts",
-  "voice": "",
   "style": "warm, playful storyteller for young children, unhurried, smiling, natural pauses"
 }

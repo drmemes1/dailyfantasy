@@ -156,6 +156,49 @@ voice. The owner approved this for their own car first, with a $10 monthly cap.
 - **The tester car's pass:** tester.html, tester mode on, "Turn Hey Groo on for this car" (the owner, signed in). The server
   keeps only its hash (`tester_cars`); a new pass revokes the old one; "Turn Hey Groo off" revokes it. The servers accept it
   as `Tester <pass>` on `api/ai` and `api/tts` only; it does nothing anywhere else, and no other account can issue one.
+- **The cloud voice is one interface** (`CloudVoice` in `src/server/tts.ts`: `speak(text, { character, style, mode })`).
+  **ElevenLabs voices every character** (`ELEVENLABS_API_KEY`, server only): the recorded model for the library, the live
+  model for Hey Groo answers, the same voice in both. **OpenAI `gpt-4o-mini-tts` is the fallback only**, used when an
+  ElevenLabs call fails (or before ElevenLabs is set up), with Juniper's style instruction (`JUNIPER_STYLE`).
+- **Narration settings** are in the Studio's Settings (`game_config_keys` `narration.*`, read through `get_public_config`,
+  cached a minute): provider, `voice_juniper`, `voice_goblin`, `voice_creature`, `voice_narrator` (empty: Juniper's voice),
+  `model_recorded` (default `eleven_v3`), `model_live` (default `eleven_flash_v2_5`), the price per 1,000 characters of each
+  (set them from your ElevenLabs plan) and a monthly cap. The model IDs are settings because ElevenLabs renames models.
+- **Samples (tester.html, "Juniper's voice (ElevenLabs)")**: the same greeting, question and silly gag with the best and the
+  fast model, made on first play with the car's pass; each says which voice actually spoke.
+
+| Variable | What |
+|---|---|
+| `GROO_AI`, `GROO_STT` | `on` to switch each paid service on |
+| `GROO_VERCEL` (the Anthropic key; `ANTHROPIC_API_KEY` also works), `GROO_AI_MODEL` | Juniper's answers (default `claude-haiku-5-5`) |
+| `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks the caller: a grown-up's session (`Bearer`, at `/auth/v1/user`) or a linked car's secret (`Device`, with `device_call` op `whoami`, migration `20261208181708_device_whoami.sql`) |
+
+## Hey Groo (the owner's tester car, December 2026)
+
+A player says "Hey Groo" (or "Juniper"), then a question; Juniper answers in two short sentences and speaks it with a cloud
+voice. The owner approved this for their own car first, with a $10 monthly cap.
+
+- **Listening stays in short windows.** A 4-second wake window a few seconds after each beat, once per gap, with the
+  listening indicator and "Say "Hey Groo" to ask me anything" on screen; "Hey Groo, …" also works inside any answer window.
+  A window where nobody says it leaves the pace as it was. Recognition is on the device (`onDeviceListening`).
+- **Only text leaves the car:** the question's words, with riders' names replaced by "friend", to `api/ai` (`ask:
+  'question'`, Claude Haiku 5.5, the same character prompt and checks), then Juniper's checked reply to `api/tts`. Never
+  audio, never a name. Nothing is stored; the server log has counts, timings and cost only.
+- **Exactly two sentences.** The prompt asks for two short sentences, 30 words at most, and the server cuts anything after
+  the second sentence (`firstSentences` in `src/engine/ai`), whatever the model sends.
+- **"Tell me more" for grown-ups.** After each answer a 5-second window opens ("Grown-ups: say "tell me more"" on screen).
+  "Tell me more", "why…", "how…" or "explain…" sends `ask: 'followup'` with the question and Juniper's last answer (names
+  out). The last answer goes as `alreadySaid` (not as the encounter's fact, which made her repeat it) and the task asks
+  for a different fact, one step further or sideways; Juniper says it in two more sentences, pitched at the youngest rider. One per answer, and it
+  counts toward the 30. The last answer is held in memory only until that window closes.
+- **A thinking clip** (`hey_think`) plays at once while the answer is fetched; `hey_sorry` if it fails or is dropped.
+- **Limits:** 30 questions a trip (`hey_limit`), and every paid call from the tester car checks the month's spending first
+  (`tester_car_budget`, `GROO_MONTHLY_CAP_USD`, $10 unless set) and adds its cost afterwards (`tester_car_spend`, table
+  `paid_spend`: amounts and counts per month and service).
+- **The tester car's pass:** tester.html, tester mode on, "Turn Hey Groo on for this car" (the owner, signed in). The server
+  keeps only its hash (`tester_cars`); a new pass revokes the old one; "Turn Hey Groo off" revokes it. The servers accept it
+  as `Tester <pass>` on `api/ai` and `api/tts` only; it does nothing anywhere else, and no other account can issue one.
 - **The cloud voice is one interface** (`CloudVoice` in `src/server/tts.ts`); `GROO_TTS_PROVIDER` picks the provider. The
   model is OpenAI `gpt-4o-mini-tts` with Juniper's style instruction (`JUNIPER_STYLE`: "warm, playful storyteller for
   young children, unhurried, smiling, natural pauses"), about $0.015 a minute (counted at $20 per million characters).
@@ -167,7 +210,8 @@ voice. The owner approved this for their own car first, with a $10 monthly cap.
 | Variable | What |
 |---|---|
 | `GROO_TTS` | `on` to switch the cloud voice on |
-| `GROO_TTS_PROVIDER`, `GROO_TTS_VOICE` | the voice (default `openai`, `coral` until the owner picks) |
+| `ELEVENLABS_API_KEY` | ElevenLabs (server only, Sensitive) |
+| `GROO_TTS_VOICE` | the OpenAI fallback's voice (default `coral`) |
 | `GROO_MONTHLY_CAP_USD` | the tester car's monthly cap on paid calls (default 10) |
 
 ## Grown-up test (OpenAI listening, Anthropic thinking)
