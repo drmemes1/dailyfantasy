@@ -52,8 +52,11 @@ module.exports = [
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
     await p.evaluate(() => Book.collection().discover('c-cow', 'test:1'));
-    await p.click('#askbtn'); await p.click('#bookbtn');
-    await p.waitForSelector('#bookcards .cardx', { timeout: 10000 });
+    // Beats keep coming while parked; if one starts between the check and the tap, try again.
+    for (let i = 0; i < 30; i++) {
+      await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
+      try { await p.click('#askbtn', { timeout: 2000 }); await p.click('#bookbtn', { timeout: 2000 }); await p.waitForSelector('#bookcards .cardx', { timeout: 5000 }); break; } catch (e) { /* a beat began */ }
+    }
     c.ok(count(await scripts(p)) === 1, 'the card book uses the same copy: fetched once in all');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();

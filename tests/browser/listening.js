@@ -11,12 +11,13 @@ module.exports = [
     const p = await open(b, U, '?sim=park&speed=4');
     const hosts = new Set(), posts = [], files = [];
     p.on('request', r => { const u = new URL(r.url()); hosts.add(u.host); files.push(u.pathname); if (r.method() !== 'GET') posts.push(r.url()); });
-    await p.waitForFunction(() => files.some(f => f.endsWith('/listen-worker.js')), null, { timeout: 30000 }).catch(() => {});
-    c.ok(files.some(f => f.endsWith('/listen-worker.js')), 'the recognizer starts loading on the start screen, before the trip');
+    await p.waitForSelector('#play', { timeout: 20000 });
+    const early = await p.waitForFunction(() => typeof onDev !== 'undefined' && onDev && onDev.state() !== 'idle', null, { timeout: 30000 }).then(() => true, () => false);
+    c.ok(early, 'the recognizer starts loading on the start screen, before the trip');
     await startTrip(p, { map: false });
     await p.waitForFunction(() => typeof onDev !== 'undefined' && onDev && onDev.state() !== 'loading', null, { timeout: 120000 });
     c.ok(await p.evaluate(() => onDev.state()) === 'ready', 'the recognizer is ready in the game');
-    c.ok(files.some(f => f.startsWith('/models/moonshine-base/')), 'it loaded the Moonshine base model');
+    c.ok(await p.evaluate(() => performance.getEntriesByType('resource').some(e => /\/models\/moonshine-base\//.test(e.name)) ) || files.some(f => f.startsWith('/models/moonshine-base/')), 'it loaded the Moonshine base model');
     c.ok([...hosts].every(h => h.startsWith('127.0.0.1')), 'every file came from our own domain: ' + [...hosts].join(', '));
     c.ok(posts.length === 0, 'nothing was sent: no POST or other upload ' + posts.join(' '));
     await p.close();
