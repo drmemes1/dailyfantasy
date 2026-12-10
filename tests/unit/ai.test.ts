@@ -253,6 +253,17 @@ describe('Hey Groo: the tester car and the monthly cap', () => {
     expect(T.narrationFrom({ 'narration.voice_juniper': 'bad id!', 'narration.model_live': 'X Y' })).toMatchObject({ voices: { juniper: '' }, model_live: 'eleven_flash_v2_5' });
     T._resetNarrationCache();
   });
+  test('the tester car can list ElevenLabs models (no key in the answer); nobody else can', async () => {
+    const T = await import('../../src/server/tts');
+    const s = supa({ ok: true, car: 'c1' });
+    const f: typeof fetch = async (u, init) => String(u) === 'https://api.elevenlabs.io/v1/models'
+      ? new Response(JSON.stringify([{ model_id: 'eleven_best', name: 'Best', can_do_text_to_speech: true, model_rates: { character_cost_multiplier: 1 } },
+          { model_id: 'eleven_sts', name: 'Speech to speech', can_do_text_to_speech: false }])) : s.f(u, init);
+    const tenv = { ...env, GROO_TTS: 'on', ELEVENLABS_API_KEY: 'secret-key' };
+    const r = await T.handleTts(new Request('https://g/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', ...tester }, body: '{"models":true}' }), tenv, { fetch: f });
+    const body = await r.text();
+    expect(r.status).toBe(200); expect(JSON.parse(body).map((m: any) => m.model_id)).toEqual(['eleven_best']); expect(body).not.toContain('secret-key');
+  });
   test('the speech endpoint does not take a tester pass', async () => {
     const { handleStt } = await import('../../src/server/stt');
     const s = supa({ ok: true, car: 'c1' });

@@ -124,12 +124,28 @@ export async function pickVoice(env: Env, f?: typeof fetch): Promise<CloudVoice>
   return n.provider === 'elevenlabs' ? withFallback(elevenVoice(env.ELEVENLABS_API_KEY || '', n, f), fallback) : fallback;
 }
 
+/** The owner's tester car only: ElevenLabs' current text-to-speech models (free to call), so the Studio's model settings
+ *  can name them exactly. Never returns the key. */
+async function listModels(env: Env, f: typeof fetch = fetch): Promise<Response> {
+  if (!env.ELEVENLABS_API_KEY) return json(503, { error: 'ElevenLabs is not set up' });
+  try {
+    const r = await f('https://api.elevenlabs.io/v1/models', { headers: { 'xi-api-key': env.ELEVENLABS_API_KEY } });
+    if (!r.ok) return json(502, { error: 'elevenlabs ' + r.status });
+    const list = await r.json() as Record<string, unknown>[];
+    return json(200, list.filter(m => m.can_do_text_to_speech !== false).map(m => ({
+      model_id: m.model_id, name: m.name, description: typeof m.description === 'string' ? m.description.slice(0, 300) : undefined,
+      max_characters: m.maximum_text_length_per_request ?? m.max_characters_request_subscribed_user, rates: m.model_rates, cost_factor: m.token_cost_factor,
+    })));
+  } catch { return json(502, { error: 'provider failed' }); }
+}
+
 export async function handleTts(req: Request, env: Env, deps: { voice?: CloudVoice; fetch?: typeof fetch } = {}): Promise<Response> {
   const g = await guard(req, env, 'TTS', { maxBytes: 2048, fetch: deps.fetch, tester: true });
   if (!g.ok) return json(g.status, { error: g.error });
   let text = '', o: SpeakOptions = {};
   try {
-    const b = await req.json() as { text?: unknown; character?: unknown; mode?: unknown };
+    const b = await req.json() as { text?: unknown; character?: unknown; mode?: unknown; models?: unknown };
+    if (b.models === true) return g.tester ? listModels(env, deps.fetch) : json(403, { error: 'tester car only' });
     text = typeof b.text === 'string' ? b.text.replace(/\s+/g, ' ').trim() : '';
     if (b.character != null) { if (!(CHARACTERS as readonly unknown[]).includes(b.character)) return json(400, { error: 'bad request' }); o.character = b.character as Character; }
     if (b.mode != null) { if (b.mode !== 'recorded' && b.mode !== 'live') return json(400, { error: 'bad request' }); o.mode = b.mode; }

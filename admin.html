@@ -166,6 +166,13 @@
     .bulk-acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
     .bulk button.ghost { color: inherit; border-color: color-mix(in srgb, var(--bg) 45%, transparent); min-height: 40px; padding: 6px 14px; }
     .bulk button.ghost:hover { background: color-mix(in srgb, var(--bg) 12%, transparent); }
+    .settings-list { display: grid; gap: 12px; }
+    .setting { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); min-width: 0; }
+    .setting-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; }
+    .setting code { overflow-wrap: anywhere; } .setting p { margin: 6px 0; overflow-wrap: anywhere; }
+    .setting-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 8px; align-items: end; margin: 8px 0; }
+    .setting-edit label { display: grid; gap: 4px; min-width: 0; } .setting-edit input:not([type=checkbox]) { width: 100%; box-sizing: border-box; }
+    @media (max-width: 700px) { .setting-edit { grid-template-columns: 1fr; } }
     table.grid td { padding: 8px 10px; vertical-align: middle; }
     table.grid th { padding: 10px; } table.grid th button.sort { all: unset; cursor: pointer; } table.grid th button.sort:focus-visible { outline: 3px solid var(--accent); }
     table.grid th.sel, table.grid td.sel { width: 44px; text-align: center; }
