@@ -1,5 +1,5 @@
 {
-  "about": "Places Groo shows as small icons on the map, read from the OpenStreetMap data on this device. Each type says which map entries it matches (layer, and optional property values), its outline icon (SVG path data on a 24 x 24 grid), what Juniper calls it, a two-sentence fact and the line she says when the car drives past one. The fact and spotted lines become audio clips at build time; a person reads every change before it goes live. rank: higher shows first when the map is busy. highway: true means it still shows at highway speed. plain: the label used when the place has no name. nameHas: match only features whose name contains this word. nameOnMap: true when the map already labels it, so the icon shows no second name.",
+  "about": "Places Groo shows as small icons on the map, read from the OpenStreetMap data on this device. Each type says which map entries it matches (layer, and optional property values), its outline icon (SVG path data on a 24 x 24 grid), what Juniper calls it, a two-sentence fact and the line she says when the car drives past one. The fact and spotted lines become audio clips at build time; a person reads every change before it goes live. rank: higher shows first when the map is busy. highway: true means it still shows at highway speed. plain: the label used when the place has no name. nameHas: match only features whose name contains this word. nameOnMap: true when the map already labels it, so the icon shows no second name. noName: true never shows the place's own name (shops), so no business or brand name appears; the map shows the kind instead.",
   "limits": {
     "maxShown": 5,
     "spacingMetres": 250,
@@ -283,6 +283,56 @@
       "icon": "M12 21v-6M12 3a5 5 0 0 1 4.5 7.2A4 4 0 0 1 14 17h-4a4 4 0 0 1-2.5-6.8A5 5 0 0 1 12 3zM5 21h14",
       "fact": "A park is a green space where everyone can play, picnic and relax. Parks have trees and grass, and they are homes for birds, squirrels and bugs.",
       "spot": "There is a park near us! You discovered a park."
+    },
+    {
+      "id": "ice_cream",
+      "kid": "an ice cream shop",
+      "plain": "Ice cream shop",
+      "rank": 4,
+      "highway": false,
+      "noName": true,
+      "match": [
+        {
+          "layer": "poi",
+          "where": {
+            "class": [
+              "ice_cream"
+            ]
+          }
+        },
+        {
+          "layer": "poi",
+          "where": {
+            "subclass": [
+              "ice_cream"
+            ]
+          }
+        }
+      ],
+      "icon": "M7.5 10a4.5 4.5 0 0 1 9 0M6.5 10h11L12 21zM9.5 13.5l4 4M14.5 13.5l-3 3",
+      "fact": "Ice cream is stirred while it freezes, so it turns soft and smooth instead of hard like an ice cube. People have been enjoying frozen treats for hundreds of years.",
+      "spot": "I spy an ice cream shop! You discovered an ice cream shop."
+    },
+    {
+      "id": "toy_store",
+      "kid": "a toy store",
+      "plain": "Toy store",
+      "rank": 4,
+      "highway": false,
+      "noName": true,
+      "match": [
+        {
+          "layer": "poi",
+          "where": {
+            "subclass": [
+              "toys"
+            ]
+          }
+        }
+      ],
+      "icon": "M4 13h7v7H4zM13 13h7v7h-7zM8.5 4h7v7h-7z",
+      "fact": "A toy store is full of things made for playing, like puzzles, blocks, balls and board games. Some of the oldest toys ever found, like little clay animals and spinning tops, are thousands of years old.",
+      "spot": "I spy a toy store! You discovered a toy store."
     }
   ]
 }

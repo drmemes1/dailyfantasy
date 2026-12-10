@@ -606,7 +606,7 @@ def compile_all(sources=SOURCES, everything=False):
 
 
 # Map treasures sit only at real public places. These kinds are never used: nobody is sent to a school, a fire station or an airport.
-TREASURE_NEVER = {'school', 'fire_station', 'airport'}
+TREASURE_NEVER = {'school', 'fire_station', 'airport', 'ice_cream', 'toy_store'}   # treasures never lead to a school, a shop and so on
 
 
 def treasure_config():
