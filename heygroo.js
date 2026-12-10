@@ -22,7 +22,7 @@
     };
     let asked = 0;
     const auth = () => ({ 'content-type': 'application/json', authorization: 'Tester ' + o.pass });
-    const voice = {   // the cloud voice behind api/tts (one interface, CloudVoice, on the server)
+    const cloud = {   // the cloud voice behind api/tts (one interface, CloudVoice, on the server)
       async speak(text) {
         const r = await fetch('/api/tts', { method: 'POST', headers: auth(), body: JSON.stringify({ text }) });
         return r.ok ? r.blob() : null;
@@ -45,7 +45,7 @@
       await o.clip('hey_think');   // at once, while the answer is on its way
       const r = await reply;
       if (!r || typeof r.say !== 'string') { await o.clip('hey_sorry'); return true; }
-      await o.juniper(r.say, voice);
+      await o.juniper(r.say, cloud);
       return true;
     }
     // The wake window: a few seconds after a beat, once per gap, with the listening indicator on. A window where nobody
@@ -60,7 +60,7 @@
         await answer(w); return 'done';
       } });
     return {
-      wake, answer, voice,
+      wake, answer, cloud, listen: o.listen,
       asked: () => asked,
     };
   }

@@ -97,4 +97,36 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['hey groo: only with the tester pass; the wake phrase, names out, the Tester pass on api/ai and api/tts, nothing else sent', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4');
+    await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved, null, { timeout: 20000 });
+    await startTrip(p, { map: false });
+    await p.waitForFunction(() => typeof voice !== 'undefined' && voice, null, { timeout: 60000 });
+    c.ok(await p.evaluate(() => !window.GrooHeyGroo), 'without the pass heygroo.js is never fetched');
+    const r = await p.evaluate(async () => {
+      const H = await GrooEngine.loadHeyGroo(), pass = 'a'.repeat(64), sent = [], said = [];
+      const real = window.fetch;
+      window.fetch = async (u, o) => {
+        if (/\/api\/(ai|tts)$/.test(String(u))) { sent.push({ u: String(u), auth: o.headers.authorization, body: o.body });
+          return String(u).endsWith('/api/ai') ? new Response(JSON.stringify({ say: 'Sunlight scatters in the air. Blue scatters most!', verdict: 'none', end: true })) : new Response(new Blob([new Uint8Array(10)]), { headers: { 'content-type': 'audio/mpeg' } }); }
+        return real(u, o);
+      };
+      const oldJ = window.juniper; window.juniper = async (t, v) => { said.push([t, !!(v && v.speak)]); };
+      const h = H.create(pass);
+      const w = [h.wake('hey grew why is the sky blue'), h.wake('Juniper, how far is the moon?'), h.wake('a whale'), h.wake('hey groo')];
+      const heardType = typeof (await Promise.race([h.listen(500), new Promise(r => setTimeout(() => r('timeout'), 8000))]));
+      Family.riders = () => [{ name: 'Mia' }];
+      await h.answer('why does Mia see a blue sky');
+      window.fetch = real; window.juniper = oldJ;
+      return { w, heardType, sent, said };
+    });
+    c.ok(JSON.stringify(r.w) === JSON.stringify(['why is the sky blue', 'how far is the moon?', null, '']), 'the wake phrase is found and the question kept: ' + JSON.stringify(r.w));
+    c.ok(r.heardType === 'string', 'its listening window uses the game\'s listener');
+    const ai = r.sent.find(x => x.u.endsWith('/api/ai'));
+    c.ok(ai && ai.auth === 'Tester ' + 'a'.repeat(64) && /"ask":"question"/.test(ai.body), 'the question goes to api/ai with the tester pass');
+    c.ok(ai && !/Mia/.test(ai.body) && /friend/.test(ai.body), 'riders\' names are taken out before it is sent');
+    c.ok(r.said.length === 1 && r.said[0][1], 'Juniper says the answer with the cloud voice');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
 ];
