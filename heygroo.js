@@ -6,8 +6,12 @@
 //   window. Recognition is on the device; only the question's text is sent, with riders' names taken out.
 // - A thinking clip plays at once while the answer is fetched. At most 30 questions a trip; the server also stops at
 //   the monthly cap. Nothing asked or answered is kept, on the device or on the server.
+// - "Tell me more": after each answer a short window opens for a grown-up to ask for more (or ask "why", "how"...).
+//   Juniper explains one new thing in two more sentences, still pitched at the youngest rider. One per answer; it
+//   counts toward the 30. The last answer is kept in memory only until that window closes.
 (() => {
   const LIMIT = 30;
+  const MORE = /\b(more|why|how|what|explain|tell (?:me|us))\b/i;
   // How "Hey Groo" tends to come out of the recognizer, then the question after it.
   const WAKE = /^\s*(?:(?:hey|hi|okay|ok|a|hay)[\s,]+(?:groo|grew|grow|group|gru|groot|crew|drew|true)|juniper)\b[\s,.!?]*/i;
 
@@ -22,7 +26,7 @@
     };
     let asked = 0;
     const auth = () => ({ 'content-type': 'application/json', authorization: 'Tester ' + o.pass });
-    const voice = {   // the cloud voice behind api/tts (one interface, CloudVoice, on the server)
+    const cloud = {   // the cloud voice behind api/tts (one interface, CloudVoice, on the server)
       async speak(text) {
         const r = await fetch('/api/tts', { method: 'POST', headers: auth(), body: JSON.stringify({ text }) });
         return r.ok ? r.blob() : null;
@@ -33,19 +37,43 @@
       const t = String(text || ''); const m = t.match(WAKE);
       return m ? t.slice(m[0].length).trim() : null;
     }
+    function noNames(q) {
+      let names = []; try { names = o.names(); } catch (e) { /* no riders set up */ }
+      return names.reduce((t, n) => n && n.length > 1 ? t.replace(new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'friend') : t, q);
+    }
+    /** One paid turn: the thinking clip at once, then Juniper's two sentences in the cloud voice. The reply, or null. */
+    async function turn(body) {
+      const reply = fetch('/api/ai', { method: 'POST', headers: auth(), body: JSON.stringify({ ...body, age: o.age() }) })
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+      await o.clip('hey_think');   // at once, while the answer is on its way
+      const r = await reply;
+      if (!r || typeof r.say !== 'string') { await o.clip('hey_sorry'); return null; }
+      await o.juniper(r.say, cloud);
+      return r;
+    }
     async function answer(q) {
       if (!q) { await o.clip('hey_yes'); q = (await o.listen(7000)) || ''; const w = wake(q); if (w != null) q = w; }
       if (!q.trim()) return false;
       if (asked >= LIMIT) { await o.clip('hey_limit'); return true; }
       asked++;
-      let names = []; try { names = o.names(); } catch (e) { /* no riders set up */ }
-      const heard = names.reduce((t, n) => n && n.length > 1 ? t.replace(new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'friend') : t, q);
-      const reply = fetch('/api/ai', { method: 'POST', headers: auth(), body: JSON.stringify({ ask: 'question', heard, age: o.age(), encounter: { kind: 'heygroo' } }) })
-        .then(r => r.ok ? r.json() : null).catch(() => null);
-      await o.clip('hey_think');   // at once, while the answer is on its way
-      const r = await reply;
-      if (!r || typeof r.say !== 'string') { await o.clip('hey_sorry'); return true; }
-      await o.juniper(r.say, voice);
+      const heard = noNames(q);
+      const r = await turn({ ask: 'question', heard, encounter: { kind: 'heygroo' } });
+      if (r) await offerMore({ q: heard, say: r.say });
+      return true;
+    }
+    /** The grown-up's window after an answer: "tell me more", "why?", "how does that work?". */
+    async function offerMore(last) {
+      if (asked >= LIMIT) return false;
+      o.say('Grown-ups: say "tell me more"');
+      const t = (await o.listen(5000)) || ''; const w = wake(t), f = (w != null ? w : t).trim();
+      o.say('Watching for treasure');
+      if (!f || !MORE.test(f)) return false;
+      return more(f, last);
+    }
+    async function more(f, last) {
+      if (asked >= LIMIT) { await o.clip('hey_limit'); return true; }
+      asked++;
+      await turn({ ask: 'followup', heard: noNames(f), encounter: { kind: 'heygroo', question: last.q.slice(0, 300), fact: last.say.slice(0, 400) } });
       return true;
     }
     // The wake window: a few seconds after a beat, once per gap, with the listening indicator on. A window where nobody
@@ -60,7 +88,7 @@
         await answer(w); return 'done';
       } });
     return {
-      wake, answer, voice,
+      wake, answer, more, cloud, listen: o.listen,
       asked: () => asked,
     };
   }

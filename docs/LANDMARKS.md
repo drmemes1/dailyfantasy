@@ -65,7 +65,7 @@ Who can call it: a signed-in staff member with `assets.manage`. A car's Device t
 
 Every draft and decision is logged in `landmark_art_log`.
 
-The build reads `current_landmarks()` when `GROO_CONTENT_SOURCE=published` (`tools/published.py`). It checks each record, copies the art into the site (`art/landmarks/`) and writes `content/landmarks.json`. The game keeps the pack and the sprites in the Cache API (`groo-landmarks-1`), so they work offline. A landmark whose record or art has a problem is left out with a warning and never stops the build.
+The build reads `current_landmarks()` when `GROO_CONTENT_SOURCE=published` (`tools/published.py`). It checks each record, copies the art into the site (`art/landmarks/`) and writes `content/landmarks.json`. The hand-drawn landmarks in `content/landmarks.json` always ship as well; the database's published landmarks are added to them, and a place published in both uses the database's record and art. The game keeps the pack and the sprites in the Cache API (`groo-landmarks-1`), so they work offline. A landmark whose record or art has a problem is left out with a warning and never stops the build.
 
 ## In the game
 
