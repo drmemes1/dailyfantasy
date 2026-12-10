@@ -10,6 +10,9 @@
     {"id": "jetski", "name": "Splash", "kind": "Jet ski",   "status": "ready", "mapWidth": 74, "price": 25},
     {"id": "plane",  "name": "Breeze", "kind": "Plane",     "status": "ready", "mapWidth": 64, "price": 40},
     {"id": "storm",  "name": "Storm",  "kind": "SUV",       "status": "ready"},
-    {"id": "blaze",  "name": "Blaze",  "kind": "Supercar",  "status": "ready"}
+    {"id": "blaze",  "name": "Blaze",  "kind": "Supercar",  "status": "ready"},
+    {"id": "falcon", "name": "Falcon", "kind": "Jet plane", "status": "ready", "mapWidth": 64},
+    {"id": "rumble", "name": "Rumble", "kind": "ATV",       "status": "ready", "mapWidth": 62},
+    {"id": "riptide","name": "Riptide","kind": "Jet ski",   "status": "ready", "mapWidth": 74}
   ]
 }
