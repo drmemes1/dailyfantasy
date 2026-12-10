@@ -36,7 +36,7 @@ export class DemoAdminApi implements AdminApi {
   private cfg: ConfigEntry[] = [
     { key: 'economy.daily_earn_cap', value_type: 'integer', default_value: 300, min_value: 0, max_value: 5000, description: 'Most gems one profile can earn from gameplay per UTC day', is_public: true, is_locked: false, value: 300, version: null },
     { key: 'privacy.child_cloud_sync', value_type: 'boolean', default_value: false, min_value: null, max_value: null, description: 'Child profiles may be stored in the cloud (decision D2). Locked.', is_public: true, is_locked: true, value: false, version: null },
-    { key: 'encounters.quiet_min_seconds', value_type: 'integer', default_value: 60, min_value: 30, max_value: 1800, description: 'Shortest quiet time between treasures', is_public: true, is_locked: false, value: 60, version: null },
+    { key: 'encounters.quiet_min_seconds', value_type: 'integer', default_value: 15, min_value: 5, max_value: 600, description: 'Lively (the default): shortest quiet time between beats, in seconds', is_public: true, is_locked: false, value: 15, version: null },
     { key: 'game.maintenance_mode', value_type: 'boolean', default_value: false, min_value: null, max_value: null, description: 'Show a maintenance note on parked screens', is_public: true, is_locked: false, value: false, version: null },
   ];
   private cfgVersions: Record<string, ConfigVersion[]> = {};

@@ -6,7 +6,7 @@
 // The pack comes with the build and is cached with the content, so it works offline.
 
 export interface PackPlace { id: string; name: string; kind: string; lat: number; lon: number; rot: number | null; notability: number; anchor: number[]; day: string; night: string;
-  fact?: string; spot?: string; clips?: { fact?: string; spot?: string } }
+  fact?: string; spot?: string; more?: string; clips?: { fact?: string; spot?: string; more?: string } }
 export interface PackKind { kind: string; art: { day: string; night: string; anchor?: number[] } }
 export interface Pack { places: PackPlace[]; kinds: PackKind[] }
 export type Tier = { tier: 'A'; place: PackPlace } | { tier: 'B'; kind: PackKind; name: string } | { tier: 'C' };

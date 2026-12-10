@@ -131,6 +131,33 @@ Server settings (Vercel environment variables, never in the repository):
 | `OPENAI_API_KEY` or `DEEPGRAM_API_KEY`, `GROO_STT_PROVIDER`, `GROO_STT_MODEL` | speech-to-text (default OpenAI `gpt-4o-mini-transcribe`) |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | checks the caller: a grown-up's session (`Bearer`, at `/auth/v1/user`) or a linked car's secret (`Device`, with `device_call` op `whoami`, migration `20261208181708_device_whoami.sql`) |
 
+## Hey Groo (the owner's tester car, December 2026)
+
+A player says "Hey Groo" (or "Juniper"), then a question; Juniper answers in two short sentences and speaks it with a cloud
+voice. The owner approved this for their own car first, with a $10 monthly cap.
+
+- **Listening stays in short windows.** A 4-second wake window a few seconds after each beat, once per gap, with the
+  listening indicator and "Say "Hey Groo" to ask me anything" on screen; "Hey Groo, …" also works inside any answer window.
+  A window where nobody says it leaves the pace as it was. Recognition is on the device (`onDeviceListening`).
+- **Only text leaves the car:** the question's words, with riders' names replaced by "friend", to `api/ai` (`ask:
+  'question'`, Claude Haiku 5.5, the same character prompt and checks), then Juniper's checked reply to `api/tts`. Never
+  audio, never a name. Nothing is stored; the server log has counts, timings and cost only.
+- **A thinking clip** (`hey_think`) plays at once while the answer is fetched; `hey_sorry` if it fails or is dropped.
+- **Limits:** 30 questions a trip (`hey_limit`), and every paid call from the tester car checks the month's spending first
+  (`tester_car_budget`, `GROO_MONTHLY_CAP_USD`, $10 unless set) and adds its cost afterwards (`tester_car_spend`, table
+  `paid_spend`: amounts and counts per month and service).
+- **The tester car's pass:** tester.html, tester mode on, "Turn Hey Groo on for this car" (the owner, signed in). The server
+  keeps only its hash (`tester_cars`); a new pass revokes the old one; "Turn Hey Groo off" revokes it. The servers accept it
+  as `Tester <pass>` on `api/ai` and `api/tts` only; it does nothing anywhere else, and no other account can issue one.
+- **The cloud voice is one interface** (`CloudVoice` in `src/server/tts.ts`); `GROO_TTS_PROVIDER` picks the provider. The
+  placeholder until the owner picks a voice is OpenAI `tts-1`, voice `nova` (`GROO_TTS_VOICE`), $15 per million characters.
+
+| Variable | What |
+|---|---|
+| `GROO_TTS` | `on` to switch the cloud voice on |
+| `GROO_TTS_PROVIDER`, `GROO_TTS_VOICE` | the voice (default `openai`, `nova`) |
+| `GROO_MONTHLY_CAP_USD` | the tester car's monthly cap on paid calls (default 10) |
+
 ## Grown-up test (OpenAI listening, Anthropic thinking)
 
 For adult testers only. Children's voices never leave the car: the gate refuses whenever anyone riding is an Explorer

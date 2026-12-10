@@ -43,8 +43,19 @@ export interface BeatScheduler {
   nextAt(): number;
 }
 
-export function createScheduler(o: { energy?: Energy; now: number; rand: () => number; weights?: Partial<Record<BeatCategory, number>>; available?: readonly BeatCategory[] }): BeatScheduler {
+/** The gaps from the content bundle's "pacing" (the Studio's settings), each pair checked: 5 to 600 s, shortest first. */
+export function gapsFrom(p: unknown): Record<Energy, [number, number]> {
+  const out = { ...GAPS }, c = (p && typeof p === 'object' ? p : {}) as Record<string, unknown>;
+  for (const e of Object.keys(GAPS) as Energy[]) {
+    const v = c[e];
+    if (Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number') && 5 <= v[0] && v[0] <= v[1] && v[1] <= 600) out[e] = [v[0], v[1]];
+  }
+  return out;
+}
+
+export function createScheduler(o: { energy?: Energy; now: number; rand: () => number; weights?: Partial<Record<BeatCategory, number>>; available?: readonly BeatCategory[]; gaps?: Record<Energy, [number, number]> }): BeatScheduler {
   const rand = o.rand, weights = { ...WEIGHTS, ...o.weights };
+  const gaps = o.gaps ?? GAPS;
   let energy: Energy = o.energy && GAPS[o.energy] ? o.energy : 'lively';
   let available = new Set<BeatCategory>(o.available ?? CATEGORIES);
   let busy = false, last: BeatCategory | null = null, goldenDone = false, holdUntil = 0, slot: Slot | null = null;
@@ -52,7 +63,7 @@ export function createScheduler(o: { energy?: Energy; now: number; rand: () => n
   // The first beat comes after a short gap from the start (the welcome has just finished talking).
   let next = o.now + gap() * 0.5;
 
-  function gap() { const [lo, hi] = GAPS[energy]; return (lo + (hi - lo) * rand()) * 1000; }
+  function gap() { const [lo, hi] = gaps[energy]; return (lo + (hi - lo) * rand()) * 1000; }
   // Questions keep their own share of every beat (20 of 100), whatever else has content: when only gags exist yet, a
   // question is still about one beat in five, not every other one. The other categories share the rest by weight.
   function pick(): BeatCategory | null {

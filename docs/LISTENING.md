@@ -10,7 +10,7 @@ Built in stages. The owner tests each stage in the car before the next.
 |---|---|---|
 | 1 | Owner tester mode | built |
 | 2 | Speech bench (tester page) | built: **run it in the car next** |
-| 3 | Recognizer in the game (worker, loads while Juniper says hello) | built: tester mode only |
+| 3 | Recognizer in the game (worker, downloads on the start screen while parked) | built: on for everyone (December 2026) |
 | 4 | Answer matching (exact, fuzzy, sounds-alike, numbers, children's pronunciations) and voice commands | |
 | 5 | Live overlay, practice mode, noise check, model switch | |
 | 6 | Privacy tests for the game itself, the Grown-ups line | |
@@ -23,7 +23,7 @@ Built in stages. The owner tests each stage in the car before the next.
   super-admin role, whose email is on the allow-list). Any other account is refused.
 - Saved on this device only (`GrooEngine.saved`, key `tester`: the owner's user id and an end date 30 days ahead).
   Each visit by the owner renews it; another account signed in on the page switches it off.
-- In tester mode `onDeviceListening` counts as on (content.js), and the tester page shows the bench and the voice test.
+- Tester mode changes no flags: the finished layers are on for everyone (RULES.md section 17, "Gameplay ships on by default"). It adds only the test tools: the tester page shows the bench, the voice test and the Hey Groo switch (docs/VOICE.md), and the game shows the tester overlay (`overlay.js`): seconds since the last beat, the longest gap this trip, and what was heard for each answer (on screen only, never kept).
 - Tester mode never turns on any cloud speech for children: it does not touch the voice gate.
 
 ## The speech bench
@@ -66,9 +66,8 @@ with Moonshine tiny for slow devices; the car's own bench decides.
 
 ## In the game (stage 3)
 
-With `onDeviceListening` on (the owner's tester mode, until the owner turns it on for everyone), the trip starts
-`GrooEngine.onDeviceSpeech()` (a small handle in `ondevice-lazy.ts`; the recognizer, `src/engine/voice/ondevice.ts`, is in `hear.js`, fetched on first use): the worker and Moonshine base load while Juniper says
-hello. Each answer window records the clip (the gate allows it because it stays on the device), decodes it to 16 kHz,
+With `onDeviceListening` on (on for everyone, owner's decision, December 2026), the start screen starts
+`GrooEngine.onDeviceSpeech()` while the car is parked (front.js calls `warmListening()`), so the model is usually ready by the first question; (a small handle in `ondevice-lazy.ts`; the recognizer, `src/engine/voice/ondevice.ts`, is in `hear.js`, fetched on first use): the worker and Moonshine base download once and are kept by the browser. Each answer window records the clip (the gate allows it because it stays on the device), decodes it to 16 kHz,
 trims the silence, recognizes it in the worker and drops it. The words go straight to `understand()`, so Juniper says
 "You got it!" or "So close!" instead of "I heard you!". Until the model is ready, or if it fails to load, answers fall
 back to loudness as before. Mini-games use the same `voice.listen()`, so they understand words too.

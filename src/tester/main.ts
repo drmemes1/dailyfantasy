@@ -23,7 +23,7 @@ function guardParked() {
 }
 
 // ---------------------------------------------------------------- tester mode
-type Tester = { uid?: string; until?: number };
+type Tester = { uid?: string; until?: number; car?: string };
 const saved = () => G?.saved;
 const testerOn = (t: Tester) => !!t.uid && (t.until ?? 0) > Date.now();
 
@@ -51,7 +51,11 @@ async function drawMode() {
   $('#mode-off').hidden = !on;
   if (!sb) $('#mode-msg').textContent = 'Accounts are not configured on this copy of Groo, so tester mode cannot be checked.';
   $('#bench').hidden = $('#try').hidden = !on;
-  if (on && user && user.id === t.uid) s.set('tester', { uid: t.uid, until: Date.now() + DAYS * 864e5 });   // the owner was here: renew
+  if (on && user && user.id === t.uid) s.set('tester', { ...t, until: Date.now() + DAYS * 864e5 });   // the owner was here: renew
+  $('#hey').hidden = !on;
+  $('#hey-state').textContent = t.car ? 'On for this car.' : 'Off.';
+  $('#hey-on').hidden = !on || !!t.car || !user;
+  $('#hey-off').hidden = !t.car;
   if (on) drawBench();
 }
 
@@ -73,6 +77,19 @@ function wireMode() {
     const id = await ownerId();
     if (!id) { $('#mode-msg').textContent = 'Tester mode is only for the owner\'s account.'; return; }
     saved().set('tester', { uid: id, until: Date.now() + DAYS * 864e5 }); $('#mode-msg').textContent = 'Tester mode is on for this device.'; drawMode();
+  });
+  // Hey Groo: the owner, signed in, issues this car a pass (only its hash is kept on the server). Off revokes it.
+  $('#hey-on').addEventListener('click', async () => {
+    const sb = await getClient(), id = await ownerId();
+    if (!sb || !id) { $('#mode-msg').textContent = 'Hey Groo can only be turned on by the owner\'s account.'; return; }
+    const { data, error } = await sb.rpc('tester_car_issue');
+    if (error || typeof data !== 'string') { $('#mode-msg').textContent = 'Could not turn Hey Groo on: ' + (error?.message || 'no pass'); return; }
+    saved().set('tester', { ...saved().get('tester'), car: data }); $('#mode-msg').textContent = 'Hey Groo is on for this car.'; drawMode();
+  });
+  $('#hey-off').addEventListener('click', async () => {
+    const sb = await getClient();
+    if (sb) await sb.rpc('tester_car_revoke').then(() => {}, () => {});
+    const { car: _gone, ...rest } = saved().get('tester') as Tester; saved().set('tester', rest); $('#mode-msg').textContent = 'Hey Groo is off.'; drawMode();
   });
   $('#mode-off').addEventListener('click', () => { saved().set('tester', {}); $('#mode-msg').textContent = 'Tester mode is off.'; drawMode(); });
 }

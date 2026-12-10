@@ -23,10 +23,10 @@ With the names pack on, a grown-up can tick **Juniper says first names**. The ga
 | Layer | Lively | Calm | Non-stop |
 |---|---|---|---|
 | Little lines (never need an answer) | every 30 to 60 s | every 60 to 120 s | every 18 to 36 s |
-| Encounters (treasure questions) | every 2 to 4 min | every 3 to 6 min | every 72 s to 2.4 min |
+| Beats (treasure questions, or surprise beats with the surprise layer on) | 15 to 25 s after the last beat ended | 40 to 60 s | 8 to 15 s |
 | Family games (in a gap after an encounter) | every 5 to 8 min | every 8 to 13 min | every 3 to 5 min |
 
-A treasure comes when the road brings one after the shortest gap, and always by the longest. Little lines wait 20 s after an encounter. A family game that is due gets the next gap, and the next treasure then waits after the game. Quiet time stops all three until it is switched off. The rules are in `family.js` (`Pace`) and tested in `tests/family.test.js`.
+Pacing by chattiness is the owner's decision (December 2026); it applies on every trip, flag or not, and the Studio sets it (`encounters.*` settings, 5 to 600 s; the build copies them into the content bundle as `pacing`). A change in the Studio reaches the game at the next build, and only builds that read the database (`GROO_CONTENT_SOURCE=published`: today preview builds, not production). A treasure may come sooner when the road brings one, never before the shortest gap; on Lively nothing leaves more than 30 s of quiet. The gap restarts when anything that talks ends. Little lines wait 20 s after an encounter. A family game that is due gets the next gap, and the next treasure then waits after the game. Quiet time stops all three until it is switched off. The rules are in `family.js` (`Pace`) and tested in `tests/family.test.js`.
 
 ## The five family games (`content/games.json`)
 

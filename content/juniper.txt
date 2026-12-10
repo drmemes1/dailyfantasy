@@ -26,8 +26,8 @@ say: Here comes the answer!
 id: star_won
 say: You earned a star!
 
-id: fact_ask
-say: Would you like to hear a fun fact about it? Say yes!
+id: fact_more_ask
+say: Want to hear more?
 
 id: fact_skip
 say: Okay! Maybe next time.
@@ -335,3 +335,16 @@ say: Ooh, I can see something shiny on the map.
 
 id: maptreasure
 say: A map treasure! Let's see what it is.
+
+# Hey Groo (owner's tester car only for now): a player asks Juniper anything, she answers with the cloud voice.
+id: hey_think
+say: Ooh, good question! Let me think.
+
+id: hey_yes
+say: Yes? What's your question?
+
+id: hey_sorry
+say: Hmm, I can't answer that one right now. Let's keep watching for treasure!
+
+id: hey_limit
+say: That's all my questions for this trip. Save the rest for next time!

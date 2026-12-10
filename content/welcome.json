@@ -18,7 +18,7 @@
     {"id": "w_early2", "tier": "early", "say": "You're back! Let's see what we can find today."},
     {"id": "w_early3", "tier": "early", "say": "Lovely to see you again. Eyes open, ears ready!"},
 
-    {"id": "w_tip1", "tier": "tip", "say": "Here's a tip: when we pass a real place, I might ask if you'd like a fun fact. Just say yes!"},
+    {"id": "w_tip1", "tier": "tip", "say": "Here's a tip: when we pass a real place, I'll tell you a fun fact about it. If I ask \"Want to hear more?\", just say yes!"},
     {"id": "w_tip2", "tier": "tip", "say": "Here's a tip: if you'd like to hear a question again, just say: again."},
     {"id": "w_tip3", "tier": "tip", "say": "Here's a tip: when we stop, tap the map to visit the garage and see your stars."},
     {"id": "w_tip4", "tier": "tip", "say": "Here's a tip: places you learn about are kept in your collection, in the garage."},

@@ -1,13 +1,13 @@
 {
-  "about": "Features that are built but not live yet stay off here. Turn one on by setting it to true. For testing, add ?flags=name to the address (or ?flags=-name to turn one off).",
+  "about": "Gameplay features ship on (RULES.md section 17, 'Gameplay ships on by default'); a flag stays off only for other people's data, money, outside services or legal review. For testing, add ?flags=name to the address (or ?flags=-name to turn one off).",
   "flags": {
-    "rollCall": false,
-    "turnTaking": false,
-    "energy": false,
-    "familyGames": false,
+    "rollCall": true,
+    "turnTaking": true,
+    "energy": true,
+    "familyGames": true,
     "expeditions": false,
-    "collection": false,
-    "economy": false,
+    "collection": true,
+    "economy": true,
     "namesPack": false,
     "remoteContent": false,
     "accounts": false,
@@ -18,13 +18,13 @@
     "voiceCloud": false,
     "childVoiceCloud": false,
     "voiceAi": false,
-    "surprises": false,
+    "surprises": true,
     "teslaLink": false,
-    "onDeviceListening": false,
-    "map_style_v2": false,
+    "onDeviceListening": true,
+    "map_style_v2": true,
     "landmark_art": false,
     "place_counts": false,
-    "chestGames": false,
-    "welcomeTiers": false
+    "chestGames": true,
+    "welcomeTiers": true
   }
 }

@@ -26,9 +26,10 @@ describe('schema', () => {
     const callable = await sudo(c, `select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                                     where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') order by 1`);
     // The car pairs and syncs without signing in; its device secret is what these check (tests/db/accounts.test.ts).
-    // A car's own Tesla link works the same way, with its own secret (tests/db/tesla.test.ts).
+    // A car's own Tesla link works the same way, with its own secret (tests/db/tesla.test.ts), and so does the owner's
+    // tester car pass for Hey Groo (tests/db/tester-car.test.ts).
     expect(callable.map(r => r.proname)).toEqual(['current_content_manifest', 'current_landmarks', 'device_call', 'device_unlink', 'get_public_config', 'pair_start', 'pair_status',
-      'tesla_car_forget', 'tesla_car_get', 'tesla_car_save', 'tesla_car_spend']);
+      'tesla_car_forget', 'tesla_car_get', 'tesla_car_save', 'tesla_car_spend', 'tester_car_budget', 'tester_car_spend']);
   });
 
   it('keeps the writing helpers away from the browser roles', async () => {

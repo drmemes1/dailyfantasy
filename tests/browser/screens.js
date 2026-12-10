@@ -16,7 +16,7 @@ module.exports = [
     c.ok(!/<script[^>]+src="[^"]*(screens|ai|surprises|tesla)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'index.html never lists screens.js, ai.js, surprises.js or tesla.js: they are fetched when needed');
     c.ok(!/<script[^>]+src="(garage|ask)\.js/.test(await p.evaluate(() => fetch('index.html').then(r => r.text()))), 'nor garage.js or ask.js (parked only)');
     // Loaded on demand, so not counted.
-    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^tesla\.js$|^surprises\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
+    const s = await scripts(p), bytes = s.files.filter(([f]) => !/maplibre|^screens\.js$|^ai\.js$|^tesla\.js$|^surprises\.js$|^hear\.js$/.test(f)).reduce((n, f) => n + f[1], 0) + s.inline;
     // The game's own start-up scripts before F5 were 164,672 bytes; React must never add to them. Step F8 added voice
     // (listening windows and the treasure's voice flow, about 5 KB, part of every trip); Part A added the front page's glue
     // (front.js, about 6 KB). The surprise layer added its hook (about 2 KB: the beat content rules, the loader and the
@@ -40,15 +40,23 @@ module.exports = [
     // listening. The star shop (shop.js), the hearts-to-stars move (convert.js) and the recognizer (hear.js) load on demand.
     // Raising this needs the owner's say-so each time, with the reason (RULES.md section 2, Start-up code).
     // Then back to the original limit, 186,900: the garage (garage.js) and Ask Groo (ask.js) moved out of start-up and load
-    // when first opened, which made room for real places' fun facts, tapping the map to open the garage, and the hooks for
+    // when first opened, which made room for real places' fun facts, the garage from the map (now the parked menu), and the hooks for
     // greetings by tier (welcome.js). Raising it again needs the owner's say-so (RULES.md section 2, Start-up code).
-    c.ok(bytes <= 186900, `the start-up scripts did not grow (${bytes} bytes)`);
+    // December 2026: the game page's script and front.js are minified at build (186,881 -> 170,000 bytes), and the family
+    // layer (together.js) loads when the trip starts (-> 157,450). The limit follows it down; the pacing hooks and the
+    // tester overlay's hook are inside it. Raising it needs the owner's say-so (RULES.md section 2, Start-up code).
+    // With on-device listening on for everyone, the recognizer's handle (hear.js) starts loading on the start screen;
+    // it is still on demand and not counted. Hey Groo's hooks (about 0.6 KB) are inside the limit; heygroo.js is not.
+    c.ok(bytes <= 157500, `the start-up scripts did not grow (${bytes} bytes)`);
     c.ok(count(s) === 1, 'the front page fetched the parked screens once');
     await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
     await p.evaluate(() => Book.collection().discover('c-cow', 'test:1'));
-    await p.click('#askbtn'); await p.click('#bookbtn');
-    await p.waitForSelector('#bookcards .cardx', { timeout: 10000 });
+    // Beats keep coming while parked; if one starts between the check and the tap, try again.
+    for (let i = 0; i < 30; i++) {
+      await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
+      try { await p.click('#askbtn', { timeout: 2000 }); await p.click('#bookbtn', { timeout: 2000 }); await p.waitForSelector('#bookcards .cardx', { timeout: 5000 }); break; } catch (e) { /* a beat began */ }
+    }
     c.ok(count(await scripts(p)) === 1, 'the card book uses the same copy: fetched once in all');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
@@ -193,7 +201,7 @@ module.exports = [
     await p.close();
   }],
 
-  ['real places: Juniper offers the fun fact once, and places heard join the Garage collection', async (b, U, c) => {
+  ['real places: Juniper tells the fun fact straight away, once; a longer fact ends with "Want to hear more?"; and places heard join the Garage collection', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4'); await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
     // What the family says is stubbed ("yes" or "no"); the clips Juniper plays are recorded instead of played.
@@ -205,36 +213,57 @@ module.exports = [
       return said;
     }, [name, answer]);
     const first = await run('Lincoln Elementary');
-    c.ok(first.includes('fact_ask') && first.some(x => /_fact$/.test(x)), `passing a real place, Juniper offers the fact and tells it on "yes" (${first})`);
+    c.ok(first.some(x => /_fact$/.test(x)) && !first.includes('fact_more_ask') && !first.includes('fact_ask'), `passing a real place, Juniper tells the fact without asking first (${first})`);
     c.ok((await p.evaluate(() => Groo.engine.saved.get('places'))).some(x => x.name === 'Lincoln Elementary' && !('lat' in x)), 'the place joins the collection: a name and a kind, never where');
     const again = await run('Lincoln Elementary');
-    c.ok(!again.includes('fact_ask'), `a place already heard is not offered again (${again})`);
-    const other = await run('Prospect Park', 'no');
-    c.ok(other.includes('fact_ask') && other.includes('fact_skip') && !(await p.evaluate(() => Groo.engine.saved.get('places').some(x => x.name === 'Prospect Park'))), `a "no" skips the fact and collects nothing (${other})`);
+    c.ok(!again.some(x => /_fact$/.test(x)), `a place already heard is not told again (${again})`);
+    const t = await p.evaluate(() => { const t = PL.types[0]; t.more = 'And here is the rest of it.'; return t.id; });   // a longer fact
+    const long = await run('Prospect Park');
+    c.ok(long.indexOf(`poi_${t}_fact`) < long.indexOf('fact_more_ask') && long.slice(-1)[0] === `poi_${t}_more`, `a longer fact ends with "Want to hear more?", and a yes tells the rest (${long})`);
+    const no = await run('Central Park', 'no');
+    c.ok(no.includes('fact_more_ask') && no.includes('fact_skip') && !no.includes(`poi_${t}_more`), `a "no" skips the rest (${no})`);
+    await p.evaluate(() => { delete PL.types[0].more; });
     c.ok(!(await p.evaluate(() => JSON.stringify(Groo.engine.saved.get('places')).includes('Wishing'))) && !(await p.evaluate(() => 'nickOn' in window)), 'no made-up place names anywhere');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
 
-  ['tapping the map opens the garage, only while parked; moving off closes it (RULES section 0)', async (b, U, c) => {
-    const p = await open(b, U, '?sim=park&speed=4&flags=economy'); await startTrip(p);
+  ['the menu button opens the garage, only while parked; tapping the map never does; moving off closes it (RULES section 0)', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4&flags=economy,collection'); await startTrip(p);
     await p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 180000 });
-    c.ok(await p.isVisible('#maphint'), 'parked: a hint says the map opens the garage');
+    const box = await p.locator('#menubtn').boundingBox();
+    c.ok(box && box.width >= 60 && box.height >= 60 && box.y < 120, `parked: a 60 px menu button in the top corner (${box && [box.x, box.y, box.width, box.height]})`);
+    // Beats keep coming while parked (every 15 to 25 s), and the menu hides during one: wait for a quiet moment to tap it.
+    const free = () => p.waitForFunction(() => document.querySelector('#game.parked') && !Groo.engine.session.busy(), null, { timeout: 120000 });
+    // A beat can still start between the check and the tap (more often with every layer on), so try again until it opens.
+    const menu = async () => { for (let i = 0; i < 30; i++) { await free(); try { await p.click('#menubtn', { timeout: 2000 }); if (await p.isVisible('#menu')) return; } catch (e) { /* a beat began */ } } };
+    const pick = async sel => { for (let i = 0; i < 30; i++) { await menu(); try { await p.click(sel, { timeout: 2000 }); return; } catch (e) { /* a beat closed the menu */ } } };
     const tap = () => p.evaluate(() => document.getElementById('map').dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await tap(); await p.waitForTimeout(1500);
+    c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'tapping the map does not open the garage');
+    await menu();
+    c.ok(await p.isVisible('#mgarage') && await p.isVisible('#mbook') && await p.isVisible('#mask'), 'the menu holds Garage, Collection and Ask Groo');
     await tap();
+    c.ok(!(await p.isVisible('#menu')), 'tapping the map closes the menu');
+    await pick('#mask');
+    await p.waitForSelector('#game.askopen', { timeout: 20000 });
+    c.ok((await p.evaluate(() => Groo.engine.session.panel())) === 'ask', 'Ask Groo opens from the menu');
+    await p.click('#askclose');
+    await pick('#mbook');
+    c.ok((await p.evaluate(() => Groo.engine.session.panel())) === 'book', 'Collection opens from the menu');
+    await p.click('#bookclose');
+    await pick('#mgarage');
     await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
     c.ok((await p.textContent('#startTrip')) === 'Back to the map' && (await p.evaluate(() => Groo.engine.session.panel())) === 'garage', 'the garage opens over the map, with Back to the map');
     c.ok(await p.isVisible('#places'), 'it shows the places the family has learned about');
     await p.click('#shapes button[data-id="sedan"]');
     await p.click('#startTrip');
     c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'Back to the map closes it');
-    await tap(); await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
+    await pick('#mgarage'); await p.waitForSelector('#garage.ontrip #startTrip', { timeout: 20000 });
     await p.evaluate(() => { const s = pos, w = Groo.engine.world; for (let i = 1; i <= 3; i++) w.push({ lat: s.la + i * 0.0001, lon: s.lo, accuracy: 8, speed: 10, heading: 0, at: Groo.engine.clock.now() }); });
     await p.waitForTimeout(300);
     c.ok(!(await p.isVisible('#garage')) && (await p.evaluate(() => Groo.engine.session.panel())) === null, 'moving off closes the garage at once');
-    c.ok(!(await p.isVisible('#maphint')), 'moving: no hint');
-    await tap(); await p.waitForTimeout(1500);
-    c.ok(!(await p.isVisible('#garage')), 'moving: tapping the map does nothing');
+    c.ok(!(await p.isVisible('#menubtn')) && !(await p.isVisible('#menu')), 'moving: no menu button and no menu');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
@@ -265,7 +294,7 @@ module.exports = [
     c.ok(/^w_first/.test(third[0]), `after "Replay the introduction", the full one again (${third})`);
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
-    const q = await open(b, U, '?sim=park&speed=4');
+    const q = await open(b, U, '?sim=park&speed=4&flags=-welcomeTiers');   // on for everyone now; off still works
     await q.waitForSelector('#play', { timeout: 20000 });
     await q.evaluate(() => { window.__clips = []; const old = window.clip; window.clip = id => { window.__clips.push(id); return old(id); }; });
     await startTrip(q);
@@ -757,7 +786,7 @@ module.exports = [
   // compact so the car and the place stay visible, and the map credit always on screen.
   ['sharper map (map_style_v2): only with its flag, drawn at the screen pixels, compact answer card, credit visible', async (b, U, c) => {
     const loaded = p => p.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.endsWith('/mapstyle.js')));
-    const off = await open(b, U, '?sim=sample&speed=4');
+    const off = await open(b, U, '?sim=sample&speed=4&flags=-map_style_v2');   // on for everyone now; off still works
     await startTrip(off);
     await off.waitForSelector('#map canvas', { timeout: 30000 });
     await off.waitForTimeout(1500);

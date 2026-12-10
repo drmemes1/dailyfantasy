@@ -12,7 +12,7 @@ import * as z from 'zod/mini';
 import { CONTACT } from '../../content/schema.js';
 import { matchAnswer } from '../voice/understand.js';
 
-export type Ask = 'judge' | 'hint' | 'more' | 'wish' | 'chat';
+export type Ask = 'judge' | 'hint' | 'more' | 'wish' | 'chat' | 'question';
 export type TurnRequest = {
   ask: Ask;
   /** What the player said, as transcribed. Never a name: the game removes riders' names before sending. */
@@ -30,7 +30,7 @@ export const ReplySchema = z.object({
   end: z.boolean(),
 });
 export const RequestSchema = z.object({
-  ask: z.enum(['judge', 'hint', 'more', 'wish', 'chat']),
+  ask: z.enum(['judge', 'hint', 'more', 'wish', 'chat', 'question']),
   heard: z.string().check(z.maxLength(400)),
   age: z.enum(['4-6', '7-10', 'grown-up', 'all']),
   encounter: z.object({
@@ -89,7 +89,9 @@ export function userTurn(r: TurnRequest): string {
   return JSON.stringify({
     task: { judge: 'Judge the answer and react in one or two sentences, then say the answer.', hint: 'Give one new clue without the answer.',
       more: 'Tell one more fascinating, true thing about this, for a child.', wish: 'Respond to the wish and say what adventure comes next.',
-      chat: 'Reply briefly and steer back to the adventure.' }[r.ask],
+      chat: 'Reply briefly and steer back to the adventure.',
+      // "Hey Groo": a player's own question. Two short sentences; outside the topics, a kind steer back.
+      question: 'Answer the player\'s question in two short sentences for a child. If it is outside your topics, say so kindly and suggest something to look for outside.' }[r.ask],
     age: r.age, hintsGiven: r.hintsGiven ?? 0,
     encounter: { kind: e.kind, question: e.question, answer: e.answer, acceptable: e.accept, fact: e.fact, topic: e.topic },
     playerSaid: r.heard,

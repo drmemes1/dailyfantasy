@@ -78,7 +78,11 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #poi .note{font-size:15px;color:var(--mute);font-weight:700}
 
 /* ---------- Pick your ride (parked only) ---------- */
-#maphint{position:absolute;left:50%;top:32px;white-space:nowrap;transform:translateX(-50%);background:rgba(255,255,255,.9);border-radius:999px;padding:8px 18px;font-size:16px;font-weight:800;pointer-events:none;display:none}#game.parked #maphint{display:block}@media (max-width:760px){#maphint{top:100px;font-size:14px}}#game.asking #maphint,#game.poiopen #maphint,#game.explore #maphint{display:none}#garage{height:100%;overflow:auto;display:none}#garage.ontrip{position:fixed;inset:0;z-index:60;background:var(--screen)}
+#menubtn{position:absolute;top:24px;right:24px;width:60px;height:60px;justify-content:center;padding:0;display:none}#menubtn .ico{width:28px;height:28px}#game.parked #menubtn{display:flex}#game.parked #counts{right:96px}#game.parked #status{max-width:calc(100% - 412px)}
+#menu{position:absolute;top:96px;right:24px;z-index:40;display:none;flex-direction:column;gap:10px;padding:12px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.16)}#game.parked.menuopen #menu{display:flex}
+#menu button{min-height:60px;min-width:220px;padding:0 20px;gap:12px;font-size:20px;font-weight:800;display:flex;align-items:center}#menu .ico{width:28px;height:28px;color:var(--accent)}
+#game.asking #menubtn,#game.poiopen #menubtn,#game.explore #menubtn,#game.askopen #menubtn,#game.bookopen #menubtn{display:none}
+@media (max-width:760px){#menubtn{top:84px;right:12px}#game.parked #counts{right:12px}#game.parked #status{max-width:calc(100% - 210px)}#menu{top:156px;right:12px}}#garage{height:100%;overflow:auto;display:none}#garage.ontrip{position:fixed;inset:0;z-index:60;background:var(--screen)}
 .gscreen{max-width:1280px;margin:0 auto;padding:40px 64px;display:flex;flex-direction:column;gap:22px;min-height:100%}
 .ghead{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .ghead h1{margin:0;font-size:40px;line-height:1.15;font-weight:800}
@@ -310,7 +314,12 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="exploreui"><button class="pill" id="backcar"><svg class="ico"><use href="#i-road"/></svg>Back to the car</button><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button></div>
   <div class="pill" id="explorehint">Drag and zoom to find places. Tap an icon to learn about it.</div>
   <div id="layerlog"></div>
-  <div id="maphint" aria-hidden="true">Tap the map for the garage</div>
+  <button class="pill" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <div id="menu" role="menu">
+    <button id="mgarage" class="soft" role="menuitem"><svg class="ico"><use href="#i-road"/></svg>Garage</button>
+    <button id="mbook" class="soft" role="menuitem" style="display:none"><svg class="ico"><use href="#i-chest"/></svg>Collection</button>
+    <button id="mask" class="soft" role="menuitem"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
+  </div>
   <button class="pill" id="askbtn"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
   <div id="card">
     <div class="av"><svg><use href="#fox"/></svg></div>
@@ -425,10 +434,10 @@ async function aiTurn(r){
   r={...r,heard:Ai.withoutNames(r.heard||'',names)};
   try{return ai.safeTurn?await ai.safeTurn(r):await ai.turn(r)}catch(e){return null}
 }
-async function juniper(text){
+async function juniper(text,v){   // v: another voice for this answer (Hey Groo's cloud voice)
   if(!aiHello){aiHello=true;await clip('v_ai_hello')}
   say(text);$('#sttext').textContent=text;
-  let b=null;try{b=tts&&await tts.speak(text)}catch(e){}
+  v=v||tts;let b=null;try{b=v&&await v.speak(text)}catch(e){}
   if(b){try{await playBuf(await b.arrayBuffer());return}catch(e){}}
   await wait(Math.min(7000,1800+text.length*60));   // no voice: time to read it out
 }
@@ -450,6 +459,11 @@ function listen(max,age){
 function audience(who){const rs=(who&&who.who)||Family.eligible();return{bands:rs.map(r=>r.band),known:rs.length>0}}
 const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
 let hearAge,onDev=null;
+// On-device listening (on for everyone, owner's decision, December 2026): one recognizer for the page. The start screen
+// begins the model download while the family gets ready (front.js); until it is ready, listening is loudness only.
+// Nothing a child says leaves the device: the clip is recognized in a worker and dropped.
+const speech=()=>onDev||(onDev=GrooEngine.onDeviceSpeech());
+window.warmListening=()=>{if(Flags.on('onDeviceListening')&&!P.get('say'))speech().load()};
 // One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
 async function hear(max,expect,who,encId,again){
   if(!(voice&&(Flags.on('voice')||onDev)))return{kind:'unclear',spoke:await listen(max)};
@@ -457,8 +471,11 @@ async function hear(max,expect,who,encId,again){
   for(let n=0;;n++){
     const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
     if(r.silentMic)micSilent=true;
+    if(window.GrooOverlay)GrooOverlay.heard(r,expect);   // tester overlay: what was heard, on screen only
+    const w=hey&&r.transcript?hey.wake(r.transcript.text):null;   // "Hey Groo, …" inside an answer window
+    if(w!=null&&n<3){await hey.answer(w);if(again)await clip(again);continue}
     if(r.kind==='command'&&r.command==='repeat'&&again&&n<2){card('ask',{st:'Here it is again'});await clip('v_again');await clip(again);continue}
-    if(r.kind==='command'&&r.command==='howto'&&n<2&&Flags.on('welcomeTiers')){await GrooEngine.loadWelcome().then(w=>w.howto(clip),()=>{});if(again)await clip(again);continue}
+    if(r.kind==='command'&&r.command==='howto'&&n<2&&Flags.on('welcomeTiers')){await GrooEngine.loadWelcome().then(w=>w.howto(clip),()=>{});if(again)await clip(again);continue}   // "how do I play?"
     return r;
   }
 }
@@ -553,6 +570,7 @@ function setParked(){
   if(!ok&&S.panel()==='book')Book.close();
   if(!ok&&S.panel()==='garage')closeGarage();
   if(!ok&&S.exploring())stopExplore();
+  if(!ok)menu(false);
 }
 $('#askbtn').onclick=()=>GrooEngine.loadAsk().then(A=>A.open());   // Ask Groo (ask.js), fetched on the first tap
 
@@ -667,17 +685,25 @@ async function discover(p){
   lastSpyT=T();Together.spotted();
   say('Discovered '+plabel(p)+'!');
   await sparkle();await clip(p.lm?p.lm.clips.spot:'poi_'+p.type+'_spot');
-  // A real place: Juniper offers its fun fact, unless the family has heard it already (their places, kept on this device).
+  // A real place: Juniper tells its fun fact straight away, unless the family has heard it already (their places, kept on
+  // this device). Only a longer fact (one with a `more` part) ends with "Want to hear more?" and waits for a yes.
+  // The discovery cooldown (lastSpyT, the queue in checkPois) still keeps places close together from all firing.
   if(!heardPlace(p)){
-    card('ask',{where:plabel(p),q:'Want to hear a fun fact about it?',st:'Say yes!'});$('#card').classList.add('on');
-    await clip('fact_ask');const r=await hear(5000,{answer:'yes'},null,'fact:'+placeKey(p));$('#card').classList.remove('on');
-    if(r.kind==='answer'?r.verdict==='right':r.kind==='command'?r.command==='more':r.spoke){say('Juniper is telling');await clip(factClip(p));collectPlace(p)}else await clip('fact_skip');
+    say('Juniper is telling');await clip(factClip(p));collectPlace(p);
+    const more=moreClip(p);
+    if(more){
+      card('ask',{where:plabel(p),q:'Want to hear more?',st:'Say yes!'});$('#card').classList.add('on');
+      await clip('fact_more_ask');const r=await hear(5000,{answer:'yes'},null,'more:'+placeKey(p));$('#card').classList.remove('on');
+      if(r.kind==='answer'?r.verdict==='right':r.kind==='command'?r.command==='more':r.spoke){say('Juniper is telling');await clip(more)}else await clip('fact_skip');
+    }
   }
   spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
   if(journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
   say('Watching for treasure');lastSpyT=T();
 }
 const placeKey=p=>p.lm?'lm|'+p.lm.id:p.type+'|'+(p.name||''),factClip=p=>p.lm?p.lm.clips.fact:'poi_'+p.type+'_fact';
+// The rest of a longer fact: a landmark's kid.more, or `more` on a kind of place in places.json (recorded at build).
+const moreClip=p=>p.lm?(p.lm.clips||{}).more:PL&&(PL.types.find(t=>t.id===p.type)||{}).more?'poi_'+p.type+'_more':null;
 const heardPlace=p=>E.saved.get('places').some(x=>x.key===placeKey(p));
 function collectPlace(p){const l=E.saved.get('places');if(!heardPlace(p))E.saved.set('places',[...l,{key:placeKey(p),name:plabel(p),type:p.type}].slice(-500))}
 function openPoi(p){
@@ -688,12 +714,18 @@ function openPoi(p){
   $('#poikind').textContent=p.name?t.plain:'';
   $('#poifact').textContent=t.fact;$('#game').classList.add('poiopen');say('Look what I found');
 }
-// Tapping the map while parked opens the garage (garage.js); moving off closes it.
-$('#map').onclick=e=>{if(!parked()||S.round()||S.panel()||S.exploring()||e.target.closest('.maplibregl-marker,button'))return;S.openPanel('garage');hush();GrooEngine.loadGarage().then(G=>S.panel()==='garage'&&G.trip(closeGarage))};
+// The menu (top corner, parked only): Garage, Collection and Ask Groo. The map itself is only for dragging, zooming and
+// tapping treasures or places. Moving off closes the menu and whatever it opened.
+function menu(open){$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
+$('#menubtn').onclick=()=>menu(!$('#game').classList.contains('menuopen'));
+$('#map').addEventListener('click',()=>menu(false));
+$('#mgarage').onclick=()=>{menu(false);if(!parked()||S.round()||S.panel()||S.exploring())return;S.openPanel('garage');hush();GrooEngine.loadGarage().then(G=>S.panel()==='garage'&&G.trip(closeGarage))};   // garage.js, fetched on the first tap
+$('#mbook').onclick=()=>{menu(false);Book.open()};
+$('#mask').onclick=()=>{menu(false);$('#askbtn').onclick()};
 function closeGarage(){window.GrooGarage&&GrooGarage.close();if(S.panel()!=='garage')return;S.closePanel();ride=Cars.ride();paintMapCar()}
 function closePoi(){if(S.panel()==='poi')S.closePanel();hush();$('#game').classList.remove('poiopen');if(!S.round())say('Watching for treasure')}
 $('#poiclose').onclick=closePoi;window.lmTap=l=>openPoi({type:'landmark',name:l.name,lm:l});
-$('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling');await clip(factClip(p));collectPlace(p);if(S.panel()==='poi')say('Look what I found')};
+$('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling');await clip(factClip(p));collectPlace(p);if(moreClip(p)&&S.panel()==='poi')await clip(moreClip(p));if(S.panel()==='poi')say('Look what I found')};
 // Explore: only while parked. The map can be dragged and zoomed to find places; moving off locks it and follows the car again.
 function startExplore(){
   if(!parked()||S.round()||S.panel()==='ask'||!mapOn||WorldMap.tier()!=='gl')return;
@@ -753,7 +785,7 @@ function tick(){
 }
 // ---------- Encounters: one module each. The engine (src/engine/encounters) asks them in priority order once a second,
 // only when nothing is talking and no parked-only panel is open, and starts at most one. Family games and little lines
-// register themselves in together.js. Adding a kind of encounter means adding a module here (or in its own file).
+// register themselves in together.js, fetched when the trip starts. Adding a kind of encounter means adding a module here (or in its own file).
 E.encounters.register({kind:'spy',priority:10,   // something the car is passing right now
   check:()=>pendingSpy&&S.panel()!=='ask'&&T()-lastSpyT>20000&&T()-lastT>8000&&pendingSpy,
   take:()=>{pendingSpy=null},
@@ -764,12 +796,24 @@ E.encounters.register({kind:'discovery',priority:20,   // a place with an icon t
   run:p=>discover(p)});
 E.encounters.register({kind:'treasure',priority:30,   // by distance on whatever road the family takes, paced by Together
   check:now=>{const due=dist>=nextAt,X=window.GrooSurprises;   // with the surprise layer on, a question is one of its beats
-    return(X&&X.active()?X.question(now):Together.encounterOk(now,due,now-lastT>60000&&(due||now-lastT>180000)))&&'treasure'},
+    return(X&&X.active()?X.question(now):Together.encounterOk(now,due,beatDue(now,due)))&&'treasure'},
   run:(_,enc)=>treasure(enc)});
+// Hey Groo (heygroo.js, the owner's tester car only; it registers its own short wake window as an encounter).
+let hey=null;
+const heyPass=()=>tester()&&E.saved.get('tester').car;
 E.encounters.register({kind:'place_info',priority:99,check:()=>null,   // only on demand: Groo.tellAbout(place)
   run:async p=>{say(plabel(p));await clip('poi_'+p.type+'_fact');say('Watching for treasure')}});
+// Pacing (owner's decision, December 2026): the next beat comes one quiet gap after the last one ended: 15 to 25 s on
+// Lively (the default), 40 to 60 on Calm, 8 to 15 on Non-stop (the content's "pacing", set in the Studio). Without the
+// surprise layer every beat is a treasure question; the road (nextAt) can bring one sooner, never before the shortest gap.
+// Anything that talks (I spy, a discovery, a family game) is a beat too: the gap restarts when it ends.
+const tester=()=>{try{return E.saved.get('tester').until>Date.now()}catch(e){return false}};   // the owner's tester mode (tester.html)
+const RP=E.rng.fork('pace');let lastBeat=0,beatGap=20000;
+const gaps=()=>GrooEngine.gapsFrom(Content.config('pacing'))[Family.energy()]||[15,25];
+function beatEnded(){const g=gaps();lastBeat=T();beatGap=(g[0]+(g[1]-g[0])*RP.next())*1000}
+const beatDue=(now,due)=>now-lastBeat>=beatGap||(!!due&&now-lastBeat>=gaps()[0]*1000);
 // When any encounter ends, the screens catch up at once (the parked-only buttons may come back).
-E.bus.on('CHALLENGE_COMPLETED',()=>{draw();setParked()});
+E.bus.on('CHALLENGE_COMPLETED',e=>{if(!(e.kind==='question'&&e.outcome==='quiet'))beatEnded();draw();setParked()});
 async function start(){
   S.begin('car',E.seed);
   await E.saved.ready;
@@ -781,12 +825,13 @@ async function start(){
   try{ext=(await (await fetch('audio/format.json')).json()).ext}catch(e){}
   await loadContent();
   if(!E.earning)E.earning=GrooEngine.earnStars(E.bus,E.wallet);   // stars are on for everyone; spending needs the economy flag
+  await GrooEngine.loadTogether();   // the family layer (together.js), fetched when the trip starts
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
   // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
-    items:()=>Content.query('beat'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
+    items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
     silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{if(h.silentMic)micSilent=true;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
@@ -803,12 +848,12 @@ async function start(){
   const carToken=()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null};
   mic=E.saved.get('mic')==='off'?null:await GrooEngine.openMicrophone(ctx);   // Grown-ups can turn the microphone off
   const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
-  onDev=Flags.on('onDeviceListening')&&mic&&!said?GrooEngine.onDeviceSpeech():null;if(onDev)onDev.load();
+  if(Flags.on('onDeviceListening')&&mic&&!said)speech().load();else onDev=null;   // already downloading since the start screen
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
       :mic?mic.asMicrophone(()=>hearAge,showLevel):async({maxMs})=>{await wait(Math.min(maxMs,7000));return{spoke:false,clip:null}},
     // Cloud speech (voiceCloud flag) goes through our own server with the car's link; the gate keeps children's voices on the device.
-    // On-device listening (onDeviceListening: the owner's tester mode for now) understands answers in the car itself:
+    // On-device listening (onDeviceListening, on for everyone) understands answers in the car itself:
     // the clip is recognized in a worker and dropped, nothing leaves the device. It loads while Juniper says hello.
     stt:said?GrooEngine.scriptedSpeech(said.split('|')):onDev?onDev:Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,timeoutMs:said?undefined:6000,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
@@ -821,14 +866,17 @@ async function start(){
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
+  // welcomeTiers: greetings by tier (welcome.js), so families aren't told the same thing every trip; otherwise the introduction
   say('Saying hello');await chime();if(!(Flags.on('welcomeTiers')&&await GrooEngine.loadWelcome().then(w=>w.greet(clip),()=>0)))await clip('intro');await Together.rollCall();say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
-  lastT=T()-20000;S.ready();
+  lastT=T()-20000;beatEnded();beatGap/=2;S.ready();   // the first beat comes half a gap after the welcome
+  // Hey Groo: only with the owner's tester-car pass on this device (tester.html), and on-device listening.
+  if(heyPass()&&onDev&&!said)GrooEngine.loadHeyGroo().then(h=>{hey=h.create(heyPass())}).catch(()=>{});
+  if(tester())GrooEngine.loadOverlay().then(o=>o.start({bus:E.bus,now:T,gaps,energy:()=>Family.energy(),moving:()=>!parked()})).catch(()=>{});   // tester overlay
 }
 // Start screen, then Pick your ride, then the trip. All of this happens while parked.
 // The front page (front.js), then the trip. All of this happens while parked.
 </script>
-<script src="together.js"></script>
 <script src="front.js"></script>
 <script src="book.js"></script>
 </body>

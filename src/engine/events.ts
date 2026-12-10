@@ -4,9 +4,9 @@
 import type { Fix } from './world/motion';
 
 export type Mode = 'car' | 'passenger' | 'explore';
-export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible' | 'beat' | 'surprise' | 'arrival';
+export type EncounterKind = 'treasure' | 'spy' | 'discovery' | 'place_info' | 'ambient' | 'family_game' | 'notice' | 'collectible' | 'beat' | 'surprise' | 'arrival' | 'question';
 export type Outcome = 'answered' | 'quiet' | 'skipped' | 'done';
-export type Panel = 'ask' | 'poi' | 'book' | 'garage';   // garage: tapping the map while parked opens it (closes on moving)
+export type Panel = 'ask' | 'poi' | 'book' | 'garage';   // garage: opened from the parked menu (closes on moving)
 
 export type GameEvent =
   | { type: 'ADVENTURE_STARTED'; sessionId: string; mode: Mode; seed: number; at: number }

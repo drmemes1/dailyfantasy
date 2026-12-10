@@ -240,7 +240,7 @@ insert into public.collectibles (id, name, category_id, fact, rarity, habitats, 
 ('c-woodpecker', 'Woodpecker', 'wildlife', 'A woodpecker drums on trees with its beak to find bugs and to talk to other woodpeckers.', 'uncommon', array['forest', 'park']::text[], '{}'::text[], '{}'::jsonb, '🪶', 'What does a woodpecker tap with?', 'Its beak', 'Lives in woods and parks', 'Tap tap tap tap!', 'ai', array['ai 2026-12-08']::text[], 'published')
 on conflict (id) do nothing;
 
--- 629 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
+-- 633 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
 insert into public.content_items (id, type, level, data, origin, reviewed, status) values
 ('place-airport', 'fact', null, '{"fact": "Airports are where airplanes take off and land on long, flat runways. People in the control tower help every plane take turns safely.", "plain": "An airport", "spot": "I spy an airport! Maybe we will see a plane. You discovered an airport."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('place-bridge', 'fact', null, '{"fact": "Bridges let roads and paths cross over rivers, valleys and even other roads. Some bridges hang from strong steel cables, and some stand on big stone arches.", "plain": "A bridge", "spot": "We are going over a bridge! You discovered a bridge."}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -409,7 +409,7 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('dare_done1', 'line', null, '{"say": "And stop! Dare complete. You are all brilliant."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('dare_done2', 'line', null, '{"say": "Time''s up! That was the best dare ever."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('dare_done3', 'line', null, '{"say": "And stop! You can all be normal again. If you want to."}'::jsonb, 'team', '{}'::text[], 'published'),
-('fact_ask', 'line', null, '{"say": "Would you like to hear a fun fact about it? Say yes!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('fact_more_ask', 'line', null, '{"say": "Want to hear more?"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('fact_skip', 'line', null, '{"say": "Okay! Maybe next time."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('far_0', 'line', null, '{"say": "We have only just started! We have gone less than one mile so far."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('far_1', 'line', null, '{"say": "We have driven about 1 mile so far. What great explorers!"}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -461,6 +461,10 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('hello3', 'line', null, '{"say": "hello, explorer!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('hello_all', 'line', null, '{"say": "What a crew! Let''s go exploring."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('hello_driver', 'line', null, '{"say": "you are our driver today. Eyes on the road. I will keep the crew busy!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('hey_limit', 'line', null, '{"say": "That''s all my questions for this trip. Save the rest for next time!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('hey_sorry', 'line', null, '{"say": "Hmm, I can''t answer that one right now. Let''s keep watching for treasure!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('hey_think', 'line', null, '{"say": "Ooh, good question! Let me think."}'::jsonb, 'team', '{}'::text[], 'published'),
+('hey_yes', 'line', null, '{"say": "Yes? What''s your question?"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('intro', 'line', null, '{"say": "Welcome to Groo! I''m Juniper, your trail guide. As we drive, we will find treasures. Every treasure comes with a question. Say your answer out loud, and get it right to earn a star. Here we go!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('kind', 'line', null, '{"say": "That was kind! You earned three stars."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('kindlater', 'line', null, '{"say": "That''s okay. We can try again later."}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -763,7 +767,7 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('w_returning3', 'line', null, '{"say": "There you are! It has been a while. Shall we explore?"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('w_short1', 'line', null, '{"say": "Quick reminder: listen for the question, then say your answer out loud. Right answers earn stars."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('w_short2', 'line', null, '{"say": "Here''s the short version: when the microphone lights up, say your answer. Get it right for a star."}'::jsonb, 'team', '{}'::text[], 'published'),
-('w_tip1', 'line', null, '{"say": "Here''s a tip: when we pass a real place, I might ask if you''d like a fun fact. Just say yes!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('w_tip1', 'line', null, '{"say": "Here''s a tip: when we pass a real place, I''ll tell you a fun fact about it. If I ask \"Want to hear more?\", just say yes!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('w_tip2', 'line', null, '{"say": "Here''s a tip: if you''d like to hear a question again, just say: again."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('w_tip3', 'line', null, '{"say": "Here''s a tip: when we stop, tap the map to visit the garage and see your stars."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('w_tip4', 'line', null, '{"say": "Here''s a tip: places you learn about are kept in your collection, in the garage."}'::jsonb, 'team', '{}'::text[], 'published'),
