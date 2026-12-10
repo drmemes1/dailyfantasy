@@ -800,7 +800,7 @@ E.encounters.register({kind:'treasure',priority:30,   // by distance on whatever
   run:(_,enc)=>treasure(enc)});
 // Hey Groo (heygroo.js, the owner's tester car only; it registers its own short wake window as an encounter).
 let hey=null;
-const heyPass=()=>{try{const t=E.saved.get('tester');return t.until>Date.now()&&t.car||null}catch(e){return null}};
+const heyPass=()=>tester()&&E.saved.get('tester').car;
 E.encounters.register({kind:'place_info',priority:99,check:()=>null,   // only on demand: Groo.tellAbout(place)
   run:async p=>{say(plabel(p));await clip('poi_'+p.type+'_fact');say('Watching for treasure')}});
 // Pacing (owner's decision, December 2026): the next beat comes one quiet gap after the last one ended: 15 to 25 s on
