@@ -1,0 +1,7 @@
+{
+  "about": "Juniper's recorded voice (owner's brief, December 2026). provider 'piper' is the old open-source voice; 'openai' records every line with OpenAI's speech model in this voice and style. The style must match JUNIPER_STYLE in src/server/tts.ts (a test checks).",
+  "provider": "piper",
+  "model": "gpt-4o-mini-tts",
+  "voice": "",
+  "style": "warm, playful storyteller for young children, unhurried, smiling, natural pauses"
+}

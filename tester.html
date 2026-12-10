@@ -14,6 +14,7 @@
     h1 { font-size: 28px; margin: 0 0 4px; } h1 b { color: var(--accent); }
     h2 { font-size: 20px; margin: 0 0 12px; }
     p.muted, .muted { color: var(--muted); }
+    .voice { margin: 12px 0; } .voice h3 { margin: 0 0 6px; } .voice button { margin: 4px 6px 4px 0; }
     section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 16px 0; }
     label { display: block; font-size: 15px; color: var(--muted); margin: 12px 0 4px; }
     input, select { width: 100%; font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
@@ -64,6 +65,13 @@
       <button id="hey-on" hidden>Turn Hey Groo on for this car</button>
       <button id="hey-off" class="quiet" hidden>Turn Hey Groo off</button>
     </div>
+  </section>
+
+  <section id="voices" hidden>
+    <h2>Juniper's voice: pick one</h2>
+    <p class="muted">Six voices saying the same three lines, in one style: warm, playful storyteller for young children, unhurried, smiling, natural pauses. Each sample is made the first time you play it (a fraction of a cent, counted toward this car's monthly cap) and kept on this page until you leave. Tell Claude the letter you like.</p>
+    <div id="voice-list"></div>
+    <p class="msg" id="voice-msg" role="status"></p>
   </section>
 
   <section id="bench" hidden>

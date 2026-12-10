@@ -56,7 +56,50 @@ async function drawMode() {
   $('#hey-state').textContent = t.car ? 'On for this car.' : 'Off.';
   $('#hey-on').hidden = !on || !!t.car || !user;
   $('#hey-off').hidden = !t.car;
+  $('#voices').hidden = !on || !t.car;
+  if (on && t.car) drawVoices(t.car);
   if (on) drawBench();
+}
+
+// ---------------------------------------------------------------- voice samples
+// Six of OpenAI's voices saying the same three lines with Juniper's style (api/tts, the car's Hey Groo pass).
+const SAMPLE_VOICES = ['coral', 'sage', 'shimmer', 'nova', 'fable', 'marin'];
+const SAMPLE_LINES: [string, string][] = [
+  ['Greeting', "Hi, explorers! I'm Juniper. Ready for an adventure? Let's see what we can find out there today."],
+  ['Question', "Ooh, here's a good one. Which animal can sleep standing up? Is it a horse, a fish, or a snake?"],
+  ['Silly gag', 'Uh-oh. I think a cow just winked at me. Did anyone else see that? No? Just me, then!'],
+];
+const sampleCache = new Map<string, string>();
+let voicesDrawn = false;
+function drawVoices(pass: string) {
+  if (voicesDrawn) return; voicesDrawn = true;
+  const list = $('#voice-list');
+  SAMPLE_VOICES.forEach((v, i) => {
+    const row = document.createElement('div'); row.className = 'voice';
+    const h = document.createElement('h3'); h.textContent = `Voice ${String.fromCharCode(65 + i)} (${v})`; row.appendChild(h);
+    for (const [label, text] of SAMPLE_LINES) {
+      const b = document.createElement('button'); b.className = 'quiet'; b.textContent = '▶ ' + label;
+      b.addEventListener('click', () => playSample(pass, v, text, b)); row.appendChild(b);
+    }
+    list.appendChild(row);
+  });
+}
+let playing: HTMLAudioElement | null = null;
+async function playSample(pass: string, voice: string, text: string, b: HTMLButtonElement) {
+  const key = voice + '|' + text, msg = $('#voice-msg');
+  let url = sampleCache.get(key);
+  if (!url) {
+    b.disabled = true; msg.textContent = 'Making the sample…';
+    try {
+      const r = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Tester ' + pass }, body: JSON.stringify({ text, voice }) });
+      if (!r.ok) { msg.textContent = r.status === 429 ? 'The monthly cap is reached.' : r.status === 401 ? 'Turn Hey Groo on for this car again.' : 'Could not make the sample (' + r.status + ').'; return; }
+      url = URL.createObjectURL(await r.blob()); sampleCache.set(key, url);
+    } catch { msg.textContent = 'No connection.'; return; }
+    finally { b.disabled = false; }
+  }
+  msg.textContent = '';
+  if (playing) playing.pause();
+  playing = new Audio(url); playing.play().catch(() => { msg.textContent = 'Tap again to play.'; });
 }
 
 function wireMode() {

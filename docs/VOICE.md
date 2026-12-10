@@ -157,12 +157,17 @@ voice. The owner approved this for their own car first, with a $10 monthly cap.
   keeps only its hash (`tester_cars`); a new pass revokes the old one; "Turn Hey Groo off" revokes it. The servers accept it
   as `Tester <pass>` on `api/ai` and `api/tts` only; it does nothing anywhere else, and no other account can issue one.
 - **The cloud voice is one interface** (`CloudVoice` in `src/server/tts.ts`); `GROO_TTS_PROVIDER` picks the provider. The
-  placeholder until the owner picks a voice is OpenAI `tts-1`, voice `nova` (`GROO_TTS_VOICE`), $15 per million characters.
+  model is OpenAI `gpt-4o-mini-tts` with Juniper's style instruction (`JUNIPER_STYLE`: "warm, playful storyteller for
+  young children, unhurried, smiling, natural pauses"), about $0.015 a minute (counted at $20 per million characters).
+- **Voice samples (tester.html, "Juniper's voice: pick one"):** six voices (coral, sage, shimmer, nova, fable, marin) saying
+  the same greeting, question and silly gag, made on first play through `api/tts` with the car's pass (the request may
+  name any voice on the `VOICES` list, nothing else) and kept on the page until it closes. The owner picks a letter; that
+  voice goes in `GROO_TTS_VOICE` and `content/voice.json`, and the recorded library is made in it.
 
 | Variable | What |
 |---|---|
 | `GROO_TTS` | `on` to switch the cloud voice on |
-| `GROO_TTS_PROVIDER`, `GROO_TTS_VOICE` | the voice (default `openai`, `nova`) |
+| `GROO_TTS_PROVIDER`, `GROO_TTS_VOICE` | the voice (default `openai`, `coral` until the owner picks) |
 | `GROO_MONTHLY_CAP_USD` | the tester car's monthly cap on paid calls (default 10) |
 
 ## Grown-up test (OpenAI listening, Anthropic thinking)

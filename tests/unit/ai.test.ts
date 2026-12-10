@@ -220,6 +220,22 @@ describe('Hey Groo: the tester car and the monthly cap', () => {
     expect(t.alreadySaid).toBe('Sunlight scatters. Blue scatters most!');   // the last answer, as what was already said
     expect(t.encounter.fact).toBeUndefined();                              // not as the fact to tell (that made her repeat it)
   });
+  test('the cloud voice: gpt-4o-mini-tts with Juniper\'s style; a sample may pick a voice from the list only', async () => {
+    const { handleTts, JUNIPER_STYLE } = await import('../../src/server/tts');
+    const voiceFile = JSON.parse((await import('node:fs')).readFileSync('content/voice.json', 'utf8'));
+    expect(voiceFile.style).toBe(JUNIPER_STYLE);   // the recorded library and Hey Groo speak alike
+    const s = supa({ ok: true, car: 'c1' }), calls: any[] = [];
+    const f: typeof fetch = async (u, init) => {
+      if (String(u).startsWith('https://api.openai.com/')) { calls.push(JSON.parse(String(init!.body))); return new Response(new Uint8Array(4)); }
+      return s.f(u, init);
+    };
+    const tenv = { ...env, GROO_TTS: 'on', OPENAI_API_KEY: 'k', GROO_TTS_VOICE: 'sage' };
+    const tp = (b: object) => new Request('https://g/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', ...tester }, body: JSON.stringify(b) });
+    expect((await handleTts(tp({ text: 'Hello there!' }), tenv, { fetch: f })).status).toBe(200);
+    expect((await handleTts(tp({ text: 'Hello there!', voice: 'marin' }), tenv, { fetch: f })).status).toBe(200);
+    expect((await handleTts(tp({ text: 'Hello there!', voice: 'someone-else' }), tenv, { fetch: f })).status).toBe(400);
+    expect(calls.map(c => [c.model, c.voice, c.instructions])).toEqual([['gpt-4o-mini-tts', 'sage', JUNIPER_STYLE], ['gpt-4o-mini-tts', 'marin', JUNIPER_STYLE]]);
+  });
   test('the speech endpoint does not take a tester pass', async () => {
     const { handleStt } = await import('../../src/server/stt');
     const s = supa({ ok: true, car: 'c1' });
