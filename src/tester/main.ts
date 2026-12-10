@@ -4,6 +4,7 @@
 import { trimSilence } from '../engine/voice/ondevice';
 import { getClient, sendSignInCode, verifySignInCode } from '../backend/client';
 import MODELS from '../../listen/models.json';
+import { inBatch, priceModel, type PricePlan, type VoiceLine } from '../voice/plan';
 
 declare global { interface Window { GrooEngine?: any; __bench?: unknown } }
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
@@ -58,6 +59,8 @@ async function drawMode() {
   $('#hey-off').hidden = !t.car;
   $('#voices').hidden = !on || !t.car;
   if (on && t.car) drawVoices(t.car);
+  $('#compare').hidden = !on || !t.car;
+  if (on && t.car) drawCompare(t.car);
   if (on) drawBench();
 }
 
@@ -69,7 +72,7 @@ const SAMPLE_LINES: [string, string][] = [
   ['Question', "Ooh, here's a good one. Which animal can sleep standing up? Is it a horse, a fish, or a snake?"],
   ['Silly gag', 'Uh-oh. I think a cow just winked at me. Did anyone else see that? No? Just me, then!'],
 ];
-const sampleCache = new Map<string, { url: string; voice: string }>();
+const sampleCache = new Map<string, { url: string; voice: string; credits?: number }>();
 let voicesDrawn = false;
 function drawVoices(pass: string) {
   if (voicesDrawn) return; voicesDrawn = true;
@@ -85,21 +88,69 @@ function drawVoices(pass: string) {
   }
 }
 let playing: HTMLAudioElement | null = null;
-async function playSample(pass: string, mode: string, text: string, b: HTMLButtonElement) {
-  const key = mode + '|' + text, msg = $('#voice-msg');
+async function playSample(pass: string, mode: string, text: string, b: HTMLButtonElement, msg = $('#voice-msg')) {
+  const key = mode + '|' + text, model = mode.startsWith('model:') ? mode.slice(6) : '';
   let hit = sampleCache.get(key);
   if (!hit) {
     b.disabled = true; msg.textContent = 'Making the sample…';
     try {
-      const r = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Tester ' + pass }, body: JSON.stringify({ text, mode, character: 'juniper' }) });
+      const r = await fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Tester ' + pass }, body: JSON.stringify(model ? { text, model, character: 'juniper' } : { text, mode, character: 'juniper' }) });
       if (!r.ok) { msg.textContent = r.status === 429 ? 'The monthly cap is reached.' : r.status === 401 ? 'Turn Hey Groo on for this car again.' : 'Could not make the sample (' + r.status + ').'; return; }
-      hit = { url: URL.createObjectURL(await r.blob()), voice: r.headers.get('x-groo-voice') || '' }; sampleCache.set(key, hit);
+      hit = { url: URL.createObjectURL(await r.blob()), voice: r.headers.get('x-groo-voice') || '', credits: Number(r.headers.get('x-groo-credits') || 0) }; sampleCache.set(key, hit);
     } catch { msg.textContent = 'No connection.'; return; }
     finally { b.disabled = false; }
   }
-  msg.textContent = hit.voice.startsWith('elevenlabs') ? 'Spoken by ElevenLabs (' + hit.voice.split(':')[1] + ').' : 'Spoken by the OpenAI fallback: ElevenLabs is not set up yet.';
+  msg.textContent = hit.voice.startsWith('elevenlabs') ? 'Spoken by ElevenLabs (' + hit.voice.split(':')[1] + ')' + (hit.credits ? ', ' + fmtN(hit.credits) + ' credits.' : '.') : 'Spoken by the OpenAI fallback: ElevenLabs is not set up yet.';
   if (playing) playing.pause();
-  playing = new Audio(hit.url); playing.play().catch(() => { msg.textContent = 'Tap again to play.'; });
+  playing = new Audio(hit.url); playing.play().catch(() => { msg.textContent += ' Tap again to play.'; });
+}
+
+// ---------------------------------------------------------------- compare models
+// Every ElevenLabs speech model, in Juniper's voice, priced in credits and dollars (api/tts {models:true} and {model},
+// the tester car only; api/credits for the plan and the price of a credit; voice/lines.json for the library's size).
+const LIVE_CHARS = 150, LIVE_ANSWERS = 100;   // a typical Hey Groo answer, and a month of them for one family
+type Model = { model_id: string; name: string; description?: string; credits_per_char: number };
+type Plan = PricePlan & { models?: { best: string; fast: string } };
+let compareDrawn = false;
+const fmtN = (n: number) => Math.round(n).toLocaleString('en-US');
+const fmtUsd = (n: number) => '$' + (n < 100 ? n.toFixed(2) : Math.round(n).toLocaleString('en-US'));
+async function drawCompare(pass: string) {
+  if (compareDrawn) return; compareDrawn = true;
+  const box = $('#compare-table'), msg = $('#compare-msg'), auth = { authorization: 'Tester ' + pass };
+  try {
+    const [mr, cr, lr] = await Promise.all([
+      fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json', ...auth }, body: '{"models":true}' }),
+      fetch('/api/credits', { headers: auth }),
+      fetch('/voice/lines.json').catch(() => null),
+    ]);
+    if (!mr.ok || !cr.ok) { box.textContent = mr.status === 401 || cr.status === 401 ? 'Turn Hey Groo on for this car again.' : 'Could not read the models (' + (mr.ok ? cr.status : mr.status) + ').'; compareDrawn = false; return; }
+    const models = await mr.json() as Model[], plan = await cr.json() as Plan & { remaining: number; source: string };
+    const lines = lr && lr.ok ? ((await lr.json()) as { lines: VoiceLine[] }).lines : [];
+    const libChars = lines.filter(inBatch).reduce((a, l) => a + l.text.length, 0);
+    const farChars = lines.filter(l => !inBatch(l)).reduce((a, l) => a + l.text.length, 0);
+    const tag = (id: string) => id === plan.models?.best ? ' · now: recorded lines' : id === plan.models?.fast ? ' · now: live answers' : '';
+    const esc = (t: string) => t.replace(/[<>&"]/g, c => `&#${c.charCodeAt(0)};`);
+    box.innerHTML = `<p class="muted">Your plan: ${fmtN(plan.limit)} credits a month, ${fmtN(plan.reserve)} kept back for live answers; ${fmtN(plan.remaining)} left now${plan.source === 'estimate' ? ' (Groo’s estimate)' : ''}. ` +
+      (libChars ? `The library this month’s plan records is ${fmtN(libChars)} characters` + (farChars ? `; landmarks far from home add ${fmtN(farChars)} more, recorded the first time the car nears each.` : '.') : 'The library’s size is not in this copy of the game yet.') + `</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Model</th><th class="n">Credits a character</th><th class="n">$ per 1,000 characters</th>${libChars ? '<th class="n">Whole library</th>' : ''}<th class="n">${LIVE_ANSWERS} live answers</th></tr></thead><tbody>${
+      models.map(m => { const p = priceModel(m.credits_per_char, plan, libChars, LIVE_ANSWERS * LIVE_CHARS); return `<tr><td><strong>${esc(m.name)}</strong><small class="muted" style="display:block">${esc(m.model_id)}${tag(m.model_id)}</small></td>` +
+        `<td class="n">${m.credits_per_char}</td><td class="n">${fmtUsd(p.per1k)}</td>` +
+        (libChars ? `<td class="n">${fmtN(p.lib)} credits<br>${fmtUsd(p.libUsd)} · ${p.months} month${p.months === 1 ? '' : 's'}</td>` : '') +
+        `<td class="n">${fmtN(p.live)} credits<br>${fmtUsd(p.liveUsd)}</td></tr>`; }).join('')
+      }</tbody></table></div>
+      <p class="muted">“Whole library” is every line recorded with that one model; “months” is how many months of Starter that takes, keeping ${fmtN(plan.reserve)} credits back each month. A live answer is about ${LIVE_CHARS} characters.</p>`;
+    const list = document.createElement('div');
+    for (const m of models) {
+      const row = document.createElement('div'); row.className = 'voice';
+      const h = document.createElement('h3'); h.textContent = m.name + tag(m.model_id); row.appendChild(h);
+      for (const [label, text] of SAMPLE_LINES) {
+        const b = document.createElement('button'); b.className = 'quiet'; b.textContent = '▶ ' + label;
+        b.addEventListener('click', () => playSample(pass, 'model:' + m.model_id, text, b, msg)); row.appendChild(b);
+      }
+      list.appendChild(row);
+    }
+    box.appendChild(list);
+  } catch { box.textContent = 'No connection.'; compareDrawn = false; }
 }
 
 function wireMode() {

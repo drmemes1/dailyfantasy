@@ -254,6 +254,17 @@ Content changes daily for a while, so recording is cheap to redo.
 - **Overview.** Characters recorded this month, split into new lines, edited lines and final upgrades (and re-records and
   landmarks), from `admin_voice_usage()`.
 
+## Comparing models (tester.html)
+
+`tester.html`, with tester mode and Hey Groo on for the car, lists every speech model ElevenLabs offers the account (read live from ElevenLabs), with:
+
+- credits a character;
+- dollars per 1,000 characters (the plan's price of a credit: $0.20 per 1,000 on Starter);
+- what the whole library would cost with that one model: credits, dollars and months of the plan, keeping the reserve back each month;
+- what 100 live answers of about 150 characters would cost.
+
+Each model has the same three sample lines in Juniper's voice. Only the tester car may name a model (`api/tts` with `model`), only one ElevenLabs lists for speech right now, and a chosen model never falls back to OpenAI. Each sample's credits come back in `x-groo-credits` and count toward the car's cap. Picking a model for the game is still done in the Studio's Settings.
+
 ## Grown-up test (OpenAI listening, Anthropic thinking)
 
 For adult testers only. Children's voices never leave the car: the gate refuses whenever anyone riding is an Explorer

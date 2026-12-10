@@ -9,7 +9,7 @@
 // - Cached a minute per server instance, and lowered locally after each paid call, so a burst can't overspend.
 // - The key never leaves the server.
 import { json, type Env } from './guard.js';
-import { narration, type Narration } from './tts.js';
+import { narration, usdPer1kCredits, type Narration } from './tts.js';
 
 export interface Credits { remaining: number; limit: number; used: number; resets_at: string | null; source: 'elevenlabs' | 'estimate' }
 
@@ -74,5 +74,5 @@ export async function handleCredits(req: Request, env: Env, deps: { fetch?: type
   } catch { return json(502, { error: 'could not check the sign-in' }); }
   const n = await narration(env, f);
   const c = await creditsLeft(env, f, n);
-  return json(200, { ...c, reserve: n.credit_reserve, rates: { best: n.recorded_credits_per_char, fast: n.live_credits_per_char } });
+  return json(200, { ...c, reserve: n.credit_reserve, rates: { best: n.recorded_credits_per_char, fast: n.live_credits_per_char }, usd_per_1k_credits: usdPer1kCredits(n), models: { best: n.model_recorded, fast: n.model_live } });
 }

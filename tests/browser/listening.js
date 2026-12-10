@@ -59,6 +59,35 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['tester: compare voice models shows every model with credits and dollars, and plays the chosen one', async (b, U, c) => {
+    const p = await open(b, U, 'tester.html?sim=1');
+    const asked = [];
+    await p.route('**/api/tts', async r => {
+      const body = JSON.parse(r.request().postData() || '{}');
+      if (body.models) return r.fulfill({ json: [
+        { model_id: 'eleven_v4', name: 'Eleven v4', credits_per_char: 1, usd_per_1k_chars: 0.2 },
+        { model_id: 'eleven_flash_v2_5', name: 'Eleven Flash v2.5', credits_per_char: 0.5, usd_per_1k_chars: 0.1 }] });
+      asked.push(body.model || '');
+      return r.fulfill({ body: Buffer.from([0xff, 0xf3]), headers: { 'content-type': 'audio/mpeg', 'x-groo-voice': 'elevenlabs:' + body.model, 'x-groo-credits': String(body.text.length / 2) } });
+    });
+    await p.route('**/api/credits', r => r.fulfill({ json: { remaining: 29000, limit: 30000, used: 1000, reserve: 3000, source: 'estimate', usd_per_1k_credits: 0.2, models: { best: 'eleven_v4', fast: 'eleven_v4_turbo' } } }));
+    await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved, null, { timeout: 20000 });
+    await setTester(p, { uid: 'test-owner', until: Date.now() + 864e5, car: 'a'.repeat(64) });
+    await p.reload(); await p.waitForSelector('#compare:not([hidden]) table', { timeout: 20000 });
+    const t = await p.evaluate(() => document.querySelector('#compare').textContent);
+    c.ok(/Eleven v4/.test(t) && /Eleven Flash v2\.5/.test(t), 'both models are listed');
+    c.ok(/now: recorded lines/.test(t), 'the model in use for recorded lines is marked');
+    c.ok(/\$0\.20/.test(t) && /\$0\.10/.test(t), 'dollars per 1,000 characters for each model');
+    c.ok(/credits/.test(t) && /month/.test(t), 'library cost in credits and months of the plan');
+    const btn = await p.$$('#compare .voice button');
+    c.ok(btn.length === 6, 'three sample lines for each model: ' + btn.length);
+    await btn[3].click();
+    await p.waitForFunction(() => /Flash v2\.5|eleven_flash_v2_5/.test(document.querySelector('#compare-msg').textContent), null, { timeout: 10000 });
+    c.ok(asked.length === 1 && asked[0] === 'eleven_flash_v2_5', 'the sample asked for the chosen model: ' + asked.join(','));
+    c.ok(/credits/.test(await p.evaluate(() => document.querySelector('#compare-msg').textContent)), 'the sample says what it cost in credits');
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
   ['pacing: on a normal Lively trip Juniper is never quiet for more than 30 s; the finished layers are on for everyone; tester mode adds the overlay', async (b, U, c) => {
     // A normal trip: no flags, Lively (the default). Beats are timed from the end of one to the start of the next, at real
     // speed, since Juniper's lines play in real time.

@@ -117,3 +117,13 @@ export function monthPlan(todo: Todo[], available: number, reserve: number, r: R
   });
   return { now, later, budget, steps };
 }
+
+// ---- Comparing models (tester.html): what one model would cost for the library and for live answers ----
+export interface PricePlan { limit: number; reserve: number; usd_per_1k_credits: number }
+/** Credits and dollars for `libChars` of library and `liveChars` of live answers at `creditsPerChar`; months of the plan
+ *  the library takes, keeping the reserve back each month. */
+export function priceModel(creditsPerChar: number, plan: PricePlan, libChars: number, liveChars: number) {
+  const per = plan.usd_per_1k_credits / 1000, usable = Math.max(1, plan.limit - plan.reserve);
+  const lib = libChars * creditsPerChar, live = liveChars * creditsPerChar;
+  return { per1k: 1000 * creditsPerChar * per, lib, libUsd: lib * per, months: Math.ceil(lib / usable), live, liveUsd: live * per };
+}
