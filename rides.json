@@ -9,7 +9,7 @@
     {"id": "atv",    "name": "Bumble", "kind": "ATV",       "status": "ready", "mapWidth": 62, "price": 15},
     {"id": "jetski", "name": "Splash", "kind": "Jet ski",   "status": "ready", "mapWidth": 74, "price": 25},
     {"id": "plane",  "name": "Breeze", "kind": "Plane",     "status": "ready", "mapWidth": 64, "price": 40},
-    {"id": "storm",  "name": "Storm",  "kind": "SUV",       "status": "ready", "price": 35},
-    {"id": "blaze",  "name": "Blaze",  "kind": "Supercar",  "status": "ready", "price": 50}
+    {"id": "storm",  "name": "Storm",  "kind": "SUV",       "status": "ready"},
+    {"id": "blaze",  "name": "Blaze",  "kind": "Supercar",  "status": "ready"}
   ]
 }
