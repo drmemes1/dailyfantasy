@@ -298,6 +298,32 @@ class Landmarks(unittest.TestCase):
         self.assertEqual(pb.check_landmark(self.row(lat=95)), 'bad position')
         self.assertEqual(pb.check_landmark(self.row(night=None)), 'no approved night art')
 
+    def test_published_landmarks_add_to_the_files(self):
+        """With GROO_CONTENT_SOURCE=published the files' hand-drawn landmarks still ship; the database's are added,
+        and a place in both uses the database's record."""
+        files = [p for p in json.load(open(bc.P('content', 'landmarks.json'), encoding='utf-8'))['places']
+                 if p.get('art') and p.get('status') == 'published']
+        if not files:
+            self.skipTest('no published landmarks in the files')
+        same = files[0]['id']
+        live = [{'id': same, 'name': 'From the database', 'kind': 'museum', 'lat': 1.0, 'lon': 2.0, 'rot': None, 'notability': 1,
+                 'anchor': [0.5, 0.86], 'day': f'art/landmarks/{same}-day.png', 'night': f'art/landmarks/{same}-night.png'},
+                {'id': 'only-in-the-database', 'name': 'New', 'kind': 'museum', 'lat': 1.0, 'lon': 2.0, 'rot': None, 'notability': 1,
+                 'anchor': [0.5, 0.86], 'day': 'art/landmarks/only-in-the-database-day.png', 'night': 'art/landmarks/only-in-the-database-night.png'}]
+        old = (pb.enabled, pb.load_landmarks)
+        pb.enabled, pb.load_landmarks = (lambda env=os.environ: True), (lambda stage, **k: live)
+        try:
+            import contextlib, io
+            with contextlib.redirect_stdout(io.StringIO()):
+                pack = bc.landmark_pack()
+        finally:
+            pb.enabled, pb.load_landmarks = old
+        ids = [p['id'] for p in pack['places']]
+        self.assertEqual(len(ids), len(files) + 1)
+        self.assertEqual(len(set(ids)), len(ids))
+        self.assertEqual(next(p for p in pack['places'] if p['id'] == same)['name'], 'From the database')
+        self.assertIn('only-in-the-database', ids)
+
     def test_the_pack_from_files_holds_only_approved_art(self):
         pack = bc.landmark_pack() if not pb.enabled() else {'places': []}
         self.assertTrue(all(p.get('day') and p.get('night') for p in pack['places']))
