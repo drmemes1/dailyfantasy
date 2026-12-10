@@ -29,6 +29,8 @@
     const cloud = {   // the cloud voice behind api/tts (one interface, CloudVoice, on the server)
       async speak(text) {
         const r = await fetch('/api/tts', { method: 'POST', headers: auth(), body: JSON.stringify({ text }) });
+        // No ElevenLabs credits left: the server names a recorded line to play instead, never another voice.
+        if (r.status === 402) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error('no credits'), { fallback: j.fallback || 'hey_sorry' }); }
         return r.ok ? r.blob() : null;
       },
     };
@@ -48,7 +50,9 @@
       await o.clip('hey_think');   // at once, while the answer is on its way
       const r = await reply;
       if (!r || typeof r.say !== 'string') { await o.clip('hey_sorry'); return null; }
-      await o.juniper(r.say, cloud);
+      let b = null;
+      try { b = await cloud.speak(r.say); } catch (e) { if (e && e.fallback) { await o.clip(e.fallback); return null; } }
+      await o.juniper(r.say, { speak: async () => b });
       return r;
     }
     async function answer(q) {

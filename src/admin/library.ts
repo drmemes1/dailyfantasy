@@ -9,6 +9,7 @@ import { editItem } from './catalog';
 import { coverage, requests } from './knowledge';
 import type { Dim } from './knowledge';
 import { attempt, empty, h, modal, toast } from './ui';
+import { linesOf } from './voice';
 import {
   CARD_MAX, closest, get, haystack, itemProblems, labelOf, LEVEL_LABEL, LIMITS, newId, parseList, parsePaste, PLACES, rowsOf, set, show, STATUS_LABEL, TYPES, typeOf,
 } from './library-core';
@@ -341,6 +342,20 @@ export async function library(ctx: Ctx): Promise<HTMLElement> {
   }
 
   // --- Bulk actions ---
+  // Juniper's recordings (Voice page): final lines use the best model, drafts the fast one. Marking final queues the
+  // best-model recording; nothing records until someone starts it on the Voice page.
+  async function voiceMark(list: Row[], status: 'final' | 'draft') {
+    const keys = await linesOf(list.map(r => r.id));
+    if (!keys.length) { toast('None of these has a recorded line yet: they get one at the next build.', true); return; }
+    modal(status === 'final' ? 'Mark final?' : 'Mark draft?', h('p', {}, status === 'final'
+      ? `${keys.length} recorded lines of ${list.length} selected will use the best model. Their recordings wait on the Voice page.`
+      : `${keys.length} recorded lines of ${list.length} selected will use the fast model.`), [
+      { label: 'Cancel' },
+      { label: status === 'final' ? 'Mark final' : 'Mark draft', primary: true, run: async () => {
+        if (!await attempt(() => ctx.api.voice().mark(keys, status), status === 'final' ? 'Marked final: see the Voice page to record' : 'Marked draft')) return false;
+        selected.clear(); draw();
+      } }]);
+  }
   function drawBulk() {
     const ids = [...selected].filter(id => rows().some(r => r.id === id));
     bulk.hidden = !ids.length;
@@ -350,6 +365,8 @@ export async function library(ctx: Ctx): Promise<HTMLElement> {
       type.id !== 'line' && type.id !== 'fact' ? h('button', { class: 'ghost', onclick: () => choose('Change level', 'level', type.table === 'questions' ? ['easy', 'medium', 'hard'] : ['', 'easy', 'medium', 'hard'], picked()) }, 'Change level') : null,
       type.placed ? h('button', { class: 'ghost', onclick: () => choose('Change place', 'place_kinds', ['', ...PLACES], picked()) }, 'Change place') : null,
       type.canCreate ? h('button', { class: 'ghost', onclick: () => void duplicate(picked()) }, 'Duplicate') : null,
+      h('button', { class: 'ghost', onclick: () => void voiceMark(picked(), 'final') }, 'Mark final'),
+      h('button', { class: 'ghost', onclick: () => void voiceMark(picked(), 'draft') }, 'Mark draft'),
       h('button', { class: 'ghost', onclick: () => void archive(picked()) }, 'Archive'),
       h('button', { class: 'ghost', 'aria-label': 'Clear the selection', onclick: () => { selected.clear(); draw(); } }, '×')));
   }

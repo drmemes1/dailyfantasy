@@ -111,8 +111,11 @@ module.exports = [
           return String(u).endsWith('/api/ai') ? new Response(JSON.stringify({ say: 'Sunlight scatters in the air. Blue scatters most!', verdict: 'none', end: true })) : new Response(new Blob([new Uint8Array(10)]), { headers: { 'content-type': 'audio/mpeg' } }); }
         return real(u, o);
       };
-      const oldJ = window.juniper; window.juniper = async (t, v) => { said.push([t, !!(v && v.speak)]); };
-      const h = H.create(pass);
+      const oldJ = window.juniper, oldC = window.clip;
+      // Hey Groo keeps the clip and juniper it was created with: forward them, so a later scenario can watch them too.
+      window.__j = async (t, v) => { said.push([t, !!(v && v.speak)]); }; window.__c = oldC;
+      window.juniper = (t, v) => window.__j(t, v); window.clip = id => window.__c(id);
+      const h = H.create(pass); window.__heyTest = h;
       const w = [h.wake('hey grew why is the sky blue'), h.wake('Juniper, how far is the moon?'), h.wake('a whale'), h.wake('hey groo')];
       const heardType = typeof (await Promise.race([h.listen(500), new Promise(r => setTimeout(() => r('timeout'), 8000))]));
       Family.riders = () => [{ name: 'Mia' }];
@@ -120,7 +123,7 @@ module.exports = [
       const before = sent.length;
       await h.more('tell me more about Mia\'s sky', { q: 'why does friend see a blue sky', say: 'Sunlight scatters in the air. Blue scatters most!' });
       const follow = sent.slice(before).find(x => x.u.endsWith('/api/ai'));
-      window.fetch = real; window.juniper = oldJ;
+      window.fetch = real; window.juniper = oldJ; window.clip = oldC;
       return { w, heardType, sent, said, follow: follow && follow.body };
     });
     c.ok(JSON.stringify(r.w) === JSON.stringify(['why is the sky blue', 'how far is the moon?', null, '']), 'the wake phrase is found and the question kept: ' + JSON.stringify(r.w));
@@ -130,6 +133,21 @@ module.exports = [
     c.ok(ai && !/Mia/.test(ai.body) && /friend/.test(ai.body), 'riders\' names are taken out before it is sent');
     c.ok(r.said.length >= 1 && r.said[0][1], 'Juniper says the answer with the cloud voice');
     c.ok(r.follow && /"ask":"followup"/.test(r.follow) && /Blue scatters most/.test(r.follow) && !/Mia/.test(r.follow), '"tell me more" sends the last answer, names out: ' + r.follow);
+    // No ElevenLabs credits left: the recorded "can't answer that one right now" line, never another voice.
+    const out = await p.evaluate(async () => {
+      const real = window.fetch, clips = [], said = [], h = window.__heyTest;
+      window.fetch = async (u, o) => {
+        if (String(u).endsWith('/api/ai')) return new Response(JSON.stringify({ say: 'Cows moo to talk to friends.', verdict: 'none', end: true }));
+        if (String(u).endsWith('/api/tts')) return new Response(JSON.stringify({ error: 'no credits left', fallback: 'hey_sorry' }), { status: 402 });
+        return real(u, o);
+      };
+      const oldJ = window.__j, oldC = window.__c;
+      window.__j = async t => { said.push(t); }; window.__c = async id => { clips.push(id); };
+      await h.answer('why do cows moo');
+      window.fetch = real; window.__j = oldJ; window.__c = oldC;
+      return { clips, said };
+    });
+    c.ok(out.clips.includes('hey_sorry') && out.said.length === 0, 'out of credits: the recorded line plays and nothing is spoken in another voice: ' + JSON.stringify(out));
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],

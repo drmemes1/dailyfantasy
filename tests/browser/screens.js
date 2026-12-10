@@ -433,7 +433,7 @@ module.exports = [
     c.ok(p.url().includes('#/questions') && (await p.textContent('.top h1')) === 'Library', 'an old #/questions address opens the Library');
     c.ok((await p.title()) === 'Groo Studio' && (await p.textContent('.brand-sub')) === 'STUDIO', 'it is called Groo Studio');
     const order = await p.$$eval('.side-nav a', as => as.map(a => a.lastChild.textContent.trim()));
-    c.ok(order.join(',') === 'Overview,Review,Library,World,Collections,Landmarks,Garage,Expeditions,Mini-games,Economy,Simulator,Finances,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
+    c.ok(order.join(',') === 'Overview,Review,Library,World,Collections,Landmarks,Voice,Garage,Expeditions,Mini-games,Economy,Simulator,Finances,Families,Publishing,Settings', 'sections in the owner\'s order: ' + order.join(', '));
     c.ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 244, 247)', 'light by default (the page colour #F3F4F7)');
     c.ok(await p.evaluate(async () => { await document.fonts.ready; const f = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/"/g, '')); return f.some(x => /Fredoka/.test(x)) && f.some(x => /Figtree/.test(x)); }), 'Fredoka and Figtree are bundled and used');
     c.ok(![...p.hosts].some(h => /fonts\.(googleapis|gstatic)/.test(h)), 'no font service is contacted');
@@ -499,6 +499,47 @@ module.exports = [
     c.ok(/Locked/.test(await p.textContent(locked)) && !(await p.$(`${locked} input`)), 'the D2 switch is locked in the dashboard');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     c.ok(wide, 'the settings fit the screen without sideways scrolling');
+    // A voice or model change is a full re-record: the confirmation says so, with the total, before anything changes.
+    const vid = '#cfg-narration-voice-juniper';
+    await p.fill(`${vid} input[aria-label="New value for narration.voice_juniper"]`, 'OtherVoice12345');
+    await p.fill(`${vid} input[aria-label="Note for narration.voice_juniper"]`, 'trying another voice');
+    await p.click(`${vid} button:has-text("Save")`);
+    await p.waitForSelector('.modal');
+    const rr = await p.textContent('.modal');
+    c.ok(/full re-record: [\d,]+ lines, [\d,]+ characters, up to [\d,]+ credits \(\$[\d.]+\)/.test(rr) && /Nothing is recorded until you start it/.test(rr), 'changing the voice warns of the full re-record and its cost: ' + rr.slice(0, 200));
+    await p.click('.modal footer button:has-text("Cancel")');
+
+    // Voice: what waits to record, with its count and cost; over 20,000 characters needs an explicit OK; nothing records on its own.
+    await p.goto(U + 'admin?demo#/voice');
+    await p.waitForSelector('text=Waiting to record');
+    const wait = await p.textContent('main');
+    c.ok(/Over 20,000 characters/.test(wait), 'the whole library is over 20,000 characters, and the page says it needs an OK');
+    c.ok(/Credits left\s*30,000/.test(await p.textContent('#credits')) && /Kept for live answers\s*3,000/.test(await p.textContent('#credits')), 'the credits left and the reserve are shown: ' + await p.textContent('#credits'));
+    const mp = await p.textContent('#monthplan');
+    c.ok(/This month: [\d,]+ lines, [\d,]+ credits \(\$[\d.]+\)\. Waiting for next month: [\d,]+ lines/.test(mp), 'this month\'s plan fits the credits and lists what waits, in credits and dollars: ' + mp);
+    const steps = await p.$$eval('.card table tbody tr', rs => rs.map(r => r.cells[0]?.textContent ?? ''));
+    c.ok(/^1\. Final lines/.test(steps[0]) && /^2\. Drafts/.test(steps[1]), 'final lines first, then the step 2 drafts: ' + steps.slice(0, 4).join(' | '));
+    await p.click('#record-go');
+    await p.waitForSelector('.modal');
+    c.ok(/OK this batch\?/.test(await p.textContent('.modal')) && /characters: [\d,]+ credits \(\$[\d.]+\)/.test(await p.textContent('.modal')) && /Only 27,000 credits are free to record/.test(await p.textContent('.modal')), 'a big batch asks for an OK with the count and cost: ' + (await p.textContent('.modal')).slice(0, 160));
+    await p.click('.modal footer button:has-text("Cancel")');
+    c.ok(!/Done\./.test(await p.textContent('main')), 'cancelling records nothing');
+    await p.selectOption('select[aria-label="Which lines"]', 'final');
+    await p.click('#record-go');
+    await p.waitForSelector('.modal');
+    await p.click('.modal footer button.primary');
+    await p.waitForFunction(() => /Done\./.test(document.querySelector('.progress')?.textContent ?? ''), null, { timeout: 60000 });
+    c.ok(/[\d,]+ credits used/.test(await p.textContent('.progress')), 'recording runs in chunks and counts the credits it used: ' + await p.textContent('.progress'));
+    await p.click('.progress button:has-text("Refresh")');
+    await p.waitForSelector('text=Recorded this month');
+    await p.waitForFunction(() => !/^\s*0\s*$/.test(document.querySelector('.stats .stat .stat-value')?.textContent ?? '0'));
+    const month = await p.textContent('main');
+    c.ok(/New lines/.test(month) && /Final upgrades/.test(month) && /Edited lines/.test(month), 'the month is split into new, edited and final upgrades');
+    await p.selectOption('select[aria-label="Which lines"]', 'final');
+    c.ok(await p.$eval('#record-go', b => b.disabled), 'recorded final lines are not waiting any more');
+    await p.fill('#voicesearch', 'praise1');
+    await p.waitForFunction(() => /Final/.test(document.querySelector('#voicesearch')?.parentElement?.textContent ?? ''));
+    c.ok(/praise1[\s\S]*Final/.test(await p.textContent('main')), 'praise starts final (owner\'s list)');
     await p.goto(U + 'admin?demo#/settings/audit');
     await p.waitForSelector('tbody tr');
     const log = await p.textContent('tbody');
@@ -705,6 +746,15 @@ module.exports = [
     await p.click('.bulk button:has-text("Duplicate")');
     await p.waitForFunction(k => document.querySelectorAll('#libgrid tbody tr').length === 2 * k, n);
     c.ok((await p.$$('#libgrid tbody tr:has-text("(copy)") .st-draft')).length === n, 'duplicate makes draft copies');
+    // Juniper's recordings: Mark final on the selection, with the number of recorded lines it changes.
+    await p.check('#libgrid thead th.sel input');
+    await p.click('.bulk button:has-text("Mark final")');
+    await p.waitForSelector('.modal');
+    c.ok(/\d+ recorded lines of \d+ selected will use the best model/.test(await p.textContent('.modal')), 'Mark final says how many recorded lines it changes: ' + await p.textContent('.modal .modal-body'));
+    await p.evaluate(() => document.querySelectorAll('.toast').forEach(t => t.remove()));
+    await p.click('.modal footer button.primary');
+    await p.waitForSelector('.toast');
+    c.ok(/Marked final/.test(await p.textContent('.toast')), 'and marks them final');
 
     // Paste many: preview with problems marked, good rows imported as drafts.
     await p.fill('#libsearch', '');

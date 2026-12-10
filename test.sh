@@ -6,6 +6,7 @@
 set -e
 cd "$(dirname "$0")"
 [ -d node_modules ] || npm ci
+tools/check_tests.sh   # an existing test is never silently replaced or deleted
 python3 -m unittest discover -s tests -q
 npx --no-install vitest run
 npx --no-install tsc --noEmit

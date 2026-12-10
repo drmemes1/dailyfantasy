@@ -3,6 +3,7 @@
 // allowed: the dashboard only hides what it knows will be refused. The demo version (demo.ts) keeps data in memory.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { liveLandmarks, type LandmarkApi } from './landmarks';
+import { liveVoice, type VoiceApi } from './voice';
 
 export type Status = 'draft' | 'review' | 'approved' | 'published' | 'archived';
 export const STATUSES: Status[] = ['draft', 'review', 'approved', 'published', 'archived'];
@@ -82,6 +83,8 @@ export interface AdminApi {
   adjustWallet(profileId: string, amount: number, reason: string): Promise<void>;
   /** Landmark art (docs/LANDMARKS.md): its own small API, in src/admin/landmarks.ts. */
   landmarks(): LandmarkApi;
+  /** Juniper's recorded voice (src/admin/voice.ts). */
+  voice(): VoiceApi;
 }
 
 // A database refusal, shown to staff as it is: the message says which permission or rule refused.
@@ -101,6 +104,7 @@ export class LiveAdminApi implements AdminApi {
   constructor(private sb: SupabaseClient) {}
 
   landmarks() { return liveLandmarks(this.sb); }
+  voice() { return liveVoice(this.sb); }
 
   async me() {
     const { data } = await this.sb.auth.getUser();

@@ -73,9 +73,22 @@ def record(text, rate=64):
 
 
 ext = "mp3" if lameenc else "wav"
+# The Studio's ElevenLabs recordings, where a line has one for its exact words (tools/voice_clips.py); Piper otherwise.
+# voice/lines.json is what the Studio's Voice page plans from; voice/report.json is the old-voice check.
+sys.path.insert(0, "tools")
+import voice_clips
+_beats = json.load(open("content/surprises.json"))
+_weights = {b["id"]: b.get("weight", 1) for v in _beats.values() if isinstance(v, list) for b in v if isinstance(b, dict) and "id" in b}
+LINES = voice_clips.voice_lines(D, json.load(open("content/landmarks.json")), _weights)
+clips, report = voice_clips.gather(LINES, json.load(open("content/recording.json"))) if ext == "mp3" else ({}, {"note": "no mp3 encoder"})
+os.makedirs(f"{S}/voice", exist_ok=True)
+json.dump({"lines": LINES, "rules": json.load(open("content/recording.json"))}, open(f"{S}/voice/lines.json", "w"), separators=(",", ":"))
+json.dump(report, open(f"{S}/voice/report.json", "w"), indent=1)
+print(f"voice: {report.get('cloud', 0)} lines in the cloud voice, {report.get('old_voice', 0)} in an old voice, "
+      f"{report.get('piper', len(LINES))} still in Piper. {report.get('note', '')}")
 n = 0
 for k, text in D["lines"].items():
-    open(f"{S}/audio/{k}.{ext}", "wb").write(record(text))
+    open(f"{S}/audio/{k}.{ext}", "wb").write(clips.get(k) or record(text))
     n += 1
 json.dump({"ext": ext}, open(f"{S}/audio/format.json", "w"))
 print("built", n, "clips")
@@ -83,7 +96,7 @@ print("built", n, "clips")
 # The names pack: every name on Juniper's list in one file. A family that turns it on downloads the whole list,
 # so the name they typed is looked up on their own device and never sent anywhere.
 os.makedirs(f"{S}/names", exist_ok=True)
-pack = {k: base64.b64encode(record(name + "!", 32)).decode() for k, name in D.get("names", {}).items()}
+pack = {k: base64.b64encode(clips.get("name:" + k) or record(name + "!", 32)).decode() for k, name in D.get("names", {}).items()}
 json.dump({"schema": 1, "ext": ext, "names": pack}, open(f"{S}/names/pack.json", "w"), separators=(",", ":"))
 print("names pack:", len(pack), "names,", os.path.getsize(f"{S}/names/pack.json") // 1024, "KB")
 print(f"recordings: {made['recorded']} new, {made['cached']} from the cache in {CACHE}")

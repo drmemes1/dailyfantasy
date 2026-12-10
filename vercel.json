@@ -47,6 +47,9 @@
   "functions": {
     "api/landmarks.ts": {
       "maxDuration": 300
+    },
+    "api/record.ts": {
+      "maxDuration": 300
     }
   }
 }
