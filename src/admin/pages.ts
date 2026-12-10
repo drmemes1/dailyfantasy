@@ -6,6 +6,7 @@ import { catalogPage } from './catalog';
 import { simulatorPage } from './simulator';
 import { minigamesPage } from './minigames';
 import { landmarksPage } from './landmarks';
+import { financesPage } from './finances';
 import { library } from './library';
 import { KINDS, problemList, problems, readinessContext, readyPill } from './ready-ui';
 import { verdict } from './readiness';
@@ -397,6 +398,7 @@ export const PAGES: Page[] = [
   { id: 'minigames', label: 'Mini-games', icon: '✦', allowed: p => can(p, 'config.read') || can(p, 'content.read'), render: minigamesPage },
   { id: 'economy', label: 'Economy', icon: '◇', allowed: p => can(p, 'economy.read') || can(p, 'content.read'), render: economy },
   { id: 'simulator', label: 'Simulator', icon: '▶', allowed: p => can(p, 'content.read'), render: simulatorPage },
+  { id: 'finances', label: 'Finances', icon: '$', allowed: p => can(p, 'config.read'), render: financesPage },
   { id: 'families', label: 'Families', icon: '♥', allowed: p => can(p, 'families.read') || can(p, 'privacy.manage'), render: families },
   { id: 'publishing', label: 'Publishing', icon: '↑', allowed: p => can(p, 'content.read'), render: publishing },
   { id: 'settings', label: 'Settings', icon: '⚙', allowed: () => true, render: c => settings(c) },
