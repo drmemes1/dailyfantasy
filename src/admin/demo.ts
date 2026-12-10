@@ -45,8 +45,8 @@ export class DemoAdminApi implements AdminApi {
         { service: 'ElevenLabs', plan: '', monthly: 1, from: '2026-12', to: '2026-12', note: 'Voice: first month' },
         { service: 'ElevenLabs', plan: '', monthly: 6, from: '2027-01', to: null, note: 'Voice' }] } },
     { key: 'narration.voice_juniper', value_type: 'string', default_value: '', min_value: null, max_value: null, description: 'Juniper\'s ElevenLabs voice ID', is_public: true, is_locked: false, value: 'DemoVoice1234', version: null },
-    { key: 'narration.model_recorded', value_type: 'string', default_value: 'eleven_v3', min_value: null, max_value: null, description: 'ElevenLabs model for final lines', is_public: true, is_locked: false, value: 'eleven_v3', version: null },
-    { key: 'narration.model_live', value_type: 'string', default_value: 'eleven_flash_v2_5', min_value: null, max_value: null, description: 'ElevenLabs model for drafts and live answers', is_public: true, is_locked: false, value: 'eleven_flash_v2_5', version: null },
+    { key: 'narration.model_recorded', value_type: 'string', default_value: 'eleven_v4', min_value: null, max_value: null, description: 'ElevenLabs model for final lines', is_public: true, is_locked: false, value: 'eleven_v4', version: null },
+    { key: 'narration.model_live', value_type: 'string', default_value: 'eleven_v4_turbo', min_value: null, max_value: null, description: 'ElevenLabs model for drafts and live answers', is_public: true, is_locked: false, value: 'eleven_v4_turbo', version: null },
     { key: 'game.maintenance_mode', value_type: 'boolean', default_value: false, min_value: null, max_value: null, description: 'Show a maintenance note on parked screens', is_public: true, is_locked: false, value: false, version: null },
   ];
   private cfgVersions: Record<string, ConfigVersion[]> = {};

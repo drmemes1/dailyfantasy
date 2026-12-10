@@ -53,8 +53,9 @@ def km(a, b, c, d):
     return 12742 * math.asin(math.sqrt(x))
 
 
-def voice_lines(narration, landmarks):
-    """Every recorded line with its kind; landmarks near home are marked `near` (only they are recorded in batches)."""
+def voice_lines(narration, landmarks, weights=None):
+    """Every recorded line with its kind; landmarks near home are marked `near` (only they are recorded in batches).
+    weights: {beat id: weight} from content/surprises.json, so the Studio records the beats the game picks most first."""
     home = landmarks.get('home') or {}
     near = set()
     for p in landmarks.get('places', []):
@@ -65,7 +66,11 @@ def voice_lines(narration, landmarks):
         if k.startswith('lm_'):
             out.append({'key': k, 'text': t, 'kind': 'landmark', 'near': any(k.startswith(n) for n in near)})
         else:
-            out.append({'key': k, 'text': t, 'kind': 'line'})
+            line = {'key': k, 'text': t, 'kind': 'line'}
+            w = next((v for b, v in (weights or {}).items() if k == b or k.startswith(b + '_')), None)
+            if w is not None and w != 1:
+                line['weight'] = w   # how often the game picks this beat: recorded sooner when it's higher
+            out.append(line)
     for k, name in narration.get('names', {}).items():
         out.append({'key': k, 'text': name + '!', 'kind': 'name'})
     return out

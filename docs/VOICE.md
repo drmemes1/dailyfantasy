@@ -241,6 +241,16 @@ Content changes daily for a while, so recording is cheap to redo.
   loads by need, so the start-up size does not change.
 - **Landmarks.** Only those near home (`content/landmarks.json` home area) are recorded in batches; the rest are recorded
   the first time a trip comes near them.
+- **Credits are the real limit** (Starter: 30,000 a month, $6; best model `eleven_v4` 1 credit a character, about $0.20
+  per 1,000; fast model `eleven_v4_turbo` 0.5, about $0.10). The Studio shows credits beside dollars everywhere.
+  `api/credits` reads ElevenLabs' own count (`/v1/user/subscription`); if the key may not read it, an estimate from what
+  Groo recorded and answered this month (`voice_month_usage()`), labelled as such. Recording stops while
+  `narration.credit_reserve` (3,000) credits are left; a live answer the credits can't cover is refused (402) and Hey Groo
+  plays the recorded `hey_sorry` line, never the OpenAI voice (nor when ElevenLabs itself reports the quota spent).
+- **This month's plan** (Voice page): every final line; then drafts for questions and answers, gags, dares,
+  would-you-rathers and mini-games, in that order (how often the game schedules each kind; there are no play counts in
+  the cloud) and by each beat's weight; then landmarks near home if credits remain, otherwise each on first approach.
+  It never jumps the order. The rest waits for next month and is listed on the page.
 - **Overview.** Characters recorded this month, split into new lines, edited lines and final upgrades (and re-records and
   landmarks), from `admin_voice_usage()`.
 

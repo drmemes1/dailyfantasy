@@ -483,7 +483,7 @@ module.exports = [
     await p.click(`${vid} button:has-text("Save")`);
     await p.waitForSelector('.modal');
     const rr = await p.textContent('.modal');
-    c.ok(/full re-record: [\d,]+ lines, [\d,]+ characters, about \$[\d.]+/.test(rr) && /Nothing is recorded until you start it/.test(rr), 'changing the voice warns of the full re-record and its cost: ' + rr.slice(0, 200));
+    c.ok(/full re-record: [\d,]+ lines, [\d,]+ characters, up to [\d,]+ credits \(\$[\d.]+\)/.test(rr) && /Nothing is recorded until you start it/.test(rr), 'changing the voice warns of the full re-record and its cost: ' + rr.slice(0, 200));
     await p.click('.modal footer button:has-text("Cancel")');
 
     // Voice: what waits to record, with its count and cost; over 20,000 characters needs an explicit OK; nothing records on its own.
@@ -491,9 +491,14 @@ module.exports = [
     await p.waitForSelector('text=Waiting to record');
     const wait = await p.textContent('main');
     c.ok(/Over 20,000 characters/.test(wait), 'the whole library is over 20,000 characters, and the page says it needs an OK');
+    c.ok(/Credits left\s*30,000/.test(await p.textContent('#credits')) && /Kept for live answers\s*3,000/.test(await p.textContent('#credits')), 'the credits left and the reserve are shown: ' + await p.textContent('#credits'));
+    const mp = await p.textContent('#monthplan');
+    c.ok(/This month: [\d,]+ lines, [\d,]+ credits \(\$[\d.]+\)\. Waiting for next month: [\d,]+ lines/.test(mp), 'this month\'s plan fits the credits and lists what waits, in credits and dollars: ' + mp);
+    const steps = await p.$$eval('.card table tbody tr', rs => rs.map(r => r.cells[0]?.textContent ?? ''));
+    c.ok(/^1\. Final lines/.test(steps[0]) && /^2\. Drafts/.test(steps[1]), 'final lines first, then the step 2 drafts: ' + steps.slice(0, 4).join(' | '));
     await p.click('#record-go');
     await p.waitForSelector('.modal');
-    c.ok(/OK this batch\?/.test(await p.textContent('.modal')) && /characters, about \$/.test(await p.textContent('.modal')), 'a big batch asks for an OK with the count and cost: ' + (await p.textContent('.modal')).slice(0, 160));
+    c.ok(/OK this batch\?/.test(await p.textContent('.modal')) && /characters: [\d,]+ credits \(\$[\d.]+\)/.test(await p.textContent('.modal')) && /Only 27,000 credits are free to record/.test(await p.textContent('.modal')), 'a big batch asks for an OK with the count and cost: ' + (await p.textContent('.modal')).slice(0, 160));
     await p.click('.modal footer button:has-text("Cancel")');
     c.ok(!/Done\./.test(await p.textContent('main')), 'cancelling records nothing');
     await p.selectOption('select[aria-label="Which lines"]', 'final');
@@ -501,7 +506,7 @@ module.exports = [
     await p.waitForSelector('.modal');
     await p.click('.modal footer button.primary');
     await p.waitForFunction(() => /Done\./.test(document.querySelector('.progress')?.textContent ?? ''), null, { timeout: 60000 });
-    c.ok(/[\d,]+ characters recorded/.test(await p.textContent('.progress')), 'recording runs in chunks and counts what it recorded: ' + await p.textContent('.progress'));
+    c.ok(/[\d,]+ credits used/.test(await p.textContent('.progress')), 'recording runs in chunks and counts the credits it used: ' + await p.textContent('.progress'));
     await p.click('.progress button:has-text("Refresh")');
     await p.waitForSelector('text=Recorded this month');
     await p.waitForFunction(() => !/^\s*0\s*$/.test(document.querySelector('.stats .stat .stat-value')?.textContent ?? '0'));

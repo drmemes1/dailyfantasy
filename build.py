@@ -77,7 +77,9 @@ ext = "mp3" if lameenc else "wav"
 # voice/lines.json is what the Studio's Voice page plans from; voice/report.json is the old-voice check.
 sys.path.insert(0, "tools")
 import voice_clips
-LINES = voice_clips.voice_lines(D, json.load(open("content/landmarks.json")))
+_beats = json.load(open("content/surprises.json"))
+_weights = {b["id"]: b.get("weight", 1) for v in _beats.values() if isinstance(v, list) for b in v if isinstance(b, dict) and "id" in b}
+LINES = voice_clips.voice_lines(D, json.load(open("content/landmarks.json")), _weights)
 clips, report = voice_clips.gather(LINES, json.load(open("content/recording.json"))) if ext == "mp3" else ({}, {"note": "no mp3 encoder"})
 os.makedirs(f"{S}/voice", exist_ok=True)
 json.dump({"lines": LINES, "rules": json.load(open("content/recording.json"))}, open(f"{S}/voice/lines.json", "w"), separators=(",", ":"))

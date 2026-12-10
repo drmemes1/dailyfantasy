@@ -17,6 +17,7 @@ create table public.voice_clips (
   model       text not null check (model ~ '^[a-z0-9_]{3,40}$'),
   chars       integer not null check (chars between 1 and 5000),
   bytes       integer not null check (bytes > 0),
+  credits     numeric(10,1) not null default 0 check (credits >= 0),   -- ElevenLabs credits it cost (chars x the model's rate)
   reason      text not null check (reason in ('new', 'edited', 'final', 'revoice', 'landmark')),
   created_by  uuid,
   created_at  timestamptz not null default now()
@@ -67,7 +68,7 @@ end $$;
 -- api/record, with the staff member's own session, after the audio is in the bucket: files the recording and says why
 -- it was made (a new line, an edited line, a final upgrade of the same words, or the same words in a new voice/model).
 create or replace function public.admin_voice_clip_add(p_hash text, p_key text, p_text_hash text, p_voice text, p_model text,
-  p_chars integer, p_bytes integer, p_final boolean) returns text
+  p_chars integer, p_bytes integer, p_final boolean, p_credits numeric) returns text
 language plpgsql security definer set search_path = '' as $$
 declare why text;
 begin
@@ -80,25 +81,37 @@ begin
     when p_final and not exists (select 1 from public.voice_clips where line_key = p_key and text_hash = p_text_hash and voice_id = p_voice and model = p_model) then
       case when exists (select 1 from public.voice_clips where line_key = p_key and text_hash = p_text_hash and voice_id = p_voice) then 'final' else 'revoice' end
     else 'revoice' end;
-  insert into public.voice_clips (hash, line_key, text_hash, voice_id, model, chars, bytes, reason, created_by)
-  values (p_hash, p_key, p_text_hash, p_voice, p_model, p_chars, p_bytes, why, auth.uid());
+  insert into public.voice_clips (hash, line_key, text_hash, voice_id, model, chars, bytes, credits, reason, created_by)
+  values (p_hash, p_key, p_text_hash, p_voice, p_model, p_chars, p_bytes, greatest(coalesce(p_credits, 0), 0), why, auth.uid());
   return why;
 end $$;
 
--- Studio Overview: characters recorded this month, by why.
+-- Studio Overview and Voice: characters and credits recorded this month, by why.
 create or replace function public.admin_voice_usage() returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
   perform private.require_permission('content.read');
   return (select jsonb_build_object('month', to_char(date_trunc('month', now()), 'YYYY-MM'),
-    'chars', coalesce(sum(chars), 0), 'clips', count(*),
+    'chars', coalesce(sum(chars), 0), 'credits', coalesce(sum(credits), 0), 'clips', count(*),
     'by_reason', coalesce((select jsonb_object_agg(reason, c) from (select reason, sum(chars) c from public.voice_clips
+      where created_at >= date_trunc('month', now()) group by reason) r), '{}'::jsonb),
+    'credits_by_reason', coalesce((select jsonb_object_agg(reason, c) from (select reason, sum(credits) c from public.voice_clips
       where created_at >= date_trunc('month', now()) group by reason) r), '{}'::jsonb))
     from public.voice_clips where created_at >= date_trunc('month', now()));
 end $$;
 
 revoke all on function public.voice_recorded(), public.voice_line_statuses(), public.admin_voice_mark(text[], text),
-  public.admin_voice_clip_add(text, text, text, text, text, integer, integer, boolean), public.admin_voice_usage() from public, anon, authenticated;
+  public.admin_voice_clip_add(text, text, text, text, text, integer, integer, boolean, numeric), public.admin_voice_usage() from public, anon, authenticated;
 grant execute on function public.voice_recorded(), public.voice_line_statuses() to anon, authenticated;
-grant execute on function public.admin_voice_mark(text[], text), public.admin_voice_clip_add(text, text, text, text, text, integer, integer, boolean),
+grant execute on function public.admin_voice_mark(text[], text), public.admin_voice_clip_add(text, text, text, text, text, integer, integer, boolean, numeric),
   public.admin_voice_usage() to authenticated;
+
+-- Credits are ElevenLabs' real limit (owner, December 2026): the Studio shows credits beside dollars, and recording stops
+-- while this reserve is left for live answers. Rates per character come from ElevenLabs' model list (v4: 1, v4 Turbo: 0.5).
+insert into public.game_config_keys (key, value_type, default_value, min_value, max_value, description, is_public, is_locked) values
+  ('narration.plan_credits',          'integer', '30000', 0, 10000000, 'Credits a month on the ElevenLabs plan (Starter: 30,000)', true, false),
+  ('narration.credit_reserve',        'integer', '3000',  0, 1000000,  'Recording stops while this many credits remain, kept for live answers', true, false),
+  ('narration.recorded_credits_per_char', 'number', '1',   0, 10, 'ElevenLabs credits per character with the best model', true, false),
+  ('narration.live_credits_per_char',     'number', '0.5', 0, 10, 'ElevenLabs credits per character with the fast model', true, false)
+on conflict (key) do update set default_value = excluded.default_value, description = excluded.description,
+  min_value = excluded.min_value, max_value = excluded.max_value, is_public = excluded.is_public, is_locked = excluded.is_locked;

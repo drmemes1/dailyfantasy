@@ -35,6 +35,7 @@ Merging to main; making the repository public; launching publicly; anything that
 - A new kind of encounter is one module registered with the encounter engine (`E.encounters.register`). Never start one from the game loop or set the session yourself.
 - Randomness goes through the seeded generator (from step F2a), so a drive can be replayed.
 - Every reward has a reward key, so it can never be counted twice.
+- Never write a new file over an existing test: add your tests under a new name, or change the file with Edit. A hook (`.claude/hooks/no-test-overwrite.py`) refuses it, and `tools/check_tests.sh` (in `./test.sh` and CI) fails a branch that deletes or rewrites an existing test unless a commit says `Test-rewrite: <path>` or `Test-delete: <path>`.
 - Anything kept on the device goes through the saved-data store (`GrooEngine.saved`), with a Zod schema in `src/engine/saved/schemas.ts`. Never call localStorage directly. A new shape for saved data needs a migration and a version bump.
 
 ## Commands

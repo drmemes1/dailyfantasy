@@ -6,10 +6,12 @@
 // - hash = sha256("text|voice|model"): a recording that already exists is never made again (src/voice/plan.ts).
 // - ElevenLabs only. If it fails, the line is left unrecorded: a fallback voice never enters the library.
 // - The Studio decides what to record and asks the owner first (over 20,000 characters, or a full re-record after a
-//   voice or model change). This route enforces the size of one chunk and the month's cap in the narration settings.
+//   voice or model change). This route enforces the size of one chunk, the credits (it stops while the reserve is
+//   left for live answers, src/server/credits.ts) and the month's dollar cap in the narration settings.
 // - Only the characters' own lines go out. The key never leaves the server.
 import { json, type Env } from './guard.js';
 import { narration, elevenVoice } from './tts.js';
+import { creditsLeft, spendCredits } from './credits.js';
 import { clipHash, sha256 } from '../voice/plan.js';
 
 export const CHUNK_LINES = 20, CHUNK_CHARS = 5000, LINE_CHARS = 1000;
@@ -57,18 +59,25 @@ export async function handleRecord(req: Request, env: Env, deps: { fetch?: typeo
 
   const n = await narration(env, f), voice = n.voices.juniper;
   if (!voice) return json(503, { error: 'Juniper has no ElevenLabs voice ID yet (narration.voice_juniper)' });
-  // The month's cap: characters already recorded this month at the best model's price, plus this chunk.
+  // Credits are the real limit: recording stops while the reserve is left for live answers (owner, December 2026).
+  const rate = (l: RecordLine) => l.final ? n.recorded_credits_per_char : n.live_credits_per_char;
+  const need = lines.reduce((a, l) => a + l.text.length * rate(l), 0);
+  const left = await creditsLeft(env, f, n).catch(() => null);
+  if (!left) return json(502, { error: 'could not read the credits left' });
+  if (left.remaining - need < n.credit_reserve)
+    return json(402, { error: `this would leave fewer than ${n.credit_reserve.toLocaleString('en')} credits (${Math.round(left.remaining).toLocaleString('en')} left)`, credits: left });
+  // And the month's dollar cap: credits recorded this month at the best model's price per credit, plus this chunk.
   try {
-    const u = await rpc('admin_voice_usage') as { chars?: number };
-    const spent = ((u.chars ?? 0) + chars) / 1000 * n.recorded_usd_per_1k;
-    if (spent > n.monthly_cap_usd) return json(402, { error: `this month's recording cap ($${n.monthly_cap_usd}) would be passed` });
+    const u = await rpc('admin_voice_usage') as { credits?: number };
+    const perCredit = n.recorded_credits_per_char > 0 ? n.recorded_usd_per_1k / 1000 / n.recorded_credits_per_char : 0;
+    if ((Number(u.credits ?? 0) + need) * perCredit > n.monthly_cap_usd) return json(402, { error: `this month's voice cap ($${n.monthly_cap_usd}) would be passed` });
   } catch { return json(502, { error: 'could not read this month\'s recording' }); }
 
   const results = await pool(lines, 4, async (l): Promise<RecordResult> => {
     const model = l.final ? n.model_recorded : n.model_live;
     const hash = await clipHash(l.text, voice, model), text_hash = await sha256(l.text);
     const object = `${base}/storage/v1/object/public-assets/voice/${hash}.mp3`;
-    const file = (bytes: number) => rpc('admin_voice_clip_add', { p_hash: hash, p_key: l.key, p_text_hash: text_hash, p_voice: voice, p_model: model, p_chars: l.text.length, p_bytes: bytes, p_final: l.final });
+    const file = (bytes: number) => rpc('admin_voice_clip_add', { p_hash: hash, p_key: l.key, p_text_hash: text_hash, p_voice: voice, p_model: model, p_chars: l.text.length, p_bytes: bytes, p_final: l.final, p_credits: l.text.length * rate(l) });
     try {
       // Already in the bucket (say, a chunk that stopped after uploading): file it, never pay for it twice.
       const head = await f(`${base}/storage/v1/object/public/public-assets/voice/${hash}.mp3`, { method: 'HEAD' });
@@ -76,6 +85,7 @@ export async function handleRecord(req: Request, env: Env, deps: { fetch?: typeo
       const said = await elevenVoice(key, { ...n, model_recorded: model }, f).speak(l.text, { character: 'juniper', mode: 'recorded', format: l.key.startsWith('name:') ? 'mp3_22050_32' : 'mp3_44100_64' });
       const up = await f(object, { method: 'POST', headers: { apikey: anon, authorization: auth, 'content-type': 'audio/mpeg', 'x-upsert': 'true', 'cache-control': '31536000' }, body: said.audio });
       if (!up.ok) throw new Error('upload ' + up.status);
+      spendCredits(l.text.length * rate(l));
       const reason = await file(said.audio.byteLength) as string;
       return { key: l.key, hash, status: reason === 'cached' ? 'cached' : 'recorded', reason, chars: l.text.length };
     } catch (e) {
@@ -84,5 +94,5 @@ export async function handleRecord(req: Request, env: Env, deps: { fetch?: typeo
   });
   const recorded = results.filter(r => r.status === 'recorded');
   console.log(JSON.stringify({ groo_metric: 1, service: 'record', lines: lines.length, recorded: recorded.length, chars: recorded.reduce((a, r) => a + r.chars, 0), failed: results.filter(r => r.status === 'failed').length }));
-  return json(200, { voice, models: { best: n.model_recorded, fast: n.model_live }, results });
+  return json(200, { voice, models: { best: n.model_recorded, fast: n.model_live }, results, credits: await creditsLeft(env, f, n).catch(() => null) });
 }

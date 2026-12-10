@@ -37,8 +37,10 @@ async function overview(ctx: Ctx) {
   // Juniper's recordings this month (Voice page): quiet if the recordings table isn't there yet.
   const v = await ctx.api.voice().usage().catch(() => null), vb = v?.by_reason ?? {};
   const voice = v ? card('Juniper\'s recordings this month', h('div', { class: 'stats' },
-    stat('Characters', v.chars.toLocaleString('en'), v.month), stat('New lines', (vb.new ?? 0).toLocaleString('en')),
-    stat('Edited lines', (vb.edited ?? 0).toLocaleString('en')), stat('Final upgrades', (vb.final ?? 0).toLocaleString('en'))),
+    stat('Characters', v.chars.toLocaleString('en'), v.month), stat('Credits', Math.round(v.credits ?? 0).toLocaleString('en')),
+    stat('New lines', (vb.new ?? 0).toLocaleString('en'), `${Math.round(v.credits_by_reason?.new ?? 0).toLocaleString('en')} credits`),
+    stat('Edited lines', (vb.edited ?? 0).toLocaleString('en'), `${Math.round(v.credits_by_reason?.edited ?? 0).toLocaleString('en')} credits`),
+    stat('Final upgrades', (vb.final ?? 0).toLocaleString('en'), `${Math.round(v.credits_by_reason?.final ?? 0).toLocaleString('en')} credits`)),
     h('a', { class: 'button quiet', href: '#/voice' }, 'Voice')) : h('span');
   return h('div', {}, stats, voice,
     h('div', { class: 'grid2' },

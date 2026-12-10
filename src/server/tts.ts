@@ -11,6 +11,7 @@
 // - No key ever reaches the browser or the log.
 import { checkReply } from '../engine/ai/index.js';
 import { guard, json, metric, spend, type Env } from './guard.js';
+import { creditsLeft, spendCredits, type Credits } from './credits.js';
 
 export const CHARACTERS = ['juniper', 'goblin', 'creature', 'narrator'] as const;
 export type Character = typeof CHARACTERS[number];
@@ -37,10 +38,13 @@ export const MICRO_PER_CHAR = 20;
 export interface Narration {
   provider: string; model_recorded: string; model_live: string;
   voices: Record<Character, string>; recorded_usd_per_1k: number; live_usd_per_1k: number; monthly_cap_usd: number;
+  /** ElevenLabs credits: the plan's month, the reserve recording leaves for live answers, and each model's rate. */
+  plan_credits: number; credit_reserve: number; recorded_credits_per_char: number; live_credits_per_char: number;
 }
 export const NARRATION_DEFAULTS: Narration = {
   provider: 'elevenlabs', model_recorded: 'eleven_v3', model_live: 'eleven_flash_v2_5',
   voices: { juniper: '', goblin: '', creature: '', narrator: '' }, recorded_usd_per_1k: 0.10, live_usd_per_1k: 0.05, monthly_cap_usd: 20,
+  plan_credits: 30000, credit_reserve: 3000, recorded_credits_per_char: 1, live_credits_per_char: 0.5,
 };
 const VOICE_ID = /^[A-Za-z0-9]{10,40}$/, MODEL_ID = /^[a-z0-9_]{3,40}$/;
 export function narrationFrom(c: Record<string, unknown>): Narration {
@@ -52,6 +56,8 @@ export function narrationFrom(c: Record<string, unknown>): Narration {
     voices: Object.fromEntries(CHARACTERS.map(ch => [ch, str('voice_' + ch, '', VOICE_ID)])) as Record<Character, string>,
     recorded_usd_per_1k: num('recorded_usd_per_1k', D.recorded_usd_per_1k), live_usd_per_1k: num('live_usd_per_1k', D.live_usd_per_1k),
     monthly_cap_usd: num('monthly_cap_usd', D.monthly_cap_usd),
+    plan_credits: num('plan_credits', D.plan_credits), credit_reserve: num('credit_reserve', D.credit_reserve),
+    recorded_credits_per_char: num('recorded_credits_per_char', D.recorded_credits_per_char), live_credits_per_char: num('live_credits_per_char', D.live_credits_per_char),
   };
 }
 /** A character's ElevenLabs voice: its own, else Juniper's. Empty when Juniper has none yet. */
@@ -86,7 +92,12 @@ export function elevenVoice(key: string, n: Narration, f: typeof fetch = fetch):
         // Warm and lively without drifting: a little below the middle for stability, some style.
         body: JSON.stringify({ text, model_id: model, voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true } }),
       });
-      if (!r.ok) throw new Error('elevenlabs ' + r.status);
+      if (!r.ok) {
+        // Out of credits: never another voice (owner, December 2026). The caller plays the recorded line instead.
+        const why = await r.text().catch(() => '');
+        if (/quota|credit/i.test(why) || r.status === 402) throw new Error(NO_CREDITS);
+        throw new Error('elevenlabs ' + r.status);
+      }
       const per1k = live ? n.live_usd_per_1k : n.recorded_usd_per_1k;
       return { audio: await r.arrayBuffer(), type: 'audio/mpeg', micro: Math.round(text.length * per1k * 1000), provider: `elevenlabs:${model}:${voice}` };
     },
@@ -108,13 +119,16 @@ export function openaiVoice(key: string, voice = 'coral', f: typeof fetch = fetc
   };
 }
 
-/** The first voice that answers: ElevenLabs, then OpenAI (fallback only). */
+/** ElevenLabs said the month's credits are spent. */
+export const NO_CREDITS = 'elevenlabs: no credits left';
+
+/** The first voice that answers: ElevenLabs, then OpenAI (fallback only, and never when the credits are spent). */
 export function withFallback(...vs: CloudVoice[]): CloudVoice {
   return {
     name: vs.map(v => v.name).join('>'),
     async speak(text, o) {
       let last: unknown;
-      for (const v of vs) { try { return await v.speak(text, o); } catch (e) { last = e; } }
+      for (const v of vs) { try { return await v.speak(text, o); } catch (e) { last = e; if ((e as Error)?.message === NO_CREDITS) throw e; } }
       throw last ?? new Error('no voice');
     },
   };
@@ -141,7 +155,7 @@ async function listModels(env: Env, f: typeof fetch = fetch): Promise<Response> 
   } catch { return json(502, { error: 'provider failed' }); }
 }
 
-export async function handleTts(req: Request, env: Env, deps: { voice?: CloudVoice; fetch?: typeof fetch } = {}): Promise<Response> {
+export async function handleTts(req: Request, env: Env, deps: { voice?: CloudVoice; fetch?: typeof fetch; credits?: () => Promise<Credits> } = {}): Promise<Response> {
   const g = await guard(req, env, 'TTS', { maxBytes: 2048, fetch: deps.fetch, tester: true });
   if (!g.ok) return json(g.status, { error: g.error });
   let text = '', o: SpeakOptions = {};
@@ -156,13 +170,24 @@ export async function handleTts(req: Request, env: Env, deps: { voice?: CloudVoi
   if (!text || text.length > 300) return json(400, { error: 'bad request' });
   const c = checkReply({ say: text, verdict: 'none', end: true }, { ask: 'chat', heard: '', age: 'all', encounter: { kind: 'tts' } });
   if (!c.ok) { metric({ service: 'tts', provider: 'filter', ok: false, ms: 0, why: c.why }); return json(422, { error: 'not spoken', why: c.why }); }
+  // Credits first: an answer the month's credits can't cover is refused, and Hey Groo plays its recorded
+  // "can't answer that one right now" line (fallback), never a different voice.
+  const n = await narration(env, deps.fetch), eleven = n.provider === 'elevenlabs' && !!n.voices.juniper;
+  const cost = text.length * (o.mode === 'live' ? n.live_credits_per_char : n.recorded_credits_per_char);
+  const noCredits = () => { metric({ service: 'tts', provider: 'credits', ok: false, ms: 0, why: 'no credits left' }); return json(402, { error: 'no credits left', fallback: 'hey_sorry' }); };
+  if (eleven) {
+    const left = await (deps.credits ?? (() => creditsLeft(env, deps.fetch, n)))().catch(() => null);
+    if (left && left.remaining < cost) return noCredits();
+  }
   const v = deps.voice ?? await pickVoice(env, deps.fetch), t0 = Date.now();
   try {
     const out = await v.speak(text, o);
+    if (out.provider.startsWith('elevenlabs')) spendCredits(cost);
     if (g.tester) await spend(env, g.tester, 'tts', out.micro, deps.fetch);
     metric({ service: 'tts', provider: out.provider, ok: true, ms: Date.now() - t0, units: text.length });
     return new Response(out.audio, { status: 200, headers: { 'content-type': out.type, 'cache-control': 'no-store', 'x-groo-voice': out.provider.split(':').slice(0, 2).join(':') } });
-  } catch {
+  } catch (e) {
+    if ((e as Error)?.message === NO_CREDITS) return noCredits();
     metric({ service: 'tts', provider: v.name, ok: false, ms: Date.now() - t0, why: 'provider failed' });
     return json(502, { error: 'provider failed' });
   }
