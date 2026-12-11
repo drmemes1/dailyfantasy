@@ -15,8 +15,6 @@ import { understand, type Expect, type Understanding } from './understand';
 export * from './understand';
 export { createEndpoint, PAUSE_MS } from './endpoint';
 export { openMicrophone } from './browser';
-export { clipPlayer, evenOut, evenBuffer, EVEN } from './smooth';
-export type { ClipPlayer } from './smooth';
 export { serverSpeech } from './server';
 export { onDeviceSpeech } from './ondevice-lazy';   // the recognizer itself is in hear.js, fetched on first use
 export type { OnDeviceSpeech } from './ondevice';

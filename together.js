@@ -242,7 +242,16 @@ const Together = (() => {
 
   // Voice hooks, for when Juniper can understand words on the device: window.Groo.quiet(true) and window.Groo.play('story_chain').
   if (window.Groo) { window.Groo.quiet = v => setQuiet(v); window.Groo.play = k => play(k); }
-  return { begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, quiet: () => !!pace && pace.quiet() };
+  // How Juniper is played (voiceplay.js: every clip made even, unrecorded lines live on the tester car or skipped):
+  // fetched with the family layer when the trip starts, so it is never part of the start-up code.
+  let vp = null;
+  const voicePlay = () => vp ??= new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'voiceplay.js';
+    s.onload = () => window.GrooVoicePlay ? ok(window.GrooVoicePlay) : no(new Error('voiceplay.js did not set GrooVoicePlay'));
+    s.onerror = () => { vp = null; s.remove(); no(new Error('voiceplay.js did not load')); };
+    document.head.appendChild(s);
+  });
+  return { begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, voicePlay, quiet: () => !!pace && pace.quiet() };
 })();
 // Fetched when a trip starts (GrooEngine.loadTogether), never at start-up (RULES.md section 2, Start-up code).
 window.GrooTogether = Together;

@@ -78,7 +78,7 @@ module.exports = [
         if (s.endsWith('/api/tts')) { sent.push(JSON.parse(o.body)); return new Response(w.buffer.slice(0), { headers: { 'content-type': 'audio/wav', 'x-groo-voice': 'elevenlabs:eleven_v4_turbo' } }); }
         return real(u, o);
       };
-      unrec = null; VF = { voice: 'JuniperVoice0001', model: 'eleven_v4_turbo' };
+      fill = (await Together.voicePlay()).fill({ pass: heyPass, voice: 'JuniperVoice0001', model: 'eleven_v4_turbo' });   // as format.json gives them
       await caches.delete('groo-voice-fill');
       const before = E.saved.get('tester');
       E.saved.set('tester', {});

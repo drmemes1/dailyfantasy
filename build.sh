@@ -15,6 +15,7 @@ npx --no-install vite build --config vite.screens.config.mjs   # the parked scre
 npx --no-install vite build --config vite.ai.config.mjs   # Juniper's AI layer, loaded only with the voiceAi flag on
 npx --no-install vite build --config vite.surprises.config.mjs   # the surprise layer, loaded only with the surprises flag on
 npx --no-install vite build --config vite.welcome.config.mjs   # greetings by tier (welcomeTiers flag), fetched at the start of a trip
+npx --no-install vite build --config vite.voiceplay.config.mjs   # how Juniper is played (even clips, live fill-in), fetched at the start of a trip
 npx --no-install vite build --config vite.shop.config.mjs   # the star shop, fetched when the garage opens
 npx --no-install vite build --config vite.convert.config.mjs   # the one-off hearts-to-stars move, fetched only when old counts exist
 npx --no-install vite build --config vite.hear.config.mjs   # on-device listening's main-thread half, fetched only with onDeviceListening on
