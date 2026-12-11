@@ -63,13 +63,21 @@ class VoiceClips(unittest.TestCase):
         self.assertEqual(clips['gag-3'], rec[5]['hash'].encode())
         self.assertEqual(clips['name:olivia'], rec[6]['hash'].encode())
         self.assertEqual(again, clips)
-        self.assertEqual((report['cloud'], report['old_voice'], report['piper']), (4, 1, 1))
-        self.assertEqual((report['piper_keys'], report['old_voice_keys']), (['gag-2'], ['gag-3']))
+        self.assertEqual((report['cloud'], report['old_voice'], report['unrecorded'], report['piper']), (4, 1, 1, 0))
+        self.assertEqual((report['unrecorded_keys'], report['old_voice_keys']), (['gag-2'], ['gag-3']))
 
     def test_no_project_means_piper_and_a_note(self):
         clips, report = vc.gather([{'key': 'a', 'text': 'b', 'kind': 'line'}], RULES, env={})
         self.assertEqual(clips, {})
         self.assertIn('not read', report['note'])
+        self.assertTrue(report['desk'])
+
+    def test_a_vercel_build_never_falls_back_to_piper(self):
+        # Owner, December 2026: a line with no ElevenLabs recording never plays in the old voice.
+        clips, report = vc.gather([{'key': 'a', 'text': 'b', 'kind': 'line'}], RULES, env={'VERCEL': '1'})
+        self.assertEqual(clips, {})
+        self.assertFalse(report['desk'])
+        self.assertEqual((report['piper'], report['unrecorded']), (0, 1))
 
 
 if __name__ == '__main__':

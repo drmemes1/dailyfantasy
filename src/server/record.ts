@@ -17,7 +17,11 @@ import { clipHash, sha256 } from '../voice/plan.js';
 export const CHUNK_LINES = 20, CHUNK_CHARS = 5000, LINE_CHARS = 1000;
 const KEY = /^[A-Za-z0-9_.:-]{1,120}$/;
 
-export interface RecordLine { key: string; text: string; final: boolean }
+export interface RecordLine {
+  key: string; text: string; final: boolean;
+  /** The lines said around this one in the game (never a name), so ElevenLabs keeps the tone even across them. */
+  previous?: string; next?: string;
+}
 export interface RecordResult { key: string; hash?: string; status: 'recorded' | 'cached' | 'failed'; reason?: string; chars: number; error?: string }
 
 async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Promise<R[]> {
@@ -48,6 +52,7 @@ export async function handleRecord(req: Request, env: Env, deps: { fetch?: typeo
   for (const l of lines) {
     if (!l || typeof l.key !== 'string' || !KEY.test(l.key) || typeof l.text !== 'string' || !l.text.trim() || l.text.length > LINE_CHARS || typeof l.final !== 'boolean')
       return json(400, { error: 'each line needs a key, its text (up to 1,000 characters) and final' });
+    for (const c of [l.previous, l.next]) if (c != null && (typeof c !== 'string' || c.length > LINE_CHARS)) return json(400, { error: 'previous and next are text, up to 1,000 characters' });
   }
   const chars = lines.reduce((a, l) => a + l.text.length, 0);
   if (chars > CHUNK_CHARS) return json(400, { error: `at most ${CHUNK_CHARS} characters a chunk` });
@@ -82,7 +87,8 @@ export async function handleRecord(req: Request, env: Env, deps: { fetch?: typeo
       // Already in the bucket (say, a chunk that stopped after uploading): file it, never pay for it twice.
       const head = await f(`${base}/storage/v1/object/public/public-assets/voice/${hash}.mp3`, { method: 'HEAD' });
       if (head.ok) { const reason = await file(Number(head.headers.get('content-length')) || 1) as string; return { key: l.key, hash, status: 'cached', reason, chars: 0 }; }
-      const said = await elevenVoice(key, { ...n, model_recorded: model }, f).speak(l.text, { character: 'juniper', mode: 'recorded', format: l.key.startsWith('name:') ? 'mp3_22050_32' : 'mp3_44100_64' });
+      const said = await elevenVoice(key, { ...n, model_recorded: model }, f).speak(l.text, { character: 'juniper', mode: 'recorded', format: l.key.startsWith('name:') ? 'mp3_22050_32' : 'mp3_44100_64',
+        ...(l.key.startsWith('name:') ? {} : { previous: l.previous || undefined, next: l.next || undefined }) });
       const up = await f(object, { method: 'POST', headers: { apikey: anon, authorization: auth, 'content-type': 'audio/mpeg', 'x-upsert': 'true', 'cache-control': '31536000' }, body: said.audio });
       if (!up.ok) throw new Error('upload ' + up.status);
       spendCredits(l.text.length * rate(l));

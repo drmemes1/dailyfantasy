@@ -59,6 +59,45 @@ module.exports = [
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
+  ['voice: an unrecorded line never plays in the old voice: live once on the tester car and kept there, skipped elsewhere', async (b, U, c) => {
+    const p = await open(b, U, '?sim=park&speed=4');
+    await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved, null, { timeout: 20000 });
+    await startTrip(p, { map: false });
+    await p.waitForFunction(() => typeof player !== 'undefined' && player, null, { timeout: 60000 });
+    const r = await p.evaluate(async () => {
+      // a short tone as WAV: what "ElevenLabs" sends back here
+      const rate = 8000, n = 2400, w = new DataView(new ArrayBuffer(44 + n * 2)), put = (o, t) => { for (let i = 0; i < t.length; i++) w.setUint8(o + i, t.charCodeAt(i)); };
+      put(0, 'RIFF'); w.setUint32(4, 36 + n * 2, true); put(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true);
+      w.setUint32(24, rate, true); w.setUint32(28, rate * 2, true); w.setUint16(32, 2, true); w.setUint16(34, 16, true); put(36, 'data'); w.setUint32(40, n * 2, true);
+      for (let i = 0; i < n; i++) w.setInt16(44 + i * 2, Math.round(Math.sin(i / 3) * 5000), true);
+      const sent = [], real = window.fetch;
+      window.fetch = async (u, o) => {
+        const s = String(u);
+        if (s.includes('audio/zz_unrec') || s.includes('audio/name_zz')) return new Response('', { status: 404 });
+        if (s.endsWith('voice/unrecorded.json')) return new Response(JSON.stringify({ zz_unrec: 'A line nobody recorded yet.' }));
+        if (s.endsWith('/api/tts')) { sent.push(JSON.parse(o.body)); return new Response(w.buffer.slice(0), { headers: { 'content-type': 'audio/wav', 'x-groo-voice': 'elevenlabs:eleven_v4_turbo' } }); }
+        return real(u, o);
+      };
+      unrec = null; VF = { voice: 'JuniperVoice0001', model: 'eleven_v4_turbo' };
+      await caches.delete('groo-voice-fill');
+      const before = E.saved.get('tester');
+      E.saved.set('tester', {});
+      const t0 = performance.now(); await clip('zz_unrec'); const skipMs = performance.now() - t0, skipSent = sent.length;   // not the tester car
+      E.saved.set('tester', { uid: 'owner', until: Date.now() + 864e5, car: 'a'.repeat(64) });
+      await clip('zz_unrec'); await clip('zz_unrec');   // live once, then from this browser's cache
+      await clip('name_zz');   // not in unrecorded.json (names never are): skipped, nothing sent
+      const kept = (await (await caches.open('groo-voice-fill')).keys()).map(q => decodeURIComponent(new URL(q.url).pathname));
+      E.saved.set('tester', before || {});
+      window.fetch = real;
+      return { skipMs, skipSent, sent, kept };
+    });
+    c.ok(r.skipSent === 0 && r.skipMs < 2000, `without the tester car the line is skipped (a ${Math.round(r.skipMs)} ms pause), nothing sent`);
+    c.ok(r.sent.length === 1, 'on the tester car the line is said live once, then played from the cache: ' + r.sent.length + ' calls');
+    c.ok(r.sent[0] && r.sent[0].model === 'eleven_v4_turbo' && r.sent[0].text === 'A line nobody recorded yet.', 'live with the fast model, the line\'s own words: ' + JSON.stringify(r.sent[0]));
+    c.ok(r.kept.length === 1 && r.kept[0].includes('JuniperVoice0001|eleven_v4_turbo|zz_unrec'), 'kept under the voice, model and line: ' + r.kept.join(' '));
+    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+    await p.close();
+  }],
   ['tester: compare voice models shows every model with credits and dollars, and plays the chosen one', async (b, U, c) => {
     const p = await open(b, U, 'tester.html?sim=1');
     const asked = [];

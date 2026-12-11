@@ -43,8 +43,7 @@ const Together = (() => {
       if (ctx.state !== 'running') await ctx.resume();
       const bin = atob(b64), u = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      const b = await ctx.decodeAudioData(u.buffer);
-      await new Promise(res => { const s = ctx.createBufferSource(); s.buffer = b; s.connect(out); s.onended = () => { if (playing === s) playing = null; res(); }; playing = s; s.start(); });
+      await playBuf(u.buffer);   // the game's even player: same loudness, lead-in and crossfade as every clip
     } catch (e) {}
   }
   const spoken = r => (pack && pack[key(r.name)] ? 'name' : r.callsign ? 'callsign' : null);

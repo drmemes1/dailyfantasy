@@ -15,7 +15,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { can } from './api';
 import type { Ctx } from './catalog';
 import { attempt, card, empty, h, modal, stat, succeeded, table, toast } from './ui';
-import { plan, isFinal, inBatch, lineKey, fullRerecord, monthPlan, credits as creditsOf, dollars as dollarsOf, CONFIRM_OVER,
+import { clipPlayer } from '../engine/voice/smooth';
+import { plan, isFinal, inBatch, sha256, lineKey, fullRerecord, monthPlan, credits as creditsOf, dollars as dollarsOf, CONFIRM_OVER,
   type VoiceLine, type Recorded, type Rules, type Models, type Plan, type Todo, type Rates } from '../voice/plan';
 
 export interface VoiceUsage { month: string; chars: number; credits?: number; clips: number; by_reason: Record<string, number>; credits_by_reason?: Record<string, number> }
@@ -29,9 +30,11 @@ export interface VoiceApi {
   /** ElevenLabs credits left this month (their own count, or Groo's estimate when the key may not read it). */
   credits(): Promise<CreditsInfo | null>;
   /** Up to 20 lines (5,000 characters) a call: api/record records them with ElevenLabs and files them. */
-  record(lines: { key: string; text: string; final: boolean }[]): Promise<RecordResult[]>;
+  record(lines: { key: string; text: string; final: boolean; previous?: string; next?: string }[]): Promise<RecordResult[]>;
   /** Asks api/publish-hook to rebuild the game, so it picks up the new recordings. */
   rebuild(): Promise<boolean>;
+  /** Where a recording can be heard (the public-assets bucket). */
+  clipUrl(hash: string): string;
 }
 
 const check = <T>(r: { data: T | null; error: { message: string } | null }): T => { if (r.error) throw new Error(r.error.message); return r.data as T; };
@@ -57,6 +60,7 @@ export function liveVoice(sb: SupabaseClient): VoiceApi {
       const r = await fetch('/api/publish-hook', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await token() }, body: '{}' });
       return r.ok;
     },
+    clipUrl: hash => sb.storage.from('public-assets').getPublicUrl(`voice/${hash}.mp3`).data.publicUrl,
   };
 }
 
@@ -87,7 +91,19 @@ export function demoVoice(): VoiceApi {
       }));
     },
     async rebuild() { return true; },
+    clipUrl: hash => demoTone(parseInt(hash.slice(0, 6), 16) || 1),
   };
+}
+
+/** The demo's "recording": a short tone as a WAV data URL, so the listen-through can be tried with nothing sent. */
+function demoTone(seed: number): string {
+  const rate = 8000, n = rate * 0.4, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), f = 300 + seed % 300;
+  const str = (o: number, t: string) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.sin(2 * Math.PI * f * i / rate) * 6000 * (i > n * 0.1 && i < n * 0.8 ? 1 : 0)), true);
+  let s = ''; for (const x of b) s += String.fromCharCode(x);
+  return 'data:audio/wav;base64,' + btoa(s);
 }
 
 export interface VoiceData { lines: VoiceLine[]; rules: Rules }
@@ -179,6 +195,10 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     stat('New voice or model', int(by.revoice ?? 0), `${int(cby.revoice ?? 0)} credits`), stat('Landmarks', int(by.landmark ?? 0), `${int(cby.landmark ?? 0)} credits`)),
     h('p', { class: 'muted small' }, 'Characters recorded; credits beside them.'));
 
+  // The lines said around each one in the game's own order (never a name), so ElevenLabs keeps the tone even.
+  const order = d.lines.filter(l => l.kind !== 'name'), at = new Map(order.map((l, i) => [l.key, i]));
+  const around = (t: Todo) => { const i = at.get(t.key); if (t.kind === 'name' || i == null) return {};
+    return { previous: order[i - 1]?.text, next: order[i + 1]?.text }; };
   // The recording run, shared by this month's plan and the free choice below.
   const progress = h('div', { class: 'progress' });
   let stop = false, busy = false;
@@ -195,7 +215,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
       while (i < t.length && chunk.length < 20 && c + t[i].text.length <= 5000) { c += t[i].text.length; chunk.push(t[i++]); }
       if (!chunk.length) chunk.push(t[i++]);   // a line over 5,000 characters is refused by the server, and listed as failed
       try {
-        const res = await api.record(chunk.map(x => ({ key: lineKey(x), text: x.text, final: x.final })));
+        const res = await api.record(chunk.map(x => ({ key: lineKey(x), text: x.text, final: x.final, ...around(x) })));
         for (const r of res) { if (r.status === 'failed') failed++; else if (r.status === 'recorded') spent += creditsOf(chunk.find(x => lineKey(x) === r.key) ?? { text: '', final: false }, m); }
       } catch (e: any) { toast(e?.message ?? String(e), true); break; }   // the server refuses past the reserve: stop there
       done += chunk.length; bar.value = done;
@@ -276,10 +296,45 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     h('p', { class: 'muted small' }, 'Landmarks far from home are recorded the first time a trip comes near them, not here.'));
 
   const build = card('In the game now (this build)', report && report.cloud !== undefined
-    ? h('div', {}, h('div', { class: 'stats' }, stat('Cloud voice', report.cloud), stat('Old voice', report.old_voice), stat('Still Piper', report.piper)),
-        report.old_voice_keys?.length ? h('details', {}, h('summary', {}, 'Lines in an old voice'), h('p', { class: 'small' }, report.old_voice_keys.join(', '))) : null,
-        report.piper_keys?.length ? h('details', {}, h('summary', {}, 'Lines still in Piper (first 100)'), h('p', { class: 'small' }, report.piper_keys.join(', '))) : null)
+    ? h('div', {}, h('div', { class: 'stats' }, stat('ElevenLabs voice', report.cloud), stat('Earlier ElevenLabs voice', report.old_voice),
+          stat('Unrecorded', report.unrecorded ?? report.piper, 'live on the tester car, skipped elsewhere'), report.piper ? stat('Piper (desk build)', report.piper) : null),
+        report.old_voice_keys?.length ? h('details', {}, h('summary', {}, 'Lines in an earlier ElevenLabs voice'), h('p', { class: 'small' }, report.old_voice_keys.join(', '))) : null,
+        (report.unrecorded_keys ?? report.piper_keys)?.length ? h('details', {}, h('summary', {}, 'Unrecorded lines (first 100)'), h('p', { class: 'small' }, (report.unrecorded_keys ?? report.piper_keys).join(', '))) : null,
+        report.note ? h('p', { class: 'muted small' }, report.note) : null)
     : empty(report?.note || 'This build did not read the cloud recordings.'));
+
+  // Still unrecorded, from the recordings now (not this build): no ElevenLabs recording in Juniper's current voice
+  // for the line's exact words. Those lines never play in the old voice: live on the tester car, or skipped.
+  const mine = new Map<string, Recorded[]>();
+  for (const r of recorded ?? []) if (r.voice_id === m.voice) (mine.get(r.line_key) ?? mine.set(r.line_key, []).get(r.line_key)!).push(r);
+  let unrecorded = 0;
+  for (const l of d.lines) { const th = await sha256(l.text); if (!(mine.get(lineKey(l)) ?? []).some(r => r.text_hash === th)) unrecorded++; }
+  const unrecCard = card('Still unrecorded', h('div', { id: 'unrecorded' }, h('div', { class: 'stats' },
+      stat('Unrecorded lines', int(unrecorded), `of ${int(d.lines.length)}`), stat('Recorded', int(d.lines.length - unrecorded))),
+    h('p', { class: 'muted small' }, 'A line with no ElevenLabs recording in Juniper\'s voice never plays in the old voice. On your tester car the fast model says it live once and the car keeps it; everywhere else it is skipped. Names are never said live.')));
+
+  // Listen through: 20 random recorded lines in a row, made even and crossfaded exactly as the game plays them.
+  const now = (recorded ?? []).filter(r => r.voice_id === m.voice), words = new Map(d.lines.map(l => [lineKey(l), l.text]));
+  const nowPlaying = h('p', { class: 'small', id: 'listen-now', 'aria-live': 'polite' });
+  let listening: { stop(): void } | null = null;
+  const listen = h('button', { class: 'quiet', id: 'listen-through', disabled: !now.length, onclick: async () => {
+    if (listening) { listening.stop(); return; }
+    const pick = now.slice().sort(() => Math.random() - 0.5).slice(0, 20);
+    const ac = new AudioContext(), pl = clipPlayer(ac, ac.destination);
+    let stopped = false;
+    listening = { stop: () => { stopped = true; pl.stop(); } };
+    listen.textContent = 'Stop';
+    try {
+      for (let i = 0; i < pick.length && !stopped; i++) {
+        const r = pick[i];
+        nowPlaying.textContent = `${i + 1} of ${pick.length}: ${r.line_key} (${r.model}): ${words.get(r.line_key) ?? ''}`;
+        try { await pl.play(await (await fetch(api.clipUrl(r.hash))).arrayBuffer()); } catch { /* a missing file: the next one */ }
+      }
+      if (!stopped) nowPlaying.textContent = `Played ${pick.length} lines.`;
+    } finally { listening = null; listen.textContent = 'Listen through'; void ac.close(); }
+  } }, 'Listen through');
+  const listenCard = card('Listen through', h('p', { class: 'muted' }, `Plays ${Math.min(20, now.length) || 20} random recorded lines in a row, with the same loudness, trimming and crossfade as the game.`),
+    now.length ? h('div', {}, listen, nowPlaying) : empty('Nothing is recorded in Juniper\'s voice yet.'));
 
   // Every line, searchable, each with its status and its own Mark final / Mark draft.
   const search = h('input', { type: 'search', id: 'voicesearch', placeholder: 'Find a line by id or words', 'aria-label': 'Find a line' });
@@ -303,7 +358,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   draw();
   const lines = card('Lines', h('p', { class: 'muted' }, `${int(d.lines.length)} lines and names. Final lines use the best model; drafts the fast one. Marking a line final queues its best-model recording.`), search, list);
 
-  return h('div', {}, head, credits, planCard, upgradeCard, month, pending, build, lines);
+  return h('div', {}, head, credits, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
 }
 type MonthRow = ReturnType<typeof monthPlan>['steps'][number];
 

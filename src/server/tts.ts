@@ -20,7 +20,16 @@ export interface SpeakOptions {
   character?: Character; style?: string; mode?: Mode; format?: Format;
   /** The tester car's model comparison only: this ElevenLabs model, at its own credits a character, instead of the Studio's. */
   model?: string; creditsPerChar?: number;
+  /** The lines said just before and after this one, so its tone joins theirs (ElevenLabs' previous_text / next_text). */
+  previous?: string; next?: string;
 }
+
+/** The same for every clip, recorded or live (owner, December 2026): a high stability so the tone varies little from
+ *  one line to the next, a little style, and one fixed seed. Changing these changes how every line sounds: re-record. */
+export const VOICE_SETTINGS = { stability: 0.75, similarity_boost: 0.8, style: 0.15, use_speaker_boost: true } as const;
+export const VOICE_SEED = 4242;
+/** Models that refused previous_text / next_text: asked without them from then on (this server instance). */
+const noContext = new Set<string>();
 /** ElevenLabs output formats Groo uses: live answers at full quality, the recorded library smaller (it is downloaded). */
 export type Format = 'mp3_44100_128' | 'mp3_44100_64' | 'mp3_22050_32';
 
@@ -91,11 +100,18 @@ export function elevenVoice(key: string, n: Narration, f: typeof fetch = fetch):
     async speak(text, o = {}) {
       const voice = voiceFor(n, o.character), live = o.mode === 'live', model = o.model ?? (live ? n.model_live : n.model_recorded);
       if (!key || !voice) throw new Error('elevenlabs not set up');
-      const r = await f(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=${o.format ?? 'mp3_44100_128'}`, {
+      const ask = (context: boolean) => f(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=${o.format ?? 'mp3_44100_128'}`, {
         method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
-        // Warm and lively without drifting: a little below the middle for stability, some style.
-        body: JSON.stringify({ text, model_id: model, voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true } }),
+        body: JSON.stringify({ text, model_id: model, voice_settings: VOICE_SETTINGS, seed: VOICE_SEED,
+          ...(context && o.previous ? { previous_text: o.previous } : {}), ...(context && o.next ? { next_text: o.next } : {}) }),
       });
+      const context = !!(o.previous || o.next) && !noContext.has(model);
+      let r = await ask(context);
+      // A model that doesn't take the neighbouring lines: the same request without them (and remembered).
+      if (context && (r.status === 400 || r.status === 422)) {
+        const why = await r.clone().text().catch(() => '');
+        if (/previous_text|next_text|context|stitch/i.test(why)) { noContext.add(model); r = await ask(false); }
+      }
       if (!r.ok) {
         // Out of credits: never another voice (owner, December 2026). The caller plays the recorded line instead.
         const why = await r.text().catch(() => '');

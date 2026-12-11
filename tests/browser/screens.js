@@ -523,6 +523,16 @@ module.exports = [
     await p.waitForFunction(() => !/^\s*0\s*$/.test(document.querySelector('.stats .stat .stat-value')?.textContent ?? '0'));
     const month = await p.textContent('main');
     c.ok(/New lines/.test(month) && /Final upgrades/.test(month) && /Edited lines/.test(month), 'the month is split into new, edited and final upgrades');
+    // Still unrecorded: counted from the recordings; the demo just recorded the final lines.
+    const un = await p.textContent('#unrecorded');
+    const left = +(/Unrecorded lines\s*([\d,]+)/.exec(un) || [])[1]?.replace(/,/g, ''), all = +(/of ([\d,]+)/.exec(un) || [])[1]?.replace(/,/g, '');
+    c.ok(left > 0 && all > left, 'the Voice page lists how many lines are still unrecorded: ' + un.slice(0, 120));
+    // Listen through: 20 random recorded lines in a row, made even and crossfaded as in the game.
+    await p.click('#listen-through');
+    await p.waitForFunction(() => /^\d+ of 20:/.test(document.querySelector('#listen-now')?.textContent ?? '') || /Played/.test(document.querySelector('#listen-now')?.textContent ?? ''), null, { timeout: 15000 });
+    c.ok(/of 20:|Played/.test(await p.textContent('#listen-now')), 'Listen through plays recorded lines one after another: ' + await p.textContent('#listen-now'));
+    await p.waitForFunction(() => /Played 20 lines/.test(document.querySelector('#listen-now')?.textContent ?? ''), null, { timeout: 60000 });
+    c.ok(true, 'it played all 20, one after another');
     await p.selectOption('select[aria-label="Which lines"]', 'final');
     c.ok(await p.$eval('#record-go', b => b.disabled), 'recorded final lines are not waiting any more');
     await p.fill('#voicesearch', 'praise1');

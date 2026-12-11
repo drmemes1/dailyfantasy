@@ -258,6 +258,16 @@ Content changes daily for a while, so recording is cheap to redo.
 
 The library records with Eleven v4 Turbo (0.5 credits a character, $0.10 per 1,000): `narration.model_recorded` and `narration.model_live` are both `eleven_v4_turbo`. Final lines use the recorded model and drafts the live one, so the draft/final marking still matters: setting `narration.model_recorded` back to Eleven v4 records only the final lines again, never the drafts. The Voice page's "Upgrade the final lines" card shows that cost in credits (the model and its rates are `narration.upgrade_*`, which change nothing by themselves), and the Settings warning names only the group a model change records again.
 
+## Even lines (owner, December 2026)
+
+Recorded lines sounded uneven from one to the next. What keeps them even:
+
+- **The same request for every clip.** `VOICE_SETTINGS` in `src/server/tts.ts`: stability 0.75 (high, so the tone varies less), similarity 0.8, style 0.15, speaker boost on; and one fixed `seed` (`VOICE_SEED`). Recorded and live lines alike. Changing them changes how every line sounds, so it means recording again.
+- **The lines around it.** The Studio sends each line's neighbours in the game's own order as `previous_text` and `next_text` (never for a name). A model that refuses them is asked again without them, and remembered.
+- **Made even as it plays.** `GrooEngine.clipPlayer` (`src/engine/voice/smooth.ts`) plays every clip in the game, the names pack, Hey Groo's answers and the Studio's listen-through: silence before and after is cut, then the same 60 ms lead-in and 160 ms tail are added; the speech is brought to the same level (about -20 dBFS RMS, peaks under full scale); and consecutive clips crossfade over 80 ms.
+- **No old voice.** A line with no ElevenLabs recording ships no audio (`tools/voice_clips.py`, `build.py`). On the owner's tester car the game says it live with the fast model, once: the clip is kept in the browser's cache (`groo-voice-fill`, its address holds the voice, model and line) and played from there afterwards, up to 40 new lines a trip. Everywhere else it is skipped with a short pause. Names are never said live. Piper speaks only in desk builds that can't read the project at all (the tests, local runs); a Vercel build never ships it.
+- **The Voice page** shows how many lines are still unrecorded, and "Listen through" plays 20 random recorded lines in a row the way the game does.
+
 ## Comparing models (tester.html)
 
 `tester.html`, with tester mode and Hey Groo on for the car, lists every speech model ElevenLabs offers the account (read live from ElevenLabs), with:

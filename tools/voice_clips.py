@@ -7,7 +7,12 @@ takes the best recording that exists for the line's exact words, and keeps Piper
     1. the line's own model in the current voice (final lines: the best model; drafts: the fast model)
     2. the other model in the current voice (a final line waiting for its upgrade, or a draft that was final before)
     3. the same words in an earlier voice or model (until the full re-record after a change is done)
-    4. otherwise Piper, as before
+    4. otherwise nothing: the line is "unrecorded" (owner, December 2026: never the old Piper voice). The game says it
+       live with the fast model on the owner's tester car, cached there, and skips it everywhere else
+       (voice/unrecorded.json lists them, names excepted: a name is never sent anywhere).
+
+Piper stays only for desk builds that cannot read the project at all (no Supabase settings, not on Vercel: the tests
+and local runs), so they still have a voice. A Vercel build never ships Piper.
 
 Downloads are kept in .cache/voice-clips/<hash>.mp3 (Vercel and GitHub Actions keep .cache between builds), so a
 rebuild downloads only recordings it has never seen. The old-voice check: the build prints, and writes into
@@ -99,15 +104,18 @@ def choose(line, m, rules, marks, by_line):
 
 def gather(lines, rules, env=os.environ, fetch=None, download=None):
     """{key -> mp3 bytes} for lines with a cloud recording, and the report. Empty when the project can't be read."""
-    report = {'cloud': 0, 'old_voice': 0, 'piper': len(lines), 'piper_keys': [], 'old_voice_keys': [], 'note': ''}
+    keys = [line_key(l['key'], l['kind']) for l in lines]
+    report = {'cloud': 0, 'old_voice': 0, 'unrecorded': len(lines), 'unrecorded_keys': keys[:100], 'piper': 0, 'piper_keys': [],
+              'old_voice_keys': [], 'desk': False, 'note': ''}
     try:
         fetch = fetch or published.http_fetch(env)
         m = settings(fetch)
         recorded = fetch('POST', '/rest/v1/rpc/voice_recorded', {}) or []
         marks = fetch('POST', '/rest/v1/rpc/voice_line_statuses', {}) or {}
     except published.Unavailable as e:
-        report['note'] = f'cloud recordings not read: {e}'
-        report['piper_keys'] = [line_key(l['key'], l['kind']) for l in lines][:100]
+        desk = not env.get('VERCEL')
+        report.update(note=f'cloud recordings not read: {e}' + ('; a desk build, so Piper speaks' if desk else '; no line is spoken in Piper'),
+                      desk=desk, piper=len(lines) if desk else 0, piper_keys=keys[:100] if desk else [])
         return {}, report
     base = (env.get('VITE_SUPABASE_URL') or '').rstrip('/')
     download = download or (lambda h: urllib.request.urlopen(f'{base}/storage/v1/object/public/public-assets/voice/{h}.mp3', timeout=30).read())
@@ -115,12 +123,12 @@ def gather(lines, rules, env=os.environ, fetch=None, download=None):
     for r in recorded:
         by_line.setdefault(r['line_key'], []).append(r)
     os.makedirs(CACHE, exist_ok=True)
-    clips, piper, old = {}, [], []
+    clips, unrec, old = {}, [], []
     for l in lines:
         r, why = choose(l, m, rules, marks, by_line)
         lk = line_key(l['key'], l['kind'])
         if r is None:
-            piper.append(lk)
+            unrec.append(lk)
             continue
         path = os.path.join(CACHE, r['hash'] + '.mp3')
         if not os.path.exists(path):
@@ -128,7 +136,7 @@ def gather(lines, rules, env=os.environ, fetch=None, download=None):
                 data = download(r['hash'])
             except Exception as e:
                 print('voice: could not download', lk, e)
-                piper.append(lk)
+                unrec.append(lk)
                 continue
             with open(path, 'wb') as f:
                 f.write(data)
@@ -136,6 +144,6 @@ def gather(lines, rules, env=os.environ, fetch=None, download=None):
             clips[lk] = f.read()
         if why == 'old voice':
             old.append(lk)
-    report.update(cloud=len(clips) - len(old), old_voice=len(old), piper=len(piper), piper_keys=piper[:100], old_voice_keys=old[:100],
+    report.update(cloud=len(clips) - len(old), old_voice=len(old), unrecorded=len(unrec), unrecorded_keys=unrec[:100], old_voice_keys=old[:100],
                   voice=m['voice'], models={'best': m['best'], 'fast': m['fast']})
     return clips, report
