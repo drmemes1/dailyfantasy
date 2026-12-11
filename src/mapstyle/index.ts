@@ -113,15 +113,17 @@ export function style(o: Opts) {
     L[L.length - 1].layout['line-cap'] = 'round';
   }
 
-  // Buildings: slightly raised at driving zoom, using the map's real heights where it has them, with a 1 px edge.
-  // The simple map (and slow screens) keeps them flat.
+  // Buildings: raised to most of their real height (the map's heights where it has them, 6 m where not), with a 1 px edge
+  // and a soft shadow on the ground that falls the same way as the car's. The simple map (and slow screens) keeps them flat.
   const h: Expr = ['coalesce', ['get', 'render_height'], 6];
   if (simple) src('building', ['all'], { id: 'building', type: 'fill', minzoom: 14, paint: { 'fill-color': c(p, 'building'), 'fill-outline-color': c(p, 'buildingEdge') } });
   else {
+    src('building', ['all'], { id: 'building-shadow', type: 'fill', minzoom: 15, paint: { 'fill-color': c(p, 'shadow'),
+      'fill-opacity': Math.min(0.4, (Number(p.shadowOpacity) || 0.2) * 1.3), 'fill-translate': [-9, 7], 'fill-translate-anchor': 'viewport', 'fill-antialias': false } });
     src('building', ['all'], { id: 'building-edge', type: 'line', minzoom: 15, paint: { 'line-color': c(p, 'buildingEdge'), 'line-width': 1 } });
     src('building', ['all'], { id: 'building', type: 'fill-extrusion', minzoom: 15, paint: {
       ...(night ? { 'fill-extrusion-pattern': 'm2windows-night' } : { 'fill-extrusion-color': ['case', ['>=', h, 30], c(p, 'tall'), c(p, 'building')] }),
-      'fill-extrusion-height': ['*', ['min', h, 60], 0.3], 'fill-extrusion-base': ['*', ['min', ['coalesce', ['get', 'render_min_height'], 0], 60], 0.3],
+      'fill-extrusion-height': ['*', ['min', h, 80], 0.85], 'fill-extrusion-base': ['*', ['min', ['coalesce', ['get', 'render_min_height'], 0], 80], 0.85],
       'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true } });
   }
 
@@ -153,6 +155,8 @@ export function style(o: Opts) {
     version: 8, glyphs: o.glyphs ?? new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
     sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: o.attribution }, m2bridges: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
     sky: { 'sky-color': c(p, 'sky'), 'horizon-color': c(p, 'sky'), 'fog-color': c(p, 'sky'), 'sky-horizon-blend': 0.8, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 },
+    // sunlight (moonlight at night) from the upper right of the screen: lit walls and shaded walls give buildings depth
+    light: { anchor: 'viewport', color: '#ffffff', intensity: night ? 0.25 : 0.4, position: [1.5, 60, 35] },
     layers: L,
   };
 }
