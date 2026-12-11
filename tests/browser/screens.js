@@ -485,6 +485,15 @@ module.exports = [
     const rr = await p.textContent('.modal');
     c.ok(/full re-record: [\d,]+ lines, [\d,]+ characters, up to [\d,]+ credits \(\$[\d.]+\)/.test(rr) && /Nothing is recorded until you start it/.test(rr), 'changing the voice warns of the full re-record and its cost: ' + rr.slice(0, 200));
     await p.click('.modal footer button:has-text("Cancel")');
+    // A model change re-records only its group: the recorded model, only the final lines; drafts keep theirs.
+    const mid = '#cfg-narration-model-recorded';
+    await p.fill(`${mid} input[aria-label="New value for narration.model_recorded"]`, 'eleven_v4');
+    await p.fill(`${mid} input[aria-label="Note for narration.model_recorded"]`, 'upgrade the final lines');
+    await p.click(`${mid} button:has-text("Save")`);
+    await p.waitForSelector('.modal');
+    const mr = await p.textContent('.modal');
+    c.ok(/re-records the final lines only: [\d,]+ lines/.test(mr) && /draft lines keep their recordings/.test(mr), 'changing the recorded model re-records only the final lines: ' + mr.slice(0, 200));
+    await p.click('.modal footer button:has-text("Cancel")');
 
     // Voice: what waits to record, with its count and cost; over 20,000 characters needs an explicit OK; nothing records on its own.
     await p.goto(U + 'admin?demo#/voice');
@@ -492,6 +501,8 @@ module.exports = [
     const wait = await p.textContent('main');
     c.ok(/Over 20,000 characters/.test(wait), 'the whole library is over 20,000 characters, and the page says it needs an OK');
     c.ok(/Credits left\s*30,000/.test(await p.textContent('#credits')) && /Kept for live answers\s*3,000/.test(await p.textContent('#credits')), 'the credits left and the reserve are shown: ' + await p.textContent('#credits'));
+    const upg = await p.textContent('#upgrade');
+    c.ok(/Final lines\s*[\d,]+/.test(upg) && /Credits\s*[\d,]+/.test(upg) && /draft lines keep their eleven_v4_turbo recordings/.test(upg), 'the Voice page shows what upgrading only the final lines to Eleven v4 would cost in credits: ' + upg.slice(0, 220));
     const mp = await p.textContent('#monthplan');
     c.ok(/This month: [\d,]+ lines, [\d,]+ credits \(\$[\d.]+\)\. Waiting for next month: [\d,]+ lines/.test(mp), 'this month\'s plan fits the credits and lists what waits, in credits and dollars: ' + mp);
     const steps = await p.$$eval('.card table tbody tr', rs => rs.map(r => r.cells[0]?.textContent ?? ''));

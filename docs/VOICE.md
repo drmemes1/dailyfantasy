@@ -254,6 +254,10 @@ Content changes daily for a while, so recording is cheap to redo.
 - **Overview.** Characters recorded this month, split into new lines, edited lines and final upgrades (and re-records and
   landmarks), from `admin_voice_usage()`.
 
+## Recording on Turbo, upgrading the final lines later (owner, December 2026)
+
+The library records with Eleven v4 Turbo (0.5 credits a character, $0.10 per 1,000): `narration.model_recorded` and `narration.model_live` are both `eleven_v4_turbo`. Final lines use the recorded model and drafts the live one, so the draft/final marking still matters: setting `narration.model_recorded` back to Eleven v4 records only the final lines again, never the drafts. The Voice page's "Upgrade the final lines" card shows that cost in credits (the model and its rates are `narration.upgrade_*`, which change nothing by themselves), and the Settings warning names only the group a model change records again.
+
 ## Comparing models (tester.html)
 
 `tester.html`, with tester mode and Hey Groo on for the car, lists every speech model ElevenLabs offers the account (read live from ElevenLabs), with:

@@ -15,7 +15,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { can } from './api';
 import type { Ctx } from './catalog';
 import { attempt, card, empty, h, modal, stat, succeeded, table, toast } from './ui';
-import { plan, isFinal, lineKey, fullRerecord, monthPlan, credits as creditsOf, dollars as dollarsOf, CONFIRM_OVER,
+import { plan, isFinal, inBatch, lineKey, fullRerecord, monthPlan, credits as creditsOf, dollars as dollarsOf, CONFIRM_OVER,
   type VoiceLine, type Recorded, type Rules, type Models, type Plan, type Todo, type Rates } from '../voice/plan';
 
 export interface VoiceUsage { month: string; chars: number; credits?: number; clips: number; by_reason: Record<string, number>; credits_by_reason?: Record<string, number> }
@@ -76,7 +76,7 @@ export function demoVoice(): VoiceApi {
     async record(lines) {
       const { sha256 } = await import('../voice/plan');
       return Promise.all(lines.map(async l => {
-        const voice = 'DemoVoice1234', model = l.final ? 'eleven_v4' : 'eleven_v4_turbo', c = l.text.length * (l.final ? 1 : 0.5);
+        const voice = 'DemoVoice1234', model = 'eleven_v4_turbo', c = l.text.length * 0.5;   // as the live settings: both groups on Turbo
         if (30000 - spent - c < 3000) return { key: l.key, status: 'failed' as const, chars: 0, error: 'reserve' };
         const text_hash = await sha256(l.text), hash = await sha256(`${l.text}|${voice}|${model}`);
         const past = rec.filter(r => r.line_key === l.key);
@@ -97,7 +97,9 @@ export function voiceLines(): Promise<VoiceData | null> {
   return linesCache ??= fetch('/voice/lines.json').then(r => r.ok ? r.json() : null).catch(() => null);
 }
 
-export type Narration = Models & Rates & { planCredits: number; reserve: number };
+export type Narration = Models & Rates & { planCredits: number; reserve: number;
+  /** The model the final lines could be upgraded to later, and its rates (narration.upgrade_*): shown, never applied. */
+  upgrade: string; upgradeCredits: number; upgradePrice: number };
 /** The narration settings as the Studio's Configuration holds them. */
 export async function narrationModels(ctx: Ctx): Promise<Narration> {
   const cfg = await attempt(() => ctx.api.config()) ?? [];
@@ -107,7 +109,8 @@ export async function narrationModels(ctx: Ctx): Promise<Narration> {
   return { voice: str('voice_juniper', ''), best: str('model_recorded', 'eleven_v4'), fast: str('model_live', 'eleven_v4_turbo'),
     bestPrice: num('recorded_usd_per_1k', 0.20), fastPrice: num('live_usd_per_1k', 0.10),
     bestCredits: num('recorded_credits_per_char', 1), fastCredits: num('live_credits_per_char', 0.5),
-    planCredits: num('plan_credits', 30000), reserve: num('credit_reserve', 3000) };
+    planCredits: num('plan_credits', 30000), reserve: num('credit_reserve', 3000),
+    upgrade: str('upgrade_model', 'eleven_v4'), upgradeCredits: num('upgrade_credits_per_char', 1), upgradePrice: num('upgrade_usd_per_1k', 0.20) };
 }
 
 const usd = (n: number) => '$' + (n < 10 ? n.toFixed(2) : n.toFixed(0));
@@ -120,12 +123,27 @@ const costOf = (todo: Todo[], m: Rates) => cost(todo.reduce((a, t) => a + credit
 /** The Settings page asks this before a voice or model change: what the full re-record would be. */
 export async function rerecordWarning(ctx: Ctx, key: string): Promise<string | null> {
   if (!/^narration\.(voice_juniper|model_recorded|model_live)$/.test(key)) return null;
-  const d = await voiceLines(), m = await narrationModels(ctx);
+  const [d, m, marks] = await Promise.all([voiceLines(), narrationModels(ctx), attempt(() => ctx.api.voice().marks())]);
   if (!d) return 'This changes Juniper\'s recorded voice: every line will need recording again. Nothing is recorded until you start it on the Voice page.';
-  const all = fullRerecord(d.lines), fast = key === 'narration.model_live';
-  const c = all.chars * (fast ? m.fastCredits : m.bestCredits), price = fast ? m.fastPrice : m.bestPrice;
-  return `This is a full re-record: ${int(all.lines)} lines, ${chars(all.chars)}, up to ${cost(c, all.chars / 1000 * price)} at the current rates ` +
-    `(your plan has ${int(m.planCredits)} credits a month). Nothing is recorded until you start it on the Voice page, and the game keeps the current recordings until then.`;
+  const after = ' Nothing is recorded until you start it on the Voice page, and the game keeps the current recordings until then.';
+  if (key === 'narration.voice_juniper') {
+    // A new voice: every line, finals at the recorded model's rates and drafts at the live model's.
+    const ls = d.lines.filter(inBatch), fin = ls.filter(l => isFinal(l, d.rules, marks ?? {}));
+    const fc = fin.reduce((a, l) => a + l.text.length, 0), all = fullRerecord(d.lines), dc = all.chars - fc;
+    return `This is a full re-record: ${int(all.lines)} lines, ${chars(all.chars)}, up to ${cost(fc * m.bestCredits + dc * m.fastCredits, fc / 1000 * m.bestPrice + dc / 1000 * m.fastPrice)} at the current rates ` +
+      `(your plan has ${int(m.planCredits)} credits a month).` + after;
+  }
+  // A model: final lines use the recorded model and drafts the live one, so only that group is recorded again.
+  const finals = key === 'narration.model_recorded', g = upgradeGroup(d, marks ?? {}, finals);
+  return `This re-records the ${finals ? 'final' : 'draft'} lines only: ${int(g.lines)} lines, ${chars(g.chars)}, ` +
+    `${int(g.chars)} credits at 1 credit a character, or ${int(g.chars / 2)} at 0.5. Set the model's credits a character and price to match. ` +
+    `The ${finals ? 'draft' : 'final'} lines keep their recordings.` + after;
+}
+
+/** The final (or draft) lines in this month's batch: what a change of the recorded (or live) model records again. */
+export function upgradeGroup(d: { lines: VoiceLine[]; rules: Rules }, marks: Record<string, string>, finals = true) {
+  const ls = d.lines.filter(inBatch).filter(l => isFinal(l, d.rules, marks) === finals);
+  return { lines: ls.length, chars: ls.reduce((a, l) => a + l.text.length, 0) };
 }
 
 export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLElement> {
@@ -141,7 +159,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     m.voice ? h('p', {}, 'ElevenLabs voice ', h('code', {}, m.voice), '. Final lines: ', h('code', {}, m.best), ` (${m.bestCredits} credit a character, ${usd(m.bestPrice)} per 1,000). Drafts: `,
       h('code', {}, m.fast), ` (${m.fastCredits} credit a character, ${usd(m.fastPrice)} per 1,000).`)
       : h('p', { class: 'bad' }, 'Juniper has no ElevenLabs voice ID yet: set narration.voice_juniper in Settings.'),
-    h('p', { class: 'muted' }, 'Changing the voice or a model means recording every line again. You\'ll see the total first; nothing re-records on its own.'));
+    h('p', { class: 'muted' }, 'Changing the voice records every line again; changing a model records only its group (final or draft lines). You\'ll see the total first; nothing re-records on its own.'));
 
   // ElevenLabs' credits left: the real limit. Recording stops while the reserve is left; live answers stop at none.
   const credits = card('Credits this month', left
@@ -222,6 +240,19 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     : empty(`Every line is recorded in the current voice and models (${int(p.done)} lines).`),
     progress);
 
+  // Upgrading only the final lines later (owner, December 2026): drafts stay as they are.
+  const up = upgradeGroup(d, marks ?? {}), drafts = upgradeGroup(d, marks ?? {}, false);
+  const upCredits = up.chars * m.upgradeCredits, usable = Math.max(1, m.planCredits - reserve);
+  const upgradeCard = card(`Upgrade the final lines to ${m.upgrade}`, m.best === m.upgrade
+    ? empty(`Final lines already use ${m.upgrade}.`)
+    : h('div', { id: 'upgrade' },
+      h('div', { class: 'stats' }, stat('Final lines', int(up.lines)), stat('Characters', int(up.chars)),
+        stat('Credits', int(upCredits), `${usd(up.chars / 1000 * m.upgradePrice)} · ${m.upgradeCredits} a character`),
+        stat('Share of a month', Math.round(upCredits / usable * 100) + '%', `of ${int(usable)} free to record`)),
+      h('p', {}, `Only the final lines are recorded again; the ${int(drafts.lines)} draft lines keep their ${m.fast} recordings.`),
+      h('p', { class: 'muted small' }, `To upgrade: in Settings set narration.model_recorded to ${m.upgrade}, narration.recorded_credits_per_char to ${m.upgradeCredits} and narration.recorded_usd_per_1k to ${m.upgradePrice.toFixed(2)}; the final lines then wait here to be recorded. ` +
+        `Final lines recorded with ${m.best} first are recorded twice: ${int(up.chars * m.bestCredits)} credits now, then the upgrade.`)));
+
   // Or pick a group by hand.
   const which = h('select', { 'aria-label': 'Which lines' }, h('option', { value: 'all' }, 'Everything waiting'), h('option', { value: 'final' }, 'Final lines only'), h('option', { value: 'draft' }, 'Drafts only'));
   const summary = h('div', {});
@@ -272,7 +303,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   draw();
   const lines = card('Lines', h('p', { class: 'muted' }, `${int(d.lines.length)} lines and names. Final lines use the best model; drafts the fast one. Marking a line final queues its best-model recording.`), search, list);
 
-  return h('div', {}, head, credits, planCard, month, pending, build, lines);
+  return h('div', {}, head, credits, planCard, upgradeCard, month, pending, build, lines);
 }
 type MonthRow = ReturnType<typeof monthPlan>['steps'][number];
 
