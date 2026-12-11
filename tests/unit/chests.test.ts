@@ -186,3 +186,14 @@ describe('the reveal', () => {
     expect(REVEAL_MS).toBeGreaterThanOrEqual(1800); expect(REVEAL_MS).toBeLessThanOrEqual(2200);
   });
 });
+
+describe('the chest lines are in this month\'s recording plan', () => {
+  it('every chest_ line in content/juniper.txt is a final line (step 1 of the plan)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { isFinal } = await import('../../src/voice/plan');
+    const rules = JSON.parse(readFileSync('content/recording.json', 'utf8'));
+    const keys = [...readFileSync('content/juniper.txt', 'utf8').matchAll(/^id:\s*(chest_[a-z0-9_]+)\s*$/gm)].map(m => m[1]);
+    expect(keys.length).toBe(15);
+    for (const key of keys) expect(isFinal({ key, kind: 'line' }, rules), key).toBe(true);
+  });
+});
