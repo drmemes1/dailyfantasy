@@ -123,7 +123,9 @@ export interface GameDef<I = unknown> {
 }
 
 /** Kept on the device (GrooEngine.saved, key `minigames`). */
-export interface MiniSaved { last?: string; sets?: Record<string, string[]>; played?: number }
+export interface MiniSaved { last?: string; sets?: Record<string, string[]>; played?: number;
+  /** Map treasure chests found today (the surprise layer's "chests found today"): the local date and how many. */
+  today?: { day: string; n: number } }
 
 export interface Config {
   /** Which games are on. Missing means on. */

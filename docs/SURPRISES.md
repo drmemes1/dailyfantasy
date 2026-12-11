@@ -66,21 +66,52 @@ counts as a discovery; a streak as a mission. Nothing is ever given for speed.
 
 ## Map treasures (stage e)
 
-6 to 10 treasures sit at real public places within about 2 miles of the car: parks, playgrounds, libraries and museums
+6 to 10 chests sit at real public places within about 2 miles of the car: parks, playgrounds, libraries and museums
 by default (the studio chooses from places.json; schools, fire stations and airports are never used). More are placed
-as the car moves on. Each looks like its rarity:
+as the car moves on; a chest stays where it is until it is found, and skipping one costs nothing.
 
-| Rarity | Looks | Name shown | Gems |
-|---|---|---|---|
-| Common | white circle, chest | no | 2 |
-| Rare (0.4 miles or further) | blue ring, gem | the real place name | 5 |
-| Golden (0.9 miles or further) | gold double ring, star | the real place name | 10 |
+| Rarity | Looks | Name shown | How many | Gems |
+|---|---|---|---|---|
+| Common | wooden chest | no | most of them, the nearest first (within 0.8 miles) | 2 |
+| Rare (0.4 miles or further) | wooden chest with blue bands and a soft beam | the real place name | 1, sometimes 2 | 5 |
+| Golden (0.9 miles or further) | golden chest with a taller beam | the real place name | at most 1, a detour | 10 |
 
-Only a place the map names can be rare or golden. The car collects one by passing within 50 metres, moving or parked;
-a card names the prize (one of 6 prize kinds) and the gems (economy flag only, reward key `map:` plus the encounter).
-When a rare or golden one comes into view, Juniper remarks on it once ("something shiny over by the park"). She never
-says how to get there: no arrow, no timer, no countdown, and missing one costs nothing. Markers draw nothing over the car
-and never flash.
+Only a place the map names can be rare or golden. Commons are always the majority.
+
+**In the world** (`src/surprises/chest3d.ts`): each chest is drawn in the map itself (MapLibre layers: a ground shadow,
+an extruded body with bands, lock and lid, a glow on the ground and, for rare and golden, a light beam), so it tilts,
+scales, rotates and moves exactly as the buildings do. Its glow shimmers slowly (2.6 s) and never flashes. A chest is
+at least 24 metres (76 pixels) across, so it reads from the back seat.
+
+**Beside the road** (`src/surprises/roadside.ts`): the place is moved to the nearest public road within 150 metres,
+9 metres off its edge. Allowed: primary, secondary, tertiary and minor roads. Never a motorway, a slip road, an
+expressway, a tunnel, a private road or a dead end (the road must reach a junction within 3 km). With no road near,
+the place is skipped.
+
+**Approach** (from 300 metres): a quiet sparkle (made on the device, at most 0.12) rises as the car nears, the glow
+brightens and Juniper notices it once (`chest_near_1..4`). In the last 50 metres the chest wobbles. The car collects it
+by passing within 30 metres, at any speed: the path between two positions is checked, so a fast car never skips one.
+
+**Opening** (`src/surprises/opening.ts`, under 4 seconds before the game begins, measured about 3 s): the chest bursts
+open with a bounce and 12 gems arc out and land around the car; a thunk, a chime and a short fanfare per rarity fade
+in under Juniper's voice; a 2-second reveal in the middle of the screen (the lid flies, light spills out, the prize
+rises with its name, such as "A Mystery Egg!") always stays above the car; the gems fly to the counter, which ticks
+up; Juniper reacts (`chest_open_<rarity>_1..3`) and the chest's mini-game starts. On the simple map, a slow screen
+(under 20 frames a second) or with reduced motion, a lighter version plays: no wobble and no gems in the map, the
+same reveal. A missed chest has no sad line.
+
+**On screen**: "N chests found today" (top right; top left on a phone). The driving zoom eases out (no further than
+zoom 14) to keep at least 3 unfound chests within 1.6 miles in view.
+
+**By voice** (Hey Groo, tester car): "Where's the golden one?" or "Where's the nearest chest?" gets the place name and a
+rough side ("over to our left", "just ahead of us"), worked out on the device. Juniper never gives turn-by-turn
+directions, an arrow, a timer or a countdown. With none out she says so (`chest_where_none`, `chest_where_none_golden`).
+
+Gems only with the `economy` flag on, reward key `map:` plus the encounter (counted once only).
+
+**Trying it**: the Simulator (Studio) has "Drive into a common / rare / golden chest", and the tester page has the same
+three links (`/?sim=sample&chest=drive:<rarity>&flags=surprises,chestGames,economy`). A chest is placed about 420
+metres ahead on the simulated route, and the car drives into it.
 
 Grown-ups choose **Map treasures**: Off, Nearby only (half a mile) or Everywhere (the default). The settings live under
 `treasures` in `content/surprises.json`; the studio's Surprises page edits the place kinds, how many and how far. The

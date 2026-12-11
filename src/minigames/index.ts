@@ -28,6 +28,13 @@ export function configFrom(c: Partial<Config> | null | undefined): Config {
  * null when no game can be played (all off, or nothing to play); the chest then gives its usual prize.
  */
 export async function openChest(h: Host, o: { rarity: Rarity; key: string; cfg?: Config; game?: string; item?: unknown; content?: Item }): Promise<Played | null> {
+  const c = chooseChest(h, o);
+  return c ? playChosen(h, c, o) : null;
+}
+
+/** What is in a chest: the game and its content, picked before the chest opens so the reveal can name it. */
+export interface Chosen { game: GameDef<any>; item: unknown; name: string; art: string }
+export function chooseChest(h: Host, o: { rarity: Rarity; cfg?: Config; game?: string; item?: unknown; content?: Item }): Chosen | null {
   const cfg = o.cfg ?? DEFAULT_CONFIG, saved = h.saved.get();
   const probe = (g: GameDef<any>) => g.pick(ctxOf(h, o.rarity, [], saved)) != null;
   const game = o.game ? GAMES.find(g => g.id === o.game) ?? null : pickGame(o.rarity, GAMES, cfg, saved.last, () => h.rand(), probe);
@@ -35,5 +42,14 @@ export async function openChest(h: Host, o: { rarity: Rarity; key: string; cfg?:
   const ctx = ctxOf(h, o.rarity, [], saved);
   const item = o.item ?? (o.content && game.from ? game.from(o.content, ctx) : null) ?? game.pick(ctx);
   if (item == null) return null;
-  return play(h, game, item, { rarity: o.rarity, key: o.key, cfg });
+  return { game, item, name: revealName(game.title), art: game.art };
+}
+export function playChosen(h: Host, c: Chosen, o: { rarity: Rarity; key: string; cfg?: Config }): Promise<Played> {
+  return play(h, c.game, c.item, { rarity: o.rarity, key: o.key, cfg: o.cfg ?? DEFAULT_CONFIG });
+}
+/** How the chest's reveal names what is inside: "Mystery egg" becomes "A Mystery Egg!", "Goblin's dice" "Goblin's Dice!". */
+export function revealName(title: string): string {
+  const t = title.trim().replace(/(^|\s)\w/g, ch => ch.toUpperCase());
+  const article = /^[A-Z][a-z]*'s\b/.test(t) ? '' : /^[AEIOU]/.test(t) ? 'An ' : 'A ';
+  return article + t + '!';
 }

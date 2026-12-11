@@ -152,5 +152,5 @@
     {"id": "prize-crystal", "kind": "prize", "card": "A glowing crystal!", "emoji": "🔮", "say": "A glowing crystal! It hums a tiny song."},
     {"id": "prize-fossil", "kind": "prize", "card": "A dinosaur fossil!", "emoji": "🦴", "say": "A dinosaur fossil! Millions of years old, and now it is ours."}
   ],
-  "treasures": {"places": ["park", "playground", "library", "museum"], "count": [6, 10], "radiusMiles": 2, "nearbyMiles": 0.5, "collectMetres": 50, "rareFrom": 0.4, "goldenFrom": 0.9, "rareChance": 0.25, "goldenChance": 0.08, "gems": {"common": 2, "rare": 5, "golden": 10}}
+  "treasures": {"places": ["park", "playground", "library", "museum"], "count": [6, 10], "radiusMiles": 2, "nearbyMiles": 0.5, "collectMetres": 30, "rareFrom": 0.4, "goldenFrom": 0.9, "rareChance": 0.5, "goldenChance": 0.6, "nearMiles": 0.8, "gems": {"common": 2, "rare": 5, "golden": 10}}
 }

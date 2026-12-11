@@ -59,6 +59,21 @@
       if (!q) { await o.clip('hey_yes'); q = (await o.listen(7000)) || ''; const w = wake(q); if (w != null) q = w; }
       if (!q.trim()) return false;
       if (asked >= LIMIT) { await o.clip('hey_limit'); return true; }
+      // "Where's the golden one?" / "Where's the nearest chest?": answered here on the device from the map treasures
+      // (the place and a rough side, never turn-by-turn), with no AI. Only Juniper's answer goes to the voice.
+      const where = window.GrooSurprises && GrooSurprises.chestWhere ? GrooSurprises.chestWhere(q) : null;
+      if (where) {
+        o.say(where.text);
+        if (where.clip) await o.clip(where.clip);
+        else {
+          asked++;
+          let b = null;
+          try { b = await cloud.speak(where.text); } catch (e) { if (e && e.fallback) { await o.clip(e.fallback); return true; } }
+          await o.juniper(where.text, { speak: async () => b });
+        }
+        o.say('Watching for treasure');
+        return true;
+      }
       asked++;
       const heard = noNames(q);
       const r = await turn({ ask: 'question', heard, encounter: { kind: 'heygroo' } });

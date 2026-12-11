@@ -124,7 +124,21 @@ export async function simulatorPage(_ctx: Ctx) {
         h('label', { class: 'check', title: 'Turns on the surprises, chestGames and economy flags for this run' }, chests, 'Chest games')),
       about, h('div', { class: 'toolbar' }, load, stop)),
     h('div', { class: 'sim-grid' }, stage, card('What happened', summary, timeline)),
+    drivePanel(r => !!run?.driveChest(r)),
     chestPanel(_ctx, o => !!run?.openChest(o)));
+}
+
+/** "Drive into a chest": a map treasure chest of a rarity on the road about 420 m ahead of the simulated car, so the
+ *  whole sequence plays (sparkle, Juniper noticing it, the wobble, the opening, the reveal and the chest's game). */
+export function drivePanel(drive: (rarity: string) => boolean) {
+  const buttons = (['common', 'rare', 'golden'] as const).map(r => {
+    const b = h('button', { class: r === 'common' ? 'primary' : '' }, `Drive into a ${r} chest`);
+    b.onclick = () => { if (!drive(r)) toast('Load the game and start the trip first', true); else toast(`A ${r} chest is on the road ahead`); };
+    return b;
+  });
+  return card('Drive into a chest',
+    h('p', { class: 'muted' }, 'Puts a treasure chest on the road about 420 metres ahead of the car, then the drive carries on into it: the sparkle and Juniper from about 300 m, the wobble in the last 50 m, then the opening, the reveal and the chest\'s game. Use Real time to see and hear it as a family would.'),
+    h('div', { class: 'toolbar sim' }, ...buttons));
 }
 
 interface RunOptions { route: string; speed: number; seed: number; noSpeed: boolean; chests?: boolean }
@@ -208,6 +222,14 @@ class Run {
     w.GrooStudioChest = { rarity: o.rarity, game: o.game, answers: o.answers, item: it ? asItem(it) : undefined,
       pool: (o.pool ?? []).filter(r => r.id !== it?.id).map(asItem) };
     this.add({ at: this.nowSafe(), kind: 'note', text: `Chest opened: ${o.game}${it ? ` with ${it.id}` : ''} (${o.rarity}, riders ${o.answers})` });
+    return true;
+  }
+
+  driveChest(rarity: string): boolean {
+    const w = this.win();
+    if (!w || this.t0 == null) return false;
+    w.GrooStudioChest = { rarity, drive: true };
+    this.add({ at: this.nowSafe(), kind: 'note', text: `A ${rarity} chest on the road ahead` });
     return true;
   }
 

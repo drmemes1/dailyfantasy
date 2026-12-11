@@ -240,7 +240,7 @@ insert into public.collectibles (id, name, category_id, fact, rarity, habitats, 
 ('c-woodpecker', 'Woodpecker', 'wildlife', 'A woodpecker drums on trees with its beak to find bugs and to talk to other woodpeckers.', 'uncommon', array['forest', 'park']::text[], '{}'::text[], '{}'::jsonb, '🪶', 'What does a woodpecker tap with?', 'Its beak', 'Lives in woods and parks', 'Tap tap tap tap!', 'ai', array['ai 2026-12-08']::text[], 'published')
 on conflict (id) do nothing;
 
--- 635 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
+-- 650 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
 insert into public.content_items (id, type, level, data, origin, reviewed, status) values
 ('place-airport', 'fact', null, '{"fact": "Airports are where airplanes take off and land on long, flat runways. People in the control tower help every plane take turns safely.", "plain": "An airport", "spot": "I spy an airport! Maybe we will see a plane. You discovered an airport."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('place-bridge', 'fact', null, '{"fact": "Bridges let roads and paths cross over rivers, valleys and even other roads. Some bridges hang from strong steel cables, and some stand on big stone arches.", "plain": "A bridge", "spot": "We are going over a bridge! You discovered a bridge."}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -407,6 +407,21 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('calm', 'line', null, '{"say": "That was a smooth, calm ride. A calm driving star for the driver!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('card_again', 'line', null, '{"say": "Another card! You already have this one in your book, so here is a question about it."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('card_new', 'line', null, '{"say": "Look, there is a card in the treasure chest! A new card for your card book."}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_near_1', 'line', null, '{"say": "Ooh, I can hear sparkles. There''s a treasure chest close by!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_near_2', 'line', null, '{"say": "Listen! Those sparkles mean a chest is near."}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_near_3', 'line', null, '{"say": "Something''s twinkling on the map, really close!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_near_4', 'line', null, '{"say": "Sparkles! A treasure chest isn''t far away."}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_common_1', 'line', null, '{"say": "A treasure chest! Let''s see!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_common_2', 'line', null, '{"say": "Ooh, what''s inside?"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_common_3', 'line', null, '{"say": "We found one! Peek inside!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_golden_1', 'line', null, '{"say": "A golden chest! Amazing!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_golden_2', 'line', null, '{"say": "Gold! The best chest of all!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_golden_3', 'line', null, '{"say": "Whoa, a golden one! Brilliant!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_rare_1', 'line', null, '{"say": "A rare blue chest! Wow!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_rare_2', 'line', null, '{"say": "Ooh, a rare one! Lucky us!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_open_rare_3', 'line', null, '{"say": "Blue bands! That''s a rare chest!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_where_none', 'line', null, '{"say": "I can''t see a chest right now. Keep watching the map!"}'::jsonb, 'team', '{}'::text[], 'published'),
+('chest_where_none_golden', 'line', null, '{"say": "I can''t see a golden one right now. Keep your eyes peeled!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('crew_intro', 'line', null, '{"say": "Let''s see who is riding with us today!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('dare_done1', 'line', null, '{"say": "And stop! Dare complete. You are all brilliant."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('dare_done2', 'line', null, '{"say": "Time''s up! That was the best dare ever."}'::jsonb, 'team', '{}'::text[], 'published'),

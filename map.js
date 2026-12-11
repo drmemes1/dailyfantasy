@@ -3,7 +3,7 @@
 // if a screen cannot show it, index.html shows a short note from Juniper instead and the game carries on by voice.
 // Nobody touches this map: it has no buttons, and it only moves slowly with the car.
 const WorldMap = (() => {
-  let world, el, tier = null, map = null, chest = null, chestEl = null, trail = [];
+  let world, el, tier = null, map = null, zcap = 99;   // zcap: the surprise layer's zoom limit, so several chests stay in view
   let bear = 0, zoom = 16, why = '', simple = false;
   const PITCH = 52;   // tilted enough to look out across the world (the owner asked for more 3D), still slow and calm
   const dark = matchMedia('(prefers-color-scheme: dark)');
@@ -19,7 +19,6 @@ const WorldMap = (() => {
   // If the map breaks while running, stop it; the game carries on by voice.
   function fallback(reason) {
     why = reason; tier = null;
-    if (chestEl) { chestEl.remove(); chestEl = null; }
     if (map) { try { map.remove(); } catch (e) {} map = null; }
     el.innerHTML = '';
   }
@@ -117,23 +116,6 @@ const WorldMap = (() => {
     if (window.GrooMapStyle) GrooMapStyle.hook(map, { world, mode: () => (dark.matches ? 'night' : 'day'), simple: () => simple });
     requestAnimationFrame(countFrames);
   }
-  function setLine(id, coords) { if (map && map.getSource(id)) map.getSource(id).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords.length > 1 ? coords : [] } }); }
-
-  // ---------- the treasure pin ----------
-  function pinElement(place) {
-    const d = document.createElement('div'); d.className = 'pin';
-    d.innerHTML = '<div class="pin-dot"><svg viewBox="0 0 24 24"><use href="#i-chest"/></svg></div>';   // real places only: no made-up name on the pin
-    return d;
-  }
-  function setTreasure(spot) {
-    chest = spot; trail = [];   // no line to the chest: a line looked like directions
-    if (tier === 'gl' && map) {
-      if (chestEl) { chestEl.remove(); chestEl = null; }
-      if (spot) chestEl = new maplibregl.Marker({ element: pinElement(spot.place), anchor: 'bottom' }).setLngLat([spot.lon, spot.lat]).addTo(map);
-      setLine('trail', trail);
-    }
-  }
-
   // ---------- things to spot beside the road: small calm sparkles, collected by driving past ----------
   const spotEls = new Map();
   function setSpots(list) {
@@ -213,22 +195,17 @@ const WorldMap = (() => {
   function follow(lat, lon, heading, mph) {
     if (!tier || exploring) return;
     if (heading != null) { const d = ((heading - bear + 540) % 360) - 180; if (Math.abs(d) > 3) bear = (bear + Math.max(-20, Math.min(20, d)) + 360) % 360; }
-    zoom += ((v2() ? (mph < 20 ? 17 : mph < 45 ? 16.6 : 16) : (mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3)) - zoom) * 0.15;
-    if (trail.length > 1) {   // drop the part of the trail the car has already driven
-      let bi = 0, bd = 1 / 0; for (let i = 0; i < Math.min(trail.length - 1, 60); i++) { const d = Math.hypot((trail[i][0] - lon) * Math.cos(lat * Math.PI / 180), trail[i][1] - lat); if (d < bd) { bd = d; bi = i; } }
-      trail = [[lon, lat], ...trail.slice(bi + 1)];
-    }
+    zoom += (Math.min(zcap, v2() ? (mph < 20 ? 17 : mph < 45 ? 16.6 : 16) : (mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3)) - zoom) * 0.15;
     if (tier === 'gl' && !map && el.clientWidth > 0) makeGL(lat, lon);   // only once the map area is on screen, so it gets the right size
     if (tier === 'gl' && map) {
       const h = el.clientHeight || 600;
       map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: pitch(), padding: { top: h * (v2() ? 0.36 : 0.16), bottom: 0, left: 0, right: 0 }, duration: 1000, easing: t => t, essential: true });
-      setLine('trail', trail);
     }
   }
 
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
-  const marker = (el, lat, lon) => map ? new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([lon, lat]).addTo(map) : null;
-  return { init, follow, marker, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setTreasure, setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
+  // The surprise layer draws its chests in the map itself (gl), and may lower the driving zoom (cap) to keep several in view.
+  return { init, follow, gl: () => map, cap: z => { zcap = z; }, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
     has: (l, i) => !!(map && map.getLayer(l) && (!i || map.hasImage(i))) };
 })();

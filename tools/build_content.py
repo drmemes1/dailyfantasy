@@ -622,8 +622,10 @@ def treasure_config():
         bad.append('treasures.count must be [fewest, most], from 1 to 12')
     if not (0.25 <= c.get('radiusMiles', 2) <= 3 and 0.1 <= c.get('nearbyMiles', 0.5) <= c.get('radiusMiles', 2)):
         bad.append('treasures.radiusMiles must be 0.25 to 3, and nearbyMiles 0.1 up to radiusMiles')
-    if not (20 <= c.get('collectMetres', 50) <= 100):
+    if not (20 <= c.get('collectMetres', 30) <= 100):
         bad.append('treasures.collectMetres must be 20 to 100')
+    if any(not 0 <= c.get(k, 0.5) <= 1 for k in ('rareChance', 'goldenChance')):
+        bad.append('treasures.rareChance and goldenChance must be 0 to 1')
     g = c.get('gems', {})
     if any(not isinstance(g.get(r, 0), int) or not 0 <= g.get(r, 0) <= 20 for r in ('common', 'rare', 'golden')):
         bad.append('treasures.gems must be whole numbers from 0 to 20')

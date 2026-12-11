@@ -138,7 +138,7 @@ module.exports = [
     // Off clears the map; nothing new is placed
     await p.evaluate(() => Groo.engine.saved.set('surprises', { treasures: 'off' }));
     await p.waitForTimeout(3000);
-    c.ok(await p.evaluate(() => document.querySelectorAll('.mt').length === 0), 'Map treasures Off takes them off the map');
+    c.ok(await p.evaluate(() => document.querySelectorAll('.mt').length === 0 && GrooSurprises.chestsDrawn() === 0), 'Map treasures Off takes them off the map');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],

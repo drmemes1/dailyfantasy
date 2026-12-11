@@ -242,10 +242,6 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 .attr{position:absolute;right:16px;bottom:8px;font-size:11px;font-weight:600;color:var(--soft)}
 .spy{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid #F2B544;display:flex;align-items:center;justify-content:center}
 .spy svg{width:20px;height:20px}
-.pin{display:flex;flex-direction:column;align-items:center;gap:8px}
-.pin-name{order:-1;padding:6px 14px;border-radius:16px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:800;white-space:nowrap}
-.pin-dot{width:52px;height:52px;border-radius:50%;background:var(--amber);border:4px solid #fff;display:flex;align-items:center;justify-content:center}
-.pin-dot svg{width:24px;height:24px;fill:none;stroke:#4A2E05;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* smaller screens: phones and tablets */
 @media (max-width:1000px){
   .gscreen{padding:24px}.ghead h1{font-size:32px}.shapes{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -556,7 +552,7 @@ async function treasure(enc){
     else{card('ask',{st:'We can try again later'});await clip('kindlater')}
   }
   await wait(2500);$('#card').classList.remove('on');$('#game').classList.remove('asking');say('Watching for treasure');
-  lastPlace=place;spot=null;WorldMap.setTreasure(null);
+  lastPlace=place;spot=null;
   prevAt=dist;nextAt=dist+SPACING;lastT=T();
   Together.fired('encounter','treasure'+(who?' · '+who.label:''));
   return r.spoke?'answered':'quiet';
@@ -840,7 +836,7 @@ async function start(){
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{if(h.silentMic)micSilent=true;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept
-    position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),marker:(el,la,lo)=>WorldMap.marker(el,la,lo),
+    position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),map:WorldMap,
     mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures'),v:()=>voice})).catch(e=>console.error(e));
   try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}
   try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}

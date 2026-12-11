@@ -336,6 +336,53 @@ say: Ooh, I can see something shiny on the map.
 id: maptreasure
 say: A map treasure! Let's see what it is.
 
+# Map treasure chests: noticing one on the approach (never where to go), reacting as one opens (short, so the
+# chest's game starts within 4 seconds), and when a rider asks where one is and none is in sight.
+id: chest_near_1
+say: Ooh, I can hear sparkles. There's a treasure chest close by!
+
+id: chest_near_2
+say: Listen! Those sparkles mean a chest is near.
+
+id: chest_near_3
+say: Something's twinkling on the map, really close!
+
+id: chest_near_4
+say: Sparkles! A treasure chest isn't far away.
+
+id: chest_open_common_1
+say: A treasure chest! Let's see!
+
+id: chest_open_common_2
+say: Ooh, what's inside?
+
+id: chest_open_common_3
+say: We found one! Peek inside!
+
+id: chest_open_rare_1
+say: A rare blue chest! Wow!
+
+id: chest_open_rare_2
+say: Ooh, a rare one! Lucky us!
+
+id: chest_open_rare_3
+say: Blue bands! That's a rare chest!
+
+id: chest_open_golden_1
+say: A golden chest! Amazing!
+
+id: chest_open_golden_2
+say: Gold! The best chest of all!
+
+id: chest_open_golden_3
+say: Whoa, a golden one! Brilliant!
+
+id: chest_where_none
+say: I can't see a chest right now. Keep watching the map!
+
+id: chest_where_none_golden
+say: I can't see a golden one right now. Keep your eyes peeled!
+
 # Hey Groo (owner's tester car only for now): a player asks Juniper anything, she answers with the cloud voice.
 id: hey_think
 say: Ooh, good question! Let me think.

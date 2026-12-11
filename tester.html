@@ -20,6 +20,7 @@
     input, select { width: 100%; font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
     button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; margin-top: 14px; min-height: 48px; }
     button.quiet { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    a.btn { display: inline-flex; align-items: center; font-weight: 600; padding: 12px 18px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); text-decoration: none; min-height: 48px; margin: 6px 8px 0 0; box-sizing: border-box; }
     ul { list-style: none; padding: 0; margin: 0; } li { padding: 10px 0; border-top: 1px solid var(--line); } li:first-child { border-top: 0; }
     .msg { margin-top: 12px; } .msg.bad { color: var(--bad); }
     h3 { font-size: 16px; margin: 18px 0 6px; color: var(--muted); font-weight: 600; }
@@ -92,6 +93,16 @@
     <div id="results"></div>
     <button id="copy" class="quiet" hidden>Copy the results</button>
     <p class="msg" id="bench-msg" role="status"></p>
+  </section>
+
+  <section id="chests">
+    <h2>Drive into a chest</h2>
+    <p class="muted">Replays a map treasure chest without driving: the game opens on a short simulated drive, with a chest on the road about 420 metres ahead. Press Start the trip, then watch and listen: the sparkle and Juniper from about 300 m, the wobble in the last 50 m, then the opening, the reveal and the chest's game. Open it again for another go.</p>
+    <p class="chest-links">
+      <a class="btn" href="/?sim=sample&amp;chest=drive:common&amp;flags=surprises,chestGames,economy">Common chest</a>
+      <a class="btn" href="/?sim=sample&amp;chest=drive:rare&amp;flags=surprises,chestGames,economy">Rare chest</a>
+      <a class="btn" href="/?sim=sample&amp;chest=drive:golden&amp;flags=surprises,chestGames,economy">Golden chest</a>
+    </p>
   </section>
 
   <section id="try" hidden>

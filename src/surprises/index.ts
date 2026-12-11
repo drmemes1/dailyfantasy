@@ -16,13 +16,17 @@ import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
 import { play, type Sound } from './sounds';
-import { CSS as MAP_CSS, ICON, cfg, scatter, reached, spotted, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { ICON, cfg, scatter, reachedAlong, spotted, approaching, whereIs, metres as metresTo, bearing, APPROACH_M, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { chestLayer, zoomToFit } from './chest3d';
+import { approach as sparkle, opening as openingSound } from './chestsound';
+import { CSS as OPEN_CSS, reveal, flyGems, dayPill, REVEAL_MS } from './opening';
+import { roadsNear, roadside, type TilesApi } from './roadside';
 import { emptySeen, heardRules, rulesHeard, type Seen } from '../engine/welcome';
-import { openChest, configFrom, levelOfBand, readResult, sound as mgSound, notes as mgNotes, type Card as GameCard, type Host as GameHost, type Item as GameItem, type MiniSaved, type Nearby, type Rarity } from '../minigames';
+import { chooseChest, playChosen, configFrom, levelOfBand, readResult, sound as mgSound, notes as mgNotes, type Card as GameCard, type Host as GameHost, type Item as GameItem, type MiniSaved, type Nearby, type Rarity, type Chosen } from '../minigames';
 
 export { simulate, GAPS, WEIGHTS, CATEGORIES } from '../engine/beats/scheduler';
 export { play as playSound, SOUND_NAMES, CAP, FADE_IN } from './sounds';
-export { scatter, reached, spotted, DEFAULTS as TREASURE_DEFAULTS } from './treasures';
+export { scatter, reached, reachedAlong, spotted, whereIs, DEFAULTS as TREASURE_DEFAULTS } from './treasures';
 
 export interface Rider { id: string; name: string; away?: boolean; band?: string; driver?: boolean; joins?: boolean }
 export interface Host {
@@ -54,7 +58,9 @@ export interface Host {
   /** Map treasures: where the car is (only with a real position), public places near it, a map marker, and the settings. */
   position?: () => { lat: number; lon: number } | null;
   placesNear?: (lat: number, lon: number, metres: number) => Promise<Place[]>;
-  marker?: (el: HTMLElement, lat: number, lon: number) => { remove(): void } | null;
+  /** The page's map (map.js WorldMap): gl() is its MapLibre map, where the chests are drawn; cap(z) limits the driving
+   *  zoom so several chests stay in view; simple() and fps() choose the lighter version. */
+  map?: { gl(): any; cap(z: number): void; simple(): boolean; fps(): number | null } | null;
   mapTreasures?: () => Setting;
   treasureConfig?: () => Partial<TreasureConfig> | null;
   stage: HTMLElement;
@@ -85,7 +91,9 @@ export interface GameEnv {
  *  content item to play, which may be one still in review. words: false plays the two-choice fallback. */
 export interface StudioChest { rarity: Rarity; game?: string; item?: GameItem; words?: boolean; answers?: Scripted;
   /** The Library's other items of the same type (in review too), for later rounds and the second of two choices. */
-  pool?: GameItem[] }
+  pool?: GameItem[];
+  /** "Drive into a chest": a chest of this rarity on the road ahead instead of opening one at once. */
+  drive?: boolean }
 /** How the Studio's pretend riders answer (its frame has no microphone): right, wrong, quiet, or words that can't be
  *  understood (the two-choice fallback, with a noise after the first choice). */
 type Scripted = 'right' | 'wrong' | 'quiet' | 'fallback';
@@ -97,6 +105,7 @@ function cleanSaved(v: any): MiniSaved {
   if (!v || typeof v !== 'object') return o;
   if (str(v.last)) o.last = v.last;
   if (typeof v.played === 'number' && isFinite(v.played)) o.played = v.played;
+  if (v.today && typeof v.today === 'object' && /^\d{4}-\d\d-\d\d$/.test(String(v.today.day)) && Number.isInteger(v.today.n) && v.today.n >= 0 && v.today.n < 1000) o.today = { day: v.today.day, n: v.today.n };
   if (v.sets && typeof v.sets === 'object') {
     o.sets = {};
     for (const [k, ids] of Object.entries(v.sets).slice(0, 50)) if (str(k) && Array.isArray(ids)) o.sets[k] = ids.filter(str).slice(0, 50) as string[];
@@ -194,6 +203,15 @@ export const active = () => !!api;
 export function riding() { return api ? api.riding() : null; }
 /** The map treasures placed this trip (for tests and the grown-ups' view). Kept in memory only. */
 export function mapTreasures() { return api ? api.treasures() : []; }
+/** "Where's the golden one?", "Where's the nearest chest?": Juniper's answer (the place and a rough side, never
+ *  turn-by-turn), or null when the words are not that question. Hey Groo asks this before anything else. */
+export function chestWhere(text: string) { return api ? api.where(text) : null; }
+/** Puts a chest of that rarity on the road ahead (the Studio and the tester page's "Drive into a chest"). */
+export function driveIntoChest(rarity: Rarity) { return api ? api.driveInto(rarity) : Promise.resolve(null); }
+/** The last chest opening's timings (ms): when the reveal, Juniper and the game began. For tests and the Studio. */
+export function lastOpening() { return api ? api.opening() : null; }
+/** How many chests are drawn in the map now (tests). */
+export function chestsDrawn() { return api ? api.drawn() : 0; }
 
 function make(h: Host) {
   const sched = createScheduler({ energy: h.energy(), now: h.now(), rand: h.rand, gaps: gapsFrom(h.pacing?.()) });
@@ -218,7 +236,7 @@ function make(h: Host) {
   const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
   // ------------------------------------------------------------------ the beat card, the map effects and the puff
-  const style = document.createElement('style'); style.textContent = CSS + MAP_CSS; document.head.appendChild(style);
+  const style = document.createElement('style'); style.textContent = CSS + OPEN_CSS; document.head.appendChild(style);
   const card = document.createElement('div'); card.id = 'beat'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
   card.innerHTML = '<div class="art" aria-hidden="true"></div><div class="body"><span class="chip"></span><p class="txt"></p><p class="sub"></p>'
     + '<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening… any noise counts</span></div>'
@@ -400,34 +418,112 @@ function make(h: Host) {
   const leave = (el: HTMLElement) => { el.classList.add('gone'); setTimeout(() => el.remove(), 800); };
   function endExtra() { if (extra) leave(extra.el); extra = null; sched.setAvailable(available()); }
   // ------------------------------------------------------------------ map treasures (stage e)
-  const treasures: Treasure[] = [], markers = new Map<string, { remove(): void }>();
+  // Chests drawn in the map itself (chest3d.ts), beside a public road at real public places (roadside.ts). From about
+  // 300 m a quiet sparkle rises as the car nears one and Juniper notices it once; in the last 50 m it wobbles; within
+  // about 30 m of the stretch driven it opens, at any speed. Nothing is kept about where the car has been.
+  const treasures: Treasure[] = [];
   let scannedAt: { lat: number; lon: number } | null = null, scanning = false, mapFind: Treasure | null = null, mapShiny: Treasure | null = null, lastSetting: Setting = 'everywhere';
-  function markerFor(t: Treasure) {
-    const el = document.createElement('div'); el.className = 'mt ' + t.rarity; el.setAttribute('aria-hidden', 'true');
-    el.textContent = ICON[t.rarity];
-    if (t.rarity !== 'common' && t.name) { const b = document.createElement('b'); b.textContent = t.name; el.appendChild(b); }   // rare and golden show the real name
-    const m = h.marker?.(el, t.lat, t.lon); if (m) markers.set(t.id, m);
+  let mapNear: { t: Treasure; at: number } | null = null, prevAt: { lat: number; lon: number } | null = null, spark: ReturnType<typeof sparkle> | null = null, capAt = 0, opening = false;
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** The lighter version of the chests and their opening: the simple map, a slow screen, or reduced motion. */
+  const light = () => reduced || !!h.map?.simple() || (h.map?.fps() ?? 60) < 20;
+  const layer = chestLayer({ map: () => h.map?.gl() ?? null, light, car: () => h.position?.() ?? null });
+  const redraw = () => layer.set(lastSetting === 'off' ? [] : treasures.filter(t => !t.found || t.opening));
+  const pill = dayPill(h.stage);
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const foundToday = () => { const t = G?.saved.get().today; return t && t.day === today() ? t.n : 0; };
+  function countToday() {
+    if (!G) return;
+    const v = G.saved.get(), n = foundToday() + 1;
+    G.saved.set({ ...v, today: { day: today(), n } });
+    pill.show(n, true);
+  }
+  const tilesApi = () => (globalThis as { Tiles?: TilesApi }).Tiles ?? null;
+  /** Moves each place's chest to a legal spot beside a public road, square to it; places with none are left out. */
+  async function besideRoads(at: { lat: number; lon: number }, places: Place[]): Promise<Place[]> {
+    const T = tilesApi();
+    if (!T || !places.length) return [];
+    const roads = await roadsNear(T, at.lat, at.lon), out: Place[] = [];
+    for (const p of places) {
+      const [gx, gy] = T.toG(p.lat, p.lon), spot = roadside(roads, gx, gy);
+      if (!spot) continue;
+      const [lat, lon] = T.fromG(spot.x, spot.y);
+      out.push({ ...p, lat, lon, angle: spot.angle });
+    }
+    return out;
   }
   async function mapTick() {
-    if (!h.mapTreasures || !h.position || !h.placesNear || !h.marker) return;   // the page offers no map treasures
+    if (!h.mapTreasures || !h.position || !h.placesNear) return;   // the page offers no map treasures
     const setting = h.mapTreasures(), at = h.position(), c = cfg(h.treasureConfig?.());
-    if (setting !== lastSetting) { lastSetting = setting; for (const m of markers.values()) m.remove(); markers.clear(); treasures.forEach(t => !t.found && markerFor(t)); }
-    if (setting === 'off') { for (const m of markers.values()) m.remove(); markers.clear(); return; }
+    if (setting !== lastSetting) { lastSetting = setting; redraw(); }
+    if (setting === 'off') { pill.hide(); h.map?.cap(99); return; }
     if (!at) return;   // no real position: nothing placed, nothing collected
-    if (!mapFind) { const t = reached(at, treasures, c.collectMetres); if (t) { t.found = true; mapFind = t; } }
-    if (!mapShiny) { const t = spotted(at, treasures); if (t) { t.told = true; mapShiny = t; } }
+    if (treasures.length) pill.show(foundToday());
     if (scanning || (scannedAt && between(scannedAt, at) < 0.3)) return;   // more as the car moves on
     scanning = true;
     try {
       const reach = setting === 'nearby' ? c.nearbyMiles : c.radiusMiles;
       const places = await h.placesNear(at.lat, at.lon, reach * 1609.34);
       seen = places;
-      for (const t of scatter({ at, places, have: treasures, setting, config: c, rand: h.rand })) { treasures.push(t); markerFor(t); }
+      const spots = await besideRoads(at, places.filter(p => c.places.includes(p.type)));
+      for (const t of scatter({ at, places: spots, have: treasures, setting, config: c, rand: h.rand })) treasures.push(t);
+      redraw();
       scannedAt = at;
     } catch { /* the map pieces are not there yet: try again next time */ }
     scanning = false;
   }
   setInterval(() => { void mapTick(); }, 2000);
+  /** Twice a second: contact (along the stretch driven, so speed never skips one), the approach, the sparkle, the zoom. */
+  function nearTick() {
+    const at = h.position?.() ?? null, c = cfg(h.treasureConfig?.());
+    if (!at || !h.mapTreasures || h.mapTreasures() === 'off') { spark?.stop(); spark = null; prevAt = at; return; }
+    if (!mapFind) { const t = reachedAlong(prevAt, at, treasures, c.collectMetres); if (t) { t.found = true; t.opening = true; mapFind = t; } }
+    if (!mapShiny) { const t = spotted(at, treasures); if (t) { t.told = true; mapShiny = t; } }
+    if (!mapNear) { const t = approaching(at, prevAt, treasures); if (t) { t.near = true; mapNear = { t, at: h.now() }; } }
+    const close = treasures.filter(t => !t.found).map(t => metresTo(at, t)).filter(d => d <= APPROACH_M);
+    if (close.length && !mapFind && !opening && !h.quiet()) { spark ??= sparkle(h.audio()); spark.level(1 - Math.min(...close) / APPROACH_M); }
+    else { spark?.stop(); spark = null; }
+    if (Date.now() - capAt > 2000 && h.map) {   // a driving zoom that keeps at least three chests in view, when there are three
+      capAt = Date.now();
+      try { h.map.cap(zoomToFit(h.map.gl(), treasures.filter(t => !t.found && between(at, t) <= 1.6))); } catch { /* no map yet */ }
+    }
+    prevAt = at;
+  }
+  setInterval(nearTick, 500);
+  /** "Drive into a chest" (the Studio's simulator and the tester page): a chest of that rarity on the road about 420 m
+   *  ahead of the car, so the whole sequence plays (sparkle, Juniper, wobble, opening) without a real drive. */
+  async function driveInto(rarity: Rarity) {
+    let at = h.position?.() ?? null;
+    for (let i = 0; i < 120 && !at; i++) { await wait(500); at = h.position?.() ?? null; }
+    if (!at) return null;
+    let spot: { lat: number; lon: number; angle: number } | null = null;
+    const sim = new URLSearchParams(location.search).get('sim');
+    if (sim) try {   // along the simulated route itself
+      const pts = ((await (await fetch('routes/' + encodeURIComponent(sim) + '.json')).json()).points as number[][]).map(p => ({ lat: p[0], lon: p[1] }));
+      let k = 0; pts.forEach((p, i) => { if (between(at!, p) < between(at!, pts[k])) k = i; });
+      let left = 420;
+      for (let i = k; i < pts.length - 1 && !spot; i++) {
+        const d = metresTo(pts[i], pts[i + 1]);
+        if (d >= left) { const f = left / d, ang = bearing(pts[i], pts[i + 1]); spot = { lat: pts[i].lat + (pts[i + 1].lat - pts[i].lat) * f, lon: pts[i].lon + (pts[i + 1].lon - pts[i].lon) * f, angle: ang }; }
+        else left -= d;
+      }
+    } catch { /* no route file: straight ahead below */ }
+    if (!spot) {   // straight ahead along the way the car is going
+      const hd = track.length === 2 ? bearing(track[0], track[1]) : 0, r = 420 / 6371000;
+      spot = { lat: at.lat + r * Math.cos(hd * Math.PI / 180) * 180 / Math.PI, lon: at.lon + r * Math.sin(hd * Math.PI / 180) * 180 / Math.PI / Math.cos(at.lat * Math.PI / 180), angle: hd };
+    }
+    // a few metres to the side of the road, square to it
+    const side = (spot.angle + 90) * Math.PI / 180;
+    spot.lat += 7 * Math.cos(side) / 110540; spot.lon += 7 * Math.sin(side) / (111320 * Math.cos(spot.lat * Math.PI / 180));
+    let name: string | null = null;
+    if (rarity !== 'common') { try { const d = await (globalThis as any).Tiles?.describe(spot.lat, spot.lon); name = d?.name ?? (d?.town ? 'near ' + d.town : null); } catch { /* no map data */ } name ??= 'Test Road'; }
+    const t: Treasure = { id: `drive:${rarity}:${Date.now()}`, lat: spot.lat, lon: spot.lon, type: 'park', name, rarity, found: false, told: false, angle: spot.angle };
+    treasures.push(t); redraw();
+    return t;
+  }
+  const drive = new URLSearchParams(typeof location === 'object' ? location.search : '').get('chest')?.split(':') ?? [];
+  // placed once the game is free (after the greeting), so the whole sequence plays as on a real drive
+  let drivePending: Rarity | null = drive[0] === 'drive' && ['common', 'rare', 'golden'].includes(drive[1]) ? drive[1] as Rarity : null;
   // The magic compass: public places near the car and which side they are on, from the last two positions. Used at
   // once and never kept (the list is replaced as the car moves on).
   let seen: Place[] = [], track: Array<{ lat: number; lon: number }> = [];
@@ -464,9 +560,16 @@ function make(h: Host) {
   /** What finishes now: a map treasure reached, a rare one in view, a streak to cheer, a rider getting off, a box or chase reached. */
   function followUp(now: number): string | null {
     const studio = (globalThis as { GrooStudioChest?: StudioChest | null }).GrooStudioChest;
-    if (studio && RARITIES.includes(studio.rarity)) { (globalThis as { GrooStudioChest?: StudioChest | null }).GrooStudioChest = null; chestDue = { at: now, ...studio }; }
+    if (studio && RARITIES.includes(studio.rarity)) {
+      (globalThis as { GrooStudioChest?: StudioChest | null }).GrooStudioChest = null;
+      if (studio.drive) drivePending = studio.rarity; else chestDue = { at: now, ...studio };
+    }
     if (chestDue && now >= chestDue.at) return 'chest';
     if (mapFind) return 'find';
+    if (drivePending && h.position?.()) return 'drive';
+    if (mapShiny?.found) mapShiny = null;   // already reached: no late remark
+    if (mapNear && (mapNear.t.found || now - mapNear.at > 15000)) mapNear = null;   // the moment passed: no late remark
+    if (mapNear) return 'near';
     if (mapShiny) return 'shiny';
     if (streakDue) return 'streak';
     if (!extra) return null;
@@ -483,8 +586,9 @@ function make(h: Host) {
   let chestDue: { at: number; rarity: Rarity; game?: string; item?: GameItem; words?: boolean; answers?: Scripted; pool?: GameItem[] } | null = RARITIES.includes(asked[0] as Rarity)
     ? { at: h.now() + 8000, rarity: asked[0] as Rarity, game: asked[1] || undefined } : null;
   /** A chest opened: play a mini-game in the card. False when games are off or none can be played (the usual prize then). */
-  async function chest(rarity: Rarity, enc: string, e: Played, game?: string, item?: GameItem, words = true, answers?: Scripted, pool?: GameItem[]): Promise<boolean> {
-    if (!G || !G.on()) return false;
+  async function chest(rarity: Rarity, enc: string, e: Played, game?: string, item?: GameItem, words = true, answers?: Scripted, pool?: GameItem[],
+    opener?: (c: Chosen | null) => Promise<void>): Promise<boolean> {
+    if (!G || !G.on()) { await opener?.(null); return false; }
     let text = '';
     const draw = (c: GameCard) => {
       show('chest', c.text || text, { sub: c.sub ?? (c.who ? c.who + '\'s turn' : ''), golden: c.golden, art: c.art });
@@ -538,11 +642,53 @@ function make(h: Host) {
       });
     }
     // a Studio item is played with its own game
-    const r = await openChest(gh, { rarity, key: 'chest:' + enc, cfg: configFrom(G.config() as any), game, content: game ? item : undefined });
-    if (!r) return false;
+    const cfgG = configFrom(G.config() as any), chosen = chooseChest(gh, { rarity, cfg: cfgG, game, content: game ? item : undefined });
+    await opener?.(chosen);   // the chest's opening names what is inside before the game begins
+    if (!chosen) return false;
+    const r = await playChosen(gh, chosen, { rarity, key: 'chest:' + enc, cfg: cfgG });
     e.kind = 'chest'; e.id = r.game; e.gems = r.gems;
     await wait(1200);
     return true;
+  }
+  // ------------------------------------------------------------------ a map treasure opens (under 4 seconds to the game)
+  const NEAR = ['chest_near_1', 'chest_near_2', 'chest_near_3', 'chest_near_4'];
+  const REACT: Record<Rarity, string[]> = { common: ['chest_open_common_1', 'chest_open_common_2', 'chest_open_common_3'],
+    rare: ['chest_open_rare_1', 'chest_open_rare_2', 'chest_open_rare_3'], golden: ['chest_open_golden_1', 'chest_open_golden_2', 'chest_open_golden_3'] };
+  function carPoint(): { x: number; y: number } | null {
+    const s = h.stage.getBoundingClientRect(), c = h.car && h.car.offsetWidth ? h.car.getBoundingClientRect() : null;
+    return c ? { x: c.left - s.left + c.width / 2, y: c.top - s.top + c.height / 2 } : { x: s.width / 2, y: s.height * 0.7 };
+  }
+  /** Last opening's timings (ms from its start), for tests and the Studio: reveal, Juniper, game. */
+  let lastOpening: { rarity: Rarity; name: string; reveal: number; voice: number; game: number; light: boolean } | null = null;
+  async function openTreasure(t: Treasure, enc: string, e: Played) {
+    const c = cfg(h.treasureConfig?.()), lite = light(), t0 = performance.now();
+    opening = true; spark?.stop(); spark = null;
+    try {
+      const burst = layer.burst(t);                         // on the map: a bounce, the lid flies off, gems arc out around the car
+      void openingSound(h.audio(), t.rarity);               // thunk, chime, fanfare
+      const counter = h.stage.querySelector('#nstars') as HTMLElement | null, before = Number(counter?.textContent) || 0, n = c.gems[t.rarity];
+      const got = h.gems('map:' + enc, n, 'discovery', t.type + (t.rarity === 'common' ? '' : ':' + t.rarity));
+      e.gems = got ? n : 0;
+      countToday();
+      let prize: (Item & { weight: number }) | null = null;
+      const opener = async (ch: Chosen | null) => {
+        if (!ch) prize = deck('prize').draw(live().filter(i => i.data.kind === 'prize' && i.weight > 0)) ?? null;
+        const p = prize as (Item & { weight: number }) | null;
+        const name = ch ? ch.name : p ? p.text : 'Treasure!', art = ch ? ch.art : (p?.data.emoji as string) ?? ICON[t.rarity];
+        h.say(name);
+        lastOpening = { rarity: t.rarity, name, reveal: Math.round(performance.now() - t0), voice: 0, game: 0, light: lite };
+        const shown = reveal(h.stage, h.car, { rarity: t.rarity, name, art, light: lite });
+        await wait(650);
+        lastOpening.voice = Math.round(performance.now() - t0);
+        if (got) { const from = carPoint(); if (from) void flyGems(h.stage, from, counter, before, before + n, lite); }
+        await Promise.all([shown, Promise.race([h.clip(one(REACT[t.rarity])), wait(REVEAL_MS + 900 - 650)])]);   // Juniper reacts
+        lastOpening.game = Math.round(performance.now() - t0);
+      };
+      const played = await chest(t.rarity, enc, e, undefined, undefined, true, undefined, undefined, opener);
+      e.kind = 'map'; e.id = t.id;
+      if (!played) { const p = prize as (Item & { weight: number }) | null; if (p) { show('map', p.text, { art: (p.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' }); await h.clip(p.voice.say); } await wait(800); }
+      await burst;
+    } finally { t.opening = false; opening = false; redraw(); }
   }
   async function follow(what: string, enc: string, e: Played) {
     if (what === 'chest') {   // asked for (simulated drives, the Studio): a chest of that rarity, now
@@ -553,18 +699,16 @@ function make(h: Host) {
       return;
     }
     if (what === 'find') {
-      const t = mapFind!; mapFind = null; const c = cfg(h.treasureConfig?.());
-      const m = markers.get(t.id); if (m) { m.remove(); markers.delete(t.id); }
-      show('map', 'A map treasure!', { art: ICON[t.rarity], sub: t.name ?? '' }); e.kind = 'map'; e.id = t.id;
-      await h.clip('maptreasure');
-      if (await chest(t.rarity as Rarity, enc, e)) return;   // the chest holds a mini-game, whose prize replaces the usual one
-      const prize = deck('prize').draw(live().filter(i => i.data.kind === 'prize' && i.weight > 0));
-      const n = c.gems[t.rarity], got = h.gems('map:' + enc, n, 'discovery', t.type + (t.rarity === 'common' ? '' : ':' + t.rarity));
-      await sound('pop');
-      show('map', prize ? prize.text : 'Treasure!', { art: (prize?.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' });
-      e.gems = got ? n : 0;
-      if (prize) await h.clip(prize.voice.say);
-      await wait(1000); return;
+      const t = mapFind!; mapFind = null;
+      e.kind = 'map'; e.id = t.id;
+      await openTreasure(t, enc, e);
+      return;
+    }
+    if (what === 'drive') { const r = drivePending!; drivePending = null; e.kind = 'drive'; await driveInto(r); return; }
+    if (what === 'near') {   // a remark on the approach, never a direction
+      const t = mapNear!.t; mapNear = null; e.kind = 'near'; e.id = t.id;
+      show('map', 'Sparkles nearby…', { art: ICON[t.rarity], sub: t.rarity !== 'common' && t.name ? t.name : '' }); q('.chip').textContent = 'Treasure nearby';
+      await h.clip(one(NEAR)); await wait(400); return;
     }
     if (what === 'shiny') {
       const t = mapShiny!; mapShiny = null; e.kind = 'shiny'; e.id = t.id;
@@ -678,5 +822,9 @@ function make(h: Host) {
     timeline: () => played.slice(),
     riding: () => (extra ? { type: extra.type, id: extra.it.id } : null),
     treasures: () => treasures.map(t => ({ ...t })),
+    where: (text: string) => whereIs(text, h.position?.() ?? null, track.length === 2 ? bearing(track[0], track[1]) : null, treasures),
+    driveInto: (r: Rarity) => driveInto(r),
+    opening: () => lastOpening,
+    drawn: () => layer.drawn(),
   };
 }
