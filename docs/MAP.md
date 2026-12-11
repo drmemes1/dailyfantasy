@@ -16,11 +16,11 @@ matches `docs/reference/sharper-map/` (the owner's drawings of the bridge by day
 | --- | --- |
 | Roads | Darker casing, lighter centre. At driving zoom a big road is about 1.5 times the car's width; streets are a little under one car. Dashed centre line on big roads. |
 | Car | In the lower third, facing up, and the map turns to the heading. A soft shadow under it. At night, a faint headlight beam ahead (`.m2beam`). |
-| Tilt | 40 degrees while driving. Flat while exploring (panning or zooming, parked only) and on the simple map. |
+| Tilt | 52 degrees while driving (raised from 40, December 2026: the owner asked for a more 3D map). Flat while exploring (panning or zooming, parked only) and on the simple map. |
 | Water | Flat colour, a soft lighter band at the shore and a few sparse highlights that drift slowly (one picture, moved a pixel at a time). At night, one soft moon reflection, shown only while there is water under it. |
 | Parks | Soft clusters of trees, not a flat fill. |
 | Bridges | Drawn from the map's own bridge lines: a shadow on the water, a deck, cables along both sides, lamps at night and towers across it. Where a bridge is two carriageways side by side (within about 40 m), `src/mapstyle/bridges.ts` joins them on the device into one deck as wide as both, with one set of cables and lamps on the outer edges. A bridge at least 300 m long gets one pair of towers, a quarter and three quarters of the way along; shorter bridges (overpasses) get none. Steel grey, unless an entry in `bridges` in `world.json` gives the true colour for bridges inside its area (the Golden Gate is International Orange). Landmark records (Stage 2) will add entries and the real tower positions. |
-| Buildings | Slightly raised at driving zoom, from the map's real heights where it has them, with a 1 px edge (by day `#E6DCC6` with `#C9BBA0`, so they stand apart from the cream roads). At night, a few warm lit windows. |
+| Buildings | Raised to 85 % of the map's real heights where it has them (6 m where not, up to 80 m), lit from the upper right so each has a bright and a shaded side, with a soft shadow on the ground and a 1 px edge (by day `#E6DCC6` with `#C9BBA0`, so they stand apart from the cream roads). At night, a few warm lit windows. |
 | Lamps | At night, along bridges and motorways. |
 | Labels | Place names on a pill (white by day, dark by night). A road name never lies across a bridge deck. A marker label that the card would cover moves above its dot. |
 | Cards | The question card keeps its size. The answer and fact card is compact (at most 40% of the screen's width, lower centre) on screens 900 px wide or more. Phones keep the full-width card. |

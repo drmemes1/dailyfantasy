@@ -5,7 +5,7 @@
 const WorldMap = (() => {
   let world, el, tier = null, map = null, chest = null, chestEl = null, trail = [];
   let bear = 0, zoom = 16, why = '', simple = false;
-  const PITCH = 40;   // a gentle tilt: you can see what is ahead, but shapes stay flat and calm
+  const PITCH = 52;   // tilted enough to look out across the world (the owner asked for more 3D), still slow and calm
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const pal = () => world.palette[dark.matches ? 'night' : 'day'];
   // mapstyle.js: the sharper map (map_style_v2) and landmark art (landmark_art), fetched only with a flag on
