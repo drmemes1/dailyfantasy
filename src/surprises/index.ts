@@ -659,7 +659,7 @@ function make(h: Host) {
     return c ? { x: c.left - s.left + c.width / 2, y: c.top - s.top + c.height / 2 } : { x: s.width / 2, y: s.height * 0.7 };
   }
   /** Last opening's timings (ms from its start), for tests and the Studio: reveal, Juniper, game. */
-  let lastOpening: { rarity: Rarity; name: string; reveal: number; voice: number; game: number; light: boolean } | null = null;
+  let lastOpening: { rarity: Rarity; name: string; reveal: number; voice: number; game: number; light: boolean; approached: boolean } | null = null;
   async function openTreasure(t: Treasure, enc: string, e: Played) {
     const c = cfg(h.treasureConfig?.()), lite = light(), t0 = performance.now();
     opening = true; spark?.stop(); spark = null;
@@ -676,7 +676,7 @@ function make(h: Host) {
         const p = prize as (Item & { weight: number }) | null;
         const name = ch ? ch.name : p ? p.text : 'Treasure!', art = ch ? ch.art : (p?.data.emoji as string) ?? ICON[t.rarity];
         h.say(name);
-        lastOpening = { rarity: t.rarity, name, reveal: Math.round(performance.now() - t0), voice: 0, game: 0, light: lite };
+        lastOpening = { rarity: t.rarity, name, reveal: Math.round(performance.now() - t0), voice: 0, game: 0, light: lite, approached: !!t.near };
         const shown = reveal(h.stage, h.car, { rarity: t.rarity, name, art, light: lite });
         await wait(650);
         lastOpening.voice = Math.round(performance.now() - t0);

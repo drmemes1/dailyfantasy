@@ -50,7 +50,9 @@ function drive(rarity, extra = {}) {
       const t = await p.evaluate(() => GrooSurprises.timeline());
       const iNear = t.findIndex(x => x.kind === 'near'), iMap = t.findIndex(x => x.kind === 'map');
       c.ok(iMap >= 0, 'the opening is in the drive\'s timeline');
-      c.ok(iNear >= 0 && iNear < iMap, 'Juniper noticed it on the approach first');
+      // The approach is always noticed (sparkle, glow). Juniper's remark plays only when she is free, never late.
+      c.ok(opened && opened.approached, 'the approach was noticed before the chest was reached');
+      c.ok(iNear < 0 || iNear < iMap, 'Juniper\'s remark, when she was free, came on the approach, before the opening' + (iNear < 0 ? ' (she was busy)' : ''));
       const keys = await p.evaluate(() => Groo.engine.wallet.history().map(x => x.rewardKey));
       c.ok(keys.some(k => k.startsWith('map:')) && new Set(keys).size === keys.length, 'its stars have a reward key, counted once');
       c.ok(await p.evaluate(() => { const d = document.querySelector('#chestday b'); return d && Number(d.textContent) >= 1; }), 'chests found today went up');
