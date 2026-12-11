@@ -173,7 +173,7 @@ const Tiles = (() => {
         let pt;
         if (f.type === 1) pt = rings[0][0];
         else { let best = rings[0]; for (const r of rings) if (r.length > best.length) best = r; pt = best[Math.floor(best.length / 2)]; }   // the middle of a line, or a point on an outline
-        const [x, y] = toWorld(t, [pt])[0], name = nameOf(f.props);
+        const [x, y] = toWorld(t, [pt])[0], name = ty.noName ? null : nameOf(f.props);   // noName: shops show their kind, never a business name
         const key = ty.id + '|' + (name || Math.round(x / 400) + ',' + Math.round(y / 400));   // a named bridge is many pieces of road: keep one per tile
         if (seen.has(key)) continue; seen.add(key);
         P.pois.push({ x, y, type: ty.id, name });
