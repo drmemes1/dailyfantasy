@@ -63,7 +63,9 @@ module.exports = [
     const p = await open(b, U, '?sim=park&speed=4');
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved, null, { timeout: 20000 });
     await startTrip(p, { map: false });
-    await p.waitForFunction(() => typeof player !== 'undefined' && player, null, { timeout: 60000 });
+    // The player exists before audio/format.json has finished setting fill. Wait for the
+    // subsequent world load so startup cannot replace the test's synthetic voice mid-clip.
+    await p.waitForFunction(() => typeof player !== 'undefined' && player && W, null, { timeout: 60000 });
     const r = await p.evaluate(async () => {
       // a short tone as WAV: what "ElevenLabs" sends back here
       const rate = 8000, n = 2400, w = new DataView(new ArrayBuffer(44 + n * 2)), put = (o, t) => { for (let i = 0; i < t.length; i++) w.setUint8(o + i, t.charCodeAt(i)); };
