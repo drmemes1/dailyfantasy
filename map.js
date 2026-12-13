@@ -125,6 +125,7 @@ const WorldMap = (() => {
     for (const s of list) if (!spotEls.has(s)) {
       const d = document.createElement('div'); d.className = 'spy';
       d.innerHTML = '<svg viewBox="0 0 40 40"><use href="#spark"/></svg>';
+      window.GrooTogether?.illustrate(d, s.kind);
       spotEls.set(s, new maplibregl.Marker({ element: d, anchor: 'center' }).setLngLat([s.lon, s.lat]).addTo(map));
     }
   }
@@ -140,6 +141,7 @@ const WorldMap = (() => {
       const d = document.createElement('div'); d.className = 'poi';
       d.innerHTML = '<div class="pd"><svg viewBox="0 0 24 24"><path></path></svg></div><div class="pn"></div>';
       d.querySelector('path').setAttribute('d', t.icon); d.querySelector('.pn').textContent = p.name || t.plain; if (t.nameOnMap && p.name) d.querySelector('.pn').remove();   // the map already labels it
+      window.GrooTogether?.illustrate(d.querySelector('.pd'), p.type);
       d.addEventListener('click', e => { e.stopPropagation(); onTap(p); });
       poiEls.set(p, new maplibregl.Marker({ element: d, anchor: 'center' }).setLngLat([p.lon, p.lat]).addTo(map));
     }

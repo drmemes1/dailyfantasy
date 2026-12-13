@@ -322,6 +322,35 @@ module.exports = [
     await p.close();
   }],
 
+  ['discovery artwork: local pictures, Juniper fallback and saved places', async (b, U, c) => {
+    const p = await open(b, U, '?sim=sample');
+    await home(p);
+    const ids = await p.evaluate(async () => {
+      await GrooEngine.loadTogether();
+      const places = await (await fetch('places.json')).json();
+      const kinds = [...new Set([...Object.keys(KINDS), ...places.types.map(t => t.id), 'landmark'])];
+      for (const kind of kinds) {
+        say('Spotted', kind);
+        await document.querySelector('#status img').decode();
+      }
+      say('Watching for treasure');
+      return kinds;
+    });
+    c.ok(ids.length >= 18, 'each I Spy and place type has artwork');
+    c.ok(await p.locator('#status img').count() === 0, 'the next line restores Juniper');
+    await p.route('**/assets/discoveries/bridge.svg', r => r.abort());
+    await p.evaluate(() => say('Spotted a bridge!', 'bridge'));
+    await p.waitForFunction(() => document.querySelector('#status img')?.complete);
+    c.ok(await p.$eval('#status img', img => img.hidden && !img.naturalWidth), 'a failed image leaves the original fox intact');
+    await p.evaluate(() => Groo.engine.saved.set('places', [{ key: 'park|Test Park', name: 'Test Park', type: 'park' }]));
+    await p.click('#opengarage');
+    const badge = p.locator('#places .placechip img');
+    await badge.scrollIntoViewIfNeeded();
+    await badge.evaluate(img => img.decode());
+    c.ok((await badge.getAttribute('src')).endsWith('/park.svg'), 'saved park has matching art');
+    await p.close();
+  }],
+
   ['map switched off: nothing is fetched from the map server', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=10'); await startTrip(p, { mode: 'e', map: false });
     await p.waitForTimeout(8000);

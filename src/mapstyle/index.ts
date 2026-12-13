@@ -55,11 +55,14 @@ export function style(o: Opts) {
   src('landcover', cls(['sand']), { id: 'sand', type: 'fill', paint: { 'fill-color': c(p, 'sand') } });
   src('landcover', cls(['wood', 'forest']), { id: 'wood', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
   src('park', ['all'], { id: 'park', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
-  // Trees: soft clusters of dots, not a flat fill.
+  // The canopy texture is transparent between groves.
   if (!simple) for (const layer of ['park', 'landcover'])
     src(layer, layer === 'park' ? ['all'] : cls(['wood', 'forest']), { id: 'trees-' + layer, type: 'fill', minzoom: 13, paint: { 'fill-pattern': 'm2trees-' + mode } });
   src('water', ['all'], { id: 'water', type: 'fill', paint: { 'fill-color': c(p, 'water') } });
-  // A soft lighter band where land meets water.
+  // Feather the shallows under a thin, bright waterline.
+  if (!simple) src('water', ['all'], { id: 'shallows', type: 'line', paint: {
+    'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 5, 17, 36],
+    'line-blur': 14, 'line-opacity': 0.55 } });
   src('water', ['all'], { id: 'shore', type: 'line', paint: { 'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 3, 15, 7, 17, 8], 'line-blur': 2 } });
   src('waterway', ['all'], { id: 'river', type: 'line', layout: { 'line-cap': 'round' }, paint: { 'line-color': c(p, 'water'), 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, 1, 17, 10] } });
   // A few sparse highlights on open water (the picture drifts slowly; see attach()).
@@ -122,7 +125,8 @@ export function style(o: Opts) {
       'fill-opacity': Math.min(0.4, (Number(p.shadowOpacity) || 0.2) * 1.3), 'fill-translate': [-9, 7], 'fill-translate-anchor': 'viewport', 'fill-antialias': false } });
     src('building', ['all'], { id: 'building-edge', type: 'line', minzoom: 15, paint: { 'line-color': c(p, 'buildingEdge'), 'line-width': 1 } });
     src('building', ['all'], { id: 'building', type: 'fill-extrusion', minzoom: 15, paint: {
-      ...(night ? { 'fill-extrusion-pattern': 'm2windows-night' } : { 'fill-extrusion-color': ['case', ['>=', h, 30], c(p, 'tall'), c(p, 'building')] }),
+      ...(night ? { 'fill-extrusion-pattern': 'm2windows-night' } : { 'fill-extrusion-color': ['case', ['>=', h, 30], c(p, 'tall'),
+        ['match', ['%', ['round', ['*', h, 3]], 5], 1, c(p, 'buildingEdge'), 2, c(p, 'sand'), c(p, 'building')]] }),
       'fill-extrusion-height': ['*', ['min', h, 80], 0.85], 'fill-extrusion-base': ['*', ['min', ['coalesce', ['get', 'render_min_height'], 0], 80], 0.85],
       'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true } });
   }
@@ -171,25 +175,39 @@ const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647
 /** One small picture for the style, by its id, or null if the id is not one of ours. */
 export function image(id: string, world: any, shift = 0): { data: ImageData; pixelRatio: number; sdf?: boolean; stretchX?: any; stretchY?: any; content?: any } | null {
   const [kind, mode] = id.split('-'), p: P = world.palette2[mode === 'night' ? 'night' : 'day'];
-  if (kind === 'm2trees') {   // clusters of soft round trees with a darker heart, on a clear background
-    const S = 160, k = canvas(S, S), r = seeded(7);
-    for (let n = 0; n < 5; n++) {
-      const cx = r() * S, cy = r() * S;
-      for (let t = 0; t < 4; t++) {
-        const x = cx + (r() - 0.5) * 30, y = cy + (r() - 0.5) * 24, rad = 7 + r() * 7;
-        for (const [dx, dy] of [[0, 0], [S, 0], [-S, 0], [0, S], [0, -S]]) {
-          k.g.fillStyle = c(p, 'tree'); k.g.beginPath(); k.g.arc(x + dx, y + dy, rad, 0, 7); k.g.fill();
-          k.g.fillStyle = c(p, 'treeDark'); k.g.beginPath(); k.g.arc(x + dx + 2, y + dy + 2, rad * 0.45, 0, 7); k.g.fill();
+  if (kind === 'm2trees') {
+    // Draw a tile once. Keep each crown and its shadow inside the tile so edges never clip.
+    const S = 264, k = canvas(S, S), g = k.g, r = seeded(7);
+    const oval = (x: number, y: number, a: number, b: number, colour: string) => {
+      g.beginPath(); g.ellipse(x, y, a, b, 0, 0, Math.PI * 2); g.fillStyle = colour; g.fill();
+    };
+    const trees = [[46, 54], [170, 32], [109, 143], [217, 190], [40, 220]].flatMap(([x, y]) =>
+      [[0, 0], [22, 10], [-14, 18]].map(([dx, dy]) => ({ x: x + dx, y: y + dy, size: 9 + r() * 7, pine: r() > 0.5 })));
+    for (const { x, y, size, pine } of trees.sort((a, b) => a.y - b.y)) {
+      g.save(); g.translate(x, y); g.scale(size, size);
+      g.globalAlpha = 0.22; oval(-0.4, 0.75, 1.32, 0.67, c(p, 'shadow')); g.globalAlpha = 1;
+      if (pine) {
+        for (let i = 0; i < 3; i++) {
+          const w = 1 - i * 0.18, y = 0.8 - i * 0.5;
+          for (const side of [-1, 1]) {
+            g.fillStyle = c(p, side < 0 ? 'treeDark' : 'tree');
+            g.beginPath(); g.moveTo(0, y - 1.25); g.lineTo(w * side, y); g.lineTo(0, y + 0.16); g.fill();
+          }
         }
+      } else {
+        oval(0, 0, 1, 1.12, c(p, 'treeDark'));
+        oval(0.13, -0.22, 0.89, 0.9, c(p, 'tree'));
+        g.globalAlpha = 0.38; oval(0.38, -0.55, 0.46, 0.38, c(p, 'meadow'));
       }
+      g.restore();
     }
     return { data: data(k), pixelRatio: PR };
   }
-  if (kind === 'm2glint') {   // two short wave strokes in a large clear tile: sparse, not a repeating squiggle
+  if (kind === 'm2glint') {   // stagger small ripples and their reflections
     const S = 440, k = canvas(S, S); k.g.strokeStyle = c(p, 'glint'); k.g.globalAlpha = mode === 'night' ? 0.6 : 0.85; k.g.lineWidth = 3; k.g.lineCap = 'round';
-    for (const [x0, y] of [[60, 90], [290, 320]]) {
+    for (const [x0, y] of [[60, 90], [290, 320], [195, 190], [377, 42], [80, 375], [395, 221]]) {
       const x = (x0 + shift) % S;
-      for (const dx of [0, -S]) { k.g.beginPath(); k.g.moveTo(x + dx, y); k.g.quadraticCurveTo(x + dx + 6, y - 6, x + dx + 12, y); k.g.quadraticCurveTo(x + dx + 18, y + 6, x + dx + 24, y); k.g.stroke(); }
+      for (const dx of [0, -S]) { k.g.beginPath(); k.g.moveTo(x + dx + 9, y + 8); k.g.lineTo(x + dx + 19, y + 8); k.g.moveTo(x + dx, y); k.g.quadraticCurveTo(x + dx + 6, y - 6, x + dx + 12, y); k.g.quadraticCurveTo(x + dx + 18, y + 6, x + dx + 24, y); k.g.stroke(); }
     }
     return { data: data(k), pixelRatio: PR };
   }
@@ -220,6 +238,25 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
 
 // ------------------------------------------------------------------ what moves: highlights, the moon, the beam, labels
 const CSS = `
+#game.mapv2 #lines{padding:8px 12px;border-radius:16px;background:var(--surface);text-shadow:none;max-width:calc(100% - 32px)}
+#game.mapv2 .maplibregl-ctrl-attrib{background:var(--surface)!important;padding:1px 5px!important;border-radius:6px 0 0 0}
+@media(min-width:1001px){
+ #game.mapv2 #next{width:min(520px,42vw)}
+ #game.mapv2 #lines{max-width:calc(29vw - 36px)}
+}
+/* Keep the mic and GPS panel clear of Ask Groo, including wrapped location messages. */
+@media(max-width:1000px){
+ #game.mapv2.parked #lines{max-width:calc(100% - 216px)}
+}
+@media(max-width:640px){
+ #game.mapv2.parked #askbtn{bottom:150px}
+ #game.mapv2.parked #lines{max-width:calc(100% - 188px);font-size:12px;gap:2px;padding:6px 8px}
+}
+@media(max-height:540px){
+ #game.mapv2 #next{bottom:22px;width:min(380px,58vw);padding:6px 16px;gap:4px}
+ #game.mapv2 #nextname,#game.mapv2 #left{font-size:17px}
+ #game.mapv2 #lines{bottom:98px;left:10px;max-width:40vw;font-size:12px}
+}
 #game.mapv2 #car{top:68%;filter:drop-shadow(-8px 7px 7px rgba(11,18,38,.32)) drop-shadow(0 0 2px rgba(11,18,38,.15))}
 .m2beam{position:absolute;left:50%;top:68%;width:110px;height:170px;transform-origin:50% 100%;pointer-events:none;opacity:0;transition:opacity 1s,transform 1s linear;
  background:linear-gradient(to top,rgba(255,233,168,.30),rgba(255,233,168,0));clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);z-index:0}
