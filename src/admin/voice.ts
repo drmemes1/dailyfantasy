@@ -10,7 +10,7 @@
 // - Nothing records on its own. Recording is a paid request made by the server (api/record) with this staff member's
 //   session; this page never holds a key. A batch over 20,000 characters needs the owner's explicit OK first, and a
 //   change of voice or model (a full re-record) is announced with its total cost before anything is recorded.
-// - The game picks the recordings up at its next build (tools/voice_clips.py); Piper speaks what is not recorded yet.
+// - The game picks the recordings up at its next build (tools/voice_clips.py); ordinary trips skip missing clips.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { can } from './api';
 import type { Ctx } from './catalog';
@@ -217,7 +217,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
       try {
         const res = await api.record(chunk.map(x => ({ key: lineKey(x), text: x.text, final: x.final, ...around(x) })));
         for (const r of res) { if (r.status === 'failed') failed++; else if (r.status === 'recorded') spent += creditsOf(chunk.find(x => lineKey(x) === r.key) ?? { text: '', final: false }, m); }
-      } catch (e: any) { toast(e?.message ?? String(e), true); break; }   // the server refuses past the reserve: stop there
+      } catch (e: any) { stop = true; toast(e?.message ?? String(e), true); break; }   // the server refuses past the reserve: stop there
       done += chunk.length; bar.value = done;
       note.textContent = ` ${int(done)} of ${int(t.length)} lines, ${int(spent)} credits used${failed ? `, ${failed} failed` : ''}`;
     }
@@ -241,6 +241,67 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
       h('p', { class: 'muted' }, 'Recorded with ElevenLabs by the server, a few lines at a time. You can stop at any point; what is recorded stays.')),
       [{ label: 'Cancel' }, { label: big ? `OK: record ${chars(n)}` : 'Record', primary: true, run: () => { void run(t); } }]);
   };
+
+  // A deliberately small, explicit subset of the normal recording queue. Testing playback
+  // reads the actual deployed files, with no tester pass or live synthesis.
+  const samples = [
+    { key: 'w_first1', label: 'Welcome' },
+    { key: 't-bdb59f23_q', label: 'Cow question' },
+    { key: 'star_won', label: 'Star reward' },
+  ];
+  const pilot = samples.flatMap(({ key }) => p.todo.filter(l => l.kind === 'line' && l.key === key));
+  // Include only the scripted pilot lines. Never substitute the whole recording queue.
+  const followUp = new Set([
+    'w_first2', 'w_howto1', 'w_howto2', 'intro', 'found1', 'found2', 'p_bridge',
+    't-bdb59f23_a', 't-48f3f39b_q', 't-48f3f39b_a', 't-acb1e73e_q', 't-acb1e73e_a',
+    't-27ed58af_q', 't-27ed58af_a', 'v_right1', 'v_right2', 'v_close', 'v_again',
+    'heard1', 'heard2', 'time1', 'time2', 'spy_bridge1', 'spy_bridge2', 'spy_bridge3',
+    'poi_bridge_spot', 'poi_bridge_fact',
+  ]);
+  const nextLines = p.todo.filter(l => l.kind === 'line' && followUp.has(l.key));
+  const samplesReady = !pilot.length && samples.every(s => d.lines.some(l => l.key === s.key && l.kind === 'line'));
+  const batch = samplesReady ? nextLines : pilot;
+  const pilotWords = samples.map(({ key, label }) => {
+    const line = d.lines.find(l => l.kind === 'line' && l.key === key);
+    return h('p', {}, h('strong', {}, label + ' · '), line?.text ?? 'Missing from the script');
+  });
+  const playback = h('div', { id: 'pilot-result', role: 'status' });
+  const check = h('button', { class: 'quiet', id: 'pilot-play', onclick: async () => {
+    check.disabled = true;
+    playback.replaceChildren();
+    let ctx: AudioContext | undefined;
+    try {
+      ctx = new AudioContext();
+      await ctx.resume();
+      const player = clipPlayer(ctx, ctx.destination);
+      const format = await fetch('/audio/format.json', { cache: 'no-store' });
+      if (!format.ok) throw new Error();
+      const { ext } = await format.json();
+      if (ext !== 'mp3' && ext !== 'wav') throw new Error();
+      for (const { key, label } of samples) {
+        const row = h('p', {}, label + ' · Checking…');
+        playback.append(row);
+        try {
+          const res = await fetch('/audio/' + key + '.' + ext, { cache: 'no-store' });
+          if (!res.ok) { row.textContent = label + ' · HTTP ' + res.status; continue; }
+          const audio = await ctx.decodeAudioData(await res.arrayBuffer());
+          if (!audio.getChannelData(0).some(x => Math.abs(x) > 0.001)) {
+            row.textContent = label + ' · Silent file';
+            continue;
+          }
+          await player.play(audio);
+          row.textContent = label + ' · Played';
+        } catch { row.textContent = label + ' · Could not load or play'; }
+      }
+    } catch { playback.textContent = 'Check browser audio access and the deployed audio format file.'; }
+    finally { check.disabled = false; if (ctx) void ctx.close(); }
+  } }, 'Play deployed samples');
+  const sampleCard = card('Voice check', ...pilotWords,
+    h('p', { class: 'muted small' }, 'Playback uses this build’s files and spends no credits. After recording, rebuild to hear the new files here.'),
+    h('div', { class: 'toolbar' }, check, manage && batch.length && recorded && marks && m.voice
+      ? h('button', { class: 'quiet', id: 'pilot-record', onclick: () => confirm(batch, samplesReady ? 'Record the remaining pilot lines?' : 'Record only these samples?',
+          h('div', {}, ...batch.map(l => h('p', {}, l.text)))) }, (samplesReady ? 'Review remaining pilot lines (' : 'Review samples (') + batch.length + ')')
+      : null), playback);
 
   // This month's plan, in the owner's order, within the credits free to record.
   const mp = monthPlan(p.todo, left?.remaining ?? m.planCredits, reserve, m);
@@ -321,16 +382,22 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     if (listening) { listening.stop(); return; }
     const pick = now.slice().sort(() => Math.random() - 0.5).slice(0, 20);
     const ac = new AudioContext(), pl = clipPlayer(ac, ac.destination);
-    let stopped = false;
+    let played = 0, stopped = false;
     listening = { stop: () => { stopped = true; pl.stop(); } };
     listen.textContent = 'Stop';
     try {
       for (let i = 0; i < pick.length && !stopped; i++) {
         const r = pick[i];
         nowPlaying.textContent = `${i + 1} of ${pick.length}: ${r.line_key} (${r.model}): ${words.get(r.line_key) ?? ''}`;
-        try { await pl.play(await (await fetch(api.clipUrl(r.hash))).arrayBuffer()); } catch { /* a missing file: the next one */ }
+        try {
+          const res = await fetch(api.clipUrl(r.hash));
+          if (!res.ok || stopped) continue;
+          const audio = await res.arrayBuffer();
+          if (stopped) break;
+          await pl.play(audio); played++;
+        } catch { /* a missing file: the next one */ }
       }
-      if (!stopped) nowPlaying.textContent = `Played ${pick.length} lines.`;
+      if (!stopped) nowPlaying.textContent = `Played ${played} lines.${played < pick.length ? ' Failed to play ' + (pick.length - played) + '.' : ''}`;
     } finally { listening = null; listen.textContent = 'Listen through'; void ac.close(); }
   } }, 'Listen through');
   const listenCard = card('Listen through', h('p', { class: 'muted' }, `Plays ${Math.min(20, now.length) || 20} random recorded lines in a row, with the same loudness, trimming and crossfade as the game.`),
@@ -358,7 +425,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   draw();
   const lines = card('Lines', h('p', { class: 'muted' }, `${int(d.lines.length)} lines and names. Final lines use the best model; drafts the fast one. Marking a line final queues its best-model recording.`), search, list);
 
-  return h('div', {}, head, credits, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
+  return h('div', {}, head, credits, sampleCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
 }
 type MonthRow = ReturnType<typeof monthPlan>['steps'][number];
 
