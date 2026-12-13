@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="disc"><circle cx="50" cy="50" r="50"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#97ddff"/><stop offset="1" stop-color="#fff6c4"/></linearGradient>
+  </defs>
+  <g clip-path="url(#disc)" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="50" cy="50" r="50" fill="url(#sky)"/>
+    <circle fill="#ffda62" cx="72" cy="26" r="13"/><path fill="#198fcc" d="M0 66Q18 58 52 65T100 63V100H0Z"/><path fill="#4ed5df" d="M0 83Q28 70 64 79T100 76V100H0Z"/><path stroke="white" stroke-width="4" d="M15 72h16m20 15h19"/>
+    <path fill="#e54b40" d="M33 37V15H48V37Z"/><path fill="white" d="M15 60V39H28V28H70V40H82V60Z"/>
+    <path stroke="#27598a" stroke-width="7" d="M27 48H32M45 48H50M63 48H68"/>
+    <path fill="#293b78" d="M6 57H94L78 77H20Z"/><path stroke="#f95848" stroke-width="6" d="M21 71H81"/>
+  </g>
+</svg>

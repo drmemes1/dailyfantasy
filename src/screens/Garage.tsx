@@ -183,7 +183,16 @@ export function Garage(p: GarageProps) {
       </div>
       <div id="places"><span className="label">Places we've learned about · {p.places.length}</span>
         {p.places.length
-          ? <div className="shapes" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>{p.places.slice().reverse().slice(0, 24).map(x => <span key={x.type + x.name} className="placechip" style={{ background: '#fff', borderRadius: 18, padding: '10px 16px', display: 'flex', flexDirection: 'column', fontSize: 17 }}><b>{x.name}</b><small style={{ opacity: .7 }}>{x.type === 'landmark' ? 'Landmark' : (x.type.charAt(0).toUpperCase() + x.type.slice(1)).replace(/_/g, ' ')}</small></span>)}</div>
+          ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>{p.places.slice().reverse().slice(0, 24).map(x => (
+            <span key={x.type + x.name} className="placechip" style={{ background: '#fff', color: '#1f2440', borderRadius: 18, padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 12, fontSize: 17, maxWidth: '100%' }}>
+              <img alt="" loading="lazy" width="52" height="52" style={{ flex: 'none' }}
+                src={'assets/discoveries/' + encodeURIComponent(x.type) + '.svg'} onError={e => { e.currentTarget.hidden = true; }} />
+              <span style={{ display: 'grid', overflowWrap: 'anywhere' }}>
+                <b>{x.name}</b>
+                <small style={{ opacity: .7 }}>{(x.type.charAt(0).toUpperCase() + x.type.slice(1)).replace(/_/g, ' ')}</small>
+              </span>
+            </span>
+          ))}</div>
           : <div className="sub">When Juniper spots a real place, say yes to its fun fact and it joins your collection here.</div>}
       </div>
     </div>
