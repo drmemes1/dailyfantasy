@@ -326,6 +326,7 @@ module.exports = [
     const p = await open(b, U, '?sim=sample');
     await home(p);
     const ids = await p.evaluate(async () => {
+      await GrooEngine.loadTogether();
       const places = await (await fetch('places.json')).json();
       const kinds = [...new Set([...Object.keys(KINDS), ...places.types.map(t => t.id), 'landmark'])];
       for (const kind of kinds) {

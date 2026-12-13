@@ -251,7 +251,28 @@ const Together = (() => {
     s.onerror = () => { vp = null; s.remove(); no(new Error('voiceplay.js did not load')); };
     document.head.appendChild(s);
   });
-  return { begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, voicePlay, quiet: () => !!pace && pace.quiet() };
+  // The original map symbol or Juniper stays visible until the local picture loads.
+  function illustrate(el, kind) {
+    const img = new Image();
+    img.alt = ''; img.className = 'discovery'; img.hidden = true;
+    img.onload = () => { img.hidden = false; };
+    el.appendChild(img);
+    img.src = 'assets/discoveries/' + encodeURIComponent(kind) + '.svg';
+  }
+  return { illustrate, begin, rollCall, choose, announce, encounterOk, fired, spotted, play, setQuiet, moments, log: () => log, sayName, spoken, voicePlay, quiet: () => !!pace && pace.quiet() };
 })();
 // Fetched when a trip starts (GrooEngine.loadTogether), never at start-up (RULES.md section 2, Start-up code).
 window.GrooTogether = Together;
+
+// I Spy presentation runs only during a trip.
+async function spyMoment(kind){
+  lastSpyT=T();Together.spotted();
+  const n=(spyTurn[kind]=(spyTurn[kind]||0)%3+1);
+  say('Spotted '+(here.kind===kind&&here.name?here.name:KINDS[kind])+'!',kind);
+  await sparkle();await clip('spy_'+kind+n);
+  spotted++;save();draw();
+  if(spotted%10===0)await clip('spy_ten');
+  say('Watching for treasure');lastSpyT=T();
+}
+// A short, soft two-note sparkle, gentler than the treasure chime.
+function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.25,n+d+.02);g.gain.exponentialRampToValueAtTime(.001,n+d+.5);o.connect(g).connect(ctx.destination);o.start(n+d);o.stop(n+d+.55)}return wait(600)}

@@ -126,7 +126,7 @@ export function style(o: Opts) {
     src('building', ['all'], { id: 'building-edge', type: 'line', minzoom: 15, paint: { 'line-color': c(p, 'buildingEdge'), 'line-width': 1 } });
     src('building', ['all'], { id: 'building', type: 'fill-extrusion', minzoom: 15, paint: {
       ...(night ? { 'fill-extrusion-pattern': 'm2windows-night' } : { 'fill-extrusion-color': ['case', ['>=', h, 30], c(p, 'tall'),
-        ['match', ['%', ['round', ['*', h, 3]], 5], 1, c(p, 'terracotta'), 2, c(p, 'lilac'), c(p, 'building')]] }),
+        ['match', ['%', ['round', ['*', h, 3]], 5], 1, c(p, 'buildingEdge'), 2, c(p, 'sand'), c(p, 'building')]] }),
       'fill-extrusion-height': ['*', ['min', h, 80], 0.85], 'fill-extrusion-base': ['*', ['min', ['coalesce', ['get', 'render_min_height'], 0], 80], 0.85],
       'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true } });
   }
@@ -243,6 +243,14 @@ const CSS = `
 @media(min-width:1001px){
  #game.mapv2 #next{width:min(520px,42vw)}
  #game.mapv2 #lines{max-width:calc(29vw - 36px)}
+}
+/* Keep the mic and GPS panel clear of Ask Groo, including wrapped location messages. */
+@media(max-width:1000px){
+ #game.mapv2.parked #lines{max-width:calc(100% - 216px)}
+}
+@media(max-width:640px){
+ #game.mapv2.parked #askbtn{bottom:150px}
+ #game.mapv2.parked #lines{max-width:calc(100% - 188px);font-size:12px;gap:2px;padding:6px 8px}
 }
 @media(max-height:540px){
  #game.mapv2 #next{bottom:22px;width:min(380px,58vw);padding:6px 16px;gap:4px}
