@@ -674,10 +674,10 @@ function make(h: Host) {
       const opener = async (ch: Chosen | null) => {
         if (!ch) prize = deck('prize').draw(live().filter(i => i.data.kind === 'prize' && i.weight > 0)) ?? null;
         const p = prize as (Item & { weight: number }) | null;
-        const name = ch ? ch.name : p ? p.text : 'Treasure!', art = ch ? ch.art : (p?.data.emoji as string) ?? ICON[t.rarity];
+        const name = ch ? ch.name : p ? p.text : 'Treasure!';
         h.say(name);
         lastOpening = { rarity: t.rarity, name, reveal: Math.round(performance.now() - t0), voice: 0, game: 0, light: lite, approached: !!t.near };
-        const shown = reveal(h.stage, h.car, { rarity: t.rarity, name, art, light: lite });
+        const shown = reveal(h.stage, h.car, { rarity: t.rarity, name, game: ch?.game.id, light: lite });
         await wait(650);
         lastOpening.voice = Math.round(performance.now() - t0);
         if (got) { const from = carPoint(); if (from) void flyGems(h.stage, from, counter, before, before + n, lite); }

@@ -41,7 +41,7 @@ function drive(rarity, extra = {}) {
     c.ok(!!opened, `the car reached the chest and it opened (${opened ? opened.name : 'not opened'})`);
     if (opened) {
       c.ok(opened.rarity === rarity, 'the chest of the rarity asked for');
-      c.ok(!!sawReveal && /!$/.test(sawReveal), `a centre-screen reveal named it: "${sawReveal}"`);
+      c.ok(!!sawReveal && /!$/.test(sawReveal), `a side reveal named it: "${sawReveal}"`);
       c.ok(!shownOver, 'the reveal never covers the car');
       c.ok(opened.game <= 4000, `the game begins within 4 seconds (${opened.game} ms; reveal at ${opened.reveal}, Juniper at ${opened.voice})`);
       if (extra.simple) c.ok(opened.light, 'the simple map plays the lighter version');
