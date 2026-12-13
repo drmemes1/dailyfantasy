@@ -5,6 +5,43 @@ const { open, startTrip } = require('./lib');
 const setTester = (p, t) => p.evaluate(async t => { if (GrooEngine.saved.ready) await GrooEngine.saved.ready; GrooEngine.saved.set('tester', t); }, t);
 
 module.exports = [
+  ['Studio voice check: three samples, deployed files and no automatic recording', async (b, U, c) => {
+    const p = await open(b, U, 'admin?demo#/voice');
+    await p.waitForSelector('#pilot-record');
+    const requests = [];
+    p.on('request', r => { if (r.method() === 'POST') requests.push(r.url()); });
+    await p.click('#pilot-record');
+    const terms = await p.textContent('.modal');
+    c.ok(/3 lines, 169 characters/.test(terms) && terms.includes('What sound does a cow make?'), 'sample confirmation contains only the three pilot lines');
+    await p.click('.modal footer button:has-text("Cancel")');
+    await p.route('**/audio/format.json', r => r.fulfill({ json: { ext: 'mp3' } }));
+    await p.route('**/audio/w_first1.mp3', r => r.fulfill({ status: 404 }));
+    await p.route('**/audio/t-bdb59f23_q.mp3', r => r.fulfill({ body: 'bad audio' }));
+    // A short synthetic WAV. The game decodes from the bytes, independent of the extension.
+    const wav = Buffer.alloc(44 + 1600);
+    wav.write('RIFF'); wav.writeUInt32LE(wav.length - 8, 4); wav.write('WAVEfmt ', 8);
+    wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(1600, 40);
+    for (let j = 0; j < 800; j++) wav.writeInt16LE(Math.round(5000 * Math.sin(j / 3)), 44 + 2 * j);
+    await p.route('**/audio/star_won.mp3', r => r.fulfill({ body: wav, contentType: 'audio/wav' }));
+    await p.click('#pilot-play');
+    await p.waitForSelector('#pilot-play:enabled');
+    const report = await p.textContent('#pilot-result');
+    c.ok(report.includes('HTTP 404') && report.includes('Could not load or play') && report.includes('Star reward · Played'), 'missing and invalid audio are distinguished from successful playback: ' + report);
+    c.ok(!requests.length, 'sample review and playback made no paid requests');
+    // Only the in-memory Studio demo may exercise confirmation here.
+    if (await p.isVisible('.demo-note')) {
+      await p.click('#pilot-record');
+      await p.click('.modal footer button.primary');
+      await p.click('.progress button:has-text("Refresh")');
+      await p.waitForSelector('#pilot-record:has-text("27")');
+      await p.click('#pilot-record');
+      c.ok(/27 lines, 1,868 characters/.test(await p.textContent('.modal')), 'the second batch contains only the remaining pilot lines');
+      c.ok(!requests.length, 'demo recording stays local');
+    } else c.ok(false, 'expected a demo session');
+    await p.close();
+  }],
   ['listening: on for everyone, the recognizer downloads on the start screen, from our own domain, and nothing is sent', async (b, U, c) => {
     // No tester mode: on-device listening is on by default (owner's decision, December 2026). The model starts
     // downloading on the start screen, while parked, and answers are loudness-only until it is ready.
