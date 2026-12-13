@@ -322,9 +322,24 @@ module.exports = [
     await p.close();
   }],
 
+  ['Juniper’s trail: a screen without WebGL still shows the family ride', async (b, U, c) => {
+    const p = await open(b, U, '?sim=sample', { before: page => page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+        return kind.startsWith('webgl') ? null : get.call(this, kind, ...args);
+      };
+    }) });
+    await startTrip(p);
+    await p.waitForFunction(() => document.querySelector('#notetext').textContent.includes('Map unavailable'));
+    c.ok(await p.isVisible('#trailride canvas') && !await p.isVisible('#map'), 'the trail replaces the unavailable map');
+    c.ok(await p.isVisible('#next'), 'treasure progress stays visible');
+    await p.close();
+  }],
+
   ['map switched off: nothing is fetched from the map server', async (b, U, c) => {
     const p = await open(b, U, '?sim=sample&speed=10'); await startTrip(p, { mode: 'e', map: false });
     await p.waitForTimeout(8000);
+    c.ok(await p.isVisible('#trailride canvas'), 'the chosen ride appears when the map is off');
     c.ok(![...p.hosts].some(h => /openfreemap/.test(h)), 'no requests to OpenFreeMap');
     c.ok((await p.textContent('#notetitle')) === 'The map is off', 'the note says the map is off');
     await p.close();

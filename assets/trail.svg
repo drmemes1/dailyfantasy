@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#93d8ed"/><stop offset=".55" stop-color="#fff4cb"/>
+    </linearGradient>
+    <g id="pine">
+      <path stroke="#745644" stroke-width="10" d="M0 0v-48"/>
+      <path fill="#247965" d="M0-132l-33 66h13l-26 48q46 10 92 0L20-66h13Z"/>
+      <path fill="#39977a" d="M0-132l-33 66h13l-26 48 46-12Z"/>
+    </g>
+    <g id="grove"><use href="#pine" transform="translate(-54 -4) scale(.65)"/><use href="#pine"/><use href="#pine" transform="translate(46 8) scale(.48)"/></g>
+    <path id="cloud" fill="white" opacity=".85" d="M0 0a30 30 0 0 1 35-30 52 52 0 0 1 100 4A27 27 0 0 1 170 0Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v800H0z"/>
+  <circle cx="923" cy="196" r="72" fill="#ffdf86" stroke="#fff1bd" stroke-width="14"/>
+  <use href="#cloud" x="130" y="194"/><use href="#cloud" x="940" y="241"/>
+  <path fill="#80bfae" d="M0 305Q120 170 340 305T720 300T1200 266V800H0Z"/>
+  <path fill="#a4d582" d="M0 265Q280 372 652 320T1200 330V800H0Z"/>
+  <path fill="#69b98c" d="M0 340Q300 305 590 360T1200 316V800H0Z"/>
+  <use href="#grove" x="138" y="391"/><use href="#grove" x="1070" y="376"/>
+  <use href="#grove" transform="translate(374 384) scale(.56)"/><use href="#grove" transform="translate(806 394) scale(.7)"/>
+  <path fill="#ffdfa4" stroke="#ffecc5" stroke-width="9" d="M0 419h1200v84H0z"/>
+  <path fill="#99cf88" d="M0 536Q310 488 638 550T1200 519V800H0Z"/>
+  <use href="#grove" transform="translate(116 666) scale(1.45)"/><use href="#grove" transform="translate(1110 680) scale(1.6)"/>
+</svg>
