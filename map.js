@@ -116,6 +116,7 @@ const WorldMap = (() => {
     map.on('styleimagemissing', e => { const [kind, mode] = e.id.split('-'); if (kind === 'trees' || kind === 'waves') map.addImage(e.id, patternData(kind, world.palette[mode] || pal())); });
     dark.addEventListener('change', () => map.setStyle(style()));
     if (window.GrooMapStyle) GrooMapStyle.hook(map, { world, mode: () => (dark.matches ? 'night' : 'day'), simple: () => simple });
+    fpsT = performance.now();
     requestAnimationFrame(countFrames);
   }
   // ---------- things to spot beside the road: small calm sparkles, collected by driving past ----------
@@ -161,7 +162,7 @@ const WorldMap = (() => {
       if (!document.hidden && map) {
         fpsNow = f;
         slow = f < (v2() ? 30 : 20) ? slow + 1 : 0;
-        if (slow >= 6 && !simple && styleChoice === 'auto') setSimple(true);
+        if ((slow >= 6 || f < 5) && !simple && styleChoice === 'auto') setSimple(true);
         if (SHOW_FPS) { let b = document.getElementById('fps'); if (!b) { b = document.createElement('div'); b.id = 'fps'; b.style.cssText = 'position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:9;background:#1f2440;color:#fff;font:800 18px Nunito,sans-serif;padding:6px 14px;border-radius:14px'; el.parentNode.appendChild(b); }
           b.textContent = Math.round(f) + ' frames a second · ' + (simple ? 'simple' : 'full') + ' map'; }
       }
@@ -189,6 +190,7 @@ const WorldMap = (() => {
   function setExplore(on, car) {
     if (tier !== 'gl' || !map || exploring === on) return exploring;
     exploring = on;
+    stillView = '';
     if (on) {
       if (car) {   // the car stays where it is on the map while the map moves
         const d = document.createElement('div'); d.className = 'you'; const i = new Image(); i.src = car.src; i.style.width = car.width + 'px'; d.appendChild(i);
@@ -204,14 +206,22 @@ const WorldMap = (() => {
   const zoomBy = d => { if (map && exploring) map.easeTo({ zoom: map.getZoom() + d, duration: 400 }); };
   const centre = () => { if (!map) return null; const c = map.getCenter(); return { lat: c.lat, lon: c.lng, zoom: map.getZoom() }; };
 
+  // The GPS poll also fires when parked. Avoid starting another second of WebGL
+  // rendering for an unchanged view, especially on slow in-car graphics hardware.
+  let stillView = '';
   function follow(lat, lon, heading, mph) {
     if (!tier || exploring) return;
     if (heading != null) { const d = ((heading - bear + 540) % 360) - 180; if (Math.abs(d) > 3) bear = (bear + Math.max(-20, Math.min(20, d)) + 360) % 360; }
-    zoom += (Math.min(zcap, v2() ? (mph < 20 ? 17 : mph < 45 ? 16.6 : 16) : (mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3)) - zoom) * 0.15;
+    const target = Math.min(zcap, v2() ? (mph < 20 ? 17 : mph < 45 ? 16.6 : 16) : (mph < 20 ? 16.6 : mph < 45 ? 16 : 15.3));
+    const still = mph < 1.2;
+    zoom = still ? target : zoom + (target - zoom) * 0.15;
     if (tier === 'gl' && !map && el.clientWidth > 0) makeGL(lat, lon);   // only once the map area is on screen, so it gets the right size
     if (tier === 'gl' && map) {
       const h = el.clientHeight || 600;
-      map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: pitch(), padding: { top: h * (v2() ? 0.36 : 0.16), bottom: 0, left: 0, right: 0 }, duration: 1000, easing: t => t, essential: true });
+      const key = still ? [lat.toFixed(5), lon.toFixed(5), bear, zoom, pitch(), h].join('/') : '';
+      if (key && key === stillView) return;
+      stillView = key;
+      map.easeTo({ center: [lon, lat], bearing: bear, zoom, pitch: pitch(), padding: { top: h * (v2() ? 0.36 : 0.16), bottom: 0, left: 0, right: 0 }, duration: still ? 0 : 1000, easing: t => t, essential: true });
     }
   }
 

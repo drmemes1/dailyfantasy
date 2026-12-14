@@ -324,7 +324,7 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
   // Highlights drift slowly: the picture moves a pixel at a time.
   let shift = 0;
   timers.push(window.setInterval(() => {
-    if (h.simple() || document.hidden) return;
+    if (h.simple() || document.hidden || game?.classList.contains("parked")) return;
     const id = 'm2glint-' + h.mode();
     if (!map.hasImage || !map.hasImage(id)) return;
     shift = (shift + 1) % 440;
