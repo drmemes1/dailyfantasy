@@ -19,3 +19,9 @@
 Use Studio to draft and review varied prompts once, then reuse recorded clips on every device. The six conversation prompts and follow-ups, passenger hand game, wraps, and directions do not need language model calls. Prioritize recording the most frequent prompts, then expand based on coverage. Use local synthesis for nonverbal effects.
 
 The normal production voiceAi flag was off at review. The server uses Anthropic, with a configurable live model, filtering, a tester cap and a cache for certain repeated turns. The app's own price constants are estimates. Verify actual model access and billing before relying on those estimates. Test a single synthetic adult interaction on an approved tester account before enabling any paid live fallback. Keep child audio, trip coordinates and destination queries out of prompts.
+
+## Trip stamps and the tailpipe gag
+
+When surprises are enabled, passing a place or spotting a roadside feature awards an illustrated stamp. Open the parked Garage to see counts by category for this ride. The album is memory-only. The regular game’s separate collection and optional journal still follow their existing settings.
+
+The existing shuffled gag deck contains four fart cards. Each has a different locally synthesized sound and a smiling puff. The car takes the blame. These four cards stay out of quiet time and guided rides, respect Silly sounds, and wait at least five game minutes between plays. There is no extra audio download, voice generation, microphone window or gameplay reward.

@@ -29,15 +29,31 @@ function osc(ctx: Ctx, type: OscillatorType, f: number) { const o = ctx.createOs
 function filt(ctx: Ctx, type: BiquadFilterType, f: number, q = 1) { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; }
 function run(n: AudioScheduledSourceNode, t: number, len: number) { n.start(t); n.stop(t + len + 0.05); }
 
+// Four short reed-like sounds. The deck already shuffles the four car jokes.
+export const TOOTS = [
+  [[0,110,62,.85]],
+  [[0,145,82,.38],[.48,109,59,.45]],
+  [[0,83,51,1.05]],
+  [[0,182,118,.43]],
+] as const;
+function toot(ctx: Ctx, out: AudioNode, start: number, variation: number) {
+  let end = 0;
+  for (const [offset,high,low,len] of TOOTS[variation] ?? TOOTS[0]) {
+    const t = start + offset;
+    const o = osc(ctx,'sawtooth',high), flutter = osc(ctx,'sine',high/5);
+    const depth = ctx.createGain(), lp = filt(ctx,'lowpass',high*4,3);
+    flutter.frequency.exponentialRampToValueAtTime(low/5,t+len);
+    depth.gain.value = low*.42; flutter.connect(depth).connect(o.frequency);
+    o.frequency.setValueAtTime(high,t); o.frequency.exponentialRampToValueAtTime(low,t+len);
+    o.connect(lp).connect(env(ctx,out,t,.82,.04,len*.55,len*.32));
+    run(o,t,len); run(flutter,t,len); end = offset+len+.06;
+  }
+  return end;
+}
+
 /** Each sound: draws itself from time t into out, and returns how long it lasts in seconds. */
 const MAKE: Record<Sound, (ctx: Ctx, out: AudioNode, t: number) => number> = {
-  fart(ctx, out, t) {
-    const o = osc(ctx, 'sawtooth', 95), lfo = osc(ctx, 'sine', 23), depth = ctx.createGain(), lp = filt(ctx, 'lowpass', 420, 4);
-    depth.gain.value = 28; lfo.connect(depth).connect(o.frequency);
-    o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(62, t + 0.8);
-    o.connect(lp).connect(env(ctx, out, t, 0.9, 0.03, 0.55, 0.25));
-    run(o, t, 0.85); run(lfo, t, 0.85); return 0.9;
-  },
+  fart: (ctx,out,t) => toot(ctx,out,t,0),
   burp(ctx, out, t) {
     const o = osc(ctx, 'square', 130), lfo = osc(ctx, 'sine', 14), am = ctx.createGain(), lp = filt(ctx, 'lowpass', 700, 6);
     o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(78, t + 0.6);
@@ -139,13 +155,13 @@ const MAKE: Record<Sound, (ctx: Ctx, out: AudioNode, t: number) => number> = {
 export const SOUND_NAMES = Object.keys(MAKE) as Sound[];
 
 /** Plays a sound at a level from 0 to 1 (never above CAP). Resolves when it has finished. */
-export function play(ctx: Ctx, name: Sound, level = 1): Promise<void> {
+export function play(ctx: Ctx, name: Sound, level = 1, variation = 0): Promise<void> {
   const make = MAKE[name];
   if (!make || !ctx) return Promise.resolve();
   const t = ctx.currentTime + 0.02, master = ctx.createGain();
   master.gain.setValueAtTime(0, t);
   master.gain.linearRampToValueAtTime(Math.min(CAP, CAP * level), t + FADE_IN);   // the fade-in, on every sound
   master.connect(ctx.destination);
-  const len = make(ctx, master, t);
+  const len = name === 'fart' ? toot(ctx,master,t,variation) : make(ctx, master, t);
   return new Promise(ok => setTimeout(() => { try { master.disconnect(); } catch { /* already gone */ } ok(); }, (len + 0.1) * 1000));
 }
