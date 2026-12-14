@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groo · Private discoveries</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><strong><i>✦</i> groo</strong><span id="mode">Private discoveries</span><b id="stars">★ 0</b></header>
+<main>
+<section id="sky" aria-label="North-up landmark map">
+  <div id="dial"><div id="pins"></div><span id="you">🚙</span><b>N</b></div>
+  <div id="range">Landmark explorer</div>
+</section>
+<section id="story">
+  <div id="setup">
+    <div id="postcards" aria-hidden="true"></div><h1>What’s nearby?</h1>
+    <p id="intro">Loading the same landmark pack for every family…</p>
+    <label for="goal">Track a landmark while you ride</label>
+    <select id="goal" autocomplete="off"><option value="">Just explore</option></select>
+    <button id="start" disabled>Use my location</button>
+    <button id="tour" disabled>Try a tour without GPS</button>
+    <footer>Start while parked. Groo checks location on this device and saves no trip. No microphone or online map tiles. Your browser’s location service may use the network.</footer>
+    <a href="/">Back to Groo</a>
+  </div>
+  <div id="trip" hidden>
+    <small id="distance"></small>
+    <div aria-live="polite"><img id="art" alt="" hidden><h1 id="name"></h1><p id="fact"></p></div>
+    <footer id="status"></footer>
+    <button id="end">End and clear trip</button>
+  </div>
+</section>
+</main>
+<footer>Places from Wikidata · Straight-line distances only · For passengers, not driving directions</footer>
+<script src="private-pack.js"></script>
+<script type="module" src="./src/nearby/main.ts"></script>
+</body>
+</html>
