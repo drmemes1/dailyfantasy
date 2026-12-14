@@ -356,10 +356,11 @@ module.exports = [
       const o = await p.evaluate(() => {
         const r = id => document.querySelector(id).getBoundingClientRect();
         const hit = (x, y) => x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom;
-        const a = r('#lines'), k = r('#menubtn'), n = r('#next');
-        return hit(a, k) || hit(k, n) || hit(a, n);
+        const k = r('#menubtn'), n = r('#next');
+        return hit(k, n);
       });
       c.ok(!o, `${name}: nothing overlaps`);
+      c.ok(!await p.isVisible("#lines"), "mic and location diagnostics stay off the map");
       c.ok(!await p.$('#askbtn,#explorebtn,#ask'), 'no separate Ask or Explore controls');
       await p.close();
     }
