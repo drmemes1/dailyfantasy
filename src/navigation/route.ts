@@ -5,7 +5,7 @@ type Maneuver = { type: string; modifier?: string; exit?: number };
 type Step = { geometry: { coordinates: Point[] }; maneuver: Maneuver; name: string; duration: number };
 type Segment = { a: Point; b: Point; length: number; at: number; step: number };
 export type Route = {
-  label: string; points: Point[]; segments: Segment[]; metres: number; seconds: number;
+  spoken?: boolean; label: string; points: Point[]; segments: Segment[]; metres: number; seconds: number;
   steps: { at: number; instruction: string; seconds: number }[];
 };
 const valid = (p: Point) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
@@ -34,7 +34,8 @@ export function instruction(m: Maneuver, name: string) {
   if (['roundabout','rotary','roundabout turn'].includes(m.type)) return (m.exit ? 'Take exit ' + m.exit + ' at the roundabout' : 'Enter the roundabout') + road;
   if (m.type.startsWith('exit ')) return 'Exit the roundabout' + road;
   if (m.type === 'off ramp') return 'Take the exit' + (mod.includes('left') ? ' left' : mod.includes('right') ? ' right' : '') + road;
-  if (m.type === 'merge') return 'Merge ' + mod + road;
+  if (m.type === 'on ramp') return 'Take the ramp' + (mod.includes('left') ? ' left' : mod.includes('right') ? ' right' : '') + road;
+  if (m.type === 'merge') return 'Merge' + (mod.includes('left') ? ' left' : mod.includes('right') ? ' right' : '') + road;
   if (m.type === 'fork') return 'Keep ' + mod + road;
   if (mod === 'uturn') return 'Make a U-turn' + road;
   if (m.type === 'new name' || !mod || mod === 'straight') return name ? 'Continue on ' + name : 'Continue straight';
@@ -89,7 +90,7 @@ export function match(route: Route, point: Point, previous = 0, maxAdvance = Inf
   if (!next) return null;
   const remaining = Math.max(0, next.at - along);
   const seconds = route.seconds-next.seconds+(next.seconds-step.seconds)*remaining/Math.max(.01,next.at-step.at);
-  return { along, remaining, seconds, left: route.metres-along, instruction: next.instruction };
+  return { step:best.step, along, remaining, seconds, left: route.metres-along, instruction: next.instruction };
 }
 export const distance = (m: number) => m < 160 ? Math.max(0,Math.round(m*3.28084/25)*25) + ' ft' : (m/1609.344).toFixed(1) + ' mi';
 export const duration = (s: number) => Math.max(1, Math.round(s/60)) + ' min';

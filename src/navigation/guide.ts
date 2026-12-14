@@ -1,3 +1,4 @@
+import { cue, speaker } from './cues';
 import { distance, duration, match, type Route } from './route';
 import type { Fix } from '../engine/world';
 type MapView = {
@@ -15,10 +16,10 @@ export function guide(route: Route) {
   panel.innerHTML = '<strong></strong><span></span>';
   document.getElementById('game')!.append(panel);
   const title = panel.querySelector('strong')!, details = panel.querySelector('span')!;
-  const line = 'groo-route';
+  const line = 'groo-route', voice = speaker(!!route.spoken);
   let along = 0, last = 0, done = false, map: MapView | null = null;
   function remove() {
-    panel.remove();
+    voice.stop(); panel.remove();
     if (map?.getSource(line)) {
       for (const id of [line,line+'-edge']) if (map.getLayer(id)) map.removeLayer(id);
       map.removeSource(line);
@@ -37,16 +38,24 @@ export function guide(route: Route) {
     }
     if (done) return;
     if (!fix || fix.accuracy > 40) {
+      voice.stop();
       title.textContent = 'Waiting for GPS'; details.textContent = 'Directions paused'; return;
     }
     const hit = match(route,[fix.lon,fix.lat],along,last ? Math.max(120,(fix.at-last)*.06) : Infinity);
     if (!hit) {
+      voice.stop();
       title.textContent = 'Off route'; details.textContent = 'Directions paused · No new location sent'; return;
     }
     along = hit.along; last = fix.at;
     if (hit.left < 30) {
+      voice.announce(Infinity,'Your destination is nearby.');
       title.textContent = 'Destination nearby'; details.textContent = 'Guidance complete'; done = true;
       return;
+    }
+    const stage = cue(hit.remaining,fix.mph || 0);
+    if (stage && !document.querySelector('#card.listening,#beat.listening')) {
+      const ahead = hit.remaining < 9 ? '' : 'In ' + distance(hit.remaining).replace(' ft',' feet').replace(' mi',' miles') + ', ';
+      voice.announce(hit.step*3+stage, ahead + hit.instruction);
     }
     title.textContent = (hit.remaining < 9 ? 'Now' : distance(hit.remaining)) + ' · ' + hit.instruction;
     const eta = new Date(Date.now()+hit.seconds*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});

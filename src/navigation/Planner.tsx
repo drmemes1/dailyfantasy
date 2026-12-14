@@ -1,3 +1,4 @@
+import { localVoice } from './cues';
 import { RouteArt } from './RouteArt';
 import { useEffect, useRef, useState } from 'react';
 import { directions, distance, duration, search, type Destination, type Route } from './route';
@@ -5,6 +6,12 @@ import { directions, distance, duration, search, type Destination, type Route } 
 import type { Fix } from '../engine/world';
 
 export function Planner({ close, start, currentFix }: { currentFix?: () => Fix | null; close: () => void; start: (r: Route) => void }) {
+  const [voice, setVoice] = useState(()=>!!localVoice()), [spoken, setSpoken] = useState(true);
+  useEffect(()=>{
+    const check = () => setVoice(!!localVoice());
+    window.speechSynthesis?.addEventListener('voiceschanged',check);
+    return () => window.speechSynthesis?.removeEventListener('voiceschanged',check);
+  },[]);
   const [allowed, consent] = useState(false), [text, type] = useState('');
   const [choices, results] = useState<Destination[]>([]), [route, preview] = useState<Route>();
   const [busy, working] = useState(false), [message, say] = useState('');
@@ -57,6 +64,8 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
       {route ? <>
         <b>{route.label}</b>
         <RouteArt route={route}/>
+        {voice ? <label className="fr-tick"><input type="checkbox" checked={spoken} onChange={e=>setSpoken(e.target.checked)}/>Speak turns with this device’s English voice</label>
+          : <span>Visual directions only. No on-device English voice found.</span>}
         <h2>{distance(route.metres)} · about {duration(route.seconds)}</h2>
         <span>Estimate without traffic. Follow posted signs. If you go off route, Groo pauses directions without sending another location.</span>
       </> : <>
@@ -69,7 +78,7 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
         {choices.map((d,i)=><button type="button" className="fr-link" key={i} disabled={busy} onClick={()=>lookup(d)}>{d.label}</button>)}
       </>}
       <div className="fr-btns">
-        {route && <button className="go" onClick={()=>start(route)}>Start guided ride</button>}
+        {route && <button className="go" onClick={()=>start({...route,spoken:voice && spoken})}>Start guided ride</button>}
         {route && <button onClick={reset}>Change</button>}
         <button onClick={()=>{reset();close();}}>Cancel</button>
       </div>

@@ -22,3 +22,22 @@ test('roundabouts and ramps',()=>{
   expect(instruction({type:'roundabout',exit:2},'Main')).toContain('exit 2');
   expect(instruction({type:'off ramp',modifier:'slight right'},'')).toBe('Take the exit right');
 });
+
+import {cue, speaker} from '../../src/navigation/cues';
+import { vi } from 'vitest';
+test('two local announcements per maneuver at most and never use a remote voice',()=>{
+  const words:string[]=[];
+  const voices=[{lang:'en-US',localService:false}];
+  vi.stubGlobal('window',{speechSynthesis:{getVoices:()=>voices,speak:(u:{text:string})=>words.push(u.text),cancel:()=>{}}});
+  vi.stubGlobal('SpeechSynthesisUtterance',class {constructor(public text:string){}});
+  try {
+    const voice=speaker(true);
+    voice.announce(1,'No voice');
+    voices.push({lang:'en-US',localService:true});
+    voice.announce(1,'Turn right');voice.announce(1,'Repeat');
+    voice.announce(2,'Right now');voice.announce(1,'Old');
+    voice.announce(4,'Turn left');
+    expect(words).toEqual(['Turn right','Right now','Turn left']);
+    expect([cue(650,50),cue(250,50),cue(48,50)]).toEqual([0,1,2]);
+  } finally {vi.unstubAllGlobals();}
+});

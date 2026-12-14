@@ -48,3 +48,23 @@ module.exports.push(['Garage wrap purchase',async(b,U,c)=>{
     c.ok(await p.evaluate(()=>Cars.ride().wrap==='sunburst') && await balance()===3 && !p.errs.length,'wrap and balance survive reload ' + p.errs.join(' '));
   } finally {await p.close();}
 }]);
+module.exports.push(['Direct touch map',async(b,U,c)=>{
+ const p=await open(b,U,'?sim=park&speed=2&energy=calm',{hasTouch:true,viewport:{width:390,height:844}});
+ try{
+   await home(p);await p.click('#play');
+   await p.waitForFunction(()=>WorldMap.gl()?.dragPan.isEnabled() && !Groo.engine.session.busy(),null,{timeout:65000});
+   c.ok(!await p.$('#askbtn,#explorebtn,#ask,#mask'), 'no Ask or Explore control');
+   const cd=await p.context().newCDPSession(p);
+   const send=(type,xs)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:xs.map((x,id)=>({x,y:360,id}))});
+   const centre=await p.evaluate(()=>WorldMap.centre());
+   await send('touchStart',[100]);for(const x of [125,155,190,220]) await send('touchMove',[x]);await send('touchEnd',[]);
+   await p.waitForTimeout(700);
+   const after=await p.evaluate(()=>WorldMap.centre());
+   c.ok(await p.isVisible('#backcar') && Math.abs(after.lon-centre.lon)+Math.abs(after.lat-centre.lat)>.00001,'one finger moves the map');
+   await send('touchStart',[150,240]);for(const x of [55,75,100,130])await send('touchMove',[195-x,195+x]);await send('touchEnd',[]);
+   await p.waitForTimeout(800);
+   c.ok(await p.evaluate(z=>WorldMap.centre().zoom>z+.2,after.zoom),'pinch spreads to zoom');
+   c.ok(await p.evaluate(()=>{E.world.push({lat:pos.la,lon:pos.lo,speed:12,heading:90,accuracy:7,at:T()});return !S.exploring()&&!WorldMap.gl().dragPan.isEnabled();}),'motion locks gestures and resumes following');
+   c.ok(!p.errs.length,'no script errors '+p.errs.join(' ').slice(0,140));
+ }finally{await p.close();}
+}]);
