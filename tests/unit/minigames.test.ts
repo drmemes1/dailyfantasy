@@ -277,3 +277,12 @@ describe('rules twice, then a reminder (docs/WELCOME.md, welcomeTiers)', () => {
     expect(t.said).toContain('mg_dice_intro');
   });
 });
+
+test.each([['hands','rock'],['chat',1]] as const)('%s chest gives participation stars without listening',async(id,item)=>{
+  const t=host();
+  t.h.loud=async()=>{throw Error('Unexpected mic')};
+  t.h.listen=async()=>{throw Error('Unexpected recognition')};
+  const result=await play(t.h,GAMES.find(g=>g.id===id)!,item,{rarity:'common',key:'test-'+id});
+  expect(result.gems).toBe(DEFAULT_CONFIG.gems.common.all);
+  expect(t.said).toContain('mg_'+id+'_finish');
+});

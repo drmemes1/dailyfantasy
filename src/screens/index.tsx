@@ -25,3 +25,6 @@ export const grownUps = (el: Element, p: GrownUpsProps) => show(el, <GrownUps {.
 export const firstVisit = (el: Element, p: FirstVisitProps) => show(el, <FirstVisit {...p} />);
 export const garage = (el: Element, p: GarageProps) => show(el, <Garage {...p} />);
 export type { BookProps, MomentsProps, HomeProps, GrownUpsProps, FirstVisitProps, GarageProps };
+
+export { guide } from '../navigation/guide';
+export function clearHome(el: Element) { roots.get(el)?.unmount(); roots.delete(el); }

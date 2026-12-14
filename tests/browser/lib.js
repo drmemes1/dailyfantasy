@@ -51,11 +51,11 @@ async function open(browser, base, query = '', opts = {}) {
   return p;
 }
 
-// Watches the page while it drives: is the Ask Groo button ever on screen while the car is really moving?
+// Watches the page while it drives: is the the parked menu button ever on screen while the car is really moving?
 // Speed is worked out from the positions themselves, not from what the game believes.
 const WATCH = `window.__v={badShows:0,shows:0,maxRealMph:0};let __lp=null;setInterval(()=>{if(!pos)return;const cur={la:pos.la,lo:pos.lo,n:performance.now(),T:T()};
  if(__lp&&cur.n-__lp.n>=1000){window.__real=miles(__lp,cur)/((cur.T-__lp.T)/3600000);__lp=cur}else if(!__lp)__lp=cur;
- if(getComputedStyle(document.querySelector('#askbtn')).display!=='none'){__v.shows++;if((window.__real||0)>1.5){__v.badShows++;__v.maxRealMph=Math.max(__v.maxRealMph,__real)}}},150)`;
+ if(getComputedStyle(document.querySelector('#menubtn')).display!=='none'){__v.shows++;if((window.__real||0)>1.5){__v.badShows++;__v.maxRealMph=Math.max(__v.maxRealMph,__real)}}},150)`;
 
 // The front page (Part A): Home, after the first visit if this browser has never been welcomed (simulated drives skip it).
 async function home(p, { name = 'Sam' } = {}) {

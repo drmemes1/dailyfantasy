@@ -69,6 +69,8 @@ const Front = (() => {
       onCollection: () => Book.openFromHome(),
       onGarage: () => { $('#setup').style.display = 'none'; Garage.show(); },   // its Back button comes back here
       onPlay: () => play(),
+      onGuide: mapOn && !SIM ? route => play(route) : undefined,
+      currentFix: () => watch?.status().usable ? watch.fix() : null,
       onGrownUps: () => { show('grown'); drawGrown(); },
     });
   }
@@ -141,7 +143,7 @@ const Front = (() => {
   function init() { ready = true; guardParked(); draw(); }
 
   // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
-  function play() { if (watch && !unlocked()) return; started = true; stopGuard(); $('#setup').style.display = 'none'; onStart(); }
+  function play(route) { if (started || watch && !unlocked()) return; started = true; stopGuard(); $('#setup').style.display = 'none'; if(route) GrooScreens.clearHome($('#home')); onStart(route); }
 
   return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play, tesla };
 })();

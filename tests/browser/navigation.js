@@ -1,0 +1,70 @@
+const {open, home} = require('./lib');
+module.exports = [['trip GPS consent and cleanup', async (b,U,c) => {
+  const calls=[];
+  const p=await open(b,U,'',{before:async page=>{
+    await page.route('https://photon.komoot.io/**', r=>{
+      calls.push(r.request().url());
+      return r.fulfill({json:{features:[{properties:{name:'Example Pier'},geometry:{coordinates:[-122.4743,37.812]}}]}});
+    });
+    await page.route('https://routing.openstreetmap.de/**', r=>{
+      calls.push(r.request().url());
+      const steps=[{maneuver:{type:'depart'},duration:90,geometry:{coordinates:[[-122.4743,37.8063],[-122.4743,37.812]]}},
+        {maneuver:{type:'arrive'},duration:0,geometry:{coordinates:[[-122.4743,37.812]]}}];
+      return r.fulfill({json:{routes:[{legs:[{steps}]}]}});
+    });
+  }});
+  try {
+    await home(p); await p.click('#directions'); await p.fill('#destination','Example Pier');
+    await p.press('#destination','Enter');
+    c.ok(!calls.length && await p.isDisabled('.fr-form .go'),'no requests before opt-in');
+    await p.check('#gpsconsent');await p.click('.fr-form .go');
+    await p.click('.fr-form .fr-link',{timeout:5000});
+    await p.getByText('Start guided ride').click({timeout:12000});
+    await p.waitForFunction(()=>document.querySelector('#guidance')?.textContent.includes('ETA'),null,{timeout:20000});
+    c.ok(calls.length===2 && !calls[0].includes('37.806') && !calls[1].includes('Example'),'only search text to Photon and coordinates to OSRM');
+    await p.click('#menubtn');await p.click('#endroute');
+    c.ok(!await p.$('#guidance') && !await p.$('#destination') && !await p.evaluate(()=>JSON.stringify(localStorage).includes('Example Pier')),'end clears guidance and destination');
+    await p.reload();await home(p);await p.click('#directions');
+    c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination') && calls.length===2,'consent and destination reset');
+  } finally {await p.close();}
+}]];
+module.exports.push(['Garage wrap purchase',async(b,U,c)=>{
+  const p=await open(b,U,'?sim=park&flags=economy',{viewport:{width:390,height:844}});
+  p.setDefaultTimeout(8000);
+  try {
+    await home(p);
+    await p.evaluate(()=>Groo.engine.wallet.apply({rewardKey:'test-stars',amount:18,reason:'discovery',ref:'test'}));
+    await p.click('#opengarage');
+    const balance=()=>p.evaluate(()=>Groo.engine.wallet.balance());
+    await p.click('[data-wrap=aurora]');await p.click('[data-wrap=aurora]');
+    c.ok(await balance()===18,'insufficient stars cannot buy a wrap');
+    await p.click('[data-wrap=sunburst]');
+    c.ok(await balance()===18,'preview is free');
+    await p.click('[data-wrap=sunburst]');
+    c.ok(await balance()===3 && await p.evaluate(()=>Cars.ride().wrap==='sunburst'),'confirmed purchase equips and spends once');
+    await p.click('[data-wrap=""]');await p.click('[data-wrap=sunburst]');
+    c.ok(await balance()===3,'re-equipping is free');
+    await p.reload();await home(p);
+    c.ok(await p.evaluate(()=>Cars.ride().wrap==='sunburst') && await balance()===3 && !p.errs.length,'wrap and balance survive reload ' + p.errs.join(' '));
+  } finally {await p.close();}
+}]);
+module.exports.push(['Direct touch map',async(b,U,c)=>{
+ const p=await open(b,U,'?sim=park&speed=2&energy=calm',{hasTouch:true,viewport:{width:390,height:844}});
+ try{
+   await home(p);await p.click('#play');
+   await p.waitForFunction(()=>WorldMap.gl()?.dragPan.isEnabled() && !Groo.engine.session.busy(),null,{timeout:65000});
+   c.ok(!await p.$('#askbtn,#explorebtn,#ask,#mask'), 'no Ask or Explore control');
+   const cd=await p.context().newCDPSession(p);
+   const send=(type,xs)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:xs.map((x,id)=>({x,y:360,id}))});
+   const centre=await p.evaluate(()=>WorldMap.centre());
+   await send('touchStart',[100]);for(const x of [125,155,190,220]) await send('touchMove',[x]);await send('touchEnd',[]);
+   await p.waitForTimeout(700);
+   const after=await p.evaluate(()=>WorldMap.centre());
+   c.ok(await p.isVisible('#backcar') && Math.abs(after.lon-centre.lon)+Math.abs(after.lat-centre.lat)>.00001,'one finger moves the map');
+   await send('touchStart',[150,240]);for(const x of [55,75,100,130])await send('touchMove',[195-x,195+x]);await send('touchEnd',[]);
+   await p.waitForTimeout(800);
+   c.ok(await p.evaluate(z=>WorldMap.centre().zoom>z+.2,after.zoom),'pinch spreads to zoom');
+   c.ok(await p.evaluate(()=>{E.world.push({lat:pos.la,lon:pos.lo,speed:12,heading:90,accuracy:7,at:T()});return !S.exploring()&&!WorldMap.gl().dragPan.isEnabled();}),'motion locks gestures and resumes following');
+   c.ok(!p.errs.length,'no script errors '+p.errs.join(' ').slice(0,140));
+ }finally{await p.close();}
+}]);

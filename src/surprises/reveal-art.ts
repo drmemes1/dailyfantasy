@@ -25,6 +25,8 @@ const drawings = new Map<string, string>([
     <g transform="translate(25 28) scale(.5)">${star}</g>`],
   ['echo', `<path fill="#ff9a93" d="M39 89Q-4 55 9 37Q8 19 27 21Q33 4 50 13Q67 4 73 21Q92 19 91 37Q104 55 61 89Z"/>
     <path stroke="#fff3d6" d="M23 40 41 69M50 26V66M77 40 59 69"/><path fill="#ffcd6a" d="M34 77H66V92H34Z"/>`],
+  ['hands', `<path fill="#ffc961" d="M28 55L14 24Q9 9 22 9Q29 9 42 40L49 13Q54 0 64 9Q69 12 61 41Q80 35 81 56C92 96 33 111 20 72Q9 48 28 55Z"/><path fill="none" d="M28 55Q62 48 51 66L37 70M61 41L58 56M72 42L69 55"/>`],
+  ['chat', `<path fill="#8bd7ff" d="M8 34Q8 8 49 8T92 40Q94 70 54 71L27 92L28 68Q8 61 8 34Z"/><path fill="none" stroke-width="9" d="M29 40h1M49 40h1M69 40h1"/>`],
   ['chicken', `<path fill="#f45954" d="M27 31Q12 14 34 15Q43 -5 54 15Q75 13 60 32Z"/>
     <path fill="#ffda51" d="M18 92Q34 67 24 60C0 38 31 14 54 23Q80 33 65 56Q53 72 73 92Z"/>
     <path fill="#ff853e" d="M61 41 92 53 61 62Z"/><circle fill="#24204a" cx="46" cy="40" r="4"/>`],

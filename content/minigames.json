@@ -11,6 +11,8 @@
       "compass": true,
       "story": true,
       "potion": true,
+      "hands": true,
+      "chat": true,
       "chicken": true
     },
     "loot": {
@@ -22,6 +24,8 @@
         "scrap": 2,
         "potion": 2,
         "story": 1,
+        "hands": 2,
+        "chat": 2,
         "chicken": 1
       },
       "rare": {
@@ -58,6 +62,102 @@
     "setBonus": 10
   },
   "lines": {
+    "mg_hands_intro": {
+      "card": "Passengers, play rock, paper, scissors with me!",
+      "say": "Passengers, play rock, paper, scissors with me!"
+    },
+    "mg_hands_remind1": {
+      "card": "Passengers, play rock, paper, scissors with me!",
+      "say": "Passengers, play rock, paper, scissors with me!"
+    },
+    "mg_hands_remind2": {
+      "card": "Passengers, play rock, paper, scissors with me!",
+      "say": "Passengers, play rock, paper, scissors with me!"
+    },
+    "mg_chat_intro": {
+      "card": "A question for the whole family. Take turns and tell a story!",
+      "say": "A question for the whole family. Take turns and tell a story!"
+    },
+    "mg_chat_remind1": {
+      "card": "A question for the whole family. Take turns and tell a story!",
+      "say": "A question for the whole family. Take turns and tell a story!"
+    },
+    "mg_chat_remind2": {
+      "card": "A question for the whole family. Take turns and tell a story!",
+      "say": "A question for the whole family. Take turns and tell a story!"
+    },
+    "mg_hands_pick": {
+      "card": "Passengers, pick rock, paper or scissors. Ready? Show your hand!",
+      "say": "Passengers, pick rock, paper or scissors. Ready? Show your hand!"
+    },
+    "mg_hands_rock": {
+      "card": "I picked rock! Paper wraps it up. What did you pick?",
+      "say": "I picked rock! Paper wraps it up. What did you pick?"
+    },
+    "mg_hands_scissors": {
+      "card": "I picked scissors! Rock beats scissors. What did you pick?",
+      "say": "I picked scissors! Rock beats scissors. What did you pick?"
+    },
+    "mg_hands_paper": {
+      "card": "I picked paper! Scissors cut paper. What did you pick?",
+      "say": "I picked paper! Scissors cut paper. What did you pick?"
+    },
+    "mg_hands_finish": {
+      "card": "High five, team! Everyone earns stars together.",
+      "say": "High five, team! Everyone earns stars together."
+    },
+    "mg_chat_finish": {
+      "card": "Keep that story going if you like!",
+      "say": "Keep that story going if you like!"
+    },
+    "mg_chat_q1": {
+      "card": "If our car could talk, what would it say about this trip?",
+      "say": "If our car could talk, what would it say about this trip?"
+    },
+    "mg_chat_more1": {
+      "card": "What funny name would it give us?",
+      "say": "What funny name would it give us?"
+    },
+    "mg_chat_q2": {
+      "card": "Which family memory would you turn into a movie?",
+      "say": "Which family memory would you turn into a movie?"
+    },
+    "mg_chat_more2": {
+      "card": "Who would play you in the movie?",
+      "say": "Who would play you in the movie?"
+    },
+    "mg_chat_q3": {
+      "card": "What’s one small thing someone did that made you smile?",
+      "say": "What’s one small thing someone did that made you smile?"
+    },
+    "mg_chat_more3": {
+      "card": "How could we pass that smile along?",
+      "say": "How could we pass that smile along?"
+    },
+    "mg_chat_q4": {
+      "card": "If we opened a tiny café, what would our special dish be?",
+      "say": "If we opened a tiny café, what would our special dish be?"
+    },
+    "mg_chat_more4": {
+      "card": "What would we call our café?",
+      "say": "What would we call our café?"
+    },
+    "mg_chat_q5": {
+      "card": "Which animal would make the funniest travel buddy?",
+      "say": "Which animal would make the funniest travel buddy?"
+    },
+    "mg_chat_more5": {
+      "card": "What would it pack in its suitcase?",
+      "say": "What would it pack in its suitcase?"
+    },
+    "mg_chat_q6": {
+      "card": "What game did the grown-ups play when they were little?",
+      "say": "What game did the grown-ups play when they were little?"
+    },
+    "mg_chat_more6": {
+      "card": "Could we all play it together sometime?",
+      "say": "Could we all play it together sometime?"
+    },
     "mg_open_common": {
       "card": "A chest! Let's open it…",
       "say": "Ooh, a chest! Let's see what's inside."

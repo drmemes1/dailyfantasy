@@ -25,7 +25,7 @@ export type { Card, Collection, Where, Find, Category } from './collections';
 export { createWallet, earnStars, earnGems, STARS, GEMS } from './economy';
 export type { Shop, ShopItem } from './economy/shop';
 export { checkBundle } from '../content/schema';
-export { loadScreens, loadAi, loadSurprises, loadTesla, loadShop, loadConvert, loadGarage, loadAsk, loadWelcome, loadTogether, loadOverlay, loadHeyGroo } from './lazy';
+export { loadScreens, loadAi, loadSurprises, loadTesla, loadShop, loadConvert, loadGarage, loadWelcome, loadTogether, loadOverlay, loadHeyGroo } from './lazy';
 export { gapsFrom } from './beats/scheduler';
 export { LEVELS, MIX, levelOf, nextDifficulty } from './questions/mix';
 export { createVoice, createGate, scriptedSpeech, serverSpeech, onDeviceSpeech, understand, matchAnswer, openMicrophone } from './voice';
@@ -61,5 +61,5 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
 export function parkedWatch() {
   const clock = createClock(1), world = createWorld(createBus(), clock, browserGPS(clock, { pollMs: 1000 }));
   world.start();
-  return { parked: () => world.parked(), status: () => world.status(), driving: () => { const f = world.fix(); return !!f && f.mph != null && f.mph >= STILL_MPH && clock.now() - f.at <= 15000; }, stop: () => world.stop() };
+  return { fix: world.fix, parked: () => world.parked(), status: () => world.status(), driving: () => { const f = world.fix(); return !!f && f.mph != null && f.mph >= STILL_MPH && clock.now() - f.at <= 15000; }, stop: () => world.stop() };
 }

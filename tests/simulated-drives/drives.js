@@ -15,7 +15,7 @@ module.exports = [
     c.ok(rounds >= 2, `two treasure rounds happened (${rounds})`);
     c.ok(asking > 0, 'the question card shows and the next-treasure card hides');
     c.ok(r.calm >= 1, 'a smooth drive earns a calm star');
-    c.ok(r.v.badShows === 0, 'Ask Groo is never shown while moving');
+    c.ok(r.v.badShows === 0, 'the parked menu is never shown while moving');
     const log = await p.evaluate(() => Groo.engine.bus.log().map(e => e.type + (e.kind ? ' ' + e.kind : '')));
     let active = 0, overlap = false;
     for (const e of log) { if (e.startsWith('ENCOUNTER_STARTED')) { if (active) overlap = true; active++; } if (e.startsWith("CHALLENGE_COMPLETED")) active--; }
@@ -51,7 +51,7 @@ module.exports = [
     await p.waitForFunction(n => found.length > n && !Groo.engine.session.busy(), before.found, { timeout: 300000 });
     const after = await p.evaluate(() => ({ calm: Groo.engine.wallet.history().filter(t => t.reason === 'calm').length, v: __v }));
     c.ok(after.calm === before.calm, `no calm star for that leg (${before.calm} before, ${after.calm} after)`);
-    c.ok(after.v.badShows === 0, 'Ask Groo is never shown while moving');
+    c.ok(after.v.badShows === 0, 'the parked menu is never shown while moving');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
@@ -60,17 +60,17 @@ module.exports = [
     const p = await open(b, U, '?sim=sample&speed=10&nospeed=1'); await startTrip(p);
     await p.waitForTimeout(40000);
     const r = await p.evaluate(() => ({ mph: pos && pos.mph, heading, v: __v }));
-    c.ok(r.v.shows === 0, 'Ask Groo is never shown while moving without speed');
+    c.ok(r.v.shows === 0, 'the parked menu is never shown while moving without speed');
     c.ok(r.mph > 20 && r.mph < 50, `speed is worked out from movement (${Math.round(r.mph)} mph; the route is 30)`);
     c.ok(r.heading != null, 'heading is worked out from movement');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
 
-  ['parked without speed: Ask Groo appears only once stopped', async (b, U, c) => {
+  ['parked without speed: the parked menu appears only once stopped', async (b, U, c) => {
     const p = await open(b, U, '?sim=park&speed=4&nospeed=1'); await startTrip(p);
     const got = await p.waitForFunction(() => document.querySelector('#game.parked'), null, { timeout: 180000 }).then(() => true, () => false);
-    c.ok(got, 'Ask Groo appears once stopped');
+    c.ok(got, 'the parked menu appears once stopped');
     c.ok((await p.evaluate(() => __v.badShows)) === 0, 'and not before');
     await p.close();
   }],
@@ -79,7 +79,7 @@ module.exports = [
     const p = await open(b, U, '?sim=none&speed=20'); await startTrip(p);
     await p.waitForTimeout(3000);
     c.ok(await p.isVisible('#note'), 'a note explains there is no location');
-    c.ok(!(await p.isVisible('#askbtn')), 'no Ask Groo without location');
+    c.ok(!(await p.isVisible('#menubtn')), 'no the parked menu without location');
     const got = await p.waitForFunction(() => found.length >= 1 && !Groo.engine.session.busy(), null, { timeout: 120000 }).then(() => true, () => false);
     c.ok(got, 'a treasure still comes');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));

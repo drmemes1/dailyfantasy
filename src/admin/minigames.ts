@@ -29,6 +29,8 @@ export const GAMES: Array<{ id: string; name: string; art: string; size: 'quick'
   { id: 'compass', name: 'Magic compass', art: '🧭', size: 'quick', type: 'spy', about: 'I spy, using real places near the car when the map knows them.' },
   { id: 'story', name: 'Story stone', art: '🪨', size: 'quick', type: 'story', about: 'Juniper starts a story, everyone adds a bit. Nothing is kept.' },
   { id: 'potion', name: 'Potion bottle', art: '🧪', size: 'quick', type: 'potion', about: 'A would-you-rather that changes the car on the map for a mile.' },
+  { id: 'hands', name: 'Hand challenge', art: '✌️', size: 'quick', type: null, about: 'Passengers play rock, paper, scissors with Juniper. No microphone.' },
+  { id: 'chat', name: 'Family question', art: '💬', size: 'quick', type: null, about: 'A conversation starter and a follow-up. No answers recorded.' },
   { id: 'chicken', name: 'Rubber chicken', art: '🐔', size: 'quick', type: null, about: 'A silly noise and one line. No game.' },
 ];
 
