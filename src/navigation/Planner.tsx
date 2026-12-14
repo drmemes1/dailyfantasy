@@ -1,3 +1,4 @@
+import { RouteArt } from './RouteArt';
 import { useEffect, useRef, useState } from 'react';
 import { directions, distance, duration, search, type Destination, type Route } from './route';
 
@@ -55,6 +56,7 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
       <h2>Where are we going?</h2>
       {route ? <>
         <b>{route.label}</b>
+        <RouteArt route={route}/>
         <h2>{distance(route.metres)} · about {duration(route.seconds)}</h2>
         <span>Estimate without traffic. Follow posted signs. If you go off route, Groo pauses directions without sending another location.</span>
       </> : <>
