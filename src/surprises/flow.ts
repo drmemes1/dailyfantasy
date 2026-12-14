@@ -5,33 +5,43 @@ export function familyGaps(config: unknown) {
   const gaps = gapsFrom(config);
   for (const energy of ['lively','nonstop'] as const) {
     if (gaps[energy].every((v,i)=>v===GAPS[energy][i]))
-      gaps[energy]=energy==='lively'?[8,13]:[5,8];
+      gaps[energy]=energy==='lively'?[5,8]:[3,5];
   }
   return gaps;
 }
 
 // Short, already recorded conversations for screens with no local reader.
 // Never pick a setup without its punchline. Only keep line IDs for this ride.
-export function conversationDeck(rand:()=>number) {
-  const used=new Set<string>();
+export function numberedRounds(id:string,hard:boolean){
+  if(id==='fact')return hard?[3,5,6,7,8]:[1,2,3,4,6,9];
+  const count:Record<string,number>={rather:5,sound:8,teams:3,box:6,bingo:4,alien:6};
+  return Array.from({length:count[id]??0},(_,i)=>i+1);
+}
+
+export function conversationDeck(rand:()=>number,used=new Set<string>()) {
   let last='';
-  return (available:(id:string)=>boolean, enabled:(game:string)=>boolean)=>{
+  const freshPairs=(available:(id:string)=>boolean, enabled:(game:string)=>boolean)=>{
     const pairs: {id:string; game:string; ms:number}[]=[];
     for (const [game,count,ms] of [['rather',5,16000],['fact',9,9500],['alien',6,14000]] as const) {
       if (!enabled(game)) continue;
       for(let i=1;i<=count;i++){
         const id='mg_'+game+'_'+i;
-        if(available(id+'a') && available(id+'b'))pairs.push({id,game,ms});
+        if(!used.has(id)&&available(id+'a') && available(id+'b'))pairs.push({id,game,ms});
       }
     }
-    if(!pairs.length)return;
-    if(pairs.every(p=>used.has(p.id)))used.clear();
-    const fresh=pairs.filter(p=>!used.has(p.id)), other=fresh.filter(p=>p.game!==last);
+    return pairs;
+  };
+  const draw=(...args:Parameters<typeof freshPairs>)=>{
+    const fresh=freshPairs(...args);
+    if(!fresh.length)return;
+    const other=fresh.filter(p=>p.game!==last);
     const pool=other.length?other:fresh;
     const turn=pool[Math.floor(rand()*pool.length)];
     used.add(turn.id); last=turn.game;
     return turn;
   };
+  draw.hasNext=(...args:Parameters<typeof freshPairs>)=>freshPairs(...args).length>0;
+  return draw;
 }
 
 // Older published Studio bundles use the original game name and verdicts.

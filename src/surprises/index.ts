@@ -1,5 +1,5 @@
 import {headphones,soundStyle} from './sound-card';
-import { conversationDeck, familyGaps, quizText } from './flow';
+import { conversationDeck, familyGaps, quizText, numberedRounds } from './flow';
 import { readPrompt } from '../minigames/audio';
 import { director,metrics } from '../minigames/director';
 import { artFor,flourish,rewardCard,rewardStyle } from '../minigames/presentation';
@@ -19,7 +19,7 @@ import { keepers } from '../minigames/games/guardians';
 import type { EventBus } from '../engine/events';
 import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
-import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
+import { BEAT_KINDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
 import { encounter } from '../minigames/world';
 import { initialPlan, modeCommand, scheduled, library, type Plan } from '../minigames/modes';
@@ -32,8 +32,8 @@ import { STAMP_STYLE } from './stamps';
 export { stamp, album } from './stamps';
 import { play, type Sound } from './sounds';
 import { ICON, cfg, scatter, reachedAlong, spotted, approaching, whereIs, metres as metresTo, bearing, APPROACH_M, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
-import { chestLayer, zoomToFit } from './chest3d';
-import { approach as sparkle, opening as openingSound } from './chestsound';
+import { chestLayer } from './chest3d';
+import { opening as openingSound } from './chestsound';
 import { CSS as OPEN_CSS, reveal, flyGems, dayPill, REVEAL_MS } from './opening';
 import { roadsNear, roadside, type TilesApi } from './roadside';
 import { emptySeen, heardRules, rulesHeard, type Seen } from '../engine/welcome';
@@ -58,13 +58,14 @@ export interface Host {
   quiet: () => boolean;
   /** The content's "pacing" (seconds between beats for each chattiness, set in the Studio). */
   pacing?: () => unknown;
-  /** Grown-ups' "Silly sounds" setting: off swaps rude sounds for tame ones. */
+  /** Grown-ups' "Silly sounds" setting: off disables the optional fart gag. */
   silly: () => boolean;
   guiding?: () => boolean;
   audio: () => AudioContext | null;
   micLabel?:()=>string;
   turnSpeaking?:()=>boolean;
-  quietMs?:()=>number;
+  localReader?:()=>boolean;
+  tiles?:TilesApi;
   canSay?:(id:string)=>boolean;
   lineAudio?:(id:string,text:string)=>Promise<boolean>;
   clip: (id: string) => Promise<void>;
@@ -166,10 +167,6 @@ const CSS = `
 #game:has(#beat[data-passenger].on) #lines{visibility:hidden}
 #game:has(#beat[data-passenger].listening) #lines{visibility:visible;bottom:auto;top:92px;left:12px}
 #game:has(#beat[data-passenger].listening) #gpsline{display:none}
-.field-visitor{pointer-events:none;position:absolute;top:0;left:0;width:58px;transition:transform .5s linear;text-align:center}
-.field-visitor span{display:block;width:58px;height:58px;filter:drop-shadow(0 2px 1px #0002)}
-.field-visitor b{background:currentColor;font:700 12px Figtree,sans-serif;border-radius:14px;padding:3px 9px;-webkit-text-fill-color:white}
-#game:is(.explore,.menuopen,.asking,.poiopen,.bookopen) .field-visitor,#game:has(#beat.on) .field-visitor{display:none}
 #beat[data-passenger]{background:#fffdf6;border:1px solid #e2dbcb;bottom:32px}
 #beat[data-passenger] .art{background:#e1ede6!important}
 #game.parked #beat[data-passenger][data-phase=feedback] .art span{animation:collect-rise .65s ease-out}
@@ -208,13 +205,6 @@ const CSS = `
 .puff.grey{background:radial-gradient(circle,#B8BCC8 0,#9AA0AE 45%,rgba(154,160,174,0) 70%)}
 .puff.white{background:radial-gradient(circle,#fff 0,#E9F2FF 45%,rgba(233,242,255,0) 70%)}
 @keyframes puff{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
-#beatfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
-#beatfx span{position:absolute;line-height:1;will-change:transform}
-@keyframes fx-rain{from{transform:translateY(-12vh) rotate(-10deg)}to{transform:translateY(112vh) rotate(25deg)}}
-@keyframes fx-cross{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
-@keyframes fx-float{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh);opacity:.9}}
-@keyframes fx-flip{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(180deg)}}
-@keyframes fx-fade{0%{opacity:0}12%,85%{opacity:1}100%{opacity:0}}
 /* Riders and things ahead: small, slow, and only ever beside the car or ahead of it. */
 .sx-on{position:absolute;z-index:5;pointer-events:none;font-size:40px;line-height:1;transform:translate(-50%,-50%);transition:left .25s linear,top .25s linear,opacity .6s;filter:drop-shadow(0 3px 3px rgba(10,12,24,.3))}
 .sx-on.gone{opacity:0}
@@ -226,7 +216,7 @@ const CSS = `
 #car.sx-tiny{scale:.55;transition:scale .8s}#car.sx-ghost{opacity:.35;transition:opacity .8s}#car.sx-bouncy{animation:sx-bounce .6s ease-in-out infinite}
 @keyframes sx-bounce{50%{translate:0 -9px}}
 #car.sx-glow{filter:drop-shadow(0 0 10px #F2B544) drop-shadow(0 0 22px #FFE08A)!important;transition:filter 1.2s}
-@media (prefers-reduced-motion:reduce){#beat{transition:opacity .2s}.puff{animation-duration:.8s}#beatfx{display:none}.sx-on{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#beat{transition:opacity .2s}.puff{animation-duration:.8s}.sx-on{animation:none!important}}
 @media (max-width:700px){#beat{bottom:16px;padding:16px 18px 18px;gap:14px}#beat .art{width:64px;height:64px;font-size:38px}}
 `;
 
@@ -261,7 +251,17 @@ function make(h: Host) {
   const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
   const energy=()=>plan.mode==='cruise'?'calm' as const:h.energy();
   let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game?70000:12000),turn=0;
-  const conversation=conversationDeck(h.rand);
+  const heardPrompts=new Set<string>();
+  const conversation=conversationDeck(h.rand,heardPrompts);
+  const G = h.games ?? gameEnv();
+  function voicedGame(id:string){
+    const options=numberedRounds(id,players().some(p=>p.level==='hard'));
+    if(options.length&&options.every(n=>heardPrompts.has('mg_'+id+'_'+n)))return false;
+    return !h.canSay||h.localReader?.()||h.canSay(id==='guardian'?'mg_guardian_0intro':'mg_'+id+'_intro');
+  }
+  const recordedPair=(id:string)=>!!G?.line(id)&&!!h.canSay?.(id);
+  const canConverse=()=>!!G?.on()&&plan.mode==='adventure'&&conversation.hasNext(recordedPair,
+    id=>configFrom(G.config() as any).enabled?.[id]!==false);
   const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: familyGaps(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
@@ -273,15 +273,33 @@ function make(h: Host) {
   const live = () => h.items().filter(i => i.id !== 'world-tacos' && i.type === 'beat' && i.status === 'published').map(i => ({ ...i, weight: typeof i.data.weight === 'number' ? i.data.weight : 1 }));
   const categoryOf = (i: Item) => BEAT_KINDS[i.data.kind as Kind] as BeatCategory | undefined;
   let nextToot = 0;
-  const byCategory = (c: BeatCategory) => live().filter(i => categoryOf(i) === c && i.weight > 0
-    && (i.data.sound !== 'fart' || (h.silly() && h.now() >= nextToot && !h.guiding?.())));
+  function eligible(i:Item){
+    const kind=i.data.kind;
+    if(kind==='world')return false;
+    if(kind==='gag')return i.data.sound==='fart'&&h.silly()&&h.now()>=nextToot&&!h.guiding?.();
+    if(i.data.sound)return false;
+    if(!h.canSay||h.localReader?.()||h.canSay(i.voice.say))return true;
+    // Substitute a complete recorded conversation, never an unspoken timed task.
+    return (kind==='shout'||kind==='voice'||kind==='wyr'||kind==='dare')&&canConverse();
+  }
+  const byCategory = (c: BeatCategory) => live().filter(i => categoryOf(i) === c && i.weight > 0 && eligible(i));
   function available(): BeatCategory[] {
     const cats = new Set<BeatCategory>();
-    for (const i of live()) { const c = categoryOf(i); if (c && i.weight > 0 && !(c === 'reward' && extra)) cats.add(c); }
+    for (const i of live()) {
+      const c = categoryOf(i);
+      if (c && !cats.has(c) && i.weight > 0 && !(c === 'reward' && extra) && eligible(i)) cats.add(c);
+    }
     if (h.questions()) cats.add('question');
     return [...cats];
   }
-  sched.setAvailable(available());
+  // Re-evaluate on cooldown and setting changes, without rerolling a valid slot.
+  let categories:string|null=null;
+  function due(now:number){
+    if(now<sched.nextAt())return null;
+    const next=available(), key=next.join(',');
+    if(key!==categories){sched.setAvailable(next);categories=key;}
+    return sched.due(now);
+  }
   const deck = (c: string) => { let d = decks.get(c); if (!d) decks.set(c, d = createDeck(h.rand)); return d; };
   const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
@@ -348,29 +366,13 @@ function make(h: Host) {
     }
     h.stage.appendChild(p); setTimeout(() => p.remove(), 1800);
   }
-  // A world gag: a slow scene across the map for about eight seconds. Nothing flashes, and nothing is drawn over the
-  // car: falling and floating things keep out of its column, crossing things pass above it.
-  function scene(effect: string, emoji: string) {
-    const fx = document.createElement('div'); fx.id = 'beatfx'; fx.setAttribute('aria-hidden', 'true');
-    const s = h.stage.getBoundingClientRect(), car = h.car && h.car.offsetWidth ? h.car.getBoundingClientRect() : null;
-    const cx = car ? (car.left - s.left + car.width / 2) / s.width * 100 : 50;
-    const clear = (x: number) => Math.abs(x - cx) < 12 ? (x < cx ? cx - 14 : cx + 14) : x;
-    const add = (css: string) => { const e = document.createElement('span'); e.textContent = emoji; e.style.cssText = css; fx.appendChild(e); };
-    if (effect === 'rain') for (let i = 0; i < 16; i++) add(`left:${clear(3 + h.rand() * 92)}%;top:0;font-size:${34 + h.rand() * 26}px;animation:fx-rain ${6 + h.rand() * 2}s linear ${h.rand() * 2.5}s both`);
-    else if (effect === 'float') for (let i = 0; i < 10; i++) add(`left:${clear(3 + h.rand() * 92)}%;top:100%;font-size:${36 + h.rand() * 20}px;animation:fx-float ${6 + h.rand() * 2}s ease-in ${h.rand() * 2}s both`);
-    else if (effect === 'cross') add(`left:0;top:18%;font-size:96px;animation:fx-cross 8s linear both`);
-    else for (let i = 0; i < 10; i++) add(`left:${clear(4 + h.rand() * 90)}%;top:${6 + h.rand() * 30}%;font-size:44px;animation:fx-flip 7s ease-in-out both,fx-fade 7.5s linear both`);
-    h.stage.appendChild(fx); setTimeout(() => fx.remove(), 10500);
-  }
   function rider(): Rider | null {
     const rs = h.riders().filter(r => !r.away && r.name);
     return rs.length ? one(rs) : null;
   }
-  const sound = async (name: Sound | undefined) => { const ctx = h.audio(); if (ctx && name) await play(ctx, name); };
-
   // ------------------------------------------------------------------ the kinds of beat
   type D = { kind: Kind; sound?: Sound; tame?: Sound; puff?: string; blame?: boolean; sub?: string; seconds?: number; effect?: string; emoji?: string; miles?: number };
-  const RUN: Record<Kind, (it: Item, d: D, e: Played) => Promise<void>> = {
+  const RUN: Record<Exclude<Kind,'world'>, (it: Item, d: D, e: Played) => Promise<void>> = {
     async gag(it, d, e) {
       if (d.sound === 'fart') {
         if (h.quiet() || !h.silly() || h.guiding?.() || h.now() < nextToot) return;
@@ -384,22 +386,6 @@ function make(h: Host) {
         await wait(1300);
         return;
       }
-      const rude = RUDE_SOUNDS.includes(d.sound as never), s = rude && !h.silly() ? d.tame : d.sound;
-      const text = it.text.replace(/\{who\}/g, 'Juniper');
-      show('gag', text, { art: null, golden: e.golden });
-      h.say(text.length > 40 ? 'Silly sound!' : text);
-      if (h.stage.classList.contains('parked') && d.puff && (!rude || h.silly())) puff(d.puff);
-      e.sound = s; await sound(s);
-      await wait(250);
-      await h.clip(it.voice.say);
-      await wait(900);
-    },
-    async world(it, d, e) {
-      show('world', it.text, { sub: d.sub, golden: e.golden }); h.say(it.text);
-      scene(d.effect ?? 'rain', d.emoji ?? '⭐');
-      e.sound = d.sound; await sound(d.sound);
-      await h.clip(it.voice.say);
-      await wait(3500);
     },
     async shout(it, d, e) {
       show('shout', it.text, { sub: d.sub, golden: e.golden }); h.say(it.text);
@@ -443,8 +429,7 @@ function make(h: Host) {
     },
     async box(it, d, e) {
       show('box', 'A mystery box ahead!', { sub: 'It opens when we reach it.', golden: e.golden }); h.say('Mystery box ahead');
-      const el = rideAlong('📦', 'ahead');
-      extra = { type: 'ahead', kind: 'box', it, el, from: h.miles(), miles: 0.2, since: h.now() };
+      extra = { type: 'ahead', kind: 'box', it, from: h.miles(), miles: 0.2, since: h.now() };
       await h.clip('box_ahead'); await wait(600);
     },
     async chase(it, d, e) {
@@ -458,7 +443,7 @@ function make(h: Host) {
 
   // ------------------------------------------------------------------ things that ride along or wait ahead
   type Extra = { type: 'hitch'; it: Item; el: HTMLElement; until: number; since: number }
-    | { type: 'ahead'; kind: 'box' | 'chase'; it: Item; el: HTMLElement; from: number; miles: number; since: number };
+    | { type: 'ahead'; kind: 'box' | 'chase'; it: Item; el?: HTMLElement; from: number; miles: number; since: number };
   const GIVE_UP = 15 * 60_000;   // a box or chase still not reached after 15 minutes (parked a long time) quietly goes
   function carFront() {
     const car = h.car, s = h.stage.getBoundingClientRect();
@@ -489,70 +474,41 @@ function make(h: Host) {
       place(extra.el, 0);
       const k = Math.floor((h.now() - extra.since) / 15000) % MOODS.length;   // a new idle move every 15 seconds
       if (!extra.el.classList.contains(MOODS[k])) { extra.el.classList.remove(...MOODS); extra.el.classList.add(MOODS[k]); }
-    } else place(extra.el, (h.miles() - extra.from) / extra.miles);
+    } else if(extra.el) place(extra.el, (h.miles() - extra.from) / extra.miles);
   }, 250);
   const leave = (el: HTMLElement) => { el.classList.add('gone'); setTimeout(() => el.remove(), 800); };
-  function endExtra() { if (extra) leave(extra.el); extra = null; sched.setAvailable(available()); }
+  function endExtra() { if (extra?.el) leave(extra.el); extra = null; categories=null; }
   // ------------------------------------------------------------------ map treasures (stage e)
   // Chests drawn in the map itself (chest3d.ts), beside a public road at real public places (roadside.ts). From about
-  // 300 m a quiet sparkle rises as the car nears one and Juniper notices it once; in the last 50 m it wobbles; within
+  // 300 m Juniper can notice a chest. In the last 50 m it wobbles. Within
   // about 30 m of the stretch driven it opens, at any speed. Nothing is kept about where the car has been.
   const treasures: Treasure[] = [];
   let scannedAt: { lat: number; lon: number } | null = null, scanning = false, mapFind: Treasure | null = null, mapShiny: Treasure | null = null, lastSetting: Setting = 'everywhere';
-  let mapNear: { t: Treasure; at: number } | null = null, prevAt: { lat: number; lon: number } | null = null, spark: ReturnType<typeof sparkle> | null = null, capAt = 0, opening = false;
+  let mapNear: { t: Treasure; at: number } | null = null, prevAt: { lat: number; lon: number } | null = null;
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** The lighter version of the chests and their opening: the simple map, a slow screen, or reduced motion. */
   const light = () => reduced || !!h.map?.simple() || (h.map?.fps() ?? 60) < 20;
   const layer = chestLayer({ map: () => h.map?.gl() ?? null, light, car: () => h.position?.() ?? null });
-  // One fictional marker at an existing virtual chest, away from the car and navigation UI.
-  const feature=document.createElement('div');
-  feature.className='field-visitor';
-  feature.hidden=true;
-  h.stage.append(feature);
-  const previews=new WeakMap<Treasure,ReturnType<typeof encounter>>();
-  function visitor(){
-    feature.hidden=true;
-    if(h.quiet()||h.guiding?.()||!G?.on()||plan.mode==='cruise'||light()||opening)return;
-    const map=h.map?.gl();
-    if(!map?.project)return;
-    const w=h.stage.clientWidth,height=h.stage.clientHeight;
-    if(height<530)return;
-    const visible=treasures.filter(t=>!t.found && !t.id.startsWith('drive:')).slice(0,20);
-    for(const t of visible){
-      let point;
-      try{point=map.project([t.lon,t.lat]);}catch{return;}
-      const {x,y}=point;
-      if(!(x>44&&x<w-44&&y>200&&y<height-215) || Math.hypot(x-w/2,y-height*.58)<132)continue;
-      if(!previews.has(t)){
-        const config=configFrom(G.config() as any);
-        previews.set(t,encounter(plan,t.type,G.saved.get(),new Date(),h.rand,id=>config.enabled?.[id]!==false && (config.loot[t.rarity]?.[id]??0)>0));
-      }
-      const e=previews.get(t);
-      if(!e)continue;
-      if(feature.dataset.art!==e.art){
-        feature.dataset.art=e.art;
-        const image=document.createElement('span');
-        Object.assign(image.style,sprite(e.art));
-        const label=document.createElement('b');
-        label.textContent='Game';
-        feature.replaceChildren(image,label);
-      }
-      feature.style.color=e.night?'#22243e':({crystal:'#225474',guardian:'#286149',dinosaur:'#8a4726',fossil:'#704231'}[e.seasonal]??'#225474');
-      feature.style.transform='translate('+Math.round(x-29)+'px,'+Math.round(y-107)+'px)';
-      feature.hidden=false;return;
-    }
+  let visibleKey='';
+  function redraw(){
+    const at=h.position?.();
+    const visible=lastSetting==='off'||!at?[]:treasures.filter(t=>
+      !t.found && (t.id.startsWith('drive:') || metresTo(at,t)<=500));
+    const key=visible.map(t=>t.id).join('|');
+    if(key!==visibleKey){visibleKey=key;layer.set(visible);}
   }
-  const redraw = () => layer.set(lastSetting === 'off' ? [] : treasures.filter(t => !t.found || t.opening));
   const pill = dayPill(h.stage);
+  let showCountUntil=0;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const foundToday = () => { const t = G?.saved.get().today; return t && t.day === today() ? t.n : 0; };
   function countToday() {
     if (!G) return;
     const v = G.saved.get(), n = foundToday() + 1;
     G.saved.set({ ...v, today: { day: today(), n } });
+    showCountUntil=Date.now()+10000;
     pill.show(n, true);
   }
-  const tilesApi = () => (globalThis as { Tiles?: TilesApi }).Tiles ?? null;
+  const tilesApi = () => h.tiles ?? (globalThis as { Tiles?: TilesApi }).Tiles ?? null;
   /** Moves each place's chest to a legal spot beside a public road, square to it; places with none are left out. */
   async function besideRoads(at: { lat: number; lon: number }, places: Place[]): Promise<Place[]> {
     const T = tilesApi();
@@ -569,10 +525,11 @@ function make(h: Host) {
   async function mapTick() {
     if (!h.mapTreasures || !h.position || !h.placesNear) return;   // the page offers no map treasures
     const setting = h.mapTreasures(), at = h.position(), c = cfg(h.treasureConfig?.());
-    if (setting !== lastSetting) { lastSetting = setting; redraw(); }
+    if (setting !== lastSetting) { lastSetting = setting; scannedAt=null; redraw(); }
     if (setting === 'off') { pill.hide(); h.map?.cap(99); return; }
     if (!at) return;   // no real position: nothing placed, nothing collected
-    if (treasures.length) pill.show(foundToday());
+    // The tester drive has one specific chest to hit. Don't seed competing finds.
+    if (drive[0]==='drive' && !lastOpening) return;
     if (scanning || (scannedAt && between(scannedAt, at) < 0.3)) return;   // more as the car moves on
     scanning = true;
     try {
@@ -580,29 +537,37 @@ function make(h: Host) {
       const places = await h.placesNear(at.lat, at.lon, reach * 1609.34);
       seen = places;
       const spots = await besideRoads(at, places.filter(p => c.places.includes(p.type)));
+      const current=h.position();
+      if(!current||h.mapTreasures()!==setting||between(current,at)>.3)return;
+      for(let i=treasures.length-1;i>=0;i--){
+        const t=treasures[i];
+        if(!t.found&&!t.id.startsWith('drive:')&&between(current,t)>reach)treasures.splice(i,1);
+      }
       for (const t of scatter({ at, places: spots, have: treasures, setting, config: c, rand: h.rand })) treasures.push(t);
       redraw();
       scannedAt = at;
-    } catch { /* the map pieces are not there yet: try again next time */ }
-    scanning = false;
+    } catch { /* the map pieces are not there yet: try again next time */ } finally { scanning=false; }
+
   }
   setInterval(() => { void mapTick(); }, 2000);
-  /** Twice a second: contact (along the stretch driven, so speed never skips one), the approach, the sparkle, the zoom. */
+  /** Twice a second: contact (along the stretch driven, so speed never skips one), the approach and visible chests. */
   function nearTick() {
     const at = h.position?.() ?? null, c = cfg(h.treasureConfig?.());
-    feature.hidden=true;
-    if (!at || !h.mapTreasures || h.mapTreasures() === 'off') { spark?.stop(); spark = null; prevAt = at; return; }
-    visitor();
-    if (!mapFind) { const t = reachedAlong(prevAt, at, treasures, c.collectMetres); if (t) { t.found = true; t.opening = true; mapFind = t; } }
+    if (!at || !h.mapTreasures || h.mapTreasures() === 'off') {
+      if(visibleKey){visibleKey='';layer.set([]);}
+      mapNear=null;mapShiny=null;prevAt=null;scannedAt=null;pill.hide();
+      return;
+    }
+    if (!mapFind) {
+      const t = reachedAlong(prevAt, at, treasures, c.collectMetres);
+      if (t) {t.found=true;mapFind=t;}
+    }
+    redraw();
+    if(mapNear&&(!treasures.includes(mapNear.t)||metresTo(at,mapNear.t)>APPROACH_M))mapNear=null;
+    if(mapShiny&&(!treasures.includes(mapShiny)||metresTo(at,mapShiny)>500))mapShiny=null;
     if (!mapShiny) { const t = spotted(at, treasures); if (t) { t.told = true; mapShiny = t; } }
     if (!mapNear) { const t = approaching(at, prevAt, treasures); if (t) { t.near = true; mapNear = { t, at: h.now() }; } }
-    const close = treasures.filter(t => !t.found).map(t => metresTo(at, t)).filter(d => d <= APPROACH_M);
-    if (close.length && !mapFind && !opening && !h.quiet()) { spark ??= sparkle(h.audio()); spark.level(1 - Math.min(...close) / APPROACH_M); }
-    else { spark?.stop(); spark = null; }
-    if (Date.now() - capAt > 2000 && h.map) {   // a driving zoom that keeps at least three chests in view, when there are three
-      capAt = Date.now();
-      try { h.map.cap(zoomToFit(h.map.gl(), treasures.filter(t => !t.found && between(at, t) <= 1.6))); } catch { /* no map yet */ }
-    }
+    if(Date.now()>=showCountUntil)pill.hide();
     prevAt = at;
   }
   setInterval(nearTick, 500);
@@ -685,14 +650,16 @@ function make(h: Host) {
     if (drivePending && h.position?.()) return 'drive';
     if (mapShiny?.found) mapShiny = null;   // already reached: no late remark
     if (mapNear && (mapNear.t.found || now - mapNear.at > 15000)) mapNear = null;   // the moment passed: no late remark
+    if (mapNear && h.canSay && !h.localReader?.() && !NEAR.some(id=>h.canSay?.(id)))mapNear=null;
     if (mapNear) return 'near';
+    if(mapShiny&&h.canSay&&!h.localReader?.()&&!h.canSay('shiny_any')&&!h.canSay('shiny_'+mapShiny.type))mapShiny=null;
     if (mapShiny) return 'shiny';
     if (streakDue) return 'streak';
     if(!extra && now>=nextGame && now>=held && G?.on() && plan.mode!=='cruise'){
       const cfg=configFrom(G.config() as any);
       const allowed=(id:string)=>Object.prototype.hasOwnProperty.call(library,id)&&cfg.enabled?.[id]!==false;
       const first=plan.game && allowed(plan.game)?plan.game:undefined;
-      const game=first||(plan.mode==='adventure'?routeDirector.next(now,allowed):plan.mode==='expedition'?encounter(plan,'',G.saved.get(),new Date(),h.rand,allowed)?.game:scheduled(plan,turn,allowed));
+      const game=first||(plan.mode==='adventure'?routeDirector.next(now,id=>allowed(id)&&voicedGame(id)):plan.mode==='expedition'?encounter(plan,'',G.saved.get(),new Date(),h.rand,allowed)?.game:scheduled(plan,turn,allowed));
       if(game || (!h.position?.() && plan.mode==='adventure' && now>=nextGame+78000)){
         chestDue={at:now,rarity:'common',game};
         plan.game='';
@@ -709,7 +676,6 @@ function make(h: Host) {
   // ------------------------------------------------------------------ chest mini-games (docs/MINIGAMES.md)
   // Riders who play: not away, and never the driver unless a grown-up said the driver plays along.
   let held = 0;   // until when sharp turns and stop-and-go hold a game
-  const G = h.games ?? gameEnv();
   const players = () => h.riders().filter(r => !r.away && (!r.driver || r.joins)).map(r => ({ id: r.id, name: r.name, level: levelOfBand(r.band, G?.level()) }));
   const asked = String(G?.chestNow() || '').split(':'), RARITIES: Rarity[] = ['common', 'rare', 'golden'];
   let chestDue: { at: number; rarity: Rarity; game?: string; item?: GameItem; words?: boolean; answers?: Scripted; pool?: GameItem[] } | null = RARITIES.includes(asked[0] as Rarity)
@@ -756,7 +722,7 @@ function make(h: Host) {
           if(plan.mode==='adventure'&&routeDirector.ask(words))sub('Your pick is coming up!');
           const mode=modeCommand(words);
           if(mode){
-            plan.mode=mode;for(const t of treasures)previews.delete(t);turn=0;nextGame=h.now()+20000;sched.setEnergy(energy());
+            plan.mode=mode;turn=0;nextGame=h.now()+20000;sched.setEnergy(energy());
             return 'stop game';
           }
           return words;
@@ -852,9 +818,16 @@ function make(h: Host) {
     if(opener&&game==='guardian'&&!routeDirector.ready(h.now()))game=undefined;
     if(!game&&!routeDirector.ready(h.now()))cfgG.enabled={...cfgG.enabled,guardian:false};
     if(!game && !answers && h.canSay && !h.canSay('mg_open_common')){
-      game=routeDirector.next(h.now(),id=>cfgG.enabled?.[id]!==false);
+      game=routeDirector.next(h.now(),id=>cfgG.enabled?.[id]!==false&&voicedGame(id));
     }
     const chosen = chooseChest(gh, { rarity, cfg: cfgG, game, content: game ? item : undefined });
+    if(chosen && typeof chosen.item==='number' && !answers && !item){
+      const options=numberedRounds(chosen.game.id,gh.players().some(p=>p.level==='hard')??false);
+      const key=(n:number)=>'mg_'+chosen.game.id+'_'+n;
+      const fresh=options.filter(n=>!heardPrompts.has(key(n)));
+      if(fresh.length&&!fresh.includes(chosen.item))chosen.item=one(fresh);
+      heardPrompts.add(key(chosen.item as number));
+    }
     await opener?.(chosen);   // the chest's opening names what is inside before the game begins
     if (!chosen) return false;
     stats.start(chosen.game.id);
@@ -897,9 +870,10 @@ function make(h: Host) {
   let lastOpening: { rarity: Rarity; name: string; reveal: number; voice: number; game: number; light: boolean; approached: boolean } | null = null;
   async function openTreasure(t: Treasure, enc: string, e: Played) {
     const c = cfg(h.treasureConfig?.()), lite = light(), t0 = performance.now();
-    opening = true; spark?.stop(); spark = null;
+
     try {
-      const burst = layer.burst(t);                         // on the map: a bounce, the lid flies off, gems arc out around the car
+      const current=h.position?.();
+      const burst = current && metresTo(current,t)<90 ? layer.burst(t) : Promise.resolve();                         // on the map: a bounce, the lid flies off, gems arc out around the car
       void openingSound(h.audio(), t.rarity);               // thunk, chime, fanfare
       const counter = h.stage.querySelector('#nstars') as HTMLElement | null, before = Number(counter?.textContent) || 0, n = c.gems[t.rarity];
       const got = h.gems('map:' + enc, n, 'discovery', t.type + (t.rarity === 'common' ? '' : ':' + t.rarity));
@@ -920,19 +894,19 @@ function make(h: Host) {
         await Promise.all([shown, Promise.race([h.clip(one(REACT[t.rarity])), wait(REVEAL_MS + 900 - 650)])]);   // Juniper reacts
         lastOpening.game = Math.round(performance.now() - t0);
       };
-      const played = await chest(t.rarity, enc, e, plan.mode==='cruise'?undefined:previews.get(t)?.game, undefined, true, undefined, undefined, opener);
+      const played = await chest(t.rarity, enc, e, plan.mode==='expedition'?encounter(plan,t.type,G?.saved.get()??{},new Date(),h.rand,voicedGame)?.game:undefined, undefined, true, undefined, undefined, opener);
       e.kind = 'map'; e.id = t.id;
       if (!played) { const p = prize as (Item & { weight: number }) | null; if (p) { show('map', p.text, { art: (p.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' }); await h.clip(p.voice.say); } await wait(800); }
       await burst;
       const friend=advance(h.stage);
       if(friend){celebrate(h.stage,friend);if(!h.guiding?.()&&!h.quiet())flourish(h.audio(),'buddy');}
-    } finally { t.opening = false; opening = false; redraw(); }
+    } finally { redraw(); }
   }
   async function follow(what: string, enc: string, e: Played) {
     if (what === 'chest') {   // asked for (simulated drives, the Studio): a chest of that rarity, now
       const c = chestDue!; chestDue = null;
       show('map', 'A chest!', { art: ICON[c.rarity], golden: c.rarity === 'golden' }); e.kind = 'chest';
-      await sound('pop');
+
       if (!await chest(c.rarity, enc, e, c.game, c.item, c.words !== false && c.answers !== 'fallback', c.answers, c.pool)) { show('map', 'Chest games are off', { sub: 'Turn on the chestGames flag.' }); await wait(1500); }
       return;
     }
@@ -946,12 +920,12 @@ function make(h: Host) {
     if (what === 'near') {   // a remark on the approach, never a direction
       const t = mapNear!.t; mapNear = null; e.kind = 'near'; e.id = t.id;
       show('map', 'Sparkles nearby…', { art: ICON[t.rarity], sub: t.rarity !== 'common' && t.name ? t.name : '' }); q('.chip').textContent = 'Treasure nearby';
-      await h.clip(one(NEAR)); await wait(400); return;
+      await h.clip(one(NEAR.filter(id=>!h.canSay||h.localReader?.()||h.canSay(id)))); await wait(400); return;
     }
     if (what === 'shiny') {
       const t = mapShiny!; mapShiny = null; e.kind = 'shiny'; e.id = t.id;
       show('map', 'Something shiny!', { art: ICON[t.rarity], sub: t.name ?? '' });   // a remark, never a direction
-      await h.clip(['park', 'playground', 'library', 'museum'].includes(t.type) ? 'shiny_' + t.type : 'shiny_any');
+      await h.clip(['park', 'playground', 'library', 'museum'].includes(t.type) && (!h.canSay||h.localReader?.()||h.canSay('shiny_'+t.type)) ? 'shiny_' + t.type : 'shiny_any');
       await wait(600); return;
     }
     if (what === 'streak') {
@@ -975,7 +949,7 @@ function make(h: Host) {
       const got = h.gems('chase:' + enc, 2, 'discovery', x.it.id);
       show('chase', 'Caught it!', { art: d.emoji, sub: got ? '+2 stars' : '' });
       e.kind = 'chase'; e.id = x.it.id; e.gems = got ? 2 : 0;
-      endExtra(); await sound('pop'); await h.clip(x.it.voice.caught); await wait(800); return;
+      endExtra();  await h.clip(x.it.voice.caught); await wait(800); return;
     }
     show('box', 'Mystery box!', { sub: 'Let\'s open it…' }); e.kind = 'box';
     endExtra(); await h.clip('box_open');
@@ -983,7 +957,7 @@ function make(h: Host) {
     const loot = deck('box').draw(live().filter(i => i.data.kind === 'box' && i.weight > 0));
     if (!loot) return;
     const n = Number(loot.data.gems) || 0, got = n > 0 && h.gems('box:' + enc, n, 'discovery', loot.id);
-    await sound('pop');
+
     show('box', loot.text, { art: (loot.data.emoji as string) ?? '🎁', sub: got ? `+${n} stars` : '' });
     e.id = loot.id; e.gems = got ? n : 0;
     await h.clip(loot.voice.say); await wait(1000);
@@ -1010,7 +984,7 @@ function make(h: Host) {
     kind: 'beat', priority: 35,   // after I spy, discoveries and the treasure question; before family games
     check: now => {
       if (h.quiet() || (plan.mode==='cruise' && now-nextGame<120000)) return null;
-      const s = sched.due(now);
+      const s = due(now);
       return s && s.category !== 'question' && byCategory(s.category).length ? s : null;
     },
     run: async (s) => {
@@ -1021,14 +995,12 @@ function make(h: Host) {
         pool = k === 'box' ? pool.filter(i => i.data.kind === 'box').slice(0, 1) : pool.filter(i => i.data.kind === k);
       }
       const it = s.category === 'reward' && pool[0]?.data.kind === 'box' ? pool[0] : deck(s.category).draw(pool);
-      if (!it) return 'skipped';
+      if (!it || it.data.kind==='world') return 'skipped';
       if(plan.mode==='cruise')nextGame=h.now();
       // A silent dare can otherwise occupy a full minute without any instructions.
-      if(G?.on() && plan.mode==='adventure' && h.canSay && !h.canSay(it.voice.say) &&
-        (['shout','voice','wyr','dare'].includes(it.data.kind as string) ||
-         ((h.quietMs?.()??0)>18000 && it.data.sound!=='fart'))){
+      if(G?.on() && plan.mode==='adventure' && h.canSay && !h.localReader?.() && !h.canSay(it.voice.say) && it.data.sound!=='fart'){
         const cfg=configFrom(G.config() as any);
-        const turn=conversation(id=>!!G.line(id)&&!!h.canSay?.(id),game=>cfg.enabled?.[game]!==false);
+        const turn=conversation(recordedPair,game=>cfg.enabled?.[game]!==false);
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});
@@ -1066,8 +1038,8 @@ function make(h: Host) {
       const d = it.data as D, e: Played = { at: h.now(), category: s.category, id: it.id, kind: d.kind, golden: s.golden };
       played.push(e);
       if (s.golden) { show(d.kind, 'A golden surprise!', { golden: true }); await h.clip('golden1'); }
-      try { await (RUN[d.kind] ?? RUN.gag)(it, d, e); } finally { hide(); h.say('Watching for treasure'); }
-      if (extra) sched.setAvailable(available());   // one reward at a time: none while something rides along or waits ahead
+      try { if(d.kind!=='world')await RUN[d.kind](it,d,e); } finally { hide(); h.say('Watching for treasure'); }
+      if (extra) {categories=null;}   // one reward at a time: none while something rides along or waits ahead
       responded(e.heard);
       return e.heard ? 'answered' : 'done';
     },
@@ -1098,7 +1070,7 @@ function make(h: Host) {
   return {
     rideStats:stats.read,
     scheduler: sched,
-    question: (now: number) => { if (h.quiet()) return false; const s = sched.due(now); return !!s && s.category === 'question'; },
+    question: (now: number) => { if (h.quiet()) return false; const s = due(now); return !!s && s.category === 'question'; },
     timeline: () => played.slice(),
     riding: () => (extra ? { type: extra.type, id: extra.it.id } : null),
     treasures: () => treasures.map(t => ({ ...t })),

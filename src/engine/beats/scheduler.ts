@@ -108,16 +108,17 @@ export function createScheduler(o: { energy?: Energy; now: number; rand: () => n
 /** Draws items with no repeats until every item has had its turn; then starts again. Heavier items come up more often. */
 export function createDeck<T extends { id: string; weight?: number }>(rand: () => number) {
   const used = new Set<string>();
+  let previous: string | undefined;
   return {
     draw(items: readonly T[]): T | null {
       const live = items.filter(i => (i.weight ?? 1) > 0);
       if (!live.length) return null;
       let pool = live.filter(i => !used.has(i.id));
-      if (!pool.length) { live.forEach(i => used.delete(i.id)); pool = live; }
+      if (!pool.length) { live.forEach(i => used.delete(i.id)); pool = live.length > 1 ? live.filter(i=>i.id!==previous) : live; }
       const sum = pool.reduce((n, i) => n + (i.weight ?? 1), 0);
       let r = rand() * sum, pickd = pool[pool.length - 1];
       for (const i of pool) { r -= i.weight ?? 1; if (r < 0) { pickd = i; break; } }
-      used.add(pickd.id);
+      previous=pickd.id; used.add(pickd.id);
       return pickd;
     },
     used: () => used.size,
