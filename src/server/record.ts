@@ -78,7 +78,7 @@ export async function handleRecord(req: Request, env: Env, deps: { fetch?: typeo
     if ((Number(u.credits ?? 0) + need) * perCredit > n.monthly_cap_usd) return json(402, { error: `this month's voice cap ($${n.monthly_cap_usd}) would be passed` });
   } catch { return json(502, { error: 'could not read this month\'s recording' }); }
 
-  const results = await pool(lines, 4, async (l): Promise<RecordResult> => {
+  const results = await pool(lines, 2, async (l): Promise<RecordResult> => {
     const model = l.final ? n.model_recorded : n.model_live;
     const hash = await clipHash(l.text, voice, model), text_hash = await sha256(l.text);
     const object = `${base}/storage/v1/object/public-assets/voice/${hash}.mp3`;
