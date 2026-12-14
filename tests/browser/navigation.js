@@ -24,8 +24,21 @@ module.exports = [['trip GPS consent and cleanup', async (b,U,c) => {
     c.ok(calls.length===2 && !calls[0].includes('37.806') && !calls[1].includes('Example'),'only search text to Photon and coordinates to OSRM');
     await p.click('#menubtn');await p.click('#endroute');
     c.ok(!await p.$('#guidance') && !await p.$('#destination') && !await p.evaluate(()=>JSON.stringify(localStorage).includes('Example Pier')),'end clears guidance and destination');
+    await p.click('#ridegps');
+    c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination'),'in-game GPS starts fresh');
+    await p.fill('#destination','Example Pier');
+    await p.check('#gpsconsent');await p.click('.fr-form .go');
+    await p.click('.fr-form .fr-link');
+    await p.getByText('Start guided ride').click();
+    await p.waitForSelector('#guidance');
+    c.ok(calls.length===4 && !await p.isVisible('#ridegps') && !await p.$('#destination'),'parked GPS starts guidance in the same ride');
+    await p.click('#menubtn');await p.click('#endroute');
+    await p.click('#ridegps');await p.fill('#destination','Example Pier');
+    await p.evaluate(()=>E.world.push({lat:pos.la,lon:pos.lo,speed:12,heading:90,accuracy:7,at:T()}));
+    c.ok(!await p.$('#destination') && !await p.isVisible('#ridegps') && !p.errs.length,'motion dismisses planning and locks GPS controls');
+    calls.length=0;
     await p.reload();await home(p);await p.click('#directions');
-    c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination') && calls.length===2,'consent and destination reset');
+    c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination') && calls.length===0,'consent and destination reset');
   } finally {await p.close();}
 }]];
 module.exports.push(['Garage wrap purchase',async(b,U,c)=>{

@@ -7,7 +7,8 @@ import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { CardBook, type BookProps } from './CardBook';
 import { Moments, type MomentsProps } from './Moments';
-import { Home, GrownUps, FirstVisit, type HomeProps, type GrownUpsProps, type FirstVisitProps } from './Front';
+import { Planner } from "../navigation/Planner";
+import { Frame, Home, GrownUps, FirstVisit, type HomeProps, type GrownUpsProps, type FirstVisitProps } from './Front';
 import { Garage, type GarageProps } from './Garage';
 
 const roots = new WeakMap<Element, Root>();
@@ -28,3 +29,10 @@ export type { BookProps, MomentsProps, HomeProps, GrownUpsProps, FirstVisitProps
 
 export { guide } from '../navigation/guide';
 export function clearHome(el: Element) { roots.get(el)?.unmount(); roots.delete(el); }
+
+// Reuse the same trip-only consent and search form on an already running ride.
+export function planRide(el: HTMLDialogElement, props: Parameters<typeof Planner>[0]) {
+  el.oncancel = e => { e.preventDefault(); props.close(); };
+  show(el, <Frame label="GPS directions"><Planner {...props}/></Frame>);
+  el.showModal();
+}

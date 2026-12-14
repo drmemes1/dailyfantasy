@@ -202,7 +202,7 @@ const CSS = `
 }
 `;
 
-function Frame({ children, label }: { children: ReactNode; label: string }) {
+export function Frame({ children, label }: { children: ReactNode; label: string }) {
   return <div className="front" role="main" aria-label={label}><style>{CSS}</style><div className="fr-page">{children}</div></div>;
 }
 const Spark = ({ size = 30 }: { size?: number }) => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: size, height: size }}><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#F2B544" /></svg>;
@@ -319,8 +319,8 @@ export function Home(p: HomeProps) {
       </div>
       <div className="fr-side">
         <div className="fr-launch">
-          <button id="play" type="button" className="fr-play" onClick={p.onPlay}>Let's play<small>Free ride</small></button>
-          {p.onGuide && <button id="directions" type="button" onClick={()=>plan(true)}>Navigate<small>{p.mapOff?'Use map for this ride':'Turn-by-turn GPS'}</small></button>}
+          <button id="play" type="button" className="fr-play" onClick={p.onPlay}>Let's play<small>{p.mapOff?'Map off':'Follow on map'}</small></button>
+          {p.onGuide && <button id="directions" type="button" onClick={()=>plan(true)}>GPS<small>{p.mapOff?'Route with map':'Set destination'}</small></button>}
         </div>
         <VoiceCheck/>
         {p.plan && p.changePlan && <details className="fr-options">

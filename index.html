@@ -180,6 +180,9 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #lines{position:absolute;left:24px;bottom:32px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--soft);text-shadow:0 0 6px var(--water)}
 #lines span{display:flex;align-items:center;gap:8px}
 #lines i{width:8px;height:8px;border-radius:4px;background:#9AA1B5}
+#ridegps{display:none;background:#155c55;color:white;border:0;border-radius:24px;height:48px;font-size:17px;font-weight:800;padding:0 18px;align-self:flex-start}
+#game.parked:not(.explore,.menuopen,.poiopen,.bookopen,.asking,.askopen) #ridegps:not([hidden]){display:block}
+#routeplan{border:none;padding:0}
 #lines i.on{background:var(--good)}
 #exploreui{display:none;position:absolute;right:24px;top:110px;flex-direction:column;gap:12px;align-items:flex-end}
 #game.explore #exploreui{display:flex}
@@ -282,6 +285,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 <div id="garage"></div>
 <div id="parkwait" hidden><span role="status">Finish setup when parked.</span><button type="button" id="pwtesla" hidden></button></div>
 
+<dialog id="routeplan" aria-label="Set destination"></dialog>
 <div id="game">
   <!-- shown when the map cannot be: waiting for location, map turned off, or a screen without 3D -->
   <div id="note"><svg><use href="#fox"/></svg><div id="notetitle">Finding the car…</div><div id="notetext">Treasures still come as you drive.</div></div>
@@ -296,7 +300,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
   <button id="enableaudio" class="soft" hidden style="position:absolute;left:18px;top:100px;z-index:8">Enable sound</button>
-  <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span id="gpsline"><i id="gpsdot"></i><span id="gpstext">Location: waiting</span></span></div>
+  <div id="lines"><button id="ridegps" hidden>GPS · Set destination</button><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span id="gpsline"><i id="gpsdot"></i><span id="gpstext">Location: waiting</span></span></div>
   <div id="exploreui"><button class="pill" id="backcar"><svg class="ico"><use href="#i-road"/></svg>Back to the car</button><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button></div>
   <div id="layerlog"></div>
   <button class="pill" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -487,10 +491,6 @@ async function hear(max,expect,who,encId,again){
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
 let spokenQuestions=new Set();
 function pick(place,want){
-  // While the voice library is incomplete, start with unused fully voiced questions.
-  // Keep grown-up turns and the rest of the age-based selection intact.
-  const spoken=want==='g'||spokenQuestions.size>=D.questions.length?[]:D.questions.filter(q=>spokenQuestions.has(q.vq)&&q.tier==='e'&&!asked.includes(q.id));
-  if(spoken.length){const q=spoken[R.questions.int(spoken.length)];asked.push(q.id);lastDiff=TD.e;return q}
   // A grown-ups' turn gets a hard one; everyone else gets Juniper's mix, leaning easy, never two hard ones in a row.
   const has=t=>D.questions.some(q=>q.tier===t);
   let tier=want==='g'&&has('g')?'g':DT[GrooEngine.nextDifficulty(R.questions,level(),{easy:has('e'),medium:has('b'),hard:has('g')},lastDiff)];
@@ -498,6 +498,8 @@ function pick(place,want){
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
   if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
+  // Prefer complete recordings within the selected age and place, without repeating.
+  const voiced=pool.filter(q=>spokenQuestions.has(q.vq));if(voiced.length)pool=voiced;
   const q=pool[R.questions.int(pool.length)];asked.push(q.id);return q;
 }
 // The question card: 'ask' shows the place and the question; 'answer' shows the answer, the fun fact and the reward.
@@ -576,6 +578,7 @@ function setParked(){
   const ok=parked()&&!S.round();
   $('#game').classList.toggle('parked',ok);
   $('#enableaudio').hidden=!ok||ctx?.state==='running';
+  if(!ok&&S.panel()==='gps')closePlan();
   if(!ok&&S.panel()==='poi')closePoi();
   if(!ok&&S.panel()==='book')Book.close();
   if(!ok&&S.panel()==='garage')closeGarage();
@@ -817,8 +820,27 @@ const beatDue=(now,due)=>now-lastBeat>=beatGap||(!!due&&now-lastBeat>=gaps()[0]*
 E.bus.on('CHALLENGE_COMPLETED',e=>{if(!(e.kind==='question'&&e.outcome==='quiet'))beatEnded();draw();setParked()});
 let guidance=null,guidedTrip=false;
 function clearDirections(){
-  guidance?.remove();guidance=null;$('#endroute').style.display='none';menu(false);
+  guidance?.remove();guidance=null;$('#endroute').style.display='none';$('#ridegps').hidden=!!SIM;menu(false);
 }
+function beginGuide(route){
+  guidedTrip=true;Tiles.memoryOnly();
+  if(!mapOn&&W)WorldMap.init($('#map'),W).catch(()=>{});
+  mapOn=true;guidance=GrooScreens.guide(route);
+  $('#endroute').style.display='flex';$('#ridegps').hidden=true;
+}
+function closePlan(){
+  if(S.panel()!=='gps')return;
+  const el=$('#routeplan');el.close();GrooScreens.clearHome(el);S.closePanel();
+}
+$('#ridegps').onclick=()=>{
+  if(SIM||guidance||!parked()||S.round()||S.panel()||S.exploring())return;
+  S.openPanel('gps');hush();
+  GrooScreens.planRide($('#routeplan'),{
+    currentFix:()=>real()?E.world.fix():null,close:closePlan,
+    start:r=>{if(S.panel()==='gps'&&parked())beginGuide(r);closePlan()}
+  });
+};
+window.addEventListener('pagehide',closePlan);
 $('#endroute').onclick=()=>{if(parked())clearDirections()};
 window.addEventListener('pagehide',clearDirections);
 async function start(route,auto=false){
@@ -831,7 +853,7 @@ async function start(route,auto=false){
   window.addEventListener('pageshow',resume);
   $('#enableaudio').onclick=()=>{if(parked()){resume();if(!S.round())void recorded('w_first1')}};
   window.addEventListener('groo-turn',()=>{player?.stop()});
-  if(route){mapOn=true;guidedTrip=true;Tiles.memoryOnly();guidance=GrooScreens.guide(route);route=null;$('#endroute').style.display='flex'}
+  if(route){beginGuide(route);route=null}else $('#ridegps').hidden=!!SIM;
   S.begin('car',E.seed);
   await E.saved.ready;
   await Cars.load();ride=Cars.ride();
