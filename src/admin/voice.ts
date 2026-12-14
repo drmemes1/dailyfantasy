@@ -315,12 +315,12 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
           h('div', {}, ...batch.map(l => h('p', {}, l.text)))) }, (samplesReady ? 'Review remaining pilot lines (' : 'Review samples (') + batch.length + ')')
       : null), playback);
 
-  const rideCard=ride && left && ride.remaining.length ? card('Family ride recordings',
-    h('p',{},ride.remaining.length+' of 253 reviewed scripts left. The first three are recorded separately for playback checks.'),
+  const rideCard=ride && left && ride.remaining.length ? card('Road discoveries',
+    h('p',{},ride.remaining.length+' of 161 reviewed scripts left. The first three are recorded separately for playback checks.'),
     left.remaining-reserve>=ride.remaining.reduce((n,t)=>n+Math.ceil(t.text.length/2),0)
-      ? h('button',{class:'quiet',onclick:()=>confirm(ride.selection,'Record family ride scripts?',
+      ? h('button',{class:'quiet',onclick:()=>confirm(ride.selection,'Record road discoveries?',
         h('details',{},h('summary',{},'Review exact lines'),...ride.selection.map(l=>h('p',{},l.key+' · '+l.text))))},
-        'Review family ride ('+ride.selection.length+')')
+        'Review road discoveries ('+ride.selection.length+')')
       : h('p',{},'Not enough credits above the reserve.')) : null;
 
   // This month's plan, in the owner's order, within the credits free to record.
