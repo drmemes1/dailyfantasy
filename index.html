@@ -653,6 +653,7 @@ function checkPois(){
 }
 async function discover(p){
   lastSpyT=T();Together.spotted();
+  window.GrooSurprises?.stamp($('#game'),p.type,plabel(p));
   say('Discovered '+plabel(p)+'!',p.type);
   await sparkle();await clip(p.lm?p.lm.clips.spot:'poi_'+p.type+'_spot');
   // A real place: Juniper tells its fun fact straight away, unless the family has heard it already (their places, kept on
@@ -811,7 +812,7 @@ async function start(route){
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
-    silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
+    guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{if(h.silentMic)micSilent=true;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept

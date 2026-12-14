@@ -268,6 +268,7 @@ window.GrooTogether = Together;
 async function spyMoment(kind){
   lastSpyT=T();Together.spotted();
   const n=(spyTurn[kind]=(spyTurn[kind]||0)%3+1);
+  window.GrooSurprises?.stamp($('#game'),kind,here.kind===kind&&here.name||'');
   say('Spotted '+(here.kind===kind&&here.name?here.name:KINDS[kind])+'!',kind);
   await sparkle();await clip('spy_'+kind+n);
   spotted++;save();draw();

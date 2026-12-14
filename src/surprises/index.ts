@@ -15,6 +15,8 @@ import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
+import { STAMP_STYLE } from './stamps';
+export { stamp, album } from './stamps';
 import { play, type Sound } from './sounds';
 import { ICON, cfg, scatter, reachedAlong, spotted, approaching, whereIs, metres as metresTo, bearing, APPROACH_M, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
 import { chestLayer, zoomToFit } from './chest3d';
@@ -45,6 +47,7 @@ export interface Host {
   pacing?: () => unknown;
   /** Grown-ups' "Silly sounds" setting: off swaps rude sounds for tame ones. */
   silly: () => boolean;
+  guiding?: () => boolean;
   audio: () => AudioContext | null;
   clip: (id: string) => Promise<void>;
   say: (status: string) => void;
@@ -163,7 +166,9 @@ const CSS = `
 #game.parked #beat{bottom:120px}
 .puff{position:absolute;width:70px;height:70px;border-radius:50%;pointer-events:none;z-index:4;opacity:0;transform:translate(-50%,-50%) scale(.3);
   animation:puff 1.6s ease-out forwards;filter:blur(2px)}
-.puff.green{background:radial-gradient(circle,#9BE07A 0,#7CC95A 45%,rgba(124,201,90,0) 70%)}
+.puff.green{width:56px;height:48px;filter:none;animation-name:toot-puff}
+@keyframes toot-puff{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-45%) scale(1)}100%{opacity:0;transform:translate(-5%,-140%) scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.puff.green{animation:none;opacity:1;transform:translate(-50%,-50%)}}
 .puff.grey{background:radial-gradient(circle,#B8BCC8 0,#9AA0AE 45%,rgba(154,160,174,0) 70%)}
 .puff.white{background:radial-gradient(circle,#fff 0,#E9F2FF 45%,rgba(233,242,255,0) 70%)}
 @keyframes puff{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
@@ -224,7 +229,9 @@ function make(h: Host) {
   // ------------------------------------------------------------------ what there is to play
   const live = () => h.items().filter(i => i.type === 'beat' && i.status === 'published').map(i => ({ ...i, weight: typeof i.data.weight === 'number' ? i.data.weight : 1 }));
   const categoryOf = (i: Item) => BEAT_KINDS[i.data.kind as Kind] as BeatCategory | undefined;
-  const byCategory = (c: BeatCategory) => live().filter(i => categoryOf(i) === c && i.weight > 0);
+  let nextToot = 0;
+  const byCategory = (c: BeatCategory) => live().filter(i => categoryOf(i) === c && i.weight > 0
+    && (i.data.sound !== 'fart' || (h.silly() && h.now() >= nextToot && !h.guiding?.())));
   function available(): BeatCategory[] {
     const cats = new Set<BeatCategory>();
     for (const i of live()) { const c = categoryOf(i); if (c && i.weight > 0 && !(c === 'reward' && extra)) cats.add(c); }
@@ -236,7 +243,7 @@ function make(h: Host) {
   const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
   // ------------------------------------------------------------------ the beat card, the map effects and the puff
-  const style = document.createElement('style'); style.textContent = CSS + OPEN_CSS; document.head.appendChild(style);
+  const style = document.createElement('style'); style.textContent = CSS + OPEN_CSS + STAMP_STYLE; document.head.appendChild(style);
   const card = document.createElement('div'); card.id = 'beat'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
   card.innerHTML = '<div class="art" aria-hidden="true"></div><div class="body"><span class="chip"></span><p class="txt"></p><p class="sub"></p>'
     + '<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening… any noise counts</span></div>'
@@ -281,6 +288,10 @@ function make(h: Host) {
     const p = document.createElement('div'); p.className = 'puff ' + colour;
     p.style.left = (r.left - s.left + r.width / 2 + Math.cos(back) * dist) + 'px';
     p.style.top = (r.top - s.top + r.height / 2 + Math.sin(back) * dist) + 'px';
+    if (colour === 'green') {
+      p.setAttribute('aria-hidden','true');
+      p.innerHTML = '<svg viewBox="0 0 100 84"><path d="M23 72C0 69 1 36 20 34C13 13 44 3 55 19C72 0 99 23 86 40C105 57 84 80 66 69Q46 87 23 72Z" fill="#c5ec77" stroke="#417b56" stroke-width="4"/><path d="M29 30Q32 21 43 25" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/><path d="M36 44v4M62 44v4M43 56q6 7 12 0" fill="none" stroke="#274047" stroke-width="5" stroke-linecap="round"/></svg>';
+    }
     h.stage.appendChild(p); setTimeout(() => p.remove(), 1800);
   }
   // A world gag: a slow scene across the map for about eight seconds. Nothing flashes, and nothing is drawn over the
@@ -307,6 +318,18 @@ function make(h: Host) {
   type D = { kind: Kind; sound?: Sound; tame?: Sound; puff?: string; blame?: boolean; sub?: string; seconds?: number; effect?: string; emoji?: string; miles?: number };
   const RUN: Record<Kind, (it: Item, d: D, e: Played) => Promise<void>> = {
     async gag(it, d, e) {
+      if (d.sound === 'fart') {
+        if (h.quiet() || !h.silly() || h.guiding?.() || h.now() < nextToot) return;
+        nextToot = h.now() + 300_000;
+        const variant = ['gag-fart1','gag-fart2','gag-fart3','gag-fart4'].indexOf(it.id);
+        const text = ['Pffft! Excuse me, engine!', 'Two toots from the tailpipe!', 'Did the car eat beans?', 'A tiny squeaky toot!'][variant] ?? 'The car just tooted!';
+        show('gag',text,{art:null,golden:e.golden}); h.say('The car just tooted!');
+        puff('green'); e.sound = 'fart';
+        const ctx = h.audio();
+        if (ctx) await play(ctx,'fart',1,variant);
+        await wait(1300);
+        return;
+      }
       const rude = RUDE_SOUNDS.includes(d.sound as never), s = rude && !h.silly() ? d.tame : d.sound;
       const who = d.blame ? rider() : null, text = it.text.replace(/\{who\}/g, who ? who.name : 'Somebody');
       show('gag', text, { art: null, golden: e.golden });

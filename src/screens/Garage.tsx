@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent } from
 export type GarageShape = { id: string; name: string; kind: string; soon: boolean; price: number; img: string; locked: boolean };
 export type Ride = { shape: string; paint: string; wrap?: string };
 export type GarageProps = {
+  stamps?: {kind:string;name:string;count:number}[];
   wraps?: { id:string; name:string; price:number; swatch:string; owned:boolean }[];
   onWrap?: (id:string)=>boolean;
   shapes: GarageShape[];
@@ -209,6 +210,15 @@ export function Garage(p: GarageProps) {
           {preview && <button type="button" className="soft" onClick={()=>setPreview('')}>Cancel preview</button>}
         </div>
         <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
+      </section>}
+      {!!p.stamps?.length && <section id="trip-stamps" style={{background:'#fff6df',padding:20,borderRadius:24,color:'#282444'}}>
+        <b style={{fontSize:22}}>Stamps from this ride</b>
+        <div style={{display:'flex',gap:18,flexWrap:'wrap',marginTop:14}}>
+          {p.stamps.map(s=><div key={s.kind} style={{display:'grid',justifyItems:'center',gap:8,fontWeight:800}}>
+            <img width="74" height="74" src={'assets/discoveries/'+s.kind+'.svg'} alt="" style={{borderRadius:'50%',border:'5px solid #ffc650',boxShadow:'0 3px #b97425'}}/>
+            {s.name} × {s.count}
+          </div>)}
+        </div>
       </section>}
       <div id="places"><span className="label">Places we've learned about · {p.places.length}</span>
         {p.places.length
