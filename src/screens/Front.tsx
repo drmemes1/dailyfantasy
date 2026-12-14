@@ -398,7 +398,7 @@ export function GrownUps(p: GrownUpsProps) {
         <div className="fr-row"><span className="t"><b>Microphone</b><small>Lets Juniper hear when someone answers. It listens only while a question waits for an answer, with the sound bars showing.</small></span>
           <Switch id="micon" on={p.mic} set={p.onMic} label="Microphone" /></div>
         {p.mic && p.checkVoice && <AnswerCheck check={p.checkVoice} />}
-        {p.silly != null && <div className="fr-row"><span className="t"><b>Silly sounds</b><small>Toots and burps between questions. Turn off for boings and squeaks instead. Every sound fades in and stays quieter than Juniper.</small></span>
+        {p.silly != null && <div className="fr-row"><span className="t"><b>Silly sounds</b><small>An occasional loud fart between games. Off during directions and quiet time.</small></span>
           <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Silly sounds" /></div>}
         {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and stars at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>
           <Seg label="Map treasures" value={p.treasures} set={p.onTreasures} list={[{ id: 'off', text: 'Off' }, { id: 'nearby', text: 'Nearby only' }, { id: 'everywhere', text: 'Everywhere' }]} /></div>}

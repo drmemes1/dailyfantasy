@@ -7,6 +7,8 @@ export type Sound = (typeof SOUNDS)[number];
 export const FADE_IN = 0.15;
 /** The loudest a gag may be (0 to 1, straight to the speakers). Juniper's voice is boosted about 2.4 times. */
 export const CAP = 0.3;
+// About +5 dB for the optional toot only. Keep the fade and headroom.
+export const TOOT_CAP = 0.54;
 
 type Ctx = AudioContext;
 let noiseBuf: AudioBuffer | null = null;
@@ -154,13 +156,13 @@ const MAKE: Record<Sound, (ctx: Ctx, out: AudioNode, t: number) => number> = {
 
 export const SOUND_NAMES = Object.keys(MAKE) as Sound[];
 
-/** Plays a sound at a level from 0 to 1 (never above CAP). Resolves when it has finished. */
+/** Plays a sound at a level from 0 to 1 (limited per effect). Resolves when it has finished. */
 export function play(ctx: Ctx, name: Sound, level = 1, variation = 0): Promise<void> {
   const make = MAKE[name];
   if (!make || !ctx) return Promise.resolve();
   const t = ctx.currentTime + 0.02, master = ctx.createGain();
   master.gain.setValueAtTime(0, t);
-  master.gain.linearRampToValueAtTime(Math.min(CAP, CAP * level), t + FADE_IN);   // the fade-in, on every sound
+  master.gain.linearRampToValueAtTime((name==='fart'?TOOT_CAP:CAP)*Math.min(1,Math.max(0,level)), t + FADE_IN);   // the fade-in, on every sound
   master.connect(ctx.destination);
   const len = name === 'fart' ? toot(ctx,master,t,variation) : make(ctx, master, t);
   return new Promise(ok => setTimeout(() => { try { master.disconnect(); } catch { /* already gone */ } ok(); }, (len + 0.1) * 1000));

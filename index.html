@@ -270,6 +270,14 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   #pad{width:88%}#jtext{font-size:16px}
   #card .txt{flex-basis:100%}#lines{left:12px}
 }
+/* Use a common reading surface and consistent type for all ride prompts. */
+#game #card,#game #beat{box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:0 6px 22px #1727461a}
+#game #card:not(.answered) #q,#game #beat .txt{font:600 clamp(21px,3vw,35px)/1.17 Fredoka,Figtree,sans-serif;overflow-wrap:anywhere}
+#game #beat .sub,#game #beat .bars,#game #st{font:700 clamp(15px,1.7vw,20px)/1.3 Figtree,sans-serif;color:var(--soft)}
+#game #beat .bars i,#game #wave i{background:var(--accent)}
+#game:has(#beat.on) #next{opacity:0}
+@media(min-width:761px){#game #card,#game #beat{left:50%;right:auto;bottom:28px;width:min(780px,calc(100% - 48px));padding:24px 28px;gap:22px}#game #card{transform:translateX(-50%)}}
+@media(max-width:760px){#game #card,#game #beat{bottom:16px;padding:14px;gap:12px;border-radius:21px}}
 </style>
 </head>
 <body>
@@ -468,7 +476,7 @@ async function clip(id){
     const words=await reader.script(id).catch(()=>'');
     if(words&&await reader.readPrompt(words,()=>!Together.quiet()))return
   }
-  await wait(600);return false
+  return false
 }
 // Juniper's AI answers (src/engine/ai, behind the voiceAi flag): hints, answers the device could not settle, "tell me
 // more". Riders' names are removed before anything is sent. Once a trip, before her first made-up sentence, Juniper says
@@ -592,27 +600,23 @@ function pick(place,want){
   const has=t=>D.questions.some(q=>q.tier===t);
   let tier=want==='g'&&has('g')?'g':DT[GrooEngine.nextDifficulty(R.questions,level(),{easy:has('e'),medium:has('b'),hard:has('g')},lastDiff)];
   lastDiff=TD[tier];
-  let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
-  if(spokenQuestions.size<D.questions.length&&spokenQuestions.size){
-    const spoken=D.questions.filter(q=>spokenQuestions.has(q.vq));
-    const same=spoken.filter(q=>q.tier===tier);
-    const eligible=same.length?same:spoken;
-    if(eligible.length){
-      pool=eligible.filter(q=>!asked.includes(q.id));
-      if(!pool.length){
-        const recent=new Set(eligible.length>1?asked.slice(-Math.min(3,eligible.length-1)):[]);
-        asked=asked.filter(id=>recent.has(id)||!eligible.some(q=>q.id===id));
-        pool=eligible.filter(q=>!asked.includes(q.id));
-        if(!pool.length)pool=eligible;
-      }
-      lastDiff=TD[pool[0].tier];
-    }
+  // Exhaust playable prompts before recycling a small tier or a nearby topic.
+  const voiced=D.questions.filter(q=>spokenQuestions.has(q.vq));
+  const playable=voiced.length&&!hasReader()?voiced:D.questions;
+  let pool=playable.filter(q=>!asked.includes(q.id));
+  if(!pool.length){
+    const recent=new Set(asked.slice(-3));
+    asked=asked.filter(id=>recent.has(id)||!playable.some(q=>q.id===id));
+    pool=playable.filter(q=>!asked.includes(q.id));
+    if(!pool.length){pool=playable.filter(q=>q.id!==asked[asked.length-1]);if(!pool.length)pool=playable;}
   }
-  if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
-  const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
-  // Prefer complete recordings within the selected age and place, without repeating.
-  const voiced=pool.filter(q=>spokenQuestions.has(q.vq));if(voiced.length)pool=voiced;
-  const q=pool[R.questions.int(pool.length)];asked.push(q.id);return q;
+  const same=pool.filter(q=>q.tier===tier);
+  if(same.length)pool=same;
+  const nearby=place?pool.filter(q=>q.place===place):[];
+  if(nearby.length)pool=nearby;
+  const recordedPool=pool.filter(q=>spokenQuestions.has(q.vq));
+  if(recordedPool.length)pool=recordedPool;
+  const q=pool[R.questions.int(pool.length)];lastDiff=TD[q.tier];asked=asked.filter(id=>id!==q.id);asked.push(q.id);return q;
 }
 // The question card: 'ask' shows the place and the question; 'answer' shows the answer, the fun fact and the reward.
 function card(state,o={}){
@@ -639,7 +643,7 @@ async function treasure(enc){
   await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));
   if(who){await Together.announce(who);card('ask',{st:who.label})}
   // Never ask for an answer when a fetch or playback failed and no reader could speak.
-  if(await clip(q.vq)===false){
+  if(await clip(q.vq)===false && !await reader?.readPrompt(q.q,()=>!Together.quiet()&&!guidance?.speaking())){
     card('answer',{a:q.a,fact:factOf(q),st:'Audio unavailable · Read along'});
     await wait(4000);
     $('#card').classList.remove('on');$('#game').classList.remove('asking');
@@ -857,7 +861,7 @@ $('#leavegame').onclick=async()=>{
     location.reload();
   }finally{$('#leavegame').disabled=false}
 };
-function menu(open){showLeave(false);if(open){drawMicMenu();$('#menu').scrollTop=0;}$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
+function menu(open){if(!open&&$('#game').classList.contains('menuopen'))controlsUsed();showLeave(false);if(open){drawMicMenu();$('#menu').scrollTop=0;}$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
 $('#menubtn').onclick=()=>menu(!$('#game').classList.contains('menuopen'));
 $('#map').addEventListener('click',()=>menu(false));
 $('#mgarage').onclick=()=>{menu(false);if(!parked()||S.round()||S.panel()||S.exploring())return;S.openPanel('garage');hush();GrooEngine.loadGarage().then(G=>S.panel()==='garage'&&G.trip(closeGarage))};   // garage.js, fetched on the first tap
@@ -903,6 +907,10 @@ window.Groo={
 // Treasures are not pinned to a place on the map: a pin ahead looked like directions when the family was going another way.
 // They come by distance on whatever road the family takes, and the question matches the kind of place the car is at when it arrives.
 function seekSpot(){}
+// Give parked passengers time to use another control after closing a panel.
+let controlsUntil=0;
+function controlsUsed(){controlsUntil=parked()?performance.now()+7000:0}
+E.bus.on('PANEL_CHANGED',e=>{if(!e.panel)controlsUsed()});
 function tick(){
   E.world.tick();
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
@@ -923,7 +931,8 @@ function tick(){
   if(want!==shown){shown=want;$('#map').style.display=want==='map'?'block':'none';$('#note').style.display=want==='map'?'none':'flex';$('#car').style.display=want==='map'?'block':'none';if(want==='map')WorldMap.resize()}
   setParked();
   checkSpies();checkPois();   // notice what the car has passed; the encounter modules below say it when the session is free
-  if($('#game').classList.contains('menuopen'))return;  // keep the parked menu stable until it closes or motion resumes
+  if(!parked())controlsUntil=0;
+  if(performance.now()<controlsUntil||$('#game').classList.contains('menuopen'))return;  // keep the parked menu stable until it closes or motion resumes
   if(E.encounters.step(now)!=='treasure'){draw();seekSpies();seekPois();seekHere()}
 }
 // ---------- Encounters: one module each. The engine (src/engine/encounters) asks them in priority order once a second,
@@ -959,6 +968,7 @@ const beatDue=(now,due)=>now-lastBeat>=beatGap||(!!due&&now-lastBeat>=gaps()[0]*
 E.bus.on('CHALLENGE_COMPLETED',e=>{if(!(e.kind==='question'&&e.outcome==='quiet'))beatEnded();draw();setParked()});
 let guidance=null,guidedTrip=false;
 function clearDirections(){
+  controlsUsed();
   guidance?.remove();guidance=null;$('#endroute').style.display='none';$('#ridegps').hidden=!!SIM;menu(false);
 }
 function beginGuide(route){
@@ -1022,7 +1032,7 @@ async function start(route,auto=false){
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
-    lineAudio:recorded,quietMs:()=>performance.now()-lastNarration,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic&&onDev)),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
+    lineAudio:recorded,localReader:hasReader,tiles:Tiles,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic&&onDev)),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept

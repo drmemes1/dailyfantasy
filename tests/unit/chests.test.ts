@@ -1,9 +1,9 @@
 // The map treasure chests (docs/SURPRISES.md): where they go, when they open, what Juniper says when asked, and the
 // shapes drawn in the map. The drawing itself and the sounds are checked in the browser (tests/browser/chests.js).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { scatter, reachedAlong, reached, approaching, whereIs, side, metres, miles, cfg, DEFAULTS, APPROACH_M, type Place, type Treasure } from '../../src/surprises/treasures';
 import { buildRoads, roadside, allowed, throughRoad, type Line } from '../../src/surprises/roadside';
-import { chestParts, chestSize, mpp, gemArc } from '../../src/surprises/chest3d';
+import { chestLayer, chestParts, chestSize, mpp, gemArc } from '../../src/surprises/chest3d';
 import { revealBox, REVEAL_MS } from '../../src/surprises/opening';
 import { prizeArt } from '../../src/surprises/reveal-art';
 import { GAMES, revealName } from '../../src/minigames';
@@ -204,4 +204,15 @@ describe('the chest lines are in this month\'s recording plan', () => {
     expect(keys.length).toBe(15);
     for (const key of keys) expect(isFinal({ key, kind: 'line' }, rules), key).toBe(true);
   });
+});
+
+it('finishes opening even when the browser suspends drawing frames',async()=>{
+  vi.useFakeTimers();
+  vi.stubGlobal('requestAnimationFrame',()=>1);
+  try{
+    const layer=chestLayer({map:()=>({getSource:()=>({}),isStyleLoaded:()=>true}),light:()=>false,car:()=>at});
+    const done=layer.burst({...at,id:'test',rarity:'common',type:'park'} as Treasure);
+    await vi.advanceTimersByTimeAsync(2200);
+    await done;
+  }finally{vi.useRealTimers();vi.unstubAllGlobals();}
 });

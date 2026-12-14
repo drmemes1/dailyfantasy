@@ -53,7 +53,7 @@ module.exports = [['Trip stamps and silly sound limits', async (b,U,c) => {
       const osc=ctx.createOscillator.bind(ctx);
       ctx.createOscillator=()=>{sounds++;return osc()};
       X.start({now:()=>time,rand:()=>.2,energy:()=>'calm',quiet:()=>quiet,guiding:()=>guiding,silly:()=>silly,
-        items:()=>Content.query('beat').filter(i=>i.id==='gag-fart2'),questions:()=>false,riders:()=>[],
+        items:()=>Content.query('beat').filter(i=>i.data.kind==='world'||(i.data.kind==='gag'&&(i.data.sound!=='fart'||i.id==='gag-fart2'))),questions:()=>false,riders:()=>[],
         stage:document.querySelector('#game'),audio:()=>ctx,clip:async()=>{},say:()=>{},miles:()=>0,
         encounters:{register:m=>{if(m.kind==='beat')beat=m}},bus:{on:()=>{}},games:{chestNow:()=>null,on:()=>false}});
       const due=()=>!!beat.check(time);

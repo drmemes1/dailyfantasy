@@ -1,19 +1,39 @@
 // The surprise layer (docs/SURPRISES.md, stage b): beats between questions, a gag card with nothing to tap, sounds made
-// on the device, Silly sounds off swaps rude sounds, and with the flag off surprises.js is never fetched.
-const { open, startTrip } = require('./lib');
+// on the device, Silly sounds off mutes the gags, and with the flag off surprises.js is never fetched.
+const { open, startTrip, home } = require('./lib');
 
-const Q = '?sim=sample&speed=10&flags=surprises,-familyGames&riders=Mia:4-6,Dad:grown-up:driver&energy=nonstop';
+const Q = '?sim=sample&speed=10&flags=surprises,-familyGames,-chestGames,-onDeviceListening&riders=Mia:4-6,Dad:grown-up:driver&energy=nonstop';
 const fetched = p => p.evaluate(() => performance.getEntriesByType('resource').some(e => /\/surprises\.js$/.test(e.name)));
 const beats = p => p.evaluate(() => (window.GrooSurprises ? GrooSurprises.timeline() : []));
 
+const localReader=p=>p.evaluate(()=>{
+      speechSynthesis.getVoices=()=>[{localService:true,lang:'en-US'}];
+      window.SpeechSynthesisUtterance=class {constructor(t){this.text=t}};
+      speechSynthesis.speak=u=>setTimeout(()=>u.onend?.(),10);
+    });
 module.exports = [
+  ['surprises: all recorded questions play before a tier repeats', async (b,U,c)=>{
+    const p=await open(b,U,Q);
+    try {
+      await home(p);
+      const ids=await p.evaluate(async()=>{
+        await loadContent();
+        speechSynthesis.getVoices=()=>[];
+        D.questions=['g','e','b','e','b'].map((tier,id)=>({tier,id:String(id),vq:'q'+id}));
+        spokenQuestions=new Set(['q0','q1','q2','q3']); asked=[];
+        return Array.from({length:5},()=>pick(null,'g').id);
+      });
+      c.ok(new Set(ids.slice(0,4)).size===4&&!ids.includes('4')&&ids[4]!==ids[3],'fresh narrated questions even when the requested tier runs out');
+    } finally {await p.close();}
+  }],
   ['surprises: gags come between questions, on a card with nothing to tap', async (b, U, c) => {
     const p = await open(b, U, Q);
-    // Only gags among the beats, so two come up quickly; questions still come from the page (the game is unchanged).
+    // Only gags among the beats; questions still come from the page (the game is unchanged).
     await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
     await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => i.data.kind === 'gag') : q(t, f); });
+    await localReader(p);
     await startTrip(p);
-    await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.timeline().filter(x => x.category === 'gag').length >= 2, null, { timeout: 180000 });
+    await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.timeline().filter(x => x.category === 'gag').length >= 1, null, { timeout: 180000 });
     c.ok(await fetched(p), 'surprises.js was fetched because the flag is on');
     await p.waitForSelector('#beat.on', { timeout: 30000 });
     const card = await p.evaluate(() => { const el = document.querySelector('#beat'); return { chip: el.querySelector('.chip').textContent, text: el.querySelector('.txt').textContent, buttons: el.querySelectorAll('button,a,input').length, events: getComputedStyle(el).pointerEvents }; });
@@ -23,7 +43,7 @@ module.exports = [
     const t = await beats(p);
     c.ok(!t.some((x, i) => i && x.category === 'question' && t[i - 1].category === 'question'), 'never two questions in a row: ' + t.map(x => x.category).join(' '));
     c.ok(t.slice(0, -1).every(x => x.category !== 'gag' || x.sound), 'every finished gag played a sound');
-    c.ok(t.filter(x => x.category === 'question').length <= Math.ceil(t.length / 2), 'questions are not most of the beats');
+    c.ok(t.filter(x=>x.category==='gag').every(x=>x.sound==='fart'), 'only farts can play at random');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
@@ -31,16 +51,17 @@ module.exports = [
     const p = await open(b, U, Q);
     await p.waitForFunction(() => window.GrooEngine && GrooEngine.saved.backend() !== 'none', null, { timeout: 20000 }).catch(() => {});
     await p.evaluate(() => Groo.engine.saved.set('surprises', { silly: 'off' }));
-    // Only gags, so five come up quickly (the test narrows what the page offers; the game is unchanged).
+    // Only gags, so questions should keep moving (the test narrows what the page offers; the game is unchanged).
     await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => i.data.kind === 'gag') : q(t, f); });
+    await localReader(p);
     await startTrip(p);
-    await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.timeline().filter(x => x.category === 'gag').length >= 5, null, { timeout: 200000 });
+    await p.waitForFunction(() => window.GrooSurprises && GrooSurprises.timeline().filter(x => x.category === 'question').length >= 2, null, { timeout: 200000 });
     const t = await beats(p);
     c.ok(!t.some(x => x.sound === 'fart' || x.sound === 'burp'), 'no rude sound in ' + t.filter(x => x.sound).map(x => x.sound).join(', '));
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
   }],
-  ['surprises: shout moments, dares, silly voices, would-you-rathers and world gags', async (b, U, c) => {
+  ['surprises: shout moments, dares, silly voices, would-you-rathers without world gags', async (b, U, c) => {
     const p = await open(b, U, Q);
     await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
     // Within each category, the kinds not seen yet come first, so each new beat tends to be a new kind. A category is
@@ -57,6 +78,7 @@ module.exports = [
         return all.filter(i => !cats.has(cat(i)) || fresh(i));
       };
     });
+    await localReader(p);
     await startTrip(p);
     let sawBars = false, sawScene = false, sawProgress = false, overCar = 0;
     // At about one beat a minute in real time, eight minutes leaves room on a slow CI machine. The loop stops as soon as
@@ -70,13 +92,13 @@ module.exports = [
           kinds: [...new Set((window.GrooSurprises ? GrooSurprises.timeline() : []).map(x => x.kind).filter(Boolean))] };
       });
       sawBars ||= s.bars; sawScene ||= s.scene; sawProgress ||= s.prog; overCar = Math.max(overCar, s.over);
-      if (s.kinds.length >= 4 && sawBars && sawScene && sawProgress) break;
+      if (s.kinds.length >= 4 && sawBars && sawProgress) break;
       await p.waitForTimeout(300);
     }
     const t = await beats(p), kinds = [...new Set(t.map(x => x.kind).filter(Boolean))];
     c.ok(kinds.length >= 4, 'four kinds or more came up: ' + kinds.join(', '));
     c.ok(sawBars, 'a listening moment shows the bars on the card');
-    c.ok(sawScene, 'a world gag draws its scene on the map');
+    c.ok(!sawScene, 'no random scene interrupts play');
     c.ok(sawProgress, 'a dare shows how long is left');
     c.ok(overCar === 0, 'falling things never cross the car');
     c.ok(t.filter(x => ['shout', 'voice'].includes(x.kind)).every((x, i, a) => i === a.length - 1 || x.heard !== undefined), 'every finished listening beat noted whether anybody was heard');
@@ -87,6 +109,7 @@ module.exports = [
     const p = await open(b, U, Q.replace('flags=surprises', 'flags=surprises,economy'));
     await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
     await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => ['hitchhiker', 'box', 'chase', 'gag'].includes(i.data.kind)) : q(t, f); });
+    await localReader(p);
     await startTrip(p);
     let rode = false, beside = true;
     const until = Date.now() + 360000;

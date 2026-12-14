@@ -98,7 +98,7 @@ export function chestLayer(o: {
   car: () => { lat: number; lon: number } | null;
 }) {
   let list: Treasure[] = [], dirty = true, lastSize = 0, installedOn: Map | null = null, raf = 0, lastGlow = 0;
-  const bursts = new Map<string, { t0: number; land: Array<{ lat: number; lon: number }>; done: () => void }>();
+  const bursts = new Map<string, { chest:Treasure; t0: number; land: Array<{ lat: number; lon: number }>; done: () => void }>();
   const phase = (id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0; return (h % 628) / 100; };
 
   function install(map: Map) {
@@ -133,9 +133,9 @@ export function chestLayer(o: {
     if (Math.abs(size - lastSize) / (lastSize || 1) > 0.04) { lastSize = size; dirty = true; }
     if (dirty || wobbling || bursts.size) {
       const feats: any[] = [], pts: any[] = [];
-      for (const t of list) {
+      for (const t of [...list,...Array.from(bursts.values(),b=>b.chest)]) {
         const b = bursts.get(t.id);
-        if (t.found && !b && !t.opening) continue;
+        if (t.found && !b) continue;
         let shape: { wobble?: number; open?: number; bounce?: number } = {};
         if (b) {
           const u = (now - b.t0) / 1000;
@@ -144,7 +144,7 @@ export function chestLayer(o: {
             const g = gemArc(t, p, (u - 0.15 - i * 0.025) / 0.8, size, size * 0.8), s = size * 0.2;
             if (u > 0.15 + i * 0.025 && u < 1.9) feats.push({ type: 'Feature', properties: { part: 'gem', color: GEMS[i % GEMS.length], base: g.base, height: g.base + s }, geometry: { type: 'Polygon', coordinates: [star(g.lat, g.lon, s * 0.72)] } });
           });
-          if (now - b.t0 > 2000) { bursts.delete(t.id); b.done(); }
+          if (now - b.t0 > 2000) { b.done(); continue; }
         } else if (wobbling && at && metres(at, t) <= WOBBLE_M) {
           shape = { wobble: 7 * Math.sin(now / 1000 * Math.PI * 2 * 1.4) };   // a gentle rock, about once a second
         }
@@ -171,14 +171,23 @@ export function chestLayer(o: {
 
   return {
     /** The chests to draw (the found ones go, unless they are bursting). */
-    set(next: Treasure[]) { list = next; dirty = true; schedule(); },
+    set(next: Treasure[]) { list = next.filter(t=>!t.found); dirty = true; schedule(); },
     /** The chest bursts open: lid off with a bounce, gems arc out to land around the car. Resolves after about 2 s. */
     burst(t: Treasure): Promise<void> {
       const at = o.car() ?? t, land: Array<{ lat: number; lon: number }> = [];
       for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + 0.4, r = 14 + (i % 3) * 7; const [lon, lat] = offset(at.lat, at.lon, Math.cos(a) * r, Math.sin(a) * r); land.push({ lat, lon }); }
       dirty = true; schedule();
       if (!ready()) return Promise.resolve();
-      return new Promise(done => bursts.set(t.id, { t0: performance.now(), land, done }));
+      // Completion must not depend on a future animation frame or GPS fix.
+      bursts.get(t.id)?.done();
+      return new Promise<void>(resolve=>{
+        const done=()=>{
+          clearTimeout(timeout);
+          bursts.delete(t.id); dirty=true; schedule(); resolve();
+        };
+        const timeout=setTimeout(done,2100);
+        bursts.set(t.id,{chest:t,t0:performance.now(),land,done});
+      });
     },
     /** Where a chest is on screen now (for the gems that fly to the counter), or null. */
     screen(p: { lat: number; lon: number }): { x: number; y: number } | null { const m = ready(); if (!m) return null; const q = m.project([p.lon, p.lat]); return { x: q.x, y: q.y }; },
