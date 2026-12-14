@@ -16,10 +16,23 @@ export type BrowserMic = {
   asMicrophone: (age: () => string | undefined, onLevel?: (l: number) => void) => Microphone;
 };
 
-export async function openMicrophone(ctx: AudioContext): Promise<BrowserMic | null> {
+// Return a fixed explanation only. Browser errors can include device details.
+export async function openMicrophone(ctx: AudioContext, explain?: (message: string) => void): Promise<BrowserMic | null> {
+  const failed = (reason: string) => { explain?.(reason); return null; };
+  if (!navigator.mediaDevices?.getUserMedia) return failed('This browser does not offer microphone access. Try a passenger device.');
   let stream: MediaStream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
-  catch { return null; }
+  catch (error) {
+    switch ((error as Error)?.name) {
+      case 'NotAllowedError': case 'SecurityError':
+        return failed('Microphone access blocked. Allow this site to use the mic if your browser permits it.');
+      case 'NotFoundError': case 'DevicesNotFoundError':
+        return failed('No microphone available to this browser. Try a passenger device.');
+      case 'NotReadableError': case 'TrackStartError':
+        return failed('Microphone busy or unavailable. Close other audio apps and retry.');
+      default: return failed('Could not open the microphone. Try again while parked.');
+    }
+  }
   const close = () => stream.getTracks().forEach(t => t.stop());
   const active = () => stream.getAudioTracks().some(t => t.readyState === 'live');
   try {
@@ -81,5 +94,5 @@ export async function openMicrophone(ctx: AudioContext): Promise<BrowserMic | nu
         return { spoke: h.spoke, clip: h.clip, silentMic: h.silentMic };
       },
     };
-  } catch { close(); return null; }
+  } catch { close(); return failed('This browser could not use the microphone audio. Try a passenger device.'); }
 }

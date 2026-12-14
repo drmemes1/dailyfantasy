@@ -53,7 +53,7 @@ const Front = (() => {
       const local = speech();
       if (local.state() === 'failed') local.unload();
       if (local.state() !== 'ready') {
-        status('Preparing on-device speech. The first download can take a few minutes. Mic off.');
+        status('Preparing on-device speech. The first download can take a few minutes. Wait for Ready, then tap Test answers again.');
         const ready = await local.load();
         if (cancelled) return;
         // Keep getUserMedia and AudioContext inside a fresh tap, even after a long download.
@@ -62,9 +62,10 @@ const Front = (() => {
       status('Allow microphone access to test an answer.');
       audio = new (window.AudioContext || window.webkitAudioContext)();
       audio.resume().catch(()=>{});
-      input = await GrooEngine.openMicrophone(audio);
+      let reason;
+      input = await GrooEngine.openMicrophone(audio, message => { reason = message; });
       if (cancelled) { input?.close(); return; }
-      if (!input) return status('No microphone access. Check browser permissions and try again.');
+      if (!input) return status(reason || 'No microphone access. Check browser permissions and try again.');
       if (!input.canRecord()) return status('This browser can detect sound only. Play together without word recognition.');
       status('Listening now. Say “elephant”.');
       const result = await input.window({waitMs:7000, age:'grown-up', record:true});
