@@ -61,5 +61,5 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
 export function parkedWatch() {
   const clock = createClock(1), world = createWorld(createBus(), clock, browserGPS(clock, { pollMs: 1000 }));
   world.start();
-  return { parked: () => world.parked(), status: () => world.status(), driving: () => { const f = world.fix(); return !!f && f.mph != null && f.mph >= STILL_MPH && clock.now() - f.at <= 15000; }, stop: () => world.stop() };
+  return { fix: world.fix, parked: () => world.parked(), status: () => world.status(), driving: () => { const f = world.fix(); return !!f && f.mph != null && f.mph >= STILL_MPH && clock.now() - f.at <= 15000; }, stop: () => world.stop() };
 }

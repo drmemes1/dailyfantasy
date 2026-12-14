@@ -7,6 +7,7 @@ const Tiles = (() => {
   const KEEP = new Set(['water', 'waterway', 'park', 'landcover', 'transportation', 'building', 'place', 'poi', 'aerodrome_label', 'water_name', 'transportation_name']);
   const N = 4096 * 2 ** Z;            // size of the world in "G" units: z14 tile pixels at 4096 per tile
   const td = new TextDecoder();
+  let ephemeral = false;
   let urlTmpl = null, world = null, places = null, puts = 0;
   const mem = new Map();               // "x/y" -> Promise of a decoded z14 tile
 
@@ -16,7 +17,7 @@ const Tiles = (() => {
   const metresPerG = lat => 40075016.686 * Math.cos(lat * Math.PI / 180) / N;
 
   // ---------- fetching with a cache and a timeout, so a slow connection never blocks the game ----------
-  function timedFetch(url, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal }).finally(() => clearTimeout(t)); }
+  function timedFetch(url, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal, cache: ephemeral ? 'no-store' : 'default' }).finally(() => clearTimeout(t)); }
   async function template() {
     if (urlTmpl) return urlTmpl;
     try { urlTmpl = (await (await timedFetch(TILEJSON, 8000)).json()).tiles[0]; if (window.GrooEngine) GrooEngine.saved.set('tileurl', urlTmpl); }
@@ -26,7 +27,7 @@ const Tiles = (() => {
   async function raw(z, x, y) {
     const url = (await template()).replace('{z}', z).replace('{x}', x).replace('{y}', y);
     let c = null;
-    try { c = await caches.open(CACHE); const hit = await c.match(url); if (hit) return await hit.arrayBuffer(); } catch (e) {}
+    if (!ephemeral) try { c = await caches.open(CACHE); const hit = await c.match(url); if (hit) return await hit.arrayBuffer(); } catch (e) {}
     const r = await timedFetch(url, 10000);
     if (!r.ok) { if (r.status === 204 || r.status === 404) return new ArrayBuffer(0); throw new Error('tile ' + r.status); }
     const b = await r.arrayBuffer();
@@ -349,5 +350,5 @@ const Tiles = (() => {
     return { lat: la, lon: lo2, place: best.place, metres: best.along, trail };   // trail is [lon, lat] pairs from the car to the spot
   }
 
-  return { init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, landmarks, poisNear, setPlaces: p => { places = p; }, Z };
+  return { memoryOnly: () => { ephemeral = true; }, init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, landmarks, poisNear, setPlaces: p => { places = p; }, Z };
 })();

@@ -1,0 +1,30 @@
+const {open, home} = require('./lib');
+module.exports = [['trip GPS consent and cleanup', async (b,U,c) => {
+  const calls=[];
+  const p=await open(b,U,'',{before:async page=>{
+    await page.route('https://photon.komoot.io/**', r=>{
+      calls.push(r.request().url());
+      return r.fulfill({json:{features:[{properties:{name:'Example Pier'},geometry:{coordinates:[-122.4743,37.812]}}]}});
+    });
+    await page.route('https://routing.openstreetmap.de/**', r=>{
+      calls.push(r.request().url());
+      const steps=[{maneuver:{type:'depart'},duration:90,geometry:{coordinates:[[-122.4743,37.8063],[-122.4743,37.812]]}},
+        {maneuver:{type:'arrive'},duration:0,geometry:{coordinates:[[-122.4743,37.812]]}}];
+      return r.fulfill({json:{routes:[{legs:[{steps}]}]}});
+    });
+  }});
+  try {
+    await home(p); await p.click('#directions'); await p.fill('#destination','Example Pier');
+    await p.press('#destination','Enter');
+    c.ok(!calls.length && await p.isDisabled('.fr-form .go'),'no requests before opt-in');
+    await p.check('#gpsconsent');await p.click('.fr-form .go');
+    await p.click('.fr-form .fr-link',{timeout:5000});
+    await p.getByText('Start guided ride').click({timeout:12000});
+    await p.waitForFunction(()=>document.querySelector('#guidance')?.textContent.includes('ETA'),null,{timeout:20000});
+    c.ok(calls.length===2 && !calls[0].includes('37.806') && !calls[1].includes('Example'),'only search text to Photon and coordinates to OSRM');
+    await p.click('#menubtn');await p.click('#endroute');
+    c.ok(!await p.$('#guidance') && !await p.$('#destination') && !await p.evaluate(()=>JSON.stringify(localStorage).includes('Example Pier')),'end clears guidance and destination');
+    await p.reload();await home(p);await p.click('#directions');
+    c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination') && calls.length===2,'consent and destination reset');
+  } finally {await p.close();}
+}]];

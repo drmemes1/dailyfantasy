@@ -25,8 +25,10 @@ const minifyGame = {
       : html,
   },
   closeBundle() {
-    const f = resolve(import.meta.dirname, 'public/front.js');
-    writeFileSync(f, min('front.js', readFileSync(f, 'utf8')));
+    for (const name of ['front.js', 'tiles.js']) {
+      const f = resolve(import.meta.dirname, 'public', name);
+      writeFileSync(f, min(name, readFileSync(f, 'utf8')));
+    }
   },
 };
 

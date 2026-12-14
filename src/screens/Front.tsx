@@ -4,6 +4,9 @@
 // These screens only draw and hand each choice back; the rules (one driver, at most eight riders, what a rider may hold,
 // what is kept) stay in family.js, garage.js and the saved-data store.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Planner } from '../navigation/Planner';
+import type { Route } from '../navigation/route';
+import type { Fix } from '../engine/world';
 import { Moments } from './Moments';
 
 export type Rider = { id: string; name: string; band: string; avatar: string; callsign: string | null; ride: string | null; driver: boolean; joins: boolean; away?: boolean };
@@ -33,6 +36,8 @@ export type HomeProps = RiderChoices & {
   onCollection: () => void;
   onGarage: () => void;
   onPlay: () => void;
+  onGuide?: (route: Route) => void;
+  currentFix?: () => Fix | null;
   onGrownUps: () => void;
 };
 
@@ -166,7 +171,7 @@ const CSS = `
   .fr-side .fr-card{padding:12px;gap:8px;border-radius:20px}.fr-side h2{font-size:20px}
   .fr-tile,.fr-add{height:62px;gap:6px;padding:0 7px;font-size:15px}.fr-seg button{font-size:15px;padding:0}
   .fr-link{padding:12px;border-radius:18px}.fr-link .fr-head{font-size:18px}
-  .fr-play{order:-1;margin:0;height:62px;border-radius:20px;font-size:26px}
+  #directions{order:-1}.fr-play{order:-2;margin:0;height:62px;border-radius:20px;font-size:26px}
 }
 `;
 
@@ -244,8 +249,10 @@ function RideImage({ ride }: { ride: NonNullable<HomeProps['ride']> }) {
 }
 
 export function Home(p: HomeProps) {
+  const [planning, plan] = useState(false);
   const { open, form } = useRiderForm(p);
   const img = Object.fromEntries(p.avatars.map(a => [a.id, a.img]));
+  if (planning && p.onGuide) return <Frame label="Groo home"><Planner currentFix={p.currentFix} close={() => plan(false)} start={p.onGuide}/></Frame>;
   return <Frame label="Groo home">
     <div className="fr-top">
       <span className="fr-logo"><Spark />groo</span>
@@ -281,6 +288,7 @@ export function Home(p: HomeProps) {
           {p.cards != null && <button id="opencollection" type="button" className="fr-link" onClick={p.onCollection}><span className="fr-head">Collection</span><small>{p.cards} {p.cards === 1 ? 'card' : 'cards'} found</small></button>}
           <button id="opengarage" type="button" className="fr-link" onClick={p.onGarage}><span className="fr-head">Garage</span><small>Change or unlock rides</small></button>
         </div>
+        {p.onGuide && <button id="directions" type="button" className="fr-pill" style={{justifyContent:'center',flexShrink:0}} onClick={()=>plan(true)}>↗ Add GPS directions</button>}
         <button id="play" type="button" className="fr-play" onClick={p.onPlay}>Let's play</button>
       </div>
     </div>

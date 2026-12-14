@@ -134,6 +134,18 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #hold{position:relative;overflow:hidden}
 #hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.3)}
 
+#guidance{position:absolute;top:98px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 32px));background:#163966;color:white;border:2px solid #ffffffba;border-radius:22px;padding:13px 20px;box-shadow:0 5px 18px #1d315828;pointer-events:none;display:grid;gap:4px;text-align:center}
+#guidance strong{font-size:21px;line-height:1.15;overflow-wrap:anywhere}
+#guidance span{font-size:15px;font-weight:700;color:#cde9ff}
+#game:is(.menuopen,.explore,.askopen,.poiopen) #guidance{display:none}
+@media(max-width:760px){#guidance{top:84px;padding:10px 13px}#game.parked #guidance{left:12px;transform:none;width:calc(100% - 94px)}#guidance strong{font-size:17px}#guidance span{font-size:13px}}
+@media(max-width:760px){
+ #game.parked #askbtn,#game.parked #explorebtn{bottom:189px;max-width:46%;font-size:14px;height:44px;padding:0 12px}
+ #game.parked #askbtn{left:12px;right:auto}#game.parked #explorebtn{right:12px}
+ #game #lines{bottom:137px;font-size:12px}
+
+}
+@media(max-height:490px){#guidance{top:8px;width:min(320px,40vw);padding:8px}#guidance strong{font-size:15px}#guidance span{font-size:12px}}
 /* ---------- the game ---------- */
 #game{height:100%;display:none;position:relative;overflow:hidden;background:var(--water);color:var(--ink)}
 #map{position:absolute;inset:0;display:none;background:var(--water)}
@@ -315,6 +327,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="layerlog"></div>
   <button class="pill" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <div id="menu" role="menu">
+    <button id="endroute" class="soft" role="menuitem" style="display:none">End directions</button>
     <button id="mgarage" class="soft" role="menuitem"><svg class="ico"><use href="#i-road"/></svg>Garage</button>
     <button id="mbook" class="soft" role="menuitem" style="display:none"><svg class="ico"><use href="#i-chest"/></svg>Collection</button>
     <button id="mask" class="soft" role="menuitem"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
@@ -693,14 +706,14 @@ async function discover(p){
     }
   }
   spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
-  if(journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
+  if(!guidedTrip&&journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
   say('Watching for treasure');lastSpyT=T();
 }
 const placeKey=p=>p.lm?'lm|'+p.lm.id:p.type+'|'+(p.name||''),factClip=p=>p.lm?p.lm.clips.fact:'poi_'+p.type+'_fact';
 // The rest of a longer fact: a landmark's kid.more, or `more` on a kind of place in places.json (recorded at build).
 const moreClip=p=>p.lm?(p.lm.clips||{}).more:PL&&(PL.types.find(t=>t.id===p.type)||{}).more?'poi_'+p.type+'_more':null;
 const heardPlace=p=>E.saved.get('places').some(x=>x.key===placeKey(p));
-function collectPlace(p){const l=E.saved.get('places');if(!heardPlace(p))E.saved.set('places',[...l,{key:placeKey(p),name:plabel(p),type:p.type}].slice(-500))}
+function collectPlace(p){if(guidedTrip)return;const l=E.saved.get('places');if(!heardPlace(p))E.saved.set('places',[...l,{key:placeKey(p),name:plabel(p),type:p.type}].slice(-500))}
 function openPoi(p){
   if(!parked()||S.round()||S.panel()==='ask')return;
   const t=p.lm?{icon:'',plain:'Landmark',fact:p.lm.fact}:ptype(p.type);if(!t)return;
@@ -762,6 +775,7 @@ function tick(){
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
   const loc=E.world.status(),gps=loc.usable;   // a recent, accurate fix (live or simulated); otherwise the game plays on time
   if(!gps)dist+=MPS*dt;
+  if(guidance)try{guidance.update(gps?E.world.fix():null,WorldMap.gl())}catch{clearDirections()}
   $('#gpstext').textContent=locLine(loc);$('#gpsdot').classList.toggle('on',gps);$('#gpsline').title=loc.reason;
   $('#mictext').textContent=!mic?'Mic off: Juniper can\'t hear on this screen':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!mic&&!micSilent);
   // the storybook map when we know where the car is; otherwise a short note from Juniper
@@ -809,7 +823,14 @@ function beatEnded(){const g=gaps();lastBeat=T();beatGap=(g[0]+(g[1]-g[0])*RP.ne
 const beatDue=(now,due)=>now-lastBeat>=beatGap||(!!due&&now-lastBeat>=gaps()[0]*1000);
 // When any encounter ends, the screens catch up at once (the parked-only buttons may come back).
 E.bus.on('CHALLENGE_COMPLETED',e=>{if(!(e.kind==='question'&&e.outcome==='quiet'))beatEnded();draw();setParked()});
-async function start(){
+let guidance=null,guidedTrip=false;
+function clearDirections(){
+  guidance?.remove();guidance=null;$('#endroute').style.display='none';menu(false);
+}
+$('#endroute').onclick=()=>{if(parked())clearDirections()};
+window.addEventListener('pagehide',clearDirections);
+async function start(route){
+  if(route){guidedTrip=true;Tiles.memoryOnly();guidance=GrooScreens.guide(route);route=null;$('#endroute').style.display='flex'}
   S.begin('car',E.seed);
   await E.saved.ready;
   await Cars.load();ride=Cars.ride();
