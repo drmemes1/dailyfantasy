@@ -1,6 +1,6 @@
 # Optional GPS directions
 
-While parked, a grown-up can open GPS, allow online directions for this trip and choose a destination. Spoken turns require a local English voice. Follow posted signs. The game works without directions.
+While parked, a grown-up can type in **Where to?** on the map or open GPS from Home. Allow online directions for this trip to get a dropdown after three characters. Pick a place, review the route and start guidance. Spoken turns require a local English voice. Follow posted signs. The game works without directions.
 
 ## What leaves the device
 

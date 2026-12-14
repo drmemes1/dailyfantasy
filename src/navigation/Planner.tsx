@@ -6,13 +6,14 @@ import { directions, distance, duration, search, type Destination, type Route } 
 
 import type { Fix } from '../engine/world';
 
-export function Planner({ close, start, currentFix }: { currentFix?: () => Fix | null; close: () => void; start: (r: Route) => void }) {
+export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>boolean; currentFix?: () => Fix | null; close: () => void; start: (r: Route) => void }) {
   const [voice, setVoice] = useState(()=>!!localVoice()), [spoken, setSpoken] = useState(true);
   useEffect(()=>{
     const check = () => setVoice(!!localVoice());
     window.speechSynthesis?.addEventListener('voiceschanged',check);
     return () => window.speechSynthesis?.removeEventListener('voiceschanged',check);
   },[]);
+  const [expanded,expand] = useState(!openMap);
   const [live, setLive] = useState(false);
   const [allowed, consent] = useState(false), [text, type] = useState('');
   const [choices, results] = useState<Destination[]>([]), [route, preview] = useState<Route>();
@@ -37,6 +38,8 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
   }, []);
   async function lookup(dest?: Destination, query=text) {
     clearTimeout(timer.current);
+    if (!dest && busy) return;
+    if (!dest && choices.length) { highlight(0); document.getElementById('destination')?.focus(); return; }
     if (!allowed || query.trim().length<3 || document.hidden || document.querySelector('#setup')?.hasAttribute('inert'))return;
     active.current?.abort();
     highlight(-1);
@@ -68,13 +71,13 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
         if (!work.signal.aborted) { preview(r); results([]); say(''); }
       } else {
         const found = await search(query.trim(), work.signal);
-        if (!work.signal.aborted) { results(found); say(found.length ? 'Choose a destination to calculate the route.' : 'Try adding a town or ZIP code.'); }
+        if (!work.signal.aborted) { results(found); say(found.length ? 'Choose a place for directions.' : 'Try adding a town or ZIP code.'); }
       }
     } catch { if (active.current === work) say(error); }
     finally { clearTimeout(timeout); if (active.current === work) {working(false);active.current=null;} }
   }
-  return <div className="fr-sheet" role="dialog" aria-modal="true" aria-label="Trip directions">
-    <div className="fr-form" style={{fontSize:16,lineHeight:1.35}}>
+  return <div className="fr-sheet" role={openMap?"search":"dialog"} aria-modal={openMap?undefined:true} aria-label="Trip directions">
+    <div className={expanded?"fr-form expanded":"fr-form"} style={{fontSize:16,lineHeight:1.35}}>
       <h2>Where are we going?</h2>
       {route ? <>
         <b>{route.label}</b>
@@ -87,25 +90,26 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
           <div>Orange and red mark reported delays. Live GPS can change your route automatically. Follow posted signs.</div>
         </div> : <span>Estimate without traffic. Follow posted signs. If you go off route, Groo pauses directions without sending another location.</span>}
       </> : <>
-        <span style={{fontSize:15}}>Parked grown-ups only. Photon receives partial searches as you type. Standard directions send your GPS start and destination to FOSSGIS when you choose a place. Providers may log requests. Groo saves no trip history.</span>
+        <span hidden={!!openMap && allowed} style={{fontSize:15}}>Grown-ups only, while parked. Photon receives searches as you type. Standard GPS sends your start and destination to FOSSGIS when you select a place. Providers may log requests. Groo saves no trip history.</span>
         <label className="fr-tick"><input id="gpsconsent" type="checkbox" autoComplete="off" checked={allowed} onChange={e=>{
           reset();setLive(false);consent(e.target.checked);
-        }}/>Allow online directions and suggestions for this trip</label>
+        }}/>{openMap && allowed?'Online directions on for this trip':'Allow online directions and suggestions for this trip'}</label>
         {available && allowed && <div style={{borderRadius:16,padding:12,background:'#edf6f6'}}>
           <label className="fr-tick"><input type="checkbox" id="livegps" autoComplete="off" checked={live}
             onChange={e=>{reset();setLive(e.target.checked);}}/>Live GPS · Traffic and automatic rerouting</label>
           <small>Use TomTom instead for this trip. It receives your position and destination at selection, on missed turns and about every five minutes for traffic. TomTom may log these requests.</small>
         </div>}
-        <div>
+        <div className="gps-field">
           <label htmlFor="destination">Destination</label>
-          <div style={{display:'flex',gap:8,marginTop:6}}>
+          <div style={{display:'flex',gap:8,marginTop:openMap?0:6}}>
             <input type="text" role="combobox" aria-autocomplete="list" aria-expanded={!!choices.length} aria-controls="gps-options"
-              aria-activedescendant={cursor>=0?'place-'+cursor:undefined} id="destination" autoComplete="off" spellCheck={false}
-              style={{flex:1,minWidth:0,width:'100%',boxSizing:'border-box'}} placeholder="Place or address, city" enterKeyHint="search" maxLength={180}
+              aria-activedescendant={cursor>=0?'place-'+cursor:undefined} id={expanded?"destination":"map-destination"} aria-label="Search destination"
+              onFocus={()=>{if(!expanded && openMap?.())expand(true);}} autoComplete="off" spellCheck={false}
+              style={{flex:1,minWidth:0,width:'100%',boxSizing:'border-box'}} placeholder={expanded?"Place or address, city":"Where to?"} enterKeyHint="search" maxLength={180}
               value={text} onChange={e=>{reset();type(e.target.value);}}
               onKeyDown={e=>{
                 if(e.nativeEvent.isComposing)return;
-                if(e.key==='Escape'){reset();return;}
+                if(e.key==='Escape'){e.preventDefault();if(openMap&&!choices.length)close();else reset();return;}
                 if(e.key==='Enter'){e.preventDefault();void lookup(choices[cursor]);return;}
                 if(!choices.length || (e.key!=='ArrowDown' && e.key!=='ArrowUp'))return;
                 e.preventDefault();
@@ -132,7 +136,7 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
             })}
           </div>
         </div>
-        <span role="status" style={{fontSize:15}}>{message}</span>
+        <span role="status" style={{fontSize:15}}>{message || (text.trim().length>=3 && !allowed?'Allow directions to see matching places.':allowed && text.trim().length<3?'Type at least 3 characters to see places.':'')}</span>
       </>}
       <div className="fr-btns">
         {route && <button className="go" onClick={()=>start({...route,spoken:voice && spoken})}>Start guided ride</button>}

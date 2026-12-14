@@ -24,11 +24,15 @@ module.exports = [['trip GPS consent and cleanup', async (b,U,c) => {
     c.ok(calls.length===2 && !calls[0].includes('37.806') && !calls[1].includes('Example'),'only search text to Photon and coordinates to OSRM');
     await p.click('#menubtn');await p.click('#endroute');
     c.ok(!await p.$('#guidance') && !await p.$('#destination') && !await p.evaluate(()=>JSON.stringify(localStorage).includes('Example Pier')),'end clears guidance and destination');
-    await p.click('#ridegps');
+    c.ok(await p.isVisible('#game #map-destination'),'destination search sits on the parked map');
+    await p.click('#map-destination');
     c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination'),'in-game GPS starts fresh');
     await p.fill('#destination','Example Pier');
-    await p.check('#gpsconsent');await p.click('.fr-form .go');
-    await p.click('.fr-form .fr-link');
+    await p.check('#gpsconsent');
+    await p.waitForSelector('#game #place-0');
+    const field=await p.locator('#destination').boundingBox(), list=await p.locator('#gps-options').boundingBox();
+    c.ok(list.y>=field.y+field.height && list.y<field.y+field.height+15 && !await p.$('dialog[open]'),'matches drop directly below the map field without opening a dialog');
+    await p.click('#place-0');
     await p.getByText('Start guided ride').click();
     await p.waitForSelector('#guidance');
     c.ok(calls.length===4 && !await p.isVisible('#ridegps') && !await p.$('#destination'),'parked GPS starts guidance in the same ride');
