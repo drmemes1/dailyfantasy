@@ -133,7 +133,16 @@ def gather(lines, rules, env=os.environ, fetch=None, download=None):
         path = os.path.join(CACHE, r['hash'] + '.mp3')
         if not os.path.exists(path):
             try:
-                data = download(r['hash'])
+                # Only re-fetch an existing object. Never regenerate a paid recording.
+                for attempt in range(3):
+                    try:
+                        data = download(r['hash'])
+                        if not data:
+                            raise OSError('empty voice object')
+                        break
+                    except OSError:
+                        if attempt == 2:
+                            raise
             except Exception as e:
                 print('voice: could not download', lk, e)
                 unrec.append(lk)

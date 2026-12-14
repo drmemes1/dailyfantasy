@@ -428,7 +428,7 @@ async function recorded(id){
   return false
 }
 async function clip(id){
-  if(await recorded(id))return;
+  if(await recorded(id))return true;
   // A greeting tier describes what to say, not whether the studio has recorded it.
   if(/^(intro$|w_(first|newcomer|early|returning|regular))/.test(id)){
     if(await recorded(id==='w_first1'?'w_first2':'w_first1'))return;
@@ -438,7 +438,7 @@ async function clip(id){
     const words=await reader.script(id).catch(()=>'');
     if(words&&await reader.readPrompt(words,()=>!Together.quiet()))return
   }
-  await wait(600)
+  await wait(600);return false
 }
 // Juniper's AI answers (src/engine/ai, behind the voiceAi flag): hints, answers the device could not settle, "tell me
 // more". Riders' names are removed before anything is sent. Once a trip, before her first made-up sentence, Juniper says
@@ -461,20 +461,29 @@ const hush=()=>player&&player.stop();
 // Listening windows (src/engine/voice): the microphone is read only inside a window, and the window waits through
 // pauses (longer for young children) and stays open while someone keeps talking. Loudness only, unless voice is on.
 const bars=()=>[...document.querySelectorAll('#wave i')],SHAPE=[.5,.8,1,.8,.5];
-const showLevel=l=>bars().forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/.02)*26*SHAPE[i])+'px');   // the bars rise gently when someone talks
+const showLevel=l=>{
+  if(S.round()&&mic&&l>.002)$('#sttext').textContent=onDev?.state()==='ready'?'Hearing you…':'Sound detected';
+  const wave=document.querySelectorAll('#beat.listening .bars i');
+  wave.forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/.02)*26*SHAPE[i%5])+'px');
+  bars().forEach((b,i)=>b.style.height=Math.round(12+Math.min(1,l/.02)*26*SHAPE[i])+'px');};   // the bars rise gently when someone talks
 function listen(max,age){
   $('#card').classList.add('listening');
   const done=v=>{$('#card').classList.remove('listening');bars().forEach(b=>b.style.height='');return v};
   // No microphone on this screen (some car browsers give none): give time to say it, then share the answer kindly.
   if(!mic){$('#card').classList.remove('listening');return wait(max).then(()=>done(false))}
-  return mic.window({waitMs:max,record:false,age,onLevel:showLevel}).then(h=>{if(h.silentMic)micSilent=true;return done(h.spoke)});
+  return mic.window({waitMs:max,record:false,age,onLevel:showLevel}).then(h=>{micSilent=!!h.silentMic;return done(h.spoke)});
 }
 // Who is listening, for the privacy gate: unknown counts as a child (guest mode, or roll call off).
 // Who is listening: whoever this turn is for, else everyone riding today (Home's "Who's riding today?"). Nobody set up
 // counts as unknown, and unknown counts as a child, so no clip leaves the car.
 function audience(who){const rs=(who&&who.who)||Family.eligible();return{bands:rs.map(r=>r.band),known:rs.length>0}}
 const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
-let hearAge,onDev=null;
+let hearAge,onDev=null,micPending=false;
+const micStatus=()=>!mic?(micPending?'Waiting for mic permission':passiveRide?'Auto ride · Mic off':'Mic unavailable or off'):
+  micSilent?'No mic signal':onDev?.state()==='ready'?'On-device answers ready':
+  onDev?.state()==='loading'?'Loading speech · Sound only':'Sound only · No word recognition';
+const listenLabel=()=>!mic?'Answer together · Mic off':micSilent?'No mic signal · Answer together':
+  onDev?.state()==='ready'?'Listening on this device…':'Listening for sound only…';
 // On-device listening (on for everyone, owner's decision, December 2026): one recognizer for the page. The start screen
 // begins the model download while the family gets ready (front.js); until it is ready, listening is loudness only.
 // Nothing a child says leaves the device: the clip is recognized in a worker and dropped.
@@ -482,11 +491,11 @@ const speech=()=>onDev||(onDev=GrooEngine.onDeviceSpeech());
 window.warmListening=()=>{if(Flags.on('onDeviceListening')&&!P.get('say'))speech().load()};
 // One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
 async function hear(max,expect,who,encId,again){
-  if(!(voice&&(Flags.on('voice')||onDev)))return{kind:'unclear',spoke:await listen(max)};
+  if(!(voice&&(Flags.on('voice')||onDev||P.get('say'))))return{kind:'unclear',spoke:await listen(max)};
   const a=audience(who);hearAge=youngest(a);
   for(let n=0;;n++){
     const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
-    if(r.silentMic)micSilent=true;
+    if(mic)micSilent=!!r.silentMic;
     if(window.GrooOverlay)GrooOverlay.heard(r,expect);   // tester overlay: what was heard, on screen only
     const w=hey&&r.transcript?hey.wake(r.transcript.text):null;   // "Hey Groo, …" inside an answer window
     if(w!=null&&n<3){await hey.answer(w);if(again)await clip(again);continue}
@@ -504,7 +513,7 @@ function pick(place,want){
   let tier=want==='g'&&has('g')?'g':DT[GrooEngine.nextDifficulty(R.questions,level(),{easy:has('e'),medium:has('b'),hard:has('g')},lastDiff)];
   lastDiff=TD[tier];
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
-  if(!hasReader()&&spokenQuestions.size<D.questions.length&&spokenQuestions.size){
+  if(spokenQuestions.size<D.questions.length&&spokenQuestions.size){
     const spoken=D.questions.filter(q=>spokenQuestions.has(q.vq));
     const same=spoken.filter(q=>q.tier===tier);
     const eligible=same.length?same:spoken;
@@ -549,8 +558,15 @@ async function treasure(enc){
   say('Treasure time');
   await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));
   if(who){await Together.announce(who);card('ask',{st:who.label})}
-  await clip(q.vq);
-  card('ask',{st:mic&&!micSilent?'Listening. Say your answer out loud.':'Say your answer out loud!'});
+  // Never ask for an answer when a fetch or playback failed and no reader could speak.
+  if(await clip(q.vq)===false){
+    card('answer',{a:q.a,fact:factOf(q),st:'Audio unavailable · Read along'});
+    await wait(4000);
+    $('#card').classList.remove('on');$('#game').classList.remove('asking');
+    lastT=T();prevAt=dist;nextAt=dist+SPACING;spot=null;say('Watching for treasure');
+    return 'skipped';
+  }
+  card('ask',{st:listenLabel()});
   const expect={answer:q.a,accept:q.accept};
   let r=await hear(11000,expect,who,enc&&enc.id,q.vq);
   const aiOn=Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
@@ -563,7 +579,7 @@ async function treasure(enc){
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
   // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
   const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
-  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?'Thanks for answering!':'Let\'s find out!')+why});
+  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?(r.transcript?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
   await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   // "Tell me more": a short window after the answer, only with AI answers on.
@@ -578,7 +594,7 @@ async function treasure(enc){
   // A calm, smooth stretch since the last treasure (never about speed): a star for the driver.
   if(legGps>=.5&&!harsh){E.bus.emit({type:'CALM_LEG',rewardKey:'calm:'+key,at:T()});draw();reward('star','A calm star for','the driver');await clip('calm')}
   legGps=0;harsh=false;
-  if(found.length%3===0&&D.missions&&D.missions.length){
+  if(found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
     const mi=(found.length/3-1)%D.missions.length;
     await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi].text,st:''});
     await clip(D.missions[mi].clip);card('ask',{st:'Listening. Say it out loud when you have done it.'});
@@ -717,9 +733,11 @@ async function discover(p){
     say('Juniper is telling',p.type);await clip(factClip(p));collectPlace(p);
     const more=moreClip(p);
     if(more){
+      if(await clip('fact_more_ask')!==false){
       card('ask',{where:plabel(p),q:'Want to hear more?',st:'Say yes!'});$('#card').classList.add('on');
-      await clip('fact_more_ask');const r=await hear(5000,{answer:'yes'},null,'more:'+placeKey(p));$('#card').classList.remove('on');
+      const r=await hear(5000,{answer:'yes'},null,'more:'+placeKey(p));$('#card').classList.remove('on');
       if(r.kind==='answer'?r.verdict==='right':r.kind==='command'?r.command==='more':r.spoke){say('Juniper is telling');await clip(more)}else await clip('fact_skip');
+      }
     }
   }
   spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
@@ -794,7 +812,7 @@ function tick(){
   if(!gps)dist+=MPS*dt;
   if(guidance)guidance.update(gps?E.world.fix():null,WorldMap.gl())
   $('#gpstext').textContent=locLine(loc);$('#gpsdot').classList.toggle('on',gps);$('#gpsline').title=loc.reason;
-  $('#mictext').textContent=ctx.state==='suspended'?'Audio blocked · Enable when parked':!mic?'Mic off · Listen along':micSilent?'Mic gives no sound':'Mic on';$('#micdot').classList.toggle('on',!!mic&&!micSilent);
+  $('#mictext').textContent=ctx.state==='suspended'?'Audio blocked · Enable when parked':micStatus();$('#micdot').classList.toggle('on',!!mic&&!micSilent);
   // the storybook map when we know where the car is; otherwise a short note from Juniper
   const want=mapOn&&gps&&WorldMap.tier()?'map':'note';
   if(want==='note'){
@@ -870,6 +888,12 @@ async function start(route,auto=false){
   passiveRide=auto;
   // Start the audio context inside the actual tap before doing any asynchronous work.
   ctx=new (window.AudioContext||window.webkitAudioContext)();
+  // Ask from the Start tap, before any network awaits lose the browser gesture.
+  const listen=!auto&&E.saved.get('mic')!=='off';
+  if(listen){
+    micPending=true;
+    GrooEngine.openMicrophone(ctx).then(m=>{mic=m}).catch(()=>{}).finally(()=>{micPending=false});
+  }
   const resume=()=>{if(ctx.state==='suspended')ctx.resume().catch(()=>{})};
   resume();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
@@ -894,8 +918,8 @@ async function start(route,auto=false){
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
-    lineAudio:recorded,quietMs:()=>performance.now()-lastNarration,canSay:id=>!recordings||recordings.has(id)||hasReader(),localSpeech:()=>!!(onDev||said),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
-    hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{if(h.silentMic)micSilent=true;return h.spoke}):Promise.resolve(null),   // loudness only
+    lineAudio:recorded,quietMs:()=>performance.now()-lastNarration,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic&&onDev)),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
+    hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept
     position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),map:WorldMap,
@@ -909,17 +933,20 @@ async function start(route,auto=false){
   // Juniper's servers (speech and AI) accept a car linked to the family: "Device <link secret>". Unlinked cars send nothing.
   const carToken=()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null};
   // Permission can stay pending indefinitely on the car browser. It must never gate GPS or speech.
-  const listen=!auto&&E.saved.get('mic')!=='off';
-  if(listen)GrooEngine.openMicrophone(ctx).then(m=>{mic=m}).catch(()=>{});
+
   const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
   if(Flags.on('onDeviceListening')&&listen&&!said)speech().load();else onDev=null;   // already downloading since the start screen
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
-      :async o=>{if(mic)return mic.asMicrophone(()=>hearAge,showLevel)(o);await wait(o.maxMs);return{spoke:false,clip:null}},
+      :async o=>{if(mic){
+        const result=await mic.asMicrophone(()=>hearAge??'4-6',showLevel)(o);
+        micSilent=!!result.silentMic;
+        return result;
+      }await wait(o.maxMs);return{spoke:false,clip:null}},
     // Cloud speech (voiceCloud flag) goes through our own server with the car's link; the gate keeps children's voices on the device.
     // On-device listening (onDeviceListening, on for everyone) understands answers in the car itself:
     // the clip is recognized in a worker and dropped, nothing leaves the device. It loads while Juniper says hello.
-    stt:said?GrooEngine.scriptedSpeech(said.split('|')):onDev?onDev:Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,timeoutMs:said?undefined:6000,
+    stt:said?GrooEngine.scriptedSpeech(said.split('|')):onDev?onDev:Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,timeoutMs:said?undefined:6000,firstTimeoutMs:onDev?16000:undefined,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
   const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
@@ -927,7 +954,7 @@ async function start(route,auto=false){
   // The AI layer is its own script (ai.js), fetched only when AI answers are on.
   if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:carToken})}).catch(()=>{});
   tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
-  E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open);if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
+  E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open&&!!mic);if(!e.open&&mic&&S.round()&&onDev?.state()==='ready')$('#sttext').textContent='Checking on this device…';if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   // welcomeTiers: greetings by tier (welcome.js), so families aren't told the same thing every trip; otherwise the introduction

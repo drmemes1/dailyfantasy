@@ -108,7 +108,7 @@ const Together = (() => {
   // Called by the drive's tick. When pacing is on it decides when a treasure may come; otherwise the old rule stays.
   function encounterOk(now, dueByRoad, legacy) {
     if (pace && pace.quiet()) return false;
-    if (pace && on('familyGames') && pace.game(now)) return false;   // a family game that is due gets this gap
+    if (pace && on('familyGames') && canNarrateGames() && pace.game(now)) return false;   // a family game that is due gets this gap
     return legacy;
   }
   function fired(layer, what) {
@@ -118,7 +118,7 @@ const Together = (() => {
   const spotted = () => { if (pace) pace.fired('ambient', T()); };   // an I spy moment counts as Juniper's little line
   // Family games and little lines are encounter modules (src/engine/encounters): the engine runs them when the session is free.
   const lines = () => Content.query('line').filter(i => i.id.startsWith('amb_'));
-  E.encounters.register({ kind: 'family_game', priority: 40, check: now => !!pace && on('familyGames') && pace.game(now) && games().length > 0 && 'next', run: k => runGame(k === 'next' ? null : k) });
+  E.encounters.register({ kind: 'family_game', priority: 40, check: now => !!pace && on('familyGames') && canNarrateGames() && pace.game(now) && games().length > 0 && 'next', run: k => runGame(k === 'next' ? null : k) });
   E.encounters.register({ kind: 'ambient', priority: 50, check: now => !!pace && on('energy') && !globalThis.GrooSurprises?.active() && pace.ambient(now) && lines().length > 0 && 'line', run: () => ambient() });
   E.encounters.register({ kind: 'notice', priority: 99, check: () => null, run: async v => { say(v ? 'Quiet time' : 'Watching for treasure'); await clip(v ? 'quiet_on' : 'quiet_off'); } });
   async function ambient() {
@@ -142,6 +142,9 @@ const Together = (() => {
   // ---------------------------------------------------------------- family games
   const games = () => Content.query('game');
   const fits = (p, band) => !band || p.ages.includes('all') || p.ages.includes(band);
+  // Do not schedule an unvoiced activity on an audio-led ride. Keep manual play available.
+  const canNarrateGames = () => !recordings || games().every(g =>
+    recordings.has(g.voice.intro) && g.data.prompts.every(p=>recordings.has(p.voice)));
   function prompt(g, band) {
     const all = g.data.prompts.filter(p => fits(p, band));
     const list = all.length ? all : g.data.prompts.filter(p => p.ages.includes('all'));
