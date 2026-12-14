@@ -861,7 +861,7 @@ $('#leavegame').onclick=async()=>{
     location.reload();
   }finally{$('#leavegame').disabled=false}
 };
-function menu(open){showLeave(false);if(open){drawMicMenu();$('#menu').scrollTop=0;}$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
+function menu(open){if(!open&&$('#game').classList.contains('menuopen'))controlsUsed();showLeave(false);if(open){drawMicMenu();$('#menu').scrollTop=0;}$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
 $('#menubtn').onclick=()=>menu(!$('#game').classList.contains('menuopen'));
 $('#map').addEventListener('click',()=>menu(false));
 $('#mgarage').onclick=()=>{menu(false);if(!parked()||S.round()||S.panel()||S.exploring())return;S.openPanel('garage');hush();GrooEngine.loadGarage().then(G=>S.panel()==='garage'&&G.trip(closeGarage))};   // garage.js, fetched on the first tap
@@ -907,6 +907,10 @@ window.Groo={
 // Treasures are not pinned to a place on the map: a pin ahead looked like directions when the family was going another way.
 // They come by distance on whatever road the family takes, and the question matches the kind of place the car is at when it arrives.
 function seekSpot(){}
+// Give parked passengers time to use another control after closing a panel.
+let controlsUntil=0;
+function controlsUsed(){controlsUntil=parked()?performance.now()+7000:0}
+E.bus.on('PANEL_CHANGED',e=>{if(!e.panel)controlsUsed()});
 function tick(){
   E.world.tick();
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
@@ -927,7 +931,8 @@ function tick(){
   if(want!==shown){shown=want;$('#map').style.display=want==='map'?'block':'none';$('#note').style.display=want==='map'?'none':'flex';$('#car').style.display=want==='map'?'block':'none';if(want==='map')WorldMap.resize()}
   setParked();
   checkSpies();checkPois();   // notice what the car has passed; the encounter modules below say it when the session is free
-  if($('#game').classList.contains('menuopen'))return;  // keep the parked menu stable until it closes or motion resumes
+  if(!parked())controlsUntil=0;
+  if(performance.now()<controlsUntil||$('#game').classList.contains('menuopen'))return;  // keep the parked menu stable until it closes or motion resumes
   if(E.encounters.step(now)!=='treasure'){draw();seekSpies();seekPois();seekHere()}
 }
 // ---------- Encounters: one module each. The engine (src/engine/encounters) asks them in priority order once a second,
@@ -963,6 +968,7 @@ const beatDue=(now,due)=>now-lastBeat>=beatGap||(!!due&&now-lastBeat>=gaps()[0]*
 E.bus.on('CHALLENGE_COMPLETED',e=>{if(!(e.kind==='question'&&e.outcome==='quiet'))beatEnded();draw();setParked()});
 let guidance=null,guidedTrip=false;
 function clearDirections(){
+  controlsUsed();
   guidance?.remove();guidance=null;$('#endroute').style.display='none';$('#ridegps').hidden=!!SIM;menu(false);
 }
 function beginGuide(route){
