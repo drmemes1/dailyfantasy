@@ -1,3 +1,4 @@
+import {available,trafficRoute,delayLabel} from './live';
 import { localVoice } from './cues';
 import { RouteArt } from './RouteArt';
 import { useEffect, useRef, useState } from 'react';
@@ -12,6 +13,7 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
     window.speechSynthesis?.addEventListener('voiceschanged',check);
     return () => window.speechSynthesis?.removeEventListener('voiceschanged',check);
   },[]);
+  const [live, setLive] = useState(false);
   const [allowed, consent] = useState(false), [text, type] = useState('');
   const [choices, results] = useState<Destination[]>([]), [route, preview] = useState<Route>();
   const [busy, working] = useState(false), [message, say] = useState('');
@@ -29,7 +31,7 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
     results([]); preview(undefined); working(false); say('');
   }
   useEffect(() => {
-    const leave = () => { reset(); consent(false); type(''); };
+    const leave = () => { reset(); setLive(false); consent(false); type(''); };
     window.addEventListener('pagehide', leave);
     return () => { clearTimeout(timer.current); active.current?.abort(); window.removeEventListener('pagehide', leave); };
   }, []);
@@ -48,20 +50,21 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
         error = 'Allow location and wait for an accurate GPS signal while parked.';
         // Chromium can leave getCurrentPosition pending alongside the setup motion watch.
         const known = currentFix?.();
-        const fix = known ? { timestamp: Date.now(), coords:{ latitude:known.lat, longitude:known.lon, accuracy:known.accuracy, speed:(known.mph ?? 0)/2.237 } } : await new Promise<GeolocationPosition>((ok, fail) => {
+        const fix = known && Date.now()-known.at<10000 ? { timestamp: known.at, coords:{ latitude:known.lat, longitude:known.lon, accuracy:known.accuracy, speed:(known.mph ?? 0)/2.237 } } : await new Promise<GeolocationPosition>((ok, fail) => {
           const stop = () => { navigator.geolocation.clearWatch(watch); work.signal.removeEventListener('abort', cancel); };
           const cancel = () => { stop(); fail(); };
           const watch = navigator.geolocation.watchPosition(p => { stop(); ok(p); }, cancel,
             { enableHighAccuracy:true, maximumAge:0, timeout:10000 });
           work.signal.addEventListener('abort', cancel, { once:true });
         });
-        if (work.signal.aborted || fix.coords.accuracy > 60 || Date.now()-fix.timestamp > 15000) throw Error();
+        if (work.signal.aborted || document.hidden || fix.coords.accuracy > (live ? 30 : 60) || Date.now()-fix.timestamp > 15000) throw Error();
         if ((fix.coords.speed ?? 0) > .54 || document.querySelector('#setup')?.hasAttribute('inert')) {
           error = 'Park before setting a destination.'; throw Error();
         }
         error = 'No driving route available. Try a nearby entrance or another place.';
         say('Finding a driving route…');
-        const r = await directions([fix.coords.longitude,fix.coords.latitude], dest, work.signal);
+        if(live)error='Live GPS unavailable. Retry or turn off Live GPS for standard directions.';
+        const r = await (live?trafficRoute:directions)([fix.coords.longitude,fix.coords.latitude], dest, work.signal);
         if (!work.signal.aborted) { preview(r); results([]); say(''); }
       } else {
         const found = await search(query.trim(), work.signal);
@@ -79,12 +82,20 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
         {voice ? <label className="fr-tick"><input type="checkbox" checked={spoken} onChange={e=>setSpoken(e.target.checked)}/>Speak turns with this device’s English voice</label>
           : <span>Visual directions only. No on-device English voice found.</span>}
         <h2>{distance(route.metres)} · about {duration(route.seconds)}</h2>
-        <span>Estimate without traffic. Follow posted signs. If you go off route, Groo pauses directions without sending another location.</span>
+        {route.live ? <div style={{background:'#e7f6ef',padding:14,borderRadius:16,color:'#155448'}}>
+          <b>TomTom Traffic · {delayLabel(route.live.delay)}</b>
+          <div>Orange and red mark reported delays. Live GPS can change your route automatically. Follow posted signs.</div>
+        </div> : <span>Estimate without traffic. Follow posted signs. If you go off route, Groo pauses directions without sending another location.</span>}
       </> : <>
-        <span style={{fontSize:15}}>Parked grown-ups only. Photon receives partial searches as you type. Choose a place to send your GPS start and destination to FOSSGIS for directions. Providers may log requests. Groo saves no trip history.</span>
+        <span style={{fontSize:15}}>Parked grown-ups only. Photon receives partial searches as you type. Standard directions send your GPS start and destination to FOSSGIS when you choose a place. Providers may log requests. Groo saves no trip history.</span>
         <label className="fr-tick"><input id="gpsconsent" type="checkbox" autoComplete="off" checked={allowed} onChange={e=>{
-          reset();consent(e.target.checked);
+          reset();setLive(false);consent(e.target.checked);
         }}/>Allow online directions and suggestions for this trip</label>
+        {available && allowed && <div style={{borderRadius:16,padding:12,background:'#edf6f6'}}>
+          <label className="fr-tick"><input type="checkbox" id="livegps" autoComplete="off" checked={live}
+            onChange={e=>{reset();setLive(e.target.checked);}}/>Live GPS · Traffic and automatic rerouting</label>
+          <small>Use TomTom instead for this trip. It receives your position and destination at selection, on missed turns and about every five minutes for traffic. TomTom may log these requests.</small>
+        </div>}
         <div>
           <label htmlFor="destination">Destination</label>
           <div style={{display:'flex',gap:8,marginTop:6}}>
@@ -128,7 +139,7 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
         {route && <button onClick={reset}>Change</button>}
         <button onClick={()=>{reset();close();}}>Cancel</button>
       </div>
-      <small>© OpenStreetMap contributors · OSRM · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Fix the map</a></small>
+      <small>© OpenStreetMap contributors · {live ? '© TomTom' : 'OSRM'} · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Fix the map</a></small>
     </div>
   </div>;
 }

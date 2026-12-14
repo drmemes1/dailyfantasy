@@ -1,9 +1,22 @@
 # Optional GPS directions
 
-With the map on, open Add GPS directions on Home while parked. Directions are visual, with optional spoken prompts when an on-device English voice is available. They are for passengers. Posted signs take priority. The time estimate excludes traffic. The normal play button continues without a route.
+While parked, a grown-up can open GPS, allow online directions for this trip and choose a destination. Spoken turns require a local English voice. Follow posted signs. The game works without directions.
 
-Each trip requires an explicit checkbox. Search sends only the submitted query to photon.komoot.io. Selecting a result sends origin and destination coordinates to routing.openstreetmap.de for a car route. Both are direct browser requests with no cookies, origin-only referrer and no browser HTTP caching. The providers can log requests. No route passes through Groo's servers. These are low-volume public endpoints. Before a broad rollout, arrange capacity or host dedicated services. See https://routing.openstreetmap.de/about.html and https://github.com/komoot/photon.
+## What leaves the device
 
-Directions update locally. On a route departure, guidance pauses. It never silently uploads a replacement starting point. End directions in the parked menu. Leaving the page clears the route. The game still uses OpenFreeMap tiles (approximate location visible to the provider) and normal game progress. Guided trips use memory-only tiles and skip discovered place names and travel journal writes. Existing device history is not erased.
+After consent, Photon receives partial searches for suggestions. Selecting a result sends the start and destination directly to the chosen provider. Standard directions use FOSSGIS OSRM, exclude live traffic and pause off route. See [Photon](https://github.com/komoot/photon) and [FOSSGIS](https://routing.openstreetmap.de/about.html) for public service limits. Arrange dedicated capacity before broad rollout.
 
-Test with the browser suite's trip GPS filter using mocked providers. The real public-service smoke check used a simulated point at the Golden Gate Bridge and a ferry terminal. No real driving validation yet.
+Live GPS is a second opt-in, off by default. It uses TomTom Routing for the initial trip and sends the current position and destination again for traffic updates and missed turns. Either can change the route automatically. Orange and red sections show reported delays on the selected route. The ETA already includes traffic. Coverage varies.
+
+Provider requests bypass Groo servers and Supabase. Providers can log requests, including IP addresses, and repeated fixes can reveal a journey. OpenFreeMap sees the approximate area requested for tiles. Guided trips use in-memory tiles and skip place and travel journal writes. Normal game progress remains. Ending guidance, arrival or leaving the page stops updates. Existing device history is unaffected.
+
+## Configuration
+
+Leave VITE_TOMTOM_ROUTING_KEY unset to hide Live GPS. Use a dedicated browser key restricted to Routing API and the exact deployment domain. Vite embeds it in public JavaScript. Never use an unrestricted or private key. Set it in the Vercel target environment and rebuild. Verify domain restrictions, evaluation terms, attribution, quotas and billing before rollout. No Location History API or traffic tile service is needed.
+
+## Vehicle checks
+
+- Confirm no TomTom requests before opt-in or during standard guidance. Check search, spoken turns, delay and map on a parked device.
+- Expect traffic refresh after five minutes when at least 350 m from the next turn. A missed turn requires three distinct accurate fixes spanning at least six seconds. Backgrounding cancels pending updates.
+- Simulate poor GPS, offline operation and recovery. Failed updates retain the prior route and back off. No automatic provider switch.
+- End guidance while parked and check that a new trip requires fresh consent. Verify on the actual Tesla with a passenger observing. Browser tests alone cannot establish vehicle compatibility.
