@@ -71,20 +71,19 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 .poi .pn{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:800;color:var(--ink);background:var(--card);border-radius:10px;padding:2px 8px;opacity:.92}
 #game:not(.parked) .poi{pointer-events:none}#game.parked .poi{cursor:pointer}
 #poi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 48px));max-height:calc(100% - 48px);overflow:auto;padding:26px 30px;border-radius:32px;background:var(--card);border:1px solid var(--line);display:none;flex-direction:column;gap:16px;z-index:5}
-#game.poiopen #poi{display:flex}#game.poiopen #scrim{opacity:1}#game.poiopen #askbtn{display:none}
+#game.poiopen #poi{display:flex}#game.poiopen #scrim{opacity:1}
 #poi .head{display:flex;align-items:center;gap:16px}#poi .pi{flex:none;width:64px;height:64px;border-radius:50%;background:var(--accentPale);display:flex;align-items:center;justify-content:center}
 #poi .pi svg{width:34px;height:34px;fill:none;stroke:var(--accentInk);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #poi h2{margin:0;font-size:30px;font-weight:800;line-height:1.15}#poi small{display:block;font-size:16px;font-weight:700;color:var(--mute)}
 #poiclose{margin-left:auto;flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
 #poifact{margin:0;font-size:22px;line-height:1.45;font-weight:700}
 #poihear{align-self:flex-start;display:flex;align-items:center;gap:12px;font:inherit;font-size:21px;font-weight:800;border-radius:22px;border:3px solid var(--accent);background:var(--accentPale);padding:12px 20px}#poihear svg{width:36px;height:36px}
-#askans b{display:block;font-size:24px;margin-bottom:4px}
 #poi .note{font-size:15px;color:var(--mute);font-weight:700}
 
 /* ---------- Pick your ride (parked only) ---------- */
 #menubtn{position:absolute;top:24px;right:24px;width:60px;height:60px;justify-content:center;padding:0;display:none}#menubtn .ico{width:28px;height:28px}#game.parked #menubtn{display:flex}#game.parked #counts{right:96px}#game.parked #status{max-width:calc(100% - 412px)}
-#menu{position:absolute;top:96px;right:24px;z-index:40;display:none;flex-direction:column;gap:10px;padding:12px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.16)}#game.parked.menuopen #menu{display:flex}
-#menu button{min-height:60px;min-width:220px;padding:0 20px;gap:12px;font-size:20px;font-weight:800;display:flex;align-items:center}#menu .ico{width:28px;height:28px;color:var(--accent)}
+#menu{max-height:calc(100% - 170px);max-width:min(350px,calc(100% - 32px));overflow:auto;position:absolute;top:96px;right:24px;z-index:40;display:none;flex-direction:column;gap:10px;padding:12px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.16)}#game.parked.menuopen #menu{display:flex}
+#menu button{min-height:52px;min-width:120px;padding:0 20px;gap:12px;font-size:20px;font-weight:800;display:flex;align-items:center}#menu .ico{width:28px;height:28px;color:var(--accent)}
 #game.asking #menubtn,#game.poiopen #menubtn,#game.explore #menubtn,#game.askopen #menubtn,#game.bookopen #menubtn{display:none}
 @media (max-width:760px){#menubtn{top:84px;right:12px}#game.parked #counts{right:12px}#game.parked #status{max-width:calc(100% - 210px)}#menu{top:156px;right:12px}}#garage{height:100%;overflow:auto;display:none}#garage.ontrip{position:fixed;inset:0;z-index:60;background:var(--screen)}
 .gscreen{max-width:1280px;margin:0 auto;padding:40px 64px;display:flex;flex-direction:column;gap:22px;min-height:100%}
@@ -140,15 +139,13 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #game:is(.menuopen,.explore,.askopen,.poiopen) #guidance{display:none}
 @media(max-width:760px){#guidance{top:84px;padding:10px 13px}#game.parked #guidance{left:12px;transform:none;width:calc(100% - 94px)}#guidance strong{font-size:17px}#guidance span{font-size:13px}}
 @media(max-width:760px){
- #game.parked #askbtn,#game.parked #explorebtn{bottom:189px;max-width:46%;font-size:14px;height:44px;padding:0 12px}
- #game.parked #askbtn{left:12px;right:auto}#game.parked #explorebtn{right:12px}
  #game #lines{bottom:137px;font-size:12px}
 
 }
 @media(max-height:490px){#guidance{top:8px;width:min(320px,40vw);padding:8px}#guidance strong{font-size:15px}#guidance span{font-size:12px}}
 /* ---------- the game ---------- */
 #game{height:100%;display:none;position:relative;overflow:hidden;background:var(--water);color:var(--ink)}
-#map{position:absolute;inset:0;display:none;background:var(--water)}
+#map{touch-action:none;position:absolute;inset:0;display:none;background:var(--water)}
 #note{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 200px;background:var(--land)}
 #note svg{width:120px;height:120px}
 #notetitle{font-size:30px;font-weight:800;margin:8px 0 6px}
@@ -183,21 +180,12 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #lines span{display:flex;align-items:center;gap:8px}
 #lines i{width:8px;height:8px;border-radius:4px;background:#9AA1B5}
 #lines i.on{background:var(--good)}
-#askbtn{position:absolute;right:24px;bottom:40px;height:60px;padding:0 24px 0 16px;gap:10px;font-size:18px;font-weight:800;display:none}
-#askbtn .ico{color:var(--accent);width:28px;height:28px}
-#game.parked #askbtn{display:flex}
-#explorebtn{position:absolute;right:24px;bottom:112px;height:60px;padding:0 24px 0 16px;gap:10px;font-size:18px;font-weight:800;display:none}
-#explorebtn .ico{color:var(--accent);width:28px;height:28px}
-#game.parked #explorebtn{display:flex}#game.asking #explorebtn,#game.askopen #explorebtn,#game.poiopen #explorebtn,#game.explore #explorebtn{display:none}
 #exploreui{display:none;position:absolute;right:24px;top:110px;flex-direction:column;gap:12px;align-items:flex-end}
 #game.explore #exploreui{display:flex}
 #exploreui button{width:64px;height:64px;border-radius:50%;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
 #exploreui #backcar{width:auto;border-radius:30px;padding:0 22px;font-size:18px;height:60px;gap:10px}
-#explorehint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);display:none;max-width:calc(100% - 48px);text-align:center;font-size:19px;font-weight:800;padding:14px 22px}
-#game.explore #explorehint{display:block}
-#game.explore #next,#game.explore #askbtn,#game.explore #car{display:none!important}
+#game.explore #next,#game.explore #car{display:none!important}
 .you img{display:block;filter:drop-shadow(0 3px 4px rgba(10,12,24,.35))}
-#game.asking #askbtn,#game.askopen #askbtn{display:none}
 /* the question card */
 #card{position:absolute;left:96px;right:96px;bottom:48px;padding:36px 44px;border-radius:32px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:36px;opacity:0;transition:opacity .6s;pointer-events:none}
 #card.on{opacity:1}
@@ -225,12 +213,9 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #reward small{font-size:14px;font-weight:700;color:var(--rewardMute)}
 #reward b{font-size:22px;line-height:1.15;font-weight:800;color:var(--rewardInk)}
 #card.rewarded #reward{display:flex}
-/* Ask Groo */
-#ask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(960px,calc(100% - 48px));max-height:calc(100% - 48px);overflow:auto;padding:28px 32px;border-radius:32px;background:var(--card);border:1px solid var(--line);display:none;flex-direction:column;gap:18px}
-#game.askopen #ask{display:flex}
 /* Card book (collection flag) */
 #book{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(960px,calc(100% - 48px));max-height:calc(100% - 48px);overflow:auto;padding:28px 32px;border-radius:32px;background:var(--card);border:1px solid var(--line);display:none;flex-direction:column;gap:18px}
-#game.bookopen #book{display:flex}#game.bookopen #askbtn{display:none}
+#game.bookopen #book{display:flex}
 #book .head{display:flex;align-items:center;justify-content:space-between;gap:16px}#book h2{margin:0;font-size:32px;font-weight:800}
 #bookclose{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
 #setupbook{position:fixed;inset:0;z-index:7;background:rgba(31,36,64,.35);align-items:center;justify-content:center;padding:20px}#setupbook .box{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:26px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:14px}#setupbook h2{margin:0;font-size:28px;font-weight:800}
@@ -239,18 +224,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 .cardx{border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:.55;filter:grayscale(1)}
 .cardx.got{opacity:1;filter:none}.cardx .ic{font-size:40px;line-height:1.1}.cardx b{font-size:16px}.cardx small{font-size:13px;color:var(--mute)}
 #shapes button.locked img{opacity:.45;filter:grayscale(.8)}
-#bookbtn{align-self:flex-start;min-height:56px;font-size:18px;font-weight:800}
-#ask .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
-#ask h2{margin:0;font-size:32px;font-weight:800;display:flex;align-items:center;gap:12px}
-#ask h2 svg{width:48px;height:48px}
-#askclose{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
-#askgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-#askgrid button{min-height:96px;border-radius:24px;border:3px solid var(--line);background:var(--accentPale);display:flex;align-items:center;gap:14px;padding:12px 18px;font-size:21px;font-weight:800;text-align:left;line-height:1.2}
-#askgrid button[aria-pressed=true]{border-color:var(--accent)}
-#askgrid .ico{width:36px;height:36px;color:var(--accentInk)}
-#askans{min-height:96px;border-radius:24px;background:var(--reward);color:var(--rewardInk);padding:18px 24px;font-size:22px;line-height:1.4;font-weight:700}
-#askans:empty{display:none}
-#ask .note{color:var(--mute)}
+
 /* map pieces */
 .maplibregl-ctrl-bottom-right{bottom:6px!important;right:12px!important}
 .maplibregl-ctrl-attrib{font:600 11px Nunito,system-ui,sans-serif!important;background:transparent!important;color:var(--soft)!important;padding:0!important;margin:0!important}
@@ -263,7 +237,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   .gscreen{padding:24px}.ghead h1{font-size:32px}.shapes{grid-template-columns:repeat(3,minmax(0,1fr))}
   #card{left:16px;right:16px;bottom:16px;padding:20px 22px;gap:18px;flex-wrap:wrap}#card .av{width:76px;height:76px}#card .av svg{width:60px;height:60px}
   #q{font-size:30px}#anstext{font-size:36px}#fact{font-size:19px}#reward{width:100%;flex-direction:row;padding:12px 16px}
-  #lines{bottom:150px}#askbtn{bottom:150px}#askgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lines{bottom:150px}
 }
 @media (max-height:500px){.gscreen{padding:16px 24px;gap:12px}.hero{aspect-ratio:auto;height:170px;min-height:0}.shapes button{height:84px}.shapes img{max-width:90px}.ghead h1{font-size:28px}}
 @media (max-width:640px){
@@ -271,7 +245,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   .ghead{flex-wrap:wrap}.ghead .go{width:100%}.hero{aspect-ratio:4/3}.hero .chip{left:16px;top:16px;font-size:17px}
   #sideCar{left:8%;width:84%}.shadow{left:12%;width:76%}#sideCar.drawn{left:15%;width:70%}.maptile{width:34%;right:3%;top:5%}.sun{display:none}
   #pad{width:88%}#jtext{font-size:16px}
-  #card .txt{flex-basis:100%}#askbtn{bottom:208px;right:12px}#lines{left:12px}#askgrid button{font-size:18px;min-height:80px}#ask h2{font-size:24px}
+  #card .txt{flex-basis:100%}#lines{left:12px}
 }
 </style>
 </head>
@@ -321,18 +295,15 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
   <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span id="gpsline"><i id="gpsdot"></i><span id="gpstext">Location: waiting</span></span></div>
-  <button class="pill" id="explorebtn"><svg class="ico"><use href="#i-look"/></svg>Explore the map</button>
   <div id="exploreui"><button class="pill" id="backcar"><svg class="ico"><use href="#i-road"/></svg>Back to the car</button><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button></div>
-  <div class="pill" id="explorehint">Drag and zoom to find places. Tap an icon to learn about it.</div>
   <div id="layerlog"></div>
   <button class="pill" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <div id="menu" role="menu">
     <button id="endroute" class="soft" role="menuitem" style="display:none">End directions</button>
     <button id="mgarage" class="soft" role="menuitem"><svg class="ico"><use href="#i-road"/></svg>Garage</button>
     <button id="mbook" class="soft" role="menuitem" style="display:none"><svg class="ico"><use href="#i-chest"/></svg>Collection</button>
-    <button id="mask" class="soft" role="menuitem"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
+    <div id="famrow" style="display:none"><h3>Family time</h3><div id="famgames"></div><button id="famquiet" aria-pressed="false"><span>Quiet time</span></button></div>
   </div>
-  <button class="pill" id="askbtn"><svg class="ico"><use href="#i-ask"/></svg>Ask Groo</button>
   <div id="card">
     <div class="av"><svg><use href="#fox"/></svg></div>
     <div class="txt">
@@ -348,14 +319,6 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
     <p id="poifact"></p>
     <button id="poihear"><svg><use href="#fox"/></svg>Hear Juniper tell it</button>
     <div class="note">Tap only while parked. This card goes away when the car moves.</div>
-  </div>
-  <div id="ask">
-    <div class="head"><h2><svg><use href="#fox"/></svg>Ask Groo anything</h2><button id="askclose" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
-    <div id="askgrid"></div>
-    <div id="askans"></div>
-    <button id="bookbtn" class="soft" style="display:none">Open the card book</button>
-    <div id="famrow" style="display:none"><h3>Family time</h3><div id="famgames"></div><button id="famquiet" aria-pressed="false"><span>Quiet time</span></button></div>
-    <div class="note">Tap only while parked. These buttons go away when the car moves.</div>
   </div>
   <div id="book">
     <div class="head"><h2>Card book</h2><button id="bookclose" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
@@ -579,20 +542,19 @@ async function treasure(enc){
   return r.spoke?'answered':'quiet';
 }
 
-// ---------- Parked: Ask Groo (ask.js), the place panel and the garage are tapped only while the car is parked ----------
+// ---------- Parked: the place panel and the garage are tapped only while the car is parked ----------
 // Parked means the last location fix was recent, slower than 1.2 mph, and the car has been still for 3 seconds (the world engine decides).
 const parked=()=>E.world.parked();
 function setParked(){
   const ok=parked()&&!S.round();
   $('#game').classList.toggle('parked',ok);
-  if(!ok&&S.panel()==='ask')GrooAsk.close();
   if(!ok&&S.panel()==='poi')closePoi();
   if(!ok&&S.panel()==='book')Book.close();
   if(!ok&&S.panel()==='garage')closeGarage();
   if(!ok&&S.exploring())stopExplore();
   if(!ok)menu(false);
+  WorldMap.gestures(ok&&!S.panel(),startExplore);
 }
-$('#askbtn').onclick=()=>GrooEngine.loadAsk().then(A=>A.open());   // Ask Groo (ask.js), fetched on the first tap
 
 // The world engine (src/engine/world) works out position, speed, heading, parking, distance and hard stops from each location fix.
 // The page keeps a copy of what its screens and features use.
@@ -722,31 +684,31 @@ function openPoi(p){
   $('#poikind').textContent=p.name?t.plain:'';
   $('#poifact').textContent=t.fact;$('#game').classList.add('poiopen');say('Look what I found');
 }
-// The menu (top corner, parked only): Garage, Collection and Ask Groo. The map itself is only for dragging, zooming and
+// The menu (top corner, parked only): Garage, Collection and family games. The map itself is only for dragging, zooming and
 // tapping treasures or places. Moving off closes the menu and whatever it opened.
 function menu(open){$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
 $('#menubtn').onclick=()=>menu(!$('#game').classList.contains('menuopen'));
 $('#map').addEventListener('click',()=>menu(false));
 $('#mgarage').onclick=()=>{menu(false);if(!parked()||S.round()||S.panel()||S.exploring())return;S.openPanel('garage');hush();GrooEngine.loadGarage().then(G=>S.panel()==='garage'&&G.trip(closeGarage))};   // garage.js, fetched on the first tap
 $('#mbook').onclick=()=>{menu(false);Book.open()};
-$('#mask').onclick=()=>{menu(false);$('#askbtn').onclick()};
 function closeGarage(){window.GrooGarage&&GrooGarage.close();if(S.panel()!=='garage')return;S.closePanel();ride=Cars.ride();paintMapCar()}
 function closePoi(){if(S.panel()==='poi')S.closePanel();hush();$('#game').classList.remove('poiopen');if(!S.round())say('Watching for treasure')}
 $('#poiclose').onclick=closePoi;window.lmTap=l=>openPoi({type:'landmark',name:l.name,lm:l});
 $('#poihear').onclick=async()=>{const p=S.panel()==='poi'?S.panelData():null;if(!p||!parked()){closePoi();return}hush();say('Juniper is telling',p.type);await clip(factClip(p));collectPlace(p);if(moreClip(p)&&S.panel()==='poi')await clip(moreClip(p));if(S.panel()==='poi')say('Look what I found')};
 // Explore: only while parked. The map can be dragged and zoomed to find places; moving off locks it and follows the car again.
 function startExplore(){
-  if(!parked()||S.round()||S.panel()==='ask'||!mapOn||WorldMap.tier()!=='gl')return;
+  if(!parked()||!pos||S.round()||S.panel()||S.exploring()||!mapOn||WorldMap.tier()!=='gl')return;
+  menu(false);
   const c=$('#car'),sh=Cars.SHAPES.find(s=>s.id===ride.shape);
   S.setExploring(WorldMap.setExplore(true,{src:c.toDataURL(),width:ride.shape==='draw'?64:(sh&&sh.mapWidth||84),lat:pos.la,lon:pos.lo,rotation:(heading||0)+(ride.shape==='draw'?0:-90)}));
   if(!S.exploring())return;
-  $('#game').classList.add('explore');say('Exploring the map');poiTry=0;seekPois();
+  $('#game').classList.add('explore');poiTry=0;seekPois();
 }
 function stopExplore(){
   if(!S.exploring())return;S.setExploring(false);WorldMap.setExplore(false);$('#game').classList.remove('explore');
   if(pos)WorldMap.follow(pos.la,pos.lo,heading,pos.mph||0);poiTry=0;if(!S.round())say('Watching for treasure');
 }
-$('#explorebtn').onclick=startExplore;$('#backcar').onclick=stopExplore;
+$('#backcar').onclick=stopExplore;
 $('#zin').onclick=()=>WorldMap.zoomBy(1);$('#zout').onclick=()=>WorldMap.zoomBy(-1);
 
 // What kind of place the car is at, with its name and the nearest town, refreshed every 10 seconds.

@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { minifySync } from 'rolldown/utils';
 
 // Minify the game page's own script and front.js in the build only; the source in the repository keeps its comments.
-// Script mode, top-level names untouched: ask.js, book.js and the page's onclick handlers use the page's globals.
+// Script mode, top-level names untouched: book.js and the page's onclick handlers use the page's globals.
 const MIN = { module: false, compress: { target: 'es2020' }, mangle: { toplevel: false } };
 const min = (name, code) => {
   const r = minifySync(name, code, MIN);

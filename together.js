@@ -226,14 +226,14 @@ const Together = (() => {
   }
   function showMoments() { if (typeof Front !== 'undefined') Front.drawGrown(); }   // the moments list is in Grown-ups (front.js)
 
-  // ---------------------------------------------------------------- the family panel inside Ask Groo (parked only)
+  // ---------------------------------------------------------------- the family games in the map menu (parked only)
   function buildFamilyPanel() {
     const box = $('#famrow'); if (!box) return;
     box.style.display = on('familyGames') || on('energy') ? '' : 'none';
     const g = $('#famgames'); g.innerHTML = '';
     if (on('familyGames')) for (const x of games()) {
       const b = document.createElement('button'); b.textContent = x.text;
-      b.onclick = () => { if (!parked()) return; closeAsk(); play(x.id); };
+      b.onclick = () => { if (!parked()) return; menu(false); play(x.id); };
       g.appendChild(b);
     }
     const q = $('#famquiet'); q.style.display = on('energy') ? '' : 'none';

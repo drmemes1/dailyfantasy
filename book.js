@@ -3,7 +3,7 @@
 // The rules live in the collection engine (src/engine/collections): which cards can turn up, which one does, duplicates
 // and reward keys. This file only registers the encounter module and draws the card book.
 // A card waits in every treasure chest: after a treasure, at the next free moment, Juniper says which card it is.
-// The card book opens only while parked (from Ask Groo, or on the start screen) and closes when the car moves.
+// The card book opens only while parked (from the parked map menu or Home) and closes when the car moves.
 const Book = (() => {
   const on = () => Flags.on('collection');
   const P = new URLSearchParams(location.search);
@@ -65,8 +65,7 @@ const Book = (() => {
     ui.book(box, { names: NAMES, cards: c.cards(), owned: c.owned(), progress: c.progress() });
   }
   function open() {
-    if (!on() || !parked() || S.round()) return;   // the same rule as Ask Groo, which it opens from
-    if (S.panel() === 'ask') closeAsk();
+    if (!on() || !parked() || S.round()) return;
     S.openPanel('book'); $('#game').classList.add('bookopen'); say('Your card book');
     render($('#bookcards')).catch(() => {});
   }
@@ -75,8 +74,8 @@ const Book = (() => {
   async function init() {
     await Promise.all([Flags.load(), Content.load(), E.saved.ready]);
     if (!on()) return;
-    $('#bookbtn').style.display = ''; $('#mbook').style.display = '';   // in Ask Groo and the parked menu
-    $('#bookbtn').onclick = open; $('#bookclose').onclick = close;
+    $('#mbook').style.display = '';
+    $('#bookclose').onclick = close;
   }
   // From Home's Collection button (parked, before the trip).
   function openFromHome() {

@@ -1,7 +1,7 @@
 // map.js: draws the storybook world around the car.
 // It is a gently tilted MapLibre GL map (cottages, parks, calm water), heading-up and slow. There is no other drawing:
 // if a screen cannot show it, index.html shows a short note from Juniper instead and the game carries on by voice.
-// Nobody touches this map: it has no buttons, and it only moves slowly with the car.
+// Gestures are enabled while parked. Following resumes on movement.
 const WorldMap = (() => {
   let world, el, tier = null, map = null, zcap = 99;   // zcap: the surprise layer's zoom limit, so several chests stay in view
   let bear = 0, zoom = 16, why = '', simple = false;
@@ -109,6 +109,8 @@ const WorldMap = (() => {
         attributionControl: { compact: false }, pixelRatio: Math.min(devicePixelRatio || 1, v2() ? 2 : 1.5), maxPitch: 60
       });
     } catch (e) { return fallback('the map could not start'); }
+    map.on('dragstart', () => { if (enabled) onGesture(); });
+    map.on('zoomstart', e => { if (enabled && e.originalEvent) onGesture(); });
     map.on('webglcontextlost', () => fallback('the map stopped'));
     if (window.ResizeObserver) new ResizeObserver(() => map && map.resize()).observe(el);   // keep the map sized to the screen, e.g. when a phone turns
     map.on('styleimagemissing', e => { const [kind, mode] = e.id.split('-'); if (kind === 'trees' || kind === 'waves') map.addImage(e.id, patternData(kind, world.palette[mode] || pal())); });
@@ -172,20 +174,28 @@ const WorldMap = (() => {
   // ---------- follow the car ----------
   // ---------- explore: only while parked, the map can be dragged and zoomed; it locks and follows the car again on the move ----------
   let exploring = false, youEl = null;
+  let enabled = false, onGesture = () => {};
+  function gestures(on, handler) {
+    if (!map || enabled === on) return;
+    enabled = on; onGesture = handler;
+    for (const h of [map.dragPan, map.scrollZoom, map.touchZoomRotate, map.doubleClickZoom]) {
+      if (h) on ? h.enable() : h.disable();
+    }
+    if (on) {
+      map.touchZoomRotate?.disableRotation();
+      map.setMinZoom(10); map.setMaxZoom(19);
+    }
+  }
   function setExplore(on, car) {
     if (tier !== 'gl' || !map || exploring === on) return exploring;
     exploring = on;
-    const hs = [map.dragPan, map.scrollZoom, map.touchZoomRotate, map.doubleClickZoom, map.keyboard];
     if (on) {
-      hs.forEach(h => h && h.enable()); if (map.touchZoomRotate) map.touchZoomRotate.disableRotation(); map.dragRotate && map.dragRotate.disable();
-      map.setMinZoom(12); map.setMaxZoom(18);
-      if (v2()) map.easeTo({ pitch: 0, duration: 600 });
       if (car) {   // the car stays where it is on the map while the map moves
         const d = document.createElement('div'); d.className = 'you'; const i = new Image(); i.src = car.src; i.style.width = car.width + 'px'; d.appendChild(i);
         youEl = new maplibregl.Marker({ element: d, rotationAlignment: 'map', rotation: car.rotation }).setLngLat([car.lon, car.lat]).addTo(map);
       }
     } else {
-      hs.forEach(h => h && h.disable());
+      map.stop();
       if (youEl) { youEl.remove(); youEl = null; }
     }
     el.classList.toggle('exploring', on);
@@ -208,6 +218,6 @@ const WorldMap = (() => {
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
   // The surprise layer draws its chests in the map itself (gl), and may lower the driving zoom (cap) to keep several in view.
-  return { init, follow, gl: () => map, cap: z => { zcap = z; }, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
+  return { init, gestures, follow, gl: () => map, cap: z => { zcap = z; }, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
     has: (l, i) => !!(map && map.getLayer(l) && (!i || map.hasImage(i))) };
 })();

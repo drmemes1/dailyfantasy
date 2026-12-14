@@ -244,13 +244,8 @@ const CSS = `
  #game.mapv2 #next{width:min(520px,42vw)}
  #game.mapv2 #lines{max-width:calc(29vw - 36px)}
 }
-/* Keep the mic and GPS panel clear of Ask Groo, including wrapped location messages. */
-@media(max-width:1000px){
- #game.mapv2.parked #lines{max-width:calc(100% - 216px)}
-}
 @media(max-width:640px){
- #game.mapv2.parked #askbtn{bottom:150px}
- #game.mapv2.parked #lines{max-width:calc(100% - 188px);font-size:12px;gap:2px;padding:6px 8px}
+ #game.mapv2.parked #lines{max-width:calc(100% - 24px);font-size:12px;gap:2px;padding:6px 8px}
 }
 @media(max-height:540px){
  #game.mapv2 #next{bottom:22px;width:min(380px,58vw);padding:6px 16px;gap:4px}
