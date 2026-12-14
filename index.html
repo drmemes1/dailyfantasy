@@ -171,6 +171,9 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #next{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);width:min(520px,calc(100% - 48px));padding:18px 26px;border-radius:26px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:opacity .6s}
 #game.asking #next,#game.asking #lines{opacity:0}
 #lines{transition:opacity .6s}
+#next .town-copy{display:none}
+#next.telling .town-copy{display:block;font-size:16px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+#next.telling .row,#next.telling #bar{display:none}
 #next .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 #next .t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
 #next small{font-size:13px;font-weight:700;color:var(--mute)}
@@ -761,7 +764,7 @@ function checkSpies(){
     if(!passed&&!gone)continue;
     spies.splice(spies.indexOf(s),1);
     if(passed){spyDone.push({kind:s.kind,la:s.lat,lo:s.lon});if(spyDone.length>40)spyDone.shift();
-      if(!pendingSpy)pendingSpy={kind:s.kind,t:T()}}
+      if(!pendingSpy)pendingSpy={kind:s.kind,town:s.town,t:T()}}
   }
   WorldMap.setSpots(spies);
 }
@@ -807,7 +810,7 @@ async function discover(p){
   // A real place: Juniper tells its fun fact straight away, unless the family has heard it already (their places, kept on
   // this device). Only a longer fact (one with a `more` part) ends with "Want to hear more?" and waits for a yes.
   // The discovery cooldown (lastSpyT, the queue in checkPois) still keeps places close together from all firing.
-  if(!heardPlace(p)){
+  if(!heardPlace(p)&&!window.GrooTogether?.toldLandmark(p.lm?.id)){
     say('Juniper is telling',p.type);await clip(factClip(p));collectPlace(p);
     const more=moreClip(p);
     if(more){
@@ -929,7 +932,7 @@ function tick(){
 E.encounters.register({kind:'spy',priority:10,   // something the car is passing right now
   check:()=>pendingSpy&&S.panel()!=='ask'&&T()-lastSpyT>20000&&T()-lastT>8000&&pendingSpy,
   take:()=>{pendingSpy=null},
-  run:s=>spyMoment(s.kind)});
+  run:s=>spyMoment(s.kind,s.town)});
 E.encounters.register({kind:'discovery',priority:20,   // a place with an icon the car has just driven past
   check:()=>discQueue.length&&T()-lastSpyT>15000&&T()-lastT>8000&&discQueue[0],
   take:()=>{discQueue.shift()},

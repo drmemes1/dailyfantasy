@@ -305,6 +305,20 @@ const Tiles = (() => {
 
   // Things to spot beside the road the car is already on, up to `metres` ahead: one where each new kind of place starts.
   // They follow whatever road the family chose, so they never ask anyone to go somewhere else.
+  // Keep the label that actually triggered this encounter, even if playback
+  // waits for another question. Use only features in the already loaded tiles.
+  function townAt(tiles,x,y,m) {
+    let centre, best=400;
+    for(const tile of tiles) for(const t of tile.towns){
+      const d=Math.hypot(t[0]-x,t[1]-y)*m;
+      if(d<best&&t[2]){best=d;centre=t;}
+    }
+    if(!centre)return null;
+    const [cx,cy,name]=centre,[lat,lon]=fromG(cx,cy);
+    const park=tiles.flatMap(t=>t.parks).find(p=>p.name&&nearPoly(p,cx,cy,600/m));
+    const water=tiles.flatMap(t=>t.waterways).find(w=>w.name&&nearLine(w,cx,cy,700/m));
+    return {name,lat,lon,park:park?.name,water:water?.name};
+  }
   async function spotsAhead(lat, lon, heading, metres) {
     const ahead = await roadAhead(lat, lon, heading, metres);
     if (!ahead || ahead.path.length < 2) return [];
@@ -316,7 +330,9 @@ const Tiles = (() => {
         const f = s / steps, x = ax + (bx - ax) * f, y = ay + (by - ay) * f, along = a0 + (a1 - a0) * f;
         const kind = kindAt(tiles, x, y, m, br);
         if (kind !== prev && kind && along > 120 && !(prev === 'start' && kind !== 'bridge')) {
-          const [la, lo] = fromG(x, y); out.push({ lat: la, lon: lo, kind, along });
+          const [la, lo] = fromG(x, y); const spot = { lat: la, lon: lo, kind, along };
+          if(kind==='town')spot.town=townAt(tiles,x,y,m);
+          out.push(spot);
         }
         prev = kind;
       }

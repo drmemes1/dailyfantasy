@@ -1,5 +1,5 @@
 import {headphones,soundStyle} from './sound-card';
-import { conversationDeck, familyGaps } from './flow';
+import { conversationDeck, familyGaps, quizText } from './flow';
 import { readPrompt } from '../minigames/audio';
 import { director,metrics } from '../minigames/director';
 import { artFor,flourish,rewardCard,rewardStyle } from '../minigames/presentation';
@@ -764,7 +764,8 @@ function make(h: Host) {
       }:undefined,
       rand: h.rand, now: () => Date.now(), players,   // real time: the two-minute cap and the humming meter are about people, not the simulated clock
       async say(id, more, own) {
-        const t = own ?? G.line(id) ?? '';
+        const original = own ?? G.line(id) ?? '';
+        const t = quizText(id,original);
         if(card.dataset.phase==='rewards'){
           await h.clip(id);
           return;
@@ -787,20 +788,21 @@ function make(h: Host) {
           }else q('.art').innerHTML=prizeArt(game);
           const label=q('.sub');
           if(step==='intro'||step==='finish'||(game==='box'&&step.endsWith('d')&&label.textContent!=='You got it!'))label.textContent='';
-          if(game==='fact'&&step.endsWith('b'))label.textContent=[1,3,5,7,8].includes(parseInt(step))?'TRUE':'FICTION';
+          if(game==='fact'&&step.endsWith('b'))label.textContent=[1,3,5,7,8].includes(parseInt(step))?'TRUE':'FALSE';
           if(game==='sound'&&step.endsWith('b')&&label.textContent!=='You got it!')label.textContent='';
           if(game==='bingo'&&step.endsWith('b')&&label.textContent!=='Bingo! All three!')label.textContent='';
           if(game==='box' && /^\d+[abc]$/.test(step))label.textContent='Clue '+('abc'.indexOf(step.slice(-1))+1)+' of 3';
           if(game==='bingo' && step.endsWith('a'))label.textContent=['🟨 🚗   ·   🐦   ·   🔺','🌉   ·   🌳   ·   🟦','⭕   ·   🔴   ·   🏢','🟡   ·   ⭕   ·   🚚'][parseInt(step)-1];
           if(game==='teams' && /^\d+[ab]$/.test(step))label.textContent=step.endsWith('a')?'Team Comet • Kids':'Team Orbit • Grown-ups';
-          if(game==='fact' && step.endsWith('a'))label.textContent='TRUE    /    FICTION';
+          if(game==='fact' && step.endsWith('a'))label.textContent='TRUE    /    FALSE';
           if(game==='sound' && step.endsWith('a'))label.textContent='▂ ▅ ▇ ▃ ▆ ▃ ▇ ▅ ▂';
         }
         const start=Date.now();
         if(part&&h.lineAudio){
-          const played=await h.lineAudio(id,t);
-          if(!played&&!h.guiding?.()&&!h.quiet()){
-            const read=await readPrompt(t,()=>!h.guiding?.()&&!h.quiet());
+          const local=original!==t && await readPrompt(t,()=>!h.turnSpeaking?.()&&!h.quiet());
+          const played=local || await h.lineAudio(id,t);
+          if(!played&&(!h.guiding?.()||part[1]==='fact')&&!h.quiet()){
+            const read=await readPrompt(t,()=>!h.turnSpeaking?.()&&!h.quiet());
             if(!read)await wait(Math.min(5200,950+t.length*32));
           }
         }else await h.clip(id);
@@ -1033,11 +1035,11 @@ function make(h: Host) {
           try{
             for(const suffix of ['a','b']){
               if(h.quiet())break;
-              const key=id+suffix, text=G.line(key)!;
+              const key=id+suffix, original=G.line(key)!, text=quizText(key,original);
               show('wyr',text,{art:game==='fact'?'🔎':game==='alien'?'👽':'🪐',golden:s.golden});
               q('.chip').textContent=library[game as keyof typeof library];
               h.say(q('.chip').textContent!);
-              await h.clip(key);
+              if(original===text||!await readPrompt(text,()=>!h.turnSpeaking?.()&&!h.quiet()))await h.clip(key);
               const end=Date.now()+(suffix==='a'?ms:1600);
               if(suffix==='a'&&h.localSpeech?.()&&!h.turnSpeaking?.()&&!h.quiet()){
                 const v=h.v?.();
@@ -1050,7 +1052,7 @@ function make(h: Host) {
                     if(/^skip( it)?[.!?]?$/i.test(words.trim()))break;
                     if(result.spoke)sub(!words?'I heard a sound, but missed the words.':
                       game==='fact'&&/\b(true|fact|false|fiction)\b/i.test(words)?
-                      (/\b(true|fact)\b/i.test(words)?'Vote • True':'Vote • Fiction'):'Heard you!');
+                      (/\b(true|fact)\b/i.test(words)?'Vote • True':'Vote • False'):'Heard you!');
                   }catch{ /* keep the full family turn */ }
                   finally{card.classList.remove('listening');level(0);}
                 }

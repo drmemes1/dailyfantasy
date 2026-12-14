@@ -237,7 +237,7 @@ describe('every game', () => {
 });
 
 describe('passenger games',()=>{
-  for(const [id,n] of Object.entries({box:6,sound:6,fact:6,teams:3,rather:4,bingo:3,alien:4})){
+  for(const [id,n] of Object.entries({box:6,sound:6,fact:9,teams:3,rather:4,bingo:3,alien:4})){
     test(id+' runs every variation without opening a microphone',async()=>{
       const g=GAMES.find(g=>g.id===id)!;
       for(let i=1;i<=n;i++){

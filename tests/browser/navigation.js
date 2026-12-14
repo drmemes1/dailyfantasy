@@ -221,3 +221,34 @@ module.exports.push(['Parked menu retries a blocked mic and returns home',async(
     c.ok(!p.errs.length,'no microphone or menu errors '+p.errs.join(' ').slice(0,120));
   }finally{await p.close();}
 }]);
+
+module.exports.push(['Town stories stay local and do not repeat',async(b,U,c)=>{
+  const p=await open(b,U,'?flags=-onDeviceListening');
+  try{
+    await home(p);
+    const result=await p.evaluate(async()=>{
+      await GrooEngine.loadTogether();
+      const pack=await (await fetch('content/landmarks.json')).json();
+      const point=pack.places.find(l=>l.name==='Mindowaskin Park');
+      const town={name:'Westfield',lat:point.lat,lon:point.lon};
+      const story=townStory(town,pack.places);
+      const unknown={name:'Example',lat:0,lon:0};
+      const noMatch=townStory(unknown,pack.places);
+      const river=townStory({...unknown,water:'Example River'},pack.places);
+      // Simulate two encounters while another town is currently on the map.
+      const read=[];
+      here.town='Other town';
+      reader={readPrompt:async text=>{read.push(text);return true}};
+      sparkle=async()=>{};
+      Together.spotted=()=>{};
+      townPack=Promise.resolve(pack);
+      await spyMoment('town',town);
+      await spyMoment('town',town);
+      return {story,noMatch,river,read,stored:JSON.stringify(E.saved.get('places'))};
+    });
+    c.ok(result.story?.text.includes('Mindowaskin Park')&&result.story.text.includes('Westfield'),'nearby published town fact');
+    c.ok(!result.noMatch&&result.river?.text.includes('Example River'),'no invented matches or remote town lookups');
+    c.ok(result.read.length===1&&result.read[0]===result.story.text,'one telling even when queued or encountered twice');
+    c.ok(!/Westfield|mindowaskin/i.test(result.stored)&&!await p.$('.town-copy'),'no saved town history or lingering caption');
+  }finally{await p.close();}
+}]);

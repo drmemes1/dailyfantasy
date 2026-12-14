@@ -16,7 +16,7 @@ For a quick mechanics check, use sample answers and 30×. For individual tests c
 |---|---|---|
 | What's in the Box? | Three clues, early guesses, six shelf objects with unseen picks first | Can a younger player request a clue before an adult solves it? Try again after filling the shelf. |
 | Guess That Sound | Eight cues including a duet and an imagined roar. A dolphin joins the wildlife shelf on a real ride. | Can a child distinguish the dolphin and hinge at ordinary volume? |
-| Fact or Fiction? | Contrasting verdicts and explanations with a tougher pool for older players | Ask which explanation someone retells at dinner. Watch for repeats in the small pool. |
+| True or False? | Contrasting verdicts and explanations with a tougher pool for older players | Ask which explanation someone retells at dinner. Watch for repeats in the small pool. |
 | Kids vs. Grown-Ups | Two paired rounds with Comet and Orbit, then a shared bonus | Does spoken scoring feel fair when the recognizer misses a word? Never assign a driver. |
 | Would You Rather? | Five dilemmas with reactions to named choices | Leave space for everyone to explain. Check whether Juniper interrupts. |
 | Finish the Story | Two turns connect a surprise and a way home through local topic branches | Try food, friendship and an unexpected ending. Notice when the fallback loses the thread. |
