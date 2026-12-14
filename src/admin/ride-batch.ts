@@ -1,4 +1,4 @@
-import manifest from './ride-scripts.json';
+import manifest from './road-scripts.json';
 import {sha256,type VoiceLine,type Todo,type Rates,type Models} from '../voice/plan';
 
 // Freeze both the identity and the spoken words of the reviewed set. A content
@@ -12,7 +12,7 @@ export async function rideBatch(lines:VoiceLine[],todo:Todo[],m:Rates & Models){
   const queue=new Map(todo.filter(t=>t.kind==='line').map(t=>[t.key,t]));
   const remaining=keys.flatMap(k=>queue.get(k)??[]);
   if(remaining.some(t=>t.reason!=='new'||script.get(t.key)!==t.text)||
-    remaining.reduce((n,t)=>n+Math.ceil(t.text.length/2),0)>6000)return null;
+    keys.reduce((n,k)=>n+Math.ceil(script.get(k)!.length/2),0)>4700)return null;
   const first=remaining.filter(t=>keys.slice(0,3).includes(t.key));
   return {remaining,selection:first.length?first:remaining};
 }
