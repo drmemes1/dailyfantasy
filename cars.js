@@ -26,7 +26,10 @@ const Cars = (() => {
     if (r.shape === 'draw' && !drawing()) r.shape = 'sedan';
     return r;
   }
-  const save = r => GrooEngine.saved.set('ride', { shape: r.shape, paint: r.paint, wrap: r.wrap ?? ride().wrap });
+  function save(r) {
+    const wrap = r.wrap ?? ride().wrap;
+    return GrooEngine.saved.set('ride', { shape: r.shape, paint: r.paint, ...(wrap ? { wrap } : {}) });
+  }
   // Livery uses the existing body mask, preserving windows, tyres and highlights.
   function livery(g, w, h, id) {
     if (id === 'comet') {
