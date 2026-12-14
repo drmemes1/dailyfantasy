@@ -6,18 +6,28 @@
 window.GrooGarage = (() => {
   let onStart = () => {}, onBack = null, onTrip = false;
   const spendOn = () => Flags.on('economy');
+  const wraps = [
+    { id:'comet', name:'Comet stripes', price:8, swatch:'linear-gradient(110deg,#4963de 32%,white 32% 40%,#4963de 40% 46%,white 46% 54%,#4963de 54%)' },
+    { id:'sunburst', name:'Sunburst', price:15, swatch:'linear-gradient(110deg,#ff3872,#ff7622,#ffdc45)' },
+    { id:'aurora', name:'Aurora', price:25, swatch:'linear-gradient(110deg,#33fbd0,#349afa,#834beb,#fe8af6)' },
+  ].map(w=>({...w,kind:'upgrade'}));
   let shop = null;   // the star shop (shop.js), fetched the first time the garage opens
   const owns = (s, ride) => !spendOn() || s.id === ride.shape || shop.owns('ride', s.id);
   const buy = id => shop.buy('ride', id).ok;
 
   async function draw() {
     const [ui, , m] = await Promise.all([GrooEngine.loadScreens(), Cars.load(), GrooEngine.loadShop()]);
-    shop = shop || m.createShop({ wallet: E.wallet, items: () => Cars.SHAPES.map(s => ({ id: s.id, kind: 'ride', name: s.name, price: s.price || 0, status: s.status })) });
+    shop = shop || m.createShop({ wallet: E.wallet, items: () => Cars.SHAPES.map(s => ({ id: s.id, kind: 'ride', name: s.name, price: s.price || 0, status: s.status })).concat(wraps) });
     const ride = Cars.ride();
     ui.garage(document.getElementById('garage'), {
       shapes: Cars.SHAPES.map(s => ({ id: s.id, name: s.name, kind: s.kind, soon: s.status === 'soon', price: s.price || 0, img: Cars.DIR + s.id + '-side.png', locked: !owns(s, ride) })),
       paints: Cars.PAINTS, ride, places: E.saved.get('places'), hasDrawing: !!Cars.drawing(), stars: E.wallet.balance(), canSpend: spendOn(),
       paint: Cars.paint,
+      wraps: spendOn() ? wraps.map(w=>({...w,owned:shop.owns('upgrade',w.id)})) : [],
+      onWrap: id => {
+        if(!spendOn() || (id && !shop.owns('upgrade',id) && !shop.buy('upgrade',id).ok)) return false;
+        Cars.save({...Cars.ride(),wrap:id}); draw(); return true;
+      },
       onRide: r => { Cars.save(r); draw(); },
       onBuy: id => { const ok = buy(id); draw(); return ok; },
       onDrawing: url => !!Cars.saveDrawing(url),

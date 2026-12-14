@@ -5,8 +5,10 @@
 import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent } from 'react';
 
 export type GarageShape = { id: string; name: string; kind: string; soon: boolean; price: number; img: string; locked: boolean };
-export type Ride = { shape: string; paint: string };
+export type Ride = { shape: string; paint: string; wrap?: string };
 export type GarageProps = {
+  wraps?: { id:string; name:string; price:number; swatch:string; owned:boolean }[];
+  onWrap?: (id:string)=>boolean;
   shapes: GarageShape[];
   paints: { name: string; c: string }[];
   ride: Ride;
@@ -15,7 +17,7 @@ export type GarageProps = {
   stars: number;
   /** False until spending stars is switched on (economy flag): then every ride is open. */
   canSpend: boolean;
-  paint: (shape: string, view: 'side' | 'top', colour: string) => Promise<HTMLCanvasElement>;
+  paint: (shape: string, view: 'side' | 'top', colour: string, wrap?: string) => Promise<HTMLCanvasElement>;
   onRide: (r: Ride) => void;
   /** Buys a ride. False when there are not enough stars. */
   onBuy: (id: string) => boolean;
@@ -120,17 +122,21 @@ function Gate({ url, onYes, onNo }: { url: string; onYes: () => void; onNo: () =
 export function Garage(p: GarageProps) {
   const [padOpen, setPad] = useState(false), [asked, setAsked] = useState<string | null>(null), [note, setNote] = useState(EARN);
   const [pending, setPending] = useState<string | null>(null), [drawn, setDrawn] = useState(0), [padKey, setPadKey] = useState(0);
+  const [preview, setPreview] = useState('');
+  const sample = useRef<HTMLCanvasElement>(null);
+  const finish = preview || p.ride.wrap || '';
   const side = useRef<HTMLCanvasElement>(null), top = useRef<HTMLCanvasElement>(null);
   const { shape, paint } = p.ride, isDraw = padOpen || shape === 'draw', current = p.shapes.find(s => s.id === shape);
 
   useEffect(() => {   // paint the car whenever the choice changes; a newer choice wins over a slower one
     if (padOpen) return;
     let live = true;
-    Promise.all([p.paint(shape, 'side', paint), p.paint(shape, 'top', paint)]).then(([s, t]) => { if (live) { copy(side.current, s); copy(top.current, t); } });
+    Promise.all([p.paint(shape, 'side', paint, finish), p.paint(shape, 'top', paint, finish)]).then(([s, t]) => { if (live) { copy(side.current, s); copy(top.current, t); if(sample.current) copy(sample.current,s); } });
     return () => { live = false; };
-  }, [shape, paint, padOpen, drawn]);
+  }, [shape, paint, padOpen, drawn, finish, preview]);
 
   const choose = (s: GarageShape) => {
+    setPreview('');
     if (s.locked) {
       if (asked !== s.id) { setAsked(s.id); setNote(`Tap ${s.name} again to buy it for ${s.price} stars.`); return; }
       setAsked(null);
@@ -175,12 +181,35 @@ export function Garage(p: GarageProps) {
       <div className="gfoot">
         <div className="paints"><span className="label" style={{ marginRight: 8 }}>Paint</span>
           <span id="paints" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            {p.paints.map(x => <button key={x.c} data-c={x.c} aria-label={x.name} aria-pressed={x.c === paint} onClick={() => p.onRide({ shape, paint: x.c })}><i style={{ background: x.c }}></i></button>)}
+            {p.paints.map(x => <button key={x.c} data-c={x.c} aria-label={x.name} aria-pressed={x.c === paint} onClick={() => { setPreview(''); p.onRide({ shape, paint: x.c, wrap: '' }); }}><i style={{ background: x.c }}></i></button>)}
           </span>
           <b id="paintName" style={{ fontSize: 18, marginLeft: 8 }}>{(p.paints.find(x => x.c === paint) || { name: '' }).name}</b>
         </div>
         <span className="note">A grown-up says yes before a drawing goes on the big screen.</span>
       </div>
+      {!isDraw && !!p.wraps?.length && <section id="wraps" style={{display:'grid',gap:12}}>
+        {preview && <div style={{background:'linear-gradient(165deg,#162942,#433684)',borderRadius:24,padding:16,textAlign:'center'}}>
+          <canvas ref={sample} aria-label="Wrap preview" style={{width:'min(94%,390px)',filter:'drop-shadow(0px 8px 8px #121437)'}}/>
+        </div>}
+        <div className="label">Car wraps · {p.stars} stars</div>
+        <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
+          {[{id:'',name:'Original paint',price:0,swatch:paint,owned:true},...p.wraps].map(w=>{
+            const confirming = !!preview && w.id===preview;
+            return <button type="button" className="soft" data-wrap={w.id} key={w.id} aria-pressed={finish===w.id}
+              style={{display:'flex',alignItems:'center',gap:10,border:finish===w.id?'3px solid var(--accent)':'3px solid transparent',fontSize:16}}
+              onClick={()=>{
+                setAsked(null);
+                if (!w.owned && !confirming) {setPreview(w.id);return;}
+                if (p.onWrap?.(w.id)) {setPreview('');setNote(EARN);}
+              }}>
+              <span style={{background:w.swatch,width:36,height:30,borderRadius:10}}/>
+              {w.name} {w.owned ? (p.ride.wrap||'')===w.id?'✓':'':confirming ? p.stars<w.price ? '· Need '+(w.price-p.stars)+' more' : '· Confirm '+w.price+' stars':'· '+w.price+' stars'}
+            </button>;
+          })}
+          {preview && <button type="button" className="soft" onClick={()=>setPreview('')}>Cancel preview</button>}
+        </div>
+        <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
+      </section>}
       <div id="places"><span className="label">Places we've learned about · {p.places.length}</span>
         {p.places.length
           ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>{p.places.slice().reverse().slice(0, 24).map(x => (

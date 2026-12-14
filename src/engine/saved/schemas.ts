@@ -52,7 +52,7 @@ export const SAVED = {
   tileurl: { old: 'tr_tileurl', json: false, schema: z.string().check(z.maxLength(500)), empty: null as string | null },
   ride: {
     old: 'tr_ride', json: true,
-    schema: z.object({ shape: z.optional(z.string()), paint: z.optional(z.string()) }),
+    schema: z.object({ shape: z.optional(z.string()), paint: z.optional(z.string()), wrap: z.optional(z.string()) }),
     empty: {} as { shape?: string; paint?: string },
   },
   // The first visit is done (Part A), and whether Grown-ups turned the microphone off.

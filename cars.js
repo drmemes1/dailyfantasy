@@ -26,7 +26,22 @@ const Cars = (() => {
     if (r.shape === 'draw' && !drawing()) r.shape = 'sedan';
     return r;
   }
-  const save = r => GrooEngine.saved.set('ride', { shape: r.shape, paint: r.paint });
+  const save = r => GrooEngine.saved.set('ride', { shape: r.shape, paint: r.paint, wrap: r.wrap ?? ride().wrap });
+  // Livery uses the existing body mask, preserving windows, tyres and highlights.
+  function livery(g, w, h, id) {
+    if (id === 'comet') {
+      g.fillStyle = '#fff7d1';
+      for (const x of [.35,.47]) {
+        g.beginPath(); g.moveTo(x*w,0); g.lineTo((x+.075)*w,0);
+        g.lineTo((x-.105)*w,h); g.lineTo((x-.18)*w,h); g.fill();
+      }
+    } else if (id === 'aurora' || id === 'sunburst') {
+      const gradient = g.createLinearGradient(0,0,w,h*.3);
+      const colors = id === 'aurora' ? ['#33fbd0','#349afa','#834beb','#fe8af6'] : ['#ff3872','#ff7622','#ffdc45','#fff5aa'];
+      colors.forEach((c,i)=>gradient.addColorStop(i/3,c));
+      g.fillStyle=gradient; g.fillRect(0,0,w,h);
+    }
+  }
   const drawing = () => GrooEngine.saved.get('drawing');
   function saveDrawing(url) { if (url) return GrooEngine.saved.set('drawing', url); GrooEngine.saved.remove('drawing'); return true; }
 
@@ -49,7 +64,11 @@ const Cars = (() => {
   }
 
   // Paint one view ('side' or 'top') of a shape. Resolves to a canvas.
-  async function paint(shape, view, colour) {
+  async function paint(shape, view, colour, wrap) {
+    if (wrap == null && window.GrooEngine && typeof E !== 'undefined' && E.wallet) {
+      const selected = ride().wrap;
+      if (selected && E.wallet.bought().includes('upgrade:' + selected)) wrap = selected;
+    }
     if (shape === 'draw') {
       const url = drawing(); if (!url) return simple(view, colour);
       const i = await img(url), c = document.createElement('canvas');
@@ -59,7 +78,7 @@ const Cars = (() => {
       const [base, mask] = await Promise.all([img(DIR + shape + '-' + view + '.png'), img(DIR + shape + '-' + view + '-mask.png')]);
       const w = base.naturalWidth, h = base.naturalHeight;
       const tint = document.createElement('canvas'); tint.width = w; tint.height = h;
-      const t = tint.getContext('2d'); t.fillStyle = colour; t.fillRect(0, 0, w, h); t.globalCompositeOperation = 'destination-in'; t.drawImage(mask, 0, 0, w, h);
+      const t = tint.getContext('2d'); t.fillStyle = colour; t.fillRect(0, 0, w, h); livery(t,w,h,wrap); t.globalCompositeOperation = 'destination-in'; t.drawImage(mask, 0, 0, w, h);
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const g = c.getContext('2d'); g.drawImage(base, 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(tint, 0, 0);
       return c;

@@ -28,3 +28,23 @@ module.exports = [['trip GPS consent and cleanup', async (b,U,c) => {
     c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination') && calls.length===2,'consent and destination reset');
   } finally {await p.close();}
 }]];
+module.exports.push(['Garage wrap purchase',async(b,U,c)=>{
+  const p=await open(b,U,'?sim=park&flags=economy',{viewport:{width:390,height:844}});
+  p.setDefaultTimeout(8000);
+  try {
+    await home(p);
+    await p.evaluate(()=>Groo.engine.wallet.apply({rewardKey:'test-stars',amount:18,reason:'discovery',ref:'test'}));
+    await p.click('#opengarage');
+    const balance=()=>p.evaluate(()=>Groo.engine.wallet.balance());
+    await p.click('[data-wrap=aurora]');await p.click('[data-wrap=aurora]');
+    c.ok(await balance()===18,'insufficient stars cannot buy a wrap');
+    await p.click('[data-wrap=sunburst]');
+    c.ok(await balance()===18,'preview is free');
+    await p.click('[data-wrap=sunburst]');
+    c.ok(await balance()===3 && await p.evaluate(()=>Cars.ride().wrap==='sunburst'),'confirmed purchase equips and spends once');
+    await p.click('[data-wrap=""]');await p.click('[data-wrap=sunburst]');
+    c.ok(await balance()===3,'re-equipping is free');
+    await p.reload();await home(p);
+    c.ok(await p.evaluate(()=>Cars.ride().wrap==='sunburst') && await balance()===3 && !p.errs.length,'wrap and balance survive reload ' + p.errs.join(' '));
+  } finally {await p.close();}
+}]);
