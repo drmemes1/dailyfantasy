@@ -10,13 +10,14 @@ import { scrap } from './games/scrap';
 import { compass } from './games/compass';
 import { story } from './games/story';
 import { potion } from './games/potion';
+import { hands, chat } from './games/family';
 import { chicken } from './games/chicken';
 
 export * from './engine';
 export { sound, notes, OWN_SOUNDS, parseNotes } from './sfx';
 
 /** Every game. A new game is one definition added here plus its content: the engine does not change. */
-export const GAMES: GameDef<any>[] = [dice, riddle, echo, egg, tune, scrap, compass, story, potion, chicken];
+export const GAMES: GameDef<any>[] = [dice, riddle, echo, egg, tune, scrap, compass, story, potion, chicken, hands, chat];
 
 /** Reads the config from content (content/minigames.json, or the Studio once it is published), over the defaults. */
 export function configFrom(c: Partial<Config> | null | undefined): Config {

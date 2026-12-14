@@ -51,7 +51,7 @@ export interface Round {
   prompt: Say;
   /** answer: listen for words; noise: any sound counts; sustain: a meter fills with sustained sound (humming);
    *  vote: two choices (choices.right and choices.other, read as A and B), the louder cheer picks one. Nobody is wrong. */
-  mode: 'answer' | 'noise' | 'sustain' | 'vote';
+  mode: 'family' | 'answer' | 'noise' | 'sustain' | 'vote';
   expect?: Expect;
   /** Each miss or "not sure" moves one step down. After the last, the reveal. */
   hints: readonly Say[];
@@ -399,6 +399,13 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     while (true) {
       if (!await clear()) return 'wrap';
       if (again) { if (r.before) await r.before(); card('', { who: r.together ? undefined : p?.name }); await say(r.prompt); again = false; }
+      if (r.mode === 'family') {
+        await h.wait(r.listenMs ?? 5000);
+        if (!await clear()) return 'wrap';
+        await say(r.reveal);
+        await h.wait(6000);
+        res.outcome = 'right'; res.tries = 1; return res;
+      }
       if (r.mode === 'sustain') { await sustain(r); res.outcome = 'right'; res.tries = 1; if (r.yes) await say(r.yes); return res; }
       if (r.mode === 'vote') { res.picked = await vote(r); res.outcome = 'right'; res.tries = 1; return res; }
       res.tries++;
