@@ -259,3 +259,50 @@ module.exports = [
     await p.close();
   }],
 ];
+
+// Exercise the real recognizer, microphone window and answer matcher offline.
+// Feed only synthetic bench audio, with both the main model and MediaRecorder absent.
+module.exports.push(['offline answers with the compact model and Web Audio', async (b,U,c) => {
+  const p=await b.newPage();
+  const requests=[];
+  try {
+    await p.context().route('**/*',r=>{
+      const url=r.request().url();
+      if(url===U)return r.fulfill({contentType:'text/html',body:'<html></html>'});
+      if(!url.startsWith(U)||r.request().method()!=='GET'){
+        requests.push('blocked');return r.abort();
+      }
+      if(url.includes('/moonshine-base/'))return r.abort();
+      return r.continue();
+    });
+    await p.goto(U);
+    await p.addScriptTag({url:'/engine.js'});
+    const ready=await p.evaluate(async()=>{
+      window.MediaRecorder=undefined;
+      const ctx=new AudioContext();
+      await ctx.resume();
+      const dest=ctx.createMediaStreamDestination();
+      navigator.mediaDevices.getUserMedia=async()=>dest.stream;
+      const mic=await GrooEngine.openMicrophone(ctx);
+      const stt=GrooEngine.onDeviceSpeech();
+      const voice=GrooEngine.createVoice({bus:GrooEngine.createBus(),now:Date.now,
+        mic:mic.asMicrophone(()=>'grown-up'),stt,timeoutMs:12000,firstTimeoutMs:16000,
+        gate:GrooEngine.createGate({flag:()=>false,consent:()=>false,online:()=>false})});
+      const sample=await ctx.decodeAudioData(await (await fetch('/bench/elephant.mp3')).arrayBuffer());
+      window.tryAnswer=async speak=>{
+        if(speak){
+          const source=ctx.createBufferSource();
+          source.buffer=sample;source.connect(dest);source.start(ctx.currentTime+0.4);
+        }
+        const result=await voice.listen({maxMs:4200,expect:{answer:'elephant'},audience:{bands:['4-6'],known:true}});
+        return result.verdict || result.kind;
+      };
+      return mic.canRecord() && await stt.load();
+    });
+    c.ok(ready,'fallback recognizer and microphone are ready');
+    await p.context().setOffline(true);
+    c.ok(await p.evaluate(()=>tryAnswer(true))==='right','synthetic answer recognized offline');
+    c.ok(await p.evaluate(()=>tryAnswer(false))==='unclear','silence receives no credit');
+    c.ok(!requests.length,'no uploads or external providers');
+  } finally {await p.close();}
+}]);

@@ -87,3 +87,11 @@ Jupiter?" judged right (0.4 s each); "horse" and "seven" misheard.
 
 To check by hand: open the tester page, open the browser's network panel, run the bench, and filter by "Fetch/XHR"
 and "Other": every request is a GET to this site's `/models/`, `/vendor/ort/` or `/bench/`.
+
+## Checking a car before a ride
+
+While parked, open Grown-ups, enable Microphone and tap Test answers. Wait for the local download if prompted and tap again. Allow microphone access, then say “elephant” when the listening prompt appears. Test from a passenger seat with the usual fan and music levels. Only the success message confirms recognition of that word. Playing Juniper's greeting checks the speakers alone. Start the ride by tapping Play. An automatic ride leaves the microphone off.
+
+The game uses the bundled WebAssembly runtime. A failed or stalled Moonshine base load gets a fresh worker with Moonshine tiny. A failed recognizer can retry on a later answer window or reconnection, at most once every two minutes during a ride. If MediaRecorder is unavailable, Web Audio can supply mono samples for the same short, permitted answer windows. The game discards empty local transcripts and gives no answer credit for loudness alone. Hardware permissions, speech clarity and cabin noise still affect recognition.
+
+Run the browser test filtered to “offline answers” with a built game. It blocks the main model, disables MediaRecorder, injects a synthetic microphone and takes the browser offline before testing the compact model.

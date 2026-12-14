@@ -506,6 +506,13 @@ const listenLabel=()=>!mic?'Answer together · Mic off':micSilent?'No mic signal
 // begins the model download while the family gets ready (front.js); until it is ready, listening is loudness only.
 // Nothing a child says leaves the device: the clip is recognized in a worker and dropped.
 const speech=()=>onDev||(onDev=GrooEngine.onDeviceSpeech());
+let nextSpeechRetry=0;
+function retrySpeech(){
+  if(!mic?.active()||onDev?.state()!=='failed'||document.hidden||Date.now()<nextSpeechRetry)return;
+  nextSpeechRetry=Date.now()+120000;
+  void onDev.load();
+}
+window.addEventListener('online',retrySpeech);
 window.warmListening=()=>{if(Flags.on('onDeviceListening')&&!P.get('say'))speech().load()};
 // One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
 async function hear(max,expect,who,encId,again){
@@ -966,6 +973,7 @@ async function start(route,auto=false){
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
       :async o=>{if(mic?.active()){
+        retrySpeech();
         const result=await mic.asMicrophone(()=>hearAge??'4-6',showLevel)(o);
         micSilent=!!result.silentMic;
         return result;

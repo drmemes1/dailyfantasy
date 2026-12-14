@@ -8,7 +8,7 @@ import { createBus } from '../../src/engine/events';
 class FakeWorker {
   sent: any[] = []; handlers: ((e: { data: any }) => void)[] = []; terminated = false;
   constructor(private reply: (m: any) => any) {}
-  addEventListener(_: string, h: (e: { data: any }) => void) { this.handlers.push(h); }
+  addEventListener(type: string, h: (e: { data: any }) => void) { if (type === 'message') this.handlers.push(h); }
   removeEventListener(_: string, h: (e: { data: any }) => void) { this.handlers = this.handlers.filter(x => x !== h); }
   postMessage(m: any) { this.sent.push(m); const r = this.reply(m); if (r) queueMicrotask(() => this.handlers.slice().forEach(h => h({ data: r }))); }
   terminate() { this.terminated = true; }
@@ -28,6 +28,33 @@ describe('on-device speech', () => {
     stt.unload();
     expect(w.terminated).toBe(true);
     expect(stt.state()).toBe('idle');
+  });
+
+  it('starts a fresh local worker with the smaller model if the main one fails', async () => {
+    const workers: FakeWorker[] = [];
+    const stt = onDeviceSpeech({makeWorker: () => {
+      const w = new FakeWorker(m => ({t: m.model === 'moonshine-tiny' ? 'ready' : 'error'}));
+      workers.push(w);
+      return w as unknown as Worker;
+    }});
+    expect(await stt.load()).toBe(true);
+    expect(workers.map(w => w.sent[0].model)).toEqual(['moonshine-base','moonshine-tiny']);
+    expect(workers[0].terminated).toBe(true);
+    stt.unload();
+  });
+
+  it('can retry after disconnection and cancel a pending load without restarting it', async () => {
+    let reply: string | null = 'error';
+    const stt = onDeviceSpeech({makeWorker: () => new FakeWorker(() => reply && {t: reply}) as unknown as Worker});
+    expect(await stt.load()).toBe(false);
+    reply = null;
+    const waiting = stt.load();
+    stt.unload();
+    expect(await waiting).toBe(false);
+    expect(stt.state()).toBe('idle');
+    reply = 'ready';
+    expect(await stt.load()).toBe(true);
+    stt.unload();
   });
 
   it('a failed load leaves it off without throwing', async () => {
