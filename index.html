@@ -178,7 +178,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #left{font-size:22px;font-weight:800;color:var(--accentInk);white-space:nowrap}
 #bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
 #fill{height:100%;width:0;border-radius:4px;background:var(--accent);transition:width 1s linear}
-#lines{position:absolute;left:24px;bottom:32px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--soft);text-shadow:0 0 6px var(--water)}
+#lines{display:none} /* Keep device status available to diagnostics only. */
 #lines span{display:flex;align-items:center;gap:8px}
 #lines i{width:8px;height:8px;border-radius:4px;background:#9AA1B5}
 #ridegps{display:none;position:absolute;top:98px;left:24px;width:min(420px,calc(100% - 48px));z-index:12}
