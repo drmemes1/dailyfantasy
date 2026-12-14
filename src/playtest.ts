@@ -28,7 +28,7 @@ function art(id:string){
 art('moss');
 let running=false,skip=false,stop=false,speed=1,deadline=Infinity,started=0;
 let audio:AudioContext|null=null, stats=metrics(),save:MiniSaved={},stars=0;
-const speech=onDeviceSpeech();
+let speech=onDeviceSpeech();
 const sleep=(ms:number)=>new Promise<void>(done=>setTimeout(done,ms));
 const over=()=>skip||stop||performance.now()>=deadline;
 async function wait(ms:number){
@@ -60,11 +60,27 @@ const samples:Record<string,string[]>={
   twenty:['is it alive','can it swim','a hint','is it a duck','is it a bus','a whale'],invent:['wind power','backup motor'],
   bingo:['bird and tree','yellow car','bingo'],alien:['a pizza with cheese','captain loves pizza'],
 };
+// Keep download and model compilation outside the ride and its reply metrics.
+async function bounded<T>(task:Promise<T>,limit:number){
+  let value:T|undefined,done=false;
+  void task.then(v=>{value=v;done=true;},()=>{done=true;});
+  const until=performance.now()+limit;
+  while(!done&&!over()&&performance.now()<until)await sleep(75);
+  return value;
+}
+function useTyping(){
+  speech.unload();select('input').value='type';
+  el('voice-status').textContent='Local mic off. Type replies and press Enter.';
+}
 // Request the mic only on explicit adult selection. A track is stopped before decoding.
 async function microphone(ms:number){
-  el('live').textContent='Preparing local recognition…';
-  if(!await speech.load()||over())return '';
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(speech.state()!=='ready'||over())return '';
+  el('live').textContent='Waiting for microphone permission…';
+  let abandoned=false;
+  const permission=navigator.mediaDevices.getUserMedia({audio:true});
+  void permission.then(stream=>{if(abandoned)stream.getTracks().forEach(t=>t.stop());},()=>{});
+  const stream=await bounded(permission,15000);
+  if(!stream){abandoned=true;throw new Error('Mic unavailable');}
   try{
     if(over())return '';
     const rec=new MediaRecorder(stream),chunks:Blob[]=[];
@@ -75,7 +91,9 @@ async function microphone(ms:number){
     if(over())return '';
     el('live').textContent='Checking on this device…';
     const audio=new Blob(chunks,{type:rec.mimeType});
-    return (await speech.transcribe({audio,mime:rec.mimeType,ms},{lang:'en'})).text;
+    const result=await bounded(speech.transcribe({audio,mime:rec.mimeType,ms},{lang:'en'}),14000);
+    if(!result)throw new Error('Local recognition timeout');
+    return result.text;
   }finally{stream.getTracks().forEach(t=>t.stop());}
 }
 async function reply(ms:number){
@@ -93,7 +111,7 @@ async function reply(ms:number){
       input.onkeydown=e=>{if(e.key==='Enter'){answer=input.value;submitted=true;}};
       while(!submitted&&!over()&&performance.now()-start<ms/speed)await sleep(65);
     }
-  }catch{el('hint').textContent='Mic unavailable. Continue with the clues.';}
+  }catch{if(kind==='mic'&&!stop)useTyping();}
   finally{input.value='';input.onkeydown=null;input.disabled=true;el('live').textContent='';}
   if(kind==='mic'&&!over())stats.listen(performance.now()-start,!!answer);
   if(kind==='type'&&answer)stats.listen(performance.now()-start,true);
@@ -133,6 +151,20 @@ async function run(single:boolean){
   unlock();stop=skip=false;controls(true);stage.querySelector('.field-reward')?.remove();
   if(!single){stats=metrics();save={};stars=0;pacing=director(Math.random);}
   speed=select('input').value==='mic'?1:Number(select('speed').value);
+  el('voice-status').textContent='';
+  if(select('input').value==='mic'){
+    deadline=Infinity;
+    el('state').textContent='Voice setup';
+    el('line').textContent='Preparing on-device recognition';
+    el('hint').textContent='The first download can take two minutes. Skip to use typed replies.';
+    el('live').textContent='Microphone off';
+    speech=onDeviceSpeech();
+    const ready=typeof MediaRecorder!=='undefined'&&typeof navigator.mediaDevices?.getUserMedia==='function'&&await bounded(speech.load(),120000);
+    el('live').textContent='';
+    if(stop){speech.unload();controls(false);el('state').textContent='Stopped';el('line').textContent='Ride cancelled';el('hint').textContent='';return;}
+    if(!ready||skip)useTyping();
+    skip=false;
+  }
   started=performance.now();const ms=Number(select('length').value)*60000;
   deadline=single?Infinity:started+ms/speed;
   const timer=setInterval(()=>{

@@ -4,7 +4,7 @@ Open [the practice room](https://car-groo.vercel.app/playtest.html) at home or p
 
 ## Try a 20-minute ride
 
-Choose 20 minutes at 1×. Start with the microphone off. Take turns answering out loud and let Juniper continue on a timer. For reactions, try typed replies with Enter or have an adult explicitly choose the local microphone. Wait for the listening indicator. The model needs a download before first use. Voice always runs at normal speed. Try “Can we play bingo?” or “Make me laugh” during an answer window. A request queues a future game. Try “skip it” to leave one. No always-on listening.
+Choose 20 minutes at 1×. Start with the microphone off. Take turns answering out loud and let Juniper continue on a timer. For reactions, try typed replies with Enter or have an adult explicitly choose the local microphone. Wait for the listening indicator. Skip during model setup switches to typing, as does a two-minute setup timeout. The model needs a download before first use. Voice always runs at normal speed. Try “Can we play bingo?” or “Make me laugh” during an answer window. A request queues a future game. Try “skip it” to leave one. No always-on listening.
 
 Listen for a short opener, something ridiculous, a thinking game, a mystery chapter and a three-part guardian visit. Leave the quiet stretches alone and see who asks what happens next. The exact number of encounters varies. On a real ride, discoveries and driving conditions also affect timing.
 

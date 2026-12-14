@@ -19,7 +19,7 @@ label{display:grid;gap:5px;font-weight:650;font-size:14px;flex:1;min-width:0}but
 <progress max="1" value="0"></progress><small id="elapsed">20-minute adventure · no real trip required</small>
 <label>Single encounter<select id="game"></select></label>
 <div class="row"><button id="single">Play game</button><label>Replies<select id="input"><option value="type">Typed</option><option value="script">Sample</option><option value="silent">Silent</option><option value="mic">Local mic</option></select></label></div>
-<small>Local mic is for adult testers only. Short windows, on-device recognition. No audio or words saved. Fast rides use text and sound cues.</small>
+<strong id="voice-status" role="status"></strong><small>Local mic is for adult testers only. Short windows, on-device recognition. No audio or words saved. Fast rides use text and sound cues.</small>
 <div class="row"><label>Reward preview<select id="reward"></select></label><button class="alt" id="preview">Reveal</button></div>
 </aside></div>
 <section><h2>Session report</h2><div id="stats"></div><small>Time from opening a reply window to receiving a result. Misses count unsuccessful local mic windows. This page keeps totals in memory only.</small></section>
