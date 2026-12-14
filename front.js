@@ -105,7 +105,7 @@ const Front = (() => {
     if (!Family.riders().length && !E.saved.get('welcomed') && !P.get('sim')) {
       ui.firstVisit($('#home'), {
         avatars: avatars(), fresh: choices().fresh,
-        shapes: Cars.SHAPES.filter(s => s.status === 'ready' && !s.price).map(s => ({ id: s.id, name: s.name, img: Cars.DIR + s.id + '-side.png' })),
+        paint: Cars.paint, shapes: Cars.SHAPES.filter(s => s.status === 'ready' && !s.price).map(s => ({ id: s.id, name: s.name, img: Cars.DIR + s.id + '-side.png' })),
         skip: () => { E.saved.set('welcomed','on'); draw(); },
         onDone: (r, shape) => {
           Family.put(r);

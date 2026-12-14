@@ -1,4 +1,4 @@
-// Only called after per-ride consent. No proxy, persistence, background search or rerouting.
+// Only called after per-ride consent. No proxy, persistence, unprompted search or rerouting.
 export type Point = [number, number]; // longitude, latitude
 export type Destination = { label: string; point: Point };
 type Maneuver = { type: string; modifier?: string; exit?: number };
@@ -11,7 +11,13 @@ export type Route = {
 const valid = (p: Point) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
 const last = new Map<string, number>();
 async function read(url: URL, signal: AbortSignal) {
-  if (performance.now() - (last.get(url.host) ?? -Infinity) < 1100) throw Error('Slow down');
+  // Queue a recent edit behind the provider limit. Superseded edits never leave this device.
+  while(true){
+    if(signal.aborted)throw Error('Cancelled');
+    const delay=1100-performance.now()+(last.get(url.host)??-Infinity);
+    if(delay<=0)break;
+    await new Promise(resolve=>setTimeout(resolve,Math.ceil(delay)));
+  }
   last.set(url.host, performance.now());
   const r = await fetch(url, { signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'origin', redirect: 'error' });
   if (!r.ok) throw Error('Lookup failed');
@@ -21,10 +27,15 @@ export async function search(q: string, signal: AbortSignal): Promise<Destinatio
   const u = new URL('https://photon.komoot.io/api/');
   u.search = new URLSearchParams({ q, limit:'5', lang:'en' }).toString();
   const { features } = await read(u, signal);
+  const seen=new Set<string>();
   return features.flatMap((f: { geometry: { coordinates: Point }; properties: Record<string,string> }) => {
-    const p = f.properties, point = f.geometry.coordinates;
-    const label = [...new Set([p.name, [p.housenumber,p.street].filter(Boolean).join(' '), p.city, p.state, p.postcode, p.country].filter(Boolean))].join(', ');
-    return label && valid(point) ? [{ label, point }] : [];
+    const p = f?.properties, point = f?.geometry?.coordinates;
+    if(!p || !valid(point))return [];
+    const label = [...new Set([p.name, [p.housenumber,p.street].filter(Boolean).join(' '), p.city || p.town || p.village, p.state, p.postcode, p.country].filter(Boolean))].join(', ');
+    const key=label.toLowerCase();
+    if(!label || seen.has(key))return [];
+    seen.add(key);
+    return [{label,point}];
   });
 }
 export function instruction(m: Maneuver, name: string) {

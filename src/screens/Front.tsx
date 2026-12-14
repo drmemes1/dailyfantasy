@@ -1,3 +1,4 @@
+import { VehicleTile, type GarageProps } from './Garage';
 import { RidePlan } from './RidePlan';
 import { modes, type Plan } from '../minigames/modes';
 // The front page (Part A): Home before every trip, Grown-ups settings behind a small button, and the first visit.
@@ -78,6 +79,7 @@ export type FirstVisitProps = {
   skip?:()=>void;
   avatars: { id: string; img: string }[];
   fresh: Omit<Draft, 'id' | 'name'>;
+  paint?: GarageProps["paint"];
   shapes: { id: string; name: string; img: string }[];
   onDone: (r: Draft, shape: string | null) => void;
 };
@@ -114,7 +116,7 @@ const CSS = `
 .fr-hello h1{font-size:30px;line-height:1.15}
 .fr-today{position:absolute;left:24px;top:136px;display:flex;flex-direction:column;gap:2px;padding:10px 18px;border-radius:18px;background:#fff;line-height:1.2}
 .fr-today small{font-size:13px;font-weight:700;color:var(--mute)}.fr-today b{font-size:19px;font-weight:800}
-.fr-ride{position:absolute;left:50%;bottom:34px;width:460px;max-width:80%;transform:translateX(-50%)}
+.fr-ride{position:absolute;left:50%;bottom:34px;width:460px;max-width:80%;max-height:56%;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:drop-shadow(0 4px 2px #16263844)}
 .fr-side{flex:none;width:420px;display:flex;flex-direction:column;gap:14px}
 .fr-card{padding:18px 20px 20px;border-radius:26px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .fr-card h2{font-size:22px}
@@ -161,7 +163,7 @@ const CSS = `
 .fr-btns .go{background:var(--accS);border-color:var(--accS);color:#fff!important}
 .fr-rides{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .fr-rides button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:18px;border:3px solid #E1E3EC;background:#fff;font-weight:800}
-.fr-rides button[aria-pressed=true]{border-color:var(--acc);background:var(--pale)}.fr-rides img{width:100%;height:70px;object-fit:contain}
+.fr-rides button[aria-pressed=true]{border-color:var(--acc);background:var(--pale)}.fr-rides .vehicle-tile,.fr-rides img{width:100%;height:70px;object-fit:contain}
 .fr-actions{display:flex;gap:14px;align-items:center}
 @media (max-width:1000px){.fr-main{flex-direction:column}.fr-side{width:auto}.fr-scene{min-height:380px}.fr-cols{grid-template-columns:1fr}.fr-page{padding:20px}}
 @media (max-width:600px){
@@ -466,7 +468,7 @@ export function FirstVisit(p: FirstVisitProps) {
       </> : <>
         <h2>Pick a ride</h2>
         <div className="fr-rides" role="group" aria-label="Rides">{p.shapes.map(s =>
-          <button key={s.id} type="button" data-id={s.id} aria-pressed={s.id === shape} onClick={() => setShape(s.id)}><img src={s.img} alt="" />{s.name}</button>)}</div>
+          <button key={s.id} type="button" data-id={s.id} aria-pressed={s.id === shape} onClick={() => setShape(s.id)}>{p.paint ? <VehicleTile id={s.id} paint={p.paint} colour="#C8273B" wrap=""/> : <img src={s.img} alt="" />}{s.name}</button>)}</div>
         <p className="fr-small">You can change or paint it later in the Garage.</p>
         <div className="fr-btns"><button id="fvback" type="button" onClick={() => setStep(1)}>Back</button><button id="fvdone" className="go" type="button" onClick={done}>Done</button></div>
       </>}
