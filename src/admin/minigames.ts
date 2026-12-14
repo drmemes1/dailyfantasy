@@ -39,6 +39,11 @@ export const GAMES: Array<{ id: string; name: string; art: string; size: 'quick'
   { id: 'rather', name: "Would You Rather?", art: '🪐', size: 'quick', type: null, about: "Pick a side and tell us why!" },
   { id: 'bingo', name: "Real-World Bingo", art: '👀', size: 'quick', type: null, about: "Passengers, spot three things together. Call bingo for a full row!" },
   { id: 'alien', name: "Explain It to an Alien", art: '👽', size: 'quick', type: null, about: "Greetings, Earthlings! Please teach me your ways." },
+  { id: 'finish', name: "Finish the Story", art: '📖', size: 'quick', type: null, about: "Take turns adding to our story." },
+  { id: 'mystery', name: "The Missing Treasure", art: '🧭', size: 'quick', type: null, about: "A make-believe treasure map! Solve one clue each time." },
+  { id: 'guardian', name: "Guardian Challenge", art: '🌲', size: 'quick', type: null, about: "Help Moss, the forest guardian, wake a sleeping grove." },
+  { id: 'twenty', name: "Twenty Questions", art: '❓', size: 'quick', type: null, about: "Ask yes or no questions about my secret. Ask for a hint anytime." },
+  { id: 'invent', name: "Invent Something", art: '⚙️', size: 'quick', type: null, about: "Welcome to the invention workshop! Design together." },
   { id: 'chicken', name: 'Rubber chicken', art: '🐔', size: 'quick', type: null, about: 'A silly noise and one line. No game.' },
 ];
 
@@ -71,7 +76,7 @@ export async function minigamesPage(ctx: Ctx) {
   cfg.enabled ??= {};
   // Match tools/build_content.py for settings saved before these games shipped.
   const defaults: MiniConfig = fileGames.config;
-  for(const game of ['hands','chat','box','sound','fact','teams','rather','alien','bingo']){
+  for(const game of ['hands','chat','box','sound','fact','teams','rather','alien','bingo','mystery','guardian','invent','finish','twenty']){
     if(game in cfg.enabled || RARITIES.some(r=>game in (cfg.loot[r]??{})))continue;
     cfg.enabled[game]=true;
     for(const r of RARITIES)if(defaults.loot[r][game]) (cfg.loot[r]??={})[game]=defaults.loot[r][game];

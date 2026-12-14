@@ -264,3 +264,63 @@ describe('passenger games',()=>{
     expect(saved.sets?.box).toHaveLength(6);
   });
 });
+
+import {investigate} from '../../src/minigames/games/adventures';
+import {initialPlan,modeCommand,scheduled} from '../../src/minigames/modes';
+
+describe('ride modes and adventures',()=>{
+  test('voice switches are explicit and disabled games stay out of mode rotations',()=>{
+    expect(modeCommand('Switch to Mystery mode!')).toBe('mystery');
+    expect(modeCommand('mystery')).toBeUndefined();
+    expect(scheduled({...initialPlan(),mode:'show'},0,id=>id!=='teams')).toBe('sound');
+    expect(scheduled({...initialPlan(),mode:'cruise'},0,()=>true)).toBeUndefined();
+  });
+  test('yes and no answers depend only on the chosen secret',()=>{
+    expect(investigate('duck','Can it fly?')).toBe('yes');
+    expect(investigate('bus','Can it fly?')).toBe('no');
+    expect(investigate('whale','Can it swim?')).toBe('yes');
+    expect(investigate('duck','Does it sing opera?')).toBe('unknown');
+    expect(investigate('whale','Is it a whale?')).toBe('right');
+  });
+  test('a local hint advances the box and a guess reveals the right object',async()=>{
+    const t=host(),phases:string[]=[];
+    t.h.phase=p=>phases.push(p);
+    const words=['another clue','a key'];
+    t.h.localWords=async()=>words.shift()??'';
+    await play(t.h,GAMES.find(g=>g.id==='box')!,1,{rarity:'common',key:'box'});
+    expect(t.said).toContain('mg_box_1b');
+    expect(t.said).not.toContain('mg_box_1c');
+    expect(t.said).toContain('mg_box_1d');
+    expect(new Set(phases).size).toBe(7);
+  });
+  test('virtual mystery pieces persist without travel or location',async()=>{
+    let saved:MiniSaved={};
+    for(let i=0;i<3;i++){
+      const t=host({saved});
+      const r=await openChest(t.h,{rarity:'common',game:'mystery',key:'case'+i});
+      expect(r?.complete).toBe(i===2);
+      saved=t.store();
+    }
+    expect(saved.sets?.mystery).toEqual(['compass','fossil','crystal']);
+  });
+  test.each(['guardian','twenty','finish','invent','mystery'])('%s uses available lines and keeps private words out of saved state',async game=>{
+    const t=host({players:[mia,dad]});
+    t.h.localWords=async()=>'a private sandwich';
+    const r=await openChest(t.h,{rarity:'common',game,key:'first'});
+    expect(r?.ended).toBe('finished');
+    for(const line of t.said)expect(LINE_IDS.has(line),line).toBe(true);
+    expect(JSON.stringify(t.store())).not.toContain('sandwich');
+    expect(r?.results.length).toBeLessThanOrEqual(20);
+    if(game==='finish')expect(t.said).toContain('mg_finish_food');
+    if(game==='guardian')expect(t.store().sets?.guardians).toEqual(['guardian']);
+  });
+});
+
+import {encounter} from '../../src/minigames/world';
+test('encounter selection respects expedition, Studio, time and recent games',()=>{
+  const plan={...initialPlan(),mode:'expedition' as const,theme:'Space'};
+  const pick=(enabled:boolean)=>encounter(plan,'',{last:'alien'},new Date(2026,10,12,21),()=>0,()=>enabled);
+  expect(pick(false)).toBeUndefined();
+  expect(['rather','invent']).toContain(pick(true)?.game);
+  expect(pick(true)?.night).toBe(true);
+});

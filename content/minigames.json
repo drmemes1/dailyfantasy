@@ -20,7 +20,12 @@
       "teams": true,
       "rather": true,
       "bingo": true,
-      "alien": true
+      "alien": true,
+      "finish": true,
+      "mystery": true,
+      "guardian": true,
+      "twenty": true,
+      "invent": true
     },
     "loot": {
       "common": {
@@ -40,7 +45,12 @@
         "teams": 2,
         "rather": 2,
         "bingo": 2,
-        "alien": 2
+        "alien": 2,
+        "finish": 1,
+        "mystery": 1,
+        "guardian": 1,
+        "twenty": 1,
+        "invent": 1
       },
       "rare": {
         "riddle": 2,
@@ -56,14 +66,21 @@
         "teams": 1,
         "rather": 1,
         "bingo": 1,
-        "alien": 1
+        "alien": 1,
+        "finish": 2,
+        "mystery": 2,
+        "guardian": 2,
+        "twenty": 2,
+        "invent": 2
       },
       "golden": {
         "egg": 3,
         "tune": 3,
         "echo": 1,
         "scrap": 2,
-        "box": 3
+        "box": 3,
+        "mystery": 3,
+        "guardian": 3
       }
     },
     "gems": {
@@ -1335,6 +1352,294 @@
     "mg_alien_4b": {
       "card": "Oh! A tiny mattress just for your head!",
       "say": "Oh! A tiny mattress just for your head!"
+    },
+    "mg_finish_intro": {
+      "card": "Take turns adding to our story.",
+      "say": "Take turns adding to our story."
+    },
+    "mg_finish_finish": {
+      "card": "The end! What should we call this tale?",
+      "say": "The end! What should we call this tale?"
+    },
+    "mg_finish_roof": {
+      "card": "A tiny dinosaur landed on our roof! What did it bring along?",
+      "say": "A tiny dinosaur landed on our roof! What did it bring along?"
+    },
+    "mg_finish_sea": {
+      "card": "Our car turned into a submarine. Who knocked on the window?",
+      "say": "Our car turned into a submarine. Who knocked on the window?"
+    },
+    "mg_finish_sky": {
+      "card": "A moon snail parked on our roof. Where was it going?",
+      "say": "A moon snail parked on our roof. Where was it going?"
+    },
+    "mg_finish_food": {
+      "card": "A picnic! Who ate the last sandwich?",
+      "say": "A picnic! Who ate the last sandwich?"
+    },
+    "mg_finish_friend": {
+      "card": "A new friend! What made them laugh?",
+      "say": "A new friend! What made them laugh?"
+    },
+    "mg_finish_magic": {
+      "card": "Then something magical happened. What changed?",
+      "say": "Then something magical happened. What changed?"
+    },
+    "mg_finish_next": {
+      "card": "Pass the story to another passenger. How did we get home?",
+      "say": "Pass the story to another passenger. How did we get home?"
+    },
+    "mg_finish_end": {
+      "card": "We made it home just in time for breakfast!",
+      "say": "We made it home just in time for breakfast!"
+    },
+    "mg_finish_laugh": {
+      "card": "We laughed so hard that the clouds started giggling!",
+      "say": "We laughed so hard that the clouds started giggling!"
+    },
+    "mg_finish_fly": {
+      "card": "We flew home on a giant paper airplane!",
+      "say": "We flew home on a giant paper airplane!"
+    },
+    "mg_mystery_intro": {
+      "card": "A make-believe treasure map! Solve one clue each time.",
+      "say": "A make-believe treasure map! Solve one clue each time."
+    },
+    "mg_mystery_finish": {
+      "card": "Look in the Garage for your mystery board.",
+      "say": "Look in the Garage for your mystery board."
+    },
+    "mg_mystery_a": {
+      "card": "I have a needle but cannot sew. I point north. What am I?",
+      "say": "I have a needle but cannot sew. I point north. What am I?"
+    },
+    "mg_mystery_b": {
+      "card": "A compass! It points to a spiral carved in stone.",
+      "say": "A compass! It points to a spiral carved in stone."
+    },
+    "mg_mystery_c": {
+      "card": "I am a trace of ancient life preserved in rock. What am I?",
+      "say": "I am a trace of ancient life preserved in rock. What am I?"
+    },
+    "mg_mystery_d": {
+      "card": "A fossil! Its spiral hides a tiny key.",
+      "say": "A fossil! Its spiral hides a tiny key."
+    },
+    "mg_mystery_e": {
+      "card": "A compass, a fossil and a key. What does the key open?",
+      "say": "A compass, a fossil and a key. What does the key open?"
+    },
+    "mg_mystery_f": {
+      "card": "A crystal chest! The hidden treasure is yours.",
+      "say": "A crystal chest! The hidden treasure is yours."
+    },
+    "mg_guardian_intro": {
+      "card": "Help Moss, the forest guardian, wake a sleeping grove.",
+      "say": "Help Moss, the forest guardian, wake a sleeping grove."
+    },
+    "mg_guardian_finish": {
+      "card": "Moss has a gift for the whole team!",
+      "say": "Moss has a gift for the whole team!"
+    },
+    "mg_guardian_a": {
+      "card": "Little explorers, which animal makes this sound?",
+      "say": "Little explorers, which animal makes this sound?"
+    },
+    "mg_guardian_b": {
+      "card": "A cow! A sleepy tree opens one eye.",
+      "say": "A cow! A sleepy tree opens one eye."
+    },
+    "mg_guardian_c": {
+      "card": "Riddle time. I wear rings inside my trunk. What am I?",
+      "say": "Riddle time. I wear rings inside my trunk. What am I?"
+    },
+    "mg_guardian_d": {
+      "card": "A tree! Now the leaves are rustling.",
+      "say": "A tree! Now the leaves are rustling."
+    },
+    "mg_guardian_e": {
+      "card": "Grown-up passengers, what green pigment captures sunlight in leaves?",
+      "say": "Grown-up passengers, what green pigment captures sunlight in leaves?"
+    },
+    "mg_guardian_f": {
+      "card": "Chlorophyll! The grove is awake.",
+      "say": "Chlorophyll! The grove is awake."
+    },
+    "mg_guardian_g": {
+      "card": "Everyone, make a soft windy sound to help the leaves dance!",
+      "say": "Everyone, make a soft windy sound to help the leaves dance!"
+    },
+    "mg_guardian_h": {
+      "card": "The trees are dancing! Thank you, forest friends.",
+      "say": "The trees are dancing! Thank you, forest friends."
+    },
+    "mg_twenty_intro": {
+      "card": "Ask yes or no questions about my secret. Ask for a hint anytime.",
+      "say": "Ask yes or no questions about my secret. Ask for a hint anytime."
+    },
+    "mg_twenty_finish": {
+      "card": "Good detective work!",
+      "say": "Good detective work!"
+    },
+    "mg_twenty_ask": {
+      "card": "Ask a question or guess the mystery. Is it alive? Can it fly?",
+      "say": "Ask a question or guess the mystery. Is it alive? Can it fly?"
+    },
+    "mg_twenty_yes": {
+      "card": "Yes! What else would you like to know?",
+      "say": "Yes! What else would you like to know?"
+    },
+    "mg_twenty_no": {
+      "card": "No. What else can we rule out?",
+      "say": "No. What else can we rule out?"
+    },
+    "mg_twenty_unknown": {
+      "card": "Try asking about wings, wheels, water or size.",
+      "say": "Try asking about wings, wheels, water or size."
+    },
+    "mg_twenty_right": {
+      "card": "You found it!",
+      "say": "You found it!"
+    },
+    "mg_twenty_more": {
+      "card": "What could it be? Take another guess.",
+      "say": "What could it be? Take another guess."
+    },
+    "mg_twenty_duck": {
+      "card": "It was a duck!",
+      "say": "It was a duck!"
+    },
+    "mg_twenty_bus": {
+      "card": "It was a bus!",
+      "say": "It was a bus!"
+    },
+    "mg_twenty_whale": {
+      "card": "It was a whale!",
+      "say": "It was a whale!"
+    },
+    "mg_twenty_duckhint": {
+      "card": "I have feathers and can swim.",
+      "say": "I have feathers and can swim."
+    },
+    "mg_twenty_bushint": {
+      "card": "I have wheels and lots of seats.",
+      "say": "I have wheels and lots of seats."
+    },
+    "mg_twenty_whalehint": {
+      "card": "I am a huge mammal in the ocean.",
+      "say": "I am a huge mammal in the ocean."
+    },
+    "mg_invent_intro": {
+      "card": "Welcome to the invention workshop! Design together.",
+      "say": "Welcome to the invention workshop! Design together."
+    },
+    "mg_invent_finish": {
+      "card": "Name your invention and give it a silly slogan!",
+      "say": "Name your invention and give it a silly slogan!"
+    },
+    "mg_invent_car": {
+      "card": "Invent a car that can travel underwater. How does it breathe?",
+      "say": "Invent a car that can travel underwater. How does it breathe?"
+    },
+    "mg_invent_house": {
+      "card": "Design a house for a giraffe. Where would you put the windows?",
+      "say": "Design a house for a giraffe. Where would you put the windows?"
+    },
+    "mg_invent_cakes": {
+      "card": "Invent an endless pancake machine. What powers it?",
+      "say": "Invent an endless pancake machine. What powers it?"
+    },
+    "mg_invent_ship": {
+      "card": "Build a spaceship powered by something ridiculous. What is the fuel?",
+      "say": "Build a spaceship powered by something ridiculous. What is the fuel?"
+    },
+    "mg_invent_food": {
+      "card": "Edible fuel! How will you stop the crew eating it?",
+      "say": "Edible fuel! How will you stop the crew eating it?"
+    },
+    "mg_invent_wind": {
+      "card": "Wind power! How does it work on a calm day?",
+      "say": "Wind power! How does it work on a calm day?"
+    },
+    "mg_invent_test": {
+      "card": "What happens if a monkey presses every button at once?",
+      "say": "What happens if a monkey presses every button at once?"
+    },
+    "mg_invent_done": {
+      "card": "Prototype complete! It passes the monkey test.",
+      "say": "Prototype complete! It passes the monkey test."
+    },
+    "mg_sound_7a": {
+      "card": "A pretend dinosaur or a buzzing bee?",
+      "say": "A pretend dinosaur or a buzzing bee?"
+    },
+    "mg_sound_7b": {
+      "card": "Our imaginary dinosaur! Nobody has a real recording of one.",
+      "say": "Our imaginary dinosaur! Nobody has a real recording of one."
+    },
+    "mg_sound_8a": {
+      "card": "Which two sounds did you hear?",
+      "say": "Which two sounds did you hear?"
+    },
+    "mg_sound_8b": {
+      "card": "A cow playing piano! What a talented herd.",
+      "say": "A cow playing piano! What a talented herd."
+    },
+    "mg_fact_7a": {
+      "card": "Bananas are berries. Fact or fiction?",
+      "say": "Bananas are berries. Fact or fiction?"
+    },
+    "mg_fact_7b": {
+      "card": "Fact! In botany a banana is a berry.",
+      "say": "Fact! In botany a banana is a berry."
+    },
+    "mg_fact_8a": {
+      "card": "Sharks existed before trees. Fact or fiction?",
+      "say": "Sharks existed before trees. Fact or fiction?"
+    },
+    "mg_fact_8b": {
+      "card": "Fact! The first sharks appeared millions of years before the first trees.",
+      "say": "Fact! The first sharks appeared millions of years before the first trees."
+    },
+    "mg_fact_9a": {
+      "card": "A penguin can pilot a submarine. Fact or fiction?",
+      "say": "A penguin can pilot a submarine. Fact or fiction?"
+    },
+    "mg_fact_9b": {
+      "card": "Fiction! A penguin is already an excellent swimmer.",
+      "say": "Fiction! A penguin is already an excellent swimmer."
+    },
+    "mg_rather_5a": {
+      "card": "Spaghetti hair or pancake hands? Why?",
+      "say": "Spaghetti hair or pancake hands? Why?"
+    },
+    "mg_rather_5b": {
+      "card": "Would your shampoo be tomato sauce?",
+      "say": "Would your shampoo be tomato sauce?"
+    },
+    "mg_alien_5a": {
+      "card": "Why do dogs bark?",
+      "say": "Why do dogs bark?"
+    },
+    "mg_alien_5b": {
+      "card": "Is that how Earthlings order more biscuits?",
+      "say": "Is that how Earthlings order more biscuits?"
+    },
+    "mg_alien_6a": {
+      "card": "What happens at a birthday party?",
+      "say": "What happens at a birthday party?"
+    },
+    "mg_alien_6b": {
+      "card": "You set a cake on fire and then sing to it?",
+      "say": "You set a cake on fire and then sing to it?"
+    },
+    "mg_teams_bonus": {
+      "card": "Together, name an animal that lays eggs!",
+      "say": "Together, name an animal that lays eggs!"
+    },
+    "mg_teams_cheer": {
+      "card": "Birds, turtles and even a platypus! Teamwork wins.",
+      "say": "Birds, turtles and even a platypus! Teamwork wins."
     }
   }
 }

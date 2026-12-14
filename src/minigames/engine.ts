@@ -41,7 +41,12 @@ export interface Heard {
 
 export interface Expect { answer: string; accept?: readonly string[] }
 
+export type Phase='introduction'|'instructions'|'listening'|'interpretation'|'feedback'|'resolution'|'rewards';
 export interface Round {
+  /** Inspect a transient, local response. Return only approved lines, never the transcript. */
+  react?: (text:string,step:number)=>{reply?:Say;done?:boolean;point?:boolean};
+  caption?:string;
+
   /** The level this round was made for (an easy rider gets an easy round). */
   level: Level;
   /** Everyone plays this round together (warming the egg, a map clue): no name, no turn. */
@@ -76,7 +81,7 @@ export interface Round {
   quiet?: 'hint' | 'reveal';
 }
 
-export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean; picked?: 'a' | 'b' }
+export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean; picked?: 'a' | 'b'; point?:boolean }
 
 /** A place near the car for the magic compass: its kind (park, cafe…) and which side it is on, when that is known. */
 export interface Nearby { kind: string; side?: 'left' | 'right' | 'ahead' }
@@ -84,6 +89,8 @@ export interface Nearby { kind: string; side?: 'left' | 'right' | 'ahead' }
 export interface Item { id: string; type: string; text: string; answer?: string | null; accept?: readonly string[]; difficulty?: string | null; data: Record<string, any> }
 
 export interface Ctx {
+  theme?:string;
+  players?:readonly Player[];
   rarity: Rarity;
   rand: () => number;
   /** Results so far, for games whose next round depends on the last (a sequence that grows). */
@@ -183,6 +190,9 @@ export const LINES = {
 export interface Card { title: string; art: string; text: string; sub?: string; who?: string; meter?: number | null; listening?: boolean; golden?: boolean }
 
 export interface Host {
+  localWords?:(ms:number,expect?:Expect)=>Promise<string>;
+  phase?:(phase:Phase)=>void;
+  theme?:string;
   rand(): number;
   now(): number;
   /** The riders who play, in order. Never the driver (unless a grown-up said the driver plays along). */
@@ -275,7 +285,7 @@ export const lines = (s: Say): readonly Line[] => typeof s === 'string' || !Arra
 /** What a game definition gets from the host. */
 export function ctxOf(h: Host, rarity: Rarity, results: RoundResult[], saved: MiniSaved): Ctx {
   return {
-    rarity, rand: () => h.rand(), results, saved,
+    rarity, rand: () => h.rand(), results, saved, theme:h.theme,players:h.players(),
     sound: n => h.sound(n).catch(() => undefined),
     notes: (seq, count, bpm) => (h.notes ? h.notes(seq, count, bpm) : Promise.resolve()).catch(() => undefined),
     items: t => { try { return h.items?.(t) ?? []; } catch { return []; } },
@@ -297,6 +307,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   const ctx = ctxOf(h, o.rarity, results, saved);
   const base: Omit<Card, 'text'> = { title: game.title, art: game.art, golden: o.rarity === 'golden' };
   let words = !!h.listen, failures = 0, held = 0, skips = 0, ended: Played['ended'] = 'finished', turn = 0, rules: Say = [];
+  const phase=(p:Phase)=>h.phase?.(p);
   const say = async (s: Say) => {
     const all = lines(s);
     for (let i = 0; i < all.length; i++) {
@@ -398,24 +409,43 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     let step = 0, replayed = false, again = true;
     while (true) {
       if (!await clear()) return 'wrap';
-      if (again) { if (r.before) await r.before(); card('', { who: r.together ? undefined : p?.name }); await say(r.prompt); again = false; }
+      if (again) { if (r.before) await r.before(); card('', { who: r.together ? undefined : p?.name, sub:r.caption }); await say(r.prompt); again = false; }
+      phase('listening');
       if (r.mode === 'family') {
+        let reply=r.reveal;
         for (let step=0; step<=r.hints.length; step++) {
           if (step) await say(r.hints[step-1]);
+          const began=h.now(), duration=r.listenMs??5000;
+          let answer='';
+          if(r.react && h.localWords){
+            try {answer=(await h.localWords(Math.min(duration,7000),r.expect)).toLowerCase().trim();} catch { /* text fallback */ }
+          }
+          if(!await clear())return 'wrap';
+          if(/^(skip|skip it|stop game|stop the game)[.!?]?$/.test(answer))return 'stop';
+          phase('interpretation');
+          const reaction=r.react?.(answer,step);
+          if(reaction?.reply)reply=reaction.reply;
+          if(reaction?.point)res.point=true;
+          const early=reaction?.done || (step<r.hints.length && /\b(hint|clue)\b/.test(answer));
           // Keep quiet time and driving holds responsive during long family conversations.
-          for(let left=r.listenMs ?? 5000; left>0; left-=500){
+          for(let left=duration-(h.now()-began); !early && left>0; left-=500){
             await h.wait(Math.min(left,500));
             if(!await clear()) return 'wrap';
           }
+          if(reaction?.done) break;
+          phase('listening');
         }
-        await say(r.reveal);
-        await h.wait(6000);
+        phase('feedback');
+        await say(reply);
+        await h.wait(game.id==='twenty'?1800:5000);
         res.outcome = 'right'; res.tries = 1; return res;
       }
       if (r.mode === 'sustain') { await sustain(r); res.outcome = 'right'; res.tries = 1; if (r.yes) await say(r.yes); return res; }
       if (r.mode === 'vote') { res.picked = await vote(r); res.outcome = 'right'; res.tries = 1; return res; }
       res.tries++;
       const heard = await hear(r, r.level);
+      phase('interpretation');
+      phase('feedback');
       if (heard.command === 'stop') return 'stop';
       if (heard.command === 'skip') { if (++skips >= 2) return 'stop'; await h.say(LINES.skip); res.outcome = 'skipped'; return res; }
       if (heard.command === 'again') { await h.say(LINES.again); again = true; res.tries--; continue; }
@@ -441,9 +471,11 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   }
 
   const started = h.now();
+  phase('introduction');
   await h.say(LINES.open[o.rarity]);
   card('');
   // The rules: the first two times every rider playing hears them in full, then a one-line reminder (docs/WELCOME.md).
+  phase('instructions');
   rules = game.intro(item, ctx);
   const rulesLine = `mg_${game.id}_intro`, heardN = h.rules?.(game.id) ?? null, hasRules = lines(rules).includes(rulesLine);
   const remind = heardN != null && heardN >= FULL_RULES && hasRules && h.has?.(remindLine(game.id, heardN)) ? remindLine(game.id, heardN) : null;
@@ -459,10 +491,12 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     if (out === 'wrap') { ended = 'wrapped'; break; }
     results.push(out);
   }
+  phase('resolution');
   if (ended === 'stopped') await h.say(LINES.stop);
   else if (ended === 'wrapped') await h.say(LINES.wrap);
   else await say(game.finish(item, ctx));
 
+  phase('rewards');
   // the prize: gems by right answers (a miss still gets the small one), and a card or set piece when the game gives one
   let prize = ended === 'finished' ? game.prize?.(item, ctx) ?? null : null, duplicate = false;
   let n = gemsFor(results, cfg.gems[o.rarity] ?? cfg.gems.common);

@@ -2,6 +2,11 @@
 // Item names from the library are always displayed separately through textContent.
 const star = '<path fill="#ffcf49" d="M50 5 64 34 96 39 73 62 79 94 50 79 21 94 27 62 4 39 36 34Z"/>';
 const drawings = new Map<string, string>([
+  ['guardian', `<path fill="#4d9073" d="M5 10L40 30H60L95 10L81 54L91 78L50 95L9 78L19 54Z"/><path fill="#efbb76" d="M22 40Q50 25 78 40L70 72L50 83L30 72Z"/><path d="M33 52h6m22 0h6M43 65q7 8 14 0" fill="none"/>`],
+  ['mystery', `<path fill="#ffe699" d="M7 18L33 7L65 21L93 11V81L65 94L33 80L7 91Z"/><path stroke="#dc6446" stroke-dasharray="5 9" d="M21 63Q60 95 64 41" fill="none"/><path d="M57 32l20 20m-20 0l20-20"/>`],
+  ['twenty', `<circle fill="#92dae3" cx="50" cy="50" r="43"/><path fill="none" stroke-width="10" d="M32 37Q35 17 56 23Q81 34 52 51L50 59M50 74v1"/>`],
+  ['finish', `<path fill="#ffdd8e" d="M6 18Q32 13 50 28Q68 13 94 18V80Q72 75 50 90Q28 75 6 80Z"/><path d="M50 28V90M18 40L35 43M18 54L35 57M66 43L82 40M66 57L82 54"/>`],
+  ['invent', `<path fill="#ffd477" d="M36 73C36 58 14 58 16 34Q20 5 50 5Q80 5 84 34C86 58 64 58 64 73Z"/><path fill="none" d="M50 72V48L36 36M50 48L64 36M37 82H63M42 92H58"/>`],
   ['box', `<path fill="#f08b59" d="M11 34L49 14L89 34V74L50 94L11 74Z"/><path fill="#ffca59" d="M11 34L50 52L89 34V74L50 94L11 74Z"/><path fill="#ffc487" d="M11 34L3 51L38 68L50 52L63 68L97 51L89 34L50 52Z"/><path fill="none" stroke="#7451ea" stroke-width="10" d="M37 19C36 1 69 4 62 19Q58 25 51 27V29M51 42v1"/>`],
   ['sound', `<path fill="none" stroke-width="11" d="M12 63V47A38 38 0 0 1 88 47V63"/><g fill="#30c8bd"><rect x="5" y="48" width="24" height="38" rx="10"/><rect x="71" y="48" width="24" height="38" rx="10"/></g><path stroke="#fe8064" stroke-width="7" d="M40 52V67M50 40V79M60 52V67"/>`],
   ['fact', `<path stroke-width="16" d="M62 64L86 88"/><path stroke="#ff9072" stroke-width="9" d="M62 64L86 88"/><circle cx="42" cy="41" r="34" fill="#ffcc55"/><circle cx="42" cy="41" r="26" fill="#c2f8ff" stroke-width="3"/><path stroke="#218778" stroke-width="8" fill="none" d="M28 42L39 52L56 30"/>`],

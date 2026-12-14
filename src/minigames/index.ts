@@ -11,6 +11,7 @@ import { compass } from './games/compass';
 import { story } from './games/story';
 import { potion } from './games/potion';
 import { hands, chat } from './games/family';
+import { adventures } from './games/adventures';
 import { passengerGames } from './games/passengers';
 import { chicken } from './games/chicken';
 
@@ -18,7 +19,7 @@ export * from './engine';
 export { sound, notes, OWN_SOUNDS, parseNotes } from './sfx';
 
 /** Every game. A new game is one definition added here plus its content: the engine does not change. */
-export const GAMES: GameDef<any>[] = [dice, riddle, echo, egg, tune, scrap, compass, story, potion, chicken, hands, chat, ...passengerGames];
+export const GAMES: GameDef<any>[] = [dice, riddle, echo, egg, tune, scrap, compass, story, potion, chicken, hands, chat, ...passengerGames,...adventures];
 
 /** Reads the config from content (content/minigames.json, or the Studio once it is published), over the defaults. */
 export function configFrom(c: Partial<Config> | null | undefined): Config {
@@ -44,7 +45,7 @@ export function chooseChest(h: Host, o: { rarity: Rarity; cfg?: Config; game?: s
   const ctx = ctxOf(h, o.rarity, [], saved);
   const item = o.item ?? (o.content && game.from ? game.from(o.content, ctx) : null) ?? game.pick(ctx);
   if (item == null) return null;
-  return { game, item, name: passengerGames.includes(game) ? game.title : revealName(game.title), art: game.art };
+  return { game, item, name: (passengerGames.includes(game)||adventures.some(g=>g.id===game.id)) ? game.title : revealName(game.title), art: game.art };
 }
 export function playChosen(h: Host, c: Chosen, o: { rarity: Rarity; key: string; cfg?: Config }): Promise<Played> {
   return play(h, c.game, c.item, { rarity: o.rarity, key: o.key, cfg: o.cfg ?? DEFAULT_CONFIG });

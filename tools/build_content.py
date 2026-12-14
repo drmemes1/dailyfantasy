@@ -372,7 +372,7 @@ def include_new_games(cfg):
     defaults = minigame_config()[0]
     enabled = cfg.setdefault('enabled', {})
     loot = cfg.setdefault('loot', {})
-    for game in ('hands', 'chat', 'box', 'sound', 'fact', 'teams', 'rather', 'alien', 'bingo'):
+    for game in ('hands', 'chat', 'box', 'sound', 'fact', 'teams', 'rather', 'alien', 'bingo', 'mystery', 'guardian', 'invent', 'finish', 'twenty'):
         if game in enabled or any(game in table for table in loot.values()):
             continue
         enabled[game] = defaults['enabled'][game]
