@@ -18,7 +18,7 @@ export const LOOK: Record<Rarity, { body: string; lid: string; band: string; loc
   rare: { body: '#8E5B2E', lid: '#A56C38', band: '#1F5FD0', lock: '#7FD0FF', glow: '#6FB6FF', beam: 6 },
   golden: { body: '#E7B030', lid: '#F7D15C', band: '#B07A12', lock: '#FFF6C8', glow: '#FFD84D', beam: 9 },
 };
-const GEMS = ['#FF5C7A', '#4DA3FF', '#3DDC97', '#B07CFF', '#FFD43B', '#FF9F43'];
+const GEMS = ['#FFAC18', '#FFD43B', '#FFBC40'];
 
 type LngLat = [number, number];
 export interface Part { part: string; color: string; base: number; height: number; ring: LngLat[] }
@@ -30,6 +30,14 @@ export const chestSize = (lat: number, zoom: number) => Math.max(24, 76 * mpp(la
 /** A point some metres east and north of another. */
 export function offset(lat: number, lon: number, east: number, north: number): LngLat {
   return [lon + east / (111320 * Math.cos(lat * Math.PI / 180)), lat + north / 110540];
+}
+function star(lat: number, lon: number, r: number): LngLat[] {
+  const ring: LngLat[] = [];
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5, d = i % 2 ? r * 0.48 : r;
+    ring.push(offset(lat, lon, -Math.sin(a) * d, Math.cos(a) * d));
+  }
+  return [...ring, ring[0]];
 }
 /** A rectangle w × d metres centred (cx, cy) in the chest's own frame (x across, y along), turned to `deg` (clockwise from north). */
 function box(lat: number, lon: number, deg: number, cx: number, cy: number, w: number, d: number): LngLat[] {
@@ -56,9 +64,11 @@ export function chestParts(t: { lat: number; lon: number; rarity: Rarity; angle?
     P('body', L.body, 0, body, box(t.lat, t.lon, deg, 0, 0, W, D)),
     P('band', L.band, 0, body + 0.02 * W, box(t.lat, t.lon, deg, -0.3 * W, 0, 0.11 * W, D * 1.05)),
     P('band', L.band, 0, body + 0.02 * W, box(t.lat, t.lon, deg, 0.3 * W, 0, 0.11 * W, D * 1.05)),
+    P('rim', L.lock, body * 0.91, body, box(t.lat, t.lon, deg, 0, 0, W * 1.03, D * 1.1)),
     P('lock', L.lock, body * 0.55, body * 1.02, box(t.lat, t.lon, deg, 0, -D * 0.53, 0.18 * W, 0.08 * D)),
   ];
   if (open < 1) {
+    parts.push(P('badge', L.lock, lidTop + lift + W * 0.12, lidTop + lift + W * 0.15, star(t.lat, t.lon, W * 0.18)));
     parts.push(P('lid', L.lid, body + lift, lidTop + lift, box(t.lat, t.lon, deg, 0, 0, W * 1.04, D * 1.05)));
     parts.push(P('lid', L.lid, lidTop + lift, lidTop + 0.12 * W + lift, box(t.lat, t.lon, deg, 0, 0, W * 0.94, D * 0.62)));
     parts.push(P('lidband', L.band, body + lift, lidTop + 0.13 * W + lift, box(t.lat, t.lon, deg, -0.3 * W, 0, 0.12 * W, D * 1.07)));
@@ -132,7 +142,7 @@ export function chestLayer(o: {
           shape = light ? { open: u > 0.25 ? 1 : 0 } : { open: Math.min(1, Math.max(0, (u - 0.12) / 0.45)), bounce: 1 + 0.22 * Math.sin(Math.PI * Math.min(1, u / 0.35)) * (u < 0.35 ? 1 : 0) };
           if (!light) b.land.forEach((p, i) => {
             const g = gemArc(t, p, (u - 0.15 - i * 0.025) / 0.8, size, size * 0.8), s = size * 0.2;
-            if (u > 0.15 + i * 0.025 && u < 1.9) feats.push({ type: 'Feature', properties: { part: 'gem', color: GEMS[i % GEMS.length], base: g.base, height: g.base + s }, geometry: { type: 'Polygon', coordinates: [[offset(g.lat, g.lon, -s / 2, -s / 2), offset(g.lat, g.lon, s / 2, -s / 2), offset(g.lat, g.lon, s / 2, s / 2), offset(g.lat, g.lon, -s / 2, s / 2), offset(g.lat, g.lon, -s / 2, -s / 2)]] } });
+            if (u > 0.15 + i * 0.025 && u < 1.9) feats.push({ type: 'Feature', properties: { part: 'gem', color: GEMS[i % GEMS.length], base: g.base, height: g.base + s }, geometry: { type: 'Polygon', coordinates: [star(g.lat, g.lon, s * 0.72)] } });
           });
           if (now - b.t0 > 2000) { bursts.delete(t.id); b.done(); }
         } else if (wobbling && at && metres(at, t) <= WOBBLE_M) {

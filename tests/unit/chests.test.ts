@@ -5,7 +5,8 @@ import { scatter, reachedAlong, reached, approaching, whereIs, side, metres, mil
 import { buildRoads, roadside, allowed, throughRoad, type Line } from '../../src/surprises/roadside';
 import { chestParts, chestSize, mpp, gemArc } from '../../src/surprises/chest3d';
 import { revealBox, REVEAL_MS } from '../../src/surprises/opening';
-import { revealName } from '../../src/minigames';
+import { prizeArt } from '../../src/surprises/reveal-art';
+import { GAMES, revealName } from '../../src/minigames';
 import { createRng } from '../../src/engine/rng';
 
 const at = { lat: 37.8044, lon: -122.2712 };
@@ -175,11 +176,18 @@ describe('the reveal', () => {
     expect(revealName('Echo shell')).toBe('An Echo Shell!');
     expect(revealName("Goblin's dice")).toBe("Goblin's Dice!");
   });
+  it('uses a distinct drawing for every game and never interpolates library text into SVG', () => {
+    const drawings = GAMES.map(game => prizeArt(game.id));
+    expect(new Set(drawings).size).toBe(GAMES.length);
+    expect(drawings).not.toContain(prizeArt());
+    expect(prizeArt('<script>')).toBe(prizeArt());
+  });
   it('sits above the car, never over it', () => {
-    for (const [w, hgt, carTop] of [[1280, 800, 520], [390, 844, 560], [1920, 1200, 800]]) {
+    for (const [w, hgt, carTop] of [[1280, 800, 520], [390, 844, 560], [844, 390, 245], [667, 375, 240], [1920, 1200, 800]]) {
       const b = revealBox({ width: w, height: hgt }, { top: carTop });
       expect(b.top + b.height).toBeLessThanOrEqual(carTop - 20 + 1e-9);
-      expect(b.width).toBeLessThanOrEqual(w);
+      expect(b.width + 16).toBeLessThan(w / 2);
+      expect(b.height).toBeGreaterThan(70);
     }
   });
   it('is about 2 seconds, so the game begins within 4', () => {
