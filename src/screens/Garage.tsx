@@ -2,12 +2,15 @@
 // A drawing (or a photo) is kept only after a grown-up holds the yes button for two seconds, and stays in this browser.
 // What a ride costs and whether the family owns it come from garage.js (the economy engine's wallet); painting comes
 // from cars.js. This screen draws the choices and hands each one back.
+import { sprite } from '../minigames/field-kit';
 import { objects } from '../minigames/games/passengers';
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type PointerEvent } from 'react';
 
 export type GarageShape = { id: string; name: string; kind: string; soon: boolean; price: number; img: string; locked: boolean };
 export type Ride = { shape: string; paint: string; wrap?: string };
 export type GarageProps = {
+  mystery?:string[];
+  guardian?:boolean;
   box?: string[];
   buddies?: {friends:{name:string;src:string}[];egg:string;selected:number;progress:number;complete:boolean};
   onBuddy?: (i:number)=>void;
@@ -217,6 +220,19 @@ export function Garage(p: GarageProps) {
           {preview && <button type="button" className="soft" onClick={()=>setPreview('')}>Cancel preview</button>}
         </div>
         <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
+      </section>}
+      {(!!p.mystery?.length||p.guardian) && <section id="mystery-board" style={{background:'#faf0d8',padding:20,borderRadius:20,color:'#283755'}}>
+        <b style={{fontSize:22}}>The Missing Treasure · {p.mystery?.length??0} / 3</b>
+        <p>Follow the clues in Mystery mode. This treasure is imaginary.</p>
+        <div style={{display:'flex',flexWrap:'wrap',gap:14}}>
+          {['compass','fossil','crystal',...(p.guardian?['guardian']:[])].map((id,i)=>{
+            const have=id==='guardian'||p.mystery?.includes(id);
+            return <div key={id} style={{textAlign:'center',fontWeight:700}}>
+              <div style={{...sprite(id),width:80,height:80,filter:have?'none':'brightness(.25)',opacity:have?1:.23}}/>
+              {have?['Compass','Fossil','Crystal','Moss'][i]:'Hidden'}
+            </div>;
+          })}
+        </div>
       </section>}
       {p.box && <section id="box-shelf" style={{background:'linear-gradient(150deg,#14324d,#185a62)',borderRadius:24,padding:20,color:'white'}}>
         <b style={{fontSize:22}}>Mystery shelf · {objects.filter(o=>p.box?.includes(o.id)).length} / {objects.length}</b>

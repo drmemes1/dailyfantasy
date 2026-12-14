@@ -22,6 +22,8 @@ window.GrooGarage = (() => {
     ui.garage(document.getElementById('garage'), {
       shapes: Cars.SHAPES.map(s => ({ id: s.id, name: s.name, kind: s.kind, soon: s.status === 'soon', price: s.price || 0, img: Cars.DIR + s.id + '-side.png', locked: !owns(s, ride) })),
       paints: Cars.PAINTS, ride, places: E.saved.get('places'), hasDrawing: !!Cars.drawing(), stars: E.wallet.balance(), canSpend: spendOn(),
+      mystery: E.saved.get('minigames').sets?.mystery || [],
+      guardian: E.saved.get('minigames').sets?.guardians?.includes('guardian'),
       box: Flags.on('chestGames') ? E.saved.get('minigames').sets?.box || [] : undefined,
       buddies: window.GrooSurprises?.buddies(),
       onBuddy: i=>{window.GrooSurprises?.equipBuddy(i);draw();},

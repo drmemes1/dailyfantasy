@@ -15,6 +15,8 @@ import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
+import { encounter } from '../minigames/world';
+import { initialPlan, modeCommand, scheduled, library, type Plan } from '../minigames/modes';
 import { sprite } from '../minigames/field-kit';
 import { prizeArt } from './reveal-art';
 import { drawBuddy, advance, celebrate } from './buddies';
@@ -74,6 +76,7 @@ export interface Host {
   car: HTMLElement | null;
   /** The page's voice engine (src/engine/voice), for the chest games' words windows. Kept to one tiny hook so the car
    *  view's start-up scripts don't grow; everything else the games need comes from the page's globals (gameEnv). */
+  localSpeech?:()=>boolean;
   v?: () => { listen(o: { maxMs: number; expect?: { answer: string; accept?: readonly string[]; age?: string }; audience: { bands: readonly string[]; known: boolean } }): Promise<VoiceResult> } | null;
   /** Chest mini-games (docs/MINIGAMES.md). Missing: read from the page (gameEnv). Tests give their own. */
   games?: GameEnv;
@@ -148,6 +151,13 @@ const CSS = `
 #beat{position:absolute;left:50%;bottom:28px;transform:translate(-50%,24px);width:min(720px,calc(100% - 32px));box-sizing:border-box;padding:24px 34px 26px;
   border-radius:30px;background:#fff;color:#1F2440;box-shadow:0 14px 40px rgba(20,24,50,.22);opacity:0;pointer-events:none;
   transition:opacity .35s,transform .35s;z-index:6;font-family:Figtree,system-ui,sans-serif;display:flex;gap:28px;align-items:center}
+#game:has(#beat[data-passenger].on) #lines{visibility:hidden}
+#game:has(#beat[data-passenger].listening) #lines{visibility:visible;bottom:auto;top:92px;left:12px}
+#game:has(#beat[data-passenger].listening) #gpsline{display:none}
+.field-visitor{pointer-events:none;position:absolute;top:0;left:0;width:58px;transition:transform .5s linear;text-align:center}
+.field-visitor span{display:block;width:58px;height:58px;filter:drop-shadow(0 2px 1px #0002)}
+.field-visitor b{background:currentColor;font:700 12px Figtree,sans-serif;border-radius:14px;padding:3px 9px;-webkit-text-fill-color:white}
+#game:is(.explore,.menuopen,.asking,.poiopen,.bookopen) .field-visitor,#game:has(#beat.on) .field-visitor{display:none}
 #beat[data-passenger]{background:#fffdf6;border:1px solid #e2dbcb;bottom:32px}
 #beat[data-passenger] .art{background:#e1ede6!important}
 #beat[data-passenger] .art svg{width:80%;height:80%}
@@ -230,7 +240,10 @@ export function lastOpening() { return api ? api.opening() : null; }
 export function chestsDrawn() { return api ? api.drawn() : 0; }
 
 function make(h: Host) {
-  const sched = createScheduler({ energy: h.energy(), now: h.now(), rand: h.rand, gaps: gapsFrom(h.pacing?.()) });
+  const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
+  const energy=()=>plan.mode==='cruise'?'calm' as const:h.energy();
+  let nextGame=h.now()+12000,turn=0;
+  const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: gapsFrom(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
   const watch = createMotionWatch();
@@ -272,7 +285,7 @@ function make(h: Host) {
     card.classList.remove('listening', 'timed'); card.classList.add('on');
   }
   const sub = (t: string) => { q('.sub').textContent = t; };
-  const hide = () => card.classList.remove('on', 'listening', 'timed');
+  const hide = () => {card.classList.remove('on','listening','timed');delete card.dataset.phase;};
   const SHAPE = [.4, .7, .9, 1, .9, .7, .4];
   const level = (l: number) => card.querySelectorAll<HTMLElement>('.bars i').forEach((b, i) => { b.style.height = Math.round(16 + Math.min(1, l / 0.02) * 30 * SHAPE[i]) + 'px'; });
   async function hear(ms: number): Promise<boolean | null> {
@@ -463,6 +476,44 @@ function make(h: Host) {
   /** The lighter version of the chests and their opening: the simple map, a slow screen, or reduced motion. */
   const light = () => reduced || !!h.map?.simple() || (h.map?.fps() ?? 60) < 20;
   const layer = chestLayer({ map: () => h.map?.gl() ?? null, light, car: () => h.position?.() ?? null });
+  // One fictional marker at an existing virtual chest, away from the car and navigation UI.
+  const feature=document.createElement('div');
+  feature.className='field-visitor';
+  feature.hidden=true;
+  h.stage.append(feature);
+  const previews=new WeakMap<Treasure,ReturnType<typeof encounter>>();
+  function visitor(){
+    feature.hidden=true;
+    if(h.quiet()||h.guiding?.()||!G?.on()||plan.mode==='cruise'||light()||opening)return;
+    const map=h.map?.gl();
+    if(!map?.project)return;
+    const w=h.stage.clientWidth,height=h.stage.clientHeight;
+    if(height<530)return;
+    const visible=treasures.filter(t=>!t.found && !t.id.startsWith('drive:')).slice(0,20);
+    for(const t of visible){
+      let point;
+      try{point=map.project([t.lon,t.lat]);}catch{return;}
+      const {x,y}=point;
+      if(!(x>44&&x<w-44&&y>200&&y<height-215) || Math.hypot(x-w/2,y-height*.58)<132)continue;
+      if(!previews.has(t)){
+        const config=configFrom(G.config() as any);
+        previews.set(t,encounter(plan,t.type,G.saved.get(),new Date(),h.rand,id=>config.enabled?.[id]!==false && (config.loot[t.rarity]?.[id]??0)>0));
+      }
+      const e=previews.get(t);
+      if(!e)continue;
+      if(feature.dataset.art!==e.art){
+        feature.dataset.art=e.art;
+        const image=document.createElement('span');
+        Object.assign(image.style,sprite(e.art));
+        const label=document.createElement('b');
+        label.textContent='Game';
+        feature.replaceChildren(image,label);
+      }
+      feature.style.color=e.night?'#22243e':({crystal:'#225474',guardian:'#286149',dinosaur:'#8a4726',fossil:'#704231'}[e.seasonal]??'#225474');
+      feature.style.transform='translate('+Math.round(x-29)+'px,'+Math.round(y-107)+'px)';
+      feature.hidden=false;return;
+    }
+  }
   const redraw = () => layer.set(lastSetting === 'off' ? [] : treasures.filter(t => !t.found || t.opening));
   const pill = dayPill(h.stage);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -511,7 +562,9 @@ function make(h: Host) {
   /** Twice a second: contact (along the stretch driven, so speed never skips one), the approach, the sparkle, the zoom. */
   function nearTick() {
     const at = h.position?.() ?? null, c = cfg(h.treasureConfig?.());
+    feature.hidden=true;
     if (!at || !h.mapTreasures || h.mapTreasures() === 'off') { spark?.stop(); spark = null; prevAt = at; return; }
+    visitor();
     if (!mapFind) { const t = reachedAlong(prevAt, at, treasures, c.collectMetres); if (t) { t.found = true; t.opening = true; mapFind = t; } }
     if (!mapShiny) { const t = spotted(at, treasures); if (t) { t.told = true; mapShiny = t; } }
     if (!mapNear) { const t = approaching(at, prevAt, treasures); if (t) { t.near = true; mapNear = { t, at: h.now() }; } }
@@ -607,6 +660,19 @@ function make(h: Host) {
     if (mapNear) return 'near';
     if (mapShiny) return 'shiny';
     if (streakDue) return 'streak';
+    if(!extra && now>=nextGame && now>=held && G?.on() && plan.mode!=='cruise'){
+      const cfg=configFrom(G.config() as any);
+      const allowed=(id:string)=>Object.prototype.hasOwnProperty.call(library,id)&&cfg.enabled?.[id]!==false;
+      const first=plan.game && allowed(plan.game)?plan.game:undefined;
+      const game=first||(plan.mode==='expedition'?encounter(plan,'',G.saved.get(),new Date(),h.rand,allowed)?.game:scheduled(plan,turn,allowed));
+      if(game || (!h.position?.() && plan.mode==='adventure' && now>=nextGame+78000)){
+        chestDue={at:now,rarity:'common',game};
+        plan.game='';
+        if(!first)turn++;
+        nextGame=now+120000;
+        return 'chest';
+      }
+    }
     if (!extra) return null;
     if (extra.type === 'hitch') return now >= extra.until ? 'bye' : null;
     if (now - extra.since > GIVE_UP) { endExtra(); return null; }   // no sad line: it just goes
@@ -632,11 +698,28 @@ function make(h: Host) {
       if (c.listening) { card.classList.add('listening'); if (c.meter != null) level(c.meter * 0.02); }
     };
     const gh: GameHost = {
+      theme:plan.mode==='expedition'?plan.theme:undefined,
+      phase:p=>{card.dataset.phase=p;},
+      localWords:!answers && h.localSpeech?.() ? async(ms,expect)=>{
+        const voice=h.v?.();
+        if(!voice || h.quiet() || h.guiding?.())return '';
+        card.classList.add('listening');
+        try{
+          const r=await voice.listen({maxMs:ms,expect,audience:{bands:['4-6'],known:false}});
+          const words=r.transcript?.text??'';
+          const mode=modeCommand(words);
+          if(mode){
+            plan.mode=mode;for(const t of treasures)previews.delete(t);turn=0;nextGame=h.now()+20000;sched.setEnergy(energy());
+            return 'stop game';
+          }
+          return words;
+        }finally{card.classList.remove('listening');level(0);}
+      }:undefined,
       rand: h.rand, now: () => Date.now(), players,   // real time: the two-minute cap and the humming meter are about people, not the simulated clock
       async say(id, more, own) {
         const t = own ?? G.line(id) ?? '';
         text = more && t ? (text + ' ' + t).trim() : t || text; q('.txt').textContent = text;
-        const part=/^mg_(box|sound|fact|teams|rather|bingo|alien)_(intro|finish|[0-9]+[a-d])$/.exec(id);
+        const part=/^mg_(box|sound|fact|teams|rather|bingo|alien|guardian|mystery|twenty|invent|finish)_([a-z0-9]+)$/.exec(id);
         if(part){
           const [,game,step]=part;
           card.dataset.passenger=game;
@@ -647,14 +730,16 @@ function make(h: Host) {
             q('.art').replaceChildren(figure);
           }else q('.art').innerHTML=prizeArt(game);
           const label=q('.sub');
-          label.textContent='';
+          if(!['guardian','twenty','mystery','teams'].includes(game))label.textContent='';
           if(game==='box' && /^\d+[abc]$/.test(step))label.textContent='Clue '+('abc'.indexOf(step.slice(-1))+1)+' of 3';
           if(game==='bingo' && step.endsWith('a'))label.textContent=['🟨 🚗   ·   🐦   ·   🔺','🌉   ·   🌳   ·   🟦','⭕   ·   🔴   ·   🏢'][parseInt(step)-1];
-          if(game==='teams' && /^\d+[ab]$/.test(step))label.textContent=step.endsWith('a')?'Team Kids':'Team Grown-ups';
+          if(game==='teams' && /^\d+[ab]$/.test(step))label.textContent=step.endsWith('a')?'Team Comet • Kids':'Team Orbit • Grown-ups';
+          if(game==='fact' && step.endsWith('a'))label.textContent='TRUE    /    FICTION';
+          if(game==='sound' && step.endsWith('a'))label.textContent='▂ ▅ ▇ ▃ ▆ ▃ ▇ ▅ ▂';
         }
         const start=Date.now();
         await h.clip(id);
-        if(part && (part[2]==='intro'||part[2]==='finish'))await wait(Math.max(0,3100-(Date.now()-start)));
+        if(part && (part[2]==='intro'||part[2]==='finish'||part[1]==='twenty'))await wait(Math.max(0,3100-(Date.now()-start)));
       },
       sayName: async p => { const r = h.riders().find(x => x.id === p.id); if (r) await h.sayName(r); },
       card: draw,
@@ -695,6 +780,7 @@ function make(h: Host) {
       });
     }
     // a Studio item is played with its own game
+    if(!game && plan.mode==='cruise'){await opener?.(null);return false;}
     const cfgG = configFrom(G.config() as any), chosen = chooseChest(gh, { rarity, cfg: cfgG, game, content: game ? item : undefined });
     await opener?.(chosen);   // the chest's opening names what is inside before the game begins
     if (!chosen) return false;
@@ -738,7 +824,7 @@ function make(h: Host) {
         await Promise.all([shown, Promise.race([h.clip(one(REACT[t.rarity])), wait(REVEAL_MS + 900 - 650)])]);   // Juniper reacts
         lastOpening.game = Math.round(performance.now() - t0);
       };
-      const played = await chest(t.rarity, enc, e, undefined, undefined, true, undefined, undefined, opener);
+      const played = await chest(t.rarity, enc, e, plan.mode==='cruise'?undefined:previews.get(t)?.game, undefined, true, undefined, undefined, opener);
       e.kind = 'map'; e.id = t.id;
       if (!played) { const p = prize as (Item & { weight: number }) | null; if (p) { show('map', p.text, { art: (p.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' }); await h.clip(p.voice.say); } await wait(800); }
       await burst;
@@ -827,7 +913,7 @@ function make(h: Host) {
   h.encounters.register<Slot>({
     kind: 'beat', priority: 35,   // after I spy, discoveries and the treasure question; before family games
     check: now => {
-      if (h.quiet()) return null;
+      if (h.quiet() || (plan.mode==='cruise' && now-nextGame<120000)) return null;
       const s = sched.due(now);
       return s && s.category !== 'question' && byCategory(s.category).length ? s : null;
     },
@@ -840,6 +926,7 @@ function make(h: Host) {
       }
       const it = s.category === 'reward' && pool[0]?.data.kind === 'box' ? pool[0] : deck(s.category).draw(pool);
       if (!it) return 'skipped';
+      if(plan.mode==='cruise')nextGame=h.now();
       const d = it.data as D, e: Played = { at: h.now(), category: s.category, id: it.id, kind: d.kind, golden: s.golden };
       played.push(e);
       if (s.golden) { show(d.kind, 'A golden surprise!', { golden: true }); await h.clip('golden1'); }
@@ -861,7 +948,7 @@ function make(h: Host) {
     sched.started(c, e.at);
   });
   h.bus.on('CHALLENGE_COMPLETED', e => {
-    sched.ended(e.at); sched.setEnergy(h.energy());
+    sched.ended(e.at); sched.setEnergy(energy());
     if (e.kind === 'treasure') responded(e.outcome === 'answered' ? true : e.outcome === 'quiet' ? false : null);
   });
   // Sharp turns, hard stops and pulling away hold the next beat for a few seconds.

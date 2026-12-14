@@ -69,6 +69,7 @@ const OWN: Record<string, Make> = {
     }
     return 1.1;
   },
+  roar: call(165,67,1.5,320,9),
   creak: call(460,155,1.45,880,18),
   piano(ctx,out,t) {
     [262,330,392,523].forEach((f,i)=>{

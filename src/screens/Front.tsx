@@ -1,3 +1,5 @@
+import { RidePlan } from './RidePlan';
+import type { Plan } from '../minigames/modes';
 // The front page (Part A): Home before every trip, Grown-ups settings behind a small button, and the first visit.
 // Matches docs/reference/front-page (home.png, grown-ups.png). Parked only: the game draws these before the trip starts
 // and hides them once it does, so nothing here is ever tapped while the car moves.
@@ -26,6 +28,9 @@ export type RiderChoices = {
 export type HomeProps = RiderChoices & {
   riders: Rider[];
   ride: { name: string; paint: () => Promise<HTMLCanvasElement | null> } | null;
+  plan?: Plan;
+  enabled?: Record<string,boolean>;
+  changePlan?: (p:Plan)=>void;
   energy: string;
   onEnergy: (e: string) => void;
   /** Stars, Groo's one currency (right answers, calm driving, cards, kindness), and treasures found so far. */
@@ -280,6 +285,7 @@ export function Home(p: HomeProps) {
             {p.canAdd && <button id="addexplorer" type="button" className="fr-add" onClick={() => open(null)}><Plus />Add explorer</button>}
           </div>
         </div>
+        {p.plan && p.changePlan && <RidePlan plan={p.plan} change={p.changePlan} enabled={p.enabled??{}}/>}
         <div className="fr-card" id="chatty">
           <h2>How chatty is Juniper?</h2>
           <Seg label="How chatty is Juniper" value={p.energy} set={p.onEnergy} list={[{ id: 'calm', text: 'Calm' }, { id: 'lively', text: 'Lively' }, { id: 'nonstop', text: 'Non-stop' }]} />
