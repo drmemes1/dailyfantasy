@@ -31,8 +31,6 @@ export { guide } from '../navigation/guide';
 export function clearHome(el: Element) { roots.get(el)?.unmount(); roots.delete(el); }
 
 // Reuse the same trip-only consent and search form on an already running ride.
-export function planRide(el: HTMLDialogElement, props: Parameters<typeof Planner>[0]) {
-  el.oncancel = e => { e.preventDefault(); props.close(); };
+export function planRide(el: HTMLElement, props: Parameters<typeof Planner>[0]) {
   show(el, <Frame label="GPS directions"><Planner {...props}/></Frame>);
-  el.showModal();
 }
