@@ -1,3 +1,5 @@
+export { visitors } from './wildlife';
+import { attachWildlife, wildlifeCSS } from './wildlife';
 // The sharper map (flag map_style_v2), built into mapstyle.js and fetched by map.js only when the flag is on, so the
 // first map and the start-up scripts are unchanged without it. It builds a MapLibre style from world.json (palette2 and
 // bridges), draws its small pictures on the device at twice the screen's pixels, and runs the few slow touches the
@@ -58,6 +60,9 @@ export function style(o: Opts) {
   src('landuse',cls(['commercial','retail','industrial']),{id:'district',type:'fill',paint:{
     'fill-color':night?'#354455':'#E3D5BF','fill-opacity':0.74}});
   src('landcover', cls(['grass', 'farmland', 'wetland']), { id: 'meadow', type: 'fill', paint: { 'fill-color': c(p, 'meadow') } });
+  if (!simple) src('landcover', cls(['grass','farmland']), {
+    id:'flowers', type:'fill', minzoom:15, paint:{'fill-pattern':'m2field-'+mode}
+  });
   src('landcover', cls(['sand']), { id: 'sand', type: 'fill', paint: { 'fill-color': c(p, 'sand') } });
   src('landcover', cls(['wood', 'forest']), { id: 'wood', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
   src('park', ['all'], { id: 'park', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
@@ -186,6 +191,22 @@ const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647
 /** One small picture for the style, by its id, or null if the id is not one of ours. */
 export function image(id: string, world: any, shift = 0): { data: ImageData; pixelRatio: number; sdf?: boolean; stretchX?: any; stretchY?: any; content?: any } | null {
   const [kind, mode] = id.split('-'), p: P = world.palette2[mode === 'night' ? 'night' : 'day'];
+  if(kind==='m2field'){
+    const k=canvas(192,192), g=k.g, random=seeded(915);
+    for(let i=0;i<42;i++){
+      const x=5+random()*182,y=6+random()*180;
+      g.strokeStyle=mode==='day'?'#73ac5990':'#47978680';
+      g.lineWidth=1.4;
+      g.beginPath();g.moveTo(x-3,y-2);g.lineTo(x,y+2);g.lineTo(x+2,y-3);g.stroke();
+      if(i%3===0){
+        g.fillStyle=mode==='night'?'#bbdbba80':i%2?'#fffce7':'#f8c34d';
+        for(const dx of [-3,1,4]){
+          g.beginPath();g.arc(x+dx,y-4*random(),1.65,0,Math.PI*2);g.fill();
+        }
+      }
+    }
+    return {data:data(k),pixelRatio:PR};
+  }
   if(kind==='m2garden'){
     const k=canvas(384,384),g=k.g,r=seeded(78),dark=mode==='night';
     const oval=(x:number,y:number,w:number,h:number,fill:string)=>{
@@ -313,8 +334,9 @@ const CSS = `
 /** Starts the moving touches on a map. Returns a stop function. */
 export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; simple: () => boolean; game: HTMLElement | null; car: HTMLElement | null }) {
   const timers: number[] = [];
-  if (!document.getElementById('m2css')) { const s = document.createElement('style'); s.id = 'm2css'; s.textContent = CSS; document.head.appendChild(s); }
+  if (!document.getElementById('m2css')) { const s = document.createElement('style'); s.id = 'm2css'; s.textContent = CSS + wildlifeCSS; document.head.appendChild(s); }
   const game = h.game, mapEl = map.getContainer() as HTMLElement;
+  const removeWildlife = attachWildlife(map, h);
   game?.classList.add('mapv2');
   const night = () => { game?.classList.toggle('night', h.mode() === 'night'); };
   night();
@@ -379,7 +401,7 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
       m.classList.toggle('m2up', hit);
     }
   }, 500));
-  return () => { timers.forEach(t => clearInterval(t)); beam?.remove(); moon.remove(); game?.classList.remove('mapv2', 'night'); };
+  return () => { removeWildlife(); timers.forEach(t => clearInterval(t)); beam?.remove(); moon.remove(); game?.classList.remove('mapv2', 'night'); };
 }
 
 /**

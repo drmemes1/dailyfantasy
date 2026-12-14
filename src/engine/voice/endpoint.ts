@@ -19,14 +19,35 @@ export const PAUSE_MS: Record<string, number> = { '4-6': 2000, '7-10': 1600, 'gr
 
 export function createEndpoint(o: EndpointOptions) {
   const pause = PAUSE_MS[o.age ?? ''] ?? 1800, maxSpeech = o.maxSpeechMs ?? 20000;
-  let t = 0, floor = 0, n = 0, hot = 0, quiet = 0, state: Endpoint = 'calibrating', started = -1, lastVoice = -1, peak = 0;
+  let t = 0, floor = 0, hot = 0, quiet = 0, state: Endpoint = 'calibrating', started = -1, lastVoice = -1, peak = 0;
+  const opening: number[] = [];
   return {
     /** Feeds one level (root mean square, 0 to 1) after `dt` ms. Returns the state after it. */
     feed(level: number, dt: number): Endpoint {
       if (state === 'done') return state;
       t += dt; peak = Math.max(peak, level);
-      if (t < 500) { floor += level; n++; return state; }   // the first half second learns the noise of this car
-      if (state === 'calibrating') { floor = n ? floor / n : level; state = 'waiting'; }
+      // Keep levels only. A quick "yes" can finish before calibration does.
+      // Compare adjacent samples to a quieter part of the same first second.
+      if (state === 'calibrating') {
+        opening.push(level);
+        if (t < 500) return state;
+        const base = Math.min(...opening);
+        const threshold = Math.max(0.0015, base * 2);
+        const first = opening.findIndex((v,i) => v > threshold && opening[i+1] > threshold);
+        if (first >= 0) {
+          floor = base;
+          state = 'speaking';
+          started = (first + 1) * dt;
+          let i = opening.length - 1;
+          while (opening[i] <= threshold) i--;
+          lastVoice = (i + 1) * dt;
+          quiet = t - lastVoice;
+          return state;
+        }
+        if (t < Math.min(1000, o.waitMs)) return state;
+        floor = opening.reduce((sum,v) => sum + v, 0) / opening.length;
+        state = 'waiting';
+      }
       const loud = level > Math.max(floor * 1.7, 0.0015);
       if (loud) {
         hot++; quiet = 0; lastVoice = t;

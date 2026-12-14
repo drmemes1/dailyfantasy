@@ -9,7 +9,7 @@ for (const mode of ['day', 'night'] as const) {
     const build = (simple: boolean) => style({ world, mode, simple, glyphs: 'local', attribution: 'credit' });
     const full = build(false), simple = build(true);
     const ids = full.layers.map(l => l.id);
-    for (const id of ['garden', 'curb-shadow', 'shallows', 'glints', 'trees-park', 'trees-landcover']) {
+    for (const id of ['garden', 'flowers', 'curb-shadow', 'shallows', 'glints', 'trees-park', 'trees-landcover']) {
       expect(ids).toContain(id);
       expect(ids.indexOf(id)).toBeLessThan(ids.indexOf('major'));
       expect(simple.layers.some(l => l.id === id)).toBe(false);

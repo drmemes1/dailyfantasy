@@ -7,6 +7,9 @@ import { createEndpoint } from './endpoint';
 import type { Microphone, Heard } from './index';
 
 export type BrowserMic = {
+  close: () => void;
+  active: () => boolean;
+  canRecord: () => boolean;
   /** One listening window. `onLevel` drives the on-screen indicator. */
   window: (o: { waitMs: number; record: boolean; age?: string; onLevel?: (l: number) => void }) => Promise<Heard & { silentMic: boolean }>;
   /** As a Microphone for the voice engine. */
@@ -17,34 +20,39 @@ export async function openMicrophone(ctx: AudioContext): Promise<BrowserMic | nu
   let stream: MediaStream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
   catch { return null; }
-  const src = ctx.createMediaStreamSource(stream), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), an = ctx.createAnalyser();
-  hp.type = 'highpass'; hp.frequency.value = 250; lp.type = 'lowpass'; lp.frequency.value = 3500;
-  an.fftSize = 1024; const buf = new Float32Array(1024);
-  src.connect(hp).connect(lp).connect(an);
-  const level = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
-  const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(m => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m)) || '';
+  const close = () => stream.getTracks().forEach(t => t.stop());
+  const active = () => stream.getAudioTracks().some(t => t.readyState === 'live');
+  try {
+    const src = ctx.createMediaStreamSource(stream), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), an = ctx.createAnalyser();
+    hp.type = 'highpass'; hp.frequency.value = 250; lp.type = 'lowpass'; lp.frequency.value = 3500;
+    an.fftSize = 1024; const buf = new Float32Array(1024);
+    src.connect(hp).connect(lp).connect(an);
+    const level = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
+    let capturing = true;
+    const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(m => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported?.(m)) || '';
 
-  const window: BrowserMic['window'] = ({ waitMs, record, age, onLevel }) => new Promise(done => {
-    const ep = createEndpoint({ waitMs, age }), chunks: Blob[] = [], t0 = performance.now();
-    let rec: MediaRecorder | null = null;
-    if (record && mime) { try { rec = new MediaRecorder(stream, { mimeType: mime }); rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; rec.start(); } catch { rec = null; } }
-    const iv = setInterval(() => {
-      const l = level(); onLevel?.(l);
-      if (ep.feed(l, 100) !== 'done') return;
-      clearInterval(iv);
-      const r = ep.result(), ms = Math.round(performance.now() - t0);
-      if (!rec) { done({ spoke: r.spoke, clip: null, silentMic: r.silentMic }); return; }
-      const keep = r.spoke;
-      rec.onstop = () => done({ spoke: r.spoke, silentMic: r.silentMic, clip: keep && chunks.length ? { audio: new Blob(chunks, { type: mime }), mime, ms } : null });
-      try { rec.stop(); } catch { done({ spoke: r.spoke, clip: null, silentMic: r.silentMic }); }
-    }, 100);
-  });
+    const window: BrowserMic['window'] = ({ waitMs, record, age, onLevel }) => new Promise(done => {
+      const ep = createEndpoint({ waitMs, age }), chunks: Blob[] = [], t0 = performance.now();
+      let rec: MediaRecorder | null = null;
+      if (record && mime) { try { rec = new MediaRecorder(stream, { mimeType: mime }); rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; rec.start(); capturing = true; } catch { capturing = false; rec = null; } }
+      const iv = setInterval(() => {
+        const l = level(); onLevel?.(l);
+        if (active() && ep.feed(l, 100) !== 'done') return;
+        clearInterval(iv);
+        const r = ep.result(), ms = Math.round(performance.now() - t0);
+        if (!rec) { done({ spoke: r.spoke, clip: null, silentMic: r.silentMic }); return; }
+        const keep = r.spoke;
+        rec.onstop = () => done({ spoke: r.spoke, silentMic: r.silentMic, clip: keep && chunks.length ? { audio: new Blob(chunks, { type: mime }), mime, ms } : null });
+        try { rec.stop(); } catch { done({ spoke: r.spoke, clip: null, silentMic: r.silentMic }); }
+      }, 100);
+    });
 
-  return {
-    window,
-    asMicrophone: (age, onLevel) => async ({ maxMs, record }) => {
-      const h = await window({ waitMs: maxMs, record, age: age(), onLevel });
-      return { spoke: h.spoke, clip: h.clip, silentMic: h.silentMic };
-    },
-  };
+    return {
+      close, active, canRecord: () => !!mime && capturing, window,
+      asMicrophone: (age, onLevel) => async ({ maxMs, record }) => {
+        const h = await window({ waitMs: maxMs, record, age: age(), onLevel });
+        return { spoke: h.spoke, clip: h.clip, silentMic: h.silentMic };
+      },
+    };
+  } catch { close(); return null; }
 }
