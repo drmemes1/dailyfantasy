@@ -322,7 +322,17 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="layerlog"></div>
   <button class="pill" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <div id="menu" role="menu">
+    <button id="mainmenu" class="soft" role="menuitem" aria-expanded="false" aria-controls="leavechoice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Main menu</button>
+    <div id="leavechoice" hidden>
+      <p style="margin:4px 6px 12px;font-size:16px">Return home? This ends the ride and directions. Your stars and collection stay saved.</p>
+      <button id="leavegame" class="go" role="menuitem" style="width:100%">End ride and go home</button>
+      <button id="staygame" class="soft" role="menuitem" style="width:100%;margin-top:8px">Stay on map</button>
+    </div>
     <button id="endroute" class="soft" role="menuitem" style="display:none">End directions</button>
+    <div id="micmenu" hidden>
+      <button class="soft" id="micretry" role="menuitem" style="width:100%">Enable microphone</button>
+      <div id="micreason" role="status" style="padding:8px;font-size:15px;line-height:1.35"></div>
+    </div>
     <button id="mgarage" class="soft" role="menuitem"><svg class="ico"><use href="#i-road"/></svg>Garage</button>
     <button id="mbook" class="soft" role="menuitem" style="display:none"><svg class="ico"><use href="#i-chest"/></svg>Collection</button>
     <div id="famrow" style="display:none"><h3>Family time</h3><div id="famgames"></div><button id="famquiet" aria-pressed="false"><span>Quiet time</span></button></div>
@@ -496,11 +506,53 @@ function listen(max,age){
 function audience(who){const rs=(who&&who.who)||Family.eligible();return{bands:rs.map(r=>r.band),known:rs.length>0}}
 const youngest=a=>a.bands.includes('4-6')||!a.known?'4-6':a.bands.includes('7-10')?'7-10':'grown-up';
 let hearAge,onDev=null,micPending=false;
+let micFailure='',micRequest=0;
+const micOff=()=>E.saved.get('mic')==='off';
+function drawMicMenu(){
+  const box=$('#micmenu'),button=$('#micretry'),label=$('#micreason');
+  box.hidden=!!SIM||!!P.get('say');
+  if(box.hidden)return;
+  const ok=mic?.active()&&!micSilent;
+  button.style.display=ok||micOff()?'none':'flex';
+  button.disabled=micPending;
+  button.textContent=micPending?'Waiting for permission…':micFailure||mic?'Retry microphone':'Enable microphone';
+  const reason=micOff()?'Microphone off in Grown-ups. Enable it there before your next ride.':
+    micPending?'Allow microphone access in the browser.':micFailure||
+    (micSilent?'No signal. Retry while parked.':mic&&!mic.active()?'Microphone disconnected.':
+    !mic?'This ride started without microphone access. Enable it for spoken answers.':micStatus());
+  if(label.textContent!==reason)label.textContent=reason;
+}
+async function requestMic(fromMenu){
+  if(micPending||micOff()||!ctx)return;
+  if(fromMenu&&(!parked()||S.round()||S.panel()||document.hidden||!$('#game').classList.contains('menuopen')))return;
+  mic?.close();mic=null;micSilent=false;micPending=true;micFailure='';
+  const id=++micRequest;
+  drawMicMenu();
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  const timeout=setTimeout(()=>{
+    if(id!==micRequest)return;
+    micRequest++;micPending=false;micFailure='No response from the browser. Check mic permission and retry.';drawMicMenu();
+  },30000);
+  let reason='';
+  try{
+    const input=await GrooEngine.openMicrophone(ctx,message=>{reason=message});
+    if(id!==micRequest||micOff()||(fromMenu&&(!parked()||document.hidden))){
+      input?.close();return;
+    }
+    mic=input;
+    if(!mic)micFailure=reason||'Microphone unavailable. Try a passenger device.';
+    else retrySpeech();
+  }catch{if(id===micRequest)micFailure='Microphone unavailable. Try again while parked.'}
+  finally{clearTimeout(timeout);if(id===micRequest){micPending=false;drawMicMenu()}}
+}
+$('#micretry').onclick=()=>void requestMic(true);
 const micStatus=()=>!mic?(micPending?'Waiting for mic permission':passiveRide?'Auto ride · Mic off':'Mic unavailable or off'):
   !mic.active()?'Mic disconnected':!mic.canRecord()?'Sound only · No word recognition':
   micSilent?'No mic signal':onDev?.state()==='ready'?'On-device answers ready':
   onDev?.state()==='loading'?'Loading speech · Sound only':'Sound only · No word recognition';
-const listenLabel=()=>!mic?'Answer together · Mic off':micSilent?'No mic signal · Answer together':
+const listenLabel=()=>!mic?(micOff()?'Mic off in Grown-ups':micPending?'Waiting for mic permission':
+  micFailure?'Mic unavailable · Check menu when parked':passiveRide?'Auto ride · Enable mic when parked':'Answer together · Mic off'):
+  micSilent?'No mic signal · Retry when parked':
   !mic.active()?'Mic disconnected · Answer together':mic.canRecord()&&onDev?.state()==='ready'?'Listening on this device…':'Listening for sound only…';
 // On-device listening (on for everyone, owner's decision, December 2026): one recognizer for the page. The start screen
 // begins the model download while the family gets ready (front.js); until it is ready, listening is loudness only.
@@ -642,6 +694,7 @@ function setParked(){
   const ok=parked()&&!S.round();
   $('#game').classList.toggle('parked',ok);
   $('#enableaudio').hidden=!ok||ctx?.state==='running';
+  if(ok&&$('#game').classList.contains('menuopen'))drawMicMenu();
   if(!ok&&S.panel()==='gps')closePlan();
   if(!ok&&S.panel()==='poi')closePoi();
   if(!ok&&S.panel()==='book')Book.close();
@@ -784,7 +837,24 @@ function openPoi(p){
 }
 // The menu (top corner, parked only): Garage, Collection and family games. The map itself is only for dragging, zooming and
 // tapping treasures or places. Moving off closes the menu and whatever it opened.
-function menu(open){$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
+function showLeave(show){
+  $('#leavechoice').hidden=!show;
+  $('#mainmenu').setAttribute('aria-expanded',String(show));
+}
+$('#mainmenu').onclick=()=>{if(parked()&&!S.round())showLeave($('#leavechoice').hidden)};
+$('#staygame').onclick=()=>menu(false);
+$('#leavegame').onclick=async()=>{
+  const canLeave=()=>parked()&&!S.round()&&!S.panel()&&!document.hidden&&$('#game').classList.contains('menuopen')&&!$('#leavechoice').hidden;
+  if(!canLeave()||$('#leavegame').disabled)return;
+  $('#leavegame').disabled=true;
+  try{
+    await E.saved.flush();
+    if(!canLeave())return;
+    micRequest++;mic?.close();onDev?.unload();clearDirections();
+    location.reload();
+  }finally{$('#leavegame').disabled=false}
+};
+function menu(open){showLeave(false);if(open){drawMicMenu();$('#menu').scrollTop=0;}$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
 $('#menubtn').onclick=()=>menu(!$('#game').classList.contains('menuopen'));
 $('#map').addEventListener('click',()=>menu(false));
 $('#mgarage').onclick=()=>{menu(false);if(!parked()||S.round()||S.panel()||S.exploring())return;S.openPanel('garage');hush();GrooEngine.loadGarage().then(G=>S.panel()==='garage'&&G.trip(closeGarage))};   // garage.js, fetched on the first tap
@@ -922,11 +992,8 @@ async function start(route,auto=false){
   // Start the audio context inside the actual tap before doing any asynchronous work.
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   // Ask from the Start tap, before any network awaits lose the browser gesture.
-  const listen=!auto&&E.saved.get('mic')!=='off';
-  if(listen){
-    micPending=true;
-    GrooEngine.openMicrophone(ctx).then(m=>{mic=m}).catch(()=>{}).finally(()=>{micPending=false});
-  }
+  // Auto-start is passive. Only an explicit parked tap may connect its mic.
+  if(!auto&&!micOff())void requestMic(false);
   const resume=()=>{if(ctx.state==='suspended')ctx.resume().catch(()=>{})};
   resume();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
@@ -969,7 +1036,7 @@ async function start(route,auto=false){
   // Permission can stay pending indefinitely on the car browser. It must never gate GPS or speech.
 
   const said=P.get('say');   // simulated drives: ?say=first|second|... is what the players "say" (nothing leaves the device)
-  if(Flags.on('onDeviceListening')&&listen&&!said)speech().load();else onDev=null;   // already downloading since the start screen
+  if(Flags.on('onDeviceListening')&&!micOff()&&!said)speech().load();else onDev=null;   // already downloading since the start screen
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
       :async o=>{if(mic?.active()){
@@ -991,7 +1058,7 @@ async function start(route,auto=false){
   // The AI layer is its own script (ai.js), fetched only when AI answers are on.
   if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:carToken})}).catch(()=>{});
   tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
-  E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open&&!!mic);if(!e.open&&mic?.active()&&mic.canRecord()&&S.round()&&onDev?.state()==='ready')$('#sttext').textContent='Checking on this device…';if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
+  E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open&&!!mic?.active());if(!e.open&&mic?.active()&&mic.canRecord()&&S.round()&&onDev?.state()==='ready')$('#sttext').textContent='Checking on this device…';if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   // welcomeTiers: greetings by tier (welcome.js), so families aren't told the same thing every trip; otherwise the introduction

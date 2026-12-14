@@ -95,3 +95,9 @@ While parked, open Grown-ups, enable Microphone and tap Test answers. Wait for t
 The game uses the bundled WebAssembly runtime. A failed or stalled Moonshine base load gets a fresh worker with Moonshine tiny. A failed recognizer can retry on a later answer window or reconnection, at most once every two minutes during a ride. If MediaRecorder is unavailable, Web Audio can supply mono samples for the same short, permitted answer windows. The game discards empty local transcripts and gives no answer credit for loudness alone. Hardware permissions, speech clarity and cabin noise still affect recognition.
 
 Run the browser test filtered to “offline answers” with a built game. It blocks the main model, disables MediaRecorder, injects a synthetic microphone and takes the browser offline before testing the compact model.
+
+## Microphone recovery from the map
+
+While parked, open the top-right menu. Automatic rides wait for an explicit tap on **Enable microphone**. **Retry microphone** requests access again after a failed request, disconnection or silent input. If the browser blocks the request or exposes no input to websites, Groo cannot override it. A microphone disabled in Grown-ups stays disabled.
+
+**Main menu → End ride and go home** waits for saved progress, closes the microphone and ends directions. **Stay on map** leaves the ride running. From Home, use **Grown-ups → Test answers** to verify spoken words before starting again.

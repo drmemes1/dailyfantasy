@@ -197,3 +197,27 @@ module.exports.push(['Falcon overhead art keeps the full wings',async (b,U,c)=>{
     c.ok(bounds[2]===bounds[3]&&!p.errs.length,'all ready vehicle previews use the paint renderer');
   }finally{await p.close();}
 }]);
+
+module.exports.push(['Parked menu retries a blocked mic and returns home',async(b,U,c)=>{
+  const p=await open(b,U,'?flags=-onDeviceListening',{before:p=>p.addInitScript(()=>{
+    const get=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    window.micCalls=0;
+    navigator.mediaDevices.getUserMedia=o=>++window.micCalls===1?
+      Promise.reject(new DOMException('blocked','NotAllowedError')):get(o);
+  })});
+  try{
+    await home(p);await p.click('#play');
+    await p.click('#menubtn');
+    c.ok((await p.innerText('#micreason')).includes('access blocked'),'explains blocked microphone access');
+    await p.click('#micretry');
+    await p.waitForFunction(()=>mic?.active());
+    c.ok(await p.evaluate(()=>window.micCalls===2&&!micPending),'parked retry opens the mic in this ride');
+    await p.click('#mainmenu');await p.click('#staygame');
+    c.ok(await p.isVisible('#game')&&await p.evaluate(()=>mic.active()),'cancel leaves ride running');
+    await p.click('#menubtn');await p.click('#mainmenu');
+    await Promise.all([p.waitForEvent('load'),p.click('#leavegame')]);
+    await p.waitForSelector('#play');
+    c.ok(await p.isVisible('#grownups')&&await p.evaluate(()=>!window.micCalls),'returns to Home without requesting the mic again');
+    c.ok(!p.errs.length,'no microphone or menu errors '+p.errs.join(' ').slice(0,120));
+  }finally{await p.close();}
+}]);
