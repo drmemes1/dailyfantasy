@@ -868,7 +868,7 @@ function clearDirections(){
 function beginGuide(route){
   guidedTrip=true;Tiles.memoryOnly();
   if(!mapOn&&W)WorldMap.init($('#map'),W).catch(()=>{});
-  mapOn=true;guidance=GrooScreens.guide(route);
+  mapOn=true;guidance=GrooScreens.guide(route,clearDirections);
   $('#endroute').style.display='flex';$('#ridegps').hidden=true;
 }
 function closePlan(){

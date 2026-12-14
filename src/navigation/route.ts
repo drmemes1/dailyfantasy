@@ -1,14 +1,15 @@
-// Only called after per-ride consent. No proxy, persistence, unprompted search or rerouting.
+// Standard directions use per-ride consent. Only live.ts can request automatic rerouting.
 export type Point = [number, number]; // longitude, latitude
 export type Destination = { label: string; point: Point };
 type Maneuver = { type: string; modifier?: string; exit?: number };
 type Step = { geometry: { coordinates: Point[] }; maneuver: Maneuver; name: string; duration: number };
 type Segment = { a: Point; b: Point; length: number; at: number; step: number };
 export type Route = {
+  live?: import('./live').Live;
   spoken?: boolean; label: string; points: Point[]; segments: Segment[]; metres: number; seconds: number;
   steps: { at: number; instruction: string; seconds: number }[];
 };
-const valid = (p: Point) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
+export const valid = (p: Point) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
 const last = new Map<string, number>();
 async function read(url: URL, signal: AbortSignal) {
   // Queue a recent edit behind the provider limit. Superseded edits never leave this device.

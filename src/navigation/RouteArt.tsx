@@ -19,8 +19,10 @@ export function RouteArt({route}:{route:Route}) {
     <defs><pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.6" fill="#96d1c9"/></pattern></defs>
     <rect width="360" height="166" fill="#def5ef"/><rect width="360" height="166" fill="url(#mesh)"/>
     <g strokeLinejoin="round" strokeLinecap="round" fill="none">
-      {['white','#5244cc'].map((color,i)=><polyline key={color} stroke={color} strokeWidth={i?5:11}
+      {['white',route.live?'#087658':'#5244cc'].map((color,i)=><polyline key={color} stroke={color} strokeWidth={i?5:11}
         points={points.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}/>)}
+      {route.live?.sections.map(({start,end,color},i)=><polyline key={'traffic'+i} stroke={color} strokeWidth="5"
+        points={points.slice(start,end+1).map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}/>)}
       <circle cx={points[0].x} cy={points[0].y} r="8" fill="#12a288" stroke="white" strokeWidth="4"/>
       <g transform={'translate('+end.x+' '+end.y+')'} stroke="#242844" strokeWidth="3"><path d="M0 0V-26L20-19 0-11" fill="#ffb72b"/><circle r="4" fill="white"/></g>
     </g>
