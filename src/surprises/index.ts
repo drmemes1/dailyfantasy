@@ -1,3 +1,4 @@
+import {headphones,soundStyle} from './sound-card';
 import { conversationDeck, familyGaps } from './flow';
 import { readPrompt } from '../minigames/audio';
 import { director,metrics } from '../minigames/director';
@@ -61,6 +62,8 @@ export interface Host {
   silly: () => boolean;
   guiding?: () => boolean;
   audio: () => AudioContext | null;
+  micLabel?:()=>string;
+  turnSpeaking?:()=>boolean;
   quietMs?:()=>number;
   canSay?:(id:string)=>boolean;
   lineAudio?:(id:string,text:string)=>Promise<boolean>;
@@ -267,7 +270,7 @@ function make(h: Host) {
   let extra: Extra | null = null, streak = 0, streakDue = false, streaks = 0;
 
   // ------------------------------------------------------------------ what there is to play
-  const live = () => h.items().filter(i => i.type === 'beat' && i.status === 'published').map(i => ({ ...i, weight: typeof i.data.weight === 'number' ? i.data.weight : 1 }));
+  const live = () => h.items().filter(i => i.id !== 'world-tacos' && i.type === 'beat' && i.status === 'published').map(i => ({ ...i, weight: typeof i.data.weight === 'number' ? i.data.weight : 1 }));
   const categoryOf = (i: Item) => BEAT_KINDS[i.data.kind as Kind] as BeatCategory | undefined;
   let nextToot = 0;
   const byCategory = (c: BeatCategory) => live().filter(i => categoryOf(i) === c && i.weight > 0
@@ -283,7 +286,7 @@ function make(h: Host) {
   const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
   // ------------------------------------------------------------------ the beat card, the map effects and the puff
-  const style = document.createElement('style'); drawBuddy(h.stage); style.textContent = CSS + OPEN_CSS + STAMP_STYLE + rewardStyle; document.head.appendChild(style);
+  const style = document.createElement('style'); drawBuddy(h.stage); style.textContent = CSS + soundStyle + OPEN_CSS + STAMP_STYLE + rewardStyle; document.head.appendChild(style);
   const card = document.createElement('div'); card.id = 'beat'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
   card.innerHTML = '<div class="art" aria-hidden="true"></div><div class="body"><span class="chip"></span><p class="txt"></p><p class="sub"></p>'
     + '<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening… any noise counts</span></div>'
@@ -292,12 +295,17 @@ function make(h: Host) {
   const q = (s: string) => card.querySelector(s) as HTMLElement;
   function show(kind: string, text: string, o: { sub?: string; golden?: boolean; art?: string | null } = {}) {
     const look = LOOK[o.golden ? 'golden' : kind] ?? LOOK.gag, chip = q('.chip');
-    delete card.dataset.passenger;
+    delete card.dataset.passenger;delete card.dataset.sound;
     chip.textContent = look.label; chip.style.color = look.ink; chip.style.background = look.tint;
     q('.txt').textContent = text; q('.sub').textContent = o.sub ?? '';
     const art = o.art === undefined ? look.art : o.art;
     q('.art').textContent = art ?? ''; q('.art').style.background = look.tint;
-    card.classList.toggle('has-art', !!art); card.classList.toggle('golden', !!o.golden);
+    if(kind==='gag'){
+      card.dataset.sound='on';
+      chip.textContent='Juniper';
+      q('.art').innerHTML=headphones;
+    }
+    card.classList.toggle('has-art', !!art||kind==='gag'); card.classList.toggle('golden', !!o.golden);
     card.classList.remove('listening', 'timed'); card.classList.add('on');
   }
   const sub = (t: string) => { q('.sub').textContent = t; };
@@ -305,6 +313,7 @@ function make(h: Host) {
   const SHAPE = [.4, .7, .9, 1, .9, .7, .4];
   const level = (l: number) => card.querySelectorAll<HTMLElement>('.bars i').forEach((b, i) => { b.style.height = Math.round(16 + Math.min(1, l / 0.02) * 30 * SHAPE[i]) + 'px'; });
   async function hear(ms: number): Promise<boolean | null> {
+    q('.bars span').textContent='Listening for sound…';
     card.classList.add('listening');
     try {
       const heard=await h.hear(ms,level);
@@ -369,20 +378,19 @@ function make(h: Host) {
         const variant = ['gag-fart1','gag-fart2','gag-fart3','gag-fart4'].indexOf(it.id);
         const text = ['Pffft! Excuse me, engine!', 'Two toots from the tailpipe!', 'Did the car eat beans?', 'A tiny squeaky toot!'][variant] ?? 'The car just tooted!';
         show('gag',text,{art:null,golden:e.golden}); h.say('The car just tooted!');
-        puff('green'); e.sound = 'fart';
+        if(h.stage.classList.contains('parked'))puff('green'); e.sound = 'fart';
         const ctx = h.audio();
         if (ctx) await play(ctx,'fart',1,variant);
         await wait(1300);
         return;
       }
       const rude = RUDE_SOUNDS.includes(d.sound as never), s = rude && !h.silly() ? d.tame : d.sound;
-      const who = d.blame ? rider() : null, text = it.text.replace(/\{who\}/g, who ? who.name : 'Somebody');
+      const text = it.text.replace(/\{who\}/g, 'Juniper');
       show('gag', text, { art: null, golden: e.golden });
       h.say(text.length > 40 ? 'Silly sound!' : text);
-      if (d.puff && (!rude || h.silly())) puff(d.puff);
+      if (h.stage.classList.contains('parked') && d.puff && (!rude || h.silly())) puff(d.puff);
       e.sound = s; await sound(s);
       await wait(250);
-      if (who) await h.sayName(who);
       await h.clip(it.voice.say);
       await wait(900);
     },
@@ -734,13 +742,17 @@ function make(h: Host) {
       caption:sub,
       localWords:!answers && h.localSpeech?.() ? async(ms,expect)=>{
         const voice=h.v?.();
-        if(!voice || h.quiet() || h.guiding?.())return '';
+        if(!voice || h.quiet() || h.turnSpeaking?.())return '';
+        q('.bars span').textContent=h.micLabel?.()??'Listening…';
         card.classList.add('listening');
         try{
           const started=performance.now();
           const r=await voice.listen({maxMs:ms,expect,audience:{bands:['4-6'],known:false}});
           const words=r.transcript?.text??'';
-          if(r.spoke)stats.listen(performance.now()-started,!!words);
+          if(r.spoke){
+            stats.listen(performance.now()-started,!!words);
+            sub(words?'Heard you!':'I heard a sound, but missed the words.');
+          }
           if(plan.mode==='adventure'&&routeDirector.ask(words))sub('Your pick is coming up!');
           const mode=modeCommand(words);
           if(mode){
@@ -816,7 +828,7 @@ function make(h: Host) {
       nearby, effect,
       rules: G.seen ? g => rulesHeard(G.seen!.get(), players(), g) : undefined,
       heardRules: G.seen ? g => G.seen!.set(heardRules(G.seen!.get(), players(), g)) : undefined,
-      has: id => !!G.line(id),
+      has: id => !!G.line(id) && (h.canSay?.(id)??true),
     };
     if (answers) {   // the Studio's simulator: pretend riders, in real time, with the level meter moving
       let n = 0;
@@ -837,6 +849,9 @@ function make(h: Host) {
     const cfgG = configFrom(G.config() as any);
     if(opener&&game==='guardian'&&!routeDirector.ready(h.now()))game=undefined;
     if(!game&&!routeDirector.ready(h.now()))cfgG.enabled={...cfgG.enabled,guardian:false};
+    if(!game && !answers && h.canSay && !h.canSay('mg_open_common')){
+      game=routeDirector.next(h.now(),id=>cfgG.enabled?.[id]!==false);
+    }
     const chosen = chooseChest(gh, { rarity, cfg: cfgG, game, content: game ? item : undefined });
     await opener?.(chosen);   // the chest's opening names what is inside before the game begins
     if (!chosen) return false;
@@ -1024,6 +1039,22 @@ function make(h: Host) {
               h.say(q('.chip').textContent!);
               await h.clip(key);
               const end=Date.now()+(suffix==='a'?ms:1600);
+              if(suffix==='a'&&h.localSpeech?.()&&!h.turnSpeaking?.()&&!h.quiet()){
+                const v=h.v?.();
+                if(v){
+                  q('.bars span').textContent=h.micLabel?.()??'Listening…';
+                  card.classList.add('listening');
+                  try{
+                    const result=await v.listen({maxMs:Math.min(ms,11000),audience:{bands:['4-6'],known:false}});
+                    const words=result.transcript?.text??'';
+                    if(/^skip( it)?[.!?]?$/i.test(words.trim()))break;
+                    if(result.spoke)sub(!words?'I heard a sound, but missed the words.':
+                      game==='fact'&&/\b(true|fact|false|fiction)\b/i.test(words)?
+                      (/\b(true|fact)\b/i.test(words)?'Vote • True':'Vote • Fiction'):'Heard you!');
+                  }catch{ /* keep the full family turn */ }
+                  finally{card.classList.remove('listening');level(0);}
+                }
+              }
               while(!h.quiet()&&Date.now()<end)await wait(Math.min(300,end-Date.now()));
             }
           }finally{hide();h.say('Watching for treasure');}

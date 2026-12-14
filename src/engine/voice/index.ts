@@ -64,7 +64,8 @@ export type Voice = {
   listen(o: { maxMs: number; expect?: Expect; audience: Audience; encounterId?: string }): Promise<Result>;
 };
 
-export function createVoice(o: { bus: EventBus; mic: Microphone; stt: SpeechToText | null; gate: Gate; now: () => number; timeoutMs?: number; lang?: string }): Voice {
+export function createVoice(o: { bus: EventBus; mic: Microphone; stt: SpeechToText | null; gate: Gate; now: () => number; timeoutMs?: number; firstTimeoutMs?:number; lang?: string }): Voice {
+  let cold=true;
   const timeout = o.timeoutMs ?? 2500;
   const within = <T>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<never>((_, no) => setTimeout(() => no(new Error('slow')), ms))]);
   return {
@@ -78,7 +79,9 @@ export function createVoice(o: { bus: EventBus; mic: Microphone; stt: SpeechToTe
       const plain = (why: string): Result => ({ kind: 'unclear', spoke: heard.spoke, transcript: null, why, silentMic: heard.silentMic });
       if (!heard.spoke || !heard.clip || !stt || !gate.ok) return plain(heard.spoke ? gate.why : 'nobody spoke');
       let t: Transcript;
-      try { t = await within(stt.transcribe(heard.clip, { expected: expect ? [expect.answer, ...(expect.accept || [])] : undefined, lang: o.lang ?? 'en' }), timeout); }
+      // The first inference initializes the local model. Do not extend a cloud request.
+      const deadline=stt.onDevice && cold ? o.firstTimeoutMs??timeout : timeout;
+      try { t = await within(stt.transcribe(heard.clip, { expected: expect ? [expect.answer, ...(expect.accept || [])] : undefined, lang: o.lang ?? 'en' }), deadline); cold=false; }
       catch { return plain('speech-to-text failed'); }
       const u = understand([t.text, ...t.alternatives], expect);
       o.bus.emit({ type: 'VOICE_UNDERSTOOD', kind: u.kind, detail: u.kind === 'command' ? u.command : u.kind === 'topic' ? u.topic : u.kind === 'answer' ? u.verdict : '', provider: t.provider, encounterId: encounterId ?? null, at: o.now() });

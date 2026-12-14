@@ -58,3 +58,14 @@ describe('listening windows', () => {
     expect(calls).toEqual([]);
   });
 });
+
+test('local speech gets extra startup time for the first successful recognition only',async()=>{
+  const stt:SpeechToText={...scriptedSpeech([]),async transcribe(){
+    await new Promise(resolve=>setTimeout(resolve,25));
+    return {text:'elephant',alternatives:[],provider:'on-device',ms:25};
+  }};
+  const voice=createVoice({bus:createBus(),mic:mic(),gate:gate([]),stt,now:()=>0,timeoutMs:2,firstTimeoutMs:1000});
+  const options={maxMs:1000,expect:{answer:'elephant'},audience:kids};
+  expect(await voice.listen(options)).toMatchObject({kind:'answer',verdict:'right'});
+  expect(await voice.listen(options)).toMatchObject({kind:'unclear',why:'speech-to-text failed'});
+});
