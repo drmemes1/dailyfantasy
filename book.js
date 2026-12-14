@@ -65,7 +65,7 @@ const Book = (() => {
   async function render(box) {
     toured();
     const c = collection(), ui = await GrooEngine.loadScreens();
-    ui.book(box, { names: NAMES, cards: c.cards(), owned: c.owned(), progress: c.progress() });
+    ui.book(box, { visitors: window.GrooMapStyle?.visitors?.(), names: NAMES, cards: c.cards(), owned: c.owned(), progress: c.progress() });
   }
   function open() {
     if (!on() || !parked() || S.round()) return;

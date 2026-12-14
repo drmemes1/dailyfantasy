@@ -42,3 +42,15 @@ describe('adaptive listening', () => {
   });
   test('a microphone that gives no sound is noticed', () => expect(run([[0, 10000]], { waitMs: 9000 }).silentMic).toBe(true));
 });
+
+test('a quick reply during calibration is kept, including its first syllable', () => {
+  for (const delay of [0, 100, 300, 500, 700]) {
+    const r = run([[noise, delay], [voice, 300], [noise, 3000]], {waitMs:9000, age:'4-6'});
+    expect(r).toMatchObject({spoke:true, to:delay+300, end:delay+2300});
+  }
+});
+
+test('an isolated opening click or steady fan is not a reply', () => {
+  expect(run([[voice,100],[noise,3000]], {waitMs:2000}).spoke).toBe(false);
+  expect(run([[voice,3000]], {waitMs:2000}).spoke).toBe(false);
+});

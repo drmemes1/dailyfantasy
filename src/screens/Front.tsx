@@ -52,6 +52,7 @@ export type GrownUpsProps = RiderChoices & {
   /** "Say first names", or null when the names pack is switched off. */
   names: boolean | null;
   onNames: (v: boolean) => void;
+  checkVoice?: (status: (text: string) => void) => Promise<void>;
   mic: boolean; onMic: (v: boolean) => void;
   /** Silly sounds (surprises flag), or null when the surprise layer is off. */
   silly: boolean | null; onSilly: (v: boolean) => void;
@@ -365,6 +366,18 @@ function Hold({ on, set }: { on: boolean; set: (v: boolean) => void }) {
     <i ref={bar} /><span>{on ? 'Turn off' : 'Hold to turn on'}</span></button>;
 }
 
+function AnswerCheck({ check }: { check: NonNullable<GrownUpsProps['checkVoice']> }) {
+  const [status, setStatus] = useState('While parked, try one answer. Audio stays here and is discarded.');
+  const [busy, setBusy] = useState(false);
+  return <div className="fr-row">
+    <span className="t"><b>On-device answers</b><small role="status">{status}</small></span>
+    <div className="fr-btns"><button id="voicecheck" type="button" disabled={busy} onClick={async () => {
+      setBusy(true);
+      try { await check(setStatus); } finally { setBusy(false); }
+    }}>{busy ? 'Testing…' : 'Test answers'}</button></div>
+  </div>;
+}
+
 export function GrownUps(p: GrownUpsProps) {
   const [done, setDone] = useState<'replay' | 'reset' | null>(null);
   const { open, form } = useRiderForm(p);
@@ -382,6 +395,7 @@ export function GrownUps(p: GrownUpsProps) {
           <Switch id="nameson" on={p.names} set={p.onNames} label="Say first names" /></div>}
         <div className="fr-row"><span className="t"><b>Microphone</b><small>Lets Juniper hear when someone answers. It listens only while a question waits for an answer, with the sound bars showing.</small></span>
           <Switch id="micon" on={p.mic} set={p.onMic} label="Microphone" /></div>
+        {p.mic && p.checkVoice && <AnswerCheck check={p.checkVoice} />}
         {p.silly != null && <div className="fr-row"><span className="t"><b>Silly sounds</b><small>Toots and burps between questions. Turn off for boings and squeaks instead. Every sound fades in and stays quieter than Juniper.</small></span>
           <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Silly sounds" /></div>}
         {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and stars at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>

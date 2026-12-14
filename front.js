@@ -34,7 +34,64 @@ const Front = (() => {
     return { name: (paint ? paint + ' ' : '') + shape.name, paint: () => Cars.paint(shape.id, 'side', r.paint) };
   }
 
+  // Explicit pre-trip check. No game events, cloud provider, transcript display or saved clip.
+  let cancelCheck = () => {};
+  async function checkVoice(status) {
+    if (started || view !== 'grown' || E.saved.get('mic') === 'off' || watch?.driving()) return;
+    let audio, input, cancelled = false, finish, timer;
+    const stop = new Promise(resolve => { finish = resolve; });
+    const release = () => {
+      cancelled = true;
+      input?.close();
+      if (audio && audio.state !== 'closed') audio.close().catch(()=>{});
+      clearTimeout(timer);
+      finish();
+    };
+    cancelCheck = () => { status('Test stopped. Try again while parked.'); release(); };
+    window.addEventListener('pagehide', cancelCheck);
+    const run = async () => {
+      const local = speech();
+      if (local.state() === 'failed') local.unload();
+      if (local.state() !== 'ready') {
+        status('Preparing on-device speech. The first download can take a few minutes. Mic off.');
+        const ready = await local.load();
+        if (cancelled) return;
+        // Keep getUserMedia and AudioContext inside a fresh tap, even after a long download.
+        return status(ready ? 'Ready. Tap Test answers to open the microphone.' : 'Speech model unavailable. Check your connection and retry.');
+      }
+      status('Allow microphone access to test an answer.');
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume().catch(()=>{});
+      input = await GrooEngine.openMicrophone(audio);
+      if (cancelled) { input?.close(); return; }
+      if (!input) return status('No microphone access. Check browser permissions and try again.');
+      if (!input.canRecord()) return status('This browser can detect sound only. Play together without word recognition.');
+      status('Listening now. Say “elephant”.');
+      const result = await input.window({waitMs:7000, age:'grown-up', record:true});
+      input.close();
+      if (cancelled) return;
+      if (result.silentMic) return status('No microphone signal. Check the input or try a passenger device.');
+      if (!result.spoke) return status('No clear voice detected. Try again closer to the microphone.');
+      if (!result.clip) return status('Sound detected, but this browser could not capture the word.');
+      status('Checking the answer on this device…');
+      const heard = await local.transcribe(result.clip, {lang:'en'});
+      if (!cancelled) status(GrooEngine.matchAnswer(heard.text,{answer:'elephant'}).verdict === 'right'
+        ? 'Heard “elephant” on this device. Ready to play!'
+        : 'Sound detected. Try saying “elephant” again.');
+    };
+    try {
+      timer = setTimeout(()=>{status('Test timed out. Check permissions and connection, then retry.');release();}, speech().state()==='ready' ? 45000 : 180000);
+      await Promise.race([run(),stop]);
+    } catch { if (!cancelled) status('Could not check speech on this device. Try again.'); }
+    finally {
+      window.removeEventListener('pagehide', cancelCheck);
+      cancelCheck = () => {};
+      release();
+    }
+  }
+
   function show(which) {
+    cancelCheck();
     view = which;
     $('#setup').style.display = 'block';
     $('#home').style.display = which === 'grown' ? 'none' : 'block';
@@ -86,7 +143,8 @@ const Front = (() => {
       ...choices(),
       riders: Family.riders(),
       names: on('rollCall') && on('namesPack') ? Family.namesOn() : null, onNames: v => { Family.setNames(v); drawGrown(); },
-      mic: E.saved.get('mic') !== 'off', onMic: v => { v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
+      checkVoice: on('onDeviceListening') ? checkVoice : undefined,
+      mic: E.saved.get('mic') !== 'off', onMic: v => { cancelCheck(); v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
       silly: on('surprises') ? E.saved.get('surprises').silly !== 'off' : null, onSilly: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), silly: v ? 'on' : 'off' }); drawGrown(); },
       welcome: on('welcomeTiers'), onWelcome: a => GrooEngine.loadWelcome().then(w => w[a](E.saved)),
       tester: (t => t || on('accounts') || on('devicePairing') ? t : null)((E.saved.get('tester').until || 0) > Date.now()),   // tester mode
@@ -127,6 +185,7 @@ const Front = (() => {
   function check() {
     if (!watch) return;
     const locked=!unlocked();
+    if (locked || watch.driving()) cancelCheck();
     // Returning families can leave Home on screen and drive away. Never open a
     // microphone, accept routing consent or use a paid voice pass automatically.
     if (locked && watch.driving() && watch.status().usable && watch.fix()?.mph >= 5
