@@ -12,6 +12,7 @@
 //   change of voice or model (a full re-record) is announced with its total cost before anything is recorded.
 // - The game picks the recordings up at its next build (tools/voice_clips.py); ordinary trips skip missing clips.
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { rideBatch } from './ride-batch';
 import { can } from './api';
 import type { Ctx } from './catalog';
 import { attempt, card, empty, h, modal, stat, succeeded, table, toast } from './ui';
@@ -200,10 +201,12 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   const around = (t: Todo) => { const i = at.get(t.key); if (t.kind === 'name' || i == null) return {};
     return { previous: order[i - 1]?.text, next: order[i + 1]?.text }; };
   // The recording run, shared by this month's plan and the free choice below.
+  const ride = manage && marks && recorded && left && reserve>=3000 ? await rideBatch(d.lines,p.todo,m) : null;
   const progress = h('div', { class: 'progress' });
   let stop = false, busy = false;
   const run = async (t: Todo[]) => {
     if (busy) return;
+    const limited=t===ride?.selection;
     stop = false; busy = true;
     const halt = h('button', { class: 'quiet small', onclick: () => { stop = true; } }, 'Stop');
     let done = 0, spent = 0, failed = 0;
@@ -212,10 +215,11 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     progress.replaceChildren(bar, note, halt);
     for (let i = 0; i < t.length && !stop;) {
       const chunk: Todo[] = []; let c = 0;
-      while (i < t.length && chunk.length < 20 && c + t[i].text.length <= 5000) { c += t[i].text.length; chunk.push(t[i++]); }
+      while (i < t.length && chunk.length < (limited?8:20) && c + t[i].text.length <= 5000) { c += t[i].text.length; chunk.push(t[i++]); }
       if (!chunk.length) chunk.push(t[i++]);   // a line over 5,000 characters is refused by the server, and listed as failed
       try {
-        const res = await api.record(chunk.map(x => ({ key: lineKey(x), text: x.text, final: x.final, ...around(x) })));
+        const res = await api.record(chunk.map(x => ({ key: lineKey(x), text: x.text, final: x.final, ...(limited?{}:around(x)) })));
+        if(limited && (res.length!==chunk.length || res.some(r=>r.status==='failed')))stop=true;
         for (const r of res) { if (r.status === 'failed') failed++; else if (r.status === 'recorded') spent += creditsOf(chunk.find(x => lineKey(x) === r.key) ?? { text: '', final: false }, m); }
       } catch (e: any) { stop = true; toast(e?.message ?? String(e), true); break; }   // the server refuses past the reserve: stop there
       done += chunk.length; bar.value = done;
@@ -302,6 +306,14 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
       ? h('button', { class: 'quiet', id: 'pilot-record', onclick: () => confirm(batch, samplesReady ? 'Record the remaining pilot lines?' : 'Record only these samples?',
           h('div', {}, ...batch.map(l => h('p', {}, l.text)))) }, (samplesReady ? 'Review remaining pilot lines (' : 'Review samples (') + batch.length + ')')
       : null), playback);
+
+  const rideCard=ride && left && ride.remaining.length ? card('Family ride recordings',
+    h('p',{},ride.remaining.length+' of 253 reviewed scripts left. The first three are recorded separately for playback checks.'),
+    left.remaining-reserve>=ride.remaining.reduce((n,t)=>n+Math.ceil(t.text.length/2),0)
+      ? h('button',{class:'quiet',onclick:()=>confirm(ride.selection,'Record family ride scripts?',
+        h('details',{},h('summary',{},'Review exact lines'),...ride.selection.map(l=>h('p',{},l.key+' · '+l.text))))},
+        'Review family ride ('+ride.selection.length+')')
+      : h('p',{},'Not enough credits above the reserve.')) : null;
 
   // This month's plan, in the owner's order, within the credits free to record.
   const mp = monthPlan(p.todo, left?.remaining ?? m.planCredits, reserve, m);
@@ -425,7 +437,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   draw();
   const lines = card('Lines', h('p', { class: 'muted' }, `${int(d.lines.length)} lines and names. Final lines use the best model; drafts the fast one. Marking a line final queues its best-model recording.`), search, list);
 
-  return h('div', {}, head, credits, sampleCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
+  return h('div', {}, head, credits, sampleCard, rideCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
 }
 type MonthRow = ReturnType<typeof monthPlan>['steps'][number];
 
