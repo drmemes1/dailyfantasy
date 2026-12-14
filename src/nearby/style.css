@@ -1,0 +1,40 @@
+@import '@fontsource/fredoka/latin-600.css';
+@import '@fontsource/figtree/latin-700.css';
+*{box-sizing:border-box}
+body{margin:auto;padding:0 4vw 18px;max-width:1450px;background:#edf5f4;color:#252542;font:700 18px Figtree,sans-serif;text-align:center}
+header,main,#sky,#story,#dial{display:flex;align-items:center;justify-content:center}
+header{height:88px;justify-content:space-between}
+strong,h1,button,#stars{font:600 26px Fredoka,sans-serif}
+strong{font-size:37px}i{color:#f3a52a;font-style:normal}
+#stars,#range{background:#fff3ce;color:#784718;border-radius:40px;padding:9px 18px}
+main{gap:22px;align-items:stretch}
+#sky,#story{border-radius:32px;flex:1;min-width:0;flex-direction:column}
+#sky{background:radial-gradient(circle,#173d64,#142442);padding:24px;gap:22px}
+#dial{position:relative;width:min(100%,57vh);aspect-ratio:1;border:2px solid #a8fbe3;border-radius:50%;background:repeating-radial-gradient(circle,#52d4b90d 0 calc(11.78% - 1px),#7acfc84d 11.78%),linear-gradient(transparent 49.8%,#72d5c555 50%,transparent 50.2%),linear-gradient(90deg,transparent 49.8%,#72d5c555 50%,transparent 50.2%)}
+#dial b{position:absolute;top:-12px;background:#183653;color:#a8fbe3;padding-inline:6px}
+#you{font-size:32px;z-index:1;filter:drop-shadow(0 0 8px white)}
+#pins img{position:absolute;transform:translate(-50%,-50%);width:16%;height:16%;object-fit:contain;filter:drop-shadow(0 3px 3px #091838)}
+#range{font-size:15px;background:#27476a;color:#e0fbff}
+#story{background:white;padding:34px}
+#trip,#setup{width:100%;max-width:460px}
+small{color:#5941c9;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(30px,3vw,48px);line-height:1.05;margin:12px 0}
+p,footer{color:#525876;line-height:1.45;text-wrap:balance}
+button,select{width:100%;border-radius:18px;padding:14px;margin-top:12px;border:none;color:#4e3bb4;background:#f0edff;font-size:21px}
+button{cursor:pointer}button:disabled{opacity:.45}
+#start{color:white;background:#5941c9}
+select{background:white;color:#252542;border:2px solid #dadbee;font:inherit}
+footer,a{font-size:14px;margin-top:15px}a{display:inline-block}
+#art{width:70%;height:clamp(138px,26vh,265px);object-fit:contain;margin:14px auto;display:block}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ header{height:62px;font-size:14px}strong{font-size:25px}#stars{font-size:19px;padding:6px 12px}
+ main{flex-direction:column;gap:12px}#sky,#story{padding:18px;border-radius:24px}
+ #sky{gap:8px}#dial{width:min(100%,29svh)}#range{font-size:12px;padding:5px 10px}
+ #sky:has(+ #story #setup:not([hidden])){display:none}
+ body{font-size:16px}#you{font-size:22px}#art{height:125px;margin:6px auto}
+}
+#postcards{display:flex;justify-content:center;gap:2%}
+#postcards img{width:21%;height:clamp(64px,11vh,100px);object-fit:contain}
+#postcards img:nth-child(odd){transform:rotate(-6deg)}
+#postcards img:nth-child(even){transform:rotate(6deg)}
