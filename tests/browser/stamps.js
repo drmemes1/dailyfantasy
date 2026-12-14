@@ -13,7 +13,21 @@ module.exports = [['Trip stamps and silly sound limits', async (b,U,c) => {
     });
     c.ok(state[0].length===1 && state[0][0].count===2 && !JSON.stringify(state[0]).includes('<b>'),'album totals by category without place names');
     c.ok(state[1]==='<b>Bridge</b>' && !state[2] && state[3]===1,'one stamp at a time and place labels stay plain text');
+    const hatch=await p.evaluate(async()=>{
+      const X=await GrooEngine.loadSurprises(),stage=document.querySelector('#game');
+      const find=()=>X.stamp(stage,'park','Park');
+      const before=X.buddies().friends.length;
+      find();
+      const first=stage.querySelector('.hatch strong')?.textContent;
+      for(let i=0;i<8;i++)find();
+      X.equipBuddy(8);
+      return [before,first,X.buddies().friends.length,X.buddies().selected];
+    });
+    c.ok(hatch.join('|')==='0|Sprig joined the ride!|3|2','every three finds hatch a new buddy, capped at three');
     await p.click('#opengarage');
+    await p.click('#ride-buddies button:first-child');
+    await p.waitForSelector('#ride-buddies button:first-child[aria-pressed="true"]');
+    c.ok(await p.evaluate(()=>Array.from(document.querySelectorAll('#ride-buddies img')).every(i=>i.naturalWidth>0) && document.querySelector('#next .buddy b').textContent==='Sprig'),'art loads and Garage equips the chosen travel buddy');
     c.ok((await p.innerText('#trip-stamps')).includes('Bridge × 2'),'garage shows this ride’s stamps');
     await p.reload(); await home(p);
     const results=await p.evaluate(async()=>{
@@ -31,7 +45,7 @@ module.exports = [['Trip stamps and silly sound limits', async (b,U,c) => {
       const ready=due();
       if (ready) await beat.run(beat.check(time));
       time+=299999;const early=due();time++;const later=due();
-      await ctx.close();return [X.album().length,a,b,d,ready,early,later,sounds];
+      await ctx.close();return [X.album().length+X.buddies().friends.length,a,b,d,ready,early,later,sounds];
     });
     c.ok(results[0]===0,'no saved trip stamp history');
     c.ok(!results[1]&&!results[2]&&!results[3],'no fart in quiet time, during guidance or with silly sounds off');

@@ -15,6 +15,8 @@ import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
+import { drawBuddy, advance, celebrate } from './buddies';
+export { buddies, equipBuddy } from './buddies';
 import { STAMP_STYLE } from './stamps';
 export { stamp, album } from './stamps';
 import { play, type Sound } from './sounds';
@@ -243,7 +245,7 @@ function make(h: Host) {
   const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
   // ------------------------------------------------------------------ the beat card, the map effects and the puff
-  const style = document.createElement('style'); style.textContent = CSS + OPEN_CSS + STAMP_STYLE; document.head.appendChild(style);
+  const style = document.createElement('style'); drawBuddy(h.stage); style.textContent = CSS + OPEN_CSS + STAMP_STYLE; document.head.appendChild(style);
   const card = document.createElement('div'); card.id = 'beat'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
   card.innerHTML = '<div class="art" aria-hidden="true"></div><div class="body"><span class="chip"></span><p class="txt"></p><p class="sub"></p>'
     + '<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening… any noise counts</span></div>'
@@ -711,6 +713,8 @@ function make(h: Host) {
       e.kind = 'map'; e.id = t.id;
       if (!played) { const p = prize as (Item & { weight: number }) | null; if (p) { show('map', p.text, { art: (p.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' }); await h.clip(p.voice.say); } await wait(800); }
       await burst;
+      const friend=advance(h.stage);
+      if(friend) celebrate(h.stage,friend);
     } finally { t.opening = false; opening = false; redraw(); }
   }
   async function follow(what: string, enc: string, e: Played) {
