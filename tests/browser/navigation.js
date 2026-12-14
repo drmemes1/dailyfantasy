@@ -117,3 +117,30 @@ module.exports.push(['Driving away from Home starts a passive ride',async(b,U,c)
     c.ok(await p.evaluate(()=>!window.askedForMic && !document.querySelector('#guidance') && document.querySelector('#parkwait').hidden && !document.querySelector('#game.parked')),'motion starts a ride without mic, route or setup controls');
   }finally{await p.close();}
 }]);
+
+module.exports.push(['Answer timing and interrupted prompts',async(b,U,c)=>{
+  const p=await open(b,U,'?sim=none&flags=-onDeviceListening');
+  try{
+    await home(p);
+    const result=await p.evaluate(async()=>{
+      // Exercise the actual page helpers without ever opening a microphone.
+      await GrooEngine.loadTogether();
+      const start=performance.now();
+      await listen(350);
+      const elapsed=performance.now()-start;
+      let plays=0, speaking=false, overlap=false;
+      ctx={state:'running'};
+      guidance={speaking:()=>speaking,remove:()=>{}};
+      player={play:async buf=>{
+        if(speaking || !buf.byteLength)overlap=true;
+        structuredClone(buf,{transfer:[buf]}); // Web Audio detaches its input
+        if(++plays===1){turnCount++;speaking=true;setTimeout(()=>{speaking=false},120);}
+      }};
+      await playBuf(new ArrayBuffer(20));
+      guidance=null;
+      return {elapsed,plays,overlap};
+    });
+    c.ok(result.elapsed>=320 && result.elapsed<3000,'mic-off wait respects the requested answer window');
+    c.ok(result.plays===2 && !result.overlap,'a recorded prompt resumes once, after the spoken turn');
+  }finally{await p.close();}
+}]);

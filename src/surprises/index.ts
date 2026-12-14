@@ -1,3 +1,4 @@
+import { conversationDeck, familyGaps } from './flow';
 import { readPrompt } from '../minigames/audio';
 import { director,metrics } from '../minigames/director';
 import { artFor,flourish,rewardCard,rewardStyle } from '../minigames/presentation';
@@ -18,7 +19,7 @@ import type { EventBus } from '../engine/events';
 import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
-import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
+import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot } from '../engine/beats/scheduler';
 import { encounter } from '../minigames/world';
 import { initialPlan, modeCommand, scheduled, library, type Plan } from '../minigames/modes';
 import { objects } from '../minigames/games/passengers';
@@ -60,6 +61,8 @@ export interface Host {
   silly: () => boolean;
   guiding?: () => boolean;
   audio: () => AudioContext | null;
+  quietMs?:()=>number;
+  canSay?:(id:string)=>boolean;
   lineAudio?:(id:string,text:string)=>Promise<boolean>;
   clip: (id: string) => Promise<void>;
   say: (status: string) => void;
@@ -255,7 +258,8 @@ function make(h: Host) {
   const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
   const energy=()=>plan.mode==='cruise'?'calm' as const:h.energy();
   let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game?70000:12000),turn=0;
-  const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: gapsFrom(h.pacing?.()) });
+  const conversation=conversationDeck(h.rand);
+  const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: familyGaps(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
   const watch = createMotionWatch();
@@ -302,7 +306,11 @@ function make(h: Host) {
   const level = (l: number) => card.querySelectorAll<HTMLElement>('.bars i').forEach((b, i) => { b.style.height = Math.round(16 + Math.min(1, l / 0.02) * 30 * SHAPE[i]) + 'px'; });
   async function hear(ms: number): Promise<boolean | null> {
     card.classList.add('listening');
-    try { return await h.hear(ms, level); } finally { card.classList.remove('listening'); level(0); }
+    try {
+      const heard=await h.hear(ms,level);
+      if(heard===null){card.classList.remove('listening');await wait(ms);}
+      return heard;
+    } finally { card.classList.remove('listening'); level(0); }
   }
   /** Waits ms of game time (simulated drives run faster), filling the progress bar. */
   async function timed(ms: number, label: string) {
@@ -721,6 +729,7 @@ function make(h: Host) {
     };
     const gh: GameHost = {
       theme:plan.mode==='expedition'?plan.theme:undefined,
+      guiding:h.guiding,
       phase:p=>{card.dataset.phase=p;},
       caption:sub,
       localWords:!answers && h.localSpeech?.() ? async(ms,expect)=>{
@@ -997,6 +1006,30 @@ function make(h: Host) {
       const it = s.category === 'reward' && pool[0]?.data.kind === 'box' ? pool[0] : deck(s.category).draw(pool);
       if (!it) return 'skipped';
       if(plan.mode==='cruise')nextGame=h.now();
+      // A silent dare can otherwise occupy a full minute without any instructions.
+      if(G?.on() && plan.mode==='adventure' && h.canSay && !h.canSay(it.voice.say) &&
+        (['shout','voice','wyr','dare'].includes(it.data.kind as string) ||
+         ((h.quietMs?.()??0)>18000 && it.data.sound!=='fart'))){
+        const cfg=configFrom(G.config() as any);
+        const turn=conversation(id=>!!G.line(id)&&!!h.canSay?.(id),game=>cfg.enabled?.[game]!==false);
+        if(turn){
+          const {id,game,ms}=turn;
+          played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});
+          try{
+            for(const suffix of ['a','b']){
+              if(h.quiet())break;
+              const key=id+suffix, text=G.line(key)!;
+              show('wyr',text,{art:game==='fact'?'🔎':game==='alien'?'👽':'🪐',golden:s.golden});
+              q('.chip').textContent=library[game as keyof typeof library];
+              h.say(q('.chip').textContent!);
+              await h.clip(key);
+              const end=Date.now()+(suffix==='a'?ms:1600);
+              while(!h.quiet()&&Date.now()<end)await wait(Math.min(300,end-Date.now()));
+            }
+          }finally{hide();h.say('Watching for treasure');}
+          return 'done';
+        }
+      }
       const d = it.data as D, e: Played = { at: h.now(), category: s.category, id: it.id, kind: d.kind, golden: s.golden };
       played.push(e);
       if (s.golden) { show(d.kind, 'A golden surprise!', { golden: true }); await h.clip('golden1'); }
