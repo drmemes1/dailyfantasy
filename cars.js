@@ -32,7 +32,10 @@ const Cars = (() => {
   }
   // Livery uses the existing body mask, preserving windows, tyres and highlights.
   function livery(g, w, h, id) {
-    if (id === 'comet') {
+    if(id==='grove'){
+      g.fillStyle='#135547';g.fillRect(0,0,w,h);
+      g.fillStyle='#f5c24d';g.fillRect(0,h*.42,w,h*.12);g.fillRect(0,h*.58,w,h*.025);
+    } else if (id === 'comet') {
       g.fillStyle = '#fff7d1';
       for (const x of [.35,.47]) {
         g.beginPath(); g.moveTo(x*w,0); g.lineTo((x+.075)*w,0);
@@ -70,7 +73,7 @@ const Cars = (() => {
   async function paint(shape, view, colour, wrap) {
     if (wrap == null && window.GrooEngine && typeof E !== 'undefined' && E.wallet) {
       const selected = ride().wrap;
-      if (selected && E.wallet.bought().includes('upgrade:' + selected)) wrap = selected;
+      if (selected && (E.wallet.bought().includes('upgrade:' + selected) || (selected==='grove' && ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id))))) wrap = selected;
     }
     if (shape === 'draw') {
       const url = drawing(); if (!url) return simple(view, colour);

@@ -2,7 +2,7 @@ import type { Plan } from './modes';
 import type { MiniSaved } from './engine';
 
 const themes:Record<string,string[]>={
-  Dinosaurs:['finish','sound','teams'],Wildlife:['guardian','sound','fact'],Space:['alien','rather','invent'],
+  Dinosaurs:['finish','sound','teams','guardian'],Wildlife:['guardian','sound','fact'],Space:['alien','rather','invent','guardian'],
   Engineering:['invent','box','twenty'],Oceans:['twenty','sound','bingo'],
 };
 export const emblem:Record<string,string>={finish:'dinosaur',guardian:'guardian',alien:'alien',box:'box',teams:'fossil',mystery:'mystery',invent:'invent',sound:'crystal',twenty:'compass',fact:'fossil',rather:'alien',bingo:'compass'};

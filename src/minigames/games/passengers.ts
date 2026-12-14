@@ -29,6 +29,11 @@ function activity(id:string,title:string,art:string,count:number,seconds:number,
       }:undefined,
       react:(text)=>{
         const words=text.split(/[^a-z]+/);
+        if(id==='rather'){
+          const choices=[['dinosaur','spaceship'],['glitter','bubbles'],['treehouse','sea'],['fly','animals'],['spaghetti','pancakes']][n-1];
+          const vote=choices.find(word=>words.includes(word));
+          if(vote)return {caption:'Family pick • '+vote,reply:ctx.rand()<.45?'mg_rather_'+(vote===choices[0]?'left':'right'):line+n+'b'};
+        }
         const accepts=answers(id,n);
         if(id==='sound'&&n===8)return {done:words.includes('cow')&&words.includes('piano')};
         if(id==='fact' && /\b(fact|fiction|true|false)\b/.test(text))return {caption:/\b(fact|true)\b/.test(text)?'Vote • True':'Vote • Fiction'};
@@ -74,11 +79,12 @@ teams.round=(n,p,ctx)=>{
 };
 const fact=activity('fact','Fact or Fiction?','🔎',9,9);
 fact.pick=ctx=>pickOne(ctx.rand,ctx.players?.some(p=>p.level==='hard')?[3,5,6,7,8]:[1,2,3,4,6,9]);
-const bingo=activity('bingo','Real-World Bingo','👀',3,10);
+const bingo=activity('bingo','Real-World Bingo','👀',4,10);
 const boardRows=[
   [['yellow car','yellow vehicle'],['bird','pigeon','crow'],['triangle','triangular']],
   [['bridge'],['tree'],['blue sign']],
   [['circle','round'],['red'],['tall','taller','building','tower']],
+  [['yellow'],['circle','round'],['truck','bus','lorry','six wheels']],
 ];
 const boardRound=bingo.round;
 bingo.round=(n,p,ctx)=>{
@@ -91,12 +97,24 @@ bingo.round=(n,p,ctx)=>{
     return {done,caption:done?'Bingo! All three!':found.size?found.size+' of 3 spotted • Keep looking!':undefined};
   }};
 };
-bingo.pick=ctx=>ctx.nearby().some(p=>p.kind==='bridge')?2:pickOne(ctx.rand,[1,2,3]);
+bingo.pick=ctx=>ctx.nearby().some(p=>p.kind==='bridge')?2:pickOne(ctx.rand,[1,2,3,4]);
+const alien=activity('alien','Explain It to an Alien','👽',6,15);
+const alienRound=alien.round;
+alien.round=(n,p,ctx)=>{
+  if(ctx.results.length===1)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,prompt:'mg_alien_reply',reveal:'mg_alien_captain'};
+  const r=alienRound(n,p,ctx);
+  return r?{...r,react:t=>{
+    if(n===1&&/cheese|eat|food|pizza|cake/.test(t))return {reply:'mg_alien_food'};
+    if(/wash|clean|brush/.test(t))return {reply:'mg_alien_clean'};
+    if(/bark|dog|pet/.test(t))return {reply:'mg_alien_pet'};
+    return {};
+  }}:null;
+};
 export const passengerGames=[
   box,
   activity('sound','Guess That Sound','🎧',sounds.length,7),
   fact,teams,
   activity('rather','Would You Rather?','🪐',5,19),
   bingo,
-  activity('alien','Explain It to an Alien','👽',6,19),
+  alien,
 ];

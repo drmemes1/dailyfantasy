@@ -1,3 +1,5 @@
+import { keepers } from '../minigames/games/guardians';
+import { themes } from '../minigames/modes';
 // "Pick your ride": shown only before the trip, while parked. Choose a shape and paint, or draw a car.
 // A drawing (or a photo) is kept only after a grown-up holds the yes button for two seconds, and stays in this browser.
 // What a ride costs and whether the family owns it come from garage.js (the economy engine's wallet); painting comes
@@ -10,7 +12,7 @@ export type GarageShape = { id: string; name: string; kind: string; soon: boolea
 export type Ride = { shape: string; paint: string; wrap?: string };
 export type GarageProps = {
   mystery?:string[];
-  guardian?:boolean;
+  trophies?:Record<string,string[]>;
   box?: string[];
   buddies?: {friends:{name:string;src:string}[];egg:string;selected:number;progress:number;complete:boolean};
   onBuddy?: (i:number)=>void;
@@ -28,6 +30,7 @@ export type GarageProps = {
   paint: (shape: string, view: 'side' | 'top', colour: string, wrap?: string) => Promise<HTMLCanvasElement>;
   onRide: (r: Ride) => void;
   /** Buys a ride. False when there are not enough stars. */
+  onUnlock?:()=>void;
   onBuy: (id: string) => boolean;
   /** Keeps an approved drawing. False if it could not be kept. */
   onDrawing: (url: string) => boolean;
@@ -152,7 +155,8 @@ export function Garage(p: GarageProps) {
       if (asked !== s.id) { setAsked(s.id); setNote(`Tap ${s.name} again to buy it for ${s.price} stars.`); return; }
       setAsked(null);
       if (!p.onBuy(s.id)) { setNote('Not enough stars yet. ' + EARN); return; }
-      setNote(EARN);
+      setNote(s.name+' unlocked! Choose a paint to make it yours.');
+      p.onUnlock?.();
     }
     setPad(false); p.onRide({ shape: s.id, paint });
   };
@@ -221,11 +225,29 @@ export function Garage(p: GarageProps) {
         </div>
         <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
       </section>}
-      {(!!p.mystery?.length||p.guardian) && <section id="mystery-board" style={{background:'#faf0d8',padding:20,borderRadius:20,color:'#283755'}}>
+      {p.trophies && <section id="field-museum" style={{background:'#143d38',borderRadius:24,padding:20,color:'ivory'}}>
+        <b style={{fontSize:22}}>Guardian hall · {keepers.filter(k=>p.trophies?.guardians?.includes(k.id)).length} / 3</b>
+        <p>Help all three guardians to unlock the Guardian stripe for your car.</p>
+        <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
+          {keepers.map(k=>{
+            const have=p.trophies?.guardians?.includes(k.id);
+            return <div key={k.id} style={{textAlign:'center',width:'28%',minWidth:64,maxWidth:146}}>
+              <div style={{aspectRatio:'1',...sprite(k.id==='guardian'?'moss':k.id),borderRadius:'50%',backgroundColor:'#fdf9ef',opacity:have?1:.46}}/>
+              <b>{k.name}</b>
+              {have&&<div><div style={{...sprite(k.medal),width:46,height:46,borderRadius:'50%',margin:'auto'}}/>{k.set}</div>}
+            </div>;
+          })}
+        </div>
+        {p.trophies.wildlife?.includes('dolphin')&&<div><div style={{...sprite('dolphin'),width:70,height:70}}/>Wildlife • Dolphin</div>}
+        <h3>Family expeditions</h3>
+        {themes.map(t=>{const count=p.trophies?.['field-'+t]?.length??0;return <div key={t} style={{display:'flex',justifyContent:'space-between',marginTop:6}}>{t}<b>{count>=3?'Badge earned':count+' / 3'}</b></div>})}
+        <small>Finish three different games in one theme to earn its badge.</small>
+      </section>}
+      {!!p.mystery?.length && <section id="mystery-board" style={{background:'#faf0d8',padding:20,borderRadius:20,color:'#283755'}}>
         <b style={{fontSize:22}}>The Missing Treasure · {p.mystery?.length??0} / 3</b>
         <p>Follow the clues in Mystery mode. This treasure is imaginary.</p>
         <div style={{display:'flex',flexWrap:'wrap',gap:14}}>
-          {['compass','fossil','crystal',...(p.guardian?['guardian']:[])].map((id,i)=>{
+          {['compass','fossil','crystal'].map((id,i)=>{
             const have=id==='guardian'||p.mystery?.includes(id);
             return <div key={id} style={{textAlign:'center',fontWeight:700}}>
               <div style={{...sprite(id),width:80,height:80,filter:have?'none':'brightness(.25)',opacity:have?1:.23}}/>

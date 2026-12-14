@@ -11,6 +11,8 @@ window.GrooGarage = (() => {
     { id:'sunburst', name:'Sunburst', price:15, swatch:'linear-gradient(110deg,#ff3872,#ff7622,#ffdc45)' },
     { id:'aurora', name:'Aurora', price:25, swatch:'linear-gradient(110deg,#33fbd0,#349afa,#834beb,#fe8af6)' },
   ].map(w=>({...w,kind:'upgrade'}));
+  const earned = () => ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id));
+  const rewardWrap={id:'grove',name:'Guardian stripe',price:0,swatch:'linear-gradient(110deg,#135547 40%,#f9cb62 40% 55%,#135547 55%)',owned:true};
   let shop = null;   // the star shop (shop.js), fetched the first time the garage opens
   const owns = (s, ride) => !spendOn() || s.id === ride.shape || shop.owns('ride', s.id);
   const buy = id => shop.buy('ride', id).ok;
@@ -23,18 +25,21 @@ window.GrooGarage = (() => {
       shapes: Cars.SHAPES.map(s => ({ id: s.id, name: s.name, kind: s.kind, soon: s.status === 'soon', price: s.price || 0, img: Cars.DIR + s.id + '-side.png', locked: !owns(s, ride) })),
       paints: Cars.PAINTS, ride, places: E.saved.get('places'), hasDrawing: !!Cars.drawing(), stars: E.wallet.balance(), canSpend: spendOn(),
       mystery: E.saved.get('minigames').sets?.mystery || [],
-      guardian: E.saved.get('minigames').sets?.guardians?.includes('guardian'),
+      trophies: E.saved.get('minigames').sets||{},
       box: Flags.on('chestGames') ? E.saved.get('minigames').sets?.box || [] : undefined,
       buddies: window.GrooSurprises?.buddies(),
       onBuddy: i=>{window.GrooSurprises?.equipBuddy(i);draw();},
       stamps: window.GrooSurprises?.album() || [],
       paint: Cars.paint,
-      wraps: spendOn() ? wraps.map(w=>({...w,owned:shop.owns('upgrade',w.id)})) : [],
+      wraps: spendOn() ? wraps.map(w=>({...w,owned:shop.owns('upgrade',w.id)})).concat(earned()?[rewardWrap]:[]) : [],
       onWrap: id => {
-        if(!spendOn() || (id && !shop.owns('upgrade',id) && !shop.buy('upgrade',id).ok)) return false;
+        if(!spendOn() || (id==='grove'?!earned():id && !shop.owns('upgrade',id) && !shop.buy('upgrade',id).ok)) return false;
         Cars.save({...Cars.ride(),wrap:id}); draw(); return true;
       },
       onRide: r => { Cars.save(r); draw(); },
+      onUnlock: () => {
+        if(typeof ctx!=='undefined' && ctx)window.GrooSurprises?.awardSound(ctx,'vehicle');
+      },
       onBuy: id => { const ok = buy(id); draw(); return ok; },
       onDrawing: url => !!Cars.saveDrawing(url),
       onStart: () => onStart(), startLabel: onTrip ? 'Back to the map' : 'Start the trip',

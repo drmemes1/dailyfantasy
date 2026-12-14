@@ -1,3 +1,7 @@
+import { readPrompt } from '../minigames/audio';
+import { director,metrics } from '../minigames/director';
+import { artFor,flourish,rewardCard,rewardStyle } from '../minigames/presentation';
+import { keepers } from '../minigames/games/guardians';
 // The surprise layer (docs/SURPRISES.md): something fun all the time, with a question only one beat in about five.
 // Built into surprises.js (window.GrooSurprises) and fetched by GrooEngine.loadSurprises() only when the `surprises` flag
 // is on, so cars without it never download it and the car view's start-up scripts do not grow.
@@ -56,6 +60,7 @@ export interface Host {
   silly: () => boolean;
   guiding?: () => boolean;
   audio: () => AudioContext | null;
+  lineAudio?:(id:string,text:string)=>Promise<boolean>;
   clip: (id: string) => Promise<void>;
   say: (status: string) => void;
   sayName: (r: Rider) => Promise<void>;
@@ -228,7 +233,9 @@ export function start(host: Host) { return (api ??= make(host)); }
 export function question(now: number): boolean { return !!api && api.question(now); }
 export function timeline(): readonly Played[] { return api ? api.timeline() : []; }
 export function scheduler(): BeatScheduler | null { return api ? api.scheduler : null; }
+export {flourish as awardSound};
 export const active = () => !!api;
+export const rideStats=()=>api?.rideStats();
 /** What rides along or waits ahead now, if anything (for tests). */
 export function riding() { return api ? api.riding() : null; }
 /** The map treasures placed this trip (for tests and the grown-ups' view). Kept in memory only. */
@@ -244,9 +251,10 @@ export function lastOpening() { return api ? api.opening() : null; }
 export function chestsDrawn() { return api ? api.drawn() : 0; }
 
 function make(h: Host) {
+  const routeDirector=director(h.rand), stats=metrics();
   const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
   const energy=()=>plan.mode==='cruise'?'calm' as const:h.energy();
-  let nextGame=h.now()+12000,turn=0;
+  let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game?70000:12000),turn=0;
   const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: gapsFrom(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
@@ -271,7 +279,7 @@ function make(h: Host) {
   const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
   // ------------------------------------------------------------------ the beat card, the map effects and the puff
-  const style = document.createElement('style'); drawBuddy(h.stage); style.textContent = CSS + OPEN_CSS + STAMP_STYLE; document.head.appendChild(style);
+  const style = document.createElement('style'); drawBuddy(h.stage); style.textContent = CSS + OPEN_CSS + STAMP_STYLE + rewardStyle; document.head.appendChild(style);
   const card = document.createElement('div'); card.id = 'beat'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
   card.innerHTML = '<div class="art" aria-hidden="true"></div><div class="body"><span class="chip"></span><p class="txt"></p><p class="sub"></p>'
     + '<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening… any noise counts</span></div>'
@@ -668,7 +676,7 @@ function make(h: Host) {
       const cfg=configFrom(G.config() as any);
       const allowed=(id:string)=>Object.prototype.hasOwnProperty.call(library,id)&&cfg.enabled?.[id]!==false;
       const first=plan.game && allowed(plan.game)?plan.game:undefined;
-      const game=first||(plan.mode==='expedition'?encounter(plan,'',G.saved.get(),new Date(),h.rand,allowed)?.game:scheduled(plan,turn,allowed));
+      const game=first||(plan.mode==='adventure'?routeDirector.next(now,allowed):plan.mode==='expedition'?encounter(plan,'',G.saved.get(),new Date(),h.rand,allowed)?.game:scheduled(plan,turn,allowed));
       if(game || (!h.position?.() && plan.mode==='adventure' && now>=nextGame+78000)){
         chestDue={at:now,rarity:'common',game};
         plan.game='';
@@ -700,11 +708,13 @@ function make(h: Host) {
       q('.chip').textContent = c.title;
       if(card.dataset.phase==='rewards' && c.text){
         const id=c.title.includes('Box')?objects.find(o=>o.art===c.art)?.id:undefined;
-        const illustration=sprite(id??({'🧭':'compass','🐚':'fossil','💎':'crystal','🌳':'guardian'} as Record<string,string>)[c.art]??'trophy');
+        const keeper=keepers.find((_,i)=>['🌳','🦕','🤖'][i]===c.art);
+        const illustration=sprite(keeper?.medal??id??({'🧭':'compass','🐚':'fossil','💎':'crystal','🌳':'guardian'} as Record<string,string>)[c.art]??'trophy');
         const img=document.createElement('span');
         Object.assign(img.style,illustration,{width:'88%',height:'88%'});
         q('.art').replaceChildren(img);
         card.dataset.passenger='reward';
+        if(!h.guiding?.())flourish(h.audio(),keeper?'rare':c.art==='💎'?'crystal':c.art==='🐚'?'fossil':c.art==='🧭'?'mystery':'expedition');
       }
       if (c.meter != null && !c.listening) { card.classList.add('timed'); q('.pa').textContent = ''; q('.pz').textContent = ''; (q('.pb i')).style.width = Math.round(c.meter * 100) + '%'; }
       if (c.listening) { card.classList.add('listening'); if (c.meter != null) level(c.meter * 0.02); }
@@ -718,8 +728,11 @@ function make(h: Host) {
         if(!voice || h.quiet() || h.guiding?.())return '';
         card.classList.add('listening');
         try{
+          const started=performance.now();
           const r=await voice.listen({maxMs:ms,expect,audience:{bands:['4-6'],known:false}});
           const words=r.transcript?.text??'';
+          if(r.spoke)stats.listen(performance.now()-started,!!words);
+          if(plan.mode==='adventure'&&routeDirector.ask(words))sub('Your pick is coming up!');
           const mode=modeCommand(words);
           if(mode){
             plan.mode=mode;for(const t of treasures)previews.delete(t);turn=0;nextGame=h.now()+20000;sched.setEnergy(energy());
@@ -740,9 +753,11 @@ function make(h: Host) {
         if(part){
           const [,game,step]=part;
           card.dataset.passenger=game;
-          const prize=game==='box'&&step.endsWith('d')?objects[Number(step[0])-1]?.id
-            : game==='teams'?'trophy':game==='sound'&&step==='1b'?'dolphin':game==='sound'&&step==='7b'?'dinosaur'
-            : game==='rather'&&step==='1a'?'rocket':game==='finish'?'book':game;
+          const prize=artFor(game,step);
+          if(game==='guardian'){
+            const k=keepers[Number(step[0])];
+            if(k)q('.chip').textContent=k.name+' • Guardian';
+          }
           const illustration=sprite(prize??game);
           if(illustration){
             const figure=document.createElement('span');
@@ -755,13 +770,19 @@ function make(h: Host) {
           if(game==='sound'&&step.endsWith('b')&&label.textContent!=='You got it!')label.textContent='';
           if(game==='bingo'&&step.endsWith('b')&&label.textContent!=='Bingo! All three!')label.textContent='';
           if(game==='box' && /^\d+[abc]$/.test(step))label.textContent='Clue '+('abc'.indexOf(step.slice(-1))+1)+' of 3';
-          if(game==='bingo' && step.endsWith('a'))label.textContent=['🟨 🚗   ·   🐦   ·   🔺','🌉   ·   🌳   ·   🟦','⭕   ·   🔴   ·   🏢'][parseInt(step)-1];
+          if(game==='bingo' && step.endsWith('a'))label.textContent=['🟨 🚗   ·   🐦   ·   🔺','🌉   ·   🌳   ·   🟦','⭕   ·   🔴   ·   🏢','🟡   ·   ⭕   ·   🚚'][parseInt(step)-1];
           if(game==='teams' && /^\d+[ab]$/.test(step))label.textContent=step.endsWith('a')?'Team Comet • Kids':'Team Orbit • Grown-ups';
           if(game==='fact' && step.endsWith('a'))label.textContent='TRUE    /    FICTION';
           if(game==='sound' && step.endsWith('a'))label.textContent='▂ ▅ ▇ ▃ ▆ ▃ ▇ ▅ ▂';
         }
         const start=Date.now();
-        await h.clip(id);
+        if(part&&h.lineAudio){
+          const played=await h.lineAudio(id,t);
+          if(!played&&!h.guiding?.()&&!h.quiet()){
+            const read=await readPrompt(t,()=>!h.guiding?.()&&!h.quiet());
+            if(!read)await wait(Math.min(5200,950+t.length*32));
+          }
+        }else await h.clip(id);
         if(part && (part[2]==='intro'||part[2]==='finish'||part[1]==='twenty'))await wait(Math.max(0,3100-(Date.now()-start)));
       },
       sayName: async p => { const r = h.riders().find(x => x.id === p.id); if (r) await h.sayName(r); },
@@ -804,10 +825,36 @@ function make(h: Host) {
     }
     // a Studio item is played with its own game
     if(!game && plan.mode==='cruise'){await opener?.(null);return false;}
-    const cfgG = configFrom(G.config() as any), chosen = chooseChest(gh, { rarity, cfg: cfgG, game, content: game ? item : undefined });
+    const cfgG = configFrom(G.config() as any);
+    if(opener&&game==='guardian'&&!routeDirector.ready(h.now()))game=undefined;
+    if(!game&&!routeDirector.ready(h.now()))cfgG.enabled={...cfgG.enabled,guardian:false};
+    const chosen = chooseChest(gh, { rarity, cfg: cfgG, game, content: game ? item : undefined });
     await opener?.(chosen);   // the chest's opening names what is inside before the game begins
     if (!chosen) return false;
+    stats.start(chosen.game.id);
+    routeDirector.note(chosen.game.id,h.now());
+    if(!h.guiding?.())flourish(h.audio(),chosen.game.id);
     const r = await playChosen(gh, chosen, { rarity, key: 'chest:' + enc, cfg: cfgG });
+    stats.end(r.ended==='finished');
+    if(plan.mode==='adventure')nextGame=h.now()+routeDirector.pause();
+    if(r.ended==='finished'&&r.game==='guardian'&&!opener){
+      const friend=advance(h.stage);
+      if(friend)setTimeout(()=>{if(!h.quiet()&&!h.guiding?.()){celebrate(h.stage,friend);flourish(h.audio(),'buddy');}},1450);
+    }
+    if(r.ended==='finished' && r.game==='sound' && chosen.item===1){
+      const save=G.saved.get(),sets=save.sets??{};
+      if(!sets.wildlife?.includes('dolphin')){
+        G.saved.set({...save,sets:{...sets,wildlife:['dolphin']}});
+        setTimeout(()=>{if(!h.quiet()&&!h.guiding?.())rewardCard(h.stage,'animal',h.audio());},1450);
+      }
+    }
+    if(r.ended==='finished' && gh.theme){
+      const save=G.saved.get(),sets=save.sets??{},key='field-'+gh.theme;
+      const ids=[...new Set([...(sets[key]??[]),r.game])];
+      const complete=ids.length===3 && (sets[key]?.length??0)<3;
+      G.saved.set({...save,sets:{...sets,[key]:ids}});
+      if(complete)setTimeout(()=>{if(!h.quiet()&&!h.guiding?.())rewardCard(h.stage,'expedition',h.audio());},1450);
+    }
     e.kind = 'chest'; e.id = r.game; e.gems = r.gems;
     await wait(1200);
     return true;
@@ -852,7 +899,7 @@ function make(h: Host) {
       if (!played) { const p = prize as (Item & { weight: number }) | null; if (p) { show('map', p.text, { art: (p.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' }); await h.clip(p.voice.say); } await wait(800); }
       await burst;
       const friend=advance(h.stage);
-      if(friend) celebrate(h.stage,friend);
+      if(friend){celebrate(h.stage,friend);if(!h.guiding?.()&&!h.quiet())flourish(h.audio(),'buddy');}
     } finally { t.opening = false; opening = false; redraw(); }
   }
   async function follow(what: string, enc: string, e: Played) {
@@ -983,6 +1030,7 @@ function make(h: Host) {
   h.bus.on('MOTION_CHANGED', e => { if (e.state === 'moving') { sched.hold(e.at + watch.moving()); held = Math.max(held, e.at + watch.moving()); } });
 
   return {
+    rideStats:stats.read,
     scheduler: sched,
     question: (now: number) => { if (h.quiet()) return false; const s = sched.due(now); return !!s && s.category === 'question'; },
     timeline: () => played.slice(),

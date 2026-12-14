@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Groo • Family playtest</title>
+<style>
+@font-face{font-family:Fredoka;src:url(/vendor/fonts/fredoka-latin-600-normal.woff2)}
+*{box-sizing:border-box}body{background:#f4f1e8;color:#203548;font:16px/1.4 system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:18px 24px}
+header,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 20px}
+h1,h2,p{margin:0}a{color:#215b52;font-weight:700}h1,h2,#line{font-family:Fredoka,system-ui,sans-serif;font-weight:600}h1{font-size:30px}h2{font-size:20px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}article,aside,section{background:#fffefa;padding:22px;border-radius:22px}aside{display:grid;gap:14px}article{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;justify-content:center;min-height:475px;overflow:hidden;background:#e4efe6}
+#art{mix-blend-mode:multiply;width:clamp(126px,26vh,240px);aspect-ratio:1}#line{font-size:clamp(22px,3.1vw,32px);line-height:1.12;max-width:28ch;margin:10px auto 16px;overflow-wrap:anywhere}
+label{display:grid;gap:5px;font-weight:650;font-size:14px;flex:1;min-width:0}button,select,input{font:inherit;border-radius:12px;min-height:45px;padding:9px;border:1px solid #b4c6c0;max-width:100%;min-width:0;background:#fff;color:inherit}button{background:#194f45;color:white;font-weight:700;border:0;cursor:pointer;padding:10px 15px}button:disabled{opacity:.52;cursor:auto}button.alt{background:#edeaf9;color:#493878}
+#state{color:#25574d;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}#answer{width:100%;padding:12px}#live{min-height:24px;color:#7c3e18;font-weight:700}#stats{margin-top:12px;display:flex;flex-wrap:wrap;gap:22px}#stats b{display:block;font-size:23px;color:#194f45}section{margin:16px auto}small{color:#476071}progress{width:100%;accent-color:#335b48}
+@media(max-width:730px){.grid{grid-template-columns:1fr}main{padding:12px}article{min-height:300px}#art{mix-blend-mode:multiply;width:136px}aside{gap:9px}article,aside,section{padding:15px}header{margin-bottom:12px}h1{font-size:24px}}
+</style></head><body><main>
+<header><div><h1>Groo · Family playtest</h1><small>At home or parked only. Simulated ride, no GPS. Practice rewards reset here.</small></div><a href="/">Back to Groo</a></header>
+<div class="grid"><article class="lab-stage" aria-live="polite"><div id="state">Ready for a ride</div><div id="art"></div><h2 id="line">Who wants to help Moss wake the forest?</h2><p id="hint">Choose a ride or try one game.</p><div id="live"></div><input id="answer" aria-label="Practice answer" maxlength="150" autocomplete="off" spellcheck="false" placeholder="Type a pretend answer and press Enter" disabled></article>
+<aside>
+<div class="row"><label>Ride length<select id="length"><option>5</option><option>15</option><option selected>20</option><option>30</option></select></label><label>Speed<select id="speed"><option value="1">Real time</option><option value="5">5×</option><option value="30">30×</option></select></label><label>Players<select id="level"><option value="easy">Younger</option><option value="medium">Older</option><option selected value="hard">Mixed</option></select></label></div>
+<div class="row"><button id="start">Start ride</button><button class="alt" id="skip" disabled>Skip</button><button class="alt" id="stop" disabled>End</button></div>
+<progress max="1" value="0"></progress><small id="elapsed">20-minute adventure · no real trip required</small>
+<label>Single encounter<select id="game"></select></label>
+<div class="row"><button id="single">Play game</button><label>Replies<select id="input"><option value="type">Typed</option><option value="script">Sample</option><option value="silent">Silent</option><option value="mic">Local mic</option></select></label></div>
+<small>Local mic is for adult testers only. Short windows, on-device recognition. No audio or words saved. Fast rides use text and sound cues.</small>
+<div class="row"><label>Reward preview<select id="reward"></select></label><button class="alt" id="preview">Reveal</button></div>
+</aside></div>
+<section><h2>Session report</h2><div id="stats"></div><small>Time from opening a reply window to receiving a result. Misses count unsuccessful local mic windows. This page keeps totals in memory only.</small></section>
+</main><script type="module" src="/src/playtest.ts"></script></body></html>
