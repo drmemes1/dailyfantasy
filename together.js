@@ -268,12 +268,69 @@ const Together = (() => {
 window.GrooTogether = Together;
 
 // I Spy presentation runs only during a trip.
-async function spyMoment(kind){
+// A ride-only cache. No town names, visited landmarks or coordinates are
+// written to storage. Only the shared, public landmark catalogue is cacheable.
+const townsTold=new Set(),storiesTold=new Set();
+Together.toldLandmark=id=>!!id&&storiesTold.has(id);
+let townPack;
+function townName(value){
+  return typeof value==='string' && value.length<=65 && !/[<>\x00-\x1f]/.test(value)?value.trim():'';
+}
+function townStory(town,places){
+  const name=townName(town?.name);
+  if(!name||!Number.isFinite(town.lat)||!Number.isFinite(town.lon))return;
+  const candidates=[];
+  for(const lm of places){
+    const distance=miles({la:town.lat,lo:town.lon},{la:lm.lat,lo:lm.lon});
+    if(!(distance<=.9)||!lm.fact||lm.fact.length>220||storiesTold.has(lm.id)||heardPlace({lm}))continue;
+    const mentions=lm.fact.toLowerCase().includes(name.toLowerCase());
+    candidates.push({id:lm.id,score:distance-(mentions?1:0),text:mentions?lm.fact:'Near '+name+'. '+lm.fact});
+  }
+  candidates.sort((a,b)=>a.score-b.score);
+  const park=townName(town.park),water=townName(town.water);
+  if(park&&park!==name)candidates.push({id:'park:'+park,text:'Near '+name+' you’ll find '+park+'. If you could invent a playground there, what would you build?'});
+  if(water&&water!==name)candidates.push({id:'water:'+water,text:water+' flows near '+name+'. If we floated a tiny boat there, where do you think it would go?'});
+  const fresh=candidates.filter(c=>!storiesTold.has(c.id));
+  if(fresh.length)return fresh[(disc.town||0)%fresh.length];
+}
+async function tellTown(town){
+  // Never query a place service, request location-specific audio, or send a
+  // town to the live voice provider. Let navigation interrupt the local reader.
+  if(!townPack)townPack=(window.GrooMapStyle?.loadPack?.() ??
+    fetch('content/landmarks.json').then(r=>r.json())).catch(()=>null);
+  const pack=await Promise.race([townPack,wait(1200)]);
+  const story=townStory(town,pack?.places||[]);
+  if(!story)return false;
+  const next=$('#next'),copy=document.createElement('div');
+  copy.className='town-copy';copy.textContent=story.text;
+  next.append(copy);next.classList.add('telling');
+  const allowed=()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden;
+  try{
+    const read=allowed()&&await reader?.readPrompt(story.text,allowed).catch(()=>false);
+    if(read)lastNarration=performance.now();
+    else if(allowed()){
+      const until=performance.now()+Math.min(9000,2400+story.text.length*40);
+      await clip('spy_town'+spyTurn.town);
+      if(allowed()&&until>performance.now())await wait(until-performance.now());
+    }
+    storiesTold.add(story.id);
+    return true;
+  }finally{next.classList.remove('telling');copy.remove()}
+}
+async function spyMoment(kind,town){
+  const name=kind==='town'?townName(town?.name):here.kind===kind&&here.name||'';
+  if(kind==='town'){
+    const key=name.toLowerCase();
+    if(townsTold.has(key))return;
+    townsTold.add(key);
+  }
   lastSpyT=T();Together.spotted();
   const n=(spyTurn[kind]=(spyTurn[kind]||0)%3+1);
-  window.GrooSurprises?.stamp($('#game'),kind,here.kind===kind&&here.name||'');
-  say('Spotted '+(here.kind===kind&&here.name?here.name:KINDS[kind])+'!',kind);
-  await sparkle();await clip('spy_'+kind+n);
+  window.GrooSurprises?.stamp($('#game'),kind,name);
+  say('Spotted '+(name||KINDS[kind])+'!',kind);
+  await sparkle();
+  if(kind!=='town'||!name||!await tellTown(town))await clip('spy_'+kind+n);
+  if(kind==='town')disc.town=(disc.town||0)+1;
   spotted++;save();draw();
   if(spotted%10===0)await clip('spy_ten');
   say('Watching for treasure');lastSpyT=T();

@@ -33,3 +33,9 @@ export function conversationDeck(rand:()=>number) {
     return turn;
   };
 }
+
+// Older published Studio bundles use the original game name and verdicts.
+export function quizText(id:string, text:string){
+  return id.startsWith('mg_fact_') ? text.replace(/fact or fiction/gi,'True or false')
+    .replace(/^Fact!/, 'True!').replace(/^Fiction!/, 'False!') : text;
+}

@@ -1142,60 +1142,60 @@
       "say": "A train whistle! All aboard the snack express."
     },
     "mg_fact_intro": {
-      "card": "Fact or fiction? Let’s hear your votes.",
-      "say": "Fact or fiction? Let’s hear your votes."
+      "card": "True or false? Let’s hear your votes.",
+      "say": "True or false? Let’s hear your votes."
     },
     "mg_fact_finish": {
       "card": "You make a fine team of detectives!",
       "say": "You make a fine team of detectives!"
     },
     "mg_fact_1a": {
-      "card": "An octopus has three hearts. Fact or fiction?",
-      "say": "An octopus has three hearts. Fact or fiction?"
+      "card": "An octopus has three hearts. True or false?",
+      "say": "An octopus has three hearts. True or false?"
     },
     "mg_fact_1b": {
-      "card": "Fact! Two pump blood to the gills. One supplies the body.",
-      "say": "Fact! Two pump blood to the gills. One supplies the body."
+      "card": "True! Two pump blood to the gills. One supplies the body.",
+      "say": "True! Two pump blood to the gills. One supplies the body."
     },
     "mg_fact_2a": {
-      "card": "Penguins live alongside wild polar bears. Fact or fiction?",
-      "say": "Penguins live alongside wild polar bears. Fact or fiction?"
+      "card": "Penguins live alongside wild polar bears. True or false?",
+      "say": "Penguins live alongside wild polar bears. True or false?"
     },
     "mg_fact_2b": {
-      "card": "Fiction! Polar bears live in the Arctic. Wild penguins live far away.",
-      "say": "Fiction! Polar bears live in the Arctic. Wild penguins live far away."
+      "card": "False! Polar bears live in the Arctic. Wild penguins live far away.",
+      "say": "False! Polar bears live in the Arctic. Wild penguins live far away."
     },
     "mg_fact_3a": {
-      "card": "Butterflies taste with their feet. Fact or fiction?",
-      "say": "Butterflies taste with their feet. Fact or fiction?"
+      "card": "Butterflies taste with their feet. True or false?",
+      "say": "Butterflies taste with their feet. True or false?"
     },
     "mg_fact_3b": {
-      "card": "Fact! Landing on a leaf is a taste test.",
-      "say": "Fact! Landing on a leaf is a taste test."
+      "card": "True! Landing on a leaf is a taste test.",
+      "say": "True! Landing on a leaf is a taste test."
     },
     "mg_fact_4a": {
-      "card": "Bats are blind. Fact or fiction?",
-      "say": "Bats are blind. Fact or fiction?"
+      "card": "Bats are blind. True or false?",
+      "say": "Bats are blind. True or false?"
     },
     "mg_fact_4b": {
-      "card": "Fiction! Bats can see. Many also use echoes to find their way.",
-      "say": "Fiction! Bats can see. Many also use echoes to find their way."
+      "card": "False! Bats can see. Many also use echoes to find their way.",
+      "say": "False! Bats can see. Many also use echoes to find their way."
     },
     "mg_fact_5a": {
-      "card": "One full spin of Venus takes longer than a Venus year. Fact or fiction?",
-      "say": "One full spin of Venus takes longer than a Venus year. Fact or fiction?"
+      "card": "One full spin of Venus takes longer than a Venus year. True or false?",
+      "say": "One full spin of Venus takes longer than a Venus year. True or false?"
     },
     "mg_fact_5b": {
-      "card": "Fact! A spin takes about 243 Earth days. A year there takes about 225.",
-      "say": "Fact! A spin takes about 243 Earth days. A year there takes about 225."
+      "card": "True! A spin takes about 243 Earth days. A year there takes about 225.",
+      "say": "True! A spin takes about 243 Earth days. A year there takes about 225."
     },
     "mg_fact_6a": {
-      "card": "All dinosaurs had giant teeth. Fact or fiction?",
-      "say": "All dinosaurs had giant teeth. Fact or fiction?"
+      "card": "All dinosaurs had giant teeth. True or false?",
+      "say": "All dinosaurs had giant teeth. True or false?"
     },
     "mg_fact_6b": {
-      "card": "Fiction! Some dinosaurs had beaks and no teeth at all.",
-      "say": "Fiction! Some dinosaurs had beaks and no teeth at all."
+      "card": "False! Some dinosaurs had beaks and no teeth at all.",
+      "say": "False! Some dinosaurs had beaks and no teeth at all."
     },
     "mg_teams_intro": {
       "card": "Kids, you’re Team Comet. Grown-up passengers, you’re Team Orbit.",
@@ -1586,28 +1586,28 @@
       "say": "A cow playing piano! What a talented herd."
     },
     "mg_fact_7a": {
-      "card": "Bananas are berries. Fact or fiction?",
-      "say": "Bananas are berries. Fact or fiction?"
+      "card": "Bananas are berries. True or false?",
+      "say": "Bananas are berries. True or false?"
     },
     "mg_fact_7b": {
-      "card": "Fact! In botany a banana is a berry.",
-      "say": "Fact! In botany a banana is a berry."
+      "card": "True! In botany a banana is a berry.",
+      "say": "True! In botany a banana is a berry."
     },
     "mg_fact_8a": {
-      "card": "Sharks existed before trees. Fact or fiction?",
-      "say": "Sharks existed before trees. Fact or fiction?"
+      "card": "Sharks existed before trees. True or false?",
+      "say": "Sharks existed before trees. True or false?"
     },
     "mg_fact_8b": {
-      "card": "Fact! Sharks were swimming before the first forests grew.",
-      "say": "Fact! Sharks were swimming before the first forests grew."
+      "card": "True! Sharks were swimming before the first forests grew.",
+      "say": "True! Sharks were swimming before the first forests grew."
     },
     "mg_fact_9a": {
-      "card": "A penguin can pilot a submarine. Fact or fiction?",
-      "say": "A penguin can pilot a submarine. Fact or fiction?"
+      "card": "A penguin can pilot a submarine. True or false?",
+      "say": "A penguin can pilot a submarine. True or false?"
     },
     "mg_fact_9b": {
-      "card": "Fiction! A penguin is already an excellent swimmer.",
-      "say": "Fiction! A penguin is already an excellent swimmer."
+      "card": "False! A penguin is already an excellent swimmer.",
+      "say": "False! A penguin is already an excellent swimmer."
     },
     "mg_rather_5a": {
       "card": "Spaghetti hair or pancake hands? Why?",

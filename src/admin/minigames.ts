@@ -34,7 +34,7 @@ export const GAMES: Array<{ id: string; name: string; art: string; size: 'quick'
   { id: 'chat', name: 'Family question', art: '💬', size: 'quick', type: null, about: 'A conversation starter and a follow-up. No answers recorded.' },
   { id: 'box', name: "What's in the Box?", art: '📦', size: 'quick', type: null, about: "Three clues, one mystery. Guess together!" },
   { id: 'sound', name: "Guess That Sound", art: '🎧', size: 'quick', type: null, about: "Listen closely. What made that sound?" },
-  { id: 'fact', name: "Fact or Fiction?", art: '🔎', size: 'quick', type: null, about: "Vote together. Fact or fiction?" },
+  { id: 'fact', name: "True or False?", art: '🔎', size: 'quick', type: null, about: "Vote together. True or false?" },
   { id: 'teams', name: "Kids vs. Grown-Ups", art: '🏆', size: 'quick', type: null, about: "Two passenger teams, one topic. Help each other out!" },
   { id: 'rather', name: "Would You Rather?", art: '🪐', size: 'quick', type: null, about: "Pick a side and tell us why!" },
   { id: 'bingo', name: "Real-World Bingo", art: '👀', size: 'quick', type: null, about: "Passengers, spot three things together. Call bingo for a full row!" },

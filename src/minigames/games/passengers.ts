@@ -36,7 +36,7 @@ function activity(id:string,title:string,art:string,count:number,seconds:number,
         }
         const accepts=answers(id,n);
         if(id==='sound'&&n===8)return {done:words.includes('cow')&&words.includes('piano')};
-        if(id==='fact' && /\b(fact|fiction|true|false)\b/.test(text))return {caption:/\b(fact|true)\b/.test(text)?'Vote • True':'Vote • Fiction'};
+        if(id==='fact' && /\b(fact|fiction|true|false)\b/.test(text))return {caption:/\b(fact|true)\b/.test(text)?'Vote • True':'Vote • False'};
         if(!accepts.length||/\b(hint|clue|not|or)\b/.test(text))return {};
         const found=matchAnswer(text,{answer:accepts[0],accept:accepts.slice(1),age:'7-10'}).verdict==='right';
         return {done:found,caption:found?'You got it!':undefined};
@@ -77,7 +77,7 @@ teams.round=(n,p,ctx)=>{
     return {team:hit?step:undefined,caption:board()};
   }};
 };
-const fact=activity('fact','Fact or Fiction?','🔎',9,9);
+const fact=activity('fact','True or False?','🔎',9,9);
 fact.pick=ctx=>pickOne(ctx.rand,ctx.players?.some(p=>p.level==='hard')?[3,5,6,7,8]:[1,2,3,4,6,9]);
 const bingo=activity('bingo','Real-World Bingo','👀',4,10);
 const boardRows=[
