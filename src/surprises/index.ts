@@ -727,7 +727,8 @@ function make(h: Host) {
       const opener = async (ch: Chosen | null) => {
         if (!ch) prize = deck('prize').draw(live().filter(i => i.data.kind === 'prize' && i.weight > 0)) ?? null;
         const p = prize as (Item & { weight: number }) | null;
-        const name = ch ? ch.name : p ? p.text : 'Treasure!';
+        const title = ch ? ch.name : p ? p.text : 'Treasure!';
+        const name = title.endsWith('!') ? title : title.replace(/[?.]+$/, '') + '!';
         h.say(name);
         lastOpening = { rarity: t.rarity, name, reveal: Math.round(performance.now() - t0), voice: 0, game: 0, light: lite, approached: !!t.near };
         const shown = reveal(h.stage, h.car, { rarity: t.rarity, name, game: ch?.game.id, light: lite });

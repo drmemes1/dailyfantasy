@@ -3,7 +3,7 @@
 // What a ride costs and whether the family owns it come from garage.js (the economy engine's wallet); painting comes
 // from cars.js. This screen draws the choices and hands each one back.
 import { objects } from '../minigames/games/passengers';
-import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type PointerEvent } from 'react';
 
 export type GarageShape = { id: string; name: string; kind: string; soon: boolean; price: number; img: string; locked: boolean };
 export type Ride = { shape: string; paint: string; wrap?: string };
@@ -65,7 +65,10 @@ function Pad({ colour, onDone }: { colour: string; onDone: (url: string) => void
   const ref = useRef<HTMLCanvasElement>(null), drew = useRef(false), stroke = useRef<[number, number] | null>(null);
   const g = () => ref.current!.getContext('2d')!;
   const clear = () => { const x = g(); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); drew.current = false; };
-  useEffect(clear, []);
+  useLayoutEffect(() => {
+    clear();
+    ref.current?.parentElement?.scrollIntoView({block:'center',behavior:'instant'});
+  }, []);
   const at = (e: PointerEvent): [number, number] => {
     const c = ref.current!, r = c.getBoundingClientRect();
     return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];
