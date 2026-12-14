@@ -32,7 +32,7 @@ function checker() {
 }
 
 const HERE = { latitude: 37.8063, longitude: -122.4743, accuracy: 10 };
-// The front page is covered until the car has been still for a few seconds (RULES section 0).
+// If motion paused setup, wait until it resumes.
 const parked = p => p.waitForSelector('#parkwait', { state: 'hidden', timeout: 30000 });
 
 // A page that records script errors, failed requests and the hosts it contacted.

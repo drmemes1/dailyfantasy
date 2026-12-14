@@ -1,5 +1,6 @@
 // The engine bundle. Built by Vite into engine.js and loaded as a plain script before the game script, as window.GrooEngine.
 // The game script still holds most of the game; engines take over from it step by step (docs/MIGRATION.md).
+import { STILL_MPH } from './world/motion';
 import { createBus } from './events';
 import { createClock } from './clock';
 import { createRng, seedFrom } from './rng';
@@ -55,10 +56,10 @@ export function start(params: URLSearchParams = new URLSearchParams(location.sea
 
 /**
  * Is the car parked, before the trip starts? The front page (front.js) has its own location watch, on its own bus, so
- * nothing it sees reaches the trip (distance, hard braking, places). The same rule as the game: unknown counts as moving.
+ * nothing it sees reaches the trip (distance, hard braking, places). Unknown speed is neither confirmed movement nor proof of parking.
  */
 export function parkedWatch() {
   const clock = createClock(1), world = createWorld(createBus(), clock, browserGPS(clock, { pollMs: 1000 }));
   world.start();
-  return { parked: () => world.parked(), status: () => world.status(), moving: () => { world.tick(); return world.motion() === 'moving'; }, stop: () => world.stop() };
+  return { parked: () => world.parked(), status: () => world.status(), driving: () => { const f = world.fix(); return !!f && f.mph != null && f.mph >= STILL_MPH && clock.now() - f.at <= 15000; }, stop: () => world.stop() };
 }

@@ -85,9 +85,10 @@ If Groo moves off `car-groo.vercel.app`, update the origin, the redirect and the
 `tesla.js` (from `src/tesla/`) is fetched only with `teslaLink` on, and only a car the family linked to Groo can read
 (`Device <secret>`); without a link the reader asks nothing.
 
-- **Park to set up:** the front page is covered until the location says the car has been still (RULES section 0). With
-  the Tesla linked, tapping the cover asks the car once: `P` opens the page for a minute, and real movement covers it
-  again at once. Anything else, or no answer (asleep, over budget, not linked), keeps the location rule.
+- **Setup:** Home opens immediately. The game requests location when the trip starts. If permission was already
+  granted, detected movement pauses setup until the vehicle is still. Losing the signal alone does not unlock it.
+  With the Tesla linked and movement no longer detected, the gear button can confirm Park for a minute.
+  Motion cancels that confirmation. In-trip controls still require a positive parked reading.
 - **Arrival moments:** while driving, the route is read at most every 3 minutes. Only the minutes left are used:
   "halfway there" (trips of 20 minutes or more), "about ten minutes to go" (18 or more) and "almost there" (8 or
   more), each once per destination. They are the `arrival` encounter (lines `arrive_half`, `arrive_ten`,

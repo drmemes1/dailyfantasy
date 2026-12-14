@@ -20,19 +20,21 @@ module.exports = [
     c.ok(true, 'live: ' + await line(p));
     await p.close();
   }],
-  ['a blocked location: the front page stays covered and says why (unknown speed counts as moving)', async (b, U, c) => {
-    // RULES section 0: with location blocked Juniper can never tell the car is parked, so setup stays covered and says
-    // what to fix. (A trip on the timer without location is still covered by the no-route test below.)
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
-    await ctx.clearPermissions();   // nothing granted: the browser refuses the page's request
-    const p = await ctx.newPage();
-    const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.goto(U);
-    await p.waitForFunction(() => /blocked/i.test(document.querySelector('#pwwhy')?.textContent || ''), null, { timeout: 20000 });
-    c.ok(await p.isVisible('#parkwait'), 'the front page stays covered');
-    c.ok(true, 'and says: ' + await p.textContent('#pwwhy'));
-    c.ok(errs.length === 0, 'no script errors ' + errs.join(' | '));
-    await ctx.close();
+  ['a blocked location: setup needs no GPS or permission prompt', async (b, U, c) => {
+    for (const state of ['prompt', 'denied', 'unsupported']) {
+      const p = await open(b, U, '', { before: p => p.addInitScript(state => {
+        window.gpsCalls = 0;
+        navigator.permissions.query = async () => {
+          if (state === 'unsupported') throw Error('No permissions API');
+          return { state };
+        };
+        navigator.geolocation.watchPosition = () => ++window.gpsCalls;
+      }, state) });
+      await p.fill('#fvname', 'Sam', { timeout: 15000 });
+      c.ok(await p.evaluate(() => !window.gpsCalls && !document.querySelector('#setup').inert), state + ': no setup GPS request or lock');
+      c.ok(!await p.isVisible('#parkwait') && !p.errs.length, state + ': no popup or script errors');
+      await p.close();
+    }
   }],
   ['location line: no route at all says unavailable, and no map pickups appear', async (b, U, c) => {
     const p = await open(b, U, '?sim=none&speed=10'); await startTrip(p);
