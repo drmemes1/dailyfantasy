@@ -403,20 +403,27 @@ const say=(t,kind)=>{
 function chime(){const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.16);o.frequency.setValueAtTime(1100,n+.32);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+.95);return wait(900)}
 // Every clip is made even before it plays (GrooEngine.clipPlayer, owner's decision, December 2026): silence trimmed
 // to the same lead-in and tail, the same loudness, and a short crossfade into the next clip.
-let player=null,micSilent=false,reader=null,passiveRide=false;
+let lastNarration=0,turnCount=0,player=null,micSilent=false,reader=null,passiveRide=false;
 async function playBuf(ab){
+  for(let i=0;guidance?.speaking()&&i<80;i++)await wait(100);
   if(guidance?.speaking())throw Error('Turn cue');
   if(ctx.state!=='running')await Promise.race([ctx.resume(),wait(900)]);
   if(ctx.state!=='running')throw Error('Audio suspended');
-  await player.play(ab)
+  const turn=turnCount, replay=guidance?ab.slice(0):null;
+  await player.play(ab);
+  if(replay&&turn!==turnCount&&!Together.quiet()){
+    for(let i=0;guidance?.speaking()&&i<80;i++)await wait(100);
+    if(!guidance?.speaking()&&!Together.quiet())await player.play(replay);
+  }
 }
 // A line with no ElevenLabs recording never plays in the old voice (owner, December 2026): voiceplay.js says it live
 // on the owner's tester car once and keeps it, or the line is skipped. Names are never said live.
 let fill=async()=>null;
 async function recorded(id){
+  if(recordings&&!recordings.has(id))return false;
   try{
     const r=await fetch('audio/'+id+'.'+ext,{signal:AbortSignal.timeout(4000)});
-    if(r.ok){await playBuf(await r.arrayBuffer());return true}
+    if(r.ok){await playBuf(await r.arrayBuffer());lastNarration=performance.now();return true}
   }catch{}
   return false
 }
@@ -459,7 +466,7 @@ function listen(max,age){
   $('#card').classList.add('listening');
   const done=v=>{$('#card').classList.remove('listening');bars().forEach(b=>b.style.height='');return v};
   // No microphone on this screen (some car browsers give none): give time to say it, then share the answer kindly.
-  if(!mic){$('#card').classList.remove('listening');return wait(7000).then(()=>done(false))}
+  if(!mic){$('#card').classList.remove('listening');return wait(max).then(()=>done(false))}
   return mic.window({waitMs:max,record:false,age,onLevel:showLevel}).then(h=>{if(h.silentMic)micSilent=true;return done(h.spoke)});
 }
 // Who is listening, for the privacy gate: unknown counts as a child (guest mode, or roll call off).
@@ -489,13 +496,29 @@ async function hear(max,expect,who,encId,again){
   }
 }
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
-let spokenQuestions=new Set();
+let spokenQuestions=new Set(),recordings=null;
+const hasReader=()=>!!window.speechSynthesis?.getVoices().some(v=>v.localService&&/^en(-|$)/i.test(v.lang));
 function pick(place,want){
   // A grown-ups' turn gets a hard one; everyone else gets Juniper's mix, leaning easy, never two hard ones in a row.
   const has=t=>D.questions.some(q=>q.tier===t);
   let tier=want==='g'&&has('g')?'g':DT[GrooEngine.nextDifficulty(R.questions,level(),{easy:has('e'),medium:has('b'),hard:has('g')},lastDiff)];
   lastDiff=TD[tier];
   let pool=D.questions.filter(q=>q.tier===tier&&!asked.includes(q.id));
+  if(!hasReader()&&spokenQuestions.size<D.questions.length&&spokenQuestions.size){
+    const spoken=D.questions.filter(q=>spokenQuestions.has(q.vq));
+    const same=spoken.filter(q=>q.tier===tier);
+    const eligible=same.length?same:spoken;
+    if(eligible.length){
+      pool=eligible.filter(q=>!asked.includes(q.id));
+      if(!pool.length){
+        const recent=new Set(eligible.length>1?asked.slice(-Math.min(3,eligible.length-1)):[]);
+        asked=asked.filter(id=>recent.has(id)||!eligible.some(q=>q.id===id));
+        pool=eligible.filter(q=>!asked.includes(q.id));
+        if(!pool.length)pool=eligible;
+      }
+      lastDiff=TD[pool[0].tier];
+    }
+  }
   if(!pool.length){asked=asked.filter(id=>{const x=D.questions.find(q=>q.id===id);return x&&x.tier!==tier});pool=D.questions.filter(q=>q.tier===tier)}
   const here=place?pool.filter(q=>q.place===place):[];if(here.length)pool=here;
   // Prefer complete recordings within the selected age and place, without repeating.
@@ -852,7 +875,7 @@ async function start(route,auto=false){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
   window.addEventListener('pageshow',resume);
   $('#enableaudio').onclick=()=>{if(parked()){resume();if(!S.round())void recorded('w_first1')}};
-  window.addEventListener('groo-turn',()=>{player?.stop()});
+  window.addEventListener('groo-turn',()=>{turnCount++;player?.stop()});
   if(route){beginGuide(route);route=null}else $('#ridegps').hidden=!!SIM;
   S.begin('car',E.seed);
   await E.saved.ready;
@@ -864,14 +887,14 @@ async function start(route,auto=false){
   if(!E.earning)E.earning=GrooEngine.earnStars(E.bus,E.wallet);   // stars are on for everyone; spending needs the economy flag
   await GrooEngine.loadTogether();   // the family layer (together.js), fetched when the trip starts
   const VP=await Together.voicePlay();reader=VP;player=VP.clipPlayer(ctx,out);   // how Juniper is played (voiceplay.js)
-  try{const f=await (await fetch('audio/format.json',{signal:AbortSignal.timeout(3000)})).json();ext=f.ext;spokenQuestions=new Set(f.spokenQuestions||[]);fill=VP.fill({...f,pass:heyPass})}catch(e){}
+  try{const f=await (await fetch('audio/format.json',{signal:AbortSignal.timeout(3000)})).json();ext=f.ext;recordings=f.recordings?new Set(f.recordings):null;spokenQuestions=new Set(f.spokenQuestions||[]);fill=VP.fill({...f,pass:heyPass})}catch(e){}
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
   // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
-    lineAudio:recorded,localSpeech:()=>!!(onDev||said),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
+    lineAudio:recorded,quietMs:()=>performance.now()-lastNarration,canSay:id=>!recordings||recordings.has(id)||hasReader(),localSpeech:()=>!!(onDev||said),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{if(h.silentMic)micSilent=true;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept
@@ -892,7 +915,7 @@ async function start(route,auto=false){
   if(Flags.on('onDeviceListening')&&listen&&!said)speech().load();else onDev=null;   // already downloading since the start screen
   voice=GrooEngine.createVoice({bus:E.bus,now:E.clock.now,
     mic:said?async()=>{await wait(1500);return{spoke:true,clip:{audio:new Blob(),mime:'',ms:1500}}}   // a scripted player speaks for 1.5 s
-      :async o=>{if(mic)return mic.asMicrophone(()=>hearAge,showLevel)(o);await wait(Math.min(o.maxMs,7000));return{spoke:false,clip:null}},
+      :async o=>{if(mic)return mic.asMicrophone(()=>hearAge,showLevel)(o);await wait(o.maxMs);return{spoke:false,clip:null}},
     // Cloud speech (voiceCloud flag) goes through our own server with the car's link; the gate keeps children's voices on the device.
     // On-device listening (onDeviceListening, on for everyone) understands answers in the car itself:
     // the clip is recognized in a worker and dropped, nothing leaves the device. It loads while Juniper says hello.

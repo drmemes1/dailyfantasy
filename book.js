@@ -26,7 +26,7 @@ const Book = (() => {
 
   E.encounters.register({
     kind: 'collectible', priority: 35,
-    check: () => due && on() && T() - lastT > 15000 && 'card',
+    check: () => due && on() && T() - lastT > 4500 && 'card',
     take: () => { due = false; },
     run: async (_, enc) => {
       const c = collection(), where = { places: here.kind ? [here.kind] : [], night: night() };
@@ -42,8 +42,11 @@ const Book = (() => {
       $('#card').classList.add('on'); $('#game').classList.add('asking');
       if (!f.duplicate) {
         card('ask', { where: 'A new card!', q: pick.icon + ' ' + pick.name, st: NAMES[pick.category] });
-        say('A new card'); await chime(); await clip('card_new'); await clip(it.voice.found);
+        say('A new card'); await chime(); if(recordings&&!hasReader()&&!recordings.has(it.voice.found))await clip('star_won');else{await clip('card_new');await clip(it.voice.found)}
         reward('star', `In your card book · +${stars} stars`, pick.name);
+      } else if(recordings&&!hasReader()&&(!recordings.has(it.voice.ask)||!recordings.has(it.voice.answer))){
+        card('ask',{where:'Found again!',q:pick.icon+' '+pick.name,st:NAMES[pick.category]});
+        await chime();await clip('star_won');reward('star','Found again',`+${stars} stars`);
       } else {
         card('ask', { where: pick.icon + ' ' + pick.name + ' again', q: it.data.question, st: 'Say your answer out loud!' });
         say('A card you have'); await chime(); await clip('card_again'); await clip(it.voice.ask);

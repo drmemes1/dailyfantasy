@@ -101,7 +101,7 @@ for k, text in D["lines"].items():
 json.dump(unrecorded, open(f"{S}/voice/unrecorded.json", "w"), separators=(",", ":"))
 available = D["lines"].keys() - unrecorded.keys()
 spoken = sorted(k for k in available if k.endswith("_q") and k[:-2]+"_a" in available)
-json.dump({"ext": ext, "spokenQuestions": spoken, "voice": report.get("voice", ""), "model": (report.get("models") or {}).get("fast", "")}, open(f"{S}/audio/format.json", "w"))
+json.dump({"ext": ext, "spokenQuestions": spoken, "recordings": sorted(available), "voice": report.get("voice", ""), "model": (report.get("models") or {}).get("fast", "")}, open(f"{S}/audio/format.json", "w"))
 print("built", n, "clips;", len(unrecorded), "lines unrecorded (live on the tester car, skipped elsewhere)")
 
 # The names pack: every name on Juniper's list in one file. A family that turns it on downloads the whole list,

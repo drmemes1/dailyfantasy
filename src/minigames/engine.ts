@@ -191,6 +191,7 @@ export const LINES = {
 export interface Card { title: string; art: string; text: string; sub?: string; who?: string; meter?: number | null; listening?: boolean; golden?: boolean }
 
 export interface Host {
+  guiding?:()=>boolean;
   localWords?:(ms:number,expect?:Expect)=>Promise<string>;
   phase?:(phase:Phase)=>void;
   caption?:(text:string)=>void;
@@ -418,10 +419,12 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
         const windows=r.windows??(r.hints.length+1);
         for (let step=0; step<windows; step++) {
           if (step && r.hints[step-1]) await say(r.hints[step-1]);
+          // Give Bingo a gentle audible marker between searches, never over a listening window.
+          if(game.id==='bingo' && step && !h.guiding?.())await ctx.notes(step===1?'C5 E5':'E5 G5',2,168);
           const began=h.now(), duration=r.listenMs??5000;
           let answer='';
           if(r.react && h.localWords){
-            try {answer=(await h.localWords(Math.min(duration,7000),r.expect)).toLowerCase().trim();} catch { /* text fallback */ }
+            try {answer=(await h.localWords(Math.min(duration,11000),r.expect)).toLowerCase().trim();} catch { /* text fallback */ }
           }
           if(!await clear())return 'wrap';
           if(/^(skip|skip it|stop game|stop the game)[.!?]?$/.test(answer))return 'stop';
@@ -442,7 +445,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
         }
         phase('feedback');
         await say(reply);
-        await h.wait(game.id==='twenty'?1800:5000);
+        await h.wait(game.id==='twenty'?1800:['fact','sound','teams'].includes(game.id)?2000:5000);
         res.outcome = 'right'; res.tries = 1; return res;
       }
       if (r.mode === 'sustain') { await sustain(r); res.outcome = 'right'; res.tries = 1; if (r.yes) await say(r.yes); return res; }
