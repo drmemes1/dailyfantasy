@@ -144,3 +144,52 @@ module.exports.push(['Answer timing and interrupted prompts',async(b,U,c)=>{
     c.ok(result.plays===2 && !result.overlap,'a recorded prompt resumes once, after the spoken turn');
   }finally{await p.close();}
 }]);
+
+module.exports.push(['Consent-gated destination autocomplete',async (b,U,c)=>{
+  const calls=[];
+  const p=await open(b,U,'?flags=-onDeviceListening',{viewport:{width:390,height:844},before:async page=>{
+    await page.route('https://photon.komoot.io/**',r=>{
+      const u=new URL(r.request().url());
+      calls.push(u.searchParams.get('q'));
+      const features=['Pier 39','Pier 39','Pier 41'].map(name=>({properties:{name,city:'San Francisco',state:'California'},geometry:{coordinates:[-122.41,37.81]}}));
+      return r.fulfill({json:{features}});
+    });
+  }});
+  try{
+    await home(p);await p.click('#directions');
+    await p.fill('#destination','Pier');await p.waitForTimeout(550);
+    c.ok(!calls.length,'typing without consent sends nothing');
+    await p.check('#gpsconsent');
+    await p.fill('#destination','Pier 3');await p.fill('#destination','Pier 39');
+    await p.waitForSelector('#place-0');
+    c.ok(calls.join()==='Pier 39' && await p.locator('#gps-options button').count()===2,'one request after typing stops, duplicates removed');
+    await p.press('#destination','ArrowDown');
+    c.ok(await p.getAttribute('#destination','aria-activedescendant')==='place-0','keyboard highlights the first result');
+    await p.press('#destination','Escape');
+    c.ok(!await p.isVisible('#gps-options'),'Escape closes the dropdown');
+    await p.fill('#destination','Pier 41');await p.uncheck('#gpsconsent');await p.waitForTimeout(1250);
+    c.ok(calls.length===1&&!p.errs.length,'revoking consent cancels a queued search');
+  }finally{await p.close();}
+}]);
+
+module.exports.push(['Falcon overhead art keeps the full wings',async (b,U,c)=>{
+  const p=await open(b,U,'?sim=park&flags=-onDeviceListening');
+  try{
+    await home(p);
+    await p.click('#opengarage');
+    await p.click('[data-id=falcon]');
+    await p.waitForFunction(()=>document.querySelector('#topCar').width===360&&document.querySelector('#topCar').height===360);
+    const bounds=await p.evaluate(()=>{
+      const el=document.querySelector('#topCar'),g=el.getContext('2d');
+      const pixels=g.getImageData(0,0,360,360).data;
+      let top=360,bottom=0;
+      for(let i=3;i<pixels.length;i+=4)if(pixels[i]>128){
+        const y=Math.floor(i/1440);
+        top=Math.min(top,y);bottom=Math.max(bottom,y);
+      }
+      return [top,bottom,document.querySelectorAll('.vehicle-tile').length,Cars.SHAPES.filter(s=>s.status==='ready').length];
+    });
+    c.ok(bounds[0]>5&&bounds[1]<355&&bounds[1]-bounds[0]>260,'Falcon has space at both tips and full wingspan');
+    c.ok(bounds[2]===bounds[3]&&!p.errs.length,'all ready vehicle previews use the paint renderer');
+  }finally{await p.close();}
+}]);

@@ -90,6 +90,32 @@ const Cars = (() => {
   }
 
   // Paint one view ('side' or 'top') of a shape. Resolves to a canvas.
+  // Convert the high-contrast studio set to the same midtone range as the
+  // softer road cars. Cache once per view, keeping chrome and glass separate.
+  const lit = new WeakMap();
+  function daylight(base, mask, shape, view) {
+    if(!['storm','blaze','rumble','riptide','falcon'].includes(shape) || (shape==='falcon' && view==='top'))return base;
+    if(lit.has(base))return lit.get(base);
+    const w=base.naturalWidth,h=base.naturalHeight;
+    const c=document.createElement('canvas'); c.width=w;c.height=h;
+    const g=c.getContext('2d',{willReadFrequently:true});
+    g.drawImage(mask,0,0);
+    const areas=g.getImageData(0,0,w,h).data;
+    g.clearRect(0,0,w,h);g.drawImage(base,0,0);
+    const pixels=g.getImageData(0,0,w,h),d=pixels.data;
+    for(let i=0;i<d.length;i+=4){
+      if(!d[i+3])continue;
+      const l=(d[i]+d[i+1]*2+d[i+2])/4,amt=areas[i+3]/255;
+      const body=105+144*Math.sqrt(l/255);
+      for(let j=0;j<3;j++){
+        const trim=18+0.89*d[i+j]+j*4;
+        d[i+j]=body*amt+trim*(1-amt);
+      }
+    }
+    g.putImageData(pixels,0,0);
+    lit.set(base,c);
+    return c;
+  }
   async function paint(shape, view, colour, wrap) {
     if (wrap == null && window.GrooEngine && typeof E !== 'undefined' && E.wallet) {
       const selected = ride().wrap;
@@ -107,7 +133,7 @@ const Cars = (() => {
       const tint = document.createElement('canvas'); tint.width = w; tint.height = h;
       const t = tint.getContext('2d'); t.fillStyle = colour; t.fillRect(0, 0, w, h); livery(t,w,h,wrap); t.globalCompositeOperation = 'destination-in'; t.drawImage(mask, 0, 0, w, h);
       const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const g = c.getContext('2d'); g.drawImage(base, 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(tint, 0, 0);
+      const g = c.getContext('2d'); g.drawImage(daylight(base,mask,shape,view), 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(tint, 0, 0);
       return c;
     } catch (e) { return simple(view, colour); }
   }

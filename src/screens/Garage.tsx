@@ -135,6 +135,46 @@ function Gate({ url, onYes, onNo }: { url: string; onYes: () => void; onNo: () =
   </div></div>;
 }
 
+function Ridge(){
+  return <svg viewBox="0 0 1000 225" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={{position:'absolute',inset:'0 0 25%',width:'100%',height:'75%'}}>
+    <rect width="1000" height="225" fill="#cbe6ef"/>
+    <circle cx="596" cy="63" r="35" fill="#fff1ba"/>
+    <path fill="#f8fcf8" d="M255 55q5-13 20-10q15-27 37-5q20-6 26 9q17-2 23 6ZM683 81q6-10 20-9q14-28 42-6q14-3 24 7q18-2 21 8Z"/>
+    <path d="M0 143L130 92L203 130L383 45L489 111L525 95L610 134L723 82L920 134L1000 108V225H0Z" fill="#8fb6c7"/>
+    <path d="M383 45L345 114L372 107L346 160L510 124ZM723 82L681 155L873 138Z" fill="#739fb2"/>
+    <path d="M314 78L383 45L445 84L402 74L387 84L365 68L347 78L340 73Z" fill="#fff9ee"/>
+    <path d="M0 115Q145 115 298 168Q468 110 638 145Q843 75 1000 149V225H0Z" fill="#71a99a"/>
+    <path d="M0 156Q191 122 408 195Q816 114 1000 172V225H0Z" fill="#9ec580"/>
+    <path d="M0 212Q193 168 446 204Q809 154 1000 201V225H0Z" fill="#77ac68"/>
+    {[[32,208,1.25],[96,201,.78],[129,203,.48],[180,202,.84],[218,200,.55],[319,174,.28],[678,172,.42],[699,172,.32],[750,205,.83],[797,197,.56],[935,211,1.15],[979,207,.8]].map(([x,y,s])=>
+      <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
+        <ellipse rx="27" ry="4" fill="#497c5f"/>
+        <path stroke="#6a4431" strokeWidth="7" d="M0 0V-25"/>
+        <path fill="#26645c" d="M0-91L-20-48H-13L-29-16Q0-7 29-16L13-48H20Z"/>
+        <path fill="#408773" d="M0-91L-20-48H-13L-29-16L2-24L-3-46L4-52Z"/>
+      </g>)}
+    <path d="M0 220H1000" stroke="#e6d4a9" strokeWidth="10"/>
+  </svg>;
+}
+
+export function VehicleTile({id,paint,colour,wrap}:{id:string;paint:GarageProps['paint'];colour:string;wrap:string}){
+  const tile=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    let active=true;
+    void paint(id,'side',colour,wrap).then(car=>{
+      const ctx=tile.current?.getContext('2d');
+      if(!active||!ctx)return;
+      const scale=Math.min(284/car.width,122/car.height);
+      const w=car.width*scale,h=car.height*scale;
+      ctx.clearRect(0,0,300,140);
+      ctx.imageSmoothingQuality='high';
+      ctx.drawImage(car,(300-w)/2,131-h,w,h);
+    });
+    return ()=>{active=false;};
+  },[id,paint,colour,wrap]);
+  return <canvas className="vehicle-tile" ref={tile} width="300" height="140" aria-hidden="true"/>;
+}
+
 function TravelBuddies({p}: {p:GarageProps}){
   const b=p.buddies!;
   const [pending,setPending]=useState('');
@@ -230,7 +270,7 @@ export function Garage(p: GarageProps) {
           <button className="go" id="startTrip" onClick={p.onStart}>{p.startLabel ?? 'Start the trip'}</button></div>
       </div>
       <div className="hero">
-        <div className="sun"></div><div className="hill1"></div><div className="hill2"></div><div className="road"></div><div className="lane"></div>
+        <Ridge/><div className="road"></div><div className="lane"></div>
         <span className="chip" id="rideName">{isDraw ? 'My drawing' : current ? current.name + ' · ' + current.kind : ''}</span>
         <div className="shadow" id="shadow" style={{ ...hidden, display: shape === 'draw' ? 'none' : 'block' }}></div>
         <canvas id="sideCar" ref={side} className={shape === 'draw' ? 'drawn' : ''} style={hidden}></canvas>
@@ -242,7 +282,7 @@ export function Garage(p: GarageProps) {
           ? <button key={s.id} data-id={s.id} className="soon" disabled aria-label={s.name + ', coming soon'} aria-pressed={false}>
               <img alt="" src={s.img} onError={e => { e.currentTarget.style.display = 'none'; }} /><span>{s.name}</span><small>Coming soon</small></button>
           : <button key={s.id} data-id={s.id} className={s.locked ? 'locked' : ''} aria-pressed={!padOpen && s.id === shape} onClick={() => choose(s)}>
-              <img alt="" src={s.img} onError={e => { e.currentTarget.style.display = 'none'; }} /><span>{s.name}</span><small>{s.locked ? s.price + ' stars' : s.kind}</small></button>)}
+              <VehicleTile id={s.id} paint={p.paint} colour={paint} wrap={finish}/><span>{s.name}</span><small>{s.locked ? s.price + ' stars' : s.kind}</small></button>)}
         <button data-id="draw" aria-pressed={padOpen || shape === 'draw'} onClick={drawButton}><svg className="ico"><use href="#i-pencil" /></svg>My drawing</button>
       </div></div>
       <div className="gfoot">

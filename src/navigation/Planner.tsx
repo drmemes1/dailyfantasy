@@ -16,17 +16,29 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
   const [choices, results] = useState<Destination[]>([]), [route, preview] = useState<Route>();
   const [busy, working] = useState(false), [message, say] = useState('');
   const active = useRef<AbortController | null>(null);
+  const [cursor,highlight] = useState(-1);
+  const timer=useRef<number | undefined>(undefined);
+  useEffect(()=>{
+    if(!allowed || text.trim().length<3)return;
+    timer.current=window.setTimeout(()=>void lookup(),420);
+    return ()=>clearTimeout(timer.current);
+  },[text,allowed]);
   function reset() {
+    clearTimeout(timer.current);highlight(-1);
     active.current?.abort(); active.current = null;
     results([]); preview(undefined); working(false); say('');
   }
   useEffect(() => {
     const leave = () => { reset(); consent(false); type(''); };
     window.addEventListener('pagehide', leave);
-    return () => { active.current?.abort(); window.removeEventListener('pagehide', leave); };
+    return () => { clearTimeout(timer.current); active.current?.abort(); window.removeEventListener('pagehide', leave); };
   }, []);
-  async function lookup(dest?: Destination) {
-    if (!allowed || busy || text.trim().length < 3) return;
+  async function lookup(dest?: Destination, query=text) {
+    clearTimeout(timer.current);
+    if (!allowed || query.trim().length<3 || document.hidden || document.querySelector('#setup')?.hasAttribute('inert'))return;
+    active.current?.abort();
+    highlight(-1);
+    if(!dest)results([]);
     const work = new AbortController(); active.current = work;
     const timeout = setTimeout(() => work.abort(), 24000);
     working(true); say(dest ? 'Checking GPS…' : 'Looking for places…');
@@ -52,11 +64,11 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
         const r = await directions([fix.coords.longitude,fix.coords.latitude], dest, work.signal);
         if (!work.signal.aborted) { preview(r); results([]); say(''); }
       } else {
-        const found = await search(text.trim(), work.signal);
+        const found = await search(query.trim(), work.signal);
         if (!work.signal.aborted) { results(found); say(found.length ? 'Choose a destination to calculate the route.' : 'Try adding a town or ZIP code.'); }
       }
     } catch { if (active.current === work) say(error); }
-    finally { clearTimeout(timeout); if (active.current === work) working(false); }
+    finally { clearTimeout(timeout); if (active.current === work) {working(false);active.current=null;} }
   }
   return <div className="fr-sheet" role="dialog" aria-modal="true" aria-label="Trip directions">
     <div className="fr-form" style={{fontSize:16,lineHeight:1.35}}>
@@ -69,13 +81,47 @@ export function Planner({ close, start, currentFix }: { currentFix?: () => Fix |
         <h2>{distance(route.metres)} · about {duration(route.seconds)}</h2>
         <span>Estimate without traffic. Follow posted signs. If you go off route, Groo pauses directions without sending another location.</span>
       </> : <>
-        <span>For grown-ups while parked. Photon (Komoot) receives your search. Selecting a result sends your GPS start and destination to FOSSGIS for directions. Providers may log requests. Groo saves no route history.</span>
-        <label className="fr-tick"><input id="gpsconsent" type="checkbox" autoComplete="off" checked={allowed} onChange={e=>{reset();consent(e.target.checked);}}/>Allow online directions for this trip</label>
-        <label>Destination<input type="text" id="destination" autoComplete="off" spellCheck={false} placeholder="Place or address, city" maxLength={180} value={text} onChange={e=>{reset();type(e.target.value);}}
-          onKeyDown={e=>{if(e.key==='Enter') void lookup();}}/></label>
-        <div className="fr-btns"><button className="go" disabled={!allowed || busy || text.trim().length < 3} onClick={()=>lookup()}>Search</button></div>
-        <span role="status">{message}</span>
-        {choices.map((d,i)=><button type="button" className="fr-link" key={i} disabled={busy} onClick={()=>lookup(d)}>{d.label}</button>)}
+        <span style={{fontSize:15}}>Parked grown-ups only. Photon receives partial searches as you type. Choose a place to send your GPS start and destination to FOSSGIS for directions. Providers may log requests. Groo saves no trip history.</span>
+        <label className="fr-tick"><input id="gpsconsent" type="checkbox" autoComplete="off" checked={allowed} onChange={e=>{
+          reset();consent(e.target.checked);
+        }}/>Allow online directions and suggestions for this trip</label>
+        <div>
+          <label htmlFor="destination">Destination</label>
+          <div style={{display:'flex',gap:8,marginTop:6}}>
+            <input type="text" role="combobox" aria-autocomplete="list" aria-expanded={!!choices.length} aria-controls="gps-options"
+              aria-activedescendant={cursor>=0?'place-'+cursor:undefined} id="destination" autoComplete="off" spellCheck={false}
+              style={{flex:1,minWidth:0,width:'100%',boxSizing:'border-box'}} placeholder="Place or address, city" enterKeyHint="search" maxLength={180}
+              value={text} onChange={e=>{reset();type(e.target.value);}}
+              onKeyDown={e=>{
+                if(e.nativeEvent.isComposing)return;
+                if(e.key==='Escape'){reset();return;}
+                if(e.key==='Enter'){e.preventDefault();void lookup(choices[cursor]);return;}
+                if(!choices.length || (e.key!=='ArrowDown' && e.key!=='ArrowUp'))return;
+                e.preventDefault();
+                const next=e.key==='ArrowDown'?(cursor+1)%choices.length:cursor<=0?choices.length-1:cursor-1;
+                highlight(next);
+                document.getElementById('place-'+next)?.scrollIntoView({block:'nearest'});
+              }}/>
+            <button type="button" className="go" style={{padding:'0 16px',fontSize:16,width:'auto',height:52,borderRadius:15,background:'#10685f',color:'white'}} disabled={!allowed||busy||text.trim().length<3} onClick={()=>lookup()}>Search</button>
+          </div>
+          <div role="listbox" id="gps-options" aria-label="Matching destinations" hidden={!choices.length}
+            style={{maxHeight:'min(285px,42vh)',overflowY:'auto',border:'1px solid #cbd8de',borderRadius:16,marginTop:6,boxShadow:'0 6px 16px #173a4c12'}}>
+            {choices.map((d,i)=>{
+              const [title,...detail]=d.label.split(', ');
+              return <button className="fr-link" id={'place-'+i} type="button" role="option" aria-selected={cursor===i} key={i} disabled={busy}
+                style={{width:'100%',flexDirection:'row',alignItems:'center',gap:12,padding:'12px 14px',border:0,borderRadius:0,borderBottom:'1px solid #e6ecee',background:cursor===i?'#dff3ee':'white',color:'#192a41'}}
+                onClick={()=>lookup(d)}>
+                <svg aria-hidden="true" width="24" height="28" viewBox="0 0 24 28" style={{flexShrink:0}}>
+                  <path d="M12 26S3 17 3 11a9 9 0 1 1 18 0c0 6-9 15-9 15Z" fill="#116c63"/><circle cx="12" cy="11" r="3.5" fill="white"/>
+                </svg>
+                <span style={{display:'grid',gap:3,overflowWrap:'anywhere'}}><b style={{fontSize:17}}>{title}</b>
+                  {detail.length>0&&<small style={{fontSize:14,color:'#50637a',fontWeight:500}}>{detail.join(', ')}</small>}
+                </span>
+              </button>;
+            })}
+          </div>
+        </div>
+        <span role="status" style={{fontSize:15}}>{message}</span>
       </>}
       <div className="fr-btns">
         {route && <button className="go" onClick={()=>start({...route,spoken:voice && spoken})}>Start guided ride</button>}
