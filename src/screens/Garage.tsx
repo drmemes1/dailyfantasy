@@ -14,7 +14,9 @@ export type GarageProps = {
   mystery?:string[];
   trophies?:Record<string,string[]>;
   box?: string[];
-  buddies?: {friends:{name:string;src:string}[];egg:string;selected:number;progress:number;complete:boolean};
+  buddies?: ReturnType<typeof import('../surprises/buddies').buddies>;
+  gear?: {id:string; name:string; price:number; owned:boolean; src:string}[];
+  onGear?: (id:string)=>boolean;
   onBuddy?: (i:number)=>void;
   stamps?: {kind:string;name:string;count:number}[];
   wraps?: { id:string; name:string; price:number; swatch:string; owned:boolean }[];
@@ -133,6 +135,56 @@ function Gate({ url, onYes, onNo }: { url: string; onYes: () => void; onNo: () =
   </div></div>;
 }
 
+function TravelBuddies({p}: {p:GarageProps}){
+  const b=p.buddies!;
+  const [pending,setPending]=useState('');
+  const active=b.friends[b.selected];
+  const item=p.gear?.find(g=>g.id===pending);
+  const buttons={display:'flex',alignItems:'center',gap:10,flexWrap:'wrap' as const};
+  return <section id="ride-buddies" style={{background:'#edf4ec',padding:20,borderRadius:24,color:'#173f3d'}}>
+    <div style={{...buttons,justifyContent:'space-between'}}>
+      <b style={{fontSize:23}}>Travel buddies</b><b>{b.friends.length} of 3 hatched</b>
+    </div>
+    <p style={{margin:'6px 0 14px'}}>{b.complete?'All three are home. Pick a buddy to ride with you.':'Finish a game, collect a stamp or open a map chest. Three finds hatch an egg.'} Progress stays on this device.</p>
+    <div style={buttons}>
+      {b.friends.map((f,i)=><button key={f.name} type="button" aria-pressed={b.selected===i} onClick={()=>{setPending('');p.onBuddy?.(i);}}
+        style={{display:'grid',justifyItems:'center',padding:'8px 14px',borderRadius:20,background:b.selected===i?'#fff0bd':'white',color:'#172f45',fontWeight:800,border:b.selected===i?'2px solid #bb7118':'2px solid transparent'}}>
+        <img width="77" height="77" src={f.src} alt=""/>{f.name}
+        <small>{b.selected===i?'Riding along':'Choose'}</small>
+      </button>)}
+      {!b.complete && <div style={{...buttons,background:'#fff',borderRadius:20,padding:12,flex:'1 1 240px'}}>
+        <img width="78" height="78" src={b.egg} alt="Next egg"/>
+        <div style={{flex:1}}>
+          <b>{b.next} · {['New egg','First crack','Almost out!'][b.progress]}</b>
+          <div style={{display:'flex',gap:4,margin:'8px 0'}}>{[1,2,3].map(i=><i key={i} style={{height:8,borderRadius:6,flex:1,background:i<=b.progress?'#148069':'#dce9e8'}}/>)}</div>
+          <small>{b.progress} / 3 finds · +{b.gift} stars at hatch</small>
+        </div>
+      </div>}
+    </div>
+    {active && <div style={{marginTop:16}}>
+      <b>{active.name} · {active.bond===3?'Best friends! '+active.wrap+' unlocked in Car wraps.':active.bond+' / 3 finds together'}</b>
+      {active.bond<3 && <div>Find {3-active.bond} more with {active.name} to unlock the {active.wrap} wrap.</div>}
+      {!!p.gear?.length && <div style={{marginTop:18}}>
+        <b>Buddy outfits · {p.stars} stars</b>
+        <div style={{...buttons,marginTop:10}}>
+          {p.gear.map(g=><button key={g.id} className="soft" data-gear={g.id} aria-pressed={active.gear===g.id} type="button"
+            style={{display:'grid',justifyItems:'center',padding:'8px 12px',color:'#182a42',borderColor:pending===g.id||active.gear===g.id?'#128578':'transparent'}}
+            onClick={()=>{
+              if(!g.owned && pending!==g.id){setPending(g.id);return;}
+              if(p.onGear?.(g.id))setPending('');
+            }}>
+            <img width="62" height="62" alt="" src={g.src}/>{g.name}
+            <small>{active.gear===g.id?'Wearing':g.owned?'Wear':pending===g.id?p.stars<g.price?'Need '+(g.price-p.stars)+' more':'Confirm · '+g.price+' stars':g.price+' stars'}</small>
+          </button>)}
+          {!!active.gear && <button className="soft" type="button" onClick={()=>{setPending('');p.onGear?.('');}}>Take off</button>}
+          {item && <button className="soft" type="button" onClick={()=>setPending('')}>Cancel</button>}
+        </div>
+        <small>Buy once for all three buddies. Tap again to confirm.</small>
+      </div>}
+    </div>}
+  </section>;
+}
+
 export function Garage(p: GarageProps) {
   const [padOpen, setPad] = useState(false), [asked, setAsked] = useState<string | null>(null), [note, setNote] = useState(EARN);
   const [pending, setPending] = useState<string | null>(null), [drawn, setDrawn] = useState(0), [padKey, setPadKey] = useState(0);
@@ -225,6 +277,7 @@ export function Garage(p: GarageProps) {
         </div>
         <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
       </section>}
+      {p.buddies && <TravelBuddies key={p.buddies.selected} p={p}/>}
       {p.trophies && <section id="field-museum" style={{background:'#143d38',borderRadius:24,padding:20,color:'ivory'}}>
         <b style={{fontSize:22}}>Guardian hall · {keepers.filter(k=>p.trophies?.guardians?.includes(k.id)).length} / 3</b>
         <p>Help all three guardians to unlock the Guardian stripe for your car.</p>
@@ -266,19 +319,6 @@ export function Garage(p: GarageProps) {
               <div aria-hidden="true" style={{fontSize:37,height:56,width:56,margin:'0 auto',...(found?sprite(o.id):{})}}>{found?'':'?'}</div>{found?o.name:'Hidden'}
             </div>;
           })}
-        </div>
-      </section>}
-      {p.buddies && <section id="ride-buddies" style={{background:'linear-gradient(130deg,#292054,#5539a7)',padding:20,borderRadius:24,color:'white'}}>
-        <b style={{fontSize:23}}>Travel buddies</b>
-        <p style={{margin:'6px 0 14px'}}>{p.buddies.complete?'You hatched all three! Pick who rides along.':'Every three stamps or map chests hatch a buddy for this ride.'}</p>
-        <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
-          {p.buddies.friends.map((f,i)=><button key={f.name} type="button" aria-pressed={p.buddies?.selected===i} onClick={()=>p.onBuddy?.(i)}
-            style={{display:'grid',justifyItems:'center',padding:8,borderRadius:20,background:p.buddies?.selected===i?'#ffdc78':'#e6e1ff',color:'#301753',fontWeight:800,border:'2px solid white'}}>
-            <img width="77" height="77" src={f.src} alt=""/>{f.name}
-          </button>)}
-          {!p.buddies.complete && <div style={{display:'grid',justifyItems:'center',padding:8}}>
-            <img width="77" height="77" src={p.buddies.egg} alt="Next egg"/>{p.buddies.progress} / 3
-          </div>}
         </div>
       </section>}
       {!!p.stamps?.length && <section id="trip-stamps" style={{background:'#fff6df',padding:20,borderRadius:24,color:'#282444'}}>

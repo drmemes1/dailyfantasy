@@ -1,6 +1,6 @@
 const {open, home} = require('./lib');
 module.exports = [['Trip stamps and silly sound limits', async (b,U,c) => {
-  const p=await open(b,U,'?sim=sample&flags=surprises',{viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const p=await open(b,U,'?sim=sample&flags=surprises,economy',{viewport:{width:390,height:844},reducedMotion:'reduce'});
   try {
     await home(p);
     const state=await p.evaluate(async()=>{
@@ -29,7 +29,23 @@ module.exports = [['Trip stamps and silly sound limits', async (b,U,c) => {
     await p.waitForSelector('#ride-buddies button:first-child[aria-pressed="true"]');
     c.ok(await p.evaluate(()=>Array.from(document.querySelectorAll('#ride-buddies img')).every(i=>i.naturalWidth>0) && document.querySelector('#next .buddy b').textContent==='Sprig'),'art loads and Garage equips the chosen travel buddy');
     c.ok((await p.innerText('#trip-stamps')).includes('Bridge × 2'),'garage shows this ride’s stamps');
+    const balance=()=>p.evaluate(()=>Groo.engine.wallet.balance());
+    c.ok(await balance()===16,'three hatch bonuses earned once each');
+    await p.click('[data-gear=scarf]');
+    c.ok(await balance()===16,'trying an outfit is free');
+    await p.click('[data-gear=scarf]');
+    await p.waitForSelector('[data-gear=scarf][aria-pressed=true]');
+    await p.click('[data-gear=scarf]');
+    await p.click('[data-wrap=fern]');
+    c.ok(await balance()===13,'wearing again and equipping an earned wrap costs nothing');
     await p.reload(); await home(p);
+    await p.click('#opengarage');
+    await p.waitForSelector('[data-gear=scarf][aria-pressed=true]');
+    c.ok(await p.evaluate(()=>{
+      const b=GrooSurprises.buddies();
+      return b.selected===0 && b.friends.length===3 && Cars.ride().wrap==='fern' && Groo.engine.wallet.balance()===13;
+    }),'garage restores selected buddy, outfit, stars and wrap before departure');
+    await p.click('#garageBack');
     const results=await p.evaluate(async()=>{
       const X=await GrooEngine.loadSurprises(), ctx=new AudioContext();
       let time=0, quiet=false, guiding=false, silly=true;
@@ -45,7 +61,7 @@ module.exports = [['Trip stamps and silly sound limits', async (b,U,c) => {
       const ready=due();
       if (ready) await beat.run(beat.check(time));
       time+=299999;const early=due();time++;const later=due();
-      await ctx.close();return [X.album().length+X.buddies().friends.length,a,b,d,ready,early,later,sounds];
+      await ctx.close();return [X.album().length,a,b,d,ready,early,later,sounds];
     });
     c.ok(results[0]===0,'no saved trip stamp history');
     c.ok(!results[1]&&!results[2]&&!results[3],'no fart in quiet time, during guidance or with silly sounds off');

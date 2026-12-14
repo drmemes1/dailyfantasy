@@ -104,6 +104,12 @@ export const SAVED = {
     schema: z.object({ silly: z.optional(onOff), treasures: z.optional(z.enum(['off', 'nearby', 'everywhere'])) }),
     empty: {} as { silly?: 'on' | 'off'; treasures?: 'off' | 'nearby' | 'everywhere' },
   },
+  // Only family totals and cosmetic choices. No visits, timestamps or location.
+  buddies: {
+    old: 'groo_buddies', json: true,
+    schema: z.object({ finds:z.number(), selected:z.number(), bonds:z.array(z.number()), gear:z.array(z.string()) }),
+    empty: {finds:0, selected:-1, bonds:[], gear:[]} as {finds:number; selected:number; bonds:number[]; gear:string[]},
+  },
   // Chest mini-games (docs/MINIGAMES.md): the last game, how many were played, and the set pieces found. Nothing about
   // who played or what was said. Only the overall shape is checked here (it sits in every trip's start-up scripts); the
   // mini-games read it defensively. New key, no old data, so it needs no migration.
