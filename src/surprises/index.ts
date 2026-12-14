@@ -27,7 +27,7 @@ import { objects } from '../minigames/games/passengers';
 import { sprite } from '../minigames/field-kit';
 import { prizeArt } from './reveal-art';
 import { drawBuddy, advance, celebrate } from './buddies';
-export { buddies, equipBuddy } from './buddies';
+export { buddies, equipBuddy, equipGear, previewGear } from './buddies';
 import { STAMP_STYLE } from './stamps';
 export { stamp, album } from './stamps';
 import { play, type Sound } from './sounds';
@@ -861,7 +861,7 @@ function make(h: Host) {
     const r = await playChosen(gh, chosen, { rarity, key: 'chest:' + enc, cfg: cfgG });
     stats.end(r.ended==='finished');
     if(plan.mode==='adventure')nextGame=h.now()+routeDirector.pause();
-    if(r.ended==='finished'&&r.game==='guardian'&&!opener){
+    if(r.ended==='finished'&&!opener){
       const friend=advance(h.stage);
       if(friend)setTimeout(()=>{if(!h.quiet()&&!h.guiding?.()){celebrate(h.stage,friend);flourish(h.audio(),'buddy');}},1450);
     }

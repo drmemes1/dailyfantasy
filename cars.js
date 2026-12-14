@@ -32,7 +32,27 @@ const Cars = (() => {
   }
   // Livery uses the existing body mask, preserving windows, tyres and highlights.
   function livery(g, w, h, id) {
-    if(id==='grove'){
+    const duo = {fern:['#126758','#a6f068'],ember:['#932542','#ffb433'],midnight:['#22285d','#87dcff']}[id];
+    if(Array.isArray(duo)){
+      g.fillStyle=duo[0];g.fillRect(0,0,w,h);
+      g.fillStyle=duo[1];g.save();g.scale(w,h);
+      if(id==='midnight'){
+        for(let i=0;i<34;i++){
+          const x=i*.619%1,y=i*.391%1,r=i%4?.013:.032;
+          g.beginPath();g.moveTo(x,y-r*2);g.lineTo(x+r*.3,y-r*.4);g.lineTo(x+r,y);g.lineTo(x+r*.3,y+r*.4);g.lineTo(x,y+r*2);g.lineTo(x-r*.3,y+r*.4);g.lineTo(x-r,y);g.lineTo(x-r*.3,y-r*.4);g.fill();
+        }
+      }else if(id==='fern'){
+        for(let i=0;i<8;i++){
+          const x=i*.14;
+          g.beginPath();g.moveTo(x-.09,.85);g.quadraticCurveTo(x-.09,.42,x+.11,.31);g.quadraticCurveTo(x+.08,.7,x-.09,.85);g.fill();
+        }
+      }else{
+        for(const y of [.22,.58,.78]){
+          g.beginPath();g.moveTo(0,y);g.lineTo(.73,y+.1);g.lineTo(.29,y+.15);g.lineTo(0,y+.22);g.fill();
+        }
+      }
+      g.restore();
+    }else if(id==='grove'){
       g.fillStyle='#135547';g.fillRect(0,0,w,h);
       g.fillStyle='#f5c24d';g.fillRect(0,h*.42,w,h*.12);g.fillRect(0,h*.58,w,h*.025);
     } else if (id === 'comet') {
@@ -73,7 +93,8 @@ const Cars = (() => {
   async function paint(shape, view, colour, wrap) {
     if (wrap == null && window.GrooEngine && typeof E !== 'undefined' && E.wallet) {
       const selected = ride().wrap;
-      if (selected && (E.wallet.bought().includes('upgrade:' + selected) || (selected==='grove' && ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id))))) wrap = selected;
+      const buddy=['fern','ember','midnight'].indexOf(selected);
+      if (selected && ((buddy>=0 && E.saved.get('buddies').bonds[buddy]===3) || E.wallet.bought().includes('upgrade:' + selected) || (selected==='grove' && ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id))))) wrap = selected;
     }
     if (shape === 'draw') {
       const url = drawing(); if (!url) return simple(view, colour);
