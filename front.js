@@ -101,13 +101,9 @@ const Front = (() => {
     if (link && spot && link.parentElement !== spot) spot.appendChild(link);
   }
 
-  // RULES section 0: nobody touches the screen while the car is moving, and unknown speed counts as moving. Until the car
-  // has been still for a few seconds (GrooEngine.parkedWatch, its own location watch), the front page and the garage are
-  // covered by "Park to set up" and nothing under it takes a tap or a key. No location (refused, or no fix) stays covered.
-  // Simulated drives (?sim=) are desk tests: their route starts with the trip, so before it there is no location at all.
-  // With the family's Tesla linked (teslaLink flag), tapping the cover asks the car its gear (tesla.js, coverTap): 'P'
-  // opens the page for a minute at a time; real movement covers it again at once.
-  let watch = null, lockTimer = null, gearUntil = 0, car = null;
+  // Setup opens without a location prompt. With existing GPS permission, pause
+  // on observed movement and keep that pause through signal loss until parked.
+  let watch = null, lockTimer = null, paused = false, gearUntil = 0, car = null;
   function tesla() {
     if (!on('teslaLink')) return Promise.resolve(null);
     const token = () => { const l = window.GrooCloud && GrooCloud.link && GrooCloud.link(); return l && l.token ? 'Device ' + l.token : null; };
@@ -117,17 +113,25 @@ const Front = (() => {
     $('#parkwait').hidden = !on;
     for (const id of ['#setup', '#garage']) { const el = $(id); if (el) el.inert = on; }
   }
-  const unlocked = () => watch.parked() || (Date.now() < gearUntil && !watch.moving());
-  const check = () => {
-    if (started) { stopGuard(); return; }
+  function unlocked() {
+    if (watch.driving()) { paused = true; gearUntil = 0; }
+    if (watch.parked()) paused = false;
+    return !paused || Date.now() < gearUntil;
+  }
+  function check() {
+    if (!watch) return;
     lock(!unlocked());
-    const st = watch.status(), why = $('#pwwhy');   // why it can't lift: location blocked, missing or still on its way
-    if (why) why.textContent = st.source === 'denied' || st.source === 'unavailable' ? st.reason : '';
-  };
-  function guardParked() {
+    $('#pwtesla').disabled = watch.driving();
+  }
+  async function guardParked() {
     if (P.get('sim') || watch) return;
+    try {
+      if ((await navigator.permissions.query({ name: 'geolocation' })).state !== 'granted') return;
+    } catch { return; } // Browsers without permission queries ask only at trip start.
+    if (started || watch) return;
     watch = GrooEngine.parkedWatch();
-    tesla().then(t => t && t.X.coverTap($('#parkwait'), $('#pwtesla'), t.car, () => { gearUntil = Date.now() + 60000; if (watch) check(); }));
+    const gear = $('#pwtesla');
+    tesla().then(t => t && watch && t.X.coverTap(gear, gear, t.car, () => { gearUntil = Date.now() + 60000; check(); }));
     check(); lockTimer = setInterval(check, 500);
   }
   function stopGuard() { clearInterval(lockTimer); if (watch) watch.stop(); watch = null; lock(false); }

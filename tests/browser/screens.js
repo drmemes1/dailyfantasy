@@ -22,8 +22,7 @@ module.exports = [
     // (front.js, about 6 KB). The surprise layer added its hook (about 2 KB: the beat content rules, the loader and the
     // Silly sounds setting, then the rules for each kind of beat and the map treasures' hooks, about 3.5 KB in all); the layer itself is surprises.js,
     // fetched only with its flag on and not counted here. Cloud speech (serverSpeech in the engine, about 1.2 KB) is
-    // part of every trip that listens. The front page's parked guard (RULES section 0: "Park to set up" until the car is
-    // still, its own location watch, about 1.6 KB) is part of every visit.
+    // part of every trip that listens. Setup watches for movement only with existing GPS permission.
     // The family Tesla's hooks (loading tesla.js with its flag on, the cover's gear unlock and the arrival moments, about
     // 0.8 KB); the layer itself is tesla.js, fetched only with teslaLink on and not counted here.
     // Owner tester mode's hooks (onDeviceListening on in tester mode, the Grown-ups row, about 0.35 KB), and the map's
@@ -62,49 +61,62 @@ module.exports = [
     await p.close();
   }],
 
-  ['front page: covered while the car moves or its speed is unknown, usable only once parked (RULES section 0)', async (b, U, c) => {
+  ['front page: opens without waiting for GPS, pauses during motion and resumes when parked', async (b, U, c) => {
     const p = await open(b, U, '');
     await p.waitForSelector('#fvname', { state: 'attached', timeout: 20000 });
     const covered = () => p.evaluate(() => !document.querySelector('#parkwait').hidden && document.querySelector('#setup').inert);
-    c.ok(await covered(), 'before Juniper knows the speed, the first visit is covered and takes no input');
+    c.ok(!(await covered()), 'first visit is usable immediately');
     // Drive north at about 25 mph for 8 seconds.
     let lat = HERE.latitude;
-    for (let i = 0; i < 16; i++) { lat += 0.00005; await p.context().setGeolocation({ ...HERE, latitude: lat }); await p.waitForTimeout(500); if (i === 10) c.ok(await covered(), 'while driving it stays covered'); }
-    c.ok(await covered(), 'still covered at the end of the drive');
+    for (let i = 0; i < 16; i++) { lat += 0.00005; await p.context().setGeolocation({ ...HERE, latitude: lat }); await p.waitForTimeout(500); if (i === 10) c.ok(await covered(), 'while driving setup is paused'); }
+    c.ok(await covered(), 'still paused at the end of the drive');
     c.ok(!(await p.click('#fvname', { timeout: 1000, trial: true }).then(() => true, () => false)), 'the name box cannot be tapped while moving');
     // Stop: once still for a few seconds, the page opens.
     await parked(p);
-    c.ok(!(await covered()), 'parked: the cover goes away');
+    c.ok(!(await covered()), 'parked: setup resumes');
     await p.fill('#fvname', 'Mia');
     c.ok((await p.inputValue('#fvname')) === 'Mia', 'and the first visit can be filled in');
     c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
     await p.close();
-    // Location refused: Juniper can never tell it is parked, so the page stays covered.
-    const q = await open(b, U, '', { permissions: [] });
-    await q.waitForSelector('#fvname', { state: 'attached', timeout: 20000 }); await q.waitForTimeout(8000);
-    c.ok(await q.evaluate(() => !document.querySelector('#parkwait').hidden), 'with location refused it stays covered');
+    // A phone without permission can finish setup. Starting a trip still uses the normal GPS flow.
+    const q = await open(b, U, '', { permissions: [], viewport: { width: 390, height: 844 } });
+    await home(q);
+    await q.reload();
+    await q.waitForSelector('#play');
+    c.ok(await q.isEnabled('#play') && !await q.isVisible('#parkwait'), 'returning home works without a fix');
+    c.ok(await q.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      return box('.fr-hello').bottom <= box('.fr-today').top && box('#play').bottom <= innerHeight;
+    }), 'phone greeting and ride are separate and Play is visible without scrolling');
     await q.close();
   }],
 
   ['front page with the family Tesla (teslaLink): a tap asks the car once, and only Park opens it', async (b, U, c) => {
-    // No location at all, so only the car can say it is parked. The server is stood in for; the car is "linked".
+    // After movement, simulate an initial stop before GPS can confirm parking. Check the linked car only on explicit request.
     const run = async (gear) => {
-      const p = await open(b, U, '?flags=teslaLink', { permissions: [] });
+      const p = await open(b, U, '?flags=teslaLink', { before: p => p.addInitScript(() => {
+        navigator.geolocation.watchPosition = cb => {
+          cb({ coords: { latitude: 37, longitude: -122, accuracy: 5, speed: window.stopped ? 0 : 10 } });
+          return 1;
+        };
+      }) });
       let asks = 0;
       await p.route('**/api/tesla/car', r => { asks++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ state: 'online', gear, mph: 0, heading: 0, route: null }) }); });
       await p.evaluate(() => { window.GrooCloud = { link: () => ({ token: 'a'.repeat(64) }) }; });
       await p.waitForSelector('#parkwait', { state: 'visible', timeout: 20000 });
-      await p.click('#parkwait'); await p.waitForTimeout(1500);
+      c.ok(!await p.isVisible('#pwtesla'), 'no gear button while moving');
+      await p.evaluate(() => { window.stopped = true; });
+      await p.click('#pwtesla', { timeout: 5000 }); await p.waitForTimeout(800);
       const opened = await p.evaluate(() => document.querySelector('#parkwait').hidden);
       await p.close();
       return { open: opened, asks };
     };
     const P = await run('P'), D = await run('D');
     c.ok(P.open && P.asks === 1, `in Park, one tap opens the page with one read (${JSON.stringify(P)})`);
-    c.ok(!D.open && D.asks === 1, `in Drive it stays covered (${JSON.stringify(D)})`);
+    c.ok(!D.open && D.asks === 1, `in Drive setup stays paused (${JSON.stringify(D)})`);
     const q = await open(b, U, '', { permissions: [] }), got = [];
     q.on('request', r => got.push(r.url()));
-    await q.waitForSelector('#parkwait', { state: 'visible', timeout: 20000 }); await q.click('#parkwait'); await q.waitForTimeout(1000);
+    await q.waitForSelector('#fvname'); await q.waitForTimeout(1000);
     c.ok(!got.some(u => /tesla/.test(u)), 'without the flag, tesla.js is never fetched and the car is never asked');
     await q.close();
   }],

@@ -149,7 +149,25 @@ const CSS = `
 .fr-rides{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .fr-rides button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:18px;border:3px solid #E1E3EC;background:#fff;font-weight:800}
 .fr-rides button[aria-pressed=true]{border-color:var(--acc);background:var(--pale)}.fr-rides img{width:100%;height:70px;object-fit:contain}
+.fr-actions{display:flex;gap:14px;align-items:center}
 @media (max-width:1000px){.fr-main{flex-direction:column}.fr-side{width:auto}.fr-scene{min-height:380px}.fr-cols{grid-template-columns:1fr}.fr-page{padding:20px}}
+@media (max-width:600px){
+  .fr-page:has(.fr-main){gap:12px;padding:14px 14px max(16px,env(safe-area-inset-bottom))}
+  .fr-top,.fr-actions,.fr-counts{gap:8px}.fr-logo{font-size:27px;gap:4px}
+  .fr-pill{font-size:14px;height:44px;padding:0 10px;gap:5px}.fr-counts span{gap:3px}
+  .fr-main,.fr-side{gap:12px}.fr-scene{flex:none;min-height:0;border-radius:22px;padding:12px 12px min(36vw,190px)}
+  .fr-hello,.fr-today{position:relative;inset:auto;gap:10px;border-radius:16px;padding:10px}
+  .fr-hello h1{font-size:clamp(19px,5.5vw,24px);overflow-wrap:anywhere}
+  .fr-today{margin-top:8px;width:fit-content;align-items:center;flex-direction:row;padding:6px 12px}
+  .fr-today b{font-size:15px}.fr-ride{bottom:18px;max-width:74%}
+  .fr-scene .road{height:54px}.fr-scene .lane{bottom:9px;height:3px}
+  .fr-scene .h1,.fr-scene .h2{height:115px;bottom:25px}.fr-scene .h2{right:-380px}
+  .fr-scene .sun{width:52px;height:52px;right:24px;top:auto;bottom:125px}
+  .fr-side .fr-card{padding:12px;gap:8px;border-radius:20px}.fr-side h2{font-size:20px}
+  .fr-tile,.fr-add{height:62px;gap:6px;padding:0 7px;font-size:15px}.fr-seg button{font-size:15px;padding:0}
+  .fr-link{padding:12px;border-radius:18px}.fr-link .fr-head{font-size:18px}
+  .fr-play{order:-1;margin:0;height:62px;border-radius:20px;font-size:26px}
+}
 `;
 
 function Frame({ children, label }: { children: ReactNode; label: string }) {
@@ -231,7 +249,7 @@ export function Home(p: HomeProps) {
   return <Frame label="Groo home">
     <div className="fr-top">
       <span className="fr-logo"><Spark />groo</span>
-      <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+      <div className="fr-actions">
         <div className="fr-pill fr-counts" id="homecounts">
           <span><Star label="Stars" />{p.counts.stars}</span>
           <span><Gem fill="#4B3FC4" label="Treasures found" />{p.counts.treasures}</span>

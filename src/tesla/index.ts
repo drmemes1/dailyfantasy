@@ -1,6 +1,6 @@
 // The game's Tesla layer (docs/TESLA.md), built into tesla.js and loaded only with the teslaLink flag on, so cars
 // without it never download it. Two things, both read through our own server (src/backend/tesla.ts), never Tesla:
-//   * parkedByGear(): asked only when someone taps the "Park to set up" cover. 'P' unlocks at once; anything else, or no
+//   * parkedByGear(): asked only when someone taps the parked gear check. 'P' unlocks at once; anything else, or no
 //     answer (asleep, not linked, over budget), leaves the location rule in charge. Never treated as Park when unsure.
 //   * arrival moments: while driving, the route set in the car's navigation (at most every 3 minutes) gives "halfway
 //     there", "ten minutes to go" and "almost there". Only minutes are used: the destination's name and position are
@@ -18,8 +18,8 @@ export async function parkedByGear(car: Pick<Car, 'gear'>): Promise<boolean> {
 }
 
 /**
- * The "Park to set up" cover (front.js): a tap asks the car once (the reader keeps it to one paid read per 15 s).
- * Only 'P' calls onPark; the page then opens for a minute, and real movement covers it again (front.js).
+ * The setup pause (front.js): a tap asks the car once (the reader keeps it to one paid read per 15 s).
+ * Only 'P' calls onPark; the page then opens for a minute, and real movement pauses it again (front.js).
  */
 export function coverTap(cover: HTMLElement, note: HTMLElement | null, car: Pick<Car, 'gear'>, onPark: () => void) {
   let asking = false;
