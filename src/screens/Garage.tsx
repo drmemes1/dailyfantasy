@@ -7,6 +7,8 @@ import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent } from
 export type GarageShape = { id: string; name: string; kind: string; soon: boolean; price: number; img: string; locked: boolean };
 export type Ride = { shape: string; paint: string; wrap?: string };
 export type GarageProps = {
+  buddies?: {friends:{name:string;src:string}[];egg:string;selected:number;progress:number;complete:boolean};
+  onBuddy?: (i:number)=>void;
   stamps?: {kind:string;name:string;count:number}[];
   wraps?: { id:string; name:string; price:number; swatch:string; owned:boolean }[];
   onWrap?: (id:string)=>boolean;
@@ -210,6 +212,19 @@ export function Garage(p: GarageProps) {
           {preview && <button type="button" className="soft" onClick={()=>setPreview('')}>Cancel preview</button>}
         </div>
         <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
+      </section>}
+      {p.buddies && <section id="ride-buddies" style={{background:'linear-gradient(130deg,#292054,#5539a7)',padding:20,borderRadius:24,color:'white'}}>
+        <b style={{fontSize:23}}>Travel buddies</b>
+        <p style={{margin:'6px 0 14px'}}>{p.buddies.complete?'You hatched all three! Pick who rides along.':'Every three stamps or map chests hatch a buddy for this ride.'}</p>
+        <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
+          {p.buddies.friends.map((f,i)=><button key={f.name} type="button" aria-pressed={p.buddies?.selected===i} onClick={()=>p.onBuddy?.(i)}
+            style={{display:'grid',justifyItems:'center',padding:8,borderRadius:20,background:p.buddies?.selected===i?'#ffdc78':'#e6e1ff',color:'#301753',fontWeight:800,border:'2px solid white'}}>
+            <img width="77" height="77" src={f.src} alt=""/>{f.name}
+          </button>)}
+          {!p.buddies.complete && <div style={{display:'grid',justifyItems:'center',padding:8}}>
+            <img width="77" height="77" src={p.buddies.egg} alt="Next egg"/>{p.buddies.progress} / 3
+          </div>}
+        </div>
       </section>}
       {!!p.stamps?.length && <section id="trip-stamps" style={{background:'#fff6df',padding:20,borderRadius:24,color:'#282444'}}>
         <b style={{fontSize:22}}>Stamps from this ride</b>
