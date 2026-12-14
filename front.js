@@ -49,6 +49,7 @@ const Front = (() => {
       ui.firstVisit($('#home'), {
         avatars: avatars(), fresh: choices().fresh,
         shapes: Cars.SHAPES.filter(s => s.status === 'ready' && !s.price).map(s => ({ id: s.id, name: s.name, img: Cars.DIR + s.id + '-side.png' })),
+        skip: () => { E.saved.set('welcomed','on'); draw(); },
         onDone: (r, shape) => {
           Family.put(r);
           if (shape) Cars.save({ ...Cars.ride(), shape });
@@ -72,7 +73,7 @@ const Front = (() => {
       onCollection: () => Book.openFromHome(),
       onGarage: () => { $('#setup').style.display = 'none'; Garage.show(); },   // its Back button comes back here
       onPlay: () => play(),
-      onGuide: mapOn && !SIM ? route => play(route) : undefined,
+      mapOff: !mapOn, onGuide: !SIM ? route => play(route) : undefined,
       currentFix: () => watch?.status().usable ? watch.fix() : null,
       onGrownUps: () => { show('grown'); drawGrown(); },
     });
@@ -125,7 +126,15 @@ const Front = (() => {
   }
   function check() {
     if (!watch) return;
-    lock(!unlocked());
+    const locked=!unlocked();
+    // Returning families can leave Home on screen and drive away. Never open a
+    // microphone, accept routing consent or use a paid voice pass automatically.
+    if (locked && watch.driving() && watch.status().usable && watch.fix()?.mph >= 5
+        && view==='home' && $('#play')?.getClientRects().length && !$('#home .fr-sheet')
+        && $('#setupbook').style.display==='none' && E.saved.get('welcomed')) {
+      begin(null,true);return;
+    }
+    lock(locked);
     $('#pwtesla').disabled = watch.driving();
   }
   async function guardParked() {
@@ -146,7 +155,8 @@ const Front = (() => {
   function init() { ready = true; guardParked(); draw(); }
 
   // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
-  function play(route) { if (started || watch && !unlocked()) return; started = true; stopGuard(); $('#setup').style.display = 'none'; if(route) GrooScreens.clearHome($('#home')); onStart(route); }
+  function play(route) { if (started || watch && !unlocked()) return; begin(route,false); }
+  function begin(route,auto){ started=true;stopGuard();$('#setup').style.display='none';GrooScreens.clearHome($('#home'));onStart(route,auto); }
 
   return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play, tesla };
 })();

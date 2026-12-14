@@ -7,8 +7,9 @@ export async function readPrompt(text:string, allowed:()=>boolean):Promise<boole
   return new Promise(resolve=>{
     const line=new SpeechSynthesisUtterance(text);
     line.lang=voice.lang;line.voice=voice;line.volume=.78;line.rate=.98;
-    const finish=(ok:boolean)=>{clearTimeout(timeout);clearInterval(check);resolve(ok);};
+    const finish=(ok:boolean)=>{window.removeEventListener("groo-turn",stop);clearTimeout(timeout);clearInterval(check);resolve(ok);};
     const stop=()=>{finish(false);speechSynthesis.cancel();};
+    window.addEventListener("groo-turn",stop);
     const timeout=setTimeout(stop,Math.min(16000,text.length*95+3000));
     const check=setInterval(()=>{if(!allowed())stop();},250);
     line.onend=()=>finish(true);line.onerror=()=>finish(false);

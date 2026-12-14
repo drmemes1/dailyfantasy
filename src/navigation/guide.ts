@@ -20,31 +20,36 @@ export function guide(route: Route) {
   let along = 0, last = 0, done = false, map: MapView | null = null;
   function remove() {
     voice.stop(); panel.remove();
-    if (map?.getSource(line)) {
-      for (const id of [line,line+'-edge']) if (map.getLayer(id)) map.removeLayer(id);
-      map.removeSource(line);
-    }
+    try {
+      if (map?.getSource(line)) {
+        for (const id of [line,line+'-edge']) if (map.getLayer(id)) map.removeLayer(id);
+        map.removeSource(line);
+      }
+    } catch { /* map was disposed */ }
     window.removeEventListener('pagehide',remove);
   }
   window.addEventListener('pagehide',remove);
   function update(fix: Fix | null, view: MapView | null) {
     map = view;
-    if (!done && view && !view.getSource(line) && view.isStyleLoaded()) {
-      const before = view.getStyle().layers.find(l=>l.type==='symbol')?.id;
-      view.addSource(line,{type:'geojson', data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:route.points}}});
-      for (const [id,width,color] of [[line+'-edge',12,'#ffffff'],[line,7,'#4457ec']] as const) {
-        view.addLayer({id,type:'line',source:line,layout:{'line-cap':'round','line-join':'round'},paint:{'line-width':width,'line-color':color}},before);
+    // Directions still work if the car loses its WebGL context or the style reloads.
+    try {
+      if (!done && view && !view.getSource(line) && view.isStyleLoaded()) {
+        const before = view.getStyle().layers.find(l=>l.type==='symbol')?.id;
+        view.addSource(line,{type:'geojson', data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:route.points}}});
+        for (const [id,width,color] of [[line+'-edge',12,'#ffffff'],[line,7,'#4457ec']] as const) {
+          view.addLayer({id,type:'line',source:line,layout:{'line-cap':'round','line-join':'round'},paint:{'line-width':width,'line-color':color}},before);
+        }
       }
-    }
+    } catch { map=null; }
     if (done) return;
     if (!fix || fix.accuracy > 40) {
       voice.stop();
-      title.textContent = 'Waiting for GPS'; details.textContent = 'Directions paused'; return;
+      title.textContent = 'Waiting for GPS'; details.textContent = 'Game continues · Turns resume with GPS'; return;
     }
     const hit = match(route,[fix.lon,fix.lat],along,last ? Math.max(120,(fix.at-last)*.06) : Infinity);
     if (!hit) {
       voice.stop();
-      title.textContent = 'Off route'; details.textContent = 'Directions paused · No new location sent'; return;
+      title.textContent = 'Off route'; details.textContent = 'Return to route · No new location sent'; return;
     }
     along = hit.along; last = fix.at;
     if (hit.left < 30) {
@@ -61,5 +66,5 @@ export function guide(route: Route) {
     const eta = new Date(Date.now()+hit.seconds*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
     details.textContent = distance(hit.left) + ' left · ' + duration(hit.seconds) + ' · ETA ' + eta;
   }
-  return { update, remove };
+  return { update, remove, speaking:voice.speaking };
 }

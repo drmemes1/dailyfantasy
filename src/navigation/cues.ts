@@ -18,10 +18,13 @@ export function speaker(enabled:boolean) {
     const voice = localVoice();
     if (!voice) return;
     stop();
+    window.dispatchEvent?.(new Event('groo-turn'));
     const u = new SpeechSynthesisUtterance(words);
     u.voice = voice; u.lang = voice.lang;
     u.onend = u.onerror = () => { if(active === u) active = undefined; };
     active = u; latest = index; window.speechSynthesis.speak(u);
   }
-  return {stop,announce};
+  return {stop,announce:(index:number,words:string)=>{
+    try {announce(index,words);} catch {active=undefined;}
+  },speaking:()=>!!active&&!!window.speechSynthesis?.speaking};
 }
