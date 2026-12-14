@@ -45,3 +45,12 @@ export function fill(o: FillOptions) {
     } catch { return null; }
   };
 }
+
+// Read only published, static game scripts. Never pass family replies, names or destinations.
+export { readPrompt } from '../minigames/audio';
+let lines:Promise<Record<string,string>>|undefined;
+export async function script(id:string){
+  lines??=fetch('voice/unrecorded.json',{signal:AbortSignal.timeout(4500)})
+    .then(r=>r.ok?r.json():{}).catch(()=>({}));
+  return (await lines)[id]??'';
+}

@@ -25,7 +25,7 @@ const minifyGame = {
       : html,
   },
   closeBundle() {
-    for (const name of ['front.js', 'tiles.js']) {
+    for (const name of ['front.js', 'tiles.js', 'cars.js', 'book.js']) {
       const f = resolve(import.meta.dirname, 'public', name);
       writeFileSync(f, min(name, readFileSync(f, 'utf8')));
     }

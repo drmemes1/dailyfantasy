@@ -68,3 +68,39 @@ module.exports.push(['Direct touch map',async(b,U,c)=>{
    c.ok(!p.errs.length,'no script errors '+p.errs.join(' ').slice(0,140));
  }finally{await p.close();}
 }]);
+
+module.exports.push(['Car launch with a pending mic and missing returning greeting',async(b,U,c)=>{
+  const p=await open(b,U,'',{before:p=>p.addInitScript(()=>{
+    navigator.mediaDevices.getUserMedia=()=>new Promise(()=>{});
+    const start=AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(this.buffer?.duration>1 && this.context.state==='running')window.heard=true;
+      return start.apply(this,args);
+    };
+  })});
+  try{
+    await home(p);
+    await p.route('**/audio/w_early1.*',r=>r.fulfill({status:404}));
+    await p.evaluate(()=>{const old=window.clip;window.clip=id=>old(id.startsWith('w_first')?'w_early1':id);});
+    const files=[];p.on('request',r=>files.push(new URL(r.url()).pathname));
+    await p.click('#play');
+    await p.waitForFunction(()=>window.heard && Groo.engine.world.status().usable,null,{timeout:30000});
+    c.ok(files.some(f=>f.includes('/audio/w_first1.')),'a real recording plays while mic permission remains pending');
+    c.ok(!p.errs.length,'launch errors '+p.errs.join(' ').slice(0,150));
+  }finally{await p.close();}
+}]);
+module.exports.push(['Driving away from Home starts a passive ride',async(b,U,c)=>{
+  const p=await open(b,U,'',{before:p=>p.addInitScript(()=>{
+    navigator.mediaDevices.getUserMedia=()=>{window.askedForMic=true;return new Promise(()=>{});};
+  })});
+  try{
+    await home(p);
+    for(let i=1;i<=12&&!await p.isVisible('#game');i++){
+      await p.context().setGeolocation({latitude:37.8063+.00005*i,longitude:-122.4743,accuracy:6});
+      await p.waitForTimeout(500);
+    }
+    await p.waitForSelector('#game',{timeout:10000});
+    await p.waitForFunction(()=>!!window.Groo.engine.world.fix(),null,{timeout:20000});
+    c.ok(await p.evaluate(()=>!window.askedForMic && !document.querySelector('#guidance') && document.querySelector('#parkwait').hidden && !document.querySelector('#game.parked')),'motion starts a ride without mic, route or setup controls');
+  }finally{await p.close();}
+}]);

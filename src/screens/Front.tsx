@@ -1,5 +1,5 @@
 import { RidePlan } from './RidePlan';
-import type { Plan } from '../minigames/modes';
+import { modes, type Plan } from '../minigames/modes';
 // The front page (Part A): Home before every trip, Grown-ups settings behind a small button, and the first visit.
 // Matches docs/reference/front-page (home.png, grown-ups.png). Parked only: the game draws these before the trip starts
 // and hides them once it does, so nothing here is ever tapped while the car moves.
@@ -41,6 +41,7 @@ export type HomeProps = RiderChoices & {
   onCollection: () => void;
   onGarage: () => void;
   onPlay: () => void;
+  mapOff?: boolean;
   onGuide?: (route: Route) => void;
   currentFix?: () => Fix | null;
   onGrownUps: () => void;
@@ -73,6 +74,7 @@ export type GrownUpsProps = RiderChoices & {
 };
 
 export type FirstVisitProps = {
+  skip?:()=>void;
   avatars: { id: string; img: string }[];
   fresh: Omit<Draft, 'id' | 'name'>;
   shapes: { id: string; name: string; img: string }[];
@@ -178,6 +180,26 @@ const CSS = `
   .fr-link{padding:12px;border-radius:18px}.fr-link .fr-head{font-size:18px}
   #directions{order:-1}.fr-play{order:-2;margin:0;height:62px;border-radius:20px;font-size:26px}
 }
+.fr-launch{display:flex;gap:10px}
+.fr-launch button{flex:1;min-width:0;border:0;border-radius:21px;height:88px;font:600 26px Fredoka,Figtree,sans-serif}
+.fr-launch #directions{background:#155c55;color:white;order:0}
+.fr-launch small{display:block;font:650 15px Figtree,sans-serif;margin-top:4px;color:white}
+.fr-audio{display:flex;justify-content:center;align-items:center;gap:10px;min-height:44px;border:0;background:none;font-size:16px;font-weight:750}
+.fr-options{background:#fff;border:1px solid var(--line);border-radius:18px}
+.fr-options summary{cursor:pointer;padding:16px 18px;font-size:18px}
+.fr-options summary b{float:right;color:var(--accS)}
+.fr-options .fr-card{border:0;padding-top:0}
+.fr-side{gap:10px}
+.fr-side .fr-link{padding:14px 16px}
+.fr-side .fr-card{padding:14px 16px;gap:8px}
+.fr-side h2{font-size:20px}
+@media(min-width:801px) and (max-width:1000px){
+.fr-main{flex-direction:row}.fr-side{width:390px}.fr-hello h1{font-size:22px}
+}
+@media(max-width:800px){
+.fr-launch button{height:74px;font-size:22px}.fr-launch small{font-size:14px}
+.fr-side{gap:8px}.fr-main{gap:12px}
+}
 `;
 
 function Frame({ children, label }: { children: ReactNode; label: string }) {
@@ -253,6 +275,25 @@ function RideImage({ ride }: { ride: NonNullable<HomeProps['ride']> }) {
   return <canvas ref={ref} className="fr-ride" role="img" aria-label={ride.name + ", today's ride"} />;
 }
 
+// Test a saved Juniper line with a direct gesture, independently of microphone permission.
+function VoiceCheck(){
+  const [state,set]=useState('Test Juniper’s voice');
+  const sample=useRef<HTMLAudioElement|null>(null);
+  useEffect(()=>()=>{sample.current?.pause();},[]);
+  function test(){
+    if(sample.current){sample.current.pause();sample.current=null;set('Test Juniper’s voice');return;}
+    const audio=new Audio('/audio/w_first1.mp3');sample.current=audio;
+    const finish=(message:string)=>{if(sample.current===audio){set(message);sample.current=null;}};
+    audio.onended=()=>finish('Play voice again');
+    audio.onerror=()=>finish('Audio unavailable · Retry');
+    set('Stop voice test');
+    audio.play().catch(()=>finish('Check media volume · Retry'));
+  }
+  return <button className="fr-audio" type="button" onClick={test}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q6 7 0 14"/></svg>{state}
+  </button>;
+}
+
 export function Home(p: HomeProps) {
   const [planning, plan] = useState(false);
   const { open, form } = useRiderForm(p);
@@ -277,6 +318,15 @@ export function Home(p: HomeProps) {
         {p.ride && <RideImage ride={p.ride} />}
       </div>
       <div className="fr-side">
+        <div className="fr-launch">
+          <button id="play" type="button" className="fr-play" onClick={p.onPlay}>Let's play<small>Free ride</small></button>
+          {p.onGuide && <button id="directions" type="button" onClick={()=>plan(true)}>Navigate<small>{p.mapOff?'Use map for this ride':'Turn-by-turn GPS'}</small></button>}
+        </div>
+        <VoiceCheck/>
+        {p.plan && p.changePlan && <details className="fr-options">
+          <summary>Ride mode <b>{modes[p.plan.mode]}</b></summary>
+          <RidePlan plan={p.plan} change={p.changePlan} enabled={p.enabled??{}}/>
+        </details>}
         <div className="fr-card">
           <h2>Who's riding today?</h2>
           <div className="fr-grid" id="riding">
@@ -285,7 +335,7 @@ export function Home(p: HomeProps) {
             {p.canAdd && <button id="addexplorer" type="button" className="fr-add" onClick={() => open(null)}><Plus />Add explorer</button>}
           </div>
         </div>
-        {p.plan && p.changePlan && <RidePlan plan={p.plan} change={p.changePlan} enabled={p.enabled??{}}/>}
+
         <div className="fr-card" id="chatty">
           <h2>How chatty is Juniper?</h2>
           <Seg label="How chatty is Juniper" value={p.energy} set={p.onEnergy} list={[{ id: 'calm', text: 'Calm' }, { id: 'lively', text: 'Lively' }, { id: 'nonstop', text: 'Non-stop' }]} />
@@ -294,8 +344,6 @@ export function Home(p: HomeProps) {
           {p.cards != null && <button id="opencollection" type="button" className="fr-link" onClick={p.onCollection}><span className="fr-head">Collection</span><small>{p.cards} {p.cards === 1 ? 'card' : 'cards'} found</small></button>}
           <button id="opengarage" type="button" className="fr-link" onClick={p.onGarage}><span className="fr-head">Garage</span><small>Change or unlock rides</small></button>
         </div>
-        {p.onGuide && <button id="directions" type="button" className="fr-pill" style={{justifyContent:'center',flexShrink:0}} onClick={()=>plan(true)}>↗ Add GPS directions</button>}
-        <button id="play" type="button" className="fr-play" onClick={p.onPlay}>Let's play</button>
       </div>
     </div>
     {form}
@@ -394,13 +442,13 @@ export function FirstVisit(p: FirstVisitProps) {
     <div className="fr-form" style={{ alignSelf: 'center', width: 'min(720px,100%)' }} id="firstvisit">
       {step === 1 ? <>
         <h2>Add your first explorer</h2>
-        <p className="fr-small">Pick while you are parked. After that nobody needs to touch the screen: Juniper asks out loud, and you answer out loud.</p>
+        <p className="fr-small">Set up while parked. Next, choose a free ride or turn-by-turn navigation.</p>
         <label>First name or nickname
-          <input type="text" id="fvname" maxLength={20} autoComplete="off" spellCheck={false} autoFocus value={name} onChange={e => setName(e.target.value)} /></label>
+          <input type="text" id="fvname" maxLength={20} autoComplete="off" spellCheck={false} value={name} onChange={e => setName(e.target.value)} /></label>
         <div className="fr-chips av" role="group" aria-label="Avatar">{p.avatars.map(a =>
           <button key={a.id} type="button" aria-label={a.id} aria-pressed={a.id === avatar} onClick={() => setAvatar(a.id)}><img src={a.img} alt="" /></button>)}</div>
         <p className="fr-small">Names stay in this browser and are never sent anywhere.</p>
-        <div className="fr-btns"><button id="fvnext" className="go" type="button" disabled={!name.trim()} onClick={() => setStep(2)}>Next</button></div>
+        <div className="fr-btns"><button id="fvnext" className="go" type="button" disabled={!name.trim()} onClick={() => setStep(2)}>Next</button>{p.skip&&<button type="button" onClick={p.skip}>Continue as guest</button>}</div>
       </> : <>
         <h2>Pick a ride</h2>
         <div className="fr-rides" role="group" aria-label="Rides">{p.shapes.map(s =>
