@@ -33,7 +33,7 @@ self.onmessage = async (ev: MessageEvent<In>) => {
         progress_callback: (p: any) => { if (p.status === 'progress') post({ t: 'progress', file: p.file, loaded: p.loaded, total: p.total }); },
       }) as any;
       // Compile the first inference on silence, before opening any microphone window.
-      if (asr && m.model==='moonshine-base') await asr(new Float32Array(16000), {max_new_tokens:2});
+      if (asr && m.model.startsWith('moonshine-')) await asr(new Float32Array(16000), {max_new_tokens:2});
       post({ t: 'ready', ms: Math.round(performance.now() - t0), device: m.device });
     } else if (m.t === 'run') {
       if (!asr) throw new Error('not loaded');

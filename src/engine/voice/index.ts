@@ -83,6 +83,7 @@ export function createVoice(o: { bus: EventBus; mic: Microphone; stt: SpeechToTe
       const deadline=stt.onDevice && cold ? o.firstTimeoutMs??timeout : timeout;
       try { t = await within(stt.transcribe(heard.clip, { expected: expect ? [expect.answer, ...(expect.accept || [])] : undefined, lang: o.lang ?? 'en' }), deadline); cold=false; }
       catch { return plain('speech-to-text failed'); }
+      if (stt.onDevice && ![t.text, ...t.alternatives].some(word => word.trim())) return plain('no words recognized');
       const u = understand([t.text, ...t.alternatives], expect);
       o.bus.emit({ type: 'VOICE_UNDERSTOOD', kind: u.kind, detail: u.kind === 'command' ? u.command : u.kind === 'topic' ? u.topic : u.kind === 'answer' ? u.verdict : '', provider: t.provider, encounterId: encounterId ?? null, at: o.now() });
       return { ...u, spoke: true, transcript: t, why: 'understood', silentMic: false };

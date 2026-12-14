@@ -26,6 +26,13 @@ const mic = (spoke = true) => {
 const cloudStt = (text: string, calls: string[] = []): SpeechToText => ({ name: 'cloud', onDevice: false, async transcribe() { calls.push(text); return { text, alternatives: [], provider: 'cloud', ms: 300 }; } });
 
 describe('listening windows', () => {
+  test('sound with an empty transcript never counts as a recognized guess', async () => {
+    const bus = createBus();
+    const voice = createVoice({bus, mic: mic(), stt: scriptedSpeech(['  ']), gate: gate([]), now: () => 1});
+    const r = await voice.listen({maxMs: 4000, expect: {answer: 'elephant'}, audience: kids});
+    expect(r).toMatchObject({kind:'unclear', transcript:null, why:'no words recognized'});
+    expect(bus.log().map(e=>e.type)).not.toContain('VOICE_UNDERSTOOD');
+  });
   test('a window opens and closes the indicator, and the event never holds the words', async () => {
     const bus = createBus(), m = mic();
     const v = createVoice({ bus, mic: m, stt: cloudStt('I think it is a dinosaur'), gate: gate(['voice', 'voiceCloud']), now: () => 1 });

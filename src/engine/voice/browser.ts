@@ -31,15 +31,42 @@ export async function openMicrophone(ctx: AudioContext): Promise<BrowserMic | nu
     let capturing = true;
     const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(m => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported?.(m)) || '';
 
+    // Some embedded browsers expose Web Audio but no usable MediaRecorder.
+    // Collect mono PCM only during an authorized answer window, never between turns.
+    const pcmAvailable = typeof ctx.createScriptProcessor === 'function';
     const window: BrowserMic['window'] = ({ waitMs, record, age, onLevel }) => new Promise(done => {
       const ep = createEndpoint({ waitMs, age }), chunks: Blob[] = [], t0 = performance.now();
       let rec: MediaRecorder | null = null;
       if (record && mime) { try { rec = new MediaRecorder(stream, { mimeType: mime }); rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; rec.start(); capturing = true; } catch { capturing = false; rec = null; } }
+      let pcm: ScriptProcessorNode | undefined;
+      if (record && !rec && pcmAvailable) {
+        try {
+          const node = ctx.createScriptProcessor(2048, 1, 1);
+          pcm = node;
+          const limit = Math.ceil((waitMs + 21000) * ctx.sampleRate / 2048000);
+          node.onaudioprocess = e => {
+            if (chunks.length < limit) chunks.push(new Blob([e.inputBuffer.getChannelData(0).slice()]));
+            // The output stays silent, so the microphone never plays through the speakers.
+          };
+          src.connect(node);
+          node.connect(ctx.destination);
+          capturing = true;
+        } catch { capturing = false; }
+      }
       const iv = setInterval(() => {
         const l = level(); onLevel?.(l);
         if (active() && ep.feed(l, 100) !== 'done') return;
         clearInterval(iv);
         const r = ep.result(), ms = Math.round(performance.now() - t0);
+        if (pcm) {
+          pcm.onaudioprocess = null;
+          pcm.disconnect();
+          try { src.disconnect(pcm); } catch { /* connection failed */ }
+          const format = 'audio/x-groo-f32;rate=' + ctx.sampleRate;
+          done({ spoke: r.spoke, silentMic: r.silentMic, clip: r.spoke && chunks.length ?
+            { audio: new Blob(chunks, { type: format }), mime: format, ms } : null });
+          return;
+        }
         if (!rec) { done({ spoke: r.spoke, clip: null, silentMic: r.silentMic }); return; }
         const keep = r.spoke;
         rec.onstop = () => done({ spoke: r.spoke, silentMic: r.silentMic, clip: keep && chunks.length ? { audio: new Blob(chunks, { type: mime }), mime, ms } : null });
@@ -48,7 +75,7 @@ export async function openMicrophone(ctx: AudioContext): Promise<BrowserMic | nu
     });
 
     return {
-      close, active, canRecord: () => !!mime && capturing, window,
+      close, active, canRecord: () => (!!mime || pcmAvailable) && capturing, window,
       asMicrophone: (age, onLevel) => async ({ maxMs, record }) => {
         const h = await window({ waitMs: maxMs, record, age: age(), onLevel });
         return { spoke: h.spoke, clip: h.clip, silentMic: h.silentMic };
