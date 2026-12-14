@@ -1,8 +1,8 @@
 // The surprise layer (docs/SURPRISES.md, stage b): beats between questions, a gag card with nothing to tap, sounds made
-// on the device, Silly sounds off swaps rude sounds, and with the flag off surprises.js is never fetched.
-const { open, startTrip } = require('./lib');
+// on the device, Silly sounds off mutes the gags, and with the flag off surprises.js is never fetched.
+const { open, startTrip, home } = require('./lib');
 
-const Q = '?sim=sample&speed=10&flags=surprises,-familyGames&riders=Mia:4-6,Dad:grown-up:driver&energy=nonstop';
+const Q = '?sim=sample&speed=10&flags=surprises,-familyGames,-chestGames,-onDeviceListening&riders=Mia:4-6,Dad:grown-up:driver&energy=nonstop';
 const fetched = p => p.evaluate(() => performance.getEntriesByType('resource').some(e => /\/surprises\.js$/.test(e.name)));
 const beats = p => p.evaluate(() => (window.GrooSurprises ? GrooSurprises.timeline() : []));
 
@@ -15,7 +15,7 @@ module.exports = [
   ['surprises: all recorded questions play before a tier repeats', async (b,U,c)=>{
     const p=await open(b,U,Q);
     try {
-      await require('./lib').home(p);
+      await home(p);
       const ids=await p.evaluate(async()=>{
         await loadContent();
         speechSynthesis.getVoices=()=>[];

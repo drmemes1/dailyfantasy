@@ -498,14 +498,15 @@ function make(h: Host) {
     if(key!==visibleKey){visibleKey=key;layer.set(visible);}
   }
   const pill = dayPill(h.stage);
-  let showCountUntil=0;
+  let countTimer: ReturnType<typeof setTimeout> | undefined;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const foundToday = () => { const t = G?.saved.get().today; return t && t.day === today() ? t.n : 0; };
   function countToday() {
     if (!G) return;
     const v = G.saved.get(), n = foundToday() + 1;
     G.saved.set({ ...v, today: { day: today(), n } });
-    showCountUntil=Date.now()+10000;
+    clearTimeout(countTimer);
+    countTimer=setTimeout(()=>pill.hide(),10000);
     pill.show(n, true);
   }
   const tilesApi = () => h.tiles ?? (globalThis as { Tiles?: TilesApi }).Tiles ?? null;
@@ -555,7 +556,8 @@ function make(h: Host) {
     const at = h.position?.() ?? null, c = cfg(h.treasureConfig?.());
     if (!at || !h.mapTreasures || h.mapTreasures() === 'off') {
       if(visibleKey){visibleKey='';layer.set([]);}
-      mapNear=null;mapShiny=null;prevAt=null;scannedAt=null;pill.hide();
+      mapNear=null;mapShiny=null;prevAt=null;scannedAt=null;
+      if(h.mapTreasures?.()==='off')pill.hide();
       return;
     }
     if (!mapFind) {
@@ -567,7 +569,6 @@ function make(h: Host) {
     if(mapShiny&&(!treasures.includes(mapShiny)||metresTo(at,mapShiny)>500))mapShiny=null;
     if (!mapShiny) { const t = spotted(at, treasures); if (t) { t.told = true; mapShiny = t; } }
     if (!mapNear) { const t = approaching(at, prevAt, treasures); if (t) { t.near = true; mapNear = { t, at: h.now() }; } }
-    if(Date.now()>=showCountUntil)pill.hide();
     prevAt = at;
   }
   setInterval(nearTick, 500);
