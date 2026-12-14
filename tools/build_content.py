@@ -367,6 +367,21 @@ def chest_problems(it):
     return out
 
 
+def include_new_games(cfg):
+    """Old Studio settings predate new games. Explicit switches and weights always win."""
+    defaults = minigame_config()[0]
+    enabled = cfg.setdefault('enabled', {})
+    loot = cfg.setdefault('loot', {})
+    for game in ('hands', 'chat', 'box', 'sound', 'fact', 'teams', 'rather', 'alien', 'bingo'):
+        if game in enabled or any(game in table for table in loot.values()):
+            continue
+        enabled[game] = defaults['enabled'][game]
+        for rarity, table in defaults['loot'].items():
+            if game in table:
+                loot.setdefault(rarity, {})[game] = table[game]
+    return cfg
+
+
 def minigame_config(c=None):
     """The mini-games' settings (which games are on, loot tables, gems): the "config" in content/minigames.json, or the
     Studio's published minigames.config when given. Checked. Returns (config, problems)."""
@@ -776,7 +791,7 @@ def main():
             if bad:
                 print("  ! the Studio's minigames.config has a problem, so the file's settings are used:", bad[0])
             else:
-                minigames, publication['minigames'] = cfg, 'studio'
+                minigames, publication['minigames'] = include_new_games(cfg), 'studio'
     b = bundle(items, minigames, pacing)
     b['publication'] = publication
     print('Content check passed:', ', '.join(f'{n} {t}' for t, n in b['counts'].items()), '· version', b['version'])

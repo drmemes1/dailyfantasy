@@ -2,6 +2,7 @@
 // one and how often, and the gems. Saved as the minigames.config setting (versions, notes and rollback like every
 // setting; the database checks it), which the build reads with GROO_CONTENT_SOURCE=published. Also shows how much
 // content each game has, live and waiting for review, and the Simulator's "Open a chest" panel.
+import fileGames from '../../content/minigames.json';
 import { can } from './api';
 import type { Row } from './api';
 import type { Ctx } from './catalog';
@@ -31,6 +32,13 @@ export const GAMES: Array<{ id: string; name: string; art: string; size: 'quick'
   { id: 'potion', name: 'Potion bottle', art: '🧪', size: 'quick', type: 'potion', about: 'A would-you-rather that changes the car on the map for a mile.' },
   { id: 'hands', name: 'Hand challenge', art: '✌️', size: 'quick', type: null, about: 'Passengers play rock, paper, scissors with Juniper. No microphone.' },
   { id: 'chat', name: 'Family question', art: '💬', size: 'quick', type: null, about: 'A conversation starter and a follow-up. No answers recorded.' },
+  { id: 'box', name: "What's in the Box?", art: '📦', size: 'quick', type: null, about: "Three clues, one mystery. Guess together!" },
+  { id: 'sound', name: "Guess That Sound", art: '🎧', size: 'quick', type: null, about: "Listen closely. What made that sound?" },
+  { id: 'fact', name: "Fact or Fiction?", art: '🔎', size: 'quick', type: null, about: "Vote together. Fact or fiction?" },
+  { id: 'teams', name: "Kids vs. Grown-Ups", art: '🏆', size: 'quick', type: null, about: "Two passenger teams, one topic. Help each other out!" },
+  { id: 'rather', name: "Would You Rather?", art: '🪐', size: 'quick', type: null, about: "Pick a side and tell us why!" },
+  { id: 'bingo', name: "Real-World Bingo", art: '👀', size: 'quick', type: null, about: "Passengers, spot three things together. Call bingo for a full row!" },
+  { id: 'alien', name: "Explain It to an Alien", art: '👽', size: 'quick', type: null, about: "Greetings, Earthlings! Please teach me your ways." },
   { id: 'chicken', name: 'Rubber chicken', art: '🐔', size: 'quick', type: null, about: 'A silly noise and one line. No game.' },
 ];
 
@@ -61,6 +69,13 @@ export async function minigamesPage(ctx: Ctx) {
   const manage = can(ctx.perms, 'config.manage');
   const cfg: MiniConfig = structuredClone(entry.value as MiniConfig);
   cfg.enabled ??= {};
+  // Match tools/build_content.py for settings saved before these games shipped.
+  const defaults: MiniConfig = fileGames.config;
+  for(const game of ['hands','chat','box','sound','fact','teams','rather','alien','bingo']){
+    if(game in cfg.enabled || RARITIES.some(r=>game in (cfg.loot[r]??{})))continue;
+    cfg.enabled[game]=true;
+    for(const r of RARITIES)if(defaults.loot[r][game]) (cfg.loot[r]??={})[game]=defaults.loot[r][game];
+  }
   const items = await ctx.api.list('content_items', { limit: 5000 }).catch(() => [] as Row[]);
   const count = (type: string | null) => {
     if (!type) return null;
@@ -102,7 +117,7 @@ export async function minigamesPage(ctx: Ctx) {
       if (await succeeded(() => ctx.api.setConfig(KEY, cfg, note.value.trim()), 'Saved. The next build uses it.')) { note.value = ''; }
     };
     out.replaceChildren(
-      h('p', { class: 'intro' }, 'Chest mini-games are played by voice or noise only, take under two minutes, and nobody can lose. A chest picks a game by these weights, never the same game twice in a row, and skips games with nothing live. Rewards never depend on speed. Changes reach the car with the next build; the chestGames flag turns the games on.'),
+      h('p', { class: 'intro' }, 'Chest mini-games are played hands-free by passengers, take under two minutes, and nobody can lose. A chest picks a game by these weights, never the same game twice in a row, and skips games with nothing live. Rewards never depend on speed. Changes reach the car with the next build; the chestGames flag turns the games on.'),
       card('Games and chests', games),
       card('Gems', h('p', { class: 'muted' }, 'Shared out by right answers, between the two numbers. A miss still gets the smaller one.'), gems, extra),
       card('Save', bad.length ? h('ul', { class: 'bad' }, ...bad.map(b => h('li', {}, b))) : null,

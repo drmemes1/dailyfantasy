@@ -400,8 +400,14 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
       if (!await clear()) return 'wrap';
       if (again) { if (r.before) await r.before(); card('', { who: r.together ? undefined : p?.name }); await say(r.prompt); again = false; }
       if (r.mode === 'family') {
-        await h.wait(r.listenMs ?? 5000);
-        if (!await clear()) return 'wrap';
+        for (let step=0; step<=r.hints.length; step++) {
+          if (step) await say(r.hints[step-1]);
+          // Keep quiet time and driving holds responsive during long family conversations.
+          for(let left=r.listenMs ?? 5000; left>0; left-=500){
+            await h.wait(Math.min(left,500));
+            if(!await clear()) return 'wrap';
+          }
+        }
         await say(r.reveal);
         await h.wait(6000);
         res.outcome = 'right'; res.tries = 1; return res;
