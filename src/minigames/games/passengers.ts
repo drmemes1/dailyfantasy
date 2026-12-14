@@ -1,3 +1,4 @@
+import { matchAnswer } from '../../engine/voice/understand';
 import type { GameDef } from '../engine';
 import { pickOne } from './common';
 
@@ -7,6 +8,8 @@ export const objects = [
   {id:'kite',name:'Kite',art:'🪁'}, {id:'clock',name:'Clock',art:'🕰️'},
   {id:'umbrella',name:'Umbrella',art:'☂️'}, {id:'shell',name:'Seashell',art:'🐚'},
 ];
+const soundAnswers=[['dolphin'],['door','creak','hinge'],['cow','moo'],['piano','keyboard'],['ocean','wave','sea','waves'],['train','whistle'],['dinosaur','dino'],[]];
+const answers=(id:string,n:number)=>id==='box'?[objects[n-1].id,...(n===4?['watch']:n===6?['seashell']:[])]:id==='sound'?soundAnswers[n-1]:[];
 const sounds=['dolphin','creak','moo','piano','wave','train','roar','duet'];
 
 // Family turns retain no audio or transcript. With the mic off, prompts advance on a timer.
@@ -26,10 +29,12 @@ function activity(id:string,title:string,art:string,count:number,seconds:number,
       }:undefined,
       react:(text)=>{
         const words=text.split(/[^a-z]+/);
-        const accepts=id==='box'?[[objects[n-1].id],['book'],['kite'],['clock','watch'],['umbrella'],['shell','seashell']][n-1]
-          :id==='sound'?[['dolphin'],['door','creak','hinge'],['cow','moo'],['piano','keyboard'],['ocean','wave','sea','waves'],['train','whistle'],['dinosaur','dino'],[]][n-1]:[];
+        const accepts=answers(id,n);
         if(id==='sound'&&n===8)return {done:words.includes('cow')&&words.includes('piano')};
-        return {done:accepts.some(a=>words.includes(a))};
+        if(id==='fact' && /\b(fact|fiction|true|false)\b/.test(text))return {caption:/\b(fact|true)\b/.test(text)?'Vote • True':'Vote • Fiction'};
+        if(!accepts.length||/\b(hint|clue|not|or)\b/.test(text))return {};
+        const found=matchAnswer(text,{answer:accepts[0],accept:accepts.slice(1),age:'7-10'}).verdict==='right';
+        return {done:found,caption:found?'You got it!':undefined};
       },
     },
     finish:()=>line+'finish',
@@ -46,17 +51,46 @@ box.prize=n=>({kind:'piece',set:'box',of:objects.length,...objects[n-1]});
 
 const teams=activity('teams','Kids vs. Grown-Ups','🏆',3,8,2);
 const teamRound=teams.round;
+const teamAnswers=[
+  [/triceratops|three horned dinosaur/,/three horned face|three horns/],
+  [/elephant/,/nose.*lip|lip.*nose/],
+  [/cartoon|animation/,/frame/],
+];
 teams.round=(n,p,ctx)=>{
   const i=ctx.results.length;
   if(i>=3)return null;
-  const score=ctx.results.filter(r=>r.point).length;
-  if(i===2)return {mode:'family',together:true,level:'easy',prompt:'mg_teams_bonus',reveal:'mg_teams_cheer',hints:[],listenMs:8000,caption:'Team Comet + Team Orbit • '+score+' team turns'};
-  const round=teamRound((n-1+i)%3+1,p,{...ctx,results:[]})!;
-  return {...round,caption:'Round '+(i+1)+' / 2',react:t=>({point:!!t})};
+  const earned=ctx.results.flatMap(r=>r.points??[]);
+  const score=[0,1].map(side=>earned.filter(x=>x===side).length);
+  const board=()=>'Comet '+score[0]+'   •   Orbit '+score[1];
+  if(i===2)return {mode:'family',together:true,level:'easy',prompt:'mg_teams_bonus',reveal:'mg_teams_cheer',hints:[],listenMs:8000,
+    caption:board()+' • Together!',react:()=>({caption:'Team bonus! Comet '+(score[0]+1)+' • Orbit '+(score[1]+1)})};
+  const topic=(n-1+i)%3;
+  const round=teamRound(topic+1,p,{...ctx,results:[]})!;
+  return {...round,caption:'Round '+(i+1)+' / 2',react:(t,step)=>{
+    const hit=teamAnswers[topic][step].test(t.replace(/-/g,' '));
+    if(hit)score[step]++;
+    return {team:hit?step:undefined,caption:board()};
+  }};
 };
 const fact=activity('fact','Fact or Fiction?','🔎',9,9);
 fact.pick=ctx=>pickOne(ctx.rand,ctx.players?.some(p=>p.level==='hard')?[3,5,6,7,8]:[1,2,3,4,6,9]);
-const bingo=activity('bingo','Real-World Bingo','👀',3,32);
+const bingo=activity('bingo','Real-World Bingo','👀',3,10);
+const boardRows=[
+  [['yellow car','yellow vehicle'],['bird','pigeon','crow'],['triangle','triangular']],
+  [['bridge'],['tree'],['blue sign']],
+  [['circle','round'],['red'],['tall','taller','building','tower']],
+];
+const boardRound=bingo.round;
+bingo.round=(n,p,ctx)=>{
+  const r=boardRound(n,p,ctx);
+  if(!r)return null;
+  const found=new Set<number>();
+  return {...r,windows:3,react:t=>{
+    boardRows[n-1].forEach((names,i)=>{if(names.some(name=>(' '+t.replace(/[^a-z ]/g,' ')+' ').includes(' '+name+' ')))found.add(i);});
+    const done=found.size===3||/\bbingo\b/.test(t);
+    return {done,caption:done?'Bingo! All three!':found.size?found.size+' of 3 spotted • Keep looking!':undefined};
+  }};
+};
 bingo.pick=ctx=>ctx.nearby().some(p=>p.kind==='bridge')?2:pickOne(ctx.rand,[1,2,3]);
 export const passengerGames=[
   box,

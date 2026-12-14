@@ -240,8 +240,8 @@ export function Garage(p: GarageProps) {
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(74px,1fr))',gap:10}}>
           {objects.map(o=>{
             const found=p.box?.includes(o.id);
-            return <div key={o.id} style={{textAlign:'center',background:found?'radial-gradient(#ffed96,#ffb939)':'#102941',color:found?'#462d52':'#9ac4cf',padding:'12px 2px',borderRadius:15,boxShadow:'0 4px #061f36',fontWeight:800,fontSize:14}}>
-              <div aria-hidden="true" style={{fontSize:37}}>{found?o.art:'?'}</div>{found?o.name:'Hidden'}
+            return <div key={o.id} style={{textAlign:'center',background:found?'#fff2d1':'#102941',color:found?'#462d52':'#9ac4cf',padding:'12px 2px',borderRadius:15,boxShadow:'0 4px #061f36',fontWeight:800,fontSize:14}}>
+              <div aria-hidden="true" style={{fontSize:37,height:56,width:56,margin:'0 auto',...(found?sprite(o.id):{})}}>{found?'':'?'}</div>{found?o.name:'Hidden'}
             </div>;
           })}
         </div>

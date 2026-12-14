@@ -17,6 +17,7 @@ import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
 import { encounter } from '../minigames/world';
 import { initialPlan, modeCommand, scheduled, library, type Plan } from '../minigames/modes';
+import { objects } from '../minigames/games/passengers';
 import { sprite } from '../minigames/field-kit';
 import { prizeArt } from './reveal-art';
 import { drawBuddy, advance, celebrate } from './buddies';
@@ -160,6 +161,9 @@ const CSS = `
 #game:is(.explore,.menuopen,.asking,.poiopen,.bookopen) .field-visitor,#game:has(#beat.on) .field-visitor{display:none}
 #beat[data-passenger]{background:#fffdf6;border:1px solid #e2dbcb;bottom:32px}
 #beat[data-passenger] .art{background:#e1ede6!important}
+#game.parked #beat[data-passenger][data-phase=feedback] .art span{animation:collect-rise .65s ease-out}
+@keyframes collect-rise{from{transform:translateY(7px) scale(.82);opacity:.35}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#game.parked #beat[data-passenger][data-phase=feedback] .art span{animation:none}}
 #beat[data-passenger] .art svg{width:80%;height:80%}
 #beat[data-passenger] .txt{font-size:clamp(20px,3vw,34px);overflow-wrap:anywhere}
 #beat[data-passenger] .sub{color:#4b3ca4}
@@ -694,12 +698,21 @@ function make(h: Host) {
     const draw = (c: GameCard) => {
       show('chest', c.text || text, { sub: c.sub ?? (c.who ? c.who + '\'s turn' : ''), golden: c.golden, art: c.art });
       q('.chip').textContent = c.title;
+      if(card.dataset.phase==='rewards' && c.text){
+        const id=c.title.includes('Box')?objects.find(o=>o.art===c.art)?.id:undefined;
+        const illustration=sprite(id??({'🧭':'compass','🐚':'fossil','💎':'crystal','🌳':'guardian'} as Record<string,string>)[c.art]??'trophy');
+        const img=document.createElement('span');
+        Object.assign(img.style,illustration,{width:'88%',height:'88%'});
+        q('.art').replaceChildren(img);
+        card.dataset.passenger='reward';
+      }
       if (c.meter != null && !c.listening) { card.classList.add('timed'); q('.pa').textContent = ''; q('.pz').textContent = ''; (q('.pb i')).style.width = Math.round(c.meter * 100) + '%'; }
       if (c.listening) { card.classList.add('listening'); if (c.meter != null) level(c.meter * 0.02); }
     };
     const gh: GameHost = {
       theme:plan.mode==='expedition'?plan.theme:undefined,
       phase:p=>{card.dataset.phase=p;},
+      caption:sub,
       localWords:!answers && h.localSpeech?.() ? async(ms,expect)=>{
         const voice=h.v?.();
         if(!voice || h.quiet() || h.guiding?.())return '';
@@ -718,19 +731,29 @@ function make(h: Host) {
       rand: h.rand, now: () => Date.now(), players,   // real time: the two-minute cap and the humming meter are about people, not the simulated clock
       async say(id, more, own) {
         const t = own ?? G.line(id) ?? '';
+        if(card.dataset.phase==='rewards'){
+          await h.clip(id);
+          return;
+        }
         text = more && t ? (text + ' ' + t).trim() : t || text; q('.txt').textContent = text;
         const part=/^mg_(box|sound|fact|teams|rather|bingo|alien|guardian|mystery|twenty|invent|finish)_([a-z0-9]+)$/.exec(id);
         if(part){
           const [,game,step]=part;
           card.dataset.passenger=game;
-          const illustration=sprite(game);
+          const prize=game==='box'&&step.endsWith('d')?objects[Number(step[0])-1]?.id
+            : game==='teams'?'trophy':game==='sound'&&step==='1b'?'dolphin':game==='sound'&&step==='7b'?'dinosaur'
+            : game==='rather'&&step==='1a'?'rocket':game==='finish'?'book':game;
+          const illustration=sprite(prize??game);
           if(illustration){
             const figure=document.createElement('span');
             Object.assign(figure.style,illustration,{width:'98%',height:'98%'});
             q('.art').replaceChildren(figure);
           }else q('.art').innerHTML=prizeArt(game);
           const label=q('.sub');
-          if(!['guardian','twenty','mystery','teams'].includes(game))label.textContent='';
+          if(step==='intro'||step==='finish'||(game==='box'&&step.endsWith('d')&&label.textContent!=='You got it!'))label.textContent='';
+          if(game==='fact'&&step.endsWith('b'))label.textContent=[1,3,5,7,8].includes(parseInt(step))?'TRUE':'FICTION';
+          if(game==='sound'&&step.endsWith('b')&&label.textContent!=='You got it!')label.textContent='';
+          if(game==='bingo'&&step.endsWith('b')&&label.textContent!=='Bingo! All three!')label.textContent='';
           if(game==='box' && /^\d+[abc]$/.test(step))label.textContent='Clue '+('abc'.indexOf(step.slice(-1))+1)+' of 3';
           if(game==='bingo' && step.endsWith('a'))label.textContent=['🟨 🚗   ·   🐦   ·   🔺','🌉   ·   🌳   ·   🟦','⭕   ·   🔴   ·   🏢'][parseInt(step)-1];
           if(game==='teams' && /^\d+[ab]$/.test(step))label.textContent=step.endsWith('a')?'Team Comet • Kids':'Team Orbit • Grown-ups';

@@ -44,7 +44,8 @@ export interface Expect { answer: string; accept?: readonly string[] }
 export type Phase='introduction'|'instructions'|'listening'|'interpretation'|'feedback'|'resolution'|'rewards';
 export interface Round {
   /** Inspect a transient, local response. Return only approved lines, never the transcript. */
-  react?: (text:string,step:number)=>{reply?:Say;done?:boolean;point?:boolean};
+  react?: (text:string,step:number)=>{reply?:Say;done?:boolean;point?:boolean;team?:number;caption?:string};
+  windows?:number;
   caption?:string;
 
   /** The level this round was made for (an easy rider gets an easy round). */
@@ -81,7 +82,7 @@ export interface Round {
   quiet?: 'hint' | 'reveal';
 }
 
-export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean; picked?: 'a' | 'b'; point?:boolean }
+export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean; picked?: 'a' | 'b'; point?:boolean; points?:number[] }
 
 /** A place near the car for the magic compass: its kind (park, cafe…) and which side it is on, when that is known. */
 export interface Nearby { kind: string; side?: 'left' | 'right' | 'ahead' }
@@ -192,6 +193,7 @@ export interface Card { title: string; art: string; text: string; sub?: string; 
 export interface Host {
   localWords?:(ms:number,expect?:Expect)=>Promise<string>;
   phase?:(phase:Phase)=>void;
+  caption?:(text:string)=>void;
   theme?:string;
   rand(): number;
   now(): number;
@@ -413,8 +415,9 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
       phase('listening');
       if (r.mode === 'family') {
         let reply=r.reveal;
-        for (let step=0; step<=r.hints.length; step++) {
-          if (step) await say(r.hints[step-1]);
+        const windows=r.windows??(r.hints.length+1);
+        for (let step=0; step<windows; step++) {
+          if (step && r.hints[step-1]) await say(r.hints[step-1]);
           const began=h.now(), duration=r.listenMs??5000;
           let answer='';
           if(r.react && h.localWords){
@@ -425,7 +428,9 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
           phase('interpretation');
           const reaction=r.react?.(answer,step);
           if(reaction?.reply)reply=reaction.reply;
+          if(reaction?.caption)h.caption?.(reaction.caption);
           if(reaction?.point)res.point=true;
+          if(reaction?.team!=null)(res.points??=[]).push(reaction.team);
           const early=reaction?.done || (step<r.hints.length && /\b(hint|clue)\b/.test(answer));
           // Keep quiet time and driving holds responsive during long family conversations.
           for(let left=duration-(h.now()-began); !early && left>0; left-=500){
@@ -512,7 +517,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   }
   const got = h.gems(o.key, n, game.id);
   card(prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!',
-    { sub: [prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} gems` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
+    { sub: [prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} stars` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
   if (prize?.line && !duplicate) await say(prize.line);
   if (prize && duplicate) await h.say(LINES.duplicate);
   if (complete) await h.say(LINES.setDone);

@@ -324,3 +324,18 @@ test('encounter selection respects expedition, Studio, time and recent games',()
   expect(['rather','invent']).toContain(pick(true)?.game);
   expect(pick(true)?.night).toBe(true);
 });
+
+test('bingo accumulates spoken finds without counting a bird twice',async()=>{
+  const t=host(),answers=['a bird','another bird and a triangle','a yellow car'],captions:string[]=[];
+  t.h.localWords=async()=>answers.shift()??'';
+  t.h.caption=v=>captions.push(v);
+  await play(t.h,GAMES.find(g=>g.id==='bingo')!,1,{rarity:'common',key:'row'});
+  expect(captions.map(c=>c.split(' ')[0])).toEqual(['1','2','Bingo!']);
+});
+test('both teams earn a cooperative bonus and only recognized answers add individual points',async()=>{
+  const t=host(),answers=['triceratops','not sure','elephant','nose and lip'],captions:string[]=[];
+  t.h.localWords=async()=>answers.shift()??'';
+  t.h.caption=v=>captions.push(v);
+  await play(t.h,GAMES.find(g=>g.id==='teams')!,1,{rarity:'common',key:'board'});
+  expect(captions[captions.length-1]).toBe('Team bonus! Comet 3 • Orbit 2');
+});
