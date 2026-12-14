@@ -51,6 +51,12 @@ export function style(o: Opts) {
   const bc = bridgeColour(world, p);
 
   L.push({ id: 'land', type: 'background', paint: { 'background-color': c(p, 'land') } });
+  // A tile of miniature shrubs, tufts and flowers. Roads, water and buildings
+  // cover this decorative texture. It never becomes an interactive point of interest.
+  if (!simple) L.push({id:'garden', type:'background',minzoom:14,
+    paint:{'background-pattern':'m2garden-'+mode,'background-opacity':['interpolate',['linear'],['zoom'],14,0,15.6,1]}});
+  src('landuse',cls(['commercial','retail','industrial']),{id:'district',type:'fill',paint:{
+    'fill-color':night?'#354455':'#E3D5BF','fill-opacity':0.74}});
   src('landcover', cls(['grass', 'farmland', 'wetland']), { id: 'meadow', type: 'fill', paint: { 'fill-color': c(p, 'meadow') } });
   src('landcover', cls(['sand']), { id: 'sand', type: 'fill', paint: { 'fill-color': c(p, 'sand') } });
   src('landcover', cls(['wood', 'forest']), { id: 'wood', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
@@ -77,12 +83,16 @@ export function style(o: Opts) {
 
   // Roads on land: a darker casing and a lighter centre.
   const onLand = (list: string[]): Expr => ['all', cls(list), notBridge, notTunnel];
+  if (!simple) road('curb-shadow', ['all',cls([...MINOR,...MAJOR]),notBridge,notTunnel],
+    byClass(9),c(p,'shadow'),{'line-opacity':night?0.33:0.18,'line-translate':[-1,2],'line-translate-anchor':'viewport'});
   road('service-case', onLand(SERVICE), zoomed(W.service, 1, 2), c(p, 'minorCasing'), { 'line-opacity': simple ? 0 : 1 });
   road('minor-case', onLand(MINOR), zoomed(W.minor, 1, 6), c(p, 'minorCasing'));
-  road('major-case', onLand(MAJOR), zoomed(W.major, 1, 5), c(p, 'casing'));
+  road('major-case', onLand(MAJOR), zoomed(W.major, 1, 8), c(p, 'casing'));
   road('service', onLand(SERVICE), zoomed(W.service), c(p, 'minor'), { 'line-opacity': simple ? 0 : 1 });
   road('minor', onLand(MINOR), zoomed(W.minor), c(p, 'minor'));
   road('major', onLand(MAJOR), zoomed(W.major), c(p, 'road'));
+  road('street-stitches',onLand(MINOR),['interpolate',['linear'],['zoom'],15,1,17,1.65],
+    night?'#C9D5E0':'#FAF8ED',{'line-opacity':['interpolate',['linear'],['zoom'],15,0,16.6,0.82],'line-dasharray':[5,7]});
   road('centre', onLand(MAJOR), ['interpolate', ['linear'], ['zoom'], 15, 1, 17, 2.5], c(p, 'centre'), { 'line-dasharray': [5, 6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 15.6, 1] });
 
   // Bridges drawn as bridges: a shadow on the water, a deck in the bridge's colour, cables along both sides, towers
@@ -148,12 +158,13 @@ export function style(o: Opts) {
     const pill = lab.layer === 'place';
     const layout: any = { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']], 'text-font': ['Nunito Bold'], 'text-size': lab.size || 14,
       'text-max-width': 9, 'text-padding': 24, 'text-pitch-alignment': 'viewport', 'text-letter-spacing': 0.02 };
-    if (lab.along) Object.assign(layout, { 'symbol-placement': 'line', 'symbol-spacing': 600, 'text-rotation-alignment': 'map', 'text-keep-upright': true });
+    if (lab.along) Object.assign(layout, { 'symbol-placement': 'line', 'symbol-spacing': 460, 'text-rotation-alignment': 'map', 'text-keep-upright': true });
     else layout['text-rotation-alignment'] = 'viewport';
     if (pill) Object.assign(layout, { 'icon-image': 'm2pill-' + mode, 'icon-text-fit': 'both', 'icon-text-fit-padding': [5, 12, 5, 12], 'icon-rotation-alignment': 'viewport', 'icon-pitch-alignment': 'viewport' });
-    const colour = lab.layer === 'water_name' || lab.layer === 'waterway' ? c(p, 'waterLabel') : c(p, 'label');
+    const street = lab.layer==='transportation_name';
+    const colour = street?'#ffffff':lab.layer === 'water_name' || lab.layer === 'waterway' ? c(p, 'waterLabel') : c(p, 'label');
     L.push({ id: 'label' + n, type: 'symbol', source: 'osm', 'source-layer': lab.layer, filter, minzoom: lab.minzoom || 0, layout,
-      paint: pill ? { 'text-color': colour } : { 'text-color': colour, 'text-halo-color': c(p, 'halo'), 'text-halo-width': 2, 'text-halo-blur': 0.5 } });
+      paint: pill ? { 'text-color': colour } : { 'text-color': colour, 'text-halo-color': street?'#465B70':c(p, 'halo'), 'text-halo-width': 2, 'text-halo-blur': 0.5 } });
   });
   return {
     version: 8, glyphs: o.glyphs ?? new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
@@ -175,6 +186,35 @@ const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647
 /** One small picture for the style, by its id, or null if the id is not one of ours. */
 export function image(id: string, world: any, shift = 0): { data: ImageData; pixelRatio: number; sdf?: boolean; stretchX?: any; stretchY?: any; content?: any } | null {
   const [kind, mode] = id.split('-'), p: P = world.palette2[mode === 'night' ? 'night' : 'day'];
+  if(kind==='m2garden'){
+    const k=canvas(384,384),g=k.g,r=seeded(78),dark=mode==='night';
+    const oval=(x:number,y:number,w:number,h:number,fill:string)=>{
+      g.fillStyle=fill;g.beginPath();g.ellipse(x,y,w,h,0,0,2*Math.PI);g.fill();
+    };
+    for(let i=0;i<92;i++){
+      const x=8+r()*368,y=8+r()*368;
+      g.globalAlpha=.29;
+      g.strokeStyle=dark?'#689084':'#77AB64';g.lineWidth=1.6;g.lineCap='round';
+      g.beginPath();g.moveTo(x-3,y-2);g.lineTo(x,y+2);g.lineTo(x+2,y-3);g.stroke();
+      if(i%4===0){
+        g.globalAlpha=dark ? .3 : .86;
+        for(const dx of [-4,0,4])oval(x+dx,y-r()*5,1.65,2,i%3?'#fffbe5':'#ecad46');
+      }
+    }
+    // Clustered crowns with a sunlit shoulder, a grounded shadow and a few fruit trees.
+    const groves=[[54,69],[218,38],[335,125],[139,189],[55,292],[275,259],[190,344],[347,353]];
+    for(const [i,[x,y]] of groves.entries()){
+      for(const [dx,dy,size] of [[0,0,13],[16,10,8],[-9,16,6]].slice(0,1+i%3)){
+        const a=x+dx,b=y+dy,t=size*(.85+r()*.45);
+        g.globalAlpha=.19;oval(a-3,b+t*.54,t*1.28,t*.82,c(p,'shadow'));
+        g.globalAlpha=1;oval(a,b,t,t*1.14,c(p,'treeDark'));
+        oval(a+1,b-2,t*.96,t*.97,i%3===1?(dark?'#477864':'#7CB661'):c(p,'tree'));
+        oval(a+t*.28,b-t*.47,t*.59,t*.48,dark?'#58947C':i%3===1?'#ADD65E':'#95D685');
+        if(i===4||i===2)for(const u of [-.54,.26,.68])oval(a+u*t,b+r()*4-2,1.8,2,dark?'#d09c74':'#fdb065');
+      }
+    }
+    return {data:data(k),pixelRatio:PR};
+  }
   if (kind === 'm2trees') {
     // Draw a tile once. Keep each crown and its shadow inside the tile so edges never clip.
     const S = 264, k = canvas(S, S), g = k.g, r = seeded(7);
@@ -252,7 +292,7 @@ const CSS = `
  #game.mapv2 #nextname,#game.mapv2 #left{font-size:17px}
  #game.mapv2 #lines{bottom:98px;left:10px;max-width:40vw;font-size:12px}
 }
-#game.mapv2 #car{top:68%;filter:drop-shadow(-8px 7px 7px rgba(11,18,38,.32)) drop-shadow(0 0 2px rgba(11,18,38,.15))}
+#game.mapv2 #car{top:68%;filter:drop-shadow(0 0 2px #fff) drop-shadow(-4px 5px 4px rgba(11,18,38,.5))}
 .m2beam{position:absolute;left:50%;top:68%;width:110px;height:170px;transform-origin:50% 100%;pointer-events:none;opacity:0;transition:opacity 1s,transform 1s linear;
  background:linear-gradient(to top,rgba(255,233,168,.30),rgba(255,233,168,0));clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);z-index:0}
 #game.mapv2.night .m2beam{opacity:1}
@@ -347,10 +387,15 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
  * and moving touches when map_style_v2 is on, and the landmark art when landmark_art is on.
  */
 export function hook(map: any, h: { world: any; mode: () => 'day' | 'night'; simple: () => boolean }) {
-  map.on('styleimagemissing', (e: { id: string }) => {
-    if (!on() || !e.id.startsWith('m2')) return;
-    const im = image(e.id, h.world);
-    if (im && !map.hasImage(e.id)) { const { data, ...o } = im; map.addImage(e.id, data, o); }
+  function register(id: string) {
+    if (!on() || !id.startsWith('m2') || map.hasImage(id)) return;
+    const im = image(id, h.world);
+    if (im) { const { data, ...o } = im; map.addImage(id, data, o); }
+  }
+  map.on('styleimagemissing', (e: { id: string }) => register(e.id));
+  // Background patterns have no source tiles to request their missing sprites.
+  map.on('styledata', () => {
+    if (!h.simple() && map.getLayer('garden')) register('m2garden-' + h.mode());
   });
   if (on()) attach(map, { ...h, game: document.getElementById('game'), car: document.getElementById('car') });
   if (flag('landmark_art')) void loadPack().then(pack => pack && attachLandmarks(map, { pack, mode: h.mode }));

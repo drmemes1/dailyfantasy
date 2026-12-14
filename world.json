@@ -24,14 +24,14 @@
   "map2_about": "The sharper map (flag map_style_v2). palette2 is its colours by day and by night (nothing darker than #10182C at night). bridges gives a bridge its true colour: a bridge inside the area (a ring of [lon, lat]) is drawn in that colour; other bridges are steel grey. Landmark records (Stage 2) add to this list.",
   "palette2": {
     "day": {
-      "water": "#BFDDEA", "shore": "#DDEEF3", "land": "#E3EBD8", "meadow": "#DCE6CF", "park": "#CCDABF", "tree": "#A9C79B", "treeDark": "#8FB680", "sand": "#EFE8D2",
-      "road": "#FBF6E8", "casing": "#CFC4A4", "centre": "#D9CFB2", "minor": "#FBF6E8", "minorCasing": "#D8CFB4", "path": "#E2D8BE", "rail": "#C9C0A8",
-      "building": "#E6DCC6", "buildingEdge": "#C9BBA0", "tall": "#E6E1F0", "glint": "#FFFFFF", "shadow": "#0B1226", "shadowOpacity": 0.14, "steel": "#8C97A8",
-      "lamp": "#FFD98A", "window": "#FFD98A", "label": "#1F2440", "pill": "#FFFFFF", "pillEdge": "#E3E1DA", "waterLabel": "#4F7890", "halo": "#F4F7EF", "sky": "#E4EFF4"
+      "water": "#68C6DE", "shore": "#C1F1E9", "land": "#C8E4AF", "meadow": "#B6DB94", "park": "#8BCC8D", "tree": "#55A879", "treeDark": "#28785F", "sand": "#F3D9A2",
+      "road": "#788897", "casing": "#F6F0D8", "centre": "#FFD373", "minor": "#8D9EAA", "minorCasing": "#FBF2DF", "path": "#E2D8BE", "rail": "#C9C0A8",
+      "building": "#FFE3B8", "buildingEdge": "#F4AC83", "tall": "#A5CDDC", "glint": "#FFFFFF", "shadow": "#0B1226", "shadowOpacity": 0.18, "steel": "#8C97A8",
+      "lamp": "#FFD98A", "window": "#FFD98A", "label": "#1F2440", "pill": "#FFFFFF", "pillEdge": "#E3E1DA", "waterLabel": "#24556C", "halo": "#F4F7EF", "sky": "#E4EFF4"
     },
     "night": {
-      "water": "#16284A", "shore": "#22386A", "land": "#1E2F45", "meadow": "#1F3245", "park": "#1F3A3A", "tree": "#27484A", "treeDark": "#2E5456", "sand": "#263548",
-      "road": "#4A5878", "casing": "#33405E", "centre": "#8C9BBE", "minor": "#435170", "minorCasing": "#2F3B58", "path": "#34445E", "rail": "#3A4866",
+      "water": "#16284A", "shore": "#22386A", "land": "#213A47", "meadow": "#254447", "park": "#224C49", "tree": "#35715F", "treeDark": "#183E41", "sand": "#263548",
+      "road": "#536988", "casing": "#26374F", "centre": "#F1C689", "minor": "#495F7C", "minorCasing": "#304660", "path": "#34445E", "rail": "#3A4866",
       "building": "#2A3A58", "buildingEdge": "#3A4C70", "tall": "#33446A", "glint": "#7F93C4", "shadow": "#0B1226", "shadowOpacity": 0.3, "steel": "#7D8AA3",
       "lamp": "#FFD98A", "window": "#FFD98A", "label": "#EEF1FA", "pill": "#1A2540", "pillEdge": "#2C3A5E", "waterLabel": "#9FB8DA", "halo": "#16284A", "sky": "#16284A"
     }
@@ -65,7 +65,7 @@
     {"real": "villages and neighbourhoods", "layer": "place", "classes": ["village", "suburb", "hamlet", "neighbourhood"], "size": 15, "color": "label", "minzoom": 15.5},
     {"real": "lakes, bays and the sea", "layer": "water_name", "size": 15, "color": "waterLabel"},
     {"real": "rivers", "layer": "waterway", "classes": ["river", "canal"], "size": 13, "color": "waterLabel", "along": true, "minzoom": 15},
-    {"real": "major roads", "layer": "transportation_name", "classes": ["motorway", "trunk", "primary"], "size": 13, "color": "label", "along": true, "minzoom": 15.5}
+    {"real": "named roads", "layer": "transportation_name", "classes": ["motorway", "trunk", "primary", "secondary", "tertiary", "minor"], "size": 14, "color": "label", "along": true, "minzoom": 15.5}
   ],
 
   "roads_about": "Road classes a treasure can sit on. Treasures follow the road the car is on.",
