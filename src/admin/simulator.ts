@@ -117,6 +117,7 @@ export async function simulatorPage(_ctx: Ctx) {
 
   const lab = (text: string, el: HTMLElement) => h('label', {}, text, el);
   return h('div', {},
+    card('Family playtest', h('a', {href:'/playtest.html'}, 'Test a timed ride, any guardian, a reward or local voice')),
     h('p', { class: 'intro' }, 'Drives the real game along a route, faster than real time, and shows what it does: encounters, Juniper\'s clips, parking and what happens without a network. Pick riders and chattiness in the game\'s own setup screen. Nothing here reaches families, and the game data on this browser is put back afterwards.'),
     card('Drive',
       h('div', { class: 'toolbar sim' }, lab('Route', route), lab('Speed', speed), lab('Seed (same seed, same drive)', seed),

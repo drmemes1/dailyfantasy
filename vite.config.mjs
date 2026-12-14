@@ -42,6 +42,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        playtest: resolve(import.meta.dirname, 'playtest.html'),
         diagnostics: resolve(import.meta.dirname, 'diagnostics.html'),
         test: resolve(import.meta.dirname, 'test.html'),
         account: resolve(import.meta.dirname, 'account.html'),

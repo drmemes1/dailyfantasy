@@ -1034,8 +1034,8 @@
       "say": "Hold my string on a windy day."
     },
     "mg_box_3d": {
-      "card": "A kite! Imagine a flying purple pancake.",
-      "say": "A kite! Imagine a flying purple pancake."
+      "card": "A kite! What shape would yours be?",
+      "say": "A kite! What shape would yours be?"
     },
     "mg_box_4a": {
       "card": "I have a face but no eyes.",
@@ -1046,16 +1046,16 @@
       "say": "My hands go round and round."
     },
     "mg_box_4c": {
-      "card": "I tell you when it is lunchtime.",
-      "say": "I tell you when it is lunchtime."
+      "card": "Two little bells on my head can wake you up.",
+      "say": "Two little bells on my head can wake you up."
     },
     "mg_box_4d": {
       "card": "A clock! Mine always says snack time.",
       "say": "A clock! Mine always says snack time."
     },
     "mg_box_5a": {
-      "card": "I wear a hat on a rainy day.",
-      "say": "I wear a hat on a rainy day."
+      "card": "I have ribs, but I never breathe.",
+      "say": "I have ribs, but I never breathe."
     },
     "mg_box_5b": {
       "card": "I fold up when the sun comes out.",
@@ -1122,16 +1122,16 @@
       "say": "A waterfall or a piano?"
     },
     "mg_sound_4b": {
-      "card": "A piano! Play a tiny air piano.",
-      "say": "A piano! Play a tiny air piano."
+      "card": "A piano! Can you play that tune in the air?",
+      "say": "A piano! Can you play that tune in the air?"
     },
     "mg_sound_5a": {
       "card": "An ocean wave or a bee?",
       "say": "An ocean wave or a bee?"
     },
     "mg_sound_5b": {
-      "card": "An ocean wave! Here comes the sea foam.",
-      "say": "An ocean wave! Here comes the sea foam."
+      "card": "A wave! I just felt sand between my toes.",
+      "say": "A wave! I just felt sand between my toes."
     },
     "mg_sound_6a": {
       "card": "A duck or a train whistle?",
@@ -1142,8 +1142,8 @@
       "say": "A train whistle! All aboard the snack express."
     },
     "mg_fact_intro": {
-      "card": "Vote together. Fact or fiction?",
-      "say": "Vote together. Fact or fiction?"
+      "card": "Fact or fiction? Let’s hear your votes.",
+      "say": "Fact or fiction? Let’s hear your votes."
     },
     "mg_fact_finish": {
       "card": "You make a fine team of detectives!",
@@ -1186,8 +1186,8 @@
       "say": "One full spin of Venus takes longer than a Venus year. Fact or fiction?"
     },
     "mg_fact_5b": {
-      "card": "Fact! Venus takes longer to spin once than to orbit the Sun.",
-      "say": "Fact! Venus takes longer to spin once than to orbit the Sun."
+      "card": "Fact! A spin takes about 243 Earth days. A year there takes about 225.",
+      "say": "Fact! A spin takes about 243 Earth days. A year there takes about 225."
     },
     "mg_fact_6a": {
       "card": "All dinosaurs had giant teeth. Fact or fiction?",
@@ -1198,12 +1198,12 @@
       "say": "Fiction! Some dinosaurs had beaks and no teeth at all."
     },
     "mg_teams_intro": {
-      "card": "Two passenger teams, one topic. Help each other out!",
-      "say": "Two passenger teams, one topic. Help each other out!"
+      "card": "Kids, you’re Team Comet. Grown-up passengers, you’re Team Orbit.",
+      "say": "Kids, you’re Team Comet. Grown-up passengers, you’re Team Orbit."
     },
     "mg_teams_finish": {
-      "card": "Both teams take a bow!",
-      "say": "Both teams take a bow!"
+      "card": "Comet and Orbit, take a bow. I’ll hold the trophy.",
+      "say": "Comet and Orbit, take a bow. I’ll hold the trophy."
     },
     "mg_teams_1a": {
       "card": "Kids! Which dinosaur had three horns on its face?",
@@ -1214,8 +1214,8 @@
       "say": "Triceratops! Grown-ups, what does its name mean?"
     },
     "mg_teams_1c": {
-      "card": "Three-horned face! Try saying that with a mouth full of leaves.",
-      "say": "Three-horned face! Try saying that with a mouth full of leaves."
+      "card": "Three-horned face! A very honest name.",
+      "say": "Three-horned face! A very honest name."
     },
     "mg_teams_2a": {
       "card": "Kids! What animal has a long trunk?",
@@ -1230,8 +1230,8 @@
       "say": "Its nose and upper lip. Imagine picking up lunch with your nose!"
     },
     "mg_teams_3a": {
-      "card": "Kids! What do we call a drawing that moves and tells a story?",
-      "say": "Kids! What do we call a drawing that moves and tells a story?"
+      "card": "Team Comet, what do we call a show made from moving drawings?",
+      "say": "Team Comet, what do we call a show made from moving drawings?"
     },
     "mg_teams_3b": {
       "card": "A cartoon! Grown-ups, what is one still image in an animation called?",
@@ -1262,8 +1262,8 @@
       "say": "Would you rather sneeze glitter or hiccup bubbles? Why?"
     },
     "mg_rather_2b": {
-      "card": "Quick! Who is bringing the vacuum to the birthday party?",
-      "say": "Quick! Who is bringing the vacuum to the birthday party?"
+      "card": "Imagine hiccuping at a birthday party. Who gets the mop?",
+      "say": "Imagine hiccuping at a birthday party. Who gets the mop?"
     },
     "mg_rather_3a": {
       "card": "Would you rather live in a treehouse or under the sea? Why?",
@@ -1314,8 +1314,8 @@
       "say": "Show us how big that tall thing was with your voice!"
     },
     "mg_alien_intro": {
-      "card": "Greetings, Earthlings! Please teach me your ways.",
-      "say": "Greetings, Earthlings! Please teach me your ways."
+      "card": "Hello, Earthlings. I’m taking notes for my captain.",
+      "say": "Hello, Earthlings. I’m taking notes for my captain."
     },
     "mg_alien_finish": {
       "card": "I shall report this discovery to my planet!",
@@ -1350,8 +1350,8 @@
       "say": "Why do humans sleep on pillows?"
     },
     "mg_alien_4b": {
-      "card": "Oh! A tiny mattress just for your head!",
-      "say": "Oh! A tiny mattress just for your head!"
+      "card": "Oh, a tiny mattress just for your head.",
+      "say": "Oh, a tiny mattress just for your head."
     },
     "mg_finish_intro": {
       "card": "Take turns adding to our story.",
@@ -1386,8 +1386,8 @@
       "say": "Then something magical happened. What changed?"
     },
     "mg_finish_next": {
-      "card": "Pass the story to another passenger. How did we get home?",
-      "say": "Pass the story to another passenger. How did we get home?"
+      "card": "Over to the next storyteller. How do we get home?",
+      "say": "Over to the next storyteller. How do we get home?"
     },
     "mg_finish_end": {
       "card": "We made it home just in time for breakfast!",
@@ -1426,12 +1426,12 @@
       "say": "A fossil! Its spiral hides a tiny key."
     },
     "mg_mystery_e": {
-      "card": "A compass, a fossil and a key. What does the key open?",
-      "say": "A compass, a fossil and a key. What does the key open?"
+      "card": "The tiny key fits a lock made of blue crystal. What’s inside?",
+      "say": "The tiny key fits a lock made of blue crystal. What’s inside?"
     },
     "mg_mystery_f": {
-      "card": "A crystal chest! The hidden treasure is yours.",
-      "say": "A crystal chest! The hidden treasure is yours."
+      "card": "A crystal chest! There’s a blue crystal inside. It’s yours.",
+      "say": "A crystal chest! There’s a blue crystal inside. It’s yours."
     },
     "mg_guardian_intro": {
       "card": "Help Moss, the forest guardian, wake a sleeping grove.",
@@ -1474,36 +1474,36 @@
       "say": "The trees are dancing! Thank you, forest friends."
     },
     "mg_twenty_intro": {
-      "card": "Ask yes or no questions about my secret. Ask for a hint anytime.",
-      "say": "Ask yes or no questions about my secret. Ask for a hint anytime."
+      "card": "I’ve picked a secret. Ask me yes or no questions, or ask for a clue.",
+      "say": "I’ve picked a secret. Ask me yes or no questions, or ask for a clue."
     },
     "mg_twenty_finish": {
       "card": "Good detective work!",
       "say": "Good detective work!"
     },
     "mg_twenty_ask": {
-      "card": "Ask a question or guess the mystery. Is it alive? Can it fly?",
-      "say": "Ask a question or guess the mystery. Is it alive? Can it fly?"
+      "card": "You could ask, “Is it alive?” What do you want to know?",
+      "say": "You could ask, “Is it alive?” What do you want to know?"
     },
     "mg_twenty_yes": {
-      "card": "Yes! What else would you like to know?",
-      "say": "Yes! What else would you like to know?"
+      "card": "Yes! That narrows it down.",
+      "say": "Yes! That narrows it down."
     },
     "mg_twenty_no": {
-      "card": "No. What else can we rule out?",
-      "say": "No. What else can we rule out?"
+      "card": "No. That rules a few things out.",
+      "say": "No. That rules a few things out."
     },
     "mg_twenty_unknown": {
       "card": "Try asking about wings, wheels, water or size.",
       "say": "Try asking about wings, wheels, water or size."
     },
     "mg_twenty_right": {
-      "card": "You found it!",
-      "say": "You found it!"
+      "card": "You cracked it!",
+      "say": "You cracked it!"
     },
     "mg_twenty_more": {
-      "card": "What could it be? Take another guess.",
-      "say": "What could it be? Take another guess."
+      "card": "What’s your next question?",
+      "say": "What’s your next question?"
     },
     "mg_twenty_duck": {
       "card": "It was a duck!",
@@ -1550,8 +1550,8 @@
       "say": "Invent an endless pancake machine. What powers it?"
     },
     "mg_invent_ship": {
-      "card": "Build a spaceship powered by something ridiculous. What is the fuel?",
-      "say": "Build a spaceship powered by something ridiculous. What is the fuel?"
+      "card": "Our spaceship needs fuel. What’s the silliest thing it could run on?",
+      "say": "Our spaceship needs fuel. What’s the silliest thing it could run on?"
     },
     "mg_invent_food": {
       "card": "Edible fuel! How will you stop the crew eating it?",
@@ -1566,8 +1566,8 @@
       "say": "What happens if a monkey presses every button at once?"
     },
     "mg_invent_done": {
-      "card": "Prototype complete! It passes the monkey test.",
-      "say": "Prototype complete! It passes the monkey test."
+      "card": "It passed the test! I’m keeping the monkey away from the buttons.",
+      "say": "It passed the test! I’m keeping the monkey away from the buttons."
     },
     "mg_sound_7a": {
       "card": "A pretend dinosaur or a buzzing bee?",
@@ -1598,8 +1598,8 @@
       "say": "Sharks existed before trees. Fact or fiction?"
     },
     "mg_fact_8b": {
-      "card": "Fact! The first sharks appeared millions of years before the first trees.",
-      "say": "Fact! The first sharks appeared millions of years before the first trees."
+      "card": "Fact! Sharks were swimming before the first forests grew.",
+      "say": "Fact! Sharks were swimming before the first forests grew."
     },
     "mg_fact_9a": {
       "card": "A penguin can pilot a submarine. Fact or fiction?",
@@ -1614,8 +1614,8 @@
       "say": "Spaghetti hair or pancake hands? Why?"
     },
     "mg_rather_5b": {
-      "card": "Would your shampoo be tomato sauce?",
-      "say": "Would your shampoo be tomato sauce?"
+      "card": "Does a syrup bottle count as a hairbrush?",
+      "say": "Does a syrup bottle count as a hairbrush?"
     },
     "mg_alien_5a": {
       "card": "Why do dogs bark?",
@@ -1634,12 +1634,256 @@
       "say": "You set a cake on fire and then sing to it?"
     },
     "mg_teams_bonus": {
-      "card": "Together, name an animal that lays eggs!",
-      "say": "Together, name an animal that lays eggs!"
+      "card": "One last point for both teams. Name an animal that lays eggs!",
+      "say": "One last point for both teams. Name an animal that lays eggs!"
     },
     "mg_teams_cheer": {
       "card": "Birds, turtles and even a platypus! Teamwork wins.",
       "say": "Birds, turtles and even a platypus! Teamwork wins."
+    },
+    "mg_guardian_0intro": {
+      "card": "Moss says the grove has lost its morning. Can we wake it up?",
+      "say": "Moss says the grove has lost its morning. Can we wake it up?"
+    },
+    "mg_guardian_0a": {
+      "card": "Who just rang the breakfast bell?",
+      "say": "Who just rang the breakfast bell?"
+    },
+    "mg_guardian_0b": {
+      "card": "What grows from a tiny acorn?",
+      "say": "What grows from a tiny acorn?"
+    },
+    "mg_guardian_0c": {
+      "card": "Hum our three notes together. Softly, or the mushrooms get hiccups.",
+      "say": "Hum our three notes together. Softly, or the mushrooms get hiccups."
+    },
+    "mg_guardian_0d": {
+      "card": "A cow! Moss thought it was a very big frog.",
+      "say": "A cow! Moss thought it was a very big frog."
+    },
+    "mg_guardian_0e": {
+      "card": "An oak tree. The first branch is stretching!",
+      "say": "An oak tree. The first branch is stretching!"
+    },
+    "mg_guardian_0f": {
+      "card": "The leaves are dancing. I think one waved at us.",
+      "say": "The leaves are dancing. I think one waved at us."
+    },
+    "mg_guardian_0hard": {
+      "card": "Which green pigment helps leaves catch sunlight?",
+      "say": "Which green pigment helps leaves catch sunlight?"
+    },
+    "mg_guardian_0answer": {
+      "card": "Chlorophyll! That woke up half the forest.",
+      "say": "Chlorophyll! That woke up half the forest."
+    },
+    "mg_guardian_0cheer": {
+      "card": "Moss says your tune gave him goosebumps. Do trees call those bark bumps?",
+      "say": "Moss says your tune gave him goosebumps. Do trees call those bark bumps?"
+    },
+    "mg_guardian_0finish": {
+      "card": "Moss left an oak leaf pin in your collection.",
+      "say": "Moss left an oak leaf pin in your collection."
+    },
+    "mg_guardian_1intro": {
+      "card": "Flint here. I put three eggs down for a nap. Now the mountain is snoring.",
+      "say": "Flint here. I put three eggs down for a nap. Now the mountain is snoring."
+    },
+    "mg_guardian_1a": {
+      "card": "Which would make that roar, a dinosaur or a baby duck?",
+      "say": "Which would make that roar, a dinosaur or a baby duck?"
+    },
+    "mg_guardian_1b": {
+      "card": "I have three horns and a bony frill. Which dinosaur am I?",
+      "say": "I have three horns and a bony frill. Which dinosaur am I?"
+    },
+    "mg_guardian_1c": {
+      "card": "The eggs are rocking! Make a tiny welcome song with these three notes.",
+      "say": "The eggs are rocking! Make a tiny welcome song with these three notes."
+    },
+    "mg_guardian_1d": {
+      "card": "Our pretend dinosaur! Still, never underestimate a duck.",
+      "say": "Our pretend dinosaur! Still, never underestimate a duck."
+    },
+    "mg_guardian_1e": {
+      "card": "Triceratops! My third horn is excellent for hanging hats.",
+      "say": "Triceratops! My third horn is excellent for hanging hats."
+    },
+    "mg_guardian_1f": {
+      "card": "Three little noses just poked through. One already wants breakfast.",
+      "say": "Three little noses just poked through. One already wants breakfast."
+    },
+    "mg_guardian_1hard": {
+      "card": "Which came first, the Jurassic or the Cretaceous?",
+      "say": "Which came first, the Jurassic or the Cretaceous?"
+    },
+    "mg_guardian_1answer": {
+      "card": "The Jurassic came first. I arrived in the late Cretaceous. Fashionably late.",
+      "say": "The Jurassic came first. I arrived in the late Cretaceous. Fashionably late."
+    },
+    "mg_guardian_1cheer": {
+      "card": "The hatchlings sang it back! Mine sounded like a squeaky boot.",
+      "say": "The hatchlings sang it back! Mine sounded like a squeaky boot."
+    },
+    "mg_guardian_1finish": {
+      "card": "Flint stamped a golden footprint for your collection.",
+      "say": "Flint stamped a golden footprint for your collection."
+    },
+    "mg_guardian_2intro": {
+      "card": "Pip Nine speaking. I delivered the mail to a potato. Please help.",
+      "say": "Pip Nine speaking. I delivered the mail to a potato. Please help."
+    },
+    "mg_guardian_2a": {
+      "card": "What just rang, a bell or a sneezing moon?",
+      "say": "What just rang, a bell or a sneezing moon?"
+    },
+    "mg_guardian_2b": {
+      "card": "Do we send moon mail by rocket or by rowboat?",
+      "say": "Do we send moon mail by rocket or by rowboat?"
+    },
+    "mg_guardian_2c": {
+      "card": "My radio needs a password. Can you beep these three notes back?",
+      "say": "My radio needs a password. Can you beep these three notes back?"
+    },
+    "mg_guardian_2d": {
+      "card": "A bell! The potato is calling back.",
+      "say": "A bell! The potato is calling back."
+    },
+    "mg_guardian_2e": {
+      "card": "Rocket it is. Putting away my oars.",
+      "say": "Rocket it is. Putting away my oars."
+    },
+    "mg_guardian_2f": {
+      "card": "Signal restored. The moon says thank you.",
+      "say": "Signal restored. The moon says thank you."
+    },
+    "mg_guardian_2hard": {
+      "card": "Why would a bell outside a spaceship be silent to us?",
+      "say": "Why would a bell outside a spaceship be silent to us?"
+    },
+    "mg_guardian_2answer": {
+      "card": "Sound needs a medium to travel through. Space is nearly empty.",
+      "say": "Sound needs a medium to travel through. Space is nearly empty."
+    },
+    "mg_guardian_2cheer": {
+      "card": "Password accepted! Your beeps are much better than mine.",
+      "say": "Password accepted! Your beeps are much better than mine."
+    },
+    "mg_guardian_2finish": {
+      "card": "Pip Nine sent an orbit medal. The potato got a postcard.",
+      "say": "Pip Nine sent an orbit medal. The potato got a postcard."
+    },
+    "mg_alien_pet": {
+      "card": "Wait. The dog lives with you and you pick up its poop? Who is in charge?",
+      "say": "Wait. The dog lives with you and you pick up its poop? Who is in charge?"
+    },
+    "mg_alien_food": {
+      "card": "You eat it? I just gave mine a name. How do I break the news?",
+      "say": "You eat it? I just gave mine a name. How do I break the news?"
+    },
+    "mg_alien_clean": {
+      "card": "A cleaning ritual! Does it work on a spaceship covered in jam?",
+      "say": "A cleaning ritual! Does it work on a spaceship covered in jam?"
+    },
+    "mg_alien_reply": {
+      "card": "How would you explain that to my captain in just three words?",
+      "say": "How would you explain that to my captain in just three words?"
+    },
+    "mg_alien_captain": {
+      "card": "The captain says, “Perfectly clear.” He’s writing it on his hat.",
+      "say": "The captain says, “Perfectly clear.” He’s writing it on his hat."
+    },
+    "mg_finish_foodend": {
+      "card": "We followed the crumbs home. Even the dinosaur saved room for dessert.",
+      "say": "We followed the crumbs home. Even the dinosaur saved room for dessert."
+    },
+    "mg_finish_friendend": {
+      "card": "We made it home with a new friend and a very full back seat.",
+      "say": "We made it home with a new friend and a very full back seat."
+    },
+    "mg_finish_magicend": {
+      "card": "The spell wore off at our front door. Only the doormat can still talk.",
+      "say": "The spell wore off at our front door. Only the doormat can still talk."
+    },
+    "mg_invent_testdrive": {
+      "card": "Time for a test run. What goes wrong, and how do we fix it?",
+      "say": "Time for a test run. What goes wrong, and how do we fix it?"
+    },
+    "mg_invent_repair": {
+      "card": "A backup system! Now we can let the monkey back in.",
+      "say": "A backup system! Now we can let the monkey back in."
+    },
+    "mg_invent_wet": {
+      "card": "Waterproofing! My socks and I are very grateful.",
+      "say": "Waterproofing! My socks and I are very grateful."
+    },
+    "mg_twenty_again": {
+      "card": "We’ve asked that one. Try a different clue.",
+      "say": "We’ve asked that one. Try a different clue."
+    },
+    "mg_twenty_wrong": {
+      "card": "Not that one. Ask about a feature it might have.",
+      "say": "Not that one. Ask about a feature it might have."
+    },
+    "mg_rather_left": {
+      "card": "First choice! Now try to convince someone who picked the other one.",
+      "say": "First choice! Now try to convince someone who picked the other one."
+    },
+    "mg_rather_right": {
+      "card": "Second choice! What is the first thing you would do with it?",
+      "say": "Second choice! What is the first thing you would do with it?"
+    },
+    "mg_bingo_4a": {
+      "card": "Look for something yellow, a circle and a vehicle with more than four wheels.",
+      "say": "Look for something yellow, a circle and a vehicle with more than four wheels."
+    },
+    "mg_bingo_4b": {
+      "card": "Which was trickiest? A yellow wheel can count twice.",
+      "say": "Which was trickiest? A yellow wheel can count twice."
+    },
+    "mg_mystery_again": {
+      "card": "The crystal is safe. Play detective again and see who remembers the clues.",
+      "say": "The crystal is safe. Play detective again and see who remembers the clues."
+    },
+    "mg_twenty_more2": {
+      "card": "Ready to guess, or shall we keep digging?",
+      "say": "Ready to guess, or shall we keep digging?"
+    },
+    "mg_twenty_more3": {
+      "card": "Ask me about a different feature.",
+      "say": "Ask me about a different feature."
+    },
+    "mg_twenty_yes2": {
+      "card": "Yes. You’re onto something.",
+      "say": "Yes. You’re onto something."
+    },
+    "mg_twenty_no2": {
+      "card": "Nope. Cross that one off.",
+      "say": "Nope. Cross that one off."
+    },
+    "mg_twenty_car": {
+      "card": "It was a car!",
+      "say": "It was a car!"
+    },
+    "mg_twenty_carhint": {
+      "card": "I have four wheels and a steering wheel.",
+      "say": "I have four wheels and a steering wheel."
+    },
+    "mg_twenty_frog": {
+      "card": "A frog! What gave me away?",
+      "say": "A frog! What gave me away?"
+    },
+    "mg_twenty_froghint": {
+      "card": "I hop, swim and start life as a tadpole.",
+      "say": "I hop, swim and start life as a tadpole."
+    },
+    "mg_twenty_plane": {
+      "card": "An airplane! Prepare for landing.",
+      "say": "An airplane! Prepare for landing."
+    },
+    "mg_twenty_planehint": {
+      "card": "I have wings, but no feathers.",
+      "say": "I have wings, but no feathers."
     }
   }
 }
