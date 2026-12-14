@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Groo · Golden Gate ride</title>
+</head>
+<body>
+<header><strong><span>✦</span> groo</strong><div id="progress" aria-label="Four questions"></div><button id="sound" aria-pressed="true">Sound on</button></header>
+<main>
+  <section id="scenery" aria-label="Simulated drive over the Golden Gate Bridge">
+    <div id="map"></div><div id="car"></div>
+    <div class="place"><img src="assets/discoveries/bridge.svg" alt="">Golden Gate Bridge</div>
+    <div id="score" aria-live="polite">★ 0</div>
+  </section>
+  <section id="panel">
+    <div id="art" aria-hidden="true"></div>
+    <div id="copy" aria-live="polite"><b id="label"></b><h1 tabindex="-1"></h1><p id="detail"></p></div>
+    <div id="actions"></div>
+    <small id="notice">Practice while parked · No mic or GPS</small>
+  </section>
+</main>
+<script>const Flags = {on: key => key === "map_style_v2"};</script>
+<script src="tiles.js"></script>
+<script src="map.js"></script>
+<script src="cars.js"></script>
+<script type="module" src="./src/ride/main.ts"></script>
+</body>
+</html>

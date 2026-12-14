@@ -1,0 +1,47 @@
+@import '@fontsource/fredoka/latin-600.css';
+@import '@fontsource/figtree/latin-700.css';
+*{box-sizing:border-box}
+body{--ink:#222544;--paper:#fff;--soft:#eeeafd;--accent:#5844cb;--mute:#555b73;margin:auto;color:var(--ink);background:#edf3f3;font:700 18px Figtree,system-ui,sans-serif;padding:0 clamp(14px,4vw,64px) 24px;max-width:1600px}
+header,main,#progress,.place,#score,#panel,#actions{display:flex;align-items:center}
+header{justify-content:space-between;min-height:90px}
+strong,h1,button,#score{font:600 24px Fredoka,system-ui,sans-serif}
+strong{font-size:40px}strong span{color:#f4ac33}
+#progress{gap:9px}#progress i{display:block;width:clamp(20px,5vw,62px);height:10px;background:#cddada;border-radius:9px}
+#progress .done{background:#e99e20}#progress .here{background:#816aea}
+main{gap:22px;align-items:stretch;min-height:min(740px,calc(100svh - 116px))}
+#scenery,#panel{border-radius:34px;background:var(--paper);overflow:hidden;box-shadow:0 5px 16px #1621380a}
+#scenery{position:relative;flex:1.4;background:#bbddea url('../../assets/discoveries/bridge.svg') center/auto 54% no-repeat}
+#map{position:absolute;inset:0}
+#map .maplibregl-ctrl-attrib{font:12px system-ui;color:#252344}
+#car{position:absolute;top:68%;left:50%;pointer-events:none;filter:drop-shadow(2px 4px 3px #11294150)}
+#car canvas{display:block;width:84px;transform:translate(-50%,-50%) rotate(-90deg)}
+.place,#score{position:absolute;top:20px;gap:10px;padding:8px 15px;border-radius:32px;background:var(--paper);box-shadow:0 3px 9px #1c20381a}
+.place{left:20px;font-size:16px}.place img{width:34px}#score{right:20px;color:#845300;background:#fff4cc;min-height:50px}
+#panel{flex:1;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:32px clamp(18px,3vw,52px)}
+#art{width:136px;height:136px;display:grid;place-items:center;background:#ffefc6;border-radius:50%;--wood:#c07835;--band:#285bb4;--lid:#f3ad52}
+#art svg,#art img{width:78%;max-height:112px}
+#art canvas{width:95%}
+#label{font-size:14px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(32px,3.4vw,54px);line-height:1.05;margin:10px 0 0;text-wrap:balance;outline:none}
+p{margin:14px 0 0;color:var(--mute);line-height:1.45;text-wrap:balance}p:empty{display:none}
+#actions{width:100%;gap:10px;flex-direction:column}
+button{background:var(--soft);border:0;cursor:pointer;color:var(--accent);border-radius:19px;padding:14px 18px;min-height:56px;width:100%;transition:background .2s}
+button:hover{background:#ddd6ff}button:focus-visible{outline:3px solid #f2a124;outline-offset:3px}
+button.go{background:#5944cb;color:white;box-shadow:0 4px 0 #382b8a}button.go:hover{background:#4935af}
+button.minor,#sound{width:auto;font:700 16px Figtree,sans-serif;background:var(--paper);color:var(--ink);min-height:44px}
+small{color:var(--mute);font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#12192c;--ink:#fff9ec;--paper:#212b45;--mute:#c0cee7;--soft:#383666;--accent:#d1c7ff}button:hover{background:#504783}#progress i{background:#48526e}}
+@media(max-width:800px){
+  body{padding-bottom:max(12px,env(safe-area-inset-bottom))}header{min-height:68px}strong{font-size:28px}#sound{font-size:14px;padding:10px}
+  main{flex-direction:column;gap:12px;min-height:0}#scenery{flex:none;height:clamp(158px,32svh,310px)}
+  #scenery,#panel{border-radius:23px}#panel{gap:12px;padding:18px 16px}#art{width:80px;height:80px}h1{font-size:29px;margin-top:6px}
+  #car canvas{width:60px}.place,#score{top:10px;font-size:14px;padding:6px 10px;min-height:38px}.place{left:10px;gap:6px}.place img{width:26px}#score{right:10px;font-size:18px}
+  button{min-height:50px;padding:11px;font-size:21px}p{font-size:16px;margin-top:8px}#progress{gap:5px}#progress i{height:7px;width:5vw}
+}
+@media(max-height:730px){#art{width:68px;height:68px}#panel{gap:10px;padding-block:16px}#actions{gap:6px}}
+@media(prefers-reduced-motion:no-preference){
+  #art>*{animation:arrive .4s ease-out}
+  #art.complete .lid{animation:peek .8s .4s ease-in-out}
+  @keyframes arrive{from{transform:scale(.6) rotate(-12deg);opacity:0}70%{transform:scale(1.1) rotate(4deg)}}
+  @keyframes peek{50%{transform:translateY(-15px)}}
+}
