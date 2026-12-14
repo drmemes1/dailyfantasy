@@ -235,3 +235,32 @@ describe('every game', () => {
     expect(Object.keys(cfg.enabled).sort()).toEqual(ids.slice().sort());
   });
 });
+
+describe('passenger games',()=>{
+  for(const [id,n] of Object.entries({box:6,sound:6,fact:6,teams:3,rather:4,bingo:3,alien:4})){
+    test(id+' runs every variation without opening a microphone',async()=>{
+      const g=GAMES.find(g=>g.id===id)!;
+      for(let i=1;i<=n;i++){
+        const t=host();
+        t.h.listen=async()=>{throw Error('mic')};
+        t.h.loud=async()=>{throw Error('mic')};
+        const result=await play(t.h,g,i,{rarity:'common',key:'test'+i});
+        expect(result.ended).toBe('finished');
+        for(const line of t.said) expect(LINE_IDS.has(line),line).toBe(true);
+        expect(t.said.filter(x=>x.startsWith('mg_'+id+'_'+i))).toHaveLength(id==='box'?4:id==='teams'?3:2);
+        if(id==='sound')expect(t.sounds.length===1&&playable(t.sounds[0])).toBe(true);
+      }
+    });
+  }
+  test('the mystery shelf fills before duplicates and survives new hosts',async()=>{
+    let saved:MiniSaved={};
+    for(let i=0;i<7;i++){
+      const t=host({saved});
+      const result=await openChest(t.h,{rarity:'rare',key:'box'+i,game:'box'});
+      expect(result?.duplicate).toBe(i===6);
+      expect(result?.complete).toBe(i===5);
+      saved=t.store();
+    }
+    expect(saved.sets?.box).toHaveLength(6);
+  });
+});

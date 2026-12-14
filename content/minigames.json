@@ -13,7 +13,14 @@
       "potion": true,
       "hands": true,
       "chat": true,
-      "chicken": true
+      "chicken": true,
+      "box": true,
+      "sound": true,
+      "fact": true,
+      "teams": true,
+      "rather": true,
+      "bingo": true,
+      "alien": true
     },
     "loot": {
       "common": {
@@ -26,7 +33,14 @@
         "story": 1,
         "hands": 2,
         "chat": 2,
-        "chicken": 1
+        "chicken": 1,
+        "box": 2,
+        "sound": 2,
+        "fact": 2,
+        "teams": 2,
+        "rather": 2,
+        "bingo": 2,
+        "alien": 2
       },
       "rare": {
         "riddle": 2,
@@ -35,13 +49,21 @@
         "tune": 3,
         "dice": 1,
         "scrap": 2,
-        "story": 2
+        "story": 2,
+        "box": 1,
+        "sound": 1,
+        "fact": 1,
+        "teams": 1,
+        "rather": 1,
+        "bingo": 1,
+        "alien": 1
       },
       "golden": {
         "egg": 3,
         "tune": 3,
         "echo": 1,
-        "scrap": 2
+        "scrap": 2,
+        "box": 3
       }
     },
     "gems": {
@@ -941,6 +963,378 @@
     "mg_chicken_6": {
       "card": "Chickens can't drive.",
       "say": "The rubber chicken asked to drive. I said no. Chickens can't reach the pedals."
+    },
+    "mg_box_intro": {
+      "card": "Three clues, one mystery. Guess together!",
+      "say": "Three clues, one mystery. Guess together!"
+    },
+    "mg_box_finish": {
+      "card": "Your treasure is in the Garage!",
+      "say": "Your treasure is in the Garage!"
+    },
+    "mg_box_1a": {
+      "card": "I have teeth but I never bite.",
+      "say": "I have teeth but I never bite."
+    },
+    "mg_box_1b": {
+      "card": "I make a tiny clicking sound.",
+      "say": "I make a tiny clicking sound."
+    },
+    "mg_box_1c": {
+      "card": "I open a lock.",
+      "say": "I open a lock."
+    },
+    "mg_box_1d": {
+      "card": "A key! What secret door would yours open?",
+      "say": "A key! What secret door would yours open?"
+    },
+    "mg_box_2a": {
+      "card": "I have a spine but no bones.",
+      "say": "I have a spine but no bones."
+    },
+    "mg_box_2b": {
+      "card": "I can take you far away without moving.",
+      "say": "I can take you far away without moving."
+    },
+    "mg_box_2c": {
+      "card": "Turn my pages to read a story.",
+      "say": "Turn my pages to read a story."
+    },
+    "mg_box_2d": {
+      "card": "A book! What would you call your story?",
+      "say": "A book! What would you call your story?"
+    },
+    "mg_box_3a": {
+      "card": "I dance in the sky on a single thread.",
+      "say": "I dance in the sky on a single thread."
+    },
+    "mg_box_3b": {
+      "card": "I fly without wings.",
+      "say": "I fly without wings."
+    },
+    "mg_box_3c": {
+      "card": "Hold my string on a windy day.",
+      "say": "Hold my string on a windy day."
+    },
+    "mg_box_3d": {
+      "card": "A kite! Imagine a flying purple pancake.",
+      "say": "A kite! Imagine a flying purple pancake."
+    },
+    "mg_box_4a": {
+      "card": "I have a face but no eyes.",
+      "say": "I have a face but no eyes."
+    },
+    "mg_box_4b": {
+      "card": "My hands go round and round.",
+      "say": "My hands go round and round."
+    },
+    "mg_box_4c": {
+      "card": "I tell you when it is lunchtime.",
+      "say": "I tell you when it is lunchtime."
+    },
+    "mg_box_4d": {
+      "card": "A clock! Mine always says snack time.",
+      "say": "A clock! Mine always says snack time."
+    },
+    "mg_box_5a": {
+      "card": "I wear a hat on a rainy day.",
+      "say": "I wear a hat on a rainy day."
+    },
+    "mg_box_5b": {
+      "card": "I fold up when the sun comes out.",
+      "say": "I fold up when the sun comes out."
+    },
+    "mg_box_5c": {
+      "card": "Hold my handle to stay dry.",
+      "say": "Hold my handle to stay dry."
+    },
+    "mg_box_5d": {
+      "card": "An umbrella! Room for one more fox?",
+      "say": "An umbrella! Room for one more fox?"
+    },
+    "mg_box_6a": {
+      "card": "I can carry an ocean in my song.",
+      "say": "I can carry an ocean in my song."
+    },
+    "mg_box_6b": {
+      "card": "A little animal once lived inside me.",
+      "say": "A little animal once lived inside me."
+    },
+    "mg_box_6c": {
+      "card": "Find me in the sand at the beach.",
+      "say": "Find me in the sand at the beach."
+    },
+    "mg_box_6d": {
+      "card": "A seashell! Can you hear the waves?",
+      "say": "A seashell! Can you hear the waves?"
+    },
+    "mg_sound_intro": {
+      "card": "Listen closely. What made that sound?",
+      "say": "Listen closely. What made that sound?"
+    },
+    "mg_sound_finish": {
+      "card": "Give your ears a round of applause!",
+      "say": "Give your ears a round of applause!"
+    },
+    "mg_sound_1a": {
+      "card": "A dolphin or a squeaky door?",
+      "say": "A dolphin or a squeaky door?"
+    },
+    "mg_sound_1b": {
+      "card": "A dolphin! Try your best dolphin squeak.",
+      "say": "A dolphin! Try your best dolphin squeak."
+    },
+    "mg_sound_2a": {
+      "card": "A squeaky door or a dolphin?",
+      "say": "A squeaky door or a dolphin?"
+    },
+    "mg_sound_2b": {
+      "card": "A creaky door! Who forgot to oil the hinges?",
+      "say": "A creaky door! Who forgot to oil the hinges?"
+    },
+    "mg_sound_3a": {
+      "card": "A cow or a sleepy sheep?",
+      "say": "A cow or a sleepy sheep?"
+    },
+    "mg_sound_3b": {
+      "card": "A cow! Can you moo in slow motion?",
+      "say": "A cow! Can you moo in slow motion?"
+    },
+    "mg_sound_4a": {
+      "card": "A waterfall or a piano?",
+      "say": "A waterfall or a piano?"
+    },
+    "mg_sound_4b": {
+      "card": "A piano! Play a tiny air piano.",
+      "say": "A piano! Play a tiny air piano."
+    },
+    "mg_sound_5a": {
+      "card": "An ocean wave or a bee?",
+      "say": "An ocean wave or a bee?"
+    },
+    "mg_sound_5b": {
+      "card": "An ocean wave! Here comes the sea foam.",
+      "say": "An ocean wave! Here comes the sea foam."
+    },
+    "mg_sound_6a": {
+      "card": "A duck or a train whistle?",
+      "say": "A duck or a train whistle?"
+    },
+    "mg_sound_6b": {
+      "card": "A train whistle! All aboard the snack express.",
+      "say": "A train whistle! All aboard the snack express."
+    },
+    "mg_fact_intro": {
+      "card": "Vote together. Fact or fiction?",
+      "say": "Vote together. Fact or fiction?"
+    },
+    "mg_fact_finish": {
+      "card": "You make a fine team of detectives!",
+      "say": "You make a fine team of detectives!"
+    },
+    "mg_fact_1a": {
+      "card": "An octopus has three hearts. Fact or fiction?",
+      "say": "An octopus has three hearts. Fact or fiction?"
+    },
+    "mg_fact_1b": {
+      "card": "Fact! Two pump blood to the gills. One supplies the body.",
+      "say": "Fact! Two pump blood to the gills. One supplies the body."
+    },
+    "mg_fact_2a": {
+      "card": "Penguins live alongside wild polar bears. Fact or fiction?",
+      "say": "Penguins live alongside wild polar bears. Fact or fiction?"
+    },
+    "mg_fact_2b": {
+      "card": "Fiction! Polar bears live in the Arctic. Wild penguins live far away.",
+      "say": "Fiction! Polar bears live in the Arctic. Wild penguins live far away."
+    },
+    "mg_fact_3a": {
+      "card": "Butterflies taste with their feet. Fact or fiction?",
+      "say": "Butterflies taste with their feet. Fact or fiction?"
+    },
+    "mg_fact_3b": {
+      "card": "Fact! Landing on a leaf is a taste test.",
+      "say": "Fact! Landing on a leaf is a taste test."
+    },
+    "mg_fact_4a": {
+      "card": "Bats are blind. Fact or fiction?",
+      "say": "Bats are blind. Fact or fiction?"
+    },
+    "mg_fact_4b": {
+      "card": "Fiction! Bats can see. Many also use echoes to find their way.",
+      "say": "Fiction! Bats can see. Many also use echoes to find their way."
+    },
+    "mg_fact_5a": {
+      "card": "One full spin of Venus takes longer than a Venus year. Fact or fiction?",
+      "say": "One full spin of Venus takes longer than a Venus year. Fact or fiction?"
+    },
+    "mg_fact_5b": {
+      "card": "Fact! Venus takes longer to spin once than to orbit the Sun.",
+      "say": "Fact! Venus takes longer to spin once than to orbit the Sun."
+    },
+    "mg_fact_6a": {
+      "card": "All dinosaurs had giant teeth. Fact or fiction?",
+      "say": "All dinosaurs had giant teeth. Fact or fiction?"
+    },
+    "mg_fact_6b": {
+      "card": "Fiction! Some dinosaurs had beaks and no teeth at all.",
+      "say": "Fiction! Some dinosaurs had beaks and no teeth at all."
+    },
+    "mg_teams_intro": {
+      "card": "Two passenger teams, one topic. Help each other out!",
+      "say": "Two passenger teams, one topic. Help each other out!"
+    },
+    "mg_teams_finish": {
+      "card": "Both teams take a bow!",
+      "say": "Both teams take a bow!"
+    },
+    "mg_teams_1a": {
+      "card": "Kids! Which dinosaur had three horns on its face?",
+      "say": "Kids! Which dinosaur had three horns on its face?"
+    },
+    "mg_teams_1b": {
+      "card": "Triceratops! Grown-ups, what does its name mean?",
+      "say": "Triceratops! Grown-ups, what does its name mean?"
+    },
+    "mg_teams_1c": {
+      "card": "Three-horned face! Try saying that with a mouth full of leaves.",
+      "say": "Three-horned face! Try saying that with a mouth full of leaves."
+    },
+    "mg_teams_2a": {
+      "card": "Kids! What animal has a long trunk?",
+      "say": "Kids! What animal has a long trunk?"
+    },
+    "mg_teams_2b": {
+      "card": "An elephant! Grown-ups, which two body parts form its trunk?",
+      "say": "An elephant! Grown-ups, which two body parts form its trunk?"
+    },
+    "mg_teams_2c": {
+      "card": "Its nose and upper lip. Imagine picking up lunch with your nose!",
+      "say": "Its nose and upper lip. Imagine picking up lunch with your nose!"
+    },
+    "mg_teams_3a": {
+      "card": "Kids! What do we call a drawing that moves and tells a story?",
+      "say": "Kids! What do we call a drawing that moves and tells a story?"
+    },
+    "mg_teams_3b": {
+      "card": "A cartoon! Grown-ups, what is one still image in an animation called?",
+      "say": "A cartoon! Grown-ups, what is one still image in an animation called?"
+    },
+    "mg_teams_3c": {
+      "card": "A frame! A whole parade of still pictures makes a cartoon move.",
+      "say": "A frame! A whole parade of still pictures makes a cartoon move."
+    },
+    "mg_rather_intro": {
+      "card": "Pick a side and tell us why!",
+      "say": "Pick a side and tell us why!"
+    },
+    "mg_rather_finish": {
+      "card": "Now invent a choice for the next passenger!",
+      "say": "Now invent a choice for the next passenger!"
+    },
+    "mg_rather_1a": {
+      "card": "A pet dinosaur or your very own spaceship? Why?",
+      "say": "A pet dinosaur or your very own spaceship? Why?"
+    },
+    "mg_rather_1b": {
+      "card": "Who cleans up the dinosaur poop? And does a spaceship have a bathroom?",
+      "say": "Who cleans up the dinosaur poop? And does a spaceship have a bathroom?"
+    },
+    "mg_rather_2a": {
+      "card": "Would you rather sneeze glitter or hiccup bubbles? Why?",
+      "say": "Would you rather sneeze glitter or hiccup bubbles? Why?"
+    },
+    "mg_rather_2b": {
+      "card": "Quick! Who is bringing the vacuum to the birthday party?",
+      "say": "Quick! Who is bringing the vacuum to the birthday party?"
+    },
+    "mg_rather_3a": {
+      "card": "Would you rather live in a treehouse or under the sea? Why?",
+      "say": "Would you rather live in a treehouse or under the sea? Why?"
+    },
+    "mg_rather_3b": {
+      "card": "How would the pizza delivery person get to your door?",
+      "say": "How would the pizza delivery person get to your door?"
+    },
+    "mg_rather_4a": {
+      "card": "Fly like a bird or talk to animals? Why?",
+      "say": "Fly like a bird or talk to animals? Why?"
+    },
+    "mg_rather_4b": {
+      "card": "A pigeon wants to borrow your lunch. What happens next?",
+      "say": "A pigeon wants to borrow your lunch. What happens next?"
+    },
+    "mg_bingo_intro": {
+      "card": "Passengers, spot three things together. Call bingo for a full row!",
+      "say": "Passengers, spot three things together. Call bingo for a full row!"
+    },
+    "mg_bingo_finish": {
+      "card": "Every little find counts!",
+      "say": "Every little find counts!"
+    },
+    "mg_bingo_1a": {
+      "card": "Find a yellow car, a bird and a triangle.",
+      "say": "Find a yellow car, a bird and a triangle."
+    },
+    "mg_bingo_1b": {
+      "card": "What did you spot? Tell us where the triangle was hiding!",
+      "say": "What did you spot? Tell us where the triangle was hiding!"
+    },
+    "mg_bingo_2a": {
+      "card": "Look for a bridge, a tree and a blue sign.",
+      "say": "Look for a bridge, a tree and a blue sign."
+    },
+    "mg_bingo_2b": {
+      "card": "Which did you see first? A tiny tree counts too!",
+      "say": "Which did you see first? A tiny tree counts too!"
+    },
+    "mg_bingo_3a": {
+      "card": "Spot a circle, something red and something taller than a house.",
+      "say": "Spot a circle, something red and something taller than a house."
+    },
+    "mg_bingo_3b": {
+      "card": "Show us how big that tall thing was with your voice!",
+      "say": "Show us how big that tall thing was with your voice!"
+    },
+    "mg_alien_intro": {
+      "card": "Greetings, Earthlings! Please teach me your ways.",
+      "say": "Greetings, Earthlings! Please teach me your ways."
+    },
+    "mg_alien_finish": {
+      "card": "I shall report this discovery to my planet!",
+      "say": "I shall report this discovery to my planet!"
+    },
+    "mg_alien_1a": {
+      "card": "What is pizza? Explain it without saying cheese.",
+      "say": "What is pizza? Explain it without saying cheese."
+    },
+    "mg_alien_1b": {
+      "card": "So it arrives in a square, looks like a circle and comes in triangles?",
+      "say": "So it arrives in a square, looks like a circle and comes in triangles?"
+    },
+    "mg_alien_2a": {
+      "card": "Why do humans brush their teeth?",
+      "say": "Why do humans brush their teeth?"
+    },
+    "mg_alien_2b": {
+      "card": "Do I need a separate toothbrush for each of my seven mouths?",
+      "say": "Do I need a separate toothbrush for each of my seven mouths?"
+    },
+    "mg_alien_3a": {
+      "card": "What are shoes for?",
+      "say": "What are shoes for?"
+    },
+    "mg_alien_3b": {
+      "card": "Foot spaceships! Do you have any in size tentacle?",
+      "say": "Foot spaceships! Do you have any in size tentacle?"
+    },
+    "mg_alien_4a": {
+      "card": "Why do humans sleep on pillows?",
+      "say": "Why do humans sleep on pillows?"
+    },
+    "mg_alien_4b": {
+      "card": "Oh! A tiny mattress just for your head!",
+      "say": "Oh! A tiny mattress just for your head!"
     }
   }
 }

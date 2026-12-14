@@ -15,6 +15,8 @@ import type { EncounterEngine } from '../engine/encounters';
 import type { Item } from '../content/schema';
 import { BEAT_KINDS, RUDE_SOUNDS } from '../content/beats';
 import { createScheduler, createDeck, createMotionWatch, type BeatCategory, type BeatScheduler, type Energy, type Slot, gapsFrom } from '../engine/beats/scheduler';
+import { sprite } from '../minigames/field-kit';
+import { prizeArt } from './reveal-art';
 import { drawBuddy, advance, celebrate } from './buddies';
 export { buddies, equipBuddy } from './buddies';
 import { STAMP_STYLE } from './stamps';
@@ -146,6 +148,13 @@ const CSS = `
 #beat{position:absolute;left:50%;bottom:28px;transform:translate(-50%,24px);width:min(720px,calc(100% - 32px));box-sizing:border-box;padding:24px 34px 26px;
   border-radius:30px;background:#fff;color:#1F2440;box-shadow:0 14px 40px rgba(20,24,50,.22);opacity:0;pointer-events:none;
   transition:opacity .35s,transform .35s;z-index:6;font-family:Figtree,system-ui,sans-serif;display:flex;gap:28px;align-items:center}
+#beat[data-passenger]{background:#fffdf6;border:1px solid #e2dbcb;bottom:32px}
+#beat[data-passenger] .art{background:#e1ede6!important}
+#beat[data-passenger] .art svg{width:80%;height:80%}
+#beat[data-passenger] .txt{font-size:clamp(20px,3vw,34px);overflow-wrap:anywhere}
+#beat[data-passenger] .sub{color:#4b3ca4}
+#beat[data-passenger="bingo"] .sub{font-size:22px}
+@media(max-width:440px),(max-height:480px){#beat[data-passenger]{padding:14px;gap:10px}#beat[data-passenger] .art{width:45px;height:45px;font-size:26px}#beat[data-passenger] .chip{font-size:12px;padding:6px 9px}}
 #beat.on{opacity:1;transform:translate(-50%,0)}
 #beat .art{flex:none;width:112px;height:112px;border-radius:50%;display:none;place-items:center;font-size:64px;background:#F3F1FF}
 #beat.has-art .art{display:grid}
@@ -254,6 +263,7 @@ function make(h: Host) {
   const q = (s: string) => card.querySelector(s) as HTMLElement;
   function show(kind: string, text: string, o: { sub?: string; golden?: boolean; art?: string | null } = {}) {
     const look = LOOK[o.golden ? 'golden' : kind] ?? LOOK.gag, chip = q('.chip');
+    delete card.dataset.passenger;
     chip.textContent = look.label; chip.style.color = look.ink; chip.style.background = look.tint;
     q('.txt').textContent = text; q('.sub').textContent = o.sub ?? '';
     const art = o.art === undefined ? look.art : o.art;
@@ -626,7 +636,25 @@ function make(h: Host) {
       async say(id, more, own) {
         const t = own ?? G.line(id) ?? '';
         text = more && t ? (text + ' ' + t).trim() : t || text; q('.txt').textContent = text;
+        const part=/^mg_(box|sound|fact|teams|rather|bingo|alien)_(intro|finish|[0-9]+[a-d])$/.exec(id);
+        if(part){
+          const [,game,step]=part;
+          card.dataset.passenger=game;
+          const illustration=sprite(game);
+          if(illustration){
+            const figure=document.createElement('span');
+            Object.assign(figure.style,illustration,{width:'98%',height:'98%'});
+            q('.art').replaceChildren(figure);
+          }else q('.art').innerHTML=prizeArt(game);
+          const label=q('.sub');
+          label.textContent='';
+          if(game==='box' && /^\d+[abc]$/.test(step))label.textContent='Clue '+('abc'.indexOf(step.slice(-1))+1)+' of 3';
+          if(game==='bingo' && step.endsWith('a'))label.textContent=['🟨 🚗   ·   🐦   ·   🔺','🌉   ·   🌳   ·   🟦','⭕   ·   🔴   ·   🏢'][parseInt(step)-1];
+          if(game==='teams' && /^\d+[ab]$/.test(step))label.textContent=step.endsWith('a')?'Team Kids':'Team Grown-ups';
+        }
+        const start=Date.now();
         await h.clip(id);
+        if(part && (part[2]==='intro'||part[2]==='finish'))await wait(Math.max(0,3100-(Date.now()-start)));
       },
       sayName: async p => { const r = h.riders().find(x => x.id === p.id); if (r) await h.sayName(r); },
       card: draw,

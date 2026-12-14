@@ -2,11 +2,13 @@
 // A drawing (or a photo) is kept only after a grown-up holds the yes button for two seconds, and stays in this browser.
 // What a ride costs and whether the family owns it come from garage.js (the economy engine's wallet); painting comes
 // from cars.js. This screen draws the choices and hands each one back.
+import { objects } from '../minigames/games/passengers';
 import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent } from 'react';
 
 export type GarageShape = { id: string; name: string; kind: string; soon: boolean; price: number; img: string; locked: boolean };
 export type Ride = { shape: string; paint: string; wrap?: string };
 export type GarageProps = {
+  box?: string[];
   buddies?: {friends:{name:string;src:string}[];egg:string;selected:number;progress:number;complete:boolean};
   onBuddy?: (i:number)=>void;
   stamps?: {kind:string;name:string;count:number}[];
@@ -212,6 +214,18 @@ export function Garage(p: GarageProps) {
           {preview && <button type="button" className="soft" onClick={()=>setPreview('')}>Cancel preview</button>}
         </div>
         <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
+      </section>}
+      {p.box && <section id="box-shelf" style={{background:'linear-gradient(150deg,#14324d,#185a62)',borderRadius:24,padding:20,color:'white'}}>
+        <b style={{fontSize:22}}>Mystery shelf · {objects.filter(o=>p.box?.includes(o.id)).length} / {objects.length}</b>
+        <p style={{margin:'6px 0 15px'}}>Play What’s in the Box? to keep treasures on this device.</p>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(74px,1fr))',gap:10}}>
+          {objects.map(o=>{
+            const found=p.box?.includes(o.id);
+            return <div key={o.id} style={{textAlign:'center',background:found?'radial-gradient(#ffed96,#ffb939)':'#102941',color:found?'#462d52':'#9ac4cf',padding:'12px 2px',borderRadius:15,boxShadow:'0 4px #061f36',fontWeight:800,fontSize:14}}>
+              <div aria-hidden="true" style={{fontSize:37}}>{found?o.art:'?'}</div>{found?o.name:'Hidden'}
+            </div>;
+          })}
+        </div>
       </section>}
       {p.buddies && <section id="ride-buddies" style={{background:'linear-gradient(130deg,#292054,#5539a7)',padding:20,borderRadius:24,color:'white'}}>
         <b style={{fontSize:23}}>Travel buddies</b>

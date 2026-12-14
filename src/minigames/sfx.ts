@@ -60,6 +60,26 @@ const OWN: Record<string, Make> = {
     }
     return 0.9;
   },
+  dolphin(ctx,out,t) {
+    for (let i=0;i<3;i++) {
+      const at=t+0.12+i*0.33, tone=osc(ctx,'sine',760);
+      tone.frequency.exponentialRampToValueAtTime(1720-i*100,at+0.09);
+      tone.frequency.exponentialRampToValueAtTime(890,at+0.22);
+      tone.connect(env(ctx,out,at,0.33,0.05,0.08,0.11)); run(tone,at,0.25);
+    }
+    return 1.1;
+  },
+  creak: call(460,155,1.45,880,18),
+  piano(ctx,out,t) {
+    [262,330,392,523].forEach((f,i)=>{
+      const at=t+i*0.24;
+      for(const k of [1,2,3]){
+        const o=osc(ctx,'sine',f*k);
+        o.connect(env(ctx,out,at,.55/(k*k),.012,.02,.8));run(o,at,.85);
+      }
+    });
+    return 1.6;
+  },
   // farm
   moo: call(150, 115, 1.1, 500, 0),
   baa: call(330, 300, 0.8, 1100, 7),
