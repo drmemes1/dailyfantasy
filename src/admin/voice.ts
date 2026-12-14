@@ -210,6 +210,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     stop = false; busy = true;
     const halt = h('button', { class: 'quiet small', onclick: () => { stop = true; } }, 'Stop');
     let done = 0, spent = 0, failed = 0;
+    const issues:string[]=[];
     const bar = h('progress', { max: String(t.length), value: '0' });
     const note = h('span', { class: 'muted' });
     progress.replaceChildren(bar, note, halt);
@@ -219,13 +220,20 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
       if (!chunk.length) chunk.push(t[i++]);   // a line over 5,000 characters is refused by the server, and listed as failed
       try {
         const res = await api.record(chunk.map(x => ({ key: lineKey(x), text: x.text, final: x.final, ...(limited?{}:around(x)) })));
-        if(limited && (res.length!==chunk.length || res.some(r=>r.status==='failed')))stop=true;
+        if(limited && (res.length!==chunk.length || res.some(r=>r.status==='failed'))){
+          stop=true;
+          for(const r of res)if(r.status==='failed'){
+            const why=/^(elevenlabs|upload|admin_voice_clip_add) [0-9]{3}$/.test(r.error??'')?r.error:'check before retrying';
+            issues.push(r.key+' · '+why);
+          }
+        }
         for (const r of res) { if (r.status === 'failed') failed++; else if (r.status === 'recorded') spent += creditsOf(chunk.find(x => lineKey(x) === r.key) ?? { text: '', final: false }, m); }
       } catch (e: any) { stop = true; toast(e?.message ?? String(e), true); break; }   // the server refuses past the reserve: stop there
       done += chunk.length; bar.value = done;
       note.textContent = ` ${int(done)} of ${int(t.length)} lines, ${int(spent)} credits used${failed ? `, ${failed} failed` : ''}`;
     }
     halt.remove(); busy = false;
+    if(issues.length)progress.append(h('p',{class:'warn'},issues.join(', ')));
     progress.append(h('p', {}, stop ? 'Stopped. ' : 'Done. ', 'The game uses the new recordings after its next build. ',
       can(ctx.perms, 'content.publish') ? h('button', { class: 'quiet small', onclick: async () => { if (await api.rebuild()) toast('Rebuilding the game'); else toast('The rebuild did not start', true); } }, 'Rebuild the game now') : null,
       h('button', { class: 'quiet small', onclick: rerender }, 'Refresh')));
