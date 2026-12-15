@@ -15,18 +15,19 @@ const mystery:GameDef<number>={
   prize:i=>({kind:'piece',set:'mystery',id:['compass','fossil','crystal'][i],art:['🧭','🐚','💎'][i],name:['North compass','Spiral fossil','Hidden crystal'][i],of:3}),
 };
 
-const finish:GameDef<{opening:string;branch?:string}>={
+const twist=(t:string)=>/\b(laugh|laughed|laughing|joke|funny|giggle)\b/.test(t)?'laugh':/\b(flew|fly|flying|plane|airplane|wings)\b/.test(t)?'fly':undefined;
+const finish:GameDef<{opening:string;branch?:string;twist?:string}>={
   id:'finish',title:'Finish the Story',art:'📖',size:'big',
   pick:ctx=>({opening:pickOne(ctx.rand,['roof','sea','sky'])}),intro:()=> 'mg_finish_intro',
   round:(story,_,ctx)=>{
     const i=ctx.results.length;
-    if(i===0)return {...scene('finish',story.opening,'magic',13000),caption:'Chapter 1 • A surprise',react:t=>{
-      story.branch=/cake|pizza|food|sandwich/.test(t)?'food':/friend|dog|cat|bird/.test(t)?'friend':'magic';
+    if(i===0)return {...scene('finish',story.opening,'magic',13000),followUpMs:11000,onFollowUp:t=>{story.twist=twist(t);},caption:'Chapter 1 • A surprise',react:t=>{
+      story.branch=/\b(cake|pizza|food|sandwich|cookies?)\b/.test(t)?'food':/\b(friend|dog|puppy|cat|kitten|bird)\b/.test(t)?'friend':'magic';
       return {reply:'mg_finish_'+story.branch};
     }};
-    if(i===1)return {...scene('finish','next','end',14000),caption:'Chapter 2 • The way home',react:t=>({reply:'mg_finish_'+(/laugh|joke|funny/.test(t)?'laugh':/flew|fly|plane/.test(t)?'fly':story.branch?story.branch+'end':'end')})};
+    if(i===1)return {...scene('finish','next','end',14000),caption:'Chapter 2 • The way home',react:t=>({reply:'mg_finish_'+(twist(t)??story.twist??(story.branch?story.branch+'end':'end'))})};
     return null;
-  },finish:()=> 'mg_finish_finish',
+  },finish:()=> 'mg_finish_finish', closingMs:9000,
 };
 
 const invent:GameDef<string>={
@@ -34,9 +35,9 @@ const invent:GameDef<string>={
   pick:ctx=>ctx.theme==='Space'?'ship':ctx.theme==='Oceans'?'car':pickOne(ctx.rand,['car','house','cakes','ship']),
   intro:()=> 'mg_invent_intro',
   round:(what,_,ctx)=>ctx.results.length>1?null:ctx.results.length===1?
-    {...scene('invent','testdrive','done',12500),caption:'Test bench • 2 / 2',react:t=>({reply:'mg_invent_'+(/water|leak|rain/.test(t)?'wet':/extra|spare|backup|second/.test(t)?'repair':'done')})}:{...scene('invent',what,'test',16000),
-    react:t=>({reply:'mg_invent_'+(/cake|pizza|food|sugar/.test(t)?'food':/wind|air/.test(t)?'wind':'test')})},
-  finish:()=> 'mg_invent_finish',
+    {...scene('invent','testdrive','done',12500),caption:'Test bench • 2 / 2',react:t=>({reply:'mg_invent_'+(/water|leak|rain/.test(t)?'wet':/extra|spare|backup|second/.test(t)?'repair':'done')})}:{...scene('invent',what,'test',16000),followUpMs:11000,
+    react:t=>({reply:'mg_invent_'+(/cake|pizza|food|sugar/.test(t)?'food':/\b(wind|air|breeze)\b/.test(t)?'wind':'test')})},
+  finish:()=> 'mg_invent_finish', closingMs:9000,
 };
 
 // The secret and turn counter are the only context. Unknown questions never get a fabricated answer.

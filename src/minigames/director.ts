@@ -1,4 +1,5 @@
 // Only game IDs and counters live here. No player identity, location or transcript.
+import {connection} from './companion';
 const decks=[
   ['box','bingo'],['alien','rather','invent'],['fact','teams','twenty'],
   ['mystery'],['guardian'],['finish','invent','rather'],['bingo','box','rather'],
@@ -23,8 +24,13 @@ const scenes:Record<string,[string,number][]>={
 export function director(rand:()=>number){
   let index=0,wish='',lastGuardian=-Infinity;
   const recent:string[]=[];
+  let thread:{until:number;options:[string,number][]}|undefined;
   let scene:{until:number;options:[string,number][]}|undefined,round:number|undefined;
   return {
+    connect(text:string,now:number,source:string){
+      const option=connection(text);
+      if(option&&option[0]!==source)thread={until:now+240000,options:[option]};
+    },
     inspire(kind:string,now:number){
       if(Object.hasOwnProperty.call(scenes,kind))scene={until:now+75000,options:scenes[kind]};
     },
@@ -36,8 +42,8 @@ export function director(rand:()=>number){
       round=undefined;
       const ok=(id:string)=>on(id)&&(id!=='guardian'||now-lastGuardian>=480000);
       if(wish&&ok(wish)){const id=wish;wish='';return id;}
-      const cue=scene;scene=undefined;
-      if(cue&&now<=cue.until){
+      const cues=[thread,scene];thread=scene=undefined;
+      for(const cue of cues)if(cue&&now<=cue.until){
         const pool=cue.options.filter(([id,n])=>ok(id)&&!recent.includes(id)&&!heard.has('mg_'+id+'_'+n));
         if(pool.length){
           const [id,n]=pool[Math.floor(rand()*pool.length)];

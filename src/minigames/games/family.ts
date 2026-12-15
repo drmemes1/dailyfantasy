@@ -19,7 +19,7 @@ export const chat: GameDef<number> = {
   intro: () => 'mg_chat_intro',
   round: (n, _, ctx) => ctx.results.length ? null : {
     level:'easy', together:true, mode:'family', prompt:'mg_chat_q' + n, listenMs:15000,
-    hints:[], reveal:'mg_chat_more' + n,
+    react:()=>({}), followUpMs:11000, hints:[], reveal:'mg_chat_more' + n,
   },
   finish: () => 'mg_chat_finish',
 };

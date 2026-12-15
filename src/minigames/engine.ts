@@ -1,3 +1,4 @@
+import {remaining,stopTurn} from './companion';
 // Chest mini-games (docs/MINIGAMES.md): short games, played by voice or noise only, that start when a chest opens.
 //
 // A game is a definition plus content: an intro, rounds (each a prompt, a listening window, a hint ladder and a reveal),
@@ -43,6 +44,9 @@ export interface Expect { answer: string; accept?: readonly string[] }
 
 export type Phase='introduction'|'instructions'|'listening'|'interpretation'|'feedback'|'resolution'|'rewards';
 export interface Round {
+  /** The feedback itself asks a question. Allow a second passenger to answer. */
+  followUpMs?:number;
+  onFollowUp?:(text:string)=>void;
   /** Inspect a transient, local response. Return only approved lines, never the transcript. */
   react?: (text:string,step:number)=>{reply?:Say;done?:boolean;point?:boolean;team?:number;caption?:string};
   windows?:number;
@@ -124,6 +128,8 @@ export interface GameDef<I = unknown> {
   /** The next round for this player, or null when the game is over. */
   round(item: I, player: Player | null, ctx: Ctx): Round | null;
   finish(item: I, ctx: Ctx): Say;
+  /** A final question (e.g. choosing the story title) needs room before the reward. */
+  closingMs?:number;
   /** A card or set piece, if the game gives one. */
   prize?(item: I, ctx: Ctx): Prize | null;
   /** Plays this content item (the Studio's simulator opens a chest with any item, even one in review). */
@@ -230,6 +236,8 @@ export interface Host {
   heardRules?(game: string): void;
   /** Whether a line exists in content (a reminder that hasn't been written falls back to the full rules). */
   has?(id: string): boolean;
+  /** Use an optional response at most once this ride. */
+  useReply?(id:string):boolean;
   nearby?(): readonly Nearby[];
   effect?(name: string): void;
 }
@@ -405,6 +413,21 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     return picked;
   }
 
+  async function followUp(ms:number,respond?:Round['onFollowUp']):Promise<'stop'|'wrap'|undefined>{
+    if(!await clear())return 'wrap';
+    phase('listening');
+    const start=h.now();
+    let words='';
+    try{words=(await h.localWords?.(ms)??'').toLowerCase();}catch{ /* let the family answer together */ }
+    if(!await clear())return 'wrap';
+    if(stopTurn(words))return 'stop';
+    respond?.(words);
+    for(let left=remaining(ms,h.now()-start,words);left>0;left-=500){
+      await h.wait(Math.min(left,500));
+      if(!await clear())return 'wrap';
+    }
+  }
+
   async function playRound(r: Round, p: Player | null): Promise<RoundResult | 'stop' | 'wrap'> {
     const res: RoundResult = { player: p, level: r.level, outcome: 'revealed', tries: 0, fallback: false };
     card('', { who: r.together ? undefined : p?.name });
@@ -427,16 +450,21 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
             try {answer=(await h.localWords(Math.min(duration,11000),r.expect)).toLowerCase().trim();} catch { /* text fallback */ }
           }
           if(!await clear())return 'wrap';
-          if(/^(skip|skip it|stop game|stop the game)[.!?]?$/.test(answer))return 'stop';
+          if(stopTurn(answer))return 'stop';
           phase('interpretation');
           const reaction=r.react?.(answer,step);
-          if(reaction?.reply)reply=reaction.reply;
+          if(reaction?.reply){
+            const candidate=reaction.reply;
+            if(typeof candidate!=='string'||!['alien','rather'].includes(game.id)||!h.useReply||h.useReply(candidate))reply=candidate;
+          }
           if(reaction?.caption)h.caption?.(reaction.caption);
           if(reaction?.point)res.point=true;
           if(reaction?.team!=null)(res.points??=[]).push(reaction.team);
           const early=reaction?.done || (step<r.hints.length && /\b(hint|clue)\b/.test(answer));
           // Keep quiet time and driving holds responsive during long family conversations.
-          for(let left=duration-(h.now()-began); !early && left>0; left-=500){
+          const elapsed=h.now()-began;
+          const rest=r.followUpMs||game.id==='alien'||game.id==='fact'?remaining(duration,elapsed,answer,game.id!=='fact'):duration-elapsed;
+          for(let left=rest; !early && left>0; left-=500){
             await h.wait(Math.min(left,500));
             if(!await clear()) return 'wrap';
           }
@@ -445,7 +473,10 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
         }
         phase('feedback');
         await say(reply);
-        await h.wait(game.id==='twenty'?1800:['fact','sound','teams'].includes(game.id)?2000:5000);
+        if(r.followUpMs){
+          const result=await followUp(r.followUpMs,r.onFollowUp);
+          if(result)return result;
+        }else await h.wait(game.id==='twenty'?1800:['fact','sound','teams','finish','invent'].includes(game.id)?2000:5000);
         res.outcome = 'right'; res.tries = 1; return res;
       }
       if (r.mode === 'sustain') { await sustain(r); res.outcome = 'right'; res.tries = 1; if (r.yes) await say(r.yes); return res; }
@@ -502,7 +533,14 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   phase('resolution');
   if (ended === 'stopped') await h.say(LINES.stop);
   else if (ended === 'wrapped') await h.say(LINES.wrap);
-  else await say(game.finish(item, ctx));
+  else {
+    await say(game.finish(item, ctx));
+    if(game.closingMs && !h.over()){
+      const closing=await followUp(game.closingMs);
+      if(closing==='wrap')ended='wrapped';
+      // Passing on a title after the last round still earns the prize.
+    }
+  }
 
   phase('rewards');
   // the prize: gems by right answers (a miss still gets the small one), and a card or set piece when the game gives one
