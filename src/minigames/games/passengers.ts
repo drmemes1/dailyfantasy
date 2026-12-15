@@ -1,4 +1,5 @@
-import {reaction} from '../companion';
+import {notes} from '../earth';
+import {choiceFollowUp,reaction} from '../companion';
 import { matchAnswer } from '../../engine/voice/understand';
 import type { GameDef } from '../engine';
 import { pickOne } from './common';
@@ -23,7 +24,7 @@ function activity(id:string,title:string,art:string,count:number,seconds:number,
     round:(n,_,ctx)=>ctx.results.length?null:{
       together:true,level:'easy',mode:'family',listenMs:seconds*1000,
       followUpMs:id==='rather'?10000:undefined, prompt:line+n+'a',hints:['b','c'].slice(0,steps-1).map(s=>line+n+s),
-      reveal:line+n+'abcd'[steps],
+      reveal:id==='rather'?choiceFollowUp(n):line+n+'abcd'[steps],
       before:id==='sound'?async()=>{
         if(n===8){await ctx.sound('moo');await ctx.sound('piano');}
         else await ctx.sound(sounds[n-1]);
@@ -38,7 +39,7 @@ function activity(id:string,title:string,art:string,count:number,seconds:number,
         return {done:found,caption:found?'You got it!':undefined};
       },
     },
-    finish:()=>line+'finish',
+    finish:n=>id==='rather'&&n===5?[]:line+'finish',
   };
 }
 
@@ -94,12 +95,21 @@ bingo.round=(n,p,ctx)=>{
   }};
 };
 bingo.pick=ctx=>ctx.nearby().some(p=>p.kind==='bridge')?2:pickOne(ctx.rand,[1,2,3,4]);
-const alien=activity('alien','Explain It to an Alien','👽',6,15);
+const alien=activity('alien','Explain It to Groo','👽',6,15);
+alien.pick=ctx=>{
+  const rounds=notes.map((_,i)=>i+1);
+  const fresh=rounds.filter(i=>!ctx.saved.sets?.earth?.includes(notes[i-1].id));
+  return pickOne(ctx.rand,fresh.length?fresh:rounds);
+};
+alien.prize=n=>({kind:'card',set:'earth',id:notes[n-1].id,name:notes[n-1].name+' page',art:'👽',of:notes.length});
 const alienRound=alien.round;
 alien.round=(n,p,ctx)=>{
-  if(ctx.results.length===1)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:()=>({}),prompt:'mg_alien_reply',reveal:'mg_alien_captain'};
+  if(ctx.results.length===1)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:text=>{
+    const count=text.match(/[a-z]+(?:['’][a-z]+)*/gi)?.length??0;
+    return count===3?{caption:'Three words! Ready for the captain.'}:{};
+  },caption:'A message for the captain',prompt:'mg_alien_reply',reveal:'mg_alien_captain'};
   const r=alienRound(n,p,ctx);
-  return r?{...r,react:t=>reaction('alien',n,t)}:null;
+  return r?{...r,caption:'Teach Groo about '+notes[n-1].name.toLowerCase(),react:t=>reaction('alien',n,t)}:null;
 };
 export const passengerGames=[
   box,

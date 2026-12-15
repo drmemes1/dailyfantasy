@@ -981,6 +981,130 @@
       "card": "Chickens can't drive.",
       "say": "The rubber chicken asked to drive. I said no. Chickens can't reach the pedals."
     },
+    "mg_category_animals": {
+      "card": "Animals",
+      "say": "Animals."
+    },
+    "mg_category_space": {
+      "card": "Space",
+      "say": "Space."
+    },
+    "mg_category_nature": {
+      "card": "Nature",
+      "say": "Nature."
+    },
+    "mg_category_science": {
+      "card": "Science",
+      "say": "Science."
+    },
+    "mg_category_geography": {
+      "card": "Geography",
+      "say": "Geography."
+    },
+    "mg_category_people": {
+      "card": "People",
+      "say": "People."
+    },
+    "mg_category_vehicles": {
+      "card": "Vehicles",
+      "say": "Vehicles."
+    },
+    "mg_category_numbers": {
+      "card": "Numbers",
+      "say": "Numbers."
+    },
+    "mg_category_words": {
+      "card": "Words",
+      "say": "Words."
+    },
+    "mg_category_everyday": {
+      "card": "Everyday life",
+      "say": "Everyday life."
+    },
+    "mg_category_history": {
+      "card": "History",
+      "say": "History."
+    },
+    "mg_category_engineering": {
+      "card": "Engineering",
+      "say": "Engineering."
+    },
+    "mg_category_ocean": {
+      "card": "Oceans",
+      "say": "Oceans."
+    },
+    "mg_category_dinosaurs": {
+      "card": "Dinosaurs",
+      "say": "Dinosaurs."
+    },
+    "mg_category_weather": {
+      "card": "Weather",
+      "say": "Weather."
+    },
+    "mg_category_kindness": {
+      "card": "Kindness",
+      "say": "Kindness."
+    },
+    "mg_category_places": {
+      "card": "Places",
+      "say": "Places."
+    },
+    "mg_category_fun": {
+      "card": "Just for fun",
+      "say": "Just for fun."
+    },
+    "mg_category_general": {
+      "card": "Trivia",
+      "say": "Trivia."
+    },
+    "mg_category_box": {
+      "card": "What’s in the Box?",
+      "say": "What’s in the Box?"
+    },
+    "mg_category_sound": {
+      "card": "Guess That Sound",
+      "say": "Guess That Sound."
+    },
+    "mg_category_teams": {
+      "card": "Kids vs. Grown-Ups",
+      "say": "Kids vs. Grown-Ups."
+    },
+    "mg_category_rather": {
+      "card": "Would You Rather?",
+      "say": "Would You Rather?"
+    },
+    "mg_category_finish": {
+      "card": "Finish the Story",
+      "say": "Finish the Story."
+    },
+    "mg_category_bingo": {
+      "card": "Real-World Bingo",
+      "say": "Real-World Bingo."
+    },
+    "mg_category_alien": {
+      "card": "Explain It to Groo",
+      "say": "Explain It to Groo."
+    },
+    "mg_category_mystery": {
+      "card": "The Missing Treasure",
+      "say": "The Missing Treasure."
+    },
+    "mg_category_guardian": {
+      "card": "Guardian Challenge",
+      "say": "Guardian Challenge."
+    },
+    "mg_category_twenty": {
+      "card": "Twenty Questions",
+      "say": "Twenty Questions."
+    },
+    "mg_category_invent": {
+      "card": "Invent Something",
+      "say": "Invent Something."
+    },
+    "mg_category_chat": {
+      "card": "Family question",
+      "say": "Family question."
+    },
     "mg_box_intro": {
       "card": "Three clues, one mystery. Guess together!",
       "say": "Three clues, one mystery. Guess together!"

@@ -4,7 +4,7 @@ export const modes = {
 export const themes=['Dinosaurs','Wildlife','Space','Engineering','Oceans'];
 export const library={
   box:"What’s in the Box?", sound:'Guess That Sound', fact:'True or False?', teams:'Kids vs. Grown-Ups',
-  rather:'Would You Rather?', finish:'Finish the Story', bingo:'Real-World Bingo', alien:'Explain It to an Alien',
+  rather:'Would You Rather?', finish:'Finish the Story', bingo:'Real-World Bingo', alien:'Explain It to Groo',
   mystery:'The Missing Treasure', guardian:'Guardian Challenge', twenty:'Twenty Questions', invent:'Invent Something',
 };
 export type Mode=keyof typeof modes;

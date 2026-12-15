@@ -21,7 +21,7 @@ For a quick mechanics check, use sample answers and 30×. For individual tests c
 | Would You Rather? | Five dilemmas with reactions to named choices | Leave space for everyone to explain. Check whether Juniper interrupts. |
 | Finish the Story | Two turns connect a surprise and a way home through local topic branches | Try food, friendship and an unexpected ending. Notice when the fallback loses the thread. |
 | Real-World Bingo | Four boards and three listening windows with cumulative finds | Passengers only. Can they tell what is missing after a partial answer? |
-| Explain It to an Alien | An explanation, a misunderstanding and a captain's follow-up | Can the youngest player correct the alien? Watch for repeated punchlines. |
+| Explain It to Groo | An explanation, a misunderstanding and a captain's follow-up | Can the youngest player correct the alien? Watch for repeated punchlines. |
 | The Missing Treasure | Three saved chapters tied to a compass, fossil and crystal | Return after a break. Ask what the last piece pointed to. The current arc ends at three. |
 | Family Guardian Challenges | Moss, Flint and Pip-9 have their own scenes, sounds, harder middle turn and medals | Can the family name each character and explain how to unlock the stripe? Everyone earns credit for participating. |
 | Twenty Questions | Six secrets, trait checks, hints and a quiet exit | Try an alias and an ambiguous question. Ask whether the answer felt consistent. |

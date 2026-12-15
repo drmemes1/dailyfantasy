@@ -238,6 +238,7 @@ export interface Host {
   has?(id: string): boolean;
   /** Use an optional response at most once this ride. */
   useReply?(id:string):boolean;
+  announce?(game:string):Promise<void>;
   nearby?(): readonly Nearby[];
   effect?(name: string): void;
 }
@@ -431,7 +432,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   async function playRound(r: Round, p: Player | null): Promise<RoundResult | 'stop' | 'wrap'> {
     const res: RoundResult = { player: p, level: r.level, outcome: 'revealed', tries: 0, fallback: false };
     card('', { who: r.together ? undefined : p?.name });
-    if (p && !r.together) { await h.sayName(p); await h.say(LINES.turn); } else await h.say(LINES.everyone);
+    if (p && !r.together) { await h.sayName(p); await h.say(LINES.turn); } else if(r.mode!=='family')await h.say(LINES.everyone);
     let step = 0, replayed = false, again = true;
     while (true) {
       if (!await clear()) return 'wrap';
@@ -511,7 +512,8 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
 
   const started = h.now();
   phase('introduction');
-  await h.say(LINES.open[o.rarity]);
+  if(!h.announce)await h.say(LINES.open[o.rarity]);
+  else await h.announce(game.id);
   card('');
   // The rules: the first two times every rider playing hears them in full, then a one-line reminder (docs/WELCOME.md).
   phase('instructions');
@@ -557,7 +559,8 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     saved.sets = sets;
   }
   const got = h.gems(o.key, n, game.id);
-  card(prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!',
+  const earth=prize?.set==='earth';
+  card(earth ? (complete?'Groo’s Earth notebook is complete!':duplicate?'Groo remembers this one!':prize.name+' added to Groo’s notebook!') : prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!',
     { sub: [prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} stars` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
   if (prize?.line && !duplicate) await say(prize.line);
   if (prize && duplicate) await h.say(LINES.duplicate);

@@ -1,4 +1,6 @@
 import { VehicleTile, type GarageProps } from './Garage';
+import {sprite} from '../minigames/field-kit';
+import {learned,notes} from '../minigames/earth';
 import { RidePlan } from './RidePlan';
 import { modes, type Plan } from '../minigames/modes';
 // The front page (Part A): Home before every trip, Grown-ups settings behind a small button, and the first visit.
@@ -40,6 +42,7 @@ export type HomeProps = RiderChoices & {
   cards: number | null;
   onToggle: (id: string) => void;
   onCollection: () => void;
+  earth?:string[];
   onGarage: () => void;
   onPlay: () => void;
   mapOff?: boolean;
@@ -90,10 +93,10 @@ const colourOf = (riders: Rider[], id: string) => COLOURS[Math.max(0, riders.fin
 const BANDS = [{ id: '4-6', text: 'Explorer' }, { id: 'grown-up', text: 'Grown-up' }];
 const roleOf = (r: Rider) => r.driver ? 'Driving' : r.band === 'grown-up' ? 'Grown-up' : 'Explorer';
 const explorers = (rs: Rider[]) => rs.filter(r => !r.away && !r.driver);
-function greeting(rs: Rider[]) {
+function greeting(rs: Rider[],count:number) {
   const n = explorers(rs).map(r => r.name);
   const who = n.length === 0 ? 'explorers' : n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
-  return `Hi ${who}! Ready to see what we find today?`;
+  return `Hi ${who}! `+(count===0?'I’m Groo. Can I ride along?':count===notes.length?'Where on Earth are we going next?':'What can you teach me today?');
 }
 
 const CSS = `
@@ -114,7 +117,12 @@ const CSS = `
 .fr-scene .road{position:absolute;left:0;right:0;bottom:0;height:96px;background:#3A4156}
 .fr-scene .lane{position:absolute;left:0;right:0;bottom:18px;height:4px;background:repeating-linear-gradient(90deg,#E9ECF2 0 44px,transparent 44px 88px)}
 .fr-hello{position:absolute;left:24px;top:24px;right:24px;display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border-radius:26px;background:#fff}
-.fr-hello h1{font-size:30px;line-height:1.15}
+.fr-hello h1{font-size:clamp(21px,2vw,28px);line-height:1.12;overflow-wrap:anywhere}
+.fr-hello small{display:block;margin-top:5px;color:#475273;font-size:16px;line-height:1.2;font-weight:650}
+.fr-groo{display:block;flex:none;width:86px;height:86px}
+.fr-scene .fr-hello{position:relative;inset:auto;margin:20px 20px 0;padding:10px 16px 10px 8px;gap:12px}
+.fr-scene .fr-today{position:relative;inset:auto;margin:10px 20px;width:fit-content}
+@media(max-width:600px){.fr-scene .fr-hello,.fr-scene .fr-today{margin:0 auto 8px 0}.fr-groo{width:65px;height:65px}.fr-hello small{font-size:14px}}
 .fr-today{position:absolute;left:24px;top:136px;display:flex;flex-direction:column;gap:2px;padding:10px 18px;border-radius:18px;background:#fff;line-height:1.2}
 .fr-today small{font-size:13px;font-weight:700;color:var(--mute)}.fr-today b{font-size:19px;font-weight:800}
 .fr-ride{position:absolute;left:50%;bottom:34px;width:460px;max-width:80%;max-height:56%;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:drop-shadow(0 4px 2px #16263844)}
@@ -210,7 +218,7 @@ export function Frame({ children, label }: { children: ReactNode; label: string 
   return <div className="front" role="main" aria-label={label}><style>{CSS}</style><div className="fr-page">{children}</div></div>;
 }
 const Spark = ({ size = 30 }: { size?: number }) => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: size, height: size }}><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#F2B544" /></svg>;
-const Fox = () => <svg role="img" aria-label="Juniper the fox" viewBox="0 0 48 48" style={{ flex: 'none', width: 60, height: 60 }}><circle cx="24" cy="24" r="24" fill="#EEEAFD" /><path d="M10 12l8 6h12l8-6-2 16-12 12-12-12z" fill="#E8833A" /><path d="M14 27l10 13 10-13-10 4z" fill="#FFFFFF" /><circle cx="19" cy="24" r="1.8" fill="#1F2440" /><circle cx="29" cy="24" r="1.8" fill="#1F2440" /><circle cx="24" cy="33" r="2" fill="#1F2440" /></svg>;
+const Groo = () => <span className="fr-groo" role="img" aria-label="Groo in a little spaceship" style={sprite('alien')}/>;
 const Star = ({ label }: { label: string }) => <svg role="img" aria-label={label} viewBox="0 0 24 24" style={{ width: 24, height: 24 }}><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#F2B544" stroke="#C98A12" strokeWidth="1" strokeLinejoin="round" /></svg>;
 const Gem = ({ fill, label }: { fill: string; label: string }) => <svg role="img" aria-label={label} viewBox="0 0 24 24" style={{ width: 22, height: 22 }}><path d="M6 3h12l4 6-10 12L2 9z" fill={fill} /></svg>;
 const Plus = () => <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: 20, height: 20 }} fill="none" stroke="#3D4560" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>;
@@ -300,6 +308,7 @@ function VoiceCheck(){
 
 export function Home(p: HomeProps) {
   const [planning, plan] = useState(false);
+  const pages=learned(p.earth).length;
   const { open, form } = useRiderForm(p);
   const img = Object.fromEntries(p.avatars.map(a => [a.id, a.img]));
   if (planning && p.onGuide) return <Frame label="Groo home"><Planner currentFix={p.currentFix} close={() => plan(false)} start={p.onGuide}/></Frame>;
@@ -317,7 +326,8 @@ export function Home(p: HomeProps) {
     <div className="fr-main">
       <div className="fr-scene">
         <div className="sun" /><div className="h1" /><div className="h2" /><div className="road" /><div className="lane" />
-        <div className="fr-hello"><Fox /><h1 id="hello">{greeting(p.riders)}</h1></div>
+        <div className="fr-hello"><Groo /><div><h1 id="hello">{greeting(p.riders,pages)}</h1>
+          <small>{pages ? 'Earth notebook in the Garage · '+pages+' of '+notes.length+' pages' : 'It’s my first trip to Earth. Show me around!'}</small></div></div>
         {p.ride && <div className="fr-today"><small>Today's ride</small><b id="todayride">{p.ride.name}</b></div>}
         {p.ride && <RideImage ride={p.ride} />}
       </div>
@@ -491,7 +501,8 @@ export function FirstVisit(p: FirstVisitProps) {
     <span className="fr-logo"><Spark />groo</span>
     <div className="fr-form" style={{ alignSelf: 'center', width: 'min(720px,100%)' }} id="firstvisit">
       {step === 1 ? <>
-        <h2>Add your first explorer</h2>
+        <div style={{display:'flex',alignItems:'center',gap:14}}><Groo/><div><h2>Hi, I’m Groo!</h2>
+          <p className="fr-small">I flew here from another planet. Juniper’s our guide. Who can teach me about Earth?</p></div></div>
         <p className="fr-small">Set up while parked. Next, choose a free ride or turn-by-turn navigation.</p>
         <label>First name or nickname
           <input type="text" id="fvname" maxLength={20} autoComplete="off" spellCheck={false} value={name} onChange={e => setName(e.target.value)} /></label>

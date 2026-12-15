@@ -5,7 +5,7 @@ const decks=[
   ['mystery'],['guardian'],['finish','invent','rather'],['bingo','box','rather'],
 ];
 export const suggestions:Record<string,string>={
-  'something funny':'alien','make me laugh':'alien','a mystery':'mystery','treasure hunt':'mystery',
+  'teach groo':'alien','explain it to groo':'alien','something funny':'alien','make me laugh':'alien','a mystery':'mystery','treasure hunt':'mystery',
   'tell a story':'finish','a story':'finish','play bingo':'bingo','an invention':'invent',
   'meet a guardian':'guardian','a challenge':'teams','play a sound':'sound','twenty questions':'twenty',
 };

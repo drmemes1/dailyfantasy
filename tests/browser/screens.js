@@ -136,7 +136,7 @@ module.exports = [
     await p.fill('#fvname', 'Mia'); await p.click('#firstvisit [aria-label="owl"]'); await p.click('#fvnext');
     await p.click('#firstvisit .fr-rides button[data-id="suv"]'); await p.click('#fvdone');
     await p.waitForSelector('#play');
-    c.ok((await p.textContent('#hello')) === 'Hi Mia! Ready to see what we find today?', 'Juniper greets the explorer by name');
+    c.ok((await p.textContent('#hello')) === 'Hi Mia! I’m Groo. Can I ride along?', 'Groo greets the explorer by name');
     c.ok(JSON.stringify(await p.evaluate(() => Family.riders().map(r => [r.name, r.band, r.avatar]))) === '[["Mia","4-6","owl"]]', 'the first explorer is kept, as an explorer');
     c.ok((await p.evaluate(() => Cars.ride().shape)) === 'suv', 'and the ride they picked');
     // Add the driver from Home.

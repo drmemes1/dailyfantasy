@@ -1,3 +1,4 @@
+import {learned,notes} from '../minigames/earth';
 import { keepers } from '../minigames/games/guardians';
 import { themes } from '../minigames/modes';
 // "Pick your ride": shown only before the trip, while parked. Choose a shape and paint, or draw a car.
@@ -347,6 +348,18 @@ export function Garage(p: GarageProps) {
               {have?['Compass','Fossil','Crystal','Moss'][i]:'Hidden'}
             </div>;
           })}
+        </div>
+      </section>}
+      {p.box && <section id="earth-notes" style={{borderRadius:24,padding:20,background:'#e6f4ef',color:'#192944'}}>
+        <div style={{display:'flex',alignItems:'center',gap:12}}>
+          <span style={{...sprite('alien'),flexShrink:0,width:74,height:74}}/>
+          <div><b style={{fontSize:22}}>Groo’s Earth notebook · {learned(p.trophies?.earth).length} / {notes.length}</b>
+          <p style={{margin:'6px 0'}}>{learned(p.trophies?.earth).length===notes.length?'Report ready for the captain!':'Play Explain It to Groo to fill a page.'}</p></div>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:10}}>
+          {learned(p.trophies?.earth).map(page=><div key={page.id} style={{background:'white',borderRadius:16,padding:14}}>
+            <b>{page.name}</b><p style={{margin:'6px 0'}}>{page.note}</p>
+          </div>)}
         </div>
       </section>}
       {p.box && <section id="box-shelf" style={{background:'linear-gradient(150deg,#14324d,#185a62)',borderRadius:24,padding:20,color:'white'}}>

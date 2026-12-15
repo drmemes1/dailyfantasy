@@ -418,7 +418,7 @@ function remaining(){
 async function loadContent(){
   await Promise.all([Content.load(),Flags.load()]);
   const tier=i=>DT[i.difficulty]||(i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g');   // older cached content has only ages
-  D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
+  D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),topic:i.topic,q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
   D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));
   D.ask=Content.query('ask').map(i=>({id:i.data.key,icon:i.data.icon,ask:i.text,says:i.data.says}));
   D.far=Content.config('far')||[];
@@ -639,10 +639,13 @@ async function treasure(enc){
   const q=pick(place,who&&who.tier);
   // the real name of where the treasure is (from the map), or a plain description: Groo uses only real places
   const where=(d&&d.name)||(place&&PLAIN[place])||(d&&d.town&&'Near '+d.town)||'Treasure ahead';
-  card('ask',{where,q:q.q,st:'Listen…'});
+  const category='mg_category_'+(q.topic||'general'),label=Content.text(category)?.replace(/[.]$/,'')||'Trivia';
+  card('ask',{where:label+' · '+where,q:q.q,st:'Listen…'});
   $('#card').classList.add('on');$('#game').classList.add('asking');
   say('Treasure time');
   if(who){await Together.announce(who);card('ask',{st:who.label})}
+  if(!Together.quiet()&&!guidance?.speaking()&&!(recordings?.has(category)&&await recorded(category)))
+    await reader?.readPrompt(label+'.',()=>!Together.quiet()&&!guidance?.speaking());
   // Never ask for an answer when a fetch or playback failed and no reader could speak.
   if(await clip(q.vq)===false && !await reader?.readPrompt(q.q,()=>!Together.quiet()&&!guidance?.speaking())){
     card('answer',{a:q.a,fact:factOf(q),st:'Audio unavailable · Read along'});

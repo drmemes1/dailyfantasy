@@ -1,3 +1,4 @@
+import {choiceFollowUp} from '../minigames/companion';
 import { gapsFrom, GAPS } from '../engine/beats/scheduler';
 
 // Preserve custom Studio intervals, Calm and Cruise. Only trim idle time, never a turn.
@@ -26,7 +27,7 @@ export function conversationDeck(rand:()=>number,used=new Set<string>()) {
       if (!enabled(game)) continue;
       for(let i=1;i<=count;i++){
         const id='mg_'+game+'_'+i;
-        if(!used.has(id)&&available(id+'a') && available(id+'b'))pairs.push({id,game,ms});
+        if(!used.has(id)&&available(id+'a') && available(game==='rather'?choiceFollowUp(i):id+'b'))pairs.push({id,game,ms});
       }
     }
     if(enabled('chat'))for(let i=1;i<=6;i++){
