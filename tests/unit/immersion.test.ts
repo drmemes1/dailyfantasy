@@ -61,3 +61,36 @@ test('scenery shapes one fresh turn without overriding the family or scheduling 
   expect(d.takeRound()).toBeUndefined();
   for(let n=0;n<40;n++)expect(d.next(n*100000,()=>true)).not.toBe('sound');
 });
+
+import {reaction,remaining} from '../../src/minigames/companion';
+test('connect a passing detail once, respecting family requests, availability and expiration',()=>{
+  const d=director(()=>0);
+  d.connect('my puppy',0,'finish');
+  d.ask('play bingo');
+  expect(d.next(1000,()=>true)).toBe('bingo');
+  expect(d.next(2000,()=>true)).toBe('alien');
+  expect(d.takeRound()).toBe(5);
+  d.next(3000,()=>true);
+  expect(d.takeRound()).toBeUndefined();
+  d.connect('puppy',5000,'finish');
+  d.next(6000,()=>true,new Set(['mg_alien_5']));
+  expect(d.takeRound()).toBeUndefined();
+  d.connect('a pizza',7000,'invent');
+  d.next(8000,id=>id!=='alien');
+  expect(d.takeRound()).toBeUndefined();
+  d.connect('a pizza',9000,'invent');
+  d.next(250000,()=>true);
+  expect(d.takeRound()).toBeUndefined();
+});
+test('use spoken choices only if clear, and never infer a vote on silence',()=>{
+  expect(reaction('rather',1,'my own space ship').reply).toBe('mg_rather_right');
+  expect(reaction('rather',3,'A tree house').reply).toBe('mg_rather_left');
+  expect(reaction('rather',3,'treehouse or sea')).toEqual({});
+  expect(reaction('fact',1,'not true')).toEqual({});
+  expect(reaction('alien',1,'pepperoni').reply).toBe('mg_alien_food');
+  expect(reaction('alien',3,'a dog')).toEqual({});
+  expect(reaction('rather',1,'')).toEqual({});
+  expect(remaining(16000,2500,'')).toBe(13500);
+  expect(remaining(16000,2500,'a spaceship')).toBe(4200);
+  expect(remaining(9000,9200,'true')).toBe(0);
+});

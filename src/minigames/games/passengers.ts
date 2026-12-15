@@ -1,3 +1,4 @@
+import {reaction} from '../companion';
 import { matchAnswer } from '../../engine/voice/understand';
 import type { GameDef } from '../engine';
 import { pickOne } from './common';
@@ -21,7 +22,7 @@ function activity(id:string,title:string,art:string,count:number,seconds:number,
     intro:()=>line+'intro',
     round:(n,_,ctx)=>ctx.results.length?null:{
       together:true,level:'easy',mode:'family',listenMs:seconds*1000,
-      prompt:line+n+'a',hints:['b','c'].slice(0,steps-1).map(s=>line+n+s),
+      followUpMs:id==='rather'?10000:undefined, prompt:line+n+'a',hints:['b','c'].slice(0,steps-1).map(s=>line+n+s),
       reveal:line+n+'abcd'[steps],
       before:id==='sound'?async()=>{
         if(n===8){await ctx.sound('moo');await ctx.sound('piano');}
@@ -29,14 +30,9 @@ function activity(id:string,title:string,art:string,count:number,seconds:number,
       }:undefined,
       react:(text)=>{
         const words=text.split(/[^a-z]+/);
-        if(id==='rather'){
-          const choices=[['dinosaur','spaceship'],['glitter','bubbles'],['treehouse','sea'],['fly','animals'],['spaghetti','pancakes']][n-1];
-          const vote=choices.find(word=>words.includes(word));
-          if(vote)return {caption:'Family pick • '+vote,reply:ctx.rand()<.45?'mg_rather_'+(vote===choices[0]?'left':'right'):line+n+'b'};
-        }
+        if(id==='rather'||id==='fact')return reaction(id,n,text);
         const accepts=answers(id,n);
         if(id==='sound'&&n===8)return {done:words.includes('cow')&&words.includes('piano')};
-        if(id==='fact' && /\b(fact|fiction|true|false)\b/.test(text))return {caption:/\b(fact|true)\b/.test(text)?'Vote • True':'Vote • False'};
         if(!accepts.length||/\b(hint|clue|not|or)\b/.test(text))return {};
         const found=matchAnswer(text,{answer:accepts[0],accept:accepts.slice(1),age:'7-10'}).verdict==='right';
         return {done:found,caption:found?'You got it!':undefined};
@@ -101,14 +97,9 @@ bingo.pick=ctx=>ctx.nearby().some(p=>p.kind==='bridge')?2:pickOne(ctx.rand,[1,2,
 const alien=activity('alien','Explain It to an Alien','👽',6,15);
 const alienRound=alien.round;
 alien.round=(n,p,ctx)=>{
-  if(ctx.results.length===1)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,prompt:'mg_alien_reply',reveal:'mg_alien_captain'};
+  if(ctx.results.length===1)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:()=>({}),prompt:'mg_alien_reply',reveal:'mg_alien_captain'};
   const r=alienRound(n,p,ctx);
-  return r?{...r,react:t=>{
-    if(n===1&&/cheese|eat|food|pizza|cake/.test(t))return {reply:'mg_alien_food'};
-    if(/wash|clean|brush/.test(t))return {reply:'mg_alien_clean'};
-    if(/bark|dog|pet/.test(t))return {reply:'mg_alien_pet'};
-    return {};
-  }}:null;
+  return r?{...r,react:t=>reaction('alien',n,t)}:null;
 };
 export const passengerGames=[
   box,

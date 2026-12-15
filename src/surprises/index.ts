@@ -1,3 +1,4 @@
+import {reaction,remaining,stopTurn} from '../minigames/companion';
 import {headphones,soundStyle} from './sound-card';
 import { conversationDeck, familyGaps, quizText, numberedRounds } from './flow';
 import { readPrompt } from '../minigames/audio';
@@ -252,6 +253,12 @@ function make(h: Host) {
   const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
   const energy=()=>plan.mode==='cruise'?'calm' as const:h.energy();
   let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game?70000:12000),turn=0;
+  const usedReplies=new Set<string>();
+  function remember(words:string,game:string){
+    if(plan.mode!=='adventure'||!words||stopTurn(words))return;
+    if(routeDirector.ask(words))sub('Your pick is coming up!');
+    else if(['finish','invent','chat','rather','alien'].includes(game))routeDirector.connect(words,h.now(),game);
+  }
   const heardPrompts=new Set<string>();
   const conversation=conversationDeck(h.rand,heardPrompts);
   const G = h.games ?? gameEnv();
@@ -261,6 +268,11 @@ function make(h: Host) {
     return !h.canSay||h.localReader?.()||h.canSay(id==='guardian'?'mg_guardian_0intro':'mg_'+id+'_intro');
   }
   const recordedPair=(id:string)=>!!G?.line(id)&&!!h.canSay?.(id);
+  function useReply(id:string){
+    if(!recordedPair(id)||usedReplies.has(id))return false;
+    usedReplies.add(id);
+    return true;
+  }
   const canConverse=()=>!!G?.on()&&plan.mode==='adventure'&&conversation.hasNext(recordedPair,
     id=>configFrom(G.config() as any).enabled?.[id]!==false);
   const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: familyGaps(h.pacing?.()) });
@@ -701,7 +713,7 @@ function make(h: Host) {
       theme:plan.mode==='expedition'?plan.theme:undefined,
       guiding:h.guiding,
       phase:p=>{card.dataset.phase=p;},
-      caption:sub,
+      caption:sub, useReply,
       localWords:!answers && h.localSpeech?.() ? async(ms,expect)=>{
         const voice=h.v?.();
         if(!voice || h.quiet() || h.turnSpeaking?.())return '';
@@ -713,9 +725,9 @@ function make(h: Host) {
           const words=r.transcript?.text??'';
           if(r.spoke){
             stats.listen(performance.now()-started,!!words);
-            sub(words?'Heard you!':'I heard a sound, but missed the words.');
+            if(!words)sub('I heard a sound, but missed the words.');
           }
-          if(plan.mode==='adventure'&&routeDirector.ask(words))sub('Your pick is coming up!');
+          remember(words,chosen?.game.id??'');
           const mode=modeCommand(words);
           if(mode){
             plan.mode=mode;turn=0;nextGame=h.now()+20000;sched.setEnergy(energy());
@@ -733,7 +745,7 @@ function make(h: Host) {
           return;
         }
         text = more && t ? (text + ' ' + t).trim() : t || text; q('.txt').textContent = text;
-        const part=/^mg_(box|sound|fact|teams|rather|bingo|alien|guardian|mystery|twenty|invent|finish)_([a-z0-9]+)$/.exec(id);
+        const part=/^mg_(box|sound|fact|teams|rather|bingo|alien|guardian|mystery|twenty|invent|finish|chat)_([a-z0-9]+)$/.exec(id);
         if(part){
           const [,game,step]=part;
           card.dataset.passenger=game;
@@ -993,28 +1005,39 @@ function make(h: Host) {
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});
+          let reply='';
           try{
             for(const suffix of ['a','b']){
               if(h.quiet())break;
-              const key=game==='chat'?'mg_chat_'+(suffix==='a'?'q':'more')+id.slice(-1):id+suffix;
+              const key=suffix==='b'&&reply?reply:game==='chat'?'mg_chat_'+(suffix==='a'?'q':'more')+id.slice(-1):id+suffix;
               const original=G.line(key)!, text=quizText(key,original);
-              show('wyr',text,{art:game==='fact'?'🔎':game==='alien'?'👽':'🪐',golden:s.golden});
+              show('wyr',text,{art:game==='fact'?'🔎':game==='alien'?'👽':game==='chat'?'💬':'🪐',golden:s.golden});
               q('.chip').textContent=game==='chat'?'Family stories':library[game as keyof typeof library];
               h.say(q('.chip').textContent!);
               if(original===text||!await readPrompt(text,()=>!h.turnSpeaking?.()&&!h.quiet()))await h.clip(key);
-              const end=Date.now()+(suffix==='a'?ms:game==='chat'?8000:1600);
-              if(suffix==='a'&&h.localSpeech?.()&&!h.turnSpeaking?.()&&!h.quiet()){
+              const asks=suffix==='a'||game==='chat'||game==='rather'||(game==='alien'&&text.endsWith('?'));
+              const duration=suffix==='a'?ms:asks?10000:1600;
+              const began=Date.now();
+              let end=began+duration;
+              if(asks&&h.localSpeech?.()&&!h.turnSpeaking?.()&&!h.quiet()){
                 const v=h.v?.();
                 if(v){
                   q('.bars span').textContent=h.micLabel?.()??'Listening…';
                   card.classList.add('listening');
                   try{
-                    const result=await v.listen({maxMs:Math.min(ms,11000),audience:{bands:['4-6'],known:false}});
+                    const result=await v.listen({maxMs:Math.min(duration,11000),audience:{bands:['4-6'],known:false}});
                     const words=result.transcript?.text??'';
-                    if(/^skip( it)?[.!?]?$/i.test(words.trim()))break;
-                    if(result.spoke)sub(!words?'I heard a sound, but missed the words.':
-                      game==='fact'&&/\b(true|fact|false|fiction)\b/i.test(words)?
-                      (/\b(true|fact)\b/i.test(words)?'Vote • True':'Vote • False'):'Heard you!');
+                    if(stopTurn(words))break;
+                    if(result.spoke){
+                      const elapsed=Date.now()-began;
+                      stats.listen(elapsed,!!words);
+                      end=Date.now()+remaining(duration,elapsed,words,game!=='fact');
+                      if(!words)sub('I heard a sound, but missed the words.');
+                      const response=suffix==='a'?reaction(game,Number(id.slice(-1)),words):{};
+                      if(response.caption)sub(response.caption);
+                      if(response.reply&&useReply(response.reply))reply=response.reply;
+                      remember(words,game);
+                    }
                   }catch{ /* keep the full family turn */ }
                   finally{card.classList.remove('listening');level(0);}
                 }

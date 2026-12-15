@@ -339,3 +339,25 @@ test('both teams earn a cooperative bonus and only recognized answers add indivi
   await play(t.h,GAMES.find(g=>g.id==='teams')!,1,{rarity:'common',key:'board'});
   expect(captions[captions.length-1]).toBe('Team bonus! Comet 3 • Orbit 2');
 });
+
+test('a second storyteller can change the ending without their words entering saved data',async()=>{
+  const t=host(),answers=['our puppy','I gave it wings','we raced home','Captain Waffles'];
+  t.h.localWords=async()=>answers.shift()??'';
+  await play(t.h,GAMES.find(g=>g.id==='finish')!,{opening:'sea'},{rarity:'common',key:'story'});
+  expect(answers).toEqual([]);
+  expect(t.said.filter(l=>l.startsWith('mg_finish_'))).toEqual([
+    'mg_finish_intro','mg_finish_sea','mg_finish_friend','mg_finish_next','mg_finish_fly','mg_finish_finish']);
+  expect(JSON.stringify(t.store())).not.toMatch(/puppy|wings|raced|Waffles/i);
+});
+
+test('a family can skip at the follow-up, and a broken recognizer still plays a complete story',async()=>{
+  const t=host(),answers=['a sandwich','please skip'];
+  t.h.localWords=async()=>answers.shift()??'';
+  const story=GAMES.find(g=>g.id==='finish')!;
+  expect((await play(t.h,story,{opening:'roof'},{rarity:'common',key:'skip'})).ended).toBe('stopped');
+  expect(t.said).not.toContain('mg_finish_next');
+  const quiet=host();
+  quiet.h.localWords=async()=>{throw Error('unavailable')};
+  expect((await play(quiet.h,story,{opening:'sky'},{rarity:'common',key:'offline'})).ended).toBe('finished');
+  expect(quiet.said).toContain('mg_finish_magicend');
+});
