@@ -194,6 +194,8 @@ def merge(items, narration, manifest, bc, log=print):
     built = str(manifest.get('built') or '')[:10]
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', built):
         built = bc.BASELINE
+    # Only borrow a reviewed topic for the exact same script. A Studio edit wins.
+    topics = {(i['id'], i['text']): i.get('topic') for i in items if i['type'] == 'trivia'}
     keep = [i for i in items if i['type'] != 'trivia']
     taken = {i['id'] for i in keep}
     clips = {c for i in keep for c in (i.get('voice') or {}).values() if isinstance(c, str)}
@@ -206,6 +208,8 @@ def merge(items, narration, manifest, bc, log=print):
             skipped.append((q.get('id'), 'the game only plays trivia so far'))
             continue
         it, voices = to_item(q, built, bc)
+        if not it.get('topic') and isinstance(it.get('id'), str) and isinstance(it.get('text'), str):
+            it['topic'] = topics.get((it['id'], it['text']))
         problems = []
         bc.check(it, where, problems)
         if it['id'] in taken:

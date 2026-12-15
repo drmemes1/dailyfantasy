@@ -361,3 +361,26 @@ test('a family can skip at the follow-up, and a broken recognizer still plays a 
   expect((await play(quiet.h,story,{opening:'sky'},{rarity:'common',key:'offline'})).ended).toBe('finished');
   expect(quiet.said).toContain('mg_finish_magicend');
 });
+
+test('Groo learns six distinct Earth pages, and remembers only the page IDs',async()=>{
+  let saved:MiniSaved={};
+  for(let i=0;i<7;i++){
+    const t=host({saved});
+    const titles:string[]=[];
+    t.h.announce=async id=>{titles.push(id)};
+    t.h.localWords=async()=>'classified family words';
+    const result=await openChest(t.h,{rarity:'common',game:'alien',key:'page'+i});
+    expect(titles).toEqual(['alien']);
+    expect(t.said).not.toContain(LINES.everyone);
+    expect(result?.duplicate).toBe(i===6);
+    expect(result?.complete).toBe(i===5);
+    saved=t.store();
+    expect(JSON.stringify(saved)).not.toContain('classified');
+  }
+  expect(saved.sets?.earth?.sort()).toEqual(['birthday','dogs','pillows','pizza','shoes','teeth']);
+});
+test('the breakfast choice gets a related next turn, never the old hairbrush line',async()=>{
+  const t=host();
+  await play(t.h,GAMES.find(g=>g.id==='rather')!,5,{rarity:'common',key:'breakfast'});
+  expect(t.said.filter(id=>id.startsWith('mg_rather'))).toEqual(['mg_rather_intro','mg_rather_5a','mg_rather_finish']);
+});

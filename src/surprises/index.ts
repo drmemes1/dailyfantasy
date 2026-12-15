@@ -1,4 +1,5 @@
-import {reaction,remaining,stopTurn} from '../minigames/companion';
+import {notes} from '../minigames/earth';
+import {choiceFollowUp,reaction,remaining,stopTurn} from '../minigames/companion';
 import {headphones,soundStyle} from './sound-card';
 import { conversationDeck, familyGaps, quizText, numberedRounds } from './flow';
 import { readPrompt } from '../minigames/audio';
@@ -262,6 +263,31 @@ function make(h: Host) {
   const heardPrompts=new Set<string>();
   const conversation=conversationDeck(h.rand,heardPrompts);
   const G = h.games ?? gameEnv();
+  // Introduce the visitor on the first Adventure. Explicit requests still win.
+  if(plan.mode==='adventure'&&!plan.game&&G?.on()&&!G.saved.get().sets?.earth?.length)
+    routeDirector.ask('teach Groo');
+  async function announce(game:string,prompt=''){
+    if(h.quiet()||h.turnSpeaking?.()||!G)return;
+    const label=game==='chat'?'Family question':library[game as keyof typeof library];
+    if(!label||game==='fact'||(game==='rather'&&/^would you rather/i.test(prompt)))return;
+    const key='mg_category_'+game;
+    if(h.canSay?.(key)&&await h.lineAudio?.(key,label))return;
+    if(await readPrompt(label,()=>!h.quiet()&&!h.turnSpeaking?.()))return;
+    // On cars without a local reader, use the recorded instructions on short turns.
+    const intro='mg_'+game+'_intro';
+    if(prompt&&h.canSay?.(intro)&&!h.quiet()&&!h.turnSpeaking?.())await h.clip(intro);
+  }
+  function grooArt(){
+    const figure=document.createElement('span');
+    Object.assign(figure.style,sprite('alien'),{width:'98%',height:'98%'});
+    q('.art').replaceChildren(figure);
+  }
+  function followCard(prompt:string,reply:string){
+    q('.chip').textContent='Would You Rather?';
+    q('.txt').textContent=prompt;
+    sub('Groo · '+reply);
+    grooArt();
+  }
   function voicedGame(id:string){
     const options=numberedRounds(id,players().some(p=>p.level==='hard'));
     if(options.length&&options.every(n=>heardPrompts.has('mg_'+id+'_'+n)))return false;
@@ -692,14 +718,14 @@ function make(h: Host) {
   async function chest(rarity: Rarity, enc: string, e: Played, game?: string, item?: GameItem, words = true, answers?: Scripted, pool?: GameItem[],
     opener?: (c: Chosen | null) => Promise<void>,round?:number): Promise<boolean> {
     if (!G || !G.on()) { await opener?.(null); return false; }
-    let text = '';
+    let text = '',choice='';
     const draw = (c: GameCard) => {
       show('chest', c.text || text, { sub: c.sub ?? (c.who ? c.who + '\'s turn' : ''), golden: c.golden, art: c.art });
       q('.chip').textContent = c.title;
       if(card.dataset.phase==='rewards' && c.text){
         const id=c.title.includes('Box')?objects.find(o=>o.art===c.art)?.id:undefined;
         const keeper=keepers.find((_,i)=>['🌳','🦕','🤖'][i]===c.art);
-        const illustration=sprite(keeper?.medal??id??({'🧭':'compass','🐚':'fossil','💎':'crystal','🌳':'guardian'} as Record<string,string>)[c.art]??'trophy');
+        const illustration=sprite(c.art==='👽'?'alien':keeper?.medal??id??({'🧭':'compass','🐚':'fossil','💎':'crystal','🌳':'guardian'} as Record<string,string>)[c.art]??'trophy');
         const img=document.createElement('span');
         Object.assign(img.style,illustration,{width:'88%',height:'88%'});
         q('.art').replaceChildren(img);
@@ -713,7 +739,7 @@ function make(h: Host) {
       theme:plan.mode==='expedition'?plan.theme:undefined,
       guiding:h.guiding,
       phase:p=>{card.dataset.phase=p;},
-      caption:sub, useReply,
+      caption:sub, useReply, announce:answers?undefined:announce,
       localWords:!answers && h.localSpeech?.() ? async(ms,expect)=>{
         const voice=h.v?.();
         if(!voice || h.quiet() || h.turnSpeaking?.())return '';
@@ -762,6 +788,8 @@ function make(h: Host) {
           }else q('.art').innerHTML=prizeArt(game);
           const label=q('.sub');
           if(step==='intro'||step==='finish'||(game==='box'&&step.endsWith('d')&&label.textContent!=='You got it!'))label.textContent='';
+          if(game==='rather'&&/^\d+a$/.test(step))choice=t;
+
           if(game==='fact'&&step.endsWith('b'))label.textContent=[1,3,5,7,8].includes(parseInt(step))?'TRUE':'FALSE';
           if(game==='sound'&&step.endsWith('b')&&label.textContent!=='You got it!')label.textContent='';
           if(game==='bingo'&&step.endsWith('b')&&label.textContent!=='Bingo! All three!')label.textContent='';
@@ -769,6 +797,7 @@ function make(h: Host) {
           if(game==='bingo' && step.endsWith('a'))label.textContent=['🟨 🚗   ·   🐦   ·   🔺','🌉   ·   🌳   ·   🟦','⭕   ·   🔴   ·   🏢','🟡   ·   ⭕   ·   🚚'][parseInt(step)-1];
           if(game==='teams' && /^\d+[ab]$/.test(step))label.textContent=step.endsWith('a')?'Team Comet • Kids':'Team Orbit • Grown-ups';
           if(game==='fact' && step.endsWith('a'))label.textContent='TRUE    /    FALSE';
+          if(game==='rather'&&choice&&card.dataset.phase==='feedback')followCard(choice,t);
           if(game==='sound' && step.endsWith('a'))label.textContent='▂ ▅ ▇ ▃ ▆ ▃ ▇ ▅ ▂';
         }
         const start=Date.now();
@@ -836,7 +865,11 @@ function make(h: Host) {
     if(chosen && typeof chosen.item==='number' && !answers && !item){
       const options=numberedRounds(chosen.game.id,gh.players().some(p=>p.level==='hard')??false);
       const key=(n:number)=>'mg_'+chosen.game.id+'_'+n;
-      const fresh=options.filter(n=>!heardPrompts.has(key(n)));
+      let fresh=options.filter(n=>!heardPrompts.has(key(n)));
+      if(chosen.game.id==='alien'){
+        const missing=fresh.filter(n=>!G.saved.get().sets?.earth?.includes(notes[n-1].id));
+        if(missing.length)fresh=missing;
+      }
       if(round&&fresh.includes(round))chosen.item=round;
       else if(fresh.length&&!fresh.includes(chosen.item))chosen.item=one(fresh);
       heardPrompts.add(key(chosen.item as number));
@@ -1005,16 +1038,34 @@ function make(h: Host) {
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});
-          let reply='';
+          let reply='',prompt='';
           try{
             for(const suffix of ['a','b']){
               if(h.quiet())break;
-              const key=suffix==='b'&&reply?reply:game==='chat'?'mg_chat_'+(suffix==='a'?'q':'more')+id.slice(-1):id+suffix;
+              const n=Number(id.slice(-1));
+              const key=suffix==='b'&&reply?reply:
+                game==='chat'?'mg_chat_'+(suffix==='a'?'q':'more')+n:
+                game==='rather'&&suffix==='b'?choiceFollowUp(n):id+suffix;
               const original=G.line(key)!, text=quizText(key,original);
               show('wyr',text,{art:game==='fact'?'🔎':game==='alien'?'👽':game==='chat'?'💬':'🪐',golden:s.golden});
               q('.chip').textContent=game==='chat'?'Family stories':library[game as keyof typeof library];
-              h.say(q('.chip').textContent!);
-              if(original===text||!await readPrompt(text,()=>!h.turnSpeaking?.()&&!h.quiet()))await h.clip(key);
+              if(game==='alien'||game==='rather')grooArt();
+              if(suffix==='a'){
+                prompt=text;
+                h.say(q('.chip').textContent!);
+                if(game==='fact'&&h.canSay?.('mg_fact_intro'))await h.clip('mg_fact_intro');
+                else await announce(game,text);
+              }else if(game==='rather')followCard(prompt,text);
+              else if(game==='alien')q('.chip').textContent='Groo’s theory';
+              else if(game==='chat'){q('.chip').textContent='One more thing';sub(prompt);}
+              if(h.quiet()||h.turnSpeaking?.())break;
+              if(h.lineAudio){
+                const played=original===text&&await h.lineAudio(key,text);
+                if(!played&&!await readPrompt(text,()=>!h.turnSpeaking?.()&&!h.quiet())){
+                  // Do not play a disconnected punchline after a missed setup.
+                  await wait(2200);break;
+                }
+              }else await h.clip(key);
               const asks=suffix==='a'||game==='chat'||game==='rather'||(game==='alien'&&text.endsWith('?'));
               const duration=suffix==='a'?ms:asks?10000:1600;
               const began=Date.now();
@@ -1032,8 +1083,8 @@ function make(h: Host) {
                       const elapsed=Date.now()-began;
                       stats.listen(elapsed,!!words);
                       end=Date.now()+remaining(duration,elapsed,words,game!=='fact');
-                      if(!words)sub('I heard a sound, but missed the words.');
-                      const response=suffix==='a'?reaction(game,Number(id.slice(-1)),words):{};
+                      if(!words&&suffix==='a')sub('I heard a sound, but missed the words.');
+                      const response=suffix==='a'?reaction(game,n,words):{};
                       if(response.caption)sub(response.caption);
                       if(response.reply&&useReply(response.reply))reply=response.reply;
                       remember(words,game);

@@ -126,6 +126,7 @@ const Front = (() => {
       changePlan: p => { window.GrooPlan=p; drawHome(); },
       energy: Family.energy(), onEnergy: e => { Family.setEnergy(e); drawHome(); },
       counts: { stars: E.wallet.balance(), treasures: found.length },
+      earth: E.saved.get('minigames').sets?.earth,
       cards: Book.count(),
       onToggle: id => { const r = Family.riders().find(x => x.id === id); if (r) Family.put({ ...r, away: !r.away }); drawHome(); },
       onCollection: () => Book.openFromHome(),

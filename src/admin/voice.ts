@@ -168,7 +168,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   const [d, m, recorded, marks, usage, left, report] = await Promise.all([voiceLines(), narrationModels(ctx), attempt(() => api.recorded()), attempt(() => api.marks()),
     attempt(() => api.usage()), api.credits().catch(() => null), fetch('/voice/report.json').then(r => r.ok ? r.json() : null).catch(() => null)]);
   if (!d) return h('div', {}, card('Voice', empty('This deployment has no voice/lines.json yet: it is written by the next build.')));
-  const retired=(key:string)=>/^(?:spy_|near_|p_|poi_.*_spot$|found[12]$|t-(?:6bad2b95|ac3557fc)_|gag-|world-|shout-|dare[-_]|voice[-_]|chest_near_|shiny_|mg_chicken_|mg_echo_|mg_tune_)/.test(key);
+  const retired=(key:string)=>/^(?:spy_|near_|p_|poi_.*_spot$|found[12]$|t-(?:6bad2b95|ac3557fc)_|gag-|world-|shout-|dare[-_]|voice[-_]|chest_near_|shiny_|mg_rather_5b$|mg_chicken_|mg_echo_|mg_tune_)/.test(key);
   const p: Plan = await plan(d.lines, m, d.rules, marks ?? {}, recorded ?? []);
   const by = usage?.by_reason ?? {}, cby = usage?.credits_by_reason ?? {};
   const reserve = left?.reserve ?? m.reserve;
@@ -205,12 +205,14 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   // A reviewed script only qualifies if the exact words are still current.
   const family=Object.entries(familyScripts).flatMap(([key,hash])=>
     p.todo.filter(t=>t.kind==='line'&&t.key===key&&t.text_hash===hash));
+  const categories=p.todo.filter(t=>t.kind==='line'&&t.key.startsWith('mg_category_'));
+  const categoryCost=categories.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
   const estimate=family.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
   const progress = h('div', { class: 'progress' });
   let stop = false, busy = false;
   const run = async (t: Todo[]) => {
     if (busy) return;
-    const limited=t===family;
+    const limited=t===family||t===categories;
     stop = false; busy = true;
     const halt = h('button', { class: 'quiet small', onclick: () => { stop = true; } }, 'Stop');
     let done = 0, spent = 0, failed = 0;
@@ -319,6 +321,13 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
           h('div', {}, ...batch.map(l => h('p', {}, l.text)))) }, (samplesReady ? 'Review remaining pilot lines (' : 'Review samples (') + batch.length + ')')
       : null), playback);
 
+  const categoryCard=card('Category announcements',
+    h('p',{id:'category-cost'},categories.length+' lines waiting · up to '+int(categoryCost)+' estimated credits at current Studio rates'),
+    h('details',{},h('summary',{},'Read the categories'),...categories.map(t=>h('p',{},t.text))),
+    manage && left && marks && recorded && categories.length && m.voice
+      ? h('button',{class:'quiet',id:'review-categories',disabled:left.remaining-categoryCost<reserve,
+          onclick:()=>confirm(categories,'Record category announcements?',h('p',{},'Only the category titles listed here will be recorded.'))},'Review category cost')
+      : null);
   const rideCard=card('Family ride shortlist',
     h('p',{},'True or False, family conversations and trivia with a payoff. Completed clips and changed scripts are excluded.'),
     h('p',{id:'family-cost'},family.length+' lines waiting · up to '+int(estimate)+' estimated credits at current Studio rates'),
@@ -450,7 +459,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   draw();
   const lines = card('Lines', h('p', { class: 'muted' }, `${int(d.lines.length)} lines and names. Final lines use the best model; drafts the fast one. Marking a line final queues its best-model recording.`), search, list);
 
-  return h('div', {}, head, credits, sampleCard, rideCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
+  return h('div', {}, head, credits, sampleCard, rideCard, categoryCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
 }
 type MonthRow = ReturnType<typeof monthPlan>['steps'][number];
 

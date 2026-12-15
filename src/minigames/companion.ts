@@ -1,4 +1,8 @@
 // All outputs are fixed script or game IDs. Never echo, log or save passenger words.
+// Never pair the breakfast choices with the retired syrup/hairbrush line.
+export function choiceFollowUp(n:number){
+  return n===5?'mg_rather_finish':'mg_rather_'+n+'b';
+}
 const choices = [
   [/\b(dino|dinosaur|t rex|trex)\b/, /\b(space ?ship|rocket|space)\b/],
   [/\b(glitter|sneeze)\b/, /\b(bubbles?|hiccups?)\b/],

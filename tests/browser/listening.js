@@ -10,6 +10,9 @@ module.exports = [
     await p.waitForSelector('#pilot-record');
     const requests = [];
     p.on('request', r => { if (r.method() === 'POST') requests.push(r.url()); });
+    await p.click('#review-categories');
+    c.ok(/31 lines,/.test(await p.textContent('.modal')), 'category announcements have their own review, separate from the family scripts');
+    await p.click('.modal footer button:has-text("Cancel")');
     await p.click('#review-family');
     c.ok(/75 lines, 3,834 characters/.test(await p.textContent('.modal')), 'only reviewed family scripts are offered');
     await p.click('.modal footer button:has-text("Cancel")');

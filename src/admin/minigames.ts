@@ -38,7 +38,7 @@ export const GAMES: Array<{ id: string; name: string; art: string; size: 'quick'
   { id: 'teams', name: "Kids vs. Grown-Ups", art: '🏆', size: 'quick', type: null, about: "Two passenger teams, one topic. Help each other out!" },
   { id: 'rather', name: "Would You Rather?", art: '🪐', size: 'quick', type: null, about: "Pick a side and tell us why!" },
   { id: 'bingo', name: "Real-World Bingo", art: '👀', size: 'quick', type: null, about: "Passengers, spot three things together. Call bingo for a full row!" },
-  { id: 'alien', name: "Explain It to an Alien", art: '👽', size: 'quick', type: null, about: "Greetings, Earthlings! Please teach me your ways." },
+  { id: 'alien', name: "Explain It to Groo", art: '👽', size: 'quick', type: null, about: "Greetings, Earthlings! Please teach me your ways." },
   { id: 'finish', name: "Finish the Story", art: '📖', size: 'quick', type: null, about: "Take turns adding to our story." },
   { id: 'mystery', name: "The Missing Treasure", art: '🧭', size: 'quick', type: null, about: "A make-believe treasure map! Solve one clue each time." },
   { id: 'guardian', name: "Guardian Challenge", art: '🌲', size: 'quick', type: null, about: "Help Moss, the forest guardian, wake a sleeping grove." },

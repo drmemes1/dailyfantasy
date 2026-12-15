@@ -136,7 +136,7 @@ module.exports = [
     await p.fill('#fvname', 'Mia'); await p.click('#firstvisit [aria-label="owl"]'); await p.click('#fvnext');
     await p.click('#firstvisit .fr-rides button[data-id="suv"]'); await p.click('#fvdone');
     await p.waitForSelector('#play');
-    c.ok((await p.textContent('#hello')) === 'Hi Mia! Ready to see what we find today?', 'Juniper greets the explorer by name');
+    c.ok((await p.textContent('#hello')) === 'Hi Mia! I’m Groo. Can I ride along?', 'Groo greets the explorer by name');
     c.ok(JSON.stringify(await p.evaluate(() => Family.riders().map(r => [r.name, r.band, r.avatar]))) === '[["Mia","4-6","owl"]]', 'the first explorer is kept, as an explorer');
     c.ok((await p.evaluate(() => Cars.ride().shape)) === 'suv', 'and the ride they picked');
     // Add the driver from Home.
@@ -467,7 +467,9 @@ module.exports = [
     await p.fill('#libsearch', 'cow make');
     await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
     await p.click('#libgrid tbody tr button.more');
-    c.ok(/^Readiness\s*Missing\s*no category$/.test((await p.textContent('.modal .readiness')).trim()), 'a recorded question from the game is only missing its category: ' + (await p.textContent('.modal .readiness')));
+    c.ok(await p.inputValue('#f-category_id') === 'animals' &&
+      /^Readiness\s*Ready: nothing missing\.$/.test((await p.textContent('.modal .readiness')).trim()),
+      'the recorded cow question is categorized as animals and ready to play');
     await p.click('.modal footer button');
 
     // Configuration: range checked, note required, history kept, rollback works; locked keys can't change.

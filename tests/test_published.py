@@ -123,6 +123,13 @@ class Merge(unittest.TestCase):
         self.items, self.narration, problems = bc.compile_all()
         self.assertEqual(problems, [])
 
+    def test_categories_only_backfill_the_same_question(self):
+        for row, topic in [(q('t-bdb59f23', topic=None), 'animals'),
+                           (q('t-bdb59f23', topic='science'), 'science'),
+                           (q('t-bdb59f23', topic=None, text='What is this?'), None)]:
+            items, _, _ = pb.merge(self.items, self.narration, dict(MANIFEST, items=[row]), bc, log=silent)
+            self.assertEqual(next(i for i in items if i['id'] == row['id'])['topic'], topic)
+
     def test_replaces_file_trivia_with_published_trivia_and_voices_it(self):
         items, narration, info = pb.merge(self.items, self.narration, MANIFEST, bc, log=silent)
         trivia = [i for i in items if i['type'] == 'trivia']
