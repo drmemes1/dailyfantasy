@@ -252,3 +252,22 @@ module.exports.push(['Town stories stay local and do not repeat',async(b,U,c)=>{
     c.ok(!/Westfield|mindowaskin/i.test(result.stored)&&!await p.$('.town-copy'),'no saved town history or lingering caption');
   }finally{await p.close();}
 }]);
+
+module.exports.push(['road scenery earns a stamp without a spoken label or chime',async(b,U,c)=>{
+  const p=await open(b,U,'?sim=park&flags=-onDeviceListening');
+  try{
+    await home(p);
+    const result=await p.evaluate(async()=>{
+      await GrooEngine.loadTogether();
+      const clips=[],cues=[];
+      window.clip=async id=>clips.push(id);
+      window.GrooSurprises={stamp:()=>{},inspire:kind=>cues.push(kind)};
+      const before=spotted;
+      await spyMoment('forest');
+      await spyMoment('forest');
+      return {clips,cues,count:spotted-before};
+    });
+    c.ok(!result.clips.length&&result.count===1&&result.cues.join()==='forest','two nearby woods inspire a single activity with no filler');
+    c.ok(!p.errs.length,'scenery has no script errors');
+  }finally{await p.close()}
+}]);

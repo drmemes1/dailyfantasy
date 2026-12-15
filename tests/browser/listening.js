@@ -10,6 +10,9 @@ module.exports = [
     await p.waitForSelector('#pilot-record');
     const requests = [];
     p.on('request', r => { if (r.method() === 'POST') requests.push(r.url()); });
+    await p.click('#review-family');
+    c.ok(/75 lines, 3,834 characters/.test(await p.textContent('.modal')), 'only reviewed family scripts are offered');
+    await p.click('.modal footer button:has-text("Cancel")');
     await p.click('#pilot-record');
     const terms = await p.textContent('.modal');
     c.ok(/3 lines, 169 characters/.test(terms) && terms.includes('What sound does a cow make?'), 'sample confirmation contains only the three pilot lines');
@@ -35,9 +38,9 @@ module.exports = [
       await p.click('#pilot-record');
       await p.click('.modal footer button.primary');
       await p.click('.progress button:has-text("Refresh")');
-      await p.waitForSelector('#pilot-record:has-text("27")');
+      await p.waitForSelector('#pilot-record:has-text("20")');
       await p.click('#pilot-record');
-      c.ok(/27 lines, 1,868 characters/.test(await p.textContent('.modal')), 'the second batch contains only the remaining pilot lines');
+      c.ok(/20 lines, 1,471 characters/.test(await p.textContent('.modal')), 'the remaining pilot excludes the seven retired announcements');
       c.ok(!requests.length, 'demo recording stays local');
     } else c.ok(false, 'expected a demo session');
     await p.close();

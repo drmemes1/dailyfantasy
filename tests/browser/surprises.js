@@ -28,6 +28,8 @@ module.exports = [
   }],
   ['surprises: gags come between questions, on a card with nothing to tap', async (b, U, c) => {
     const p = await open(b, U, Q);
+    await home(p);
+    await p.evaluate(()=>Groo.engine.saved.set('surprises',{silly:'on'}));
     // Only gags among the beats; questions still come from the page (the game is unchanged).
     await p.waitForFunction(() => typeof Content !== 'undefined', null, { timeout: 20000 });
     await p.evaluate(() => { const q = Content.query; Content.query = (t, f) => t === 'beat' ? q(t, f).filter(i => i.data.kind === 'gag') : q(t, f); });

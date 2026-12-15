@@ -432,8 +432,8 @@ export function GrownUps(p: GrownUpsProps) {
           <Switch id="micon" on={p.mic} set={p.onMic} label="Microphone" /></div>
         {p.mic && p.checkVoice && <AnswerCheck check={p.checkVoice} />}
         {p.mic && p.loadPhone && <PassengerPhone load={p.loadPhone}/>}
-        {p.silly != null && <div className="fr-row"><span className="t"><b>Silly sounds</b><small>An occasional loud fart between games. Off during directions and quiet time.</small></span>
-          <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Silly sounds" /></div>}
+        {p.silly != null && <div className="fr-row"><span className="t"><b>Fart jokes</b><small>Allow an occasional loud toot between games. Off during directions and quiet time.</small></span>
+          <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Fart jokes" /></div>}
         {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and stars at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>
           <Seg label="Map treasures" value={p.treasures} set={p.onTreasures} list={[{ id: 'off', text: 'Off' }, { id: 'nearby', text: 'Nearby only' }, { id: 'everywhere', text: 'Everywhere' }]} /></div>}
         {p.tester != null && <div className="fr-row"><span className="t"><b>Tester mode{p.tester ? ': on' : ''}</b><small>For the owner's account only. Speech bench and test tools, on this device. Never sends a child's voice anywhere.</small></span>

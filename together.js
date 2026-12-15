@@ -177,7 +177,7 @@ const Together = (() => {
     note('game', g.data.kind);
     $('#card').classList.add('on'); $('#game').classList.add('asking');
     show(g, g.text, ''); say('Family game');
-    await chime(); await clip(g.voice.intro);
+    await clip(g.voice.intro);
     let people = turns ? turns.order() : Family.eligible();
     people = people.slice(0, 5);
     const band = turns ? turns.bandOf(people) : null;
@@ -308,32 +308,34 @@ async function tellTown(town){
   try{
     const read=allowed()&&await reader?.readPrompt(story.text,allowed).catch(()=>false);
     if(read)lastNarration=performance.now();
-    else if(allowed()){
-      const until=performance.now()+Math.min(9000,2400+story.text.length*40);
-      await clip('spy_town'+spyTurn.town);
-      if(allowed()&&until>performance.now())await wait(until-performance.now());
+    else if(!allowed())return false;
+    // The card stays readable without holding up the next spoken encounter.
+    else {
+      setTimeout(()=>{copy.remove();if(!next.querySelector('.town-copy'))next.classList.remove('telling')},8000);
+      copy.dataset.timed='yes';
     }
     storiesTold.add(story.id);
     return true;
-  }finally{next.classList.remove('telling');copy.remove()}
+  }finally{if(!copy.dataset.timed){next.classList.remove('telling');copy.remove()}}
+}
+// Ordinary scenery earns stamps without claiming an audio slot.
+const sceneTimes=new Map();
+function recordScenery(kind,name=''){
+  if(!Object.hasOwnProperty.call(KINDS,kind)||Together.quiet())return;
+  const now=T();
+  if(now-(sceneTimes.get(kind)??-Infinity)<180000)return;
+  sceneTimes.set(kind,now);
+  const game=window.GrooSurprises;
+  game?.inspire?.(kind);
+  if(!S.round()&&!S.panel())game?.stamp($('#game'),kind,name);
+  spotted++;save();draw();
 }
 async function spyMoment(kind,town){
-  const name=kind==='town'?townName(town?.name):here.kind===kind&&here.name||'';
-  if(kind==='town'){
-    const key=name.toLowerCase();
-    if(townsTold.has(key))return;
-    townsTold.add(key);
-  }
-  lastSpyT=T();Together.spotted();
-  const n=(spyTurn[kind]=(spyTurn[kind]||0)%3+1);
-  window.GrooSurprises?.stamp($('#game'),kind,name);
-  say('Spotted '+(name||KINDS[kind])+'!',kind);
-  await sparkle();
-  if(kind!=='town'||!name||!await tellTown(town))await clip('spy_'+kind+n);
-  if(kind==='town')disc.town=(disc.town||0)+1;
-  spotted++;save();draw();
-  if(spotted%10===0)await clip('spy_ten');
-  say('Watching for treasure');lastSpyT=T();
+  if(kind!=='town'){recordScenery(kind);return;}
+  const name=townName(town?.name),key=name.toLowerCase();
+  if(!name||townsTold.has(key)||Together.quiet())return;
+  townsTold.add(key);
+  recordScenery(kind,name);
+  if(await tellTown(town)){Together.spotted();lastSpyT=T();}
+  disc.town=(disc.town||0)+1;save();
 }
-// A short, soft two-note sparkle, gentler than the treasure chime.
-function sparkle(){const n=ctx.currentTime;for(const [f,d] of [[988,0],[1319,.12]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.25,n+d+.02);g.gain.exponentialRampToValueAtTime(.001,n+d+.5);o.connect(g).connect(ctx.destination);o.start(n+d);o.stop(n+d+.55)}return wait(600)}

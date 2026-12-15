@@ -597,12 +597,14 @@ let spokenQuestions=new Set(),recordings=null;
 const hasReader=()=>!!window.speechSynthesis?.getVoices().some(v=>v.localService&&/^en(-|$)/i.test(v.lang));
 function pick(place,want){
   // A grown-ups' turn gets a hard one; everyone else gets Juniper's mix, leaning easy, never two hard ones in a row.
-  const has=t=>D.questions.some(q=>q.tier===t);
+  const deck=D.questions.filter(q=>q.id!=='t-6bad2b95'&&q.id!=='t-ac3557fc');
+  const questions=deck.length?deck:D.questions;
+  const has=t=>questions.some(q=>q.tier===t);
   let tier=want==='g'&&has('g')?'g':DT[GrooEngine.nextDifficulty(R.questions,level(),{easy:has('e'),medium:has('b'),hard:has('g')},lastDiff)];
   lastDiff=TD[tier];
   // Exhaust playable prompts before recycling a small tier or a nearby topic.
-  const voiced=D.questions.filter(q=>spokenQuestions.has(q.vq));
-  const playable=voiced.length&&!hasReader()?voiced:D.questions;
+  const voiced=questions.filter(q=>spokenQuestions.has(q.vq));
+  const playable=voiced.length&&!hasReader()?voiced:questions;
   let pool=playable.filter(q=>!asked.includes(q.id));
   if(!pool.length){
     const recent=new Set(asked.slice(-3));
@@ -640,7 +642,6 @@ async function treasure(enc){
   card('ask',{where,q:q.q,st:'Listen…'});
   $('#card').classList.add('on');$('#game').classList.add('asking');
   say('Treasure time');
-  await chime();await clip(place?'p_'+place:(rnd()?'found1':'found2'));
   if(who){await Together.announce(who);card('ask',{st:who.label})}
   // Never ask for an answer when a fetch or playback failed and no reader could speak.
   if(await clip(q.vq)===false && !await reader?.readPrompt(q.q,()=>!Together.quiet()&&!guidance?.speaking())){
@@ -774,7 +775,7 @@ async function paintMapCar(){
 function turnCar(){const base=ride&&ride.shape==='draw'?0:-90;$('#car').style.transform='translate(-50%,-50%) rotate('+(base+WorldMap.turn(heading))+'deg)'}
 // ---------- I spy: things beside whatever road the family takes, collected just by driving past ----------
 // Voice only. Nothing to tap and nowhere to go: they come from the road the car is already on.
-const KINDS={bridge:'a bridge',river:'a river',lake:'a lake',forest:'the woods',park:'a park',farm:'a farm',town:'a town'},spyTurn={};
+const KINDS={bridge:'a bridge',river:'a river',lake:'a lake',forest:'the woods',park:'a park',farm:'a farm',town:'a town'};
 async function seekSpies(){
   if(!real()||!mapOn||spyBusy||S.round()||!pos||heading==null||pos.mph==null||pos.mph<5||spies.length>=3||Date.now()-spyTry<8000||T()-lastFixT>5000)return;
   spyTry=Date.now();spyBusy=true;
@@ -801,7 +802,8 @@ function checkSpies(){
     if(!passed&&!gone)continue;
     spies.splice(spies.indexOf(s),1);
     if(passed){spyDone.push({kind:s.kind,la:s.lat,lo:s.lon});if(spyDone.length>40)spyDone.shift();
-      if(!pendingSpy)pendingSpy={kind:s.kind,town:s.town,t:T()}}
+      if(s.kind==='town'&&s.town&&!pendingSpy)pendingSpy={kind:s.kind,town:s.town,t:T()};
+      else if(s.kind!=='town')recordScenery(s.kind)}
   }
   WorldMap.setSpots(spies);
 }
@@ -843,11 +845,11 @@ async function discover(p){
   lastSpyT=T();Together.spotted();
   window.GrooSurprises?.stamp($('#game'),p.type,plabel(p));
   say('Discovered '+plabel(p)+'!',p.type);
-  await sparkle();await clip(p.lm?p.lm.clips.spot:'poi_'+p.type+'_spot');
+  window.GrooSurprises?.inspire?.(p.type);
   // A real place: Juniper tells its fun fact straight away, unless the family has heard it already (their places, kept on
   // this device). Only a longer fact (one with a `more` part) ends with "Want to hear more?" and waits for a yes.
   // The discovery cooldown (lastSpyT, the queue in checkPois) still keeps places close together from all firing.
-  if(!heardPlace(p)&&!window.GrooTogether?.toldLandmark(p.lm?.id)){
+  if(!heardPlace(p)&&!window.GrooTogether?.toldLandmark(p.lm?.id)&&!Together.quiet()){
     say('Juniper is telling',p.type);await clip(factClip(p));collectPlace(p);
     const more=moreClip(p);
     if(more){
@@ -1066,7 +1068,7 @@ async function start(route,auto=false){
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
-    lineAudio:recorded,localReader:hasReader,tiles:Tiles,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic&&onDev)),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly!=='off',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
+    lineAudio:recorded,localReader:hasReader,tiles:Tiles,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic&&onDev)),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly==='on',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept

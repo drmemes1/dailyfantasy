@@ -12,7 +12,7 @@
 //   change of voice or model (a full re-record) is announced with its total cost before anything is recorded.
 // - The game picks the recordings up at its next build (tools/voice_clips.py); ordinary trips skip missing clips.
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { rideBatch } from './ride-batch';
+import familyScripts from './family-scripts.json';
 import { can } from './api';
 import type { Ctx } from './catalog';
 import { attempt, card, empty, h, modal, stat, succeeded, table, toast } from './ui';
@@ -168,6 +168,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   const [d, m, recorded, marks, usage, left, report] = await Promise.all([voiceLines(), narrationModels(ctx), attempt(() => api.recorded()), attempt(() => api.marks()),
     attempt(() => api.usage()), api.credits().catch(() => null), fetch('/voice/report.json').then(r => r.ok ? r.json() : null).catch(() => null)]);
   if (!d) return h('div', {}, card('Voice', empty('This deployment has no voice/lines.json yet: it is written by the next build.')));
+  const retired=(key:string)=>/^(?:spy_|near_|p_|poi_.*_spot$|found[12]$|t-(?:6bad2b95|ac3557fc)_|gag-|world-|shout-|dare[-_]|voice[-_]|chest_near_|shiny_|mg_chicken_|mg_echo_|mg_tune_)/.test(key);
   const p: Plan = await plan(d.lines, m, d.rules, marks ?? {}, recorded ?? []);
   const by = usage?.by_reason ?? {}, cby = usage?.credits_by_reason ?? {};
   const reserve = left?.reserve ?? m.reserve;
@@ -201,12 +202,15 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   const around = (t: Todo) => { const i = at.get(t.key); if (t.kind === 'name' || i == null) return {};
     return { previous: order[i - 1]?.text, next: order[i + 1]?.text }; };
   // The recording run, shared by this month's plan and the free choice below.
-  const ride = manage && marks && recorded && left && reserve>=3000 ? await rideBatch(d.lines,p.todo,m) : null;
+  // A reviewed script only qualifies if the exact words are still current.
+  const family=Object.entries(familyScripts).flatMap(([key,hash])=>
+    p.todo.filter(t=>t.kind==='line'&&t.key===key&&t.text_hash===hash));
+  const estimate=family.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
   const progress = h('div', { class: 'progress' });
   let stop = false, busy = false;
   const run = async (t: Todo[]) => {
     if (busy) return;
-    const limited=t===ride?.selection;
+    const limited=t===family;
     stop = false; busy = true;
     const halt = h('button', { class: 'quiet small', onclick: () => { stop = true; } }, 'Stop');
     let done = 0, spent = 0, failed = 0;
@@ -270,7 +274,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     'heard1', 'heard2', 'time1', 'time2', 'spy_bridge1', 'spy_bridge2', 'spy_bridge3',
     'poi_bridge_spot', 'poi_bridge_fact',
   ]);
-  const nextLines = p.todo.filter(l => l.kind === 'line' && followUp.has(l.key));
+  const nextLines = p.todo.filter(l => l.kind === 'line' && !retired(l.key) && followUp.has(l.key));
   const samplesReady = !pilot.length && samples.every(s => d.lines.some(l => l.key === s.key && l.kind === 'line'));
   const batch = samplesReady ? nextLines : pilot;
   const pilotWords = samples.map(({ key, label }) => {
@@ -315,19 +319,20 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
           h('div', {}, ...batch.map(l => h('p', {}, l.text)))) }, (samplesReady ? 'Review remaining pilot lines (' : 'Review samples (') + batch.length + ')')
       : null), playback);
 
-  const rideCard=ride && left && ride.remaining.length ? card('Road discoveries',
-    h('p',{},ride.remaining.length+' of 161 reviewed scripts left. The first three are recorded separately for playback checks.'),
-    left.remaining-reserve>=ride.remaining.reduce((n,t)=>n+Math.ceil(t.text.length/2),0)
-      ? h('button',{class:'quiet',onclick:()=>confirm(ride.selection,'Record road discoveries?',
-        h('details',{},h('summary',{},'Review exact lines'),...ride.selection.map(l=>h('p',{},l.key+' · '+l.text))))},
-        'Review road discoveries ('+ride.selection.length+')')
-      : h('p',{},'Not enough credits above the reserve.')) : null;
+  const rideCard=card('Family ride shortlist',
+    h('p',{},'True or False, family conversations and trivia with a payoff. Completed clips and changed scripts are excluded.'),
+    h('p',{id:'family-cost'},family.length+' lines waiting · up to '+int(estimate)+' estimated credits at current Studio rates'),
+    h('details',{},h('summary',{},'Read the scripts'),...family.map(t=>h('p',{},t.key+' · '+t.text))),
+    manage && left && marks && recorded && family.length && m.voice
+      ? h('button',{class:'quiet',id:'review-family',disabled:left.remaining-estimate<reserve,
+          onclick:()=>confirm(family,'Record the family ride shortlist?',h('p',{},'Only the reviewed lines above are included.'))},'Review recording cost')
+      : null);
 
   // This month's plan, in the owner's order, within the credits free to record.
-  const mp = monthPlan(p.todo, left?.remaining ?? m.planCredits, reserve, m);
+  const mp = monthPlan(p.todo.filter(t=>!retired(t.key)), left?.remaining ?? m.planCredits, reserve, m);
   const planCard = card('This month\'s plan',
     p.todo.length ? h('div', {},
-      h('p', { class: 'muted' }, `In order: every final line; then drafts for questions, answers, gags, dares, would-you-rathers and mini-games, the ones the game plays most first; then landmarks near home if credits remain. Recording stops while ${int(reserve)} credits are left for live answers.`),
+      h('p', { class: 'muted' }, `In order: every final line; then drafts for questions, answers, would-you-rathers and mini-games, the ones the game plays most first; then landmarks near home if credits remain. Recording stops while ${int(reserve)} credits are left for live answers.`),
       table([
         { label: 'Step', cell: (s: MonthRow) => `${s.step}. ${s.what}` },
         { label: 'Waiting', cell: s => `${int(s.lines)} lines, ${cost(s.credits, s.dollars)}` },
@@ -357,7 +362,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   // Or pick a group by hand.
   const which = h('select', { 'aria-label': 'Which lines' }, h('option', { value: 'all' }, 'Everything waiting'), h('option', { value: 'final' }, 'Final lines only'), h('option', { value: 'draft' }, 'Drafts only'));
   const summary = h('div', {});
-  const picked = () => p.todo.filter(t => which.value === 'all' || (which.value === 'final') === t.final);
+  const picked = () => p.todo.filter(t=>!retired(t.key)).filter(t => which.value === 'all' || (which.value === 'final') === t.final);
   const go = h('button', { class: 'quiet', id: 'record-go', onclick: () => confirm(picked(), 'Record these lines?') }, 'Record');
   const show = () => {
     const t = picked(), n = t.reduce((a, x) => a + x.text.length, 0);
