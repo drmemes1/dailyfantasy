@@ -53,6 +53,7 @@ export type GrownUpsProps = RiderChoices & {
   /** "Say first names", or null when the names pack is switched off. */
   names: boolean | null;
   onNames: (v: boolean) => void;
+  loadPhone?:()=>Promise<typeof import('../passenger')>;
   checkVoice?: (status: (text: string) => void) => Promise<void>;
   mic: boolean; onMic: (v: boolean) => void;
   /** Silly sounds (surprises flag), or null when the surprise layer is off. */
@@ -368,6 +369,38 @@ function Hold({ on, set }: { on: boolean; set: (v: boolean) => void }) {
     <i ref={bar} /><span>{on ? 'Turn off' : 'Hold to turn on'}</span></button>;
 }
 
+function PassengerPhone({load}:{load:NonNullable<GrownUpsProps['loadPhone']>}) {
+  const get=()=>(window as any).GrooPassenger as typeof import('../passenger')|undefined;
+  const [phone,setPhone]=useState(()=>get()?.state());
+  const [code,setCode]=useState<string>();
+  const [busy,setBusy]=useState(false);
+  useEffect(()=>{
+    const refresh=()=>setPhone(get()?.state());
+    window.addEventListener('groo-phone',refresh);
+    return ()=>{
+      window.removeEventListener('groo-phone',refresh);
+      const p=get();if(p&&!p.ready())p.stop();
+    };
+  },[]);
+  return <div>
+    <div className="fr-row"><span className="t"><b>Passenger phone · Trivia</b>
+      <small>Pair while parked for this ride. Speech stays on the phone. Supabase relays encrypted question IDs and results and sees IP addresses and timing. No names or GPS.</small>
+      <small role="status">{phone?.status}</small></span>
+      <div className="fr-btns"><button id="phone-pair" type="button" disabled={busy} onClick={async e=>{
+        if(phone?.active){get()?.stop();return;}
+        const button=e.currentTarget;
+        setBusy(true);
+        try{
+          const p=await load();
+          if(button.isConnected&&!document.hidden)setCode(await p.pair());
+        }catch{setPhone({active:false,paired:false,status:'Phone pairing unavailable.'});}
+        finally{setBusy(false);}
+      }}>{phone?.active?'Disconnect':busy?'Connecting…':'Pair phone'}</button></div>
+    </div>
+    {code&&phone?.active&&!phone.paired&&<img alt="Scan with the passenger phone" style={{display:'block',maxWidth:'100%',margin:'auto'}} src={code}/>}
+  </div>;
+}
+
 function AnswerCheck({ check }: { check: NonNullable<GrownUpsProps['checkVoice']> }) {
   const [status, setStatus] = useState('While parked, try one answer. Audio stays here and is discarded.');
   const [busy, setBusy] = useState(false);
@@ -398,6 +431,7 @@ export function GrownUps(p: GrownUpsProps) {
         <div className="fr-row"><span className="t"><b>Microphone</b><small>Lets Juniper hear when someone answers. It listens only while a question waits for an answer, with the sound bars showing.</small></span>
           <Switch id="micon" on={p.mic} set={p.onMic} label="Microphone" /></div>
         {p.mic && p.checkVoice && <AnswerCheck check={p.checkVoice} />}
+        {p.mic && p.loadPhone && <PassengerPhone load={p.loadPhone}/>}
         {p.silly != null && <div className="fr-row"><span className="t"><b>Silly sounds</b><small>An occasional loud fart between games. Off during directions and quiet time.</small></span>
           <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Silly sounds" /></div>}
         {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and stars at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>

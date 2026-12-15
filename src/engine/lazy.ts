@@ -54,3 +54,5 @@ export const loadGarage = (src = 'garage.js') => load<{ show(): Promise<void>; s
 export const loadShop = (src = 'shop.js') => load<GrooShop>(src, 'GrooShop');
 /** The one-off hearts-to-stars move (convert.js); loaded only when old counts exist. */
 export const loadConvert = (src = 'convert.js') => load<GrooConvert>(src, 'GrooConvert');
+
+export const loadPassenger=()=>load<typeof import('../passenger')>('passenger.js','GrooPassenger');

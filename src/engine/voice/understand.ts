@@ -106,8 +106,8 @@ const NUMBER_WORDS = new Set([...NUMBERS, ...TENS.filter(Boolean), 'hundred', 't
 
 /** 'yes', 'no' or null: "yeah I think so" is yes, "nope" is no. */
 function yesOrNo(s: string): 'yes' | 'no' | null {
-  const w = ' ' + normalize(s) + ' ';
-  const no = / (no|nope|nah|not|never|dont|isnt|cant) /.test(w), yes = / (yes|yeah|yep|yup|sure|course|true|right) /.test(w);
+  const w = ' ' + normalize(s).replace(/\bnot true\b/g,'false').replace(/\bnot false\b/g,'true') + ' ';
+  const no = / (no|nope|nah|false|not|never|dont|isnt|cant) /.test(w), yes = / (yes|yeah|yep|yup|sure|course|true|right) /.test(w);
   return yes && !no ? 'yes' : no && !yes ? 'no' : null;
 }
 
@@ -134,15 +134,31 @@ function phraseScore(heard: string[], want: string[]): number {
 /** How well a transcript (or any of its alternatives) matches the expected answer. */
 export function matchAnswer(heard: string | readonly string[], expect: Expect): { verdict: Verdict; score: number } {
   const list = typeof heard === 'string' ? [heard] : heard;
-  const yesNo = yesOrNo(expect.answer);
+  const yesNo = /^(yes|no|true|false)$/.test(normalize(expect.answer)) ? yesOrNo(expect.answer) : null;
   if (yesNo) {   // "Yes" and "No" answers: the filler list would remove them, so they are judged on their own
     const said = list.map(yesOrNo).find(Boolean);
     return said ? { verdict: said === yesNo ? 'right' : 'wrong', score: said === yesNo ? 1 : 0 } : { verdict: 'wrong', score: 0 };
   }
-  const tries = list.map(keyWords).filter(x => x.length);
+  // A family can repeat an answer together or correct a first guess. Keep the
+  // final correction and reject negated guesses before fuzzy matching.
+  const tries = list.flatMap(raw => {
+    const s = normalize(raw).split(/\b(?:i mean|we mean|actually|make that|our final answer is)\b/).pop()!.trim();
+    if (/\b(?:not|never|isnt|arent|wasnt|cant|dont|no)\b/.test(s)&&normalize(expect.answer)!==s) return [];
+    const words = keyWords(s.replace(/^(?:we (?:all )?(?:think|say|guess)|our (?:team |family )?(?:answer|guess) is) /, ''));
+    if (!words.length) return [];
+    for (let size=1; size<=words.length/2; size++) {
+      if (words.length%size===0 && words.every((w,i)=>w===words[i%size])) return [words.slice(0,size)];
+    }
+    return [words];
+  });
   const wants = [expect.answer, ...(expect.accept || [])].map(keyWords).filter(x => x.length);
   let score = 0;
   for (const h of tries) for (const w of wants) score = Math.max(score, phraseScore(h, w));
+  // Speech models often split a compound into two words, or join it.
+  for (const h of tries) for (const w of wants) {
+    if (h.length !== w.length && h.join('').length >= 6 &&
+        !w.some(x=>NUMBER_WORDS.has(x)) && h.join('')===w.join('')) score=1;
+  }
   const young = expect.age === '4-6';
   const verdict: Verdict = score >= (young ? 0.78 : 0.82) ? 'right' : score >= (young ? 0.6 : 0.65) ? 'close' : 'wrong';
   return { verdict, score: Math.round(score * 100) / 100 };

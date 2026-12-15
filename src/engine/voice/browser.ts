@@ -11,7 +11,7 @@ export type BrowserMic = {
   active: () => boolean;
   canRecord: () => boolean;
   /** One listening window. `onLevel` drives the on-screen indicator. */
-  window: (o: { waitMs: number; record: boolean; age?: string; onLevel?: (l: number) => void }) => Promise<Heard & { silentMic: boolean }>;
+  window: (o: { waitMs: number; maxSpeechMs?: number; record: boolean; age?: string; onLevel?: (l: number) => void }) => Promise<Heard & { silentMic: boolean }>;
   /** As a Microphone for the voice engine. */
   asMicrophone: (age: () => string | undefined, onLevel?: (l: number) => void) => Microphone;
 };
@@ -47,8 +47,8 @@ export async function openMicrophone(ctx: AudioContext, explain?: (message: stri
     // Some embedded browsers expose Web Audio but no usable MediaRecorder.
     // Collect mono PCM only during an authorized answer window, never between turns.
     const pcmAvailable = typeof ctx.createScriptProcessor === 'function';
-    const window: BrowserMic['window'] = ({ waitMs, record, age, onLevel }) => new Promise(done => {
-      const ep = createEndpoint({ waitMs, age }), chunks: Blob[] = [], t0 = performance.now();
+    const window: BrowserMic['window'] = ({ waitMs, maxSpeechMs, record, age, onLevel }) => new Promise(done => {
+      const ep = createEndpoint({ waitMs, maxSpeechMs, age }), chunks: Blob[] = [], t0 = performance.now();
       let rec: MediaRecorder | null = null;
       if (record && mime) { try { rec = new MediaRecorder(stream, { mimeType: mime }); rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; rec.start(); capturing = true; } catch { capturing = false; rec = null; } }
       let pcm: ScriptProcessorNode | undefined;

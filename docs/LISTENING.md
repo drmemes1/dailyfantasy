@@ -101,3 +101,13 @@ Run the browser test filtered to “offline answers” with a built game. It blo
 While parked, open the top-right menu. Automatic rides wait for an explicit tap on **Enable microphone**. **Retry microphone** requests access again after a failed request, disconnection or silent input. If the browser blocks the request or exposes no input to websites, Groo cannot override it. A microphone disabled in Grown-ups stays disabled.
 
 **Main menu → End ride and go home** waits for saved progress, closes the microphone and ends directions. **Stay on map** leaves the ride running. From Home, use **Grown-ups → Test answers** to verify spoken words before starting again.
+
+## Passenger phone for trivia
+
+While parked, open Grown-ups, enable Microphone and select Pair phone. Anyone who can scan the QR code can join, so only show it to a trusted passenger. The first pairing must complete within two minutes. Open the link on one phone, tap Connect microphone, allow access and keep that tab visible. A first model download needs an internet connection. Wait for the paired message on both devices before starting the ride. No account is necessary.
+
+The car asks the phone to check one trivia answer at a time. Other games still use the car's controls. The phone opens its microphone stream on consent and reads audio only during indicated windows. It checks answers using its copy of the published question library. If a question is missing, the car uses its normal answer path. Tapping Disconnect on the phone stops its microphone. Hiding either page, closing the ride or losing the link ends pairing. A lost connection can take up to 16 seconds to detect. Pairing expires after four hours.
+
+The browsers use Supabase Realtime Broadcast. A random 128-bit topic and independent 256-bit AES-GCM key are passed in the URL fragment and cleared on phone load. No key is sent to the relay. Only connection controls, public trivia IDs, turn IDs, durations, and a bounded answer result or command are sent, encrypted and padded. No database writes, replay subscriptions, names, child profiles, coordinates, audio or transcripts. The service can observe IP addresses, connection timing, and encrypted traffic. Without this opt-in the passenger code and relay are unused.
+
+For a parked test use a published trivia question. Check a correct answer, a skip, a repeat, a quiet turn and a disconnect. Confirm an answer only earns once and the phone stops listening when hidden. Test again on the actual vehicle and phone before relying on this setup.
