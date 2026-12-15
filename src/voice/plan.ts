@@ -108,7 +108,7 @@ export function monthPlan(todo: Todo[], available: number, reserve: number, r: R
     const c = credits(t, r);
     if (!full && step(t) !== 4 && used + c <= budget) { now.push(t); used += c; } else { full = full || step(t) !== 4; later.push(t); }
   }
-  const names = ['', 'Final lines', 'Drafts: questions, answers, gags, dares, would-you-rathers, mini-games', 'Landmarks near home', 'Other drafts (next month)'];
+  const names = ['', 'Final lines', 'Drafts: questions, answers, would-you-rathers, mini-games', 'Landmarks near home', 'Other drafts (next month)'];
   const inNow = new Set(now);
   const steps = [1, 2, 3, 4].map(s => {
     const ts = order.filter(t => step(t) === s), ns = ts.filter(t => inNow.has(t));

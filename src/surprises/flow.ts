@@ -29,6 +29,11 @@ export function conversationDeck(rand:()=>number,used=new Set<string>()) {
         if(!used.has(id)&&available(id+'a') && available(id+'b'))pairs.push({id,game,ms});
       }
     }
+    if(enabled('chat'))for(let i=1;i<=6;i++){
+      const id='mg_chat_'+i;
+      if(!used.has(id)&&available('mg_chat_q'+i)&&available('mg_chat_more'+i))
+        pairs.push({id,game:'chat',ms:17000});
+    }
     return pairs;
   };
   const draw=(...args:Parameters<typeof freshPairs>)=>{

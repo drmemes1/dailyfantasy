@@ -6,7 +6,7 @@ test('shorter defaults leave custom Studio settings and Calm alone',()=>{
 });
 test('play only complete enabled conversations and exhaust the deck without repeating',()=>{
   const draw=conversationDeck(()=>0);
-  const next=()=>draw(id=>id!=='mg_rather_1b',game=>game!=='alien');
+  const next=()=>draw(id=>id!=='mg_rather_1b',game=>game!=='alien'&&game!=='chat');
   const all=Array.from({length:13},next);
   expect(new Set(all.map(x=>x?.id)).size).toBe(13);
   expect(all[0]?.id).toBe('mg_rather_2');
@@ -28,4 +28,12 @@ test('reshuffling a full deck avoids the last thing played',()=>{
   const d=createDeck(()=>++n<3?0:0.99);
   const draw=()=>d.draw([{id:'a'},{id:'b'}])?.id;
   expect([draw(),draw(),draw()]).toEqual(['a','b','a']);
+});
+
+test('a family story plays only with its follow-up, once per ride',()=>{
+  const draw=conversationDeck(()=>0),allow=(id:string)=>id==='chat';
+  expect(draw(id=>id==='mg_chat_q3',allow)).toBeUndefined();
+  const ready=(id:string)=>['mg_chat_q3','mg_chat_more3'].includes(id);
+  expect(draw(ready,allow)?.id).toBe('mg_chat_3');
+  expect(draw(ready,allow)).toBeUndefined();
 });

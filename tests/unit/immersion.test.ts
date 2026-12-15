@@ -7,7 +7,7 @@ import {artFor} from '../../src/minigames/presentation';
 
 test('varied opening, cooldown, a family request and disabled games',()=>{
   const d=director(()=>0);
-  for(const id of ['sound','alien','fact','mystery','guardian']){
+  for(const id of ['box','alien','fact','mystery','guardian']){
     expect(d.next(0,()=>true)).toBe(id);d.note(id,0);
   }
   expect(d.ask('Can we meet a guardian?')).toBe(true);
@@ -43,4 +43,21 @@ test('a network voice is never selected as fallback',async()=>{
   vi.stubGlobal('speechSynthesis',{speak,getVoices:()=>[{lang:'en',localService:false}]});
   try{expect(await readPrompt('Hello',()=>true)).toBe(false);expect(speak).not.toHaveBeenCalled();}
   finally{vi.unstubAllGlobals();}
+});
+
+test('scenery shapes one fresh turn without overriding the family or scheduling noise',()=>{
+  const d=director(()=>0);
+  d.inspire('forest',0);
+  expect(d.ask('play a sound')).toBe(true);
+  expect(d.next(1,()=>true)).toBe('sound');
+  expect(d.next(2,()=>true)).toBe('rather');
+  expect(d.takeRound()).toBe(3);
+  expect(d.takeRound()).toBeUndefined();
+  d.inspire('forest',3);
+  expect(d.next(4,()=>true,new Set(['mg_rather_3']))).toBe('bingo');
+  expect(d.takeRound()).toBe(2);
+  d.inspire('library',5);
+  d.next(80000,()=>true);
+  expect(d.takeRound()).toBeUndefined();
+  for(let n=0;n<40;n++)expect(d.next(n*100000,()=>true)).not.toBe('sound');
 });

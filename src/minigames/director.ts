@@ -1,7 +1,7 @@
 // Only game IDs and counters live here. No player identity, location or transcript.
 const decks=[
-  ['sound','box','bingo'],['alien','rather','invent'],['fact','teams','twenty'],
-  ['mystery'],['guardian'],['finish','invent','rather'],['bingo','box','sound'],
+  ['box','bingo'],['alien','rather','invent'],['fact','teams','twenty'],
+  ['mystery'],['guardian'],['finish','invent','rather'],['bingo','box','rather'],
 ];
 export const suggestions:Record<string,string>={
   'something funny':'alien','make me laugh':'alien','a mystery':'mystery','treasure hunt':'mystery',
@@ -12,16 +12,38 @@ export function request(text:string){
   const phrase=text.toLowerCase().replace(/[^a-z ]/g,'').trim();
   return Object.entries(suggestions).find(([words])=>phrase===words||['can we ','lets ','please ','i want ','next '].some(prefix=>phrase===prefix+words))?.[1];
 }
+// A sighting can shape one upcoming turn. Store a round ID, never a place.
+const scenes:Record<string,[string,number][]>={
+  forest:[['rather',3],['bingo',2],['rather',4]],
+  park:[['box',3],['bingo',1],['rather',4]],
+  river:[['rather',3],['box',6]],lake:[['box',6],['rather',3]],
+  bridge:[['bingo',2],['box',1]],farm:[['alien',5],['rather',4]],
+  library:[['box',2]],town:[['bingo',3],['alien',1]],
+};
 export function director(rand:()=>number){
   let index=0,wish='',lastGuardian=-Infinity;
   const recent:string[]=[];
+  let scene:{until:number;options:[string,number][]}|undefined,round:number|undefined;
   return {
+    inspire(kind:string,now:number){
+      if(Object.hasOwnProperty.call(scenes,kind))scene={until:now+75000,options:scenes[kind]};
+    },
+    takeRound(){const n=round;round=undefined;return n;},
     ask(text:string){const id=request(text);if(id)wish=id;return !!id;},
     note(id:string,now:number){recent.unshift(id);recent.length=Math.min(recent.length,4);if(id==='guardian')lastGuardian=now;},
     ready(now:number){return now-lastGuardian>=480000;},
-    next(now:number,on:(id:string)=>boolean){
+    next(now:number,on:(id:string)=>boolean,heard:ReadonlySet<string>=new Set()){
+      round=undefined;
       const ok=(id:string)=>on(id)&&(id!=='guardian'||now-lastGuardian>=480000);
       if(wish&&ok(wish)){const id=wish;wish='';return id;}
+      const cue=scene;scene=undefined;
+      if(cue&&now<=cue.until){
+        const pool=cue.options.filter(([id,n])=>ok(id)&&!recent.includes(id)&&!heard.has('mg_'+id+'_'+n));
+        if(pool.length){
+          const [id,n]=pool[Math.floor(rand()*pool.length)];
+          round=n;return id;
+        }
+      }
       for(let i=0;i<decks.length;i++){
         const pool=decks[index++%decks.length].filter(id=>ok(id)&&!recent.includes(id));
         if(pool.length)return pool[Math.floor(rand()*pool.length)];

@@ -31,9 +31,9 @@ export { buddies, equipBuddy, equipGear, previewGear } from './buddies';
 import { STAMP_STYLE } from './stamps';
 export { stamp, album } from './stamps';
 import { play, type Sound } from './sounds';
-import { ICON, cfg, scatter, reachedAlong, spotted, approaching, whereIs, metres as metresTo, bearing, APPROACH_M, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { ICON, cfg, scatter, reachedAlong, approaching, whereIs, metres as metresTo, bearing, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
 import { chestLayer } from './chest3d';
-import { opening as openingSound } from './chestsound';
+
 import { CSS as OPEN_CSS, reveal, flyGems, dayPill, REVEAL_MS } from './opening';
 import { roadsNear, roadside, type TilesApi } from './roadside';
 import { emptySeen, heardRules, rulesHeard, type Seen } from '../engine/welcome';
@@ -230,6 +230,7 @@ export function question(now: number): boolean { return !!api && api.question(no
 export function timeline(): readonly Played[] { return api ? api.timeline() : []; }
 export function scheduler(): BeatScheduler | null { return api ? api.scheduler : null; }
 export {flourish as awardSound};
+export const inspire=(kind:string)=>api?.inspire(kind);
 export const active = () => !!api;
 export const rideStats=()=>api?.rideStats();
 /** What rides along or waits ahead now, if anything (for tests). */
@@ -278,6 +279,7 @@ function make(h: Host) {
     if(kind==='world')return false;
     if(kind==='gag')return i.data.sound==='fart'&&h.silly()&&h.now()>=nextToot&&!h.guiding?.();
     if(i.data.sound)return false;
+    if(plan.mode==='adventure'&&G?.on()&&['voice','shout','dare'].includes(String(kind)))return canConverse();
     if(!h.canSay||h.localReader?.()||h.canSay(i.voice.say))return true;
     // Substitute a complete recorded conversation, never an unspoken timed task.
     return (kind==='shout'||kind==='voice'||kind==='wyr'||kind==='dare')&&canConverse();
@@ -483,8 +485,8 @@ function make(h: Host) {
   // 300 m Juniper can notice a chest. In the last 50 m it wobbles. Within
   // about 30 m of the stretch driven it opens, at any speed. Nothing is kept about where the car has been.
   const treasures: Treasure[] = [];
-  let scannedAt: { lat: number; lon: number } | null = null, scanning = false, mapFind: Treasure | null = null, mapShiny: Treasure | null = null, lastSetting: Setting = 'everywhere';
-  let mapNear: { t: Treasure; at: number } | null = null, prevAt: { lat: number; lon: number } | null = null;
+  let scannedAt: { lat: number; lon: number } | null = null, scanning = false, mapFind: Treasure | null = null, lastSetting: Setting = 'everywhere';
+  let prevAt: { lat: number; lon: number } | null = null;
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** The lighter version of the chests and their opening: the simple map, a slow screen, or reduced motion. */
   const light = () => reduced || !!h.map?.simple() || (h.map?.fps() ?? 60) < 20;
@@ -556,7 +558,7 @@ function make(h: Host) {
     const at = h.position?.() ?? null, c = cfg(h.treasureConfig?.());
     if (!at || !h.mapTreasures || h.mapTreasures() === 'off') {
       if(visibleKey){visibleKey='';layer.set([]);}
-      mapNear=null;mapShiny=null;prevAt=null;scannedAt=null;
+      prevAt=null;scannedAt=null;
       if(h.mapTreasures?.()==='off')pill.hide();
       return;
     }
@@ -565,10 +567,8 @@ function make(h: Host) {
       if (t) {t.found=true;mapFind=t;}
     }
     redraw();
-    if(mapNear&&(!treasures.includes(mapNear.t)||metresTo(at,mapNear.t)>APPROACH_M))mapNear=null;
-    if(mapShiny&&(!treasures.includes(mapShiny)||metresTo(at,mapShiny)>500))mapShiny=null;
-    if (!mapShiny) { const t = spotted(at, treasures); if (t) { t.told = true; mapShiny = t; } }
-    if (!mapNear) { const t = approaching(at, prevAt, treasures); if (t) { t.near = true; mapNear = { t, at: h.now() }; } }
+    const near=approaching(at,prevAt,treasures);
+    if(near)near.near=true;
     prevAt = at;
   }
   setInterval(nearTick, 500);
@@ -649,20 +649,15 @@ function make(h: Host) {
     if (chestDue && now >= chestDue.at) return 'chest';
     if (mapFind) return 'find';
     if (drivePending && h.position?.()) return 'drive';
-    if (mapShiny?.found) mapShiny = null;   // already reached: no late remark
-    if (mapNear && (mapNear.t.found || now - mapNear.at > 15000)) mapNear = null;   // the moment passed: no late remark
-    if (mapNear && h.canSay && !h.localReader?.() && !NEAR.some(id=>h.canSay?.(id)))mapNear=null;
-    if (mapNear) return 'near';
-    if(mapShiny&&h.canSay&&!h.localReader?.()&&!h.canSay('shiny_any')&&!h.canSay('shiny_'+mapShiny.type))mapShiny=null;
-    if (mapShiny) return 'shiny';
     if (streakDue) return 'streak';
     if(!extra && now>=nextGame && now>=held && G?.on() && plan.mode!=='cruise'){
       const cfg=configFrom(G.config() as any);
       const allowed=(id:string)=>Object.prototype.hasOwnProperty.call(library,id)&&cfg.enabled?.[id]!==false;
       const first=plan.game && allowed(plan.game)?plan.game:undefined;
-      const game=first||(plan.mode==='adventure'?routeDirector.next(now,id=>allowed(id)&&voicedGame(id)):plan.mode==='expedition'?encounter(plan,'',G.saved.get(),new Date(),h.rand,allowed)?.game:scheduled(plan,turn,allowed));
+      const auto=(id:string)=>id!=='sound'&&allowed(id);
+      const game=first||(plan.mode==='adventure'?routeDirector.next(now,id=>allowed(id)&&voicedGame(id),heardPrompts):plan.mode==='expedition'?encounter(plan,'',G.saved.get(),new Date(),h.rand,auto)?.game:scheduled(plan,turn,auto));
       if(game || (!h.position?.() && plan.mode==='adventure' && now>=nextGame+78000)){
-        chestDue={at:now,rarity:'common',game};
+        chestDue={at:now,rarity:'common',game,round:routeDirector.takeRound()};
         plan.game='';
         if(!first)turn++;
         nextGame=now+120000;
@@ -679,11 +674,11 @@ function make(h: Host) {
   let held = 0;   // until when sharp turns and stop-and-go hold a game
   const players = () => h.riders().filter(r => !r.away && (!r.driver || r.joins)).map(r => ({ id: r.id, name: r.name, level: levelOfBand(r.band, G?.level()) }));
   const asked = String(G?.chestNow() || '').split(':'), RARITIES: Rarity[] = ['common', 'rare', 'golden'];
-  let chestDue: { at: number; rarity: Rarity; game?: string; item?: GameItem; words?: boolean; answers?: Scripted; pool?: GameItem[] } | null = RARITIES.includes(asked[0] as Rarity)
+  let chestDue: { at: number; rarity: Rarity; game?: string; round?:number; item?: GameItem; words?: boolean; answers?: Scripted; pool?: GameItem[] } | null = RARITIES.includes(asked[0] as Rarity)
     ? { at: h.now() + 8000, rarity: asked[0] as Rarity, game: asked[1] || undefined } : null;
   /** A chest opened: play a mini-game in the card. False when games are off or none can be played (the usual prize then). */
   async function chest(rarity: Rarity, enc: string, e: Played, game?: string, item?: GameItem, words = true, answers?: Scripted, pool?: GameItem[],
-    opener?: (c: Chosen | null) => Promise<void>): Promise<boolean> {
+    opener?: (c: Chosen | null) => Promise<void>,round?:number): Promise<boolean> {
     if (!G || !G.on()) { await opener?.(null); return false; }
     let text = '';
     const draw = (c: GameCard) => {
@@ -818,28 +813,33 @@ function make(h: Host) {
     const cfgG = configFrom(G.config() as any);
     if(opener&&game==='guardian'&&!routeDirector.ready(h.now()))game=undefined;
     if(!game&&!routeDirector.ready(h.now()))cfgG.enabled={...cfgG.enabled,guardian:false};
-    if(!game && !answers && h.canSay && !h.canSay('mg_open_common')){
-      game=routeDirector.next(h.now(),id=>cfgG.enabled?.[id]!==false&&voicedGame(id));
+    if(!game&&!answers){
+      cfgG.enabled={...cfgG.enabled,sound:false,echo:false,tune:false,chicken:false,dice:false};
+    }
+    if(!game && !answers && plan.mode==='adventure'){
+      game=routeDirector.next(h.now(),id=>cfgG.enabled?.[id]!==false&&voicedGame(id),heardPrompts);
+      round=routeDirector.takeRound();
     }
     const chosen = chooseChest(gh, { rarity, cfg: cfgG, game, content: game ? item : undefined });
     if(chosen && typeof chosen.item==='number' && !answers && !item){
       const options=numberedRounds(chosen.game.id,gh.players().some(p=>p.level==='hard')??false);
       const key=(n:number)=>'mg_'+chosen.game.id+'_'+n;
       const fresh=options.filter(n=>!heardPrompts.has(key(n)));
-      if(fresh.length&&!fresh.includes(chosen.item))chosen.item=one(fresh);
+      if(round&&fresh.includes(round))chosen.item=round;
+      else if(fresh.length&&!fresh.includes(chosen.item))chosen.item=one(fresh);
       heardPrompts.add(key(chosen.item as number));
     }
     await opener?.(chosen);   // the chest's opening names what is inside before the game begins
     if (!chosen) return false;
     stats.start(chosen.game.id);
     routeDirector.note(chosen.game.id,h.now());
-    if(!h.guiding?.())flourish(h.audio(),chosen.game.id);
+
     const r = await playChosen(gh, chosen, { rarity, key: 'chest:' + enc, cfg: cfgG });
     stats.end(r.ended==='finished');
     if(plan.mode==='adventure')nextGame=h.now()+routeDirector.pause();
     if(r.ended==='finished'&&!opener){
       const friend=advance(h.stage);
-      if(friend)setTimeout(()=>{if(!h.quiet()&&!h.guiding?.()){celebrate(h.stage,friend);flourish(h.audio(),'buddy');}},1450);
+      if(friend)setTimeout(()=>{if(!h.quiet()&&!h.guiding?.()){celebrate(h.stage,friend);}},1450);
     }
     if(r.ended==='finished' && r.game==='sound' && chosen.item===1){
       const save=G.saved.get(),sets=save.sets??{};
@@ -860,7 +860,6 @@ function make(h: Host) {
     return true;
   }
   // ------------------------------------------------------------------ a map treasure opens (under 4 seconds to the game)
-  const NEAR = ['chest_near_1', 'chest_near_2', 'chest_near_3', 'chest_near_4'];
   const REACT: Record<Rarity, string[]> = { common: ['chest_open_common_1', 'chest_open_common_2', 'chest_open_common_3'],
     rare: ['chest_open_rare_1', 'chest_open_rare_2', 'chest_open_rare_3'], golden: ['chest_open_golden_1', 'chest_open_golden_2', 'chest_open_golden_3'] };
   function carPoint(): { x: number; y: number } | null {
@@ -875,7 +874,6 @@ function make(h: Host) {
     try {
       const current=h.position?.();
       const burst = current && metresTo(current,t)<90 ? layer.burst(t) : Promise.resolve();                         // on the map: a bounce, the lid flies off, gems arc out around the car
-      void openingSound(h.audio(), t.rarity);               // thunk, chime, fanfare
       const counter = h.stage.querySelector('#nstars') as HTMLElement | null, before = Number(counter?.textContent) || 0, n = c.gems[t.rarity];
       const got = h.gems('map:' + enc, n, 'discovery', t.type + (t.rarity === 'common' ? '' : ':' + t.rarity));
       e.gems = got ? n : 0;
@@ -895,12 +893,12 @@ function make(h: Host) {
         await Promise.all([shown, Promise.race([h.clip(one(REACT[t.rarity])), wait(REVEAL_MS + 900 - 650)])]);   // Juniper reacts
         lastOpening.game = Math.round(performance.now() - t0);
       };
-      const played = await chest(t.rarity, enc, e, plan.mode==='expedition'?encounter(plan,t.type,G?.saved.get()??{},new Date(),h.rand,voicedGame)?.game:undefined, undefined, true, undefined, undefined, opener);
+      const played = await chest(t.rarity, enc, e, plan.mode==='expedition'?encounter(plan,t.type,G?.saved.get()??{},new Date(),h.rand,id=>id!=='sound'&&voicedGame(id))?.game:undefined, undefined, true, undefined, undefined, opener);
       e.kind = 'map'; e.id = t.id;
       if (!played) { const p = prize as (Item & { weight: number }) | null; if (p) { show('map', p.text, { art: (p.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' }); await h.clip(p.voice.say); } await wait(800); }
       await burst;
       const friend=advance(h.stage);
-      if(friend){celebrate(h.stage,friend);if(!h.guiding?.()&&!h.quiet())flourish(h.audio(),'buddy');}
+      if(friend){celebrate(h.stage,friend);}
     } finally { redraw(); }
   }
   async function follow(what: string, enc: string, e: Played) {
@@ -908,7 +906,7 @@ function make(h: Host) {
       const c = chestDue!; chestDue = null;
       show('map', 'A chest!', { art: ICON[c.rarity], golden: c.rarity === 'golden' }); e.kind = 'chest';
 
-      if (!await chest(c.rarity, enc, e, c.game, c.item, c.words !== false && c.answers !== 'fallback', c.answers, c.pool)) { show('map', 'Chest games are off', { sub: 'Turn on the chestGames flag.' }); await wait(1500); }
+      if (!await chest(c.rarity, enc, e, c.game, c.item, c.words !== false && c.answers !== 'fallback', c.answers, c.pool, undefined, c.round)) { show('map', 'Chest games are off', { sub: 'Turn on the chestGames flag.' }); await wait(1500); }
       return;
     }
     if (what === 'find') {
@@ -918,17 +916,6 @@ function make(h: Host) {
       return;
     }
     if (what === 'drive') { const r = drivePending!; drivePending = null; e.kind = 'drive'; await driveInto(r); return; }
-    if (what === 'near') {   // a remark on the approach, never a direction
-      const t = mapNear!.t; mapNear = null; e.kind = 'near'; e.id = t.id;
-      show('map', 'Sparkles nearby…', { art: ICON[t.rarity], sub: t.rarity !== 'common' && t.name ? t.name : '' }); q('.chip').textContent = 'Treasure nearby';
-      await h.clip(one(NEAR.filter(id=>!h.canSay||h.localReader?.()||h.canSay(id)))); await wait(400); return;
-    }
-    if (what === 'shiny') {
-      const t = mapShiny!; mapShiny = null; e.kind = 'shiny'; e.id = t.id;
-      show('map', 'Something shiny!', { art: ICON[t.rarity], sub: t.name ?? '' });   // a remark, never a direction
-      await h.clip(['park', 'playground', 'library', 'museum'].includes(t.type) && (!h.canSay||h.localReader?.()||h.canSay('shiny_'+t.type)) ? 'shiny_' + t.type : 'shiny_any');
-      await wait(600); return;
-    }
     if (what === 'streak') {
       streakDue = false; streaks++;
       h.car?.classList.add('sx-glow'); setTimeout(() => h.car?.classList.remove('sx-glow'), 9000);
@@ -999,7 +986,8 @@ function make(h: Host) {
       if (!it || it.data.kind==='world') return 'skipped';
       if(plan.mode==='cruise')nextGame=h.now();
       // A silent dare can otherwise occupy a full minute without any instructions.
-      if(G?.on() && plan.mode==='adventure' && h.canSay && !h.localReader?.() && !h.canSay(it.voice.say) && it.data.sound!=='fart'){
+      if(G?.on() && plan.mode==='adventure' && (['voice','shout','dare'].includes(String(it.data.kind))||
+        (it.data.kind==='wyr'&&h.canSay&&!h.localReader?.()&&!h.canSay(it.voice.say)))){
         const cfg=configFrom(G.config() as any);
         const turn=conversation(recordedPair,game=>cfg.enabled?.[game]!==false);
         if(turn){
@@ -1008,12 +996,13 @@ function make(h: Host) {
           try{
             for(const suffix of ['a','b']){
               if(h.quiet())break;
-              const key=id+suffix, original=G.line(key)!, text=quizText(key,original);
+              const key=game==='chat'?'mg_chat_'+(suffix==='a'?'q':'more')+id.slice(-1):id+suffix;
+              const original=G.line(key)!, text=quizText(key,original);
               show('wyr',text,{art:game==='fact'?'🔎':game==='alien'?'👽':'🪐',golden:s.golden});
-              q('.chip').textContent=library[game as keyof typeof library];
+              q('.chip').textContent=game==='chat'?'Family stories':library[game as keyof typeof library];
               h.say(q('.chip').textContent!);
               if(original===text||!await readPrompt(text,()=>!h.turnSpeaking?.()&&!h.quiet()))await h.clip(key);
-              const end=Date.now()+(suffix==='a'?ms:1600);
+              const end=Date.now()+(suffix==='a'?ms:game==='chat'?8000:1600);
               if(suffix==='a'&&h.localSpeech?.()&&!h.turnSpeaking?.()&&!h.quiet()){
                 const v=h.v?.();
                 if(v){
@@ -1035,6 +1024,7 @@ function make(h: Host) {
           }finally{hide();h.say('Watching for treasure');}
           return 'done';
         }
+        return 'skipped';
       }
       const d = it.data as D, e: Played = { at: h.now(), category: s.category, id: it.id, kind: d.kind, golden: s.golden };
       played.push(e);
@@ -1069,6 +1059,9 @@ function make(h: Host) {
   h.bus.on('MOTION_CHANGED', e => { if (e.state === 'moving') { sched.hold(e.at + watch.moving()); held = Math.max(held, e.at + watch.moving()); } });
 
   return {
+    inspire(kind:string){
+      if(plan.mode==='adventure'&&!h.quiet())routeDirector.inspire(kind,h.now());
+    },
     rideStats:stats.read,
     scheduler: sched,
     question: (now: number) => { if (h.quiet()) return false; const s = due(now); return !!s && s.category === 'question'; },

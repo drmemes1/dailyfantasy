@@ -147,7 +147,7 @@ const Front = (() => {
       loadPhone: on('onDeviceListening') ? GrooEngine.loadPassenger : undefined,
       checkVoice: on('onDeviceListening') ? checkVoice : undefined,
       mic: E.saved.get('mic') !== 'off', onMic: v => { cancelCheck(); if(!v)window.GrooPassenger?.stop(); v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
-      silly: on('surprises') ? E.saved.get('surprises').silly !== 'off' : null, onSilly: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), silly: v ? 'on' : 'off' }); drawGrown(); },
+      silly: on('surprises') ? E.saved.get('surprises').silly === 'on' : null, onSilly: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), silly: v ? 'on' : 'off' }); drawGrown(); },
       welcome: on('welcomeTiers'), onWelcome: a => GrooEngine.loadWelcome().then(w => w[a](E.saved)),
       tester: (t => t || on('accounts') || on('devicePairing') ? t : null)((E.saved.get('tester').until || 0) > Date.now()),   // tester mode
       treasures: on('surprises') ? E.saved.get('surprises').treasures || 'everywhere' : null, onTreasures: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), treasures: v }); drawGrown(); },
