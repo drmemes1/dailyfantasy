@@ -467,7 +467,9 @@ module.exports = [
     await p.fill('#libsearch', 'cow make');
     await p.waitForFunction(() => document.querySelectorAll('#libgrid tbody tr').length === 1);
     await p.click('#libgrid tbody tr button.more');
-    c.ok(/^Readiness\s*Missing\s*no category$/.test((await p.textContent('.modal .readiness')).trim()), 'a recorded question from the game is only missing its category: ' + (await p.textContent('.modal .readiness')));
+    c.ok(await p.inputValue('#f-category_id') === 'animals' &&
+      /^Readiness\s*Ready: nothing missing\.$/.test((await p.textContent('.modal .readiness')).trim()),
+      'the recorded cow question is categorized as animals and ready to play');
     await p.click('.modal footer button');
 
     // Configuration: range checked, note required, history kept, rollback works; locked keys can't change.
