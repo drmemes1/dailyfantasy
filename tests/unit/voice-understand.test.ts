@@ -80,3 +80,13 @@ describe('how do I play? (docs/WELCOME.md)', () => {
     expect(command('I think it plays music')).toBeNull();
   });
 });
+
+describe('family answers',()=>{
+  test.each([
+    ['our team answer is blue whale','blue whale'],['we all think wood pecker','woodpecker'],
+    ['icecream','ice cream'],['eight eight eight','eight'],['blue whale blue whale','blue whale'],
+    ['a dog, actually a dolphin','dolphin'],['false','false'],['turn right','right'],
+  ])('%s matches %s',(h,a)=>expect(ans(h,a)).toBe('right'));
+  test.each([['not a whale','whale'],['red, I mean blue','red'],['four or five','four'],['true','false']])
+    ('%s does not earn %s',(h,a)=>expect(ans(h,a)).not.toBe('right'));
+});

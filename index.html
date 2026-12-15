@@ -527,7 +527,7 @@ function drawMicMenu(){
   button.style.display=ok||micOff()?'none':'flex';
   button.disabled=micPending;
   button.textContent=micPending?'Waiting for permission…':micFailure||mic?'Retry microphone':'Enable microphone';
-  const reason=micOff()?'Microphone off in Grown-ups. Enable it there before your next ride.':
+  const reason=window.GrooPassenger?.ready()?'Passenger phone paired for trivia.':micOff()?'Microphone off in Grown-ups. Enable it there before your next ride.':
     micPending?'Allow microphone access in the browser.':micFailure||
     (micSilent?'No signal. Retry while parked.':mic&&!mic.active()?'Microphone disconnected.':
     !mic?'This ride started without microphone access. Enable it for spoken answers.':micStatus());
@@ -652,11 +652,44 @@ async function treasure(enc){
   }
   card('ask',{st:listenLabel()});
   const expect={answer:q.a,accept:q.accept};
-  let r=await hear(11000,expect,who,enc&&enc.id,q.vq);
+  expect.age=youngest(audience(who));
+  const ask=async(ms,canRepeat=true)=>{
+    const phone=window.GrooPassenger;
+    if(phone?.ready()&&!micOff()&&!Together.quiet()){
+      card('ask',{st:'Passenger phone listening…'});
+      const result=await phone.ask(q.id,ms);
+      if(result?.command==='repeat'&&canRepeat&&!Together.quiet()&&!guidance?.speaking()){
+        await clip('v_again');await clip(q.vq);return ask(ms,false);
+      }
+      if(result)return result;
+      card('ask',{st:listenLabel()});
+    }
+    return hear(ms,expect,who,enc&&enc.id,q.vq);
+  };
+  let r=await ask(11000);
   const aiOn=Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
     encounter:{kind:'treasure',question:q.q,answer:q.a,accept:q.accept,fact:factOf(q)}});
-  // "Can I have a hint?": one clue without the answer, then one more try.
-  if(aiOn&&r.kind==='command'&&r.command==='hint'){const h=await turn('hint','',0);if(h){await juniper(h.say);card('ask',{st:'Listening. Say your answer out loud.'});r=await hear(11000,expect,who,enc&&enc.id,q.vq)}}
+  // One bounded retry. Never reopen a silent mic, interrupt guidance or retry a skip.
+  const hint=r.kind==='command'&&r.command==='hint';
+  const retry=r.kind==='unclear'&&r.spoke&&!r.silentMic&&r.why==='no words recognized';
+  const partial=r.kind==='answer'&&r.verdict==='close';
+  if((hint||partial||retry)&&!r.silentMic&&!Together.quiet()&&!guidance?.speaking()){
+    const h=hint&&aiOn?await turn('hint','',0):null;
+    const first=q.a.replace(/^(a|an|the) /i,'').match(/^[a-z]/i)?.[0]?.toUpperCase();
+    const clue=h?.say||(hint&&first?'The first letter is '+first+'.':partial?'Almost! Can you give me the whole answer?':'One more try. Say it together!');
+    card('ask',{st:clue});
+    const ok=h?await juniper(clue):hint&&first&&await reader?.readPrompt(clue,()=>!Together.quiet()&&!guidance?.speaking());
+    if(!h&&!ok&&!Together.quiet()&&!guidance?.speaking()){
+      card('ask',{st:hint&&first?clue:'One more try'});
+      await clip('v_again');
+      if(!Together.quiet()&&!guidance?.speaking())await clip(q.vq);
+    }
+    if(!Together.quiet()&&!guidance?.speaking()){
+      card('ask',{st:listenLabel()});
+      const second=await ask(7000);
+      if(!partial||second.kind==='command'||second.verdict==='right')r=second;
+    }
+  }
   // Praise only: right gets "You got it!", nearly gets "So close!", anything else is still a good guess.
   let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
   // Words the device could not settle ("the thing that swims and is really really big"): Juniper judges by meaning.
@@ -857,7 +890,7 @@ $('#leavegame').onclick=async()=>{
   try{
     await E.saved.flush();
     if(!canLeave())return;
-    micRequest++;mic?.close();onDev?.unload();clearDirections();
+    window.GrooPassenger?.stop();micRequest++;mic?.close();onDev?.unload();clearDirections();
     location.reload();
   }finally{$('#leavegame').disabled=false}
 };
@@ -1002,6 +1035,7 @@ $('#endroute').onclick=()=>{if(parked())clearDirections()};
 window.addEventListener('pagehide',clearDirections);
 async function start(route,auto=false){
   passiveRide=auto;
+  if(auto||micOff()||!window.GrooPassenger?.ready())window.GrooPassenger?.stop();
   // Start the audio context inside the actual tap before doing any asynchronous work.
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   // Ask from the Start tap, before any network awaits lose the browser gesture.
