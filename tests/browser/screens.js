@@ -875,11 +875,19 @@ module.exports = [
     c.ok(Math.abs(px - 2) < 0.05, `drawn at the device's pixels, capped at 2 (${px.toFixed(2)})`);
     const attr = await p.$eval('.maplibregl-ctrl-attrib', e => { const r = e.getBoundingClientRect(); return { r: r.right, vis: r.width > 0 && getComputedStyle(e).visibility !== 'hidden', text: e.textContent }; });
     c.ok(attr.vis && attr.r <= 1280 && /OpenStreetMap/.test(attr.text), 'the full map credit is on screen, inside the right edge');
-    // The answer card is compact (at most 40% of the screen's width); the question card keeps its size.
-    const w = await p.evaluate(() => { card('answer', { a: 'Water', fact: 'Bridges help us cross rivers and bays.' }); const k = document.querySelector('#card'); k.classList.add('on'); return k.getBoundingClientRect().width; });
-    c.ok(w <= 1280 * 0.4 + 1, `the answer card is compact (${Math.round(w)} px of 1280)`);
-    const q = await p.evaluate(() => { card('ask', { q: 'What is under the bridge?' }); return document.querySelector('#card').getBoundingClientRect().width; });
-    c.ok(q > 1280 * 0.6, 'the question card keeps its size');
+    // Both states must leave the vehicle visible, including a long wrapped prompt.
+    const cards = await p.evaluate(() => {
+      const k = document.querySelector('#card');
+      k.classList.add('on');
+      const car = document.querySelector('#car').getBoundingClientRect();
+      return ['answer','ask'].map(state=>{
+        card(state,{q:'Which animal has the longest neck and eats leaves from the tops of tall trees?',a:'Giraffe',fact:'A giraffe has seven neck bones, just like you.'});
+        const r=k.getBoundingClientRect();
+        return {width:r.width,clear:car.width>0&&r.left>=0&&r.top>=0&&r.right+12<car.left&&k.scrollWidth<=k.clientWidth+1};
+      });
+    });
+    c.ok(cards[0].width<=1280*.4+1 && cards[0].clear,'compact answer clears the vehicle');
+    c.ok(cards[1].width>=400 && cards[1].clear,'the question wraps beside the vehicle without clipping');
     const car = await p.$eval('#car', e => { const r = e.getBoundingClientRect(); return (r.top + r.height / 2) / innerHeight; });
     c.ok(car > 0.6 && car < 0.75, `the car sits in the lower third (${car.toFixed(2)} of the height)`);
     c.ok(p.errs.length === 0, 'no script or style errors ' + p.errs.join(' | '));
