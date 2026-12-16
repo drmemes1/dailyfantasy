@@ -76,12 +76,15 @@ teams.round=(n,p,ctx)=>{
 };
 const fact=activity('fact','True or False?','🔎',9,9);
 fact.pick=ctx=>pickOne(ctx.rand,ctx.players?.some(p=>p.level==='hard')?[3,5,6,7,8]:[1,2,3,4,6,9]);
-const bingo=activity('bingo','Real-World Bingo','👀',4,10);
+const bingo=activity('bingo','Real-World Bingo','👀',7,10);
 const boardRows=[
   [['yellow car','yellow vehicle'],['bird','pigeon','crow'],['triangle','triangular']],
   [['bridge'],['tree'],['blue sign']],
   [['circle','round'],['red'],['tall','taller','building','tower']],
   [['yellow'],['circle','round'],['truck','bus','lorry','six wheels']],
+  [['window','windows'],['wheel','wheels','tire'],['green']],
+  [['shadow','shadows'],['roof','rooftop'],['white']],
+  [['number','numbers'],['letter','letters'],['arrow','arrows']],
 ];
 const boardRound=bingo.round;
 bingo.round=(n,p,ctx)=>{
@@ -94,8 +97,8 @@ bingo.round=(n,p,ctx)=>{
     return {done,caption:done?'Bingo! All three!':found.size?found.size+' of 3 spotted • Keep looking!':undefined};
   }};
 };
-bingo.pick=ctx=>ctx.nearby().some(p=>p.kind==='bridge')?2:pickOne(ctx.rand,[1,2,3,4]);
-const alien=activity('alien','Explain It to Groo','👽',6,15);
+bingo.pick=ctx=>ctx.nearby().some(p=>p.kind==='bridge')?2:pickOne(ctx.rand,boardRows.map((_,i)=>i+1));
+const alien=activity('alien','Explain It to Groo','👽',notes.length,15);
 alien.pick=ctx=>{
   const rounds=notes.map((_,i)=>i+1);
   const fresh=rounds.filter(i=>!ctx.saved.sets?.earth?.includes(notes[i-1].id));
@@ -104,7 +107,7 @@ alien.pick=ctx=>{
 alien.prize=n=>({kind:'card',set:'earth',id:notes[n-1].id,name:notes[n-1].name+' page',art:'👽',of:notes.length});
 const alienRound=alien.round;
 alien.round=(n,p,ctx)=>{
-  if(ctx.results.length===1)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:text=>{
+  if(ctx.results.length===1&&!ctx.saved.sets?.earth?.length)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:text=>{
     const count=text.match(/[a-z]+(?:['’][a-z]+)*/gi)?.length??0;
     return count===3?{caption:'Three words! Ready for the captain.'}:{};
   },caption:'A message for the captain',prompt:'mg_alien_reply',reveal:'mg_alien_captain'};

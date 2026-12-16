@@ -54,3 +54,4 @@ export async function script(id:string){
     .then(r=>r.ok?r.json():{}).catch(()=>({}));
   return (await lines)[id]??'';
 }
+export {followup} from './followup';

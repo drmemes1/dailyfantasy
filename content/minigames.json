@@ -1965,6 +1965,54 @@
       "card": "Which was trickiest? A yellow wheel can count twice.",
       "say": "Which was trickiest? A yellow wheel can count twice."
     },
+    "mg_bingo_5a": {
+      "card": "Passengers, spot a window, a wheel and something green.",
+      "say": "Passengers, spot a window, a wheel and something green."
+    },
+    "mg_bingo_5b": {
+      "card": "Can all three belong to one green bus?",
+      "say": "Can all three belong to one green bus?"
+    },
+    "mg_bingo_6a": {
+      "card": "Find a shadow, a roof and something white.",
+      "say": "Find a shadow, a roof and something white."
+    },
+    "mg_bingo_6b": {
+      "card": "Bonus mystery! What made that shadow?",
+      "say": "Bonus mystery! What made that shadow?"
+    },
+    "mg_bingo_7a": {
+      "card": "Spot a number, a letter and an arrow.",
+      "say": "Spot a number, a letter and an arrow."
+    },
+    "mg_bingo_7b": {
+      "card": "Now make up a secret code with the number and letter.",
+      "say": "Now make up a secret code with the number and letter."
+    },
+    "mg_alien_7a": {
+      "card": "Why do humans carry tiny roofs on sticks when it rains?",
+      "say": "Why do humans carry tiny roofs on sticks when it rains?"
+    },
+    "mg_alien_7b": {
+      "card": "An umbrella! I was about to build mine a front door.",
+      "say": "An umbrella! I was about to build mine a front door."
+    },
+    "mg_alien_8a": {
+      "card": "Why do humans wave when they see a friend?",
+      "say": "Why do humans wave when they see a friend?"
+    },
+    "mg_alien_8b": {
+      "card": "So it means hello AND goodbye? I may have just ended a meeting.",
+      "say": "So it means hello AND goodbye? I may have just ended a meeting."
+    },
+    "mg_alien_9a": {
+      "card": "Why does Earth have a whole room just for washing socks?",
+      "say": "Why does Earth have a whole room just for washing socks?"
+    },
+    "mg_alien_9b": {
+      "card": "A washing machine! I thought the socks were training for space travel.",
+      "say": "A washing machine! I thought the socks were training for space travel."
+    },
     "mg_mystery_again": {
       "card": "The crystal is safe. Play detective again and see who remembers the clues.",
       "say": "The crystal is safe. Play detective again and see who remembers the clues."

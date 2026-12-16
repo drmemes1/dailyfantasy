@@ -171,6 +171,8 @@ const Front = (() => {
   // Setup opens without a location prompt. With existing GPS permission, pause
   // on observed movement and keep that pause through signal loss until parked.
   let watch = null, lockTimer = null, paused = false, gearUntil = 0, car = null;
+  window.GrooTeslaImport=()=>on('teslaLink')&&window.GrooCloud?.link?.()?.token
+    ? async()=> (await tesla())?.car.route() : null;
   function tesla() {
     if (!on('teslaLink')) return Promise.resolve(null);
     const token = () => { const l = window.GrooCloud && GrooCloud.link && GrooCloud.link(); return l && l.token ? 'Device ' + l.token : null; };

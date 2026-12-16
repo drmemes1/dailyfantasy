@@ -1,5 +1,6 @@
 import { cue, speaker } from './cues';
 import { delayLabel, liveUpdates } from './live';
+import {routeChests} from '../surprises/missions';
 import { distance, duration, match, type Route } from './route';
 import type { Fix } from '../engine/world';
 type MapView = {
@@ -11,6 +12,7 @@ type MapView = {
   removeLayer(id:string):void; removeSource(id:string):void; getLayer(id:string):unknown;
 };
 
+let revision=0;
 export function guide(route: Route, end?:()=>void) {
   const panel = document.createElement('div');
   panel.id = 'guidance';
@@ -19,6 +21,7 @@ export function guide(route: Route, end?:()=>void) {
   const title = panel.querySelector('strong')!, details = panel.querySelector('span')!;
   const line = 'groo-route', updates = liveUpdates();
   let voice = speaker(!!route.spoken), candidate:Route|undefined, removed=false;
+  let version=++revision,matched=false;
   let along = 0, last = 0, done = false, map: MapView | null = null;
   let finish:ReturnType<typeof setTimeout>|undefined;
   function erase() {
@@ -60,7 +63,7 @@ export function guide(route: Route, end?:()=>void) {
     draw(view);
     if (!fix || fix.accuracy > 40 || document.hidden) {
       voice.stop();updates.cancel();candidate=undefined;
-      title.textContent = 'Waiting for GPS'; details.textContent = 'Game continues · Turns resume with GPS'; return;
+      matched=false;title.textContent = 'Waiting for GPS'; details.textContent = 'Game continues · Turns resume with GPS'; return;
     }
     const point:[number,number]=[fix.lon,fix.lat];
     let hit = match(route,point,along,last ? Math.max(120,(fix.at-last)*.06) : Infinity);
@@ -69,7 +72,7 @@ export function guide(route: Route, end?:()=>void) {
       const fresh=match(candidate,point,0,1000);
       if(fresh && candidate.live && Date.now()-candidate.live.checked<10000 && fix.accuracy<=30){
         erase();voice.stop();
-        route={...candidate,spoken:route.spoken};voice=speaker(!!route.spoken);hit=fresh;draw(view);
+        version=++revision;route={...candidate,spoken:route.spoken};voice=speaker(!!route.spoken);hit=fresh;draw(view);
       }
       candidate=undefined;
     }
@@ -82,12 +85,12 @@ export function guide(route: Route, end?:()=>void) {
     if(route.live)updates.tick(route,fix,hit?.remaining??null,r=>{candidate=r;});
     if (!hit) {
       voice.stop();
-      title.textContent = updates.busy()?'Finding a new route…':'Off route';
+      matched=false;title.textContent = updates.busy()?'Finding a new route…':'Off route';
       details.textContent = !route.live?'Return to route · No new location sent':
         updates.failed()||navigator.onLine===false?'Rerouting unavailable · Follow signs':'Checking GPS · Follow signs';
       return;
     }
-    along = hit.along; last = fix.at;
+    matched=true;along = hit.along; last = fix.at;
     const stage = cue(hit.remaining,fix.mph || 0);
     if (stage && !document.querySelector('#card.listening,#beat.listening')) {
       const ahead = hit.remaining < 9 ? '' : 'In ' + distance(hit.remaining).replace(' ft',' feet').replace(' mi',' miles') + ', ';
@@ -99,5 +102,5 @@ export function guide(route: Route, end?:()=>void) {
     const traffic=route.live?' · TomTom · '+(stale?'Last estimate':delayLabel(route.live.delay)):'';
     details.textContent = distance(hit.left) + ' left · ' + duration(hit.seconds) + ' · ETA ' + eta + traffic;
   }
-  return { update, remove, speaking:()=>voice.speaking() };
+  return { update, remove, chests:()=>matched&&!removed&&!done?routeChests(route,along,version):[], speaking:()=>voice.speaking() };
 }

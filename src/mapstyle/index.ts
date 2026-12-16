@@ -322,7 +322,7 @@ const CSS = `
 #game.mapv2.night .m2moon.on{opacity:1}
 .poi.m2up .pn{order:-1}
 @media (min-width:900px){
- #game.mapv2 #card.answered{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:40%;padding:18px 24px;gap:16px;bottom:36px;border-radius:26px}
+ #game.mapv2 #card.answered{max-width:40%;padding:18px 24px;gap:16px;bottom:36px;border-radius:26px}
  #game.mapv2 #card.answered .av{width:64px;height:64px;border-width:3px}#game.mapv2 #card.answered .av svg{width:48px;height:48px}
  #game.mapv2 #card.answered .txt{gap:4px}#game.mapv2 #card.answered #q{font-size:15px}
  #game.mapv2 #card.answered #anstext{font-size:28px}#game.mapv2 #card.answered #ansrow svg{width:28px;height:28px}

@@ -240,7 +240,7 @@ insert into public.collectibles (id, name, category_id, fact, rarity, habitats, 
 ('c-woodpecker', 'Woodpecker', 'wildlife', 'A woodpecker drums on trees with its beak to find bugs and to talk to other woodpeckers.', 'uncommon', array['forest', 'park']::text[], '{}'::text[], '{}'::jsonb, '🪶', 'What does a woodpecker tap with?', 'Its beak', 'Lives in woods and parks', 'Tap tap tap tap!', 'ai', array['ai 2026-12-08']::text[], 'published')
 on conflict (id) do nothing;
 
--- 931 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
+-- 943 Library items: place facts, surprise beats (gag, dare, voice, wyr, shout) and Juniper's lines.
 insert into public.content_items (id, type, level, data, origin, reviewed, status) values
 ('place-airport', 'fact', null, '{"fact": "Airports are where airplanes take off and land on long, flat runways. People in the control tower help every plane take turns safely.", "plain": "An airport", "spot": "I spy an airport! Maybe we will see a plane. You discovered an airport."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('place-bridge', 'fact', null, '{"fact": "Bridges let roads and paths cross over rivers, valleys and even other roads. Some bridges hang from strong steel cables, and some stand on big stone arches.", "plain": "A bridge", "spot": "We are going over a bridge! You discovered a bridge."}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -500,6 +500,12 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('mg_alien_5b', 'line', null, '{"say": "Is that how Earthlings order more biscuits?"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_alien_6a', 'line', null, '{"say": "What happens at a birthday party?"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_alien_6b', 'line', null, '{"say": "You set a cake on fire and then sing to it?"}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_alien_7a', 'line', null, '{"say": "Why do humans carry tiny roofs on sticks when it rains?"}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_alien_7b', 'line', null, '{"say": "An umbrella! I was about to build mine a front door."}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_alien_8a', 'line', null, '{"say": "Why do humans wave when they see a friend?"}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_alien_8b', 'line', null, '{"say": "So it means hello AND goodbye? I may have just ended a meeting."}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_alien_9a', 'line', null, '{"say": "Why does Earth have a whole room just for washing socks?"}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_alien_9b', 'line', null, '{"say": "A washing machine! I thought the socks were training for space travel."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_alien_captain', 'line', null, '{"say": "The captain says, “Perfectly clear.” He’s writing it on his hat."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_alien_clean', 'line', null, '{"say": "A cleaning ritual! Does it work on a spaceship covered in jam?"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_alien_finish', 'line', null, '{"say": "I shall report this discovery to my planet!"}'::jsonb, 'team', '{}'::text[], 'published'),
@@ -516,6 +522,12 @@ insert into public.content_items (id, type, level, data, origin, reviewed, statu
 ('mg_bingo_3b', 'line', null, '{"say": "Show us how big that tall thing was with your voice!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_bingo_4a', 'line', null, '{"say": "Look for something yellow, a circle and a vehicle with more than four wheels."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_bingo_4b', 'line', null, '{"say": "Which was trickiest? A yellow wheel can count twice."}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_bingo_5a', 'line', null, '{"say": "Passengers, spot a window, a wheel and something green."}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_bingo_5b', 'line', null, '{"say": "Can all three belong to one green bus?"}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_bingo_6a', 'line', null, '{"say": "Find a shadow, a roof and something white."}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_bingo_6b', 'line', null, '{"say": "Bonus mystery! What made that shadow?"}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_bingo_7a', 'line', null, '{"say": "Spot a number, a letter and an arrow."}'::jsonb, 'team', '{}'::text[], 'published'),
+('mg_bingo_7b', 'line', null, '{"say": "Now make up a secret code with the number and letter."}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_bingo_finish', 'line', null, '{"say": "Every little find counts!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_bingo_intro', 'line', null, '{"say": "Passengers, spot three things together. Call bingo for a full row!"}'::jsonb, 'team', '{}'::text[], 'published'),
 ('mg_box_1a', 'line', null, '{"say": "I have teeth but I never bite."}'::jsonb, 'team', '{}'::text[], 'published'),
