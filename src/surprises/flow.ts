@@ -15,7 +15,7 @@ export function familyGaps(config: unknown) {
 // Never pick a setup without its punchline. Only keep line IDs for this ride.
 export function numberedRounds(id:string,hard:boolean){
   if(id==='fact')return hard?[3,5,6,7,8]:[1,2,3,4,6,9];
-  const count:Record<string,number>={rather:5,sound:8,teams:3,box:6,bingo:4,alien:6};
+  const count:Record<string,number>={rather:5,sound:8,teams:3,box:6,bingo:7,alien:9};
   return Array.from({length:count[id]??0},(_,i)=>i+1);
 }
 
@@ -23,7 +23,7 @@ export function conversationDeck(rand:()=>number,used=new Set<string>()) {
   let last='';
   const freshPairs=(available:(id:string)=>boolean, enabled:(game:string)=>boolean)=>{
     const pairs: {id:string; game:string; ms:number}[]=[];
-    for (const [game,count,ms] of [['rather',5,16000],['fact',9,9500],['alien',6,14000]] as const) {
+    for (const [game,count,ms] of [['rather',5,16000],['fact',9,9500],['alien',9,14000]] as const) {
       if (!enabled(game)) continue;
       for(let i=1;i<=count;i++){
         const id='mg_'+game+'_'+i;

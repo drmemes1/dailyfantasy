@@ -2,7 +2,7 @@ import {available,trafficRoute,delayLabel} from './live';
 import { localVoice } from './cues';
 import { RouteArt } from './RouteArt';
 import { useEffect, useRef, useState } from 'react';
-import { directions, distance, duration, search, type Destination, type Route } from './route';
+import { valid, directions, distance, duration, search, type Destination, type Route } from './route';
 
 import type { Fix } from '../engine/world';
 
@@ -36,6 +36,20 @@ export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>bo
     window.addEventListener('pagehide', leave);
     return () => { clearTimeout(timer.current); active.current?.abort(); window.removeEventListener('pagehide', leave); };
   }, []);
+  const fromCar=(window as Window & {GrooTeslaImport?:()=>null|(()=>Promise<{destination:string|null;lat:number|null;lon:number|null}|null|undefined>)}).GrooTeslaImport?.();
+  async function importDestination(){
+    if(!fromCar||!allowed||busy||document.hidden)return;
+    reset();working(true);say('Checking Tesla destination…');
+    const work=new AbortController();active.current=work;
+    try{
+      const car=await fromCar();
+      if(work.signal.aborted||document.hidden)return;
+      if(!car||car.lon==null||car.lat==null||!valid([car.lon,car.lat]))throw Error();
+      const label=car.destination?.trim()||'Tesla destination';
+      await lookup({label,point:[car.lon,car.lat]},'Tesla destination');
+    }catch{if(!work.signal.aborted)say('No Tesla destination available. Enter a place below.');}
+    finally{if(active.current===work){working(false);active.current=null;}}
+  }
   async function lookup(dest?: Destination, query=text) {
     clearTimeout(timer.current);
     if (!dest && busy) return;
@@ -99,13 +113,15 @@ export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>bo
             onChange={e=>{reset();setLive(e.target.checked);}}/>Live GPS · Traffic and automatic rerouting</label>
           <small>Use TomTom instead for this trip. It receives your position and destination at selection, on missed turns and about every five minutes for traffic. TomTom may log these requests.</small>
         </div>}
+        {fromCar&&allowed&&<><button type="button" disabled={busy} onClick={importDestination}>Use Tesla destination</button>
+          <small>Requests your linked car’s destination through Groo and previews a separate route with the selected provider.</small></>}
         <div className="gps-field">
           <label htmlFor="destination">Destination</label>
           <div style={{display:'flex',gap:8,marginTop:openMap?0:6}}>
             <input type="text" role="combobox" aria-autocomplete="list" aria-expanded={!!choices.length} aria-controls="gps-options"
               aria-activedescendant={cursor>=0?'place-'+cursor:undefined} id={expanded?"destination":"map-destination"} aria-label="Search destination"
               onFocus={()=>{if(!expanded && openMap?.())expand(true);}} autoComplete="off" spellCheck={false}
-              style={{flex:1,minWidth:0,width:'100%',boxSizing:'border-box'}} placeholder={expanded?"Place or address, city":"Where to?"} enterKeyHint="search" maxLength={180}
+              style={{flex:1,minWidth:0,width:'100%',boxSizing:'border-box'}} placeholder={expanded?"Place or address, city":"GPS · Set destination"} enterKeyHint="search" maxLength={180}
               value={text} onChange={e=>{reset();type(e.target.value);}}
               onKeyDown={e=>{
                 if(e.nativeEvent.isComposing)return;

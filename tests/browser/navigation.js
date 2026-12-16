@@ -41,8 +41,17 @@ module.exports = [['trip GPS consent and cleanup', async (b,U,c) => {
     await p.evaluate(()=>E.world.push({lat:pos.la,lon:pos.lo,speed:12,heading:90,accuracy:7,at:T()}));
     c.ok(!await p.$('#destination') && !await p.isVisible('#ridegps') && !p.errs.length,'motion dismisses planning and locks GPS controls');
     calls.length=0;
-    await p.reload();await home(p);await p.click('#directions');
+    await p.reload();await home(p);
+    await p.evaluate(()=>{window.carReads=0;window.GrooTeslaImport=()=>async()=>{
+      window.carReads++;return {lat:37.812,lon:-122.4743,destination:'Mock destination'};
+    };});
+    await p.click('#directions');
     c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination') && calls.length===0,'consent and destination reset');
+    const useCar=p.getByText('Use Tesla destination');
+    c.ok(!await useCar.count()&&!await p.evaluate(()=>window.carReads),'linked car is never queried on open');
+    await p.check('#gpsconsent');await useCar.click();
+    await p.getByText('Start guided ride').waitFor({timeout:12000});
+    c.ok(await p.evaluate(()=>window.carReads===1)&&calls.length===1&&calls[0].includes('routing.openstreetmap.de')&&!calls[0].includes('Mock'),'explicit import previews coordinates without searching for the name');
   } finally {await p.close();}
 }]];
 module.exports.push(['Garage wrap purchase',async(b,U,c)=>{
