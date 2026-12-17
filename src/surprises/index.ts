@@ -1,3 +1,5 @@
+import {familyKeys} from '../minigames/family-deck';
+import {rotation} from './rotation';
 import {notes} from '../minigames/earth';
 import {choiceFollowUp,reaction,remaining,stopTurn} from '../minigames/companion';
 import {headphones,soundStyle} from './sound-card';
@@ -49,6 +51,8 @@ export { scatter, reached, reachedAlong, spotted, whereIs, DEFAULTS as TREASURE_
 export interface Rider { id: string; name: string; away?: boolean; band?: string; driver?: boolean; joins?: boolean }
 import {missionPicker} from './missions';
 export interface Host {
+  promptHistory?:string[];
+  savePrompts?:(ids:string[])=>void;
   routeChests?:()=>Treasure[];
   chestQuestion?:(id:string)=>Promise<unknown>;
   bus: EventBus;
@@ -275,7 +279,8 @@ function make(h: Host) {
     else if(['finish','invent','chat','rather','alien'].includes(game))routeDirector.connect(words,h.now(),game);
   }
   const heardPrompts=new Set<string>();
-  const conversation=conversationDeck(h.rand,heardPrompts);
+  const history=rotation(h.promptHistory??[],ids=>h.savePrompts?.(ids));
+  const conversation=conversationDeck(h.rand,heardPrompts,history);
   const G = h.games ?? gameEnv();
   let cup=startCup();
   const scoreboard=document.createElement('aside');
@@ -331,6 +336,7 @@ function make(h: Host) {
     grooArt();
   }
   function audible(id:string,n:number){
+    if(id==='rather'||id==='chat')return familyKeys(id,n).every(playablePair);
     if(!h.canSay||h.localReader?.()||!['alien','bingo'].includes(id))return true;
     return ['a','b'].every(part=>h.canSay!('mg_'+id+'_'+n+part));
   }
@@ -345,7 +351,8 @@ function make(h: Host) {
     usedReplies.add(id);
     return true;
   }
-  const canConverse=()=>!!G?.on()&&plan.mode==='adventure'&&conversation.hasNext(recordedPair,
+  const playablePair=(id:string)=>recordedPair(id)||!!(h.localReader?.()&&G?.line(id));
+  const canConverse=()=>!!G?.on()&&plan.mode==='adventure'&&conversation.hasNext(playablePair,
     id=>configFrom(G.config() as any).enabled?.[id]!==false);
   const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: familyGaps(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
@@ -875,7 +882,7 @@ function make(h: Host) {
         if(part&&h.lineAudio){
           const local=original!==t && await readPrompt(t,()=>!h.turnSpeaking?.()&&!h.quiet());
           const played=local || await h.lineAudio(id,t);
-          if(!played&&(!h.guiding?.()||['fact','alien','bingo'].includes(part[1]))&&!h.quiet()){
+          if(!played&&(!h.guiding?.()||['fact','alien','bingo','rather','chat'].includes(part[1]))&&!h.quiet()){
             const read=await readPrompt(t,()=>!h.turnSpeaking?.()&&!h.quiet());
             if(!read)await wait(Math.min(5200,950+t.length*32));
           }
@@ -943,9 +950,32 @@ function make(h: Host) {
         const missing=fresh.filter(n=>!G.saved.get().sets?.earth?.includes(notes[n-1].id));
         if(missing.length)fresh=missing;
       }
+      fresh=history.prefer(fresh,key);
       if(round&&fresh.includes(round))chosen.item=round;
+      else if(fresh.length&&['rather','chat'].includes(chosen.game.id))chosen.item=one(fresh);
       else if(fresh.length&&!fresh.includes(chosen.item))chosen.item=one(fresh);
-      heardPrompts.add(key(chosen.item as number));
+      if(options.length){
+        const id=key(chosen.item as number);
+        history.mark(id);heardPrompts.add(id);
+      }
+    }
+    if(chosen&&!answers&&item==null&&!plan.game){
+      const id=chosen.game.id;
+      const rotate=(choices:string[],preferred:string)=>{
+        const key=(v:string)=>'mg_'+id+'_'+v;
+        const fresh=history.prefer(choices,key);
+        const selected=fresh.includes(preferred)?preferred:one(fresh);
+        history.mark(key(selected));return selected;
+      };
+      if(id==='finish'){
+        const story=chosen.item as {opening:string};
+        story.opening=rotate(['roof','sea','sky'],story.opening);
+      }
+      if(id==='twenty'){
+        const mystery=chosen.item as {secret:string};
+        mystery.secret=rotate(['duck','bus','whale','frog','car','plane'],mystery.secret);
+      }
+      if(id==='invent'&&typeof chosen.item==='string'&&plan.mode!=='expedition')chosen.item=rotate(['car','house','cakes','ship'],chosen.item);
     }
     await opener?.(chosen);   // the chest's opening names what is inside before the game begins
     if (!chosen) return false;
@@ -1108,7 +1138,7 @@ function make(h: Host) {
       if(G?.on() && plan.mode==='adventure' && (['voice','shout','dare'].includes(String(it.data.kind))||
         (it.data.kind==='wyr'&&h.canSay&&!h.localReader?.()&&!h.canSay(it.voice.say)))){
         const cfg=configFrom(G.config() as any);
-        const turn=conversation(recordedPair,game=>cfg.enabled?.[game]!==false);
+        const turn=conversation(playablePair,game=>cfg.enabled?.[game]!==false);
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});
@@ -1116,7 +1146,7 @@ function make(h: Host) {
           try{
             for(const suffix of ['a','b']){
               if(h.quiet())break;
-              const n=Number(id.slice(-1));
+              const n=Number(id.split('_').pop());
               const key=suffix==='b'&&reply?reply:
                 game==='chat'?'mg_chat_'+(suffix==='a'?'q':'more')+n:
                 game==='rather'&&suffix==='b'?choiceFollowUp(n):id+suffix;

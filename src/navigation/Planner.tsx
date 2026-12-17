@@ -2,7 +2,7 @@ import {available,trafficRoute,delayLabel} from './live';
 import { localVoice } from './cues';
 import { RouteArt } from './RouteArt';
 import { useEffect, useRef, useState } from 'react';
-import { valid, directions, distance, duration, search, type Destination, type Route } from './route';
+import { alternateSearch, nearbyMatches, valid, directions, distance, duration, search, type Destination, type Route } from './route';
 
 import type { Fix } from '../engine/world';
 
@@ -17,6 +17,7 @@ export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>bo
   const [live, setLive] = useState(false);
   const [allowed, consent] = useState(false), [text, type] = useState('');
   const [choices, results] = useState<Destination[]>([]), [route, preview] = useState<Route>();
+  const [fallback,offerFallback]=useState(false);
   const [busy, working] = useState(false), [message, say] = useState('');
   const active = useRef<AbortController | null>(null);
   const [cursor,highlight] = useState(-1);
@@ -27,7 +28,7 @@ export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>bo
     return ()=>clearTimeout(timer.current);
   },[text,allowed]);
   function reset() {
-    clearTimeout(timer.current);highlight(-1);
+    clearTimeout(timer.current);highlight(-1);offerFallback(false);
     active.current?.abort(); active.current = null;
     results([]); preview(undefined); working(false); say('');
   }
@@ -50,18 +51,19 @@ export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>bo
     }catch{if(!work.signal.aborted)say('No Tesla destination available. Enter a place below.');}
     finally{if(active.current===work){working(false);active.current=null;}}
   }
-  async function lookup(dest?: Destination, query=text) {
+  async function lookup(dest?: Destination, query=text, alternate=false) {
     clearTimeout(timer.current);
     if (!dest && busy) return;
-    if (!dest && choices.length) { highlight(0); document.getElementById('destination')?.focus(); return; }
+    if (!dest && !alternate && choices.length) { highlight(0); document.getElementById('destination')?.focus(); return; }
     if (!allowed || query.trim().length<3 || document.hidden || document.querySelector('#setup')?.hasAttribute('inert'))return;
     active.current?.abort();
     highlight(-1);
-    if(!dest)results([]);
+    offerFallback(false);if(!dest)results([]);
     const work = new AbortController(); active.current = work;
-    const timeout = setTimeout(() => work.abort(), 24000);
+    const timeout = setTimeout(() => work.abort(), dest?24000:9000);
     working(true); say(dest ? 'Checking GPS…' : 'Looking for places…');
-    let error = 'Search unavailable. Try again in a moment.';
+    let error = navigator.onLine===false?'Offline. Reconnect to search for places.':
+      alternate?'Backup search unavailable. Try a street address and town.':'Search unavailable. Retry or use the backup search.';
     try {
       if (dest) {
         error = 'Allow location and wait for an accurate GPS signal while parked.';
@@ -84,10 +86,12 @@ export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>bo
         const r = await (live?trafficRoute:directions)([fix.coords.longitude,fix.coords.latitude], dest, work.signal);
         if (!work.signal.aborted) { preview(r); results([]); say(''); }
       } else {
-        const found = await search(query.trim(), work.signal);
+        const matches=await (alternate?alternateSearch:search)(query.trim(),work.signal);
+        const found=nearbyMatches(matches,currentFix?.());
+        if(!work.signal.aborted)offerFallback(!alternate);
         if (!work.signal.aborted) { results(found); say(found.length ? 'Choose a place for directions.' : 'Try adding a town or ZIP code.'); }
       }
-    } catch { if (active.current === work) say(error); }
+    } catch { if (active.current === work){say(error);offerFallback(!dest&&!alternate&&navigator.onLine!==false);} }
     finally { clearTimeout(timeout); if (active.current === work) {working(false);active.current=null;} }
   }
   return <div className="fr-sheet" role={openMap?"search":"dialog"} aria-modal={openMap?undefined:true} aria-label="Trip directions">
@@ -152,6 +156,10 @@ export function Planner({ close, start, currentFix, openMap }: { openMap?:()=>bo
             })}
           </div>
         </div>
+        {allowed&&fallback&&!busy&&<div style={{fontSize:14}}>
+          <button type="button" className="soft" onClick={()=>lookup(undefined,text,true)}>Search OpenStreetMap instead</button>
+          <small>Only if tapped, OpenStreetMap’s Nominatim receives the search text and may log it. Add the town for a specific branch.</small>
+        </div>}
         <span role="status" style={{fontSize:15}}>{message || (text.trim().length>=3 && !allowed?'Allow directions to see matching places.':allowed && text.trim().length<3?'Type at least 3 characters to see places.':'')}</span>
       </>}
       <div className="fr-btns">

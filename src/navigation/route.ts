@@ -26,7 +26,7 @@ async function read(url: URL, signal: AbortSignal) {
 }
 export async function search(q: string, signal: AbortSignal): Promise<Destination[]> {
   const u = new URL('https://photon.komoot.io/api/');
-  u.search = new URLSearchParams({ q, limit:'5', lang:'en' }).toString();
+  u.search = new URLSearchParams({ q, limit:'15', lang:'en' }).toString();
   const { features } = await read(u, signal);
   const seen=new Set<string>();
   return features.flatMap((f: { geometry: { coordinates: Point }; properties: Record<string,string> }) => {
@@ -38,6 +38,27 @@ export async function search(q: string, signal: AbortSignal): Promise<Destinatio
     seen.add(key);
     return [{label,point}];
   });
+}
+// Manual single lookup only. No autocomplete or automatic provider switching.
+export async function alternateSearch(q:string,signal:AbortSignal):Promise<Destination[]>{
+  const url=new URL('https://nominatim.openstreetmap.org/search');
+  url.search=new URLSearchParams({q,format:'jsonv2',limit:'8','accept-language':'en'}).toString();
+  const rows=await read(url,signal);
+  if(!Array.isArray(rows))throw Error('Invalid results');
+  const out:Destination[]=[];
+  for(const row of rows){
+    if(!row?.display_name||typeof row.display_name!=='string'||!row.lon||!row.lat)continue;
+    const point:Point=[Number(row.lon),Number(row.lat)];
+    if(valid(point)&&!out.some(d=>d.label===row.display_name))out.push({point,label:row.display_name});
+  }
+  return out;
+}
+// Prefer nearby branches among the returned matches. No position leaves the device.
+export function nearbyMatches(matches:Destination[],fix?:{lon:number;lat:number}|null){
+  if(!fix||!valid([fix.lon,fix.lat]))return matches;
+  const east=Math.cos(fix.lat*Math.PI/180);
+  const score=({point:[x,y]}:Destination)=>Math.hypot((x-fix.lon)*east,y-fix.lat);
+  return [...matches].sort((a,b)=>score(a)-score(b));
 }
 export function instruction(m: Maneuver, name: string) {
   const mod = m.modifier || '';

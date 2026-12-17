@@ -636,21 +636,30 @@ function pick(place,want){
   lastDiff=TD[tier];
   // Exhaust playable prompts before recycling a small tier or a nearby topic.
   const voiced=questions.filter(q=>spokenQuestions.has(q.vq));
-  const playable=voiced.length&&!hasReader()?voiced:questions;
+  const local=hasReader();
+  const playable=voiced.length&&!local?voiced:questions;
   let pool=playable.filter(q=>!asked.includes(q.id));
   if(!pool.length){
-    const recent=new Set(asked.slice(-3));
+    const recent=new Set(asked.slice(-Math.max(1,Math.min(20,Math.floor(playable.length/3)))));
     asked=asked.filter(id=>recent.has(id)||!playable.some(q=>q.id===id));
     pool=playable.filter(q=>!asked.includes(q.id));
     if(!pool.length){pool=playable.filter(q=>q.id!==asked[asked.length-1]);if(!pool.length)pool=playable;}
   }
   const same=pool.filter(q=>q.tier===tier);
   if(same.length)pool=same;
+  // Avoid the same answer in disguise, then rotate subjects within the selected level.
+  const previous=asked.slice(-12).reverse().map(id=>questions.find(q=>q.id===id)).filter(Boolean);
+  const answer=q=>(q.a||'').toLowerCase().replace(/^(the |an? )/,'').replace(/[^a-z0-9]/g,'');
+  const different=pool.filter(q=>!previous.some(p=>answer(p)===answer(q)));
+  if(different.length)pool=different;
+  for(const p of previous.slice(0,3)){
+    const other=pool.filter(q=>q.topic!==p.topic);
+    if(other.length)pool=other;
+  }
   const nearby=place?pool.filter(q=>q.place===place):[];
   if(nearby.length)pool=nearby;
-  const recordedPool=pool.filter(q=>spokenQuestions.has(q.vq));
-  if(recordedPool.length)pool=recordedPool;
-  const q=pool[R.questions.int(pool.length)];lastDiff=TD[q.tier];asked=asked.filter(id=>id!==q.id);asked.push(q.id);return q;
+
+  const q=pool[R.questions.int(pool.length)];lastDiff=TD[q.tier];asked=asked.filter(id=>id!==q.id);asked.push(q.id);E.saved.set('asked',asked);return q;
 }
 // The question card: 'ask' shows the place and the question; 'answer' shows the answer, the fun fact and the reward.
 function card(state,o={}){
@@ -1134,6 +1143,7 @@ async function start(route,auto=false){
   // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
+    promptHistory:E.saved.get('promptHistory'),savePrompts:ids=>E.saved.set('promptHistory',ids),
     items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
     lineAudio:recorded,localReader:hasReader,tiles:Tiles,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'&&!micOff())),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly==='on',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only

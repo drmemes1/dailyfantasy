@@ -326,3 +326,25 @@ module.exports.push(['Auto ride microphone reuses only an explicit device opt-in
     c.ok(!p.errs.length,'visible ride reconnects without script errors '+p.errs.join(' '));
   }finally{await p.close();}
 }]);
+
+module.exports.push(['manual backup search after place lookup fails',async(b,U,c)=>{
+  const calls=[];
+  const p=await open(b,U,'',{before:async page=>{
+    await page.route('https://photon.komoot.io/**',r=>r.fulfill({status:503,json:{}}));
+    await page.route('https://nominatim.openstreetmap.org/**',r=>{
+      calls.push(new URL(r.request().url()));
+      return r.fulfill({json:[{display_name:'Pure Hockey, Exampletown',lon:'-122.47',lat:'37.8'}]});
+    });
+  }});
+  try{
+    await home(p);await p.click('#directions');await p.fill('#destination','pure hockey');
+    await p.check('#gpsconsent');await p.click('.fr-form .go');
+    const backup=p.getByText('Search OpenStreetMap instead');
+    await backup.waitFor({timeout:6000});
+    c.ok(!calls.length,'backup waits for explicit selection');
+    await backup.click();await p.waitForSelector('#place-0',{timeout:6000});
+    c.ok(calls.length===1 && calls[0].searchParams.get('q')==='pure hockey' &&
+      !calls[0].search.includes('37.806') && (await p.innerText('#place-0')).includes('Pure Hockey'),
+      'manual backup returns business matches without sending GPS');
+  }finally{await p.close()}
+}]);

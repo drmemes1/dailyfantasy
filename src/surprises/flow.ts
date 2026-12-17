@@ -1,3 +1,5 @@
+import {familyCounts} from '../minigames/family-deck';
+import type {Rotation} from './rotation';
 import {choiceFollowUp} from '../minigames/companion';
 import { gapsFrom, GAPS } from '../engine/beats/scheduler';
 
@@ -12,25 +14,25 @@ export function familyGaps(config: unknown) {
 }
 
 // Short, already recorded conversations for screens with no local reader.
-// Never pick a setup without its punchline. Only keep line IDs for this ride.
+// Never pick a setup without its punchline. Only prompt IDs persist across rides.
 export function numberedRounds(id:string,hard:boolean){
   if(id==='fact')return hard?[3,5,6,7,8]:[1,2,3,4,6,9];
-  const count:Record<string,number>={rather:5,sound:8,teams:3,box:6,bingo:7,alien:9};
+  const count:Record<string,number>={...familyCounts,sound:8,teams:3,box:6,bingo:7,alien:9};
   return Array.from({length:count[id]??0},(_,i)=>i+1);
 }
 
-export function conversationDeck(rand:()=>number,used=new Set<string>()) {
+export function conversationDeck(rand:()=>number,used=new Set<string>(),history?:Rotation) {
   let last='';
   const freshPairs=(available:(id:string)=>boolean, enabled:(game:string)=>boolean)=>{
     const pairs: {id:string; game:string; ms:number}[]=[];
-    for (const [game,count,ms] of [['rather',5,16000],['fact',9,9500],['alien',9,14000]] as const) {
+    for (const [game,count,ms] of [['rather',familyCounts.rather,16000],['fact',9,9500],['alien',9,14000]] as const) {
       if (!enabled(game)) continue;
       for(let i=1;i<=count;i++){
         const id='mg_'+game+'_'+i;
         if(!used.has(id)&&available(id+'a') && available(game==='rather'?choiceFollowUp(i):id+'b'))pairs.push({id,game,ms});
       }
     }
-    if(enabled('chat'))for(let i=1;i<=6;i++){
+    if(enabled('chat'))for(let i=1;i<=familyCounts.chat;i++){
       const id='mg_chat_'+i;
       if(!used.has(id)&&available('mg_chat_q'+i)&&available('mg_chat_more'+i))
         pairs.push({id,game:'chat',ms:17000});
@@ -40,10 +42,11 @@ export function conversationDeck(rand:()=>number,used=new Set<string>()) {
   const draw=(...args:Parameters<typeof freshPairs>)=>{
     const fresh=freshPairs(...args);
     if(!fresh.length)return;
-    const other=fresh.filter(p=>p.game!==last);
-    const pool=other.length?other:fresh;
+    const preferred=history?.prefer(fresh,p=>p.id)??fresh;
+    const other=preferred.filter(p=>p.game!==last);
+    const pool=other.length?other:preferred;
     const turn=pool[Math.floor(rand()*pool.length)];
-    used.add(turn.id); last=turn.game;
+    history?.mark(turn.id);used.add(turn.id); last=turn.game;
     return turn;
   };
   draw.hasNext=(...args:Parameters<typeof freshPairs>)=>freshPairs(...args).length>0;
