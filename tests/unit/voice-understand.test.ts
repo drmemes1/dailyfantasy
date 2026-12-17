@@ -90,3 +90,11 @@ describe('family answers',()=>{
   test.each([['not a whale','whale'],['red, I mean blue','red'],['four or five','four'],['true','false']])
     ('%s does not earn %s',(h,a)=>expect(ans(h,a)).not.toBe('right'));
 });
+
+test('spoken requests before the reveal are commands, not wrong guesses',()=>{
+  for(const s of ['Hey Groo, why?','More please','I have a question.']){
+    expect(understand(s,{answer:'piano'})).toEqual({kind:'command',command:'more'});
+  }
+  expect(understand('Say, hit again.')).toEqual({kind:'command',command:'repeat'});
+  expect(understand('I hit a ball.',{answer:'ball'}).kind).toBe('answer');
+});

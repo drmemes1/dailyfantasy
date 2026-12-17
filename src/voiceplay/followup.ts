@@ -1,5 +1,5 @@
 // Answers come exclusively from this file or published trivia. No transcript in the result.
-type Question={q:string;s:string;va:string};
+type Question={id?:string;q:string;s:string;va:string};
 const extras:[RegExp,string][]=[
   [/\bcows?\b/,'A calf can recognize its mother’s moo. It’s a little like knowing someone by their voice.'],
   [/\belephants?\b/,'Elephants can make low rumbles that other elephants feel through their feet.'],
@@ -13,16 +13,18 @@ const extras:[RegExp,string][]=[
   [/\boctopus\b/,'Two hearts pump blood to the gills. The third pumps it around the body.'],
 ];
 const normalize=(s:string)=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-export function followup(input:string,current:Question,deck:Question[]):{text:string;clip?:string}|undefined{
+export function followup(input:string,current:Question,deck:Question[],line?:(id:string)=>string|undefined):{text:string;clip?:string}|undefined{
   const words=normalize(input).replace(/^(hey )?(groo|grew|gru|grow) /,'');
   if(!words||/^(stop|skip|no|next|next question|no thanks)$/.test(words))return;
+  if(/^(repeat|again|say (it|hit|that) again|one more time)$/.test(words))return {text:current.s,clip:current.va};
   const match=deck.find(q=>normalize(q.q)===words);
   if(match)return {text:match.s,clip:match.va};
-  if(/^(why|how come|why is that|tell me more|more|how|tell me more about (it|that))$/.test(words)){
-    const extra=extras.find(([re])=>re.test(normalize(current.q+' '+current.s)));
+  if(/^(can you |could you |please )?(why|how come|why is that|tell (me|us) more( about (it|that))?|more|how|what else|i have a question|tell us another fact)( please)?$/.test(words)){
+    const clip='mg_extra_'+current.id?.slice(2);
+    const text=current.id?.startsWith('t-')&&line?.(clip);
+    if(text)return {text,clip};
+    const extra=extras.find(([re])=>re.test(normalize(current.q)));
     if(extra)return {text:extra[1]};
-    const related=deck.find(q=>q!==current&&q.s&&normalize(q.q).split(' ').some(w=>w.length>4&&!/^(which|where|would|their|these|about|called|animal|color|there|makes|sound|often)$/.test(w)&&normalize(current.s).split(' ').includes(w)));
-    if(related)return {text:'Related fact · '+related.s,clip:related.va};
   }
   const facts=extras.filter(([re])=>re.test(words));
   if(facts.length===1&&/^(tell me|what about|more about)/.test(words))return {text:facts[0][1]};

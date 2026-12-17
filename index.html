@@ -594,7 +594,7 @@ const micStatus=()=>!mic?(micPending?'Waiting for mic permission':passiveRide?'A
   micSilent?'No mic signal':onDev?.state()==='ready'?'On-device answers ready':
   onDev?.state()==='loading'?'Loading speech · Sound only':'Sound only · No word recognition';
 const listenLabel=()=>!mic?(micOff()?'Mic off in Grown-ups':micPending?'Waiting for mic permission':
-  micFailure?'Mic unavailable · Check menu when parked':passiveRide?'Auto ride · Enable mic when parked':'Answer together · Mic off'):
+  micFailure?'Mic unavailable · Check menu when parked':passiveRide?'Mic off · Park to enable in Menu':'Answer together · Mic off'):
   micSilent?'No mic signal · Retry when parked':
   !mic.active()?'Mic disconnected · Answer together':mic.canRecord()&&onDev?.state()==='ready'?'Listening on this device…':'Listening for sound only…';
 // On-device listening (on for everyone, owner's decision, December 2026): one recognizer for the page. The start screen
@@ -718,7 +718,8 @@ async function treasure(enc){
   const hint=r.kind==='command'&&r.command==='hint';
   const retry=r.kind==='unclear'&&r.spoke&&!r.silentMic&&r.why==='no words recognized';
   const partial=r.kind==='answer'&&r.verdict==='close';
-  if((hint||partial||retry)&&!r.silentMic&&!Together.quiet()&&!guidance?.speaking()){
+  const misheard=!aiOn&&r.kind==='answer'&&r.verdict==='wrong'&&r.transcript?.provider==='on-device';
+  if((hint||partial||retry||misheard)&&!r.silentMic&&!Together.quiet()&&!guidance?.speaking()){
     const h=hint&&aiOn?await turn('hint','',0):null;
     const first=q.a.replace(/^(a|an|the) /i,'').match(/^[a-z]/i)?.[0]?.toUpperCase();
     const clue=h?.say||(hint&&first?'The first letter is '+first+'.':partial?'Almost! Can you give me the whole answer?':'One more try. Say it together!');
@@ -741,23 +742,28 @@ async function treasure(enc){
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
   // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
   const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
-  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave?(r.transcript?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
-  await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
+  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave&&r.command!=='more'?(r.transcript?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
+  await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave&&r.command!=='more'?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   // One visible local follow-up window. Never use cloud speech, AI or the passenger relay here.
   const ready=()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden&&!micOff()&&mic?.active()&&mic.canRecord()&&onDev?.state()==='ready';
+  const extra='mg_extra_'+q.id.slice(2),note=Content.text(extra);
+  if(note)E.saved.set('fieldNotes',[extra,...E.saved.get('fieldNotes').filter(id=>id!==extra)].slice(0,128));
   if(!aiOn&&!gave&&r.spoke&&ready()&&!window.GrooPassenger?.ready()&&!P.has('say')){
-    const c=$('#card');
+    const c=$('#card'),direct=r.command==='more';
     c.classList.add('following');
-    $('#sttext').textContent='Ask Groo · Try “tell me more”';
+    $('#sttext').textContent=direct?'Groo':note&&(recordings?.has(extra)||hasReader())?'Ask Groo · Say “tell me more”':'Say “repeat” to hear that again';
     try{
-      const result=await voice.listen({maxMs:5500,audience:{bands:['4-6'],known:false}});
-      const reply=reader.followup(result.transcript?.text||'',q,D.questions);
+      const result=direct?r:await voice.listen({maxMs:6500,audience:{bands:['4-6'],known:false}});
+      const reply=reader.followup(result.command==='more'?'more':result.transcript?.text||'',q,D.questions,id=>Content.text(id));
       if(ready()&&reply){
         $('#sttext').textContent='Groo';
         $('#fact').textContent=reply.text;
-        if(!(reply.clip&&await recorded(reply.clip))&&!await reader.readPrompt(reply.text,ready))await wait(3500);
-      }else if(ready()&&result.spoke&&!result.transcript){
+        if(!(reply.clip&&await recorded(reply.clip))&&!await reader.readPrompt(reply.text,ready)){
+          if(ready()&&reply.clip===extra)$('#sttext').textContent='Saved in Earth discoveries';
+          await wait(4500);
+        }
+      }else if(ready()&&result.spoke&&!result.transcript?.text){
         $('#sttext').textContent='Sound heard · Words unclear';await wait(1200);
       }
     }catch{}finally{c.classList.remove('following')}

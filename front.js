@@ -123,6 +123,7 @@ const Front = (() => {
       ride: today(),
       plan: Flags.on('surprises') && Flags.on('chestGames') ? (window.GrooPlan ??= {mode:'adventure',theme:'Dinosaurs',game:''}) : undefined,
       enabled: Content.config('minigames')?.enabled,promptText:id=>Content.text(id),
+      fieldNotes:E.saved.get('fieldNotes').map(id=>Content.text(id)).filter(Boolean),
       changePlan: p => { window.GrooPlan=p; drawHome(); },
       energy: Family.energy(), onEnergy: e => { Family.setEnergy(e); drawHome(); },
       counts: { stars: E.wallet.balance(), treasures: found.length },

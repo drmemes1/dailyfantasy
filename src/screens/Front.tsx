@@ -44,6 +44,7 @@ export type HomeProps = RiderChoices & {
   onToggle: (id: string) => void;
   onCollection: () => void;
   earth?:string[];
+  fieldNotes?:string[];
   onGarage: () => void;
   onPlay: () => void;
   mapOff?: boolean;
@@ -290,6 +291,22 @@ function RideImage({ ride }: { ride: NonNullable<HomeProps['ride']> }) {
 }
 
 // Test a saved Juniper line with a direct gesture, independently of microphone permission.
+function FieldNotes({lines}:{lines:string[]}){
+  const [i,turn]=useState(0);
+  const n=i%lines.length;
+  return <details className="fr-options" id="field-notes">
+    <summary>Groo’s Earth discoveries <b>{lines.length}</b></summary>
+    <div className="fr-card">
+      <div style={{display:'flex',gap:12,alignItems:'center'}}>
+        <Groo/>
+        <strong style={{fontSize:19,lineHeight:1.35}}>{lines[n]}</strong>
+      </div>
+      <small>{n+1} of {lines.length} · Newest first</small>
+      {lines.length>1&&<button type="button" className="soft" onClick={()=>turn((n+1)%lines.length)}>Next discovery</button>}
+    </div>
+  </details>;
+}
+
 function VoiceCheck(){
   const [state,set]=useState('Test Juniper’s voice');
   const sample=useRef<HTMLAudioElement|null>(null);
@@ -339,6 +356,7 @@ export function Home(p: HomeProps) {
           {p.onGuide && <button id="directions" type="button" onClick={()=>plan(true)}>GPS<small>{p.mapOff?'Route with map':'Set destination'}</small></button>}
         </div>
         <VoiceCheck/>
+        {!!p.fieldNotes?.length&&<FieldNotes lines={p.fieldNotes}/>}
         {p.plan && p.changePlan && <details className="fr-options">
           <summary>Ride mode <b>{modes[p.plan.mode]}</b></summary>
           <RidePlan text={p.promptText} plan={p.plan} change={p.changePlan} enabled={p.enabled??{}}/>
