@@ -188,8 +188,8 @@ export function command(text: string): Understanding | null {
   if (has(s, / (give|get|have|need|want) (me |us )?(a |another |one more )?(hint|clue)/, / hint /, / clue /, / help me /, / can you help /)) return { kind: 'command', command: 'hint' };
   if (has(s, / how many (gems|jewels|stars)/, / my (gems|stars) /, / our (gems|stars) /, / (gems|stars) do (i|we) have/)) return { kind: 'command', command: 'gems' };
   if (has(s, / (different|another|other|new) game/, / play something else/, / something else to play/, / change (the )?game/)) return { kind: 'command', command: 'switch_game' };
-  if (has(s, / tell (me|us) more/, / more about /, / why is (it|that)/, / how come /, / what else /)) return { kind: 'command', command: 'more' };
-  if (has(s, / (say|read) (it|that) again/, / repeat /, / one more time /, / what did you say/, / pardon /, / come again /, /^ again $/)) return { kind: 'command', command: 'repeat' };
+  if (has(s, /^ (hey )?(groo |gru |grow |grew )?(why|more|i have a question|tell us another fact)( please)? $/, / tell (me|us) more/, / more about /, / why is (it|that)/, / how come /, / what else /)) return { kind: 'command', command: 'more' };
+  if (has(s, / (say|read) (it|hit|that) again/, / repeat /, / one more time /, / what did you say/, / pardon /, / come again /, /^ again $/)) return { kind: 'command', command: 'repeat' };
   if (has(s, / pause /, / hold on /, / wait a (minute|second|moment|bit)/, / stop for a /, / be quiet /, / quiet time /)) return { kind: 'command', command: 'pause' };
   if (has(s, / (keep|carry) (going|on)/, / resume /, / continue /, / start again /, / we're back /, / we are back /, / unpause /)) return { kind: 'command', command: 'resume' };
   if (has(s, / skip /, / next (one|question)/, / pass /, / another question/, / different question/)) return { kind: 'command', command: 'skip' };

@@ -8,6 +8,7 @@ const text = z.string().check(z.maxLength(2_000_000));   // a drawing is a data:
 
 export const SAVED = {
   found: { old: 'tr_found', json: true, schema: z.array(z.union([z.number(), z.string()])), empty: [] as (number | string)[] },
+  fieldNotes: { old:'groo_field_notes', json:true, schema:z.array(z.string()).check(z.maxLength(128)), empty:[] as string[] },
   promptHistory: { old:'groo_prompt_history', json:true, schema:z.array(z.string()).check(z.maxLength(128)), empty:[] as string[] },
   asked: { old: 'tr_asked', json: true, schema: z.array(z.union([z.number(), z.string()])), empty: [] as (number | string)[] },
   score: {

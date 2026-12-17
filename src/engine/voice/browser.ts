@@ -38,7 +38,8 @@ export async function openMicrophone(ctx: AudioContext, explain?: (message: stri
   try {
     const src = ctx.createMediaStreamSource(stream), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), an = ctx.createAnalyser();
     hp.type = 'highpass'; hp.frequency.value = 250; lp.type = 'lowpass'; lp.frequency.value = 3500;
-    an.fftSize = 1024; const buf = new Float32Array(1024);
+    // Cover most of each 100 ms poll so a short syllable is less likely to fall between samples.
+    an.fftSize = ctx.sampleRate > 32000 ? 4096 : 2048; const buf = new Float32Array(an.fftSize);
     src.connect(hp).connect(lp).connect(an);
     const level = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
     let capturing = true;

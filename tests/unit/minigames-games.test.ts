@@ -385,3 +385,13 @@ test('the breakfast choice gets a related next turn, never the old hairbrush lin
   await play(t.h,GAMES.find(g=>g.id==='rather')!,5,{rarity:'common',key:'breakfast'});
   expect(t.said.filter(id=>id.startsWith('mg_rather'))).toEqual(['mg_rather_intro','mg_rather_5a','mg_rather_finish']);
 });
+
+test('a Groo hint on the fourth Bingo board preserves finds and gives the family another turn',async()=>{
+  const t=host(),answers=['yellow','Groo, tell me more!','circle','truck'],captions:string[]=[];
+  t.h.localWords=async()=>answers.shift()??'';
+  t.h.caption=v=>captions.push(v);
+  await play(t.h,GAMES.find(g=>g.id==='bingo')!,4,{rarity:'common',key:'hint'});
+  expect(t.said.filter(x=>x==='mg_bingo_tip4')).toHaveLength(1);
+  expect(captions[captions.length-1]).toContain('Bingo!');
+  expect(answers).toHaveLength(0);
+});

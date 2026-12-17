@@ -1,7 +1,7 @@
 import {familyKeys} from '../minigames/family-deck';
 import {rotation} from './rotation';
 import {notes} from '../minigames/earth';
-import {choiceFollowUp,reaction,remaining,stopTurn} from '../minigames/companion';
+import {familyRequest,choiceFollowUp,reaction,remaining,stopTurn} from '../minigames/companion';
 import {headphones,soundStyle} from './sound-card';
 import { conversationDeck, familyGaps, quizText, numberedRounds } from './flow';
 import {advanceCup,startCup,track as orbitTrack,commentary,gates} from '../minigames/orbit';
@@ -274,7 +274,7 @@ function make(h: Host) {
   let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game?70000:12000),turn=0;
   const usedReplies=new Set<string>();
   function remember(words:string,game:string){
-    if(plan.mode!=='adventure'||!words||stopTurn(words))return;
+    if(plan.mode!=='adventure'||!words||stopTurn(words)||familyRequest(words))return;
     if(routeDirector.ask(words))sub('Your pick is coming up!');
     else if(['finish','invent','chat','rather','alien'].includes(game))routeDirector.connect(words,h.now(),game);
   }
@@ -1142,9 +1142,10 @@ function make(h: Host) {
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});
-          let reply='',prompt='';
+          let reply='',prompt='',repeated=false;
           try{
-            for(const suffix of ['a','b']){
+            for(let part=0;part<2;part++){
+              const suffix=part?'b':'a';
               if(h.quiet())break;
               const n=Number(id.split('_').pop());
               const key=suffix==='b'&&reply?reply:
@@ -1186,6 +1187,9 @@ function make(h: Host) {
                     signal(words,result.spoke);
                     if(stopTurn(words))break;
                     if(result.spoke){
+                      const request=familyRequest(words);
+                      if(request==='repeat'&&!repeated){repeated=true;part--;continue;}
+                      if(request==='more'&&suffix==='a')continue;
                       const elapsed=Date.now()-began;
                       stats.listen(elapsed,!!words);
                       end=Date.now()+remaining(duration,elapsed,words,game!=='fact');

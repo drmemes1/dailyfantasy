@@ -1,4 +1,4 @@
-import {remaining,stopTurn} from './companion';
+import {familyRequest,remaining,stopTurn} from './companion';
 // Chest mini-games (docs/MINIGAMES.md): short games, played by voice or noise only, that start when a chest opens.
 //
 // A game is a definition plus content: an intro, rounds (each a prompt, a listening window, a hint ladder and a reveal),
@@ -439,7 +439,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
       if (again) { if (r.before) await r.before(); card('', { who: r.together ? undefined : p?.name, sub:r.caption }); await say(r.prompt); again = false; }
       phase('listening');
       if (r.mode === 'family') {
-        let reply=r.reveal;
+        let reply=r.reveal,helped=false;
         const windows=r.windows??(r.hints.length+1);
         for (let step=0; step<windows; step++) {
           if (step && r.hints[step-1]) await say(r.hints[step-1]);
@@ -453,6 +453,25 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
           if(!await clear())return 'wrap';
           if(stopTurn(answer))return 'stop';
           phase('interpretation');
+          // A question about the game should not use up a Bingo find or a team's turn.
+          const request=familyRequest(answer);
+          if(request&&!helped){
+            helped=true;
+            const tip=game.id==='bingo'&&typeof r.prompt==='string'&&/^mg_bingo_\d+a$/.test(r.prompt)
+              ?r.prompt.replace(/(\d+)a$/,'tip$1'):undefined;
+            // A normal clue is already spoken at the top of the next step.
+            if(request!=='more'||!r.hints[step]){
+              if(request==='more'&&tip){
+                await say(tip);
+                if(!await clear())return 'wrap';
+              }
+              await say(r.hints[step-1]??r.prompt);
+              if(!await clear())return 'wrap';
+              step--;
+            }
+            phase('listening');
+            continue;
+          }
           const reaction=r.react?.(answer,step);
           if(reaction?.reply){
             const candidate=reaction.reply;
