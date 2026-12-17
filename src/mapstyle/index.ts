@@ -75,6 +75,10 @@ export function style(o: Opts) {
     'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 5, 17, 36],
     'line-blur': 14, 'line-opacity': 0.55 } });
   src('water', ['all'], { id: 'shore', type: 'line', paint: { 'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 3, 15, 7, 17, 8], 'line-blur': 2 } });
+  // Two strokes give shores a cut-paper edge above a softly lit bank.
+  if(!simple)src('water',['all'],{id:'water-rim',type:'line',minzoom:14,paint:{
+    'line-color':night?'#76b7ce':'#fff6cf','line-opacity':night?.45:.82,
+    'line-width':['interpolate',['linear'],['zoom'],14,.7,17,2.4]}});
   src('waterway', ['all'], { id: 'river', type: 'line', layout: { 'line-cap': 'round' }, paint: { 'line-color': c(p, 'water'), 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, 1, 17, 10] } });
   // A few sparse highlights on open water (the picture drifts slowly; see attach()).
   if (!simple) src('water', ['all'], { id: 'glints', type: 'fill', minzoom: 12, paint: { 'fill-pattern': 'm2glint-' + mode } });
@@ -138,6 +142,9 @@ export function style(o: Opts) {
   else {
     src('building', ['all'], { id: 'building-shadow', type: 'fill', minzoom: 15, paint: { 'fill-color': c(p, 'shadow'),
       'fill-opacity': Math.min(0.4, (Number(p.shadowOpacity) || 0.2) * 1.3), 'fill-translate': [-9, 7], 'fill-translate-anchor': 'viewport', 'fill-antialias': false } });
+    src('building',['all'],{id:'foundation',type:'fill',minzoom:15,paint:{
+      'fill-color':c(p,'shadow'),'fill-opacity':night?.32:.22,
+      'fill-translate':[-3,3],'fill-translate-anchor':'viewport'}});
     src('building', ['all'], { id: 'building-edge', type: 'line', minzoom: 15, paint: { 'line-color': c(p, 'buildingEdge'), 'line-width': 1 } });
     src('building', ['all'], { id: 'building', type: 'fill-extrusion', minzoom: 15, paint: {
       ...(night ? { 'fill-extrusion-pattern': 'm2windows-night' } : { 'fill-extrusion-color': ['case', ['>=', h, 30], c(p, 'tall'),
@@ -247,6 +254,7 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
     for (const { x, y, size, pine } of trees.sort((a, b) => a.y - b.y)) {
       g.save(); g.translate(x, y); g.scale(size, size);
       g.globalAlpha = 0.22; oval(-0.4, 0.75, 1.32, 0.67, c(p, 'shadow')); g.globalAlpha = 1;
+      g.fillStyle=mode==='night'?'#27334d':'#8d6249';g.fillRect(-.15,.4,.3,.82);
       if (pine) {
         for (let i = 0; i < 3; i++) {
           const w = 1 - i * 0.18, y = 0.8 - i * 0.5;
@@ -258,7 +266,12 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
       } else {
         oval(0, 0, 1, 1.12, c(p, 'treeDark'));
         oval(0.13, -0.22, 0.89, 0.9, c(p, 'tree'));
-        g.globalAlpha = 0.38; oval(0.38, -0.55, 0.46, 0.38, c(p, 'meadow'));
+        oval(-.42,-.18,.54,.57,c(p,'tree'));
+        g.globalAlpha=.34;
+        oval(.4,-.5,.51,.42,c(p,'meadow'));
+        oval(-.23,-.71,.37,.32,c(p,'meadow'));
+        g.globalAlpha=.6;
+        oval(.47,-.68,.16,.09,mode==='night'?'#80c2ab':'#ecf6ad');
       }
       g.restore();
     }

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Write a question · Groo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:5vw 16px;background:#e9f4ef;color:#202947;font:500 17px/1.45 Figtree,sans-serif}main{max-width:850px;margin:auto}header{display:flex;gap:16px;align-items:center}h1,h2,strong{font:600 clamp(28px,5vw,44px)/1.07 Fredoka,sans-serif;margin:10px 0}strong{font-size:32px;color:#126355}h2{font-size:24px}form,aside{border-radius:26px;background:white;padding:24px;display:grid;gap:16px}aside{background:#1c3250;color:#fff;align-content:start}section{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}p{margin:8px 0 20px}label{font-weight:700}input,select,textarea,button{display:block;width:100%;font:inherit;margin-top:6px;padding:11px;border:1px solid #aac0bf;border-radius:12px;background:#fff;color:inherit}textarea{resize:vertical}button{border:0;color:#fff;background:#126355;font-weight:700;cursor:pointer}small{color:#a5ebce;font-weight:700}aside>*{overflow-wrap:anywhere}#status{font-size:15px;margin:0}a{color:inherit}@media(max-width:650px){section{grid-template-columns:1fr}form{padding:18px}}
+</style></head><body><main><header><strong>groo</strong> Community workshop</header>
+<h1>Teach Groo something about Earth.</h1>
+<p>For adult contributors, educators and local businesses. Write one original question a family can answer out loud. Use only public information. Leave out ads, personal details and directions.</p>
+<section><form>
+<label>Public contributor or organization<input name="author" maxlength="60" required placeholder="Westfield Science Club"></label>
+<label>Question<textarea name="prompt" maxlength="160" rows="2" required placeholder="What do sea otters use to crack open shells?"></textarea></label>
+<label>Short answer<input name="answer" maxlength="60" required placeholder="Rocks"></label>
+<label>One extra fact<textarea name="explanation" rows="2" required maxlength="200" placeholder="Some otters tuck a favorite rock under a front leg."></textarea></label>
+<label>Difficulty<select name="level"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+<label>Public fact source<input type="url" name="source" maxlength="250" required placeholder="https://…"></label>
+<button>Download question for review</button><p role="status" id="status"></p></form>
+<aside><small>RIDE PREVIEW</small><h2 id="question">Your question will appear here.</h2><div id="reply">Your answer</div><div id="fact"></div>
+<svg viewBox="0 0 220 108" aria-hidden="true"><circle fill="#efb779" cx="165" cy="29" r="22"/><path d="M0 90Q120 29 220 83V108H0Z" fill="#587293"/><ellipse fill="#90e4ca" cx="85" cy="58" rx="39" ry="36"/><path d="M85 30V10" stroke="#90e4ca" stroke-width="5"/><circle cx="85" cy="10" r="7" fill="#ffd489"/><rect x="49" y="42" width="72" height="32" rx="16" fill="#172946"/><path d="M68 54v8m33-8v8" stroke="#fff" stroke-linecap="round" stroke-width="7"/><ellipse fill="#91b1ce" cx="85" cy="84" rx="68" ry="14"/><path d="M22 84q62 13 127 0" stroke="#dce8fa" fill="none" stroke-width="4"/></svg>
+<b>How review works</b><div>Send the downloaded file to your Groo organizer. The form keeps your draft on this device. An editor can import it into Studio for AI and human review.</div></aside></section></main>
+<script type="module" src="/src/contribute/main.ts"></script></body></html>

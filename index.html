@@ -754,7 +754,8 @@ async function treasure(enc){
   // A calm, smooth stretch since the last treasure (never about speed): a star for the driver.
   if(legGps>=.5&&!harsh){E.bus.emit({type:'CALM_LEG',rewardKey:'calm:'+key,at:T()});draw();reward('star','A calm star for','the driver');await clip('calm')}
   legGps=0;harsh=false;
-  if(found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
+  if(window.GrooPlan?.mode==='race')await window.GrooSurprises?.raceTurn(said==='right');
+  else if(found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
     const mi=(found.length/3-1)%D.missions.length;
     await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi].text,st:''});
     await clip(D.missions[mi].clip);card('ask',{st:'Listening. Say it out loud when you have done it.'});
