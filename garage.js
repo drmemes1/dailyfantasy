@@ -35,6 +35,8 @@ window.GrooGarage = (() => {
       const f=buddies?.friends[i];
       return f?.bond===3?[{...item,name:f.wrap,owned:true,price:0}]:[];
     });
+    if(E.saved.get('minigames').sets?.orbit?.includes('champion'))
+      rewards.push({id:'podium',name:'Orbit champion',price:0,owned:true,swatch:'linear-gradient(135deg,#16435b 35%,#ffe07a 35% 42%,#20dbc0 42%)'});
     shop = shop || m.createShop({ wallet: E.wallet, items: () => Cars.SHAPES.map(s => ({ id: s.id, kind: 'ride', name: s.name, price: s.price || 0, status: s.status })).concat(wraps,gear) });
     const ride = Cars.ride();
     ui.garage(document.getElementById('garage'), {

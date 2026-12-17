@@ -1,5 +1,5 @@
 export const modes = {
-  adventure:'Adventure', show:'Family Game Show', mystery:'Mystery', expedition:'Expedition', story:'Story', cruise:'Cruise',
+  adventure:'Adventure', race:'Orbit Cup', show:'Family Game Show', mystery:'Mystery', expedition:'Expedition', story:'Story', cruise:'Cruise',
 };
 export const themes=['Dinosaurs','Wildlife','Space','Engineering','Oceans'];
 export const library={
@@ -14,7 +14,7 @@ export function modeCommand(text:string):Mode|undefined{
   return (Object.keys(modes) as Mode[]).find(m=>text.trim().toLowerCase().replace(/[.!?]$/,'')==='switch to '+modes[m].toLowerCase()+' mode');
 }
 const rotations:Record<Mode,string[]>={
-  adventure:[], show:['teams','sound','fact','rather','twenty'],mystery:['mystery','box','mystery','guardian','mystery'],
+  adventure:[],race:[], show:['teams','sound','fact','rather','twenty'],mystery:['mystery','box','mystery','guardian','mystery'],
   story:['finish','alien','invent'],cruise:[],expedition:['guardian','bingo','invent','sound'],
 };
 export function scheduled(plan:Plan,turn:number,on:(id:string)=>boolean){

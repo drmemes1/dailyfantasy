@@ -52,6 +52,14 @@ const Cars = (() => {
         }
       }
       g.restore();
+    }else if(id==='podium'){
+      g.fillStyle='#16435b';g.fillRect(0,0,w,h);
+      g.fillStyle='#20dbc0';g.fillRect(0,h*.28,w,h*.46);
+      g.fillStyle='#ffe07a';g.fillRect(0,h*.23,w,h*.028);
+      for(let i=0;i<18;i++)for(let j=0;j<2;j++){
+        g.fillStyle=(i+j)%2?'#122843':'#fffce5';
+        g.fillRect(w*i/18,h*(.55+j*.09),w/18+1,h*.09+1);
+      }
     }else if(id==='grove'){
       g.fillStyle='#135547';g.fillRect(0,0,w,h);
       g.fillStyle='#f5c24d';g.fillRect(0,h*.42,w,h*.12);g.fillRect(0,h*.58,w,h*.025);
@@ -120,7 +128,7 @@ const Cars = (() => {
     if (wrap == null && window.GrooEngine && typeof E !== 'undefined' && E.wallet) {
       const selected = ride().wrap;
       const buddy=['fern','ember','midnight'].indexOf(selected);
-      if (selected && ((buddy>=0 && E.saved.get('buddies').bonds[buddy]===3) || E.wallet.bought().includes('upgrade:' + selected) || (selected==='grove' && ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id))))) wrap = selected;
+      if (selected && ((selected==='podium'&&E.saved.get('minigames').sets?.orbit?.includes('champion')) || (buddy>=0 && E.saved.get('buddies').bonds[buddy]===3) || E.wallet.bought().includes('upgrade:' + selected) || (selected==='grove' && ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id))))) wrap = selected;
     }
     if (shape === 'draw') {
       const url = drawing(); if (!url) return simple(view, colour);

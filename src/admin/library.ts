@@ -2,6 +2,8 @@
 // (or press Enter on it) to edit; Enter and Tab save and move on, Escape cancels. Every change is saved at once, and
 // nothing reaches the game until it is published on the Publishing page. The database still decides what is allowed
 // (drafts, review rules, who may publish or archive) and keeps every version.
+import {communityRow} from '../contribute/draft';
+import {norm} from './library-core';
 import { can, STATUSES } from './api';
 import type { Row } from './api';
 import type { Ctx } from './catalog';
@@ -447,6 +449,30 @@ export async function library(ctx: Ctx): Promise<HTMLElement> {
       } }]);
   }
 
+  if(editable&&type.id==='questions'){
+    const file=h('input',{type:'file',accept:'.json,application/json',hidden:true,'aria-label':'Community question file'});
+    file.onchange=async()=>{
+      const item=file.files?.[0];file.value='';
+      if(!item)return;
+      try{
+        if(item.size>8192)throw Error('Choose a single small question file.');
+        const draft=communityRow(JSON.parse(await item.text()));
+        if(questions.some(q=>norm(q.prompt)===norm(draft.prompt)))throw Error('Already in the library.');
+        const row={...draft,id:newId(type,draft)};
+        modal('Review community draft',h('div',{},
+          h('p',{},'Public contributor · ',draft.sources[1]),h('p',{},'Source · ',draft.sources[0]),
+          h('h3',{},draft.prompt),h('p',{},draft.answer),h('p',{},draft.explanation),
+          h('p',{},'Check attribution and facts. AI and human reviews are required before publishing.')),
+          [{label:'Cancel'},{label:'Save as draft',primary:true,run:async()=>{
+            const saved=await attempt(()=>ctx.api.save('questions',row,true),'Community draft saved');
+            if(!saved)return false;
+            questions.unshift(saved);draw();
+          }}]);
+      }catch(error){toast(error instanceof SyntaxError?'Invalid question file.':(error as Error).message,true);}
+    };
+    actions.append(file,h('button',{onclick:()=>file.click()},'Import community question'),
+      h('a',{href:'/contribute.html',target:'_blank',rel:'noopener'},'Contributor form'));
+  }
   draw();
   return h('div', { class: 'library' }, h('div', { class: 'lib-head' }, tabs, actions), top, filters, bulk, wrap, foot);
 }

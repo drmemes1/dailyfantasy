@@ -2,6 +2,7 @@ import {notes} from '../minigames/earth';
 import {choiceFollowUp,reaction,remaining,stopTurn} from '../minigames/companion';
 import {headphones,soundStyle} from './sound-card';
 import { conversationDeck, familyGaps, quizText, numberedRounds } from './flow';
+import {advanceCup,startCup,track as orbitTrack,commentary,gates} from '../minigames/orbit';
 import { readPrompt } from '../minigames/audio';
 import { director,metrics } from '../minigames/director';
 import { artFor,flourish,rewardCard,rewardStyle } from '../minigames/presentation';
@@ -191,6 +192,11 @@ const CSS = `
 #beat .sub{font:600 clamp(16px,1.8vw,21px)/1.35 Figtree,system-ui,sans-serif;color:#5A6078;margin:10px 0 0}
 #beat .sub:empty{display:none}
 #beat .bars{display:none;align-items:center;gap:6px;margin-top:16px;color:#5A6078;font-weight:600}
+#orbit-race{position:absolute;right:18px;bottom:20px;width:min(370px,37vw);border-radius:22px;background:#192847;color:#fff;padding:10px 12px;font:600 16px/1.4 Figtree,sans-serif;pointer-events:none}
+#orbit-race b{color:#87ebd9}
+#game:not(.parked) #orbit-race svg{display:none}
+#game:has(#orbit-race:not([hidden])) #next,#game.menuopen #orbit-race,#game.explore #orbit-race,#game:has(.expanded) #orbit-race{display:none}
+@media(max-width:760px){#orbit-race{right:12px;width:calc(100% - 24px);box-sizing:border-box;bottom:14px}#orbit-race svg{max-height:100px}}
 #beat.listening .bars{display:flex}
 #beat .heard{font:700 16px Figtree,sans-serif;color:var(--accentInk)}
 #beat.listening .heard{display:none}
@@ -254,6 +260,9 @@ export function lastOpening() { return api ? api.opening() : null; }
 /** How many chests are drawn in the map now (tests). */
 export function chestsDrawn() { return api ? api.drawn() : 0; }
 
+export async function raceTurn(hit:boolean){
+  await api?.raceTurn(hit);
+}
 function make(h: Host) {
   const routeDirector=director(h.rand), stats=metrics();
   const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
@@ -268,6 +277,34 @@ function make(h: Host) {
   const heardPrompts=new Set<string>();
   const conversation=conversationDeck(h.rand,heardPrompts);
   const G = h.games ?? gameEnv();
+  let cup=startCup();
+  const scoreboard=document.createElement('aside');
+  scoreboard.id='orbit-race';
+  scoreboard.hidden=true;
+  h.stage.append(scoreboard);
+  function updateCup(){
+    scoreboard.hidden=plan.mode!=='race';
+    if(scoreboard.hidden)return;
+    scoreboard.innerHTML=orbitTrack(cup)+'<b> Gate '+cup.round+'/5 · Crew '+cup.crew+' · Pip '+cup.pip+' </b><span>'+commentary(cup)+'</span>';
+  }
+  updateCup();
+  async function raceTurn(hit:boolean){
+    if(plan.mode!=='race')return;
+    cup=advanceCup(cup,hit);
+    updateCup();
+    const finished=cup.round===gates;
+    if(finished&&G){
+      const v=G.saved.get(), orbit=new Set(v.sets?.orbit);
+      orbit.add('pilot');
+      if(cup.crew>cup.pip)orbit.add('champion');
+      G.saved.set({...v,sets:{...v.sets,orbit:[...orbit]}});
+    }
+    if(!h.guiding?.())await readPrompt('Crew '+cup.crew+', Pip '+cup.pip+'. '+commentary(cup),()=>!h.quiet()&&!h.turnSpeaking?.());
+    if(finished){
+      await wait(3200);
+      plan.mode='adventure';nextGame=h.now()+18000;cup=startCup();updateCup();
+    }
+  }
   // Introduce the visitor on the first Adventure. Explicit requests still win.
   if(plan.mode==='adventure'&&!plan.game&&G?.on()&&!G.saved.get().sets?.earth?.length)
     routeDirector.ask('teach Groo');
@@ -548,7 +585,7 @@ function make(h: Host) {
   let visibleKey='';
   function redraw(){
     const at=h.position?.();
-    const visible=lastSetting==='off'||!at?[]:treasures.filter(t=>
+    const visible=plan.mode==='race'||lastSetting==='off'||!at?[]:treasures.filter(t=>
       !t.found && missions.allowed(t) && (t.id.startsWith('drive:') || metresTo(at,t)<=1100));
     missions.update(at??null,visible,!!h.guiding?.());
     const key=visible.map(t=>t.id).join('|');
@@ -625,6 +662,10 @@ function make(h: Host) {
       prevAt=null;scannedAt=null;
       if(h.mapTreasures?.()==='off')pill.hide();
       return;
+    }
+    if(plan.mode==='race'){
+      if(visibleKey){visibleKey='';layer.set([]);}
+      missions.update(null,[],false);prevAt=null;return;
     }
     if (!mapFind) {
       const t = reachedAlong(prevAt, at, treasures.filter(missions.collect), c.collectMetres);
@@ -786,7 +827,7 @@ function make(h: Host) {
           remember(words,chosen?.game.id??'');
           const mode=modeCommand(words);
           if(mode){
-            plan.mode=mode;turn=0;nextGame=h.now()+20000;sched.setEnergy(energy());
+            plan.mode=mode;cup=startCup();updateCup();turn=0;nextGame=h.now()+20000;sched.setEnergy(energy());
             return 'stop game';
           }
           return words;
@@ -1036,7 +1077,7 @@ function make(h: Host) {
   }
   h.encounters.register<string>({
     kind: 'surprise', priority: 34,   // a follow-up comes before a new beat, and counts as one
-    check: now => !h.quiet() && followUp(now),
+    check: now => plan.mode!=='race' && !h.quiet() && followUp(now),
     run: async (what, enc) => {
       const e: Played = { at: h.now(), category: 'follow', id: null, golden: false };
       played.push(e);
@@ -1049,7 +1090,7 @@ function make(h: Host) {
   h.encounters.register<Slot>({
     kind: 'beat', priority: 35,   // after I spy, discoveries and the treasure question; before family games
     check: now => {
-      if (h.quiet() || (plan.mode==='cruise' && now-nextGame<120000)) return null;
+      if (h.quiet() || plan.mode==='race' || (plan.mode==='cruise' && now-nextGame<120000)) return null;
       const s = due(now);
       return s && s.category !== 'question' && byCategory(s.category).length ? s : null;
     },
@@ -1157,7 +1198,7 @@ function make(h: Host) {
   });
   h.bus.on('CHALLENGE_COMPLETED', e => {
     sched.ended(e.at); sched.setEnergy(energy());
-    if (e.kind === 'treasure') responded(e.outcome === 'answered' ? true : e.outcome === 'quiet' ? false : null);
+    if (e.kind === 'treasure' && plan.mode!=='race') responded(e.outcome === 'answered' ? true : e.outcome === 'quiet' ? false : null);
   });
   // Sharp turns, hard stops and pulling away hold the next beat for a few seconds.
   h.bus.on('LOCATION_UPDATED', e => {
@@ -1171,10 +1212,12 @@ function make(h: Host) {
     inspire(kind:string){
       if(plan.mode==='adventure'&&!h.quiet())routeDirector.inspire(kind,h.now());
     },
-    rideStats:stats.read,
+    raceTurn,rideStats:stats.read,
     scheduler: sched,
     question: (now:number,distanceDue=false,elapsed=0)=>{
-      if(h.quiet()||mapFind)return false;
+      if(h.quiet())return false;
+      if(plan.mode==='race')return h.questions()&&now>=sched.nextAt()&&now>=held;
+      if(mapFind)return false;
       const slot=due(now);
       return !!slot&&(slot.category==='question'||(plan.mode==='adventure'&&energy()!=='calm'&&played[played.length-1]?.category!=='question'&&h.questions()&&elapsed>=(distanceDue?32000:65000)));
     },
