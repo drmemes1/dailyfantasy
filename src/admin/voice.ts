@@ -12,6 +12,7 @@
 //   change of voice or model (a full re-record) is announced with its total cost before anything is recorded.
 // - The game picks the recordings up at its next build (tools/voice_clips.py); ordinary trips skip missing clips.
 import type { SupabaseClient } from '@supabase/supabase-js';
+import discoveryScripts from './discovery-scripts.json';
 import familyScripts from './family-scripts.json';
 import { can } from './api';
 import type { Ctx } from './catalog';
@@ -208,11 +209,18 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   const categories=p.todo.filter(t=>t.kind==='line'&&t.key.startsWith('mg_category_'));
   const categoryCost=categories.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
   const estimate=family.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
+  // Separate the sample check from the rest. Only the exact reviewed scripts qualify.
+  const sampleKeys=new Set(['mg_extra_897a903a','mg_bingo_tip4','mg_extra_024783b4']);
+  const discoveries=Object.entries(discoveryScripts).flatMap(([key,hash])=>
+    p.todo.filter(t=>t.kind==='line'&&t.key===key&&t.text_hash===hash));
+  const previews=discoveries.filter(t=>sampleKeys.has(t.key));
+  const selection=previews.length?previews:discoveries;
+  const discoveryCost=selection.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
   const progress = h('div', { class: 'progress' });
   let stop = false, busy = false;
   const run = async (t: Todo[]) => {
     if (busy) return;
-    const limited=t===family||t===categories;
+    const limited=t===family||t===categories||t===selection;
     stop = false; busy = true;
     const halt = h('button', { class: 'quiet small', onclick: () => { stop = true; } }, 'Stop');
     let done = 0, spent = 0, failed = 0;
@@ -327,6 +335,24 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
     manage && left && marks && recorded && categories.length && m.voice
       ? h('button',{class:'quiet',id:'review-categories',disabled:left.remaining-categoryCost<reserve,
           onclick:()=>confirm(categories,'Record category announcements?',h('p',{},'Only the category titles listed here will be recorded.'))},'Review category cost')
+      : null);
+  const savedDiscoveries=Object.entries(discoveryScripts).flatMap(([key,hash])=>{
+    const line=d.lines.find(l=>l.kind==='line'&&l.key===key);
+    const model=line&&isFinal(line,d.rules,marks??{})?m.best:m.fast;
+    const clip=recorded?.find(r=>r.line_key===key&&r.text_hash===hash&&r.voice_id===m.voice&&r.model===model);
+    return clip&&line&&!discoveries.some(t=>t.key===key)?[h('div',{},h('p',{},line.text),
+      h('audio',{controls:true,preload:'none',src:api.clipUrl(clip.hash),'aria-label':key}))]:[];
+  });
+  const discoveryCard=card('Groo’s Earth discoveries',
+    h('p',{},'72 trivia follow-ups and seven Bingo tips. Check the piano, truck and tractor samples before continuing. Refresh after each batch.'),
+    savedDiscoveries.length?h('details',{},h('summary',{},'Listen to saved discoveries ('+savedDiscoveries.length+')'),...savedDiscoveries):null,
+    h('p',{},selection.length+' lines selected · up to '+int(discoveryCost)+' estimated credits at current Studio rates'),
+    h('details',{},h('summary',{},'Read selected lines'),...selection.map(t=>h('p',{},t.key+' · '+t.text))),
+    manage && left && marks && recorded && selection.length && m.voice
+      ? h('button',{class:'quiet',id:'review-discoveries',disabled:left.remaining-discoveryCost<reserve||discoveryCost>3500||selection.some(t=>creditsOf(t,m)>t.text.length*0.5),
+          onclick:()=>confirm(selection,previews.length?'Record discovery samples?':'Record remaining discoveries?',
+            h('div',{},...selection.map(t=>h('p',{},t.key+' · '+t.text))))},
+          previews.length?'Review discovery samples':'Review remaining discoveries')
       : null);
   const rideCard=card('Family ride shortlist',
     h('p',{},'True or False, family conversations and trivia with a payoff. Completed clips and changed scripts are excluded.'),
@@ -459,7 +485,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   draw();
   const lines = card('Lines', h('p', { class: 'muted' }, `${int(d.lines.length)} lines and names. Final lines use the best model; drafts the fast one. Marking a line final queues its best-model recording.`), search, list);
 
-  return h('div', {}, head, credits, sampleCard, rideCard, categoryCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
+  return h('div', {}, head, credits, discoveryCard, sampleCard, rideCard, categoryCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
 }
 type MonthRow = ReturnType<typeof monthPlan>['steps'][number];
 

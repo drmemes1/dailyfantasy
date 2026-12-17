@@ -10,6 +10,11 @@ module.exports = [
     await p.waitForSelector('#pilot-record');
     const requests = [];
     p.on('request', r => { if (r.method() === 'POST') requests.push(r.url()); });
+    await p.click('#review-discoveries');
+    const discovery=await p.textContent('.modal');
+    c.ok(discovery.includes('3 lines,')&&['mg_extra_897a903a','mg_bingo_tip4','mg_extra_024783b4'].every(k=>discovery.includes(k)),
+      'discovery review isolates the three approved samples');
+    await p.click('.modal footer button:has-text("Cancel")');
     await p.click('#review-categories');
     c.ok(/31 lines,/.test(await p.textContent('.modal')), 'category announcements have their own review, separate from the family scripts');
     await p.click('.modal footer button:has-text("Cancel")');
@@ -44,6 +49,14 @@ module.exports = [
       await p.waitForSelector('#pilot-record:has-text("20")');
       await p.click('#pilot-record');
       c.ok(/20 lines, 1,471 characters/.test(await p.textContent('.modal')), 'the remaining pilot excludes the seven retired announcements');
+      await p.click('.modal footer button:has-text("Cancel")');
+      await p.click('#review-discoveries');
+      await p.click('.modal footer button.primary');
+      await p.click('.progress button:has-text("Refresh")');
+      await p.waitForSelector('#review-discoveries:has-text("remaining")');
+      await p.click('#review-discoveries');
+      c.ok((await p.textContent('.modal')).includes('76 lines,') && (await p.locator('audio[aria-label^=mg_]').count())===3,
+        'the remaining review excludes all three saved previews');
       c.ok(!requests.length, 'demo recording stays local');
     } else c.ok(false, 'expected a demo session');
     await p.close();
