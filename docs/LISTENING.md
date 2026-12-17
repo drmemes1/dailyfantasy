@@ -90,7 +90,9 @@ and "Other": every request is a GET to this site's `/models/`, `/vendor/ort/` or
 
 ## Checking a car before a ride
 
-While parked, open Grown-ups, enable Microphone and tap Test answers. Wait for the local download if prompted and tap again. Allow microphone access, then say “elephant” when the listening prompt appears. Test from a passenger seat with the usual fan and music levels. Only the success message confirms recognition of that word. Playing Juniper's greeting checks the speakers alone. Start the ride by tapping Play. An automatic ride leaves the microphone off.
+While parked, open Grown-ups, enable Microphone and tap Test answers. Wait for the local download if prompted and tap again. Allow microphone access, then say “elephant” when the listening prompt appears. Test from a passenger seat with the usual fan and music levels. Only the success message confirms recognition of that word. Playing Juniper's greeting checks the speakers alone. Start the ride by tapping Play. Auto rides leave the mic off by default. To enable it, turn on **Mic on auto rides** in Grown-ups while parked, allow microphone access, then use **Test answers**. Setup releases the input immediately. The switch remembers the choice on this device. Disabling Microphone also clears this choice.
+
+On automatic start Groo checks for an existing browser grant. A missing permission query, a prompt or a denial leaves the mic closed. Start manually with **Let’s play** while parked if the browser forgets permission. Automatic rides use local speech only. The auto mic closes while the page is hidden and can reconnect when visible. Test on a second drive after closing and reopening the Tesla browser.
 
 The game uses the bundled WebAssembly runtime. A failed or stalled Moonshine base load gets a fresh worker with Moonshine tiny. A failed recognizer can retry on a later answer window or reconnection, at most once every two minutes during a ride. If MediaRecorder is unavailable, Web Audio can supply mono samples for the same short, permitted answer windows. The game discards empty local transcripts and gives no answer credit for loudness alone. Hardware permissions, speech clarity and cabin noise still affect recognition.
 
@@ -98,7 +100,7 @@ Run the browser test filtered to “offline answers” with a built game. It blo
 
 ## Microphone recovery from the map
 
-While parked, open the top-right menu. Automatic rides wait for an explicit tap on **Enable microphone**. **Retry microphone** requests access again after a failed request, disconnection or silent input. If the browser blocks the request or exposes no input to websites, Groo cannot override it. A microphone disabled in Grown-ups stays disabled.
+While parked, open the top-right menu. If auto access was unavailable, tap **Enable microphone**. **Retry microphone** requests access again after a failed request, disconnection or silent input. If the browser blocks the request or exposes no input to websites, Groo cannot override it. A microphone disabled in Grown-ups stays disabled.
 
 **Main menu → End ride and go home** waits for saved progress, closes the microphone and ends directions. **Stay on map** leaves the ride running. From Home, use **Grown-ups → Test answers** to verify spoken words before starting again.
 

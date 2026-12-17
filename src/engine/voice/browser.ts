@@ -1,5 +1,5 @@
 // The browser's microphone for listening windows (decision D4). One stream is opened when the trip starts (after the
-// tap on "Start the trip", which browsers require); between windows nothing reads it and nothing is recorded.
+// start tap or explicit auto-ride opt-in with existing browser permission); between windows nothing reads it and nothing is recorded.
 // Loudness goes through a voice-band filter so road rumble and wind count less. A clip is recorded only when the window
 // asks for one (the privacy gate said yes), from the window's start to its end, and never leaves this file except as
 // the window's result.

@@ -280,3 +280,49 @@ module.exports.push(['road scenery earns a stamp without a spoken label or chime
     c.ok(!p.errs.length,'scenery has no script errors');
   }finally{await p.close()}
 }]);
+
+module.exports.push(['Auto ride microphone reuses only an explicit device opt-in and an existing grant',async(b,U,c)=>{
+  const p=await open(b,U,'',{permissions:['geolocation','microphone'],before:p=>p.addInitScript(()=>{
+    const request=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    window.inputs=[];
+    navigator.mediaDevices.getUserMedia=async opts=>{
+      const stream=await request(opts);
+      inputs.push(stream.getAudioTracks()[0]);
+      return stream;
+    };
+  })});
+  try{
+    await home(p);await p.click('#grownups');
+    c.ok(await p.getAttribute('#automic','aria-checked')==='false','automatic access defaults off');
+    await p.click('#automic');
+    await p.waitForFunction(()=>inputs[0]?.readyState==='ended');
+    await p.click('#micon');await p.click('#micon');
+    c.ok(await p.getAttribute('#automic','aria-checked')==='false','switching off the master mic clears auto access');
+    await p.click('#automic');await p.waitForFunction(()=>inputs[1]?.readyState==='ended');
+    await p.reload();await home(p);
+    c.ok(await p.evaluate(()=>!inputs.length&&E.saved.get('autoMic')==='on'),'preference persists without opening the mic on Home');
+    for(let i=1;i<=12&&!await p.isVisible('#game');i++){
+      await p.context().setGeolocation({latitude:37.8063+.00005*i,longitude:-122.4743,accuracy:6});
+      await p.waitForTimeout(500);
+    }
+    await p.waitForFunction(()=>passiveRide&&mic?.active(),null,{timeout:15000});
+    c.ok(await p.evaluate(()=>inputs.length===1&&!heyPass()&&!guidance),'auto ride has one mic and no voice pass or route');
+    const result=await p.evaluate(async()=>{
+      Object.defineProperty(document,'hidden',{value:true,configurable:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+      const released=!mic&&inputs[0].readyState==='ended';
+      delete document.hidden;
+      const original=navigator.permissions.query.bind(navigator.permissions);
+      for(const state of ['prompt','denied',null]){
+        navigator.permissions.query=async()=>{if(!state)throw Error('unsupported');return {state}};
+        await reconnectAutoMic();
+      }
+      navigator.permissions.query=original;
+      return released&&inputs.length===1;
+    });
+    c.ok(result,'hiding the ride releases the mic and missing grants never prompt');
+    await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+    await p.waitForFunction(()=>mic?.active()&&inputs.length===2);
+    c.ok(!p.errs.length,'visible ride reconnects without script errors '+p.errs.join(' '));
+  }finally{await p.close();}
+}]);

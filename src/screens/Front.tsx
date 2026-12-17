@@ -58,6 +58,7 @@ export type GrownUpsProps = RiderChoices & {
   onNames: (v: boolean) => void;
   loadPhone?:()=>Promise<typeof import('../passenger')>;
   checkVoice?: (status: (text: string) => void) => Promise<void>;
+  autoMic?:boolean; onAutoMic?:(v:boolean)=>boolean;
   mic: boolean; onMic: (v: boolean) => void;
   /** Silly sounds (surprises flag), or null when the surprise layer is off. */
   silly: boolean | null; onSilly: (v: boolean) => void;
@@ -423,6 +424,26 @@ function AnswerCheck({ check }: { check: NonNullable<GrownUpsProps['checkVoice']
   </div>;
 }
 
+function AutoMicrophone({on,change}:{on:boolean;change:(v:boolean)=>boolean}){
+  const [message,setMessage]=useState('');
+  async function toggle(enable:boolean){
+    if(!change(enable))return;
+    if(!enable){setMessage('');return;}
+    setMessage('Allow microphone access while parked.');
+    try{
+      // Ask only from the explicit setup tap. Never read or analyze setup audio.
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      stream.getTracks().forEach(t=>t.stop());
+      const permission=await navigator.permissions.query({name:'microphone' as PermissionName});
+      setMessage(permission.state==='granted'?'Permission granted. Try Test answers below.':'This browser may require a tap on Let’s play before each ride.');
+    }catch{setMessage('Auto access unavailable. Check browser permission and try Test answers while parked.');}
+  }
+  return <div className="fr-row"><span className="t"><b>Mic on auto rides</b>
+    <small>Remember on this device. Allow the mic now so Groo can reconnect when a ride starts automatically. Words stay on this device. Groo listens only during answer windows.</small>
+    {on&&message&&<small role="status">{message}</small>}</span>
+    <Switch id="automic" on={on} set={toggle} label="Mic on auto rides"/></div>;
+}
+
 export function GrownUps(p: GrownUpsProps) {
   const [done, setDone] = useState<'replay' | 'reset' | null>(null);
   const { open, form } = useRiderForm(p);
@@ -440,6 +461,7 @@ export function GrownUps(p: GrownUpsProps) {
           <Switch id="nameson" on={p.names} set={p.onNames} label="Say first names" /></div>}
         <div className="fr-row"><span className="t"><b>Microphone</b><small>Lets Juniper hear when someone answers. It listens only while a question waits for an answer, with the sound bars showing.</small></span>
           <Switch id="micon" on={p.mic} set={p.onMic} label="Microphone" /></div>
+        {p.mic && p.onAutoMic && <AutoMicrophone on={!!p.autoMic} change={p.onAutoMic}/>}
         {p.mic && p.checkVoice && <AnswerCheck check={p.checkVoice} />}
         {p.mic && p.loadPhone && <PassengerPhone load={p.loadPhone}/>}
         {p.silly != null && <div className="fr-row"><span className="t"><b>Fart jokes</b><small>Allow an occasional loud toot between games. Off during directions and quiet time.</small></span>
