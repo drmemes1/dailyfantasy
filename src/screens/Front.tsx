@@ -32,6 +32,7 @@ export type HomeProps = RiderChoices & {
   riders: Rider[];
   ride: { name: string; paint: () => Promise<HTMLCanvasElement | null> } | null;
   plan?: Plan;
+  promptText?:(key:string)=>string|undefined;
   enabled?: Record<string,boolean>;
   changePlan?: (p:Plan)=>void;
   energy: string;
@@ -340,7 +341,7 @@ export function Home(p: HomeProps) {
         <VoiceCheck/>
         {p.plan && p.changePlan && <details className="fr-options">
           <summary>Ride mode <b>{modes[p.plan.mode]}</b></summary>
-          <RidePlan plan={p.plan} change={p.changePlan} enabled={p.enabled??{}}/>
+          <RidePlan text={p.promptText} plan={p.plan} change={p.changePlan} enabled={p.enabled??{}}/>
         </details>}
         <div className="fr-card">
           <h2>Who's riding today?</h2>

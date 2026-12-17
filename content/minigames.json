@@ -2056,6 +2056,246 @@
     "mg_twenty_planehint": {
       "card": "I have wings, but no feathers.",
       "say": "I have wings, but no feathers."
+    },
+    "mg_chat_q7": {
+      "card": "Groo has one empty suitcase. What should he take home to show his planet?",
+      "say": "Groo has one empty suitcase. What should he take home to show his planet?"
+    },
+    "mg_chat_more7": {
+      "card": "What will the captain think it does?",
+      "say": "What will the captain think it does?"
+    },
+    "mg_chat_q8": {
+      "card": "If our family had a secret handshake, how would it sound?",
+      "say": "If our family had a secret handshake, how would it sound?"
+    },
+    "mg_chat_more8": {
+      "card": "Now turn that sound into our secret password.",
+      "say": "Now turn that sound into our secret password."
+    },
+    "mg_chat_q9": {
+      "card": "What would you put in a museum about our family?",
+      "say": "What would you put in a museum about our family?"
+    },
+    "mg_chat_more9": {
+      "card": "What would the little sign next to it say?",
+      "say": "What would the little sign next to it say?"
+    },
+    "mg_chat_q10": {
+      "card": "If you could trade jobs with an animal for one day, which job would you pick?",
+      "say": "If you could trade jobs with an animal for one day, which job would you pick?"
+    },
+    "mg_chat_more10": {
+      "card": "What part of the job would get messy?",
+      "say": "What part of the job would get messy?"
+    },
+    "mg_chat_q11": {
+      "card": "A penguin just joined our hockey team. What position should it play?",
+      "say": "A penguin just joined our hockey team. What position should it play?"
+    },
+    "mg_chat_more11": {
+      "card": "What should we put on the back of its jersey?",
+      "say": "What should we put on the back of its jersey?"
+    },
+    "mg_chat_q12": {
+      "card": "What could we invent to make mornings easier?",
+      "say": "What could we invent to make mornings easier?"
+    },
+    "mg_chat_more12": {
+      "card": "What happens if Groo pushes the wrong button?",
+      "say": "What happens if Groo pushes the wrong button?"
+    },
+    "mg_chat_q13": {
+      "card": "If our family opened a restaurant, what would be our most famous dish?",
+      "say": "If our family opened a restaurant, what would be our most famous dish?"
+    },
+    "mg_chat_more13": {
+      "card": "Give it a name that would make a dragon hungry.",
+      "say": "Give it a name that would make a dragon hungry."
+    },
+    "mg_chat_q14": {
+      "card": "If we turned our last adventure into a comic book, what would go on the cover?",
+      "say": "If we turned our last adventure into a comic book, what would go on the cover?"
+    },
+    "mg_chat_more14": {
+      "card": "What would Groo say in the first speech bubble?",
+      "say": "What would Groo say in the first speech bubble?"
+    },
+    "mg_chat_q15": {
+      "card": "What’s something a grown-up taught you that you could teach Groo?",
+      "say": "What’s something a grown-up taught you that you could teach Groo?"
+    },
+    "mg_chat_more15": {
+      "card": "Grown-ups, what have the kids taught you lately?",
+      "say": "Grown-ups, what have the kids taught you lately?"
+    },
+    "mg_chat_q16": {
+      "card": "If you could add one new rule to a sport, what would it be?",
+      "say": "If you could add one new rule to a sport, what would it be?"
+    },
+    "mg_chat_more16": {
+      "card": "Would the referee need any special equipment?",
+      "say": "Would the referee need any special equipment?"
+    },
+    "mg_chat_q17": {
+      "card": "Imagine a school for baby dinosaurs. What should they learn first?",
+      "say": "Imagine a school for baby dinosaurs. What should they learn first?"
+    },
+    "mg_chat_more17": {
+      "card": "What would get a dinosaur sent to the principal?",
+      "say": "What would get a dinosaur sent to the principal?"
+    },
+    "mg_chat_q18": {
+      "card": "If we built a tiny town inside a tree, how would people get around?",
+      "say": "If we built a tiny town inside a tree, how would people get around?"
+    },
+    "mg_chat_more18": {
+      "card": "Where would a squirrel park its acorns?",
+      "say": "Where would a squirrel park its acorns?"
+    },
+    "mg_chat_q19": {
+      "card": "Groo thinks weekends need a third day. What should we call it?",
+      "say": "Groo thinks weekends need a third day. What should we call it?"
+    },
+    "mg_chat_more19": {
+      "card": "What’s the one thing everybody gets to do that day?",
+      "say": "What’s the one thing everybody gets to do that day?"
+    },
+    "mg_chat_q20": {
+      "card": "What’s a tiny thing someone did that made you happy?",
+      "say": "What’s a tiny thing someone did that made you happy?"
+    },
+    "mg_chat_more20": {
+      "card": "How could we pass that good feeling along?",
+      "say": "How could we pass that good feeling along?"
+    },
+    "mg_chat_q21": {
+      "card": "If your shoes could send you one message, what would it say?",
+      "say": "If your shoes could send you one message, what would it say?"
+    },
+    "mg_chat_more21": {
+      "card": "Would your socks agree?",
+      "say": "Would your socks agree?"
+    },
+    "mg_chat_q22": {
+      "card": "Imagine a holiday that only our family celebrates. What are we celebrating?",
+      "say": "Imagine a holiday that only our family celebrates. What are we celebrating?"
+    },
+    "mg_chat_more22": {
+      "card": "What’s the weirdest tradition we should start?",
+      "say": "What’s the weirdest tradition we should start?"
+    },
+    "mg_chat_q23": {
+      "card": "Which animal would be the worst librarian?",
+      "say": "Which animal would be the worst librarian?"
+    },
+    "mg_chat_more23": {
+      "card": "How would it ask everyone to be quiet?",
+      "say": "How would it ask everyone to be quiet?"
+    },
+    "mg_chat_q24": {
+      "card": "Groo found an empty patch of sky. What constellation should we put there?",
+      "say": "Groo found an empty patch of sky. What constellation should we put there?"
+    },
+    "mg_chat_more24": {
+      "card": "What story would people tell about those stars?",
+      "say": "What story would people tell about those stars?"
+    },
+    "mg_rather_6a": {
+      "card": "Would you rather skate on Saturn’s rings or surf on a comet?",
+      "say": "Would you rather skate on Saturn’s rings or surf on a comet?"
+    },
+    "mg_rather_6b": {
+      "card": "What would you wear for the ride?",
+      "say": "What would you wear for the ride?"
+    },
+    "mg_rather_7a": {
+      "card": "Would you rather have a tiny elephant or a giant hamster?",
+      "say": "Would you rather have a tiny elephant or a giant hamster?"
+    },
+    "mg_rather_7b": {
+      "card": "Where would it sleep?",
+      "say": "Where would it sleep?"
+    },
+    "mg_rather_8a": {
+      "card": "Would you rather have a rewind button or a pause button for one day?",
+      "say": "Would you rather have a rewind button or a pause button for one day?"
+    },
+    "mg_rather_8b": {
+      "card": "Which moment would you use it on?",
+      "say": "Which moment would you use it on?"
+    },
+    "mg_rather_9a": {
+      "card": "Would you rather play hockey with a marshmallow or soccer with a balloon?",
+      "say": "Would you rather play hockey with a marshmallow or soccer with a balloon?"
+    },
+    "mg_rather_9b": {
+      "card": "What would happen to the first big shot?",
+      "say": "What would happen to the first big shot?"
+    },
+    "mg_rather_10a": {
+      "card": "Would you rather have a robot chef or a robot that finds lost things?",
+      "say": "Would you rather have a robot chef or a robot that finds lost things?"
+    },
+    "mg_rather_10b": {
+      "card": "What’s its first assignment?",
+      "say": "What’s its first assignment?"
+    },
+    "mg_rather_11a": {
+      "card": "Would you rather have a bedroom in a lighthouse or a library in a castle?",
+      "say": "Would you rather have a bedroom in a lighthouse or a library in a castle?"
+    },
+    "mg_rather_11b": {
+      "card": "What would you see out of the window?",
+      "say": "What would you see out of the window?"
+    },
+    "mg_rather_12a": {
+      "card": "Would you rather hiccup like a duck or snore like a tiny trumpet?",
+      "say": "Would you rather hiccup like a duck or snore like a tiny trumpet?"
+    },
+    "mg_rather_12b": {
+      "card": "How would you sneak past a sleeping dragon?",
+      "say": "How would you sneak past a sleeping dragon?"
+    },
+    "mg_rather_13a": {
+      "card": "Would you rather explore a sunken city or a hidden cave of crystals?",
+      "say": "Would you rather explore a sunken city or a hidden cave of crystals?"
+    },
+    "mg_rather_13b": {
+      "card": "What would you hope to discover?",
+      "say": "What would you hope to discover?"
+    },
+    "mg_rather_14a": {
+      "card": "Would you rather have a pocket that makes popcorn or a hat that grows berries?",
+      "say": "Would you rather have a pocket that makes popcorn or a hat that grows berries?"
+    },
+    "mg_rather_14b": {
+      "card": "What happens when you go to the movies?",
+      "say": "What happens when you go to the movies?"
+    },
+    "mg_rather_15a": {
+      "card": "Would you rather ride a friendly dragon or captain a pirate ship?",
+      "say": "Would you rather ride a friendly dragon or captain a pirate ship?"
+    },
+    "mg_rather_15b": {
+      "card": "What’s the first thing you’d name?",
+      "say": "What’s the first thing you’d name?"
+    },
+    "mg_rather_16a": {
+      "card": "Would you rather understand every language or play every instrument?",
+      "say": "Would you rather understand every language or play every instrument?"
+    },
+    "mg_rather_16b": {
+      "card": "Who would you surprise with your new skill?",
+      "say": "Who would you surprise with your new skill?"
+    },
+    "mg_rather_17a": {
+      "card": "Would you rather have a backyard ice rink or an indoor jungle?",
+      "say": "Would you rather have a backyard ice rink or an indoor jungle?"
+    },
+    "mg_rather_17b": {
+      "card": "What would Groo need to bring on his first visit?",
+      "say": "What would Groo need to bring on his first visit?"
     }
   }
 }
