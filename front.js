@@ -147,7 +147,14 @@ const Front = (() => {
       names: on('rollCall') && on('namesPack') ? Family.namesOn() : null, onNames: v => { Family.setNames(v); drawGrown(); },
       loadPhone: on('onDeviceListening') ? GrooEngine.loadPassenger : undefined,
       checkVoice: on('onDeviceListening') ? checkVoice : undefined,
-      mic: E.saved.get('mic') !== 'off', onMic: v => { cancelCheck(); if(!v)window.GrooPassenger?.stop(); v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
+      autoMic:E.saved.get('autoMic')==='on',
+      onAutoMic: on('onDeviceListening') ? v=>{
+        if(started||view!=='grown'||watch?.driving()||document.hidden||micOff())return false;
+        cancelCheck();
+        if(v)E.saved.set('autoMic','on');else E.saved.remove('autoMic');
+        drawGrown();return true;
+      }:undefined,
+      mic: E.saved.get('mic') !== 'off', onMic: v => { cancelCheck(); if(!v){window.GrooPassenger?.stop();E.saved.remove('autoMic');} v ? E.saved.remove('mic') : E.saved.set('mic', 'off'); drawGrown(); },
       silly: on('surprises') ? E.saved.get('surprises').silly === 'on' : null, onSilly: v => { E.saved.set('surprises', { ...E.saved.get('surprises'), silly: v ? 'on' : 'off' }); drawGrown(); },
       welcome: on('welcomeTiers'), onWelcome: a => GrooEngine.loadWelcome().then(w => w[a](E.saved)),
       tester: (t => t || on('accounts') || on('devicePairing') ? t : null)((E.saved.get('tester').until || 0) > Date.now()),   // tester mode
@@ -191,8 +198,8 @@ const Front = (() => {
     if (!watch) return;
     const locked=!unlocked();
     if (locked || watch.driving()) cancelCheck();
-    // Returning families can leave Home on screen and drive away. Never open a
-    // microphone, accept routing consent or use a paid voice pass automatically.
+    // An automatic ride may reuse an explicitly enabled, already granted local mic.
+    // It never opts into routing or a paid voice pass.
     if (locked && watch.driving() && watch.status().usable && watch.fix()?.mph >= 5
         && view==='home' && $('#play')?.getClientRects().length && !$('#home .fr-sheet')
         && $('#setupbook').style.display==='none' && E.saved.get('welcomed')) {

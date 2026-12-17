@@ -57,6 +57,7 @@ export const SAVED = {
   },
   // The first visit is done (Part A), and whether Grown-ups turned the microphone off.
   welcomed: { old: 'groo_welcomed', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
+  autoMic: { old: 'groo_auto_mic', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
   mic: { old: 'groo_mic', json: false, schema: onOff, empty: null as 'on' | 'off' | null },
   // How hard the questions are (Part A): easier, mixed or harder. Unset means mixed.
   level: { old: 'groo_level', json: false, schema: z.enum(['easier', 'mixed', 'harder']), empty: null as 'easier' | 'mixed' | 'harder' | null },

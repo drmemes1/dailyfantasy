@@ -554,7 +554,18 @@ function drawMicMenu(){
     !mic?'This ride started without microphone access. Enable it for spoken answers.':micStatus());
   if(label.textContent!==reason)label.textContent=reason;
 }
-async function requestMic(fromMenu){
+const autoMicAllowed=()=>passiveRide&&!micOff()&&E.saved.get('autoMic')==='on'&&Flags.on('onDeviceListening')&&!P.has('say')&&!document.hidden;
+async function reconnectAutoMic(){
+  if(!autoMicAllowed()||micPending||mic?.active())return;
+  const id=micRequest;
+  try{
+    const permission=await navigator.permissions.query({name:'microphone'});
+    if(id!==micRequest||!autoMicAllowed()||micPending||mic?.active())return;
+    if(permission.state==='granted')return requestMic(false,true);
+  }catch{}
+  if(id===micRequest&&autoMicAllowed())micFailure='Auto ride needs saved mic permission. Enable the mic while parked.';
+}
+async function requestMic(fromMenu,automatic=false){
   if(micPending||micOff()||!ctx)return;
   if(fromMenu&&(!parked()||S.round()||S.panel()||document.hidden||!$('#game').classList.contains('menuopen')))return;
   mic?.close();mic=null;micSilent=false;micPending=true;micFailure='';
@@ -568,7 +579,7 @@ async function requestMic(fromMenu){
   let reason='';
   try{
     const input=await GrooEngine.openMicrophone(ctx,message=>{reason=message});
-    if(id!==micRequest||micOff()||(fromMenu&&(!parked()||document.hidden))){
+    if(id!==micRequest||micOff()||(automatic&&!autoMicAllowed())||(fromMenu&&(!parked()||document.hidden))){
       input?.close();return;
     }
     mic=input;
@@ -1084,12 +1095,25 @@ async function start(route,auto=false){
   // Start the audio context inside the actual tap before doing any asynchronous work.
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   // Ask from the Start tap, before any network awaits lose the browser gesture.
-  // Auto-start is passive. Only an explicit parked tap may connect its mic.
-  if(!auto&&!micOff())void requestMic(false);
+  // Auto rides never request a new browser permission while moving.
+  if(auto)void reconnectAutoMic();else if(!micOff())void requestMic(false);
   const resume=()=>{if(ctx.state==='suspended')ctx.resume().catch(()=>{})};
   resume();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
-  window.addEventListener('pageshow',resume);
+  function releaseAutoMic(){
+    if(!auto||E.saved.get('autoMic')!=='on')return;
+    micRequest++;micPending=false;mic?.close();mic=null;
+  }
+  const wake=()=>{resume();if(auto)void reconnectAutoMic()};
+  document.addEventListener('visibilitychange',()=>document.hidden?releaseAutoMic():wake());
+  window.addEventListener('pagehide',releaseAutoMic);
+  window.addEventListener('pageshow',wake);
+  if(auto){
+    let retries=0;
+    const check=setInterval(()=>{
+      if(mic&&!mic.active()&&autoMicAllowed()&&!S.round()&&!micPending&&retries++<2)void reconnectAutoMic();
+    },5000);
+    window.addEventListener('pagehide',()=>clearInterval(check),{once:true});
+  }
   $('#enableaudio').onclick=()=>{if(parked()){resume();if(!S.round())void recorded('w_first1')}};
   window.addEventListener('groo-turn',()=>{turnCount++;player?.stop()});
   mountMapSearch();
@@ -1123,7 +1147,7 @@ async function start(route,auto=false){
   if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
   const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   E.world.start();   // the route simulator with ?sim=…, otherwise the device's location
-  // The microphone opens once, after the tap that started the trip; it is read only inside listening windows.
+  // A connected microphone is read only inside listening windows.
   // Juniper's servers (speech and AI) accept a car linked to the family: "Device <link secret>". Unlinked cars send nothing.
   const carToken=()=>{const l=window.GrooCloud&&GrooCloud.link&&GrooCloud.link();return l&&l.token?'Device '+l.token:null};
   // Permission can stay pending indefinitely on the car browser. It must never gate GPS or speech.
@@ -1141,7 +1165,7 @@ async function start(route,auto=false){
     // Cloud speech (voiceCloud flag) goes through our own server with the car's link; the gate keeps children's voices on the device.
     // On-device listening (onDeviceListening, on for everyone) understands answers in the car itself:
     // the clip is recognized in a worker and dropped, nothing leaves the device. It loads while Juniper says hello.
-    stt:said?GrooEngine.scriptedSpeech(said.split('|')):onDev?onDev:Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,
+    stt:said?GrooEngine.scriptedSpeech(said.split('|')):onDev?onDev:!auto&&Flags.on('voiceCloud')?GrooEngine.serverSpeech({token:carToken}):null,
     // Under rendering load even a warm local worker can need more than six seconds.
     timeoutMs:said?undefined:onDev?12000:6000,firstTimeoutMs:onDev?16000:undefined,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
@@ -1149,7 +1173,7 @@ async function start(route,auto=false){
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
   // and Juniper plays her recordings.
   // The AI layer is its own script (ai.js), fetched only when AI answers are on.
-  if(Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:carToken})}).catch(()=>{});
+  if(!auto&&Flags.on('voiceAi'))GrooEngine.loadAi().then(A=>{Ai=A;ai=aiMode==='mock'?A.mockConversation():A.serverConversation({token:carToken})}).catch(()=>{});
   tts=null;   // Piper in the browser, when it is ready (docs/VOICE.md); until then the words stay on screen
   E.bus.on('VOICE_LISTENING',e=>{$('#card').classList.toggle('listening',e.open&&!!mic?.active());if(!e.open&&mic?.active()&&mic.canRecord()&&S.round()&&onDev?.state()==='ready')$('#sttext').textContent='Checking on this device…';if(!e.open)bars().forEach(b=>b.style.height='')});   // the microphone indicator
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
