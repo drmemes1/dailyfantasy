@@ -19,3 +19,14 @@ it('encrypts the result, rejects another ride and ignores replay',async()=>{
   expect(await b.read(wire)).toEqual(result);
   expect(await b.read(wire)).toBeUndefined();
 });
+
+it('allows a short follow-up and an encrypted more command but never the actual question',async()=>{
+  const turn=turnId(),key=ticket(),car=await codec(key),phone=await codec(key);
+  const ask={kind:'ask',id:'t-12345',ms:6500,turn} as const;
+  expect(valid({...ask,ms:60000})).toBe(false);
+  expect(valid({...ask,transcript:'words'})).toBe(false);
+  expect(await phone.read(await car.seal(ask))).toEqual(ask);
+  const result={kind:'result',turn,value:'more'} as const;
+  expect(valid({...result,text:'why?'})).toBe(false);
+  expect(await car.read(await phone.seal(result))).toEqual(result);
+});

@@ -59,7 +59,7 @@ export type GrownUpsProps = RiderChoices & {
   names: boolean | null;
   onNames: (v: boolean) => void;
   loadPhone?:()=>Promise<typeof import('../passenger')>;
-  checkVoice?: (status: (text: string) => void) => Promise<void>;
+  checkVoice?: (status: (text: string) => void, more:boolean) => Promise<void>;
   autoMic?:boolean; onAutoMic?:(v:boolean)=>boolean;
   mic: boolean; onMic: (v: boolean) => void;
   /** Silly sounds (surprises flag), or null when the surprise layer is off. */
@@ -414,7 +414,7 @@ function PassengerPhone({load}:{load:NonNullable<GrownUpsProps['loadPhone']>}) {
   },[]);
   return <div>
     <div className="fr-row"><span className="t"><b>Passenger phone · Trivia</b>
-      <small>Pair while parked for this ride. Speech stays on the phone. Supabase relays encrypted question IDs and results and sees IP addresses and timing. No names or GPS.</small>
+      <small>Pair while parked for trivia and “tell me more” on this ride. Speech stays on the phone. Supabase relays encrypted question IDs and results and sees IP addresses and timing. No names or GPS.</small>
       <small role="status">{phone?.status}</small></span>
       <div className="fr-btns"><button id="phone-pair" type="button" disabled={busy} onClick={async e=>{
         if(phone?.active){get()?.stop();return;}
@@ -432,14 +432,14 @@ function PassengerPhone({load}:{load:NonNullable<GrownUpsProps['loadPhone']>}) {
 }
 
 function AnswerCheck({ check }: { check: NonNullable<GrownUpsProps['checkVoice']> }) {
-  const [status, setStatus] = useState('While parked, try one answer. Audio stays here and is discarded.');
+  const [status, setStatus] = useState('While parked, test an answer or follow-up. Audio stays here and is discarded.');
   const [busy, setBusy] = useState(false);
   return <div className="fr-row">
     <span className="t"><b>On-device answers</b><small role="status">{status}</small></span>
-    <div className="fr-btns"><button id="voicecheck" type="button" disabled={busy} onClick={async () => {
+    <div className="fr-btns">{[false,true].map(more=><button key={String(more)} id={more?'followcheck':'voicecheck'} type="button" disabled={busy} onClick={async () => {
       setBusy(true);
-      try { await check(setStatus); } finally { setBusy(false); }
-    }}>{busy ? 'Testing…' : 'Test answers'}</button></div>
+      try { await check(setStatus,more); } finally { setBusy(false); }
+    }}>{more?'Test follow-up':'Test answers'}</button>)}</div>
   </div>;
 }
 

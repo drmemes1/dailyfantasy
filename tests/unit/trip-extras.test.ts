@@ -30,7 +30,7 @@ test('extra facts belong to their exact card and never borrow a loosely related 
   const piano={id:'t-897a903a',q:'How many keys does a standard piano have?',s:'White and black keys.',va:'piano'};
   const snow={q:'What white stuff covers tall mountains in winter?',s:'Snow!',va:'snow'};
   const line=(id:string)=>id==='mg_extra_897a903a'?'Hammers hit strings.':undefined;
-  for(const words of ['Groo, tell me more!', 'Why?', 'I have a question','Can you tell us more?']){
+  for(const words of ['Groo, tell me more!', 'Why?', 'I have a question','Can you tell us more?', 'How does that work?', 'Hey Groo, explain that please', 'What else do you know?']){
     expect(followup(words,piano,[snow],line)).toEqual({text:'Hammers hit strings.',clip:'mg_extra_897a903a'});
   }
   expect(followup('more',piano,[snow])?.clip).toBeUndefined();

@@ -31,7 +31,9 @@ export function createEndpoint(o: EndpointOptions) {
       if (state === 'calibrating') {
         opening.push(level);
         if (t < 500) return state;
-        const base = Math.min(...opening);
+        // A freshly opened mic often starts with a zero or one dropped frame.
+        // A single dip must not make the steady fan that follows count as speech.
+        const base = [...opening].sort((a,b)=>a-b)[1] ?? opening[0];
         const threshold = Math.max(0.0015, base * 2);
         const first = opening.findIndex((v,i) => v > threshold && opening[i+1] > threshold);
         if (first >= 0) {

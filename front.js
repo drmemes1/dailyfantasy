@@ -36,7 +36,7 @@ const Front = (() => {
 
   // Explicit pre-trip check. No game events, cloud provider, transcript display or saved clip.
   let cancelCheck = () => {};
-  async function checkVoice(status) {
+  async function checkVoice(status, more) {
     if (started || view !== 'grown' || E.saved.get('mic') === 'off' || watch?.driving()) return;
     let audio, input, cancelled = false, finish, timer;
     const stop = new Promise(resolve => { finish = resolve; });
@@ -53,11 +53,11 @@ const Front = (() => {
       const local = speech();
       if (local.state() === 'failed') local.unload();
       if (local.state() !== 'ready') {
-        status('Preparing on-device speech. The first download can take a few minutes. Wait for Ready, then tap Test answers again.');
+        status('Preparing on-device speech. Wait for Ready and retry.');
         const ready = await local.load();
         if (cancelled) return;
         // Keep getUserMedia and AudioContext inside a fresh tap, even after a long download.
-        return status(ready ? 'Ready. Tap Test answers to open the microphone.' : 'Speech model unavailable. Check your connection and retry.');
+        return status(ready ? 'Ready. Tap either test.' : 'Speech model unavailable. Check your connection and retry.');
       }
       status('Allow microphone access to test an answer.');
       audio = new (window.AudioContext || window.webkitAudioContext)();
@@ -66,17 +66,21 @@ const Front = (() => {
       input = await GrooEngine.openMicrophone(audio, message => { reason = message; });
       if (cancelled) { input?.close(); return; }
       if (!input) return status(reason || 'No microphone access. Check browser permissions and try again.');
-      if (!input.canRecord()) return status('This browser can detect sound only. Play together without word recognition.');
-      status('Listening now. Say “elephant”.');
+      if (!input.canRecord()) return status('Sound only. Try a passenger phone.');
+      status(more?'Listening now. Say “tell me more”.':'Listening now. Say “elephant”.');
       const result = await input.window({waitMs:7000, age:'grown-up', record:true});
       input.close();
       if (cancelled) return;
-      if (result.silentMic) return status('No microphone signal. Check the input or try a passenger device.');
-      if (!result.spoke) return status('No clear voice detected. Try again closer to the microphone.');
-      if (!result.clip) return status('Sound detected, but this browser could not capture the word.');
+      if (result.silentMic) return status('No microphone signal. Try a passenger phone.');
+      if (!result.spoke) return status('No voice heard. Try moving closer.');
+      if (!result.clip) return status('Browser could not capture words.');
       status('Checking the answer on this device…');
       const heard = await local.transcribe(result.clip, {lang:'en'});
-      if (!cancelled) status(GrooEngine.matchAnswer(heard.text,{answer:'elephant'}).verdict === 'right'
+      if (cancelled) return;
+      if (more) return status(GrooEngine.understand(heard.text).command==='more'
+        ? 'Heard “tell me more”. Try it after a trivia answer!'
+        : 'Sound detected. Try “tell me more” again.');
+      status(GrooEngine.matchAnswer(heard.text,{answer:'elephant'}).verdict === 'right'
         ? 'Heard “elephant” on this device. Ready to play!'
         : 'Sound detected. Try saying “elephant” again.');
     };

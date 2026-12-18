@@ -78,10 +78,10 @@ const fact=activity('fact','True or False?','🔎',9,9);
 fact.pick=ctx=>pickOne(ctx.rand,ctx.players?.some(p=>p.level==='hard')?[3,5,6,7,8]:[1,2,3,4,6,9]);
 const bingo=activity('bingo','Real-World Bingo','👀',7,10);
 const boardRows=[
-  [['yellow car','yellow vehicle'],['bird','pigeon','crow'],['triangle','triangular']],
+  [['yellow car','yellow vehicle'],['bird','birds','pigeon','crow','robin','hawk','goose','geese'],['triangle','triangular']],
   [['bridge'],['tree'],['blue sign']],
-  [['circle','round'],['red'],['tall','taller','building','tower']],
-  [['yellow'],['circle','round'],['truck','bus','lorry','six wheels']],
+  [['circle','round','circular','wheel','tire'],['red'],['tall','taller','building','tower']],
+  [['yellow'],['circle','round','circular','wheel','tire'],['truck','bus','lorry','semi','tractor trailer','eighteen wheeler','six wheels','more than four wheels']],
   [['window','windows'],['wheel','wheels','tire'],['green']],
   [['shadow','shadows'],['roof','rooftop'],['white']],
   [['number','numbers'],['letter','letters'],['arrow','arrows']],
@@ -92,7 +92,7 @@ bingo.round=(n,p,ctx)=>{
   if(!r)return null;
   const found=new Set<number>();
   return {...r,windows:3,react:t=>{
-    boardRows[n-1].forEach((names,i)=>{if(names.some(name=>(' '+t.replace(/[^a-z ]/g,' ')+' ').includes(' '+name+' ')))found.add(i);});
+    boardRows[n-1].forEach((names,i)=>{if(names.some(name=>(' '+t.toLowerCase().replace(/\b18\b/g,'eighteen').replace(/\b6\b/g,'six').replace(/[^a-z ]+/g,' ')+' ').includes(' '+name+' ')))found.add(i);});
     const done=found.size===3||/\bbingo\b/.test(t);
     return {done,caption:done?'Bingo! All three!':found.size?found.size+' of 3 spotted • Keep looking!':undefined};
   }};

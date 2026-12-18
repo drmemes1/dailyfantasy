@@ -3,12 +3,7 @@
 export function choiceFollowUp(n:number){
   return n===5?'mg_rather_finish':'mg_rather_'+n+'b';
 }
-export function familyRequest(input:string){
-  const s=input.toLowerCase().replace(/[^a-z]+/g,' ').trim()
-    .replace(/^(hey )?(groo|grow|grew|gru) /,'').replace(/^(can you |could you |please )/,'').replace(/ please$/,'');
-  if(/^(say (it|hit|that) again|repeat|again|one more time)$/.test(s))return 'repeat';
-  if(/^(tell (me|us) more( about (it|that))?|why|how come|more|i have a question|what else)$/.test(s))return 'more';
-}
+export {familyRequest} from '../engine/voice/request';
 const choices = [
   [/\b(dino|dinosaur|t rex|trex)\b/, /\b(space ?ship|rocket|space)\b/],
   [/\b(glitter|sneeze)\b/, /\b(bubbles?|hiccups?)\b/],

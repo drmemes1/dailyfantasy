@@ -395,3 +395,11 @@ test('a Groo hint on the fourth Bingo board preserves finds and gives the family
   expect(captions[captions.length-1]).toContain('Bingo!');
   expect(answers).toHaveLength(0);
 });
+
+test('Bingo can finish from one family observation with a numeric vehicle name',async()=>{
+  const t=host(),captions:string[]=[];
+  t.h.localWords=async()=>"A yellow 18-wheeler and a round sign!";
+  t.h.caption=v=>captions.push(v);
+  await play(t.h,GAMES.find(g=>g.id==='bingo')!,4,{rarity:'common',key:'combined'});
+  expect(captions).toContain('Bingo! All three!');
+});
