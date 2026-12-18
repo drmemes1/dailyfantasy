@@ -76,3 +76,22 @@ test('local speech gets extra startup time for the first successful recognition 
   expect(await voice.listen(options)).toMatchObject({kind:'answer',verdict:'right'});
   expect(await voice.listen(options)).toMatchObject({kind:'unclear',why:'speech-to-text failed'});
 });
+
+test('short replies keep thinking time without extending continuous noise into a story turn',async()=>{
+  const limits: Array<[number,number|undefined]>=[];
+  const voice=createVoice({bus:createBus(),now:()=>0,stt:null,gate:gate([]),mic:async o=>{
+    limits.push([o.maxMs,o.maxSpeechMs]);
+    return {spoke:false,clip:null};
+  }});
+  await voice.listen({maxMs:11000,expect:{answer:'moon'},audience:kids});
+  await voice.listen({maxMs:6500,maxSpeechMs:6000,audience:kids});
+  await voice.listen({maxMs:11000,audience:kids});
+  expect(limits).toEqual([[11000,8000],[6500,6000],[11000,undefined]]);
+});
+
+test('sustained noise with no transcript does not request a second capture',async()=>{
+  const voice=createVoice({bus:createBus(),now:()=>0,gate:gate([]),stt:scriptedSpeech(['']),
+    mic:async()=>({spoke:true,clip:{...clip,ms:8300}})});
+  expect(await voice.listen({maxMs:11000,expect:{answer:'moon'},audience:kids}))
+    .toMatchObject({kind:'unclear',transcript:null,why:'long window without words'});
+});

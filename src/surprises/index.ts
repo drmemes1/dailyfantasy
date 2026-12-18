@@ -824,7 +824,7 @@ function make(h: Host) {
         card.classList.add('listening');
         try{
           const started=performance.now();
-          const r=await voice.listen({maxMs:ms,expect,audience:{bands:['4-6'],known:false}});
+          const r=await voice.listen({maxMs:ms,maxSpeechMs:chosen?.game.id==='bingo'?8000:undefined,expect,audience:{bands:['4-6'],known:false}});
           const words=r.transcript?.text??'';
           signal(words,r.spoke);
           if(r.spoke){

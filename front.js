@@ -53,11 +53,11 @@ const Front = (() => {
       const local = speech();
       if (local.state() === 'failed') local.unload();
       if (local.state() !== 'ready') {
-        status('Preparing on-device speech. Wait for Ready and retry.');
+        status('Preparing speech. Wait for Ready.');
         const ready = await local.load();
         if (cancelled) return;
         // Keep getUserMedia and AudioContext inside a fresh tap, even after a long download.
-        return status(ready ? 'Ready. Tap either test.' : 'Speech model unavailable. Check your connection and retry.');
+        return status(ready ? 'Ready. Tap either test.' : 'Check your connection and retry.');
       }
       status('Allow microphone access to test an answer.');
       audio = new (window.AudioContext || window.webkitAudioContext)();
@@ -65,10 +65,10 @@ const Front = (() => {
       let reason;
       input = await GrooEngine.openMicrophone(audio, message => { reason = message; });
       if (cancelled) { input?.close(); return; }
-      if (!input) return status(reason || 'No microphone access. Check browser permissions and try again.');
+      if (!input) return status(reason || 'Check microphone permissions.');
       if (!input.canRecord()) return status('Sound only. Try a passenger phone.');
       status(more?'Listening now. Say “tell me more”.':'Listening now. Say “elephant”.');
-      const result = await input.window({waitMs:7000, age:'grown-up', record:true});
+      const result = await input.window({waitMs:7000, maxSpeechMs:6000, age:'grown-up', record:true});
       input.close();
       if (cancelled) return;
       if (result.silentMic) return status('No microphone signal. Try a passenger phone.');
@@ -79,13 +79,13 @@ const Front = (() => {
       if (cancelled) return;
       if (more) return status(GrooEngine.understand(heard.text).command==='more'
         ? 'Heard “tell me more”. Try it after a trivia answer!'
-        : 'Sound detected. Try “tell me more” again.');
+        : 'Try “tell me more” again.');
       status(GrooEngine.matchAnswer(heard.text,{answer:'elephant'}).verdict === 'right'
         ? 'Heard “elephant” on this device. Ready to play!'
-        : 'Sound detected. Try saying “elephant” again.');
+        : 'Try saying “elephant” again.');
     };
     try {
-      timer = setTimeout(()=>{status('Test timed out. Check permissions and connection, then retry.');release();}, speech().state()==='ready' ? 45000 : 180000);
+      timer = setTimeout(()=>{status('Test timed out. Check mic access.');release();}, speech().state()==='ready' ? 45000 : 180000);
       await Promise.race([run(),stop]);
     } catch { if (!cancelled) status('Could not check speech on this device. Try again.'); }
     finally {

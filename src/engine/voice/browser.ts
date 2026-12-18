@@ -90,8 +90,8 @@ export async function openMicrophone(ctx: AudioContext, explain?: (message: stri
 
     return {
       close, active, canRecord: () => (!!mime || pcmAvailable) && capturing, window,
-      asMicrophone: (age, onLevel) => async ({ maxMs, record }) => {
-        const h = await window({ waitMs: maxMs, record, age: age(), onLevel });
+      asMicrophone: (age, onLevel) => async ({ maxMs, maxSpeechMs, record }) => {
+        const h = await window({ waitMs: maxMs, maxSpeechMs, record, age: age(), onLevel });
         return { spoke: h.spoke, clip: h.clip, silentMic: h.silentMic };
       },
     };

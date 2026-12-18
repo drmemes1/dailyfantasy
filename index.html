@@ -747,10 +747,10 @@ async function treasure(enc){
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   const extra='mg_extra_'+q.id.slice(2),note=Content.text(extra);
   if(note)E.saved.set('fieldNotes',[extra,...E.saved.get('fieldNotes').filter(id=>id!==extra)].slice(0,128));
-  if(!aiOn&&!gave&&r.spoke&&!P.has('say'))await reader?.afterAnswer(q,D.questions,{
+  if(!aiOn&&!gave&&r.spoke&&(phone||r.transcript)&&!P.has('say'))await reader?.afterAnswer(q,D.questions,{
     ready:()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden&&!micOff()&&
       (phone?phone.ready():mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'),
-    listen:()=>phone?phone.ask(q.id,6500):voice.listen({maxMs:6500,audience:{bands:['4-6'],known:false}}),
+    listen:()=>phone?phone.ask(q.id,6500):voice.listen({maxMs:6500,maxSpeechMs:6000,audience:{bands:['4-6'],known:false}}),
     direct:r.command==='more',available:note&&(recordings?.has(extra)||hasReader()),
     line:id=>Content.text(id),play:recorded,read:reader.readPrompt,wait
   }).catch(()=>{});

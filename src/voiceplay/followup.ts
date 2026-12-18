@@ -1,6 +1,6 @@
-import {familyRequest} from '../engine/voice/request';
+import {familyRequest,asksAboutCard} from '../engine/voice/request';
 // Answers come exclusively from this file or published trivia. No transcript in the result.
-type Question={id?:string;q:string;s:string;va:string};
+type Question={id?:string;q:string;a?:string;s:string;va:string};
 const extras:[RegExp,string][]=[
   [/\bcows?\b/,'A calf can recognize its mother’s moo. It’s a little like knowing someone by their voice.'],
   [/\belephants?\b/,'Elephants can make low rumbles that other elephants feel through their feet.'],
@@ -21,7 +21,7 @@ export function followup(input:string,current:Question,deck:Question[],line?:(id
   if(request==='repeat')return {text:current.s,clip:current.va};
   const match=deck.find(q=>normalize(q.q)===words);
   if(match)return {text:match.s,clip:match.va};
-  if(request==='more'){
+  if(request==='more'||asksAboutCard(input,current.q,current.a??'')){
     const clip='mg_extra_'+current.id?.slice(2);
     const text=current.id?.startsWith('t-')&&line?.(clip);
     if(text)return {text,clip};

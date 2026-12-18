@@ -1,3 +1,4 @@
+import {asksAboutCard} from '../engine/voice/request';
 import qr from 'qrcode-generator';
 import {connect,ticket,turnId,type Verdict,type Message} from './link';
 import {openMicrophone,type BrowserMic} from '../engine/voice/browser';
@@ -111,6 +112,7 @@ export function phone(){
         if(![t.text,...t.alternatives].some(w=>w.trim()))return 'missed';
         const r=understand([t.text,...t.alternatives],follow?undefined:{answer:q.answer,accept:q.accept});
         if(r.kind==='command'&&(r.command==='more'||(!follow&&r.command==='hint')||r.command==='skip'||r.command==='repeat'))return r.command;
+        if(follow&&asksAboutCard(t.text,q.text,q.answer))return 'more';
         return !follow&&r.kind==='answer'?r.verdict:'missed';
       }
       update('Connecting to the car…');
