@@ -3,7 +3,7 @@
 import { RealtimeClient } from '@supabase/realtime-js';
 import { backendConfig } from '../backend/config';
 
-export type Verdict='right'|'close'|'wrong'|'quiet'|'missed'|'skip'|'repeat'|'hint'|'unavailable';
+export type Verdict='right'|'close'|'wrong'|'quiet'|'missed'|'skip'|'repeat'|'hint'|'more'|'unavailable';
 export type Message={kind:'ready'|'paired'|'bye'}|{kind:'ask';turn:string;id:string;ms:number}|{kind:'result';turn:string;value:Verdict};
 const hex=(n:number)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
 export const ticket=()=>hex(16)+hex(32);
@@ -12,8 +12,8 @@ export function valid(m:any):m is Message{
   if(!m||typeof m!=='object')return false;
   if(['ready','paired','bye'].includes(m.kind))return Object.keys(m).length===1;
   if(!/^[a-f0-9]{24}$/.test(m.turn))return false;
-  if(m.kind==='ask')return Object.keys(m).length===4&&/^t-[a-z0-9-]{1,64}$/.test(m.id)&&[7000,11000].includes(m.ms);
-  return m.kind==='result'&&Object.keys(m).length===3&&['right','close','wrong','quiet','missed','skip','repeat','hint','unavailable'].includes(m.value);
+  if(m.kind==='ask')return Object.keys(m).length===4&&/^t-[a-z0-9-]{1,64}$/.test(m.id)&&[6500,7000,11000].includes(m.ms);
+  return m.kind==='result'&&Object.keys(m).length===3&&['right','close','wrong','quiet','missed','skip','repeat','hint','more','unavailable'].includes(m.value);
 }
 export async function codec(code:string){
   if(!/^[a-f0-9]{96}$/.test(code))throw Error('Bad ticket');

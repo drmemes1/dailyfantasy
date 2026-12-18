@@ -1,3 +1,4 @@
+import {asksAboutCard} from '../engine/voice/request';
 import qr from 'qrcode-generator';
 import {connect,ticket,turnId,type Verdict,type Message} from './link';
 import {openMicrophone,type BrowserMic} from '../engine/voice/browser';
@@ -69,7 +70,7 @@ export function ask(id:string,ms:number){
     pending={turn,end(value){
       clearTimeout(timer);pending=undefined;
       if(!value||value==='unavailable'){resolve(null);return;}
-      if(['hint','repeat','skip'].includes(value))resolve({kind:'command',command:value,spoke:true});
+      if(['hint','repeat','skip','more'].includes(value))resolve({kind:'command',command:value,spoke:true});
       else if(value==='quiet'||value==='missed')resolve({kind:'unclear',spoke:value==='missed',why:value==='missed'?'no words recognized':'nobody spoke'});
       else resolve({kind:'answer',verdict:value,spoke:true});
     }};
@@ -101,16 +102,18 @@ export function phone(){
       async function answer(m:Extract<Message,{kind:'ask'}>):Promise<Verdict>{
         const q=bundle.items.find((i:any)=>i.type==='trivia'&&i.id===m.id&&i.status==='published');
         if(!q||!mic?.active())return 'unavailable';
-        update('Listening now · '+q.text);
+        const follow=m.ms===6500;
+        update(follow?'Listening · Say “tell me more” or “repeat”':'Listening now · '+q.text);
         const heard=await mic.window({waitMs:m.ms,maxSpeechMs:5000,age:'4-6',record:true});
         if(g!==generation||heard.silentMic)return 'unavailable';
         if(!heard.spoke||!heard.clip)return 'quiet';
         update('Checking on this phone…');
         const t=await model.transcribe(heard.clip,{lang:'en'});
         if(![t.text,...t.alternatives].some(w=>w.trim()))return 'missed';
-        const r=understand([t.text,...t.alternatives],{answer:q.answer,accept:q.accept});
-        if(r.kind==='command'&&(r.command==='hint'||r.command==='skip'||r.command==='repeat'))return r.command;
-        return r.kind==='answer'?r.verdict:'missed';
+        const r=understand([t.text,...t.alternatives],follow?undefined:{answer:q.answer,accept:q.accept});
+        if(r.kind==='command'&&(r.command==='more'||(!follow&&r.command==='hint')||r.command==='skip'||r.command==='repeat'))return r.command;
+        if(follow&&asksAboutCard(t.text,q.text,q.answer))return 'more';
+        return !follow&&r.kind==='answer'?r.verdict:'missed';
       }
       update('Connecting to the car…');
       await join(code,true,m=>{

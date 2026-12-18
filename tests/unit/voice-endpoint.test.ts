@@ -54,3 +54,9 @@ test('an isolated opening click or steady fan is not a reply', () => {
   expect(run([[voice,100],[noise,3000]], {waitMs:2000}).spoke).toBe(false);
   expect(run([[voice,3000]], {waitMs:2000}).spoke).toBe(false);
 });
+
+test('an initial empty frame followed by steady road noise waits for real speech',()=>{
+  const fan:[number,number][]=[[0,100],[noise*3,1600]];
+  expect(run(fan,{waitMs:3000}).spoke).toBe(false);
+  expect(run([...fan,[voice,400],[noise*3,2500]],{waitMs:3000})).toMatchObject({spoke:true,from:1800,to:2100});
+});

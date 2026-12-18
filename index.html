@@ -698,8 +698,8 @@ async function treasure(enc){
   card('ask',{st:listenLabel()});
   const expect={answer:q.a,accept:q.accept};
   expect.age=youngest(audience(who));
+  const phone=window.GrooPassenger?.ready()?window.GrooPassenger:null;
   const ask=async(ms,canRepeat=true)=>{
-    const phone=window.GrooPassenger;
     if(phone?.ready()&&!micOff()&&!Together.quiet()){
       card('ask',{st:'Passenger phone listening…'});
       const result=await phone.ask(q.id,ms);
@@ -707,12 +707,12 @@ async function treasure(enc){
         await clip('v_again');await clip(q.vq);return ask(ms,false);
       }
       if(result)return result;
-      card('ask',{st:listenLabel()});
     }
+    if(phone)return {kind:'unclear',spoke:false};
     return hear(ms,expect,who,enc&&enc.id,q.vq);
   };
   let r=await ask(11000);
-  const aiOn=Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
+  const aiOn=!phone&&Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
     encounter:{kind:'treasure',question:q.q,answer:q.a,accept:q.accept,fact:factOf(q)}});
   // One bounded retry. Never reopen a silent mic, interrupt guidance or retry a skip.
   const hint=r.kind==='command'&&r.command==='hint';
@@ -742,32 +742,18 @@ async function treasure(enc){
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
   // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
   const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
-  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave&&r.command!=='more'?(r.transcript?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
+  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave&&r.command!=='more'?(r.transcript||said?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
   await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave&&r.command!=='more'?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
-  // One visible local follow-up window. Never use cloud speech, AI or the passenger relay here.
-  const ready=()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden&&!micOff()&&mic?.active()&&mic.canRecord()&&onDev?.state()==='ready';
   const extra='mg_extra_'+q.id.slice(2),note=Content.text(extra);
   if(note)E.saved.set('fieldNotes',[extra,...E.saved.get('fieldNotes').filter(id=>id!==extra)].slice(0,128));
-  if(!aiOn&&!gave&&r.spoke&&ready()&&!window.GrooPassenger?.ready()&&!P.has('say')){
-    const c=$('#card'),direct=r.command==='more';
-    c.classList.add('following');
-    $('#sttext').textContent=direct?'Groo':note&&(recordings?.has(extra)||hasReader())?'Ask Groo · Say “tell me more”':'Say “repeat” to hear that again';
-    try{
-      const result=direct?r:await voice.listen({maxMs:6500,audience:{bands:['4-6'],known:false}});
-      const reply=reader.followup(result.command==='more'?'more':result.transcript?.text||'',q,D.questions,id=>Content.text(id));
-      if(ready()&&reply){
-        $('#sttext').textContent='Groo';
-        $('#fact').textContent=reply.text;
-        if(!(reply.clip&&await recorded(reply.clip))&&!await reader.readPrompt(reply.text,ready)){
-          if(ready()&&reply.clip===extra)$('#sttext').textContent='Saved in Earth discoveries';
-          await wait(4500);
-        }
-      }else if(ready()&&result.spoke&&!result.transcript?.text){
-        $('#sttext').textContent='Sound heard · Words unclear';await wait(1200);
-      }
-    }catch{}finally{c.classList.remove('following')}
-  }
+  if(!aiOn&&!gave&&r.spoke&&(phone||r.transcript)&&!P.has('say'))await reader?.afterAnswer(q,D.questions,{
+    ready:()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden&&!micOff()&&
+      (phone?phone.ready():mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'),
+    listen:()=>phone?phone.ask(q.id,6500):voice.listen({maxMs:6500,maxSpeechMs:6000,audience:{bands:['4-6'],known:false}}),
+    direct:r.command==='more',available:note&&(recordings?.has(extra)||hasReader()),
+    line:id=>Content.text(id),play:recorded,read:reader.readPrompt,wait
+  }).catch(()=>{});
   // "Tell me more": a short window after the answer, only with AI answers on.
   if(aiOn){$('#sttext').textContent='Say "tell me more" to hear more';const m=await hear(5000,undefined,who,enc&&enc.id);
     if(m.kind==='command'&&m.command==='more'){const t=await turn('more','');if(t)await juniper(t.say)}}
@@ -1106,7 +1092,7 @@ $('#endroute').onclick=()=>{if(parked())clearDirections()};
 window.addEventListener('pagehide',clearDirections);
 async function start(route,auto=false){
   passiveRide=auto;
-  if(auto||micOff()||!window.GrooPassenger?.ready())window.GrooPassenger?.stop();
+  if(micOff()||!window.GrooPassenger?.ready())window.GrooPassenger?.stop();
   // Start the audio context inside the actual tap before doing any asynchronous work.
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   // Ask from the Start tap, before any network awaits lose the browser gesture.

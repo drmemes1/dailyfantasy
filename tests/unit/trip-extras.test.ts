@@ -30,9 +30,20 @@ test('extra facts belong to their exact card and never borrow a loosely related 
   const piano={id:'t-897a903a',q:'How many keys does a standard piano have?',s:'White and black keys.',va:'piano'};
   const snow={q:'What white stuff covers tall mountains in winter?',s:'Snow!',va:'snow'};
   const line=(id:string)=>id==='mg_extra_897a903a'?'Hammers hit strings.':undefined;
-  for(const words of ['Groo, tell me more!', 'Why?', 'I have a question','Can you tell us more?']){
+  for(const words of ['Groo, tell me more!', 'Why?', 'I have a question','Can you tell us more?', 'How does that work?', 'Hey Groo, explain that please', 'What else do you know?']){
     expect(followup(words,piano,[snow],line)).toEqual({text:'Hammers hit strings.',clip:'mg_extra_897a903a'});
   }
   expect(followup('more',piano,[snow])?.clip).toBeUndefined();
   expect(followup('say it again',piano,[snow],line)?.clip).toBe('piano');
+});
+
+test('topical follow-ups open the matching recording without treating unrelated speech as a request',()=>{
+  const moon={id:'t-f86f00ca',q:'What shines in the night sky and changes shape over the month?',a:'The moon',s:'The moon!',va:'moon'};
+  const line=()=> 'Half the Moon is usually lit by the Sun.';
+  for(const words of ['Groo, why does the moon change shape?', 'How does it change shape over the month?', 'Tell me more. Tell me more.','More please more please']){
+    expect(followup(words,moon,[],line)?.clip).toBe('mg_extra_f86f00ca');
+  }
+  for(const words of ['Why does my dog bark?', 'I can see the moon','How do I play?']){
+    expect(followup(words,moon,[],line)?.clip).toBeUndefined();
+  }
 });
