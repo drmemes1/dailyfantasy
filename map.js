@@ -228,6 +228,6 @@ const WorldMap = (() => {
   // How far the car picture should turn from straight up: the map turns slowly towards the heading, the car shows the rest.
   const turn = heading => heading == null ? 0 : ((heading - bear + 540) % 360) - 180;
   // The surprise layer draws its chests in the map itself (gl), and may lower the driving zoom (cap) to keep several in view.
-  return { init, gestures, follow, gl: () => map, cap: z => { zcap = z; }, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setSpots, setPois, fps: () => fpsNow, simple: () => simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
+  return { init, gestures, follow, gl: () => map, cap: z => { zcap = z; }, setExplore, zoomBy, centre, exploring: () => exploring, onMove: f => map && map.on('moveend', f), setSpots, setPois, fps: () => fpsNow, simple: () => !map || simple, setSimple, turn, tier: () => tier, why: () => why, resize: () => map && map.resize(),
     has: (l, i) => !!(map && map.getLayer(l) && (!i || map.hasImage(i))) };
 })();

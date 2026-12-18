@@ -44,6 +44,7 @@ function drive(rarity, extra = {}) {
       c.ok(!!sawReveal && /!$/.test(sawReveal), `a side reveal named it: "${sawReveal}"`);
       c.ok(!shownOver, 'the reveal never covers the car');
       c.ok(opened.game <= 4000, `the game begins within 4 seconds (${opened.game} ms; reveal at ${opened.reveal}, Juniper at ${opened.voice})`);
+      if (!gl) c.ok(opened.light, 'without a 3D renderer the chest uses the lighter reveal');
       if (extra.simple) c.ok(opened.light, 'the simple map plays the lighter version');
       const game = await p.waitForFunction(() => { const b = document.querySelector('#beat.on'); return b && b.querySelector('.chip').textContent.trim().length > 0; }, null, { timeout: 8000 }).then(() => true, () => false);
       c.ok(game, 'then the chest\'s game is on the card');
