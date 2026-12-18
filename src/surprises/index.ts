@@ -100,7 +100,7 @@ export interface Host {
   /** The page's voice engine (src/engine/voice), for the chest games' words windows. Kept to one tiny hook so the car
    *  view's start-up scripts don't grow; everything else the games need comes from the page's globals (gameEnv). */
   localSpeech?:()=>boolean;
-  v?: () => { listen(o: { maxMs: number; expect?: { answer: string; accept?: readonly string[]; age?: string }; audience: { bands: readonly string[]; known: boolean } }): Promise<VoiceResult> } | null;
+  v?: () => { listen(o: { maxMs: number; maxSpeechMs?: number; expect?: { answer: string; accept?: readonly string[]; age?: string }; audience: { bands: readonly string[]; known: boolean } }): Promise<VoiceResult> } | null;
   /** Chest mini-games (docs/MINIGAMES.md). Missing: read from the page (gameEnv). Tests give their own. */
   games?: GameEnv;
 }
