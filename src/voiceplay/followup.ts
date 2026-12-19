@@ -16,7 +16,7 @@ const extras:[RegExp,string][]=[
 // Link a few natural questions to the exact recording that addresses them.
 // No general subject search: hearing "bridge" alone is not a request.
 const details:Record<string,RegExp>={
-  't-82c78ff8':/^(how (can|do) bats (see|find (food|insects|bugs)|hunt)( in the dark| at night)?|what is echolocation)$/,
+  't-82c78ff8':/^(how (can|do) bats (see( in the dark| at night)?|(find (food|insects|bugs)|hunt)( (in|at|for) [a-z ]+)?)|what is echolocation)$/,
   't-cd99e53e':/^what are (the |those |bridge )?cables made (of|from)$/,
   't-cd02b948':/^how (do|does) (a |the )?(drawbridges?|lifting bridges?) (work|lift|go up)$/,
   't-1ce62098':/^how (can|do) (we|i|you) see (farther|further)$/,

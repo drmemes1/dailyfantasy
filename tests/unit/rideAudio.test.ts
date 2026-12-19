@@ -45,7 +45,7 @@ import {followup} from '../../src/voiceplay/followup';
 it('answers family phrasing and specific questions only on matching cards',()=>{
   const bats={id:'t-82c78ff8',q:'Animals active at night?',s:'Nocturnal',va:q.va};
   const line=()=> 'Echoes help bats find insects.';
-  for(const words of ['Groo, how do bats find food in the dark?', 'What is echolocation?',
+  for(const words of ['Groo, how do bats find food in the dark?', 'What is echolocation?', 'How do bats find food in the garden?', 'Could you please tell me a little bit more more?',
       'Could you please tell us a little bit more?', 'Can we hear more?', 'Tell me one more fact']){
     expect(followup(words,bats,[],line)?.clip).toBe(extra);
   }
