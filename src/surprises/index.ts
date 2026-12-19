@@ -1,5 +1,5 @@
 import {crossings, scenes, type Scene} from './crossings';
-import {emblem,packRide} from '../minigames/postcard';
+import {emblem,packRide,postcard} from '../minigames/postcard';
 import {crewGames,invited} from '../minigames/crew';
 import {familyKeys} from '../minigames/family-deck';
 import {rotation} from './rotation';
@@ -57,6 +57,7 @@ export interface Host {
   promptHistory?:string[];
   savePrompts?:(ids:string[])=>void;
   routeChests?:()=>Treasure[];
+  backup?:()=>boolean;
   chestQuestion?:(id:string,scene?:typeof scenes[Scene])=>Promise<unknown>;
   bus: EventBus;
   encounters: EncounterEngine;
@@ -252,6 +253,7 @@ export function scheduler(): BeatScheduler | null { return api ? api.scheduler :
 export {flourish as awardSound};
 export const inspire=(kind:string)=>api?.inspire(kind);
 export const active = () => !!api;
+export const preview=()=>api?.preview();
 export const pack=()=>api?.pack();
 export const rideStats=()=>api?.rideStats();
 /** What rides along or waits ahead now, if anything (for tests). */
@@ -382,6 +384,7 @@ function make(h: Host) {
   }
   const byCategory = (c: BeatCategory) => live().filter(i => categoryOf(i) === c && i.weight > 0 && eligible(i));
   function available(): BeatCategory[] {
+    if(plan.mode==='adventure'&&h.backup?.())return ['question'];
     const cats = new Set<BeatCategory>();
     for (const i of live()) {
       const c = categoryOf(i);
@@ -767,7 +770,7 @@ function make(h: Host) {
     if (mapFind) return 'find';
     if (drivePending && h.position?.()) return 'drive';
     if (streakDue) return 'streak';
-    if(!extra && now>=nextGame && now>=held && G?.on() && plan.mode!=='cruise'){
+    if(!extra && !(plan.mode==='adventure'&&h.backup?.()) && now>=nextGame && now>=held && G?.on() && plan.mode!=='cruise'){
       const cfg=configFrom(G.config() as any);
       const allowed=(id:string)=>Object.prototype.hasOwnProperty.call(library,id)&&cfg.enabled?.[id]!==false;
       const first=plan.game && allowed(plan.game)?plan.game:undefined;
@@ -1285,11 +1288,22 @@ function make(h: Host) {
   });
   h.bus.on('MOTION_CHANGED', e => { if (e.state === 'moving') { sched.hold(e.at + watch.moving()); held = Math.max(held, e.at + watch.moving()); } });
 
+  const recap=()=>({stars,cards,questions,games:stats.read().finished,earned:[...earned]});
   return {
+    preview(){
+      const link=document.querySelector<HTMLAnchorElement>('#ridepreview');
+      if(!link)return;
+      const r=recap();
+      link.hidden=!(stars||cards||questions||r.games||earned.size);
+      if(!link.hidden){
+        link.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(postcard(r));
+        link.querySelector('img')!.src=link.href;
+      }
+    },
     inspire(kind:string){
       if(plan.mode==='adventure'&&!h.quiet())routeDirector.inspire(kind,h.now());
     },
-    pack:()=>packRide({stars,cards,questions,games:stats.read().finished,earned:[...earned]}),
+    pack:()=>packRide(recap()),
     raceTurn,rideStats:stats.read,
     scheduler: sched,
     question: (now:number,distanceDue=false,elapsed=0)=>{

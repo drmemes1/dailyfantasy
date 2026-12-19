@@ -149,3 +149,11 @@ Each type can run once in the ride. Offers expire in two minutes and wait at lea
 While parked, choose Main menu and End ride and go home. Completed activities produce a one-time postcard on Home. The reload passes only counters and earned stamp types via session storage. Home clears the handoff. Saving the SVG is optional and depends on browser download support. No new trip archive or backend is involved.
 
 For a vehicle check, confirm the map has a recent position before departure. Have a passenger listen for the introduction, the category, a full answer window and the answer. Try a turn announcement during a question. In a tunnel check that a lost fix never produces new location claims. When parked at the destination verify that the postcard opens and Done returns to the regular launch screen. Verify once with no route and once with directions enabled.
+
+### Keeping the crew ride going through a signal gap
+
+The #crew invitation prepares a fixed pack of published recordings after Play, including twelve questions, their answers, bonus facts and short reactions. The browser loads two files at a time and retains at most 3 MiB of compressed audio in memory. It skips preparation when Data Saver is reported. Every ride uses the same list, independent of map position or family speech. It does not generate recordings.
+
+With a prepared pack, Adventure favors complete recorded question pairs while the browser reports offline. The regular mix returns automatically on reconnect. This is for brief interruptions after loading. Starting the site, navigation, map updates, downloading the recognition model and the full game library still require connectivity.
+
+When parked, Main menu shows a downloadable preview as soon as there is a ride highlight. While the browser reports offline, Home waits for reconnection so a reload cannot drop the family onto an offline error page.

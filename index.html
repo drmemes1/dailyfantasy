@@ -83,6 +83,8 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 /* ---------- Pick your ride (parked only) ---------- */
 #menubtn{position:absolute;top:24px;right:24px;width:60px;height:60px;justify-content:center;padding:0;display:none}#menubtn .ico{width:28px;height:28px}#game.parked #menubtn{display:flex}#game.parked #counts{right:96px}#game.parked #status{max-width:calc(100% - 412px)}
 #menu{max-height:calc(100% - 170px);width:min(350px,calc(100% - 32px));overflow:auto;position:absolute;top:96px;right:24px;z-index:40;display:none;flex-direction:column;gap:10px;padding:12px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.16)}#game.parked.menuopen #menu{display:flex}
+#leavechoice [hidden]{display:none!important}
+#stayoffline:not([hidden])+p{display:none}
 #menu button{min-height:52px;min-width:120px;padding:0 20px;gap:12px;font-size:20px;font-weight:800;display:flex;align-items:center}#menu .ico{width:28px;height:28px;color:var(--accent)}
 #game.asking #menubtn,#game.poiopen #menubtn,#game.explore #menubtn,#game.askopen #menubtn,#game.bookopen #menubtn{display:none}
 @media (max-width:760px){#menubtn{top:84px;right:12px}#game.parked #counts{right:12px}#game.parked #status{max-width:calc(100% - 210px)}#menu{top:156px;right:12px}}#garage{height:100%;overflow:auto;display:none}#garage.ontrip{position:fixed;inset:0;z-index:60;background:var(--screen)}
@@ -355,6 +357,8 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div id="menu" role="menu">
     <button id="mainmenu" class="soft" role="menuitem" aria-expanded="false" aria-controls="leavechoice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Main menu</button>
     <div id="leavechoice" hidden>
+      <a id="ridepreview" hidden download="Groo-crew.svg" style="display:block;text-align:center"><img style="width:100%;border-radius:14px" alt="Our ride so far">Save postcard</a>
+      <p id="stayoffline" hidden>Offline · Your ride can continue. Reconnect to return home.</p>
       <p style="margin:4px 6px 12px;font-size:16px">Return home? This ends the ride and directions. Your stars and collection stay saved.</p>
       <button id="leavegame" class="go" role="menuitem" style="width:100%">End ride and go home</button>
       <button id="staygame" class="soft" role="menuitem" style="width:100%;margin-top:8px">Stay on map</button>
@@ -476,13 +480,16 @@ async function playBuf(ab){
 }
 // A line with no ElevenLabs recording never plays in the old voice (owner, December 2026): voiceplay.js says it live
 // on the owner's tester car once and keeps it, or the line is skipped. Names are never said live.
-let fill=async()=>null;
+let rideAudio,fill=async()=>null;
 async function recorded(id){
   if(recordings&&!recordings.has(id))return false;
   try{
+    const cached=await rideAudio?.read(id);
+    if(cached===null)return false;
+    if(cached){await playBuf(cached);lastNarration=performance.now();return true}
     const r=await fetch('audio/'+id+'.'+ext,{signal:AbortSignal.timeout(4000)});
     if(r.ok){await playBuf(await r.arrayBuffer());lastNarration=performance.now();return true}
-  }catch{}
+  }catch(error){if(error?.name==='EncodingError')rideAudio?.forget(id)}
   return false
 }
 async function clip(id){
@@ -609,21 +616,6 @@ function retrySpeech(){
 }
 window.addEventListener('online',retrySpeech);
 window.warmListening=()=>{if(Flags.on('onDeviceListening')&&!P.get('say'))speech().load()};
-// One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
-async function hear(max,expect,who,encId,again){
-  if(!(voice&&(Flags.on('voice')||onDev||P.get('say'))))return{kind:'unclear',spoke:await listen(max)};
-  const a=audience(who);hearAge=youngest(a);
-  for(let n=0;;n++){
-    const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
-    if(mic)micSilent=!!r.silentMic;
-    if(window.GrooOverlay)GrooOverlay.heard(r,expect);   // tester overlay: what was heard, on screen only
-    const w=hey&&r.transcript?hey.wake(r.transcript.text):null;   // "Hey Groo, …" inside an answer window
-    if(w!=null&&n<3){await hey.answer(w);if(again)await clip(again);continue}
-    if(r.kind==='command'&&r.command==='repeat'&&again&&n<2){card('ask',{st:'Here it is again'});await clip('v_again');await clip(again);continue}
-    if(r.kind==='command'&&r.command==='howto'&&n<2&&Flags.on('welcomeTiers')){await GrooEngine.loadWelcome().then(w=>w.howto(clip),()=>{});if(again)await clip(again);continue}   // "how do I play?"
-    return r;
-  }
-}
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
 let spokenQuestions=new Set(),recordings=null;
 const hasReader=()=>!!window.speechSynthesis?.getVoices().some(v=>v.localService&&/^en(-|$)/i.test(v.lang));
@@ -637,7 +629,8 @@ function pick(place,want,scene){
   // Exhaust playable prompts before recycling a small tier or a nearby topic.
   const voiced=questions.filter(q=>spokenQuestions.has(q.vq));
   const local=hasReader();
-  const playable=voiced.length&&!local?voiced:questions;
+  const ready=rideAudio&&!navigator.onLine&&questions.filter(rideAudio.ready);
+  const playable=ready?.length?ready:voiced.length&&!local?voiced:questions;
   let pool=playable.filter(q=>!asked.includes(q.id));
   if(!pool.length){
     const recent=new Set(asked.slice(-Math.max(1,Math.min(20,Math.floor(playable.length/3)))));
@@ -676,7 +669,7 @@ const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCas
 async function treasure(enc){
   draw();setParked();
   let place=null,d=null;
-  if(!enc?.scene&&mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
+  if(!enc?.scene&&navigator.onLine&&mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
   const who=enc?.scene?null:Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
   const q=pick(place,who&&who.tier,enc?.scene);if(!q)return "empty";
   // the real name of where the treasure is (from the map), or a plain description: Groo uses only real places
@@ -748,12 +741,12 @@ async function treasure(enc){
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   const extra='mg_extra_'+q.id.slice(2),note=Content.text(extra);
   if(note)E.saved.set('fieldNotes',[extra,...E.saved.get('fieldNotes').filter(id=>id!==extra)].slice(0,128));
-  if(enc?.scene?.fact==='mg_extra_82c78ff8'&&!gave&&!hasReader()&&(!r.spoke||!phone&&!r.transcript)&&!Together.quiet()&&!guidance?.speaking()&&!document.hidden){
+  if(enc?.scene?.fact==='mg_extra_82c78ff8'&&!gave&&!hasReader()&&r.command!=='more'&&(!r.spoke||!phone&&!r.transcript)&&!Together.quiet()&&!guidance?.speaking()&&!document.hidden){
     if(note)card('answer',{a:q.a,fact:note});await recorded(extra);
   }
-  if(!aiOn&&!gave&&r.spoke&&(phone||r.transcript)&&!P.has('say'))await reader?.afterAnswer(q,D.questions,{
+  if(!aiOn&&!gave&&(r.command==='more'||r.spoke&&(phone||r.transcript))&&!P.has('say'))await reader?.afterAnswer(q,D.questions,{
     ready:()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden&&!micOff()&&
-      (phone?phone.ready():mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'),
+      (r.command==='more'||(phone?phone.ready():mic?.active()&&mic.canRecord()&&onDev?.state()==='ready')),
     listen:()=>phone?phone.ask(q.id,6500):voice.listen({maxMs:6500,maxSpeechMs:6000,audience:{bands:['4-6'],known:false}}),
     direct:r.command==='more',available:note&&(recordings?.has(extra)||hasReader()),
     line:id=>Content.text(id),play:recorded,read:reader.readPrompt,wait
@@ -771,7 +764,7 @@ async function treasure(enc){
   if(legGps>=.5&&!harsh){E.bus.emit({type:'CALM_LEG',rewardKey:'calm:'+key,at:T()});draw();reward('star','A calm star for','the driver');await clip('calm')}
   legGps=0;harsh=false;
   if(window.GrooPlan?.mode==='race')await window.GrooSurprises?.raceTurn(said==='right');
-  else if(!enc?.scene&&found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
+  else if(navigator.onLine&&!enc?.scene&&found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
     const mi=(found.length/3-1)%D.missions.length;
     await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi].text,st:''});
     await clip(D.missions[mi].clip);card('ask',{st:'Listening. Say it out loud when you have done it.'});
@@ -917,12 +910,19 @@ function openPoi(p){
 // tapping treasures or places. Moving off closes the menu and whatever it opened.
 function showLeave(show){
   $('#leavechoice').hidden=!show;
+  if(show)window.GrooSurprises?.preview?.();
+  updateLeave();
   $('#mainmenu').setAttribute('aria-expanded',String(show));
 }
+function updateLeave(){
+  $('#stayoffline').hidden=navigator.onLine;
+  $('#leavegame').hidden=!navigator.onLine;
+}
+addEventListener('online',updateLeave);addEventListener('offline',updateLeave);
 $('#mainmenu').onclick=()=>{if(parked()&&!S.round())showLeave($('#leavechoice').hidden)};
 $('#staygame').onclick=()=>menu(false);
 $('#leavegame').onclick=async()=>{
-  const canLeave=()=>parked()&&!S.round()&&!S.panel()&&!document.hidden&&$('#game').classList.contains('menuopen')&&!$('#leavechoice').hidden;
+  const canLeave=()=>navigator.onLine&&parked()&&!S.round()&&!S.panel()&&!document.hidden&&$('#game').classList.contains('menuopen')&&!$('#leavechoice').hidden;
   if(!canLeave()||$('#leavegame').disabled)return;
   $('#leavegame').disabled=true;
   try{
@@ -1111,13 +1111,16 @@ async function start(route,auto=false){
   await GrooEngine.loadTogether();   // the family layer (together.js), fetched when the trip starts
   const VP=await Together.voicePlay();reader=VP;player=VP.clipPlayer(ctx,out);   // how Juniper is played (voiceplay.js)
   try{const f=await (await fetch('audio/format.json',{signal:AbortSignal.timeout(3000)})).json();ext=f.ext;recordings=f.recordings?new Set(f.recordings):null;spokenQuestions=new Set(f.spokenQuestions||[]);fill=VP.fill({...f,pass:heyPass})}catch(e){}
+  if(location.hash==='#crew'&&recordings&&!navigator.connection?.saveData){
+    rideAudio=VP.rideAudio(recordings,ext);void rideAudio.prepare();
+  }
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
   // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
   if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     promptHistory:E.saved.get('promptHistory'),savePrompts:ids=>E.saved.set('promptHistory',ids),
-    items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
+    items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,backup:()=>!!rideAudio&&!navigator.onLine&&D.questions.some(rideAudio.ready),riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
     lineAudio:recorded,localReader:hasReader,tiles:Tiles,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'&&!micOff())),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly==='on',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars

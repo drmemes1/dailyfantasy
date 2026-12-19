@@ -29,6 +29,11 @@ export function unpackRide():Recap|null{
 }
 export function clearRide(){try{sessionStorage.removeItem(key);}catch{}}
 export function postcard(r:Recap){
+  const prompt=r.earned.length===3?'Can you tell the story of our ride using all three stamps?':
+    r.earned.includes('tunnel')?'If your echo could talk back, what would it say?':
+    r.earned.includes('bridge')?'Where would you build a bridge for Groo?':
+    r.earned.includes('skyline')?'What would you put on top of the tallest building?':
+    r.cards?'Which discovery would you show Groo’s captain?':'What made us laugh the most today?';
   const values=[r.games,r.questions,r.stars,r.cards];
   const titles=['Game','Question','Star','New card'];
   const pins=r.earned.map((k,i)=>{
@@ -51,5 +56,5 @@ export function postcard(r:Recap){
   <path fill="#242e4b" d="M16 354Q160 313 400 346T784 338V456H16z"/>
   <g fill="#fff9ed">${pins.join('')||'<text x="400" y="411" font-size="27">My favorite part of Earth? You lot. — Groo</text>'}</g>
   ${values.map((n,i)=>`<g transform="translate(${118+i*188} 526)"><text font-size="50">${n}</text><text y="34" font-size="22">${titles[i]}${n===1?'':'s'}</text></g>`).join('')}
-  <text x="400" y="606" font-size="20" fill="#396e7a">What made us laugh the most today?</text></svg>`;
+  <text x="400" y="606" font-size="20" fill="#396e7a">${prompt}</text></svg>`;
 }
