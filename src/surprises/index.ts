@@ -355,7 +355,7 @@ function make(h: Host) {
   }
   const playablePair=(id:string)=>recordedPair(id)||!!(h.localReader?.()&&G?.line(id));
   const canConverse=()=>!!G?.on()&&plan.mode==='adventure'&&conversation.hasNext(playablePair,
-    id=>configFrom(G.config() as any).enabled?.[id]!==false);
+    id=>routeDirector.canChat(id)&&configFrom(G.config() as any).enabled?.[id]!==false);
   const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: familyGaps(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
@@ -1143,7 +1143,7 @@ function make(h: Host) {
       if(G?.on() && plan.mode==='adventure' && (['voice','shout','dare'].includes(String(it.data.kind))||
         (it.data.kind==='wyr'&&h.canSay&&!h.localReader?.()&&!h.canSay(it.voice.say)))){
         const cfg=configFrom(G.config() as any);
-        const turn=conversation(playablePair,game=>cfg.enabled?.[game]!==false);
+        const turn=conversation(playablePair,game=>routeDirector.canChat(game)&&cfg.enabled?.[game]!==false);
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});

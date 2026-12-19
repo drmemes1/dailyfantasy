@@ -29,3 +29,13 @@ test('the patch accepts only unique in-game accomplishments',()=>{
   expect(earnStamp(['box'],'box')).toBeUndefined();
   expect(earnStamp([], 'other')).toBeUndefined();
 });
+
+test('an alien encounter cannot be followed by another alien conversation',()=>{
+  const d=director(()=>0,crewGames);
+  d.note('alien',0);
+  expect(d.canChat('alien')).toBe(false);
+  expect(d.canChat('rather')).toBe(false);
+  expect(d.canChat('chat')).toBe(true);
+  d.note('bingo',50000);
+  expect(d.canChat('alien')).toBe(true);
+});

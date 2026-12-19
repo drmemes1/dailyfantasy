@@ -35,6 +35,9 @@ export function director(rand:()=>number,opening:readonly string[]=[]){
     inspire(kind:string,now:number){
       if(Object.hasOwnProperty.call(scenes,kind))scene={until:now+75000,options:scenes[kind]};
     },
+    // Short conversations share several games with the full encounters.
+    // Reserve the opening games and give the last full game a break.
+    canChat(id:string){return recent[0]!==id&&!queue.includes(id);},
     takeRound(){const n=round;round=undefined;return n;},
     ask(text:string){const id=request(text);if(id)wish=id;return !!id;},
     note(id:string,now:number){
