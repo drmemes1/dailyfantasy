@@ -1,8 +1,9 @@
 export function familyRequest(input:string){
   const s=input.toLowerCase().replace(/[^a-z]+/g,' ').trim().replace(/^(.+) \1$/, '$1')
-    .replace(/^(hey )?(groo|grow|grew|gru|group|guru) /,'').replace(/^(can you |could you |please )/,'').replace(/ please$/,'');
+    .replace(/^(hey )?(groo|grow|grew|gru|group|guru) /,'').replace(/^(?:(?:can|could|would) you )?(?:please )?/,'').replace(/ please$/,'')
+    .replace(/\bmore(?: more)+$/,'more');
   if(/^((say|read) (it|hit|that) again|repeat( that| it| the answer)?|what did you say|again|one more time)$/.test(s))return 'repeat';
-  if(/^(tell (me|us) more( about (it|that))?|why( is that| is it| not)?|how( come| does that work| do you know)?|more|explain( it| that)?|i have a question|what else( do you know)?|tell (me|us) another fact)$/.test(s))return 'more';
+  if(/^(tell (me|us) (a (little|bit|little bit) )?more( about (it|that|this))?|why( is that| is it| not)?|how( come| does that work| do you know)?|more|explain( it| that)?|i have a question|what else( do you know)?|tell (me|us) (another|one more) fact|can (i|we) (hear|learn) more)$/.test(s))return 'more';
 }
 
 // A topical question can open the current card's related recording. Never

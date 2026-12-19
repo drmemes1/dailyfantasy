@@ -13,6 +13,14 @@ const extras:[RegExp,string][]=[
   [/\bsharks?\b/,'A shark’s skeleton is made of cartilage, like the flexible part of your nose.'],
   [/\boctopus\b/,'Two hearts pump blood to the gills. The third pumps it around the body.'],
 ];
+// Link a few natural questions to the exact recording that addresses them.
+// No general subject search: hearing "bridge" alone is not a request.
+const details:Record<string,RegExp>={
+  't-82c78ff8':/^(how (can|do) bats (see( in the dark| at night)?|(find (food|insects|bugs)|hunt)( (in|at|for) [a-z ]+)?)|what is echolocation)$/,
+  't-cd99e53e':/^what are (the |those |bridge )?cables made (of|from)$/,
+  't-cd02b948':/^how (do|does) (a |the )?(drawbridges?|lifting bridges?) (work|lift|go up)$/,
+  't-1ce62098':/^how (can|do) (we|i|you) see (farther|further)$/,
+};
 const normalize=(s:string)=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 export function followup(input:string,current:Question,deck:Question[],line?:(id:string)=>string|undefined):{text:string;clip?:string}|undefined{
   const words=normalize(input).replace(/^(hey )?(groo|grew|gru|grow) /,'');
@@ -21,7 +29,7 @@ export function followup(input:string,current:Question,deck:Question[],line?:(id
   if(request==='repeat')return {text:current.s,clip:current.va};
   const match=deck.find(q=>normalize(q.q)===words);
   if(match)return {text:match.s,clip:match.va};
-  if(request==='more'||asksAboutCard(input,current.q,current.a??'')){
+  if(request==='more'||details[current.id??'']?.test(words)||asksAboutCard(input,current.q,current.a??'')){
     const clip='mg_extra_'+current.id?.slice(2);
     const text=current.id?.startsWith('t-')&&line?.(clip);
     if(text)return {text,clip};

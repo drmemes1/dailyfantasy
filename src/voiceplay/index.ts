@@ -55,3 +55,4 @@ export async function script(id:string){
   return (await lines)[id]??'';
 }
 export {followup,afterAnswer} from './followup';
+export {rideAudio} from './rideAudio';

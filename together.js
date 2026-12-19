@@ -363,3 +363,19 @@ async function discover(p){
   if(!passiveRide&&!guidedTrip&&journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
   say('Watching for treasure');lastSpyT=T();
 }
+
+// One answer, heard with voice when it is on (behind the `voice` flag), otherwise loudness. "Say it again" repeats the question.
+async function hear(max,expect,who,encId,again){
+  if(!(voice&&(Flags.on('voice')||onDev||P.get('say'))))return{kind:'unclear',spoke:await listen(max)};
+  const a=audience(who);hearAge=youngest(a);
+  for(let n=0;;n++){
+    const r=await voice.listen({maxMs:max,expect,audience:a,encounterId:encId});
+    if(mic)micSilent=!!r.silentMic;
+    if(window.GrooOverlay)GrooOverlay.heard(r,expect);   // tester overlay: what was heard, on screen only
+    const w=hey&&r.transcript?hey.wake(r.transcript.text):null;   // "Hey Groo, …" inside an answer window
+    if(w!=null&&n<3){await hey.answer(w);if(again)await clip(again);continue}
+    if(r.kind==='command'&&r.command==='repeat'&&again&&n<2){card('ask',{st:'Here it is again'});await clip('v_again');await clip(again);continue}
+    if(r.kind==='command'&&r.command==='howto'&&n<2&&Flags.on('welcomeTiers')){await GrooEngine.loadWelcome().then(w=>w.howto(clip),()=>{});if(again)await clip(again);continue}   // "how do I play?"
+    return r;
+  }
+}
