@@ -139,3 +139,13 @@ in `src/content/beats.ts`, part of the content schema.
 
 - **Phone location sharing** as a fallback when the car's browser has no location: it would send a position from a
   phone to the car, which is new personal data (RULES.md section 17).
+
+### Crew stamps and the end of a ride
+
+In Adventure, the current decoded OpenMapTiles tile can offer Bridge builders, Tunnel echoes and Skyline scouts. These are generic activities. They never name a crossing, assume a route or ask people to look out the window. Two moving fixes must agree, with accuracy within 22 metres, a matching direction and plausible movement. Bridges require 70 metres of travel to filter out short overpasses. Tunnels and groups of five buildings at least 35 metres tall need 20 metres. Missing tags, a weak signal, a turn announcement or a busy session may mean no encounter. Nothing requests extra tiles or extrapolates a position underground.
+
+Each type can run once in the ride. Offers expire in two minutes and wait at least 75 seconds after the previous stamp. A local English voice can introduce the scene. Existing recordings carry the questions and the bonus facts. If the question deck has already used the matching questions, Groo offers a fact instead.
+
+While parked, choose Main menu and End ride and go home. Completed activities produce a one-time postcard on Home. The reload passes only counters and earned stamp types via session storage. Home clears the handoff. Saving the SVG is optional and depends on browser download support. No new trip archive or backend is involved.
+
+For a vehicle check, confirm the map has a recent position before departure. Have a passenger listen for the introduction, the category, a full answer window and the answer. Try a turn announcement during a question. In a tunnel check that a lost fix never produces new location claims. When parked at the destination verify that the postcard opens and Done returns to the regular launch screen. Verify once with no route and once with directions enabled.

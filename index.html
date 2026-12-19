@@ -627,7 +627,7 @@ async function hear(max,expect,who,encId,again){
 // Prefer a question that matches the place the treasure sits at (river, bridge, park...).
 let spokenQuestions=new Set(),recordings=null;
 const hasReader=()=>!!window.speechSynthesis?.getVoices().some(v=>v.localService&&/^en(-|$)/i.test(v.lang));
-function pick(place,want){
+function pick(place,want,scene){
   // A grown-ups' turn gets a hard one; everyone else gets Juniper's mix, leaning easy, never two hard ones in a row.
   const deck=D.questions.filter(q=>q.id!=='t-6bad2b95'&&q.id!=='t-ac3557fc');
   const questions=deck.length?deck:D.questions;
@@ -645,6 +645,7 @@ function pick(place,want){
     pool=playable.filter(q=>!asked.includes(q.id));
     if(!pool.length){pool=playable.filter(q=>q.id!==asked[asked.length-1]);if(!pool.length)pool=playable;}
   }
+  if(scene){pool=pool.filter(q=>scene.questions.includes(q.id));if(!pool.length)return null}
   const same=pool.filter(q=>q.tier===tier);
   if(same.length)pool=same;
   // Avoid the same answer in disguise, then rotate subjects within the selected level.
@@ -675,15 +676,15 @@ const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCas
 async function treasure(enc){
   draw();setParked();
   let place=null,d=null;
-  if(mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
-  const who=Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
-  const q=pick(place,who&&who.tier);
+  if(!enc?.scene&&mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
+  const who=enc?.scene?null:Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
+  const q=pick(place,who&&who.tier,enc?.scene);if(!q)return "empty";
   // the real name of where the treasure is (from the map), or a plain description: Groo uses only real places
-  const where=(d&&d.name)||(place&&PLAIN[place])||(d&&d.town&&'Near '+d.town)||'Treasure ahead';
+  const where=enc?.scene?.name||(d&&d.name)||(place&&PLAIN[place])||(d&&d.town&&'Near '+d.town)||'Treasure ahead';
   const category='mg_category_'+(q.topic||'general'),label=Content.text(category)?.replace(/[.]$/,'')||'Trivia';
   card('ask',{where:label+' · '+where,q:q.q,st:'Listen…'});
   $('#card').classList.add('on');$('#game').classList.add('asking');
-  say('Treasure time');
+  say(enc?.scene?.name||'Treasure time');
   if(who){await Together.announce(who);card('ask',{st:who.label})}
   if(!Together.quiet()&&!guidance?.speaking()&&!(recordings?.has(category)&&await recorded(category)))
     await reader?.readPrompt(label+'.',()=>!Together.quiet()&&!guidance?.speaking());
@@ -747,6 +748,9 @@ async function treasure(enc){
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   const extra='mg_extra_'+q.id.slice(2),note=Content.text(extra);
   if(note)E.saved.set('fieldNotes',[extra,...E.saved.get('fieldNotes').filter(id=>id!==extra)].slice(0,128));
+  if(enc?.scene?.fact==='mg_extra_82c78ff8'&&!gave&&!hasReader()&&(!r.spoke||!phone&&!r.transcript)&&!Together.quiet()&&!guidance?.speaking()&&!document.hidden){
+    if(note)card('answer',{a:q.a,fact:note});await recorded(extra);
+  }
   if(!aiOn&&!gave&&r.spoke&&(phone||r.transcript)&&!P.has('say'))await reader?.afterAnswer(q,D.questions,{
     ready:()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden&&!micOff()&&
       (phone?phone.ready():mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'),
@@ -767,7 +771,7 @@ async function treasure(enc){
   if(legGps>=.5&&!harsh){E.bus.emit({type:'CALM_LEG',rewardKey:'calm:'+key,at:T()});draw();reward('star','A calm star for','the driver');await clip('calm')}
   legGps=0;harsh=false;
   if(window.GrooPlan?.mode==='race')await window.GrooSurprises?.raceTurn(said==='right');
-  else if(found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
+  else if(!enc?.scene&&found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
     const mi=(found.length/3-1)%D.missions.length;
     await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi].text,st:''});
     await clip(D.missions[mi].clip);card('ask',{st:'Listening. Say it out loud when you have done it.'});
@@ -896,29 +900,6 @@ function checkPois(){
   if(lm&&!discovered.has('lm|'+lm.id)){discovered.add('lm|'+lm.id);discQueue.push({t:T(),type:'landmark',name:lm.name,lm})}
   discQueue=discQueue.filter(p=>T()-p.t<90000);
 }
-async function discover(p){
-  lastSpyT=T();Together.spotted();
-  window.GrooSurprises?.stamp($('#game'),p.type,plabel(p));
-  say('Discovered '+plabel(p)+'!',p.type);
-  window.GrooSurprises?.inspire?.(p.type);
-  // A real place: Juniper tells its fun fact straight away, unless the family has heard it already (their places, kept on
-  // this device). Only a longer fact (one with a `more` part) ends with "Want to hear more?" and waits for a yes.
-  // The discovery cooldown (lastSpyT, the queue in checkPois) still keeps places close together from all firing.
-  if(!heardPlace(p)&&!window.GrooTogether?.toldLandmark(p.lm?.id)&&!Together.quiet()){
-    say('Juniper is telling',p.type);await clip(factClip(p));collectPlace(p);
-    const more=moreClip(p);
-    if(more){
-      if(await clip('fact_more_ask')!==false){
-      card('ask',{where:plabel(p),q:'Want to hear more?',st:'Say yes!'});$('#card').classList.add('on');
-      const r=await hear(5000,{answer:'yes'},null,'more:'+placeKey(p));$('#card').classList.remove('on');
-      if(r.kind==='answer'?r.verdict==='right':r.kind==='command'?r.command==='more':r.spoke){say('Juniper is telling');await clip(more)}else await clip('fact_skip');
-      }
-    }
-  }
-  spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
-  if(!passiveRide&&!guidedTrip&&journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
-  say('Watching for treasure');lastSpyT=T();
-}
 const placeKey=p=>p.lm?'lm|'+p.lm.id:p.type+'|'+(p.name||''),factClip=p=>p.lm?p.lm.clips.fact:'poi_'+p.type+'_fact';
 // The rest of a longer fact: a landmark's kid.more, or `more` on a kind of place in places.json (recorded at build).
 const moreClip=p=>p.lm?(p.lm.clips||{}).more:PL&&(PL.types.find(t=>t.id===p.type)||{}).more?'poi_'+p.type+'_more':null;
@@ -948,7 +929,7 @@ $('#leavegame').onclick=async()=>{
     await E.saved.flush();
     if(!canLeave())return;
     window.GrooPassenger?.stop();micRequest++;mic?.close();onDev?.unload();clearDirections();
-    location.reload();
+    window.GrooSurprises?.pack();location.reload();
   }finally{$('#leavegame').disabled=false}
 };
 function menu(open){if(!open&&$('#game').classList.contains('menuopen'))controlsUsed();showLeave(false);if(open){drawMicMenu();$('#menu').scrollTop=0;}$('#game').classList.toggle('menuopen',open);$('#menubtn').setAttribute('aria-expanded',open)}
@@ -1141,7 +1122,7 @@ async function start(route,auto=false){
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept
-    routeChests:()=>guidance?.chests()??[],chestQuestion:id=>treasure({id}),
+    routeChests:()=>guidance?.chests()??[],chestQuestion:(id,scene)=>treasure({id,scene}),
     position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),map:WorldMap,
     mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures'),v:()=>voice})).catch(e=>console.error(e));
   try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}

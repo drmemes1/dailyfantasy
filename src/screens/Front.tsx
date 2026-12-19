@@ -1,3 +1,4 @@
+import {postcard,unpackRide,clearRide} from '../minigames/postcard';
 import {invited,crewProgress,crewGames} from '../minigames/crew';
 import {Skyline} from './Skyline';
 import { VehicleTile, type GarageProps } from './Garage';
@@ -336,6 +337,9 @@ function VoiceCheck(){
 }
 
 export function Home(p: HomeProps) {
+  const [recap,close]=useState(unpackRide);
+  useEffect(()=>{clearRide();},[]);
+
   const [planning, plan] = useState(false);
   const pages=learned(p.earth).length;
   const [invite,setInvite]=useState(invited);
@@ -362,14 +366,21 @@ export function Home(p: HomeProps) {
       </div>
     </div>
     <div className="fr-main">
-      <div className="fr-scene" data-crew={premiere||undefined}>
+      {recap?<section id="ride-postcard" style={{flex:1,minWidth:0,alignSelf:'center',textAlign:'center'}}>
+        <img style={{width:'100%',maxWidth:800,borderRadius:22}} src={'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(postcard(recap))}
+          alt={`Our ride • ${recap.games} games, ${recap.questions} questions, ${recap.stars} stars, ${recap.cards} new cards. ${recap.earned.join(', ')}`}/>
+        <div className="fr-actions" style={{justifyContent:'center',marginTop:12}}>
+          <a className="fr-pill" download="Groo-crew.svg" href={'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(postcard(recap))}>Save postcard</a>
+          <button className="fr-pill" onClick={()=>close(null)}>Done</button>
+        </div>
+      </section>:<div className="fr-scene" data-crew={premiere||undefined}>
         {premiere&&<div className="fr-skyline"><Skyline/></div>}
         <div className="sun" /><div className="h1" /><div className="h2" /><div className="road" /><div className="lane" />
         <div className="fr-hello"><Groo /><div><h1 id="hello">{premiere?'I made this for us.':greeting(p.riders,pages)}</h1>
           <small>{premiere?'For all the miles we get to spend together.':pages ? 'Earth notebook in the Garage · '+pages+' of '+notes.length+' pages' : 'It’s my first trip to Earth. Show me around!'}</small></div></div>
         {premiere?<div className="fr-today"><small>Family crew</small><b>{patch}</b></div>:p.ride && <div className="fr-today"><small>Today's ride</small><b id="todayride">{p.ride.name}</b></div>}
         {p.ride && <RideImage ride={p.ride} />}
-      </div>
+      </div>}
       <div className="fr-side">
         <div className="fr-launch">
           <button id="play" type="button" className="fr-play" onClick={p.onPlay}>Let's play<small>{p.mapOff?'Map off':'Follow on map'}</small></button>

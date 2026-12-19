@@ -1,3 +1,5 @@
+import {crossings, scenes, type Scene} from './crossings';
+import {emblem,packRide} from '../minigames/postcard';
 import {crewGames,invited} from '../minigames/crew';
 import {familyKeys} from '../minigames/family-deck';
 import {rotation} from './rotation';
@@ -55,7 +57,7 @@ export interface Host {
   promptHistory?:string[];
   savePrompts?:(ids:string[])=>void;
   routeChests?:()=>Treasure[];
-  chestQuestion?:(id:string)=>Promise<unknown>;
+  chestQuestion?:(id:string,scene?:typeof scenes[Scene])=>Promise<unknown>;
   bus: EventBus;
   encounters: EncounterEngine;
   now: () => number;
@@ -250,6 +252,7 @@ export function scheduler(): BeatScheduler | null { return api ? api.scheduler :
 export {flourish as awardSound};
 export const inspire=(kind:string)=>api?.inspire(kind);
 export const active = () => !!api;
+export const pack=()=>api?.pack();
 export const rideStats=()=>api?.rideStats();
 /** What rides along or waits ahead now, if anything (for tests). */
 export function riding() { return api ? api.riding() : null; }
@@ -1047,7 +1050,7 @@ function make(h: Host) {
         await Promise.all([shown, Promise.race([h.clip(one(REACT[t.rarity])), wait(REVEAL_MS + 900 - 650)])]);   // Juniper reacts
         lastOpening.game = Math.round(performance.now() - t0);
       };
-      const played = quiz ? (await opener(null),await quiz(enc),true) : await chest(t.rarity, enc, e, plan.mode==='expedition'?encounter(plan,t.type,G?.saved.get()??{},new Date(),h.rand,id=>id!=='sound'&&voicedGame(id))?.game:undefined, undefined, true, undefined, undefined, opener);
+      const played = quiz ? (await opener(null),await quiz(enc).then(countQuestion),true) : await chest(t.rarity, enc, e, plan.mode==='expedition'?encounter(plan,t.type,G?.saved.get()??{},new Date(),h.rand,id=>id!=='sound'&&voicedGame(id))?.game:undefined, undefined, true, undefined, undefined, opener);
       e.kind = 'map'; e.id = t.id;
       if (!played) { const p = prize as (Item & { weight: number }) | null; if (p) { show('map', p.text, { art: (p.data.emoji as string) ?? ICON[t.rarity], golden: t.rarity === 'golden', sub: got ? `+${n} stars` : '' }); await h.clip(p.voice.say); } await wait(800); }
       await burst;
@@ -1110,6 +1113,40 @@ function make(h: Host) {
     if (!heard) { streak = 0; return; }
     if (++streak >= 3) { streak = 0; streakDue = true; }
   }
+  const road=crossings(),earned=new Set<Scene>();
+  let stars=0,cards=0,questions=0;
+  h.bus.on('GEMS_CHANGED',e=>{stars+=Math.max(0,e.amount);});
+  h.bus.on('COLLECTIBLE_DISCOVERED',e=>{if(!e.duplicate)cards++;});
+  function countQuestion(outcome:unknown){
+    if(outcome==='answered'||outcome==='quiet')questions++;
+  }
+  h.bus.on('CHALLENGE_COMPLETED',e=>{if(e.kind==='treasure')countQuestion(e.outcome);});
+  h.encounters.register<Scene>({
+    kind:'crossing',priority:23,
+    check:now=>plan.mode==='adventure'&&h.questions()&&!!h.chestQuestion&&
+      !document.hidden&&!h.quiet()&&!h.turnSpeaking?.()&&now>=held&&now>=sched.nextAt()&&road.due(now),
+    take:k=>road.take(k,h.now()),
+    run:async(k,enc)=>{
+      const scene=scenes[k];
+      const allowed=()=>!document.hidden&&!h.quiet()&&!h.turnSpeaking?.();
+      if(!scene||!allowed())return 'skipped';
+      const spoken=h.localReader?.();
+      try{
+        show('map',spoken?scene.intro:scene.name,{art:' '});
+        q('.art').innerHTML=emblem(k);
+        q('.chip').textContent=spoken?scene.name:'Crew stamp';
+        earned.add(k);h.say(scene.name);
+        if(!spoken||!await readPrompt(scene.intro,allowed))await wait(1800);
+        hide();
+        if(!allowed())return 'skipped';
+        const result=await h.chestQuestion?.(enc.id,scene);
+        if(result==='empty'&&allowed())await h.lineAudio?.(scene.fact,'');
+        countQuestion(result);
+        if(result==='answered'||result==='quiet')return result;
+        return 'done';
+      }finally{hide();h.say('Watching for treasure');}
+    },
+  });
   h.encounters.register<string>({
     kind: 'surprise', priority: 34,   // a follow-up comes before a new beat, and counts as one
     check: now => plan.mode!=='race' && !h.quiet() && followUp(now),
@@ -1226,7 +1263,7 @@ function make(h: Host) {
   });
 
   // Every encounter counts: the gap restarts when anything that talked ends.
-  const CATEGORY: Record<string, BeatCategory | null> = { treasure: 'question' };
+  const CATEGORY: Record<string, BeatCategory | null> = { treasure: 'question', crossing:'question' };
   h.bus.on('ENCOUNTER_STARTED', e => {
     // The engine starts the beat right after its check, in the same tick, so the slot due now is the one it checked.
     if (e.kind === 'beat') { sched.started(sched.due(e.at)?.category ?? null, e.at); return; }
@@ -1241,6 +1278,7 @@ function make(h: Host) {
   });
   // Sharp turns, hard stops and pulling away hold the next beat for a few seconds.
   h.bus.on('LOCATION_UPDATED', e => {
+    if(plan.mode==='adventure')void road.update(e.usable&&h.position?.()?e.fix:null,h.tiles).catch(()=>road.update(null));
     if (!e.usable || !e.fix) return;
     const hold = watch.fix({ heading: e.fix.heading, mph: e.fix.mph, at: e.at, hardStop: e.hardStop });
     if (hold) { sched.hold(e.at + hold); held = Math.max(held, e.at + hold); }
@@ -1251,6 +1289,7 @@ function make(h: Host) {
     inspire(kind:string){
       if(plan.mode==='adventure'&&!h.quiet())routeDirector.inspire(kind,h.now());
     },
+    pack:()=>packRide({stars,cards,questions,games:stats.read().finished,earned:[...earned]}),
     raceTurn,rideStats:stats.read,
     scheduler: sched,
     question: (now:number,distanceDue=false,elapsed=0)=>{
