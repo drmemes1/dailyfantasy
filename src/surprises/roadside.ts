@@ -105,6 +105,7 @@ export function roadside(r: Roads, x: number, y: number, within = 150, off = 9):
 
 /** The tiles.js handle the page has (window.Tiles). */
 export interface TilesApi {
+  cached?(x:number,y:number):ReturnType<TilesApi["get"]>|undefined;
   get(x: number, y: number): Promise<{ x: number; y: number; layers: Record<string, { features: Array<{ type: number; props: Record<string, unknown>; geo(): number[][][] }> }> }>;
   toG(lat: number, lon: number): [number, number];
   fromG(x: number, y: number): [number, number];

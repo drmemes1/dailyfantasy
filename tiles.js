@@ -366,5 +366,5 @@ const Tiles = (() => {
     return { lat: la, lon: lo2, place: best.place, metres: best.along, trail };   // trail is [lon, lat] pairs from the car to the spot
   }
 
-  return { memoryOnly: () => { ephemeral = true; }, init: w => { world = w; }, raw, get, peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, landmarks, poisNear, setPlaces: p => { places = p; }, Z };
+  return { memoryOnly: () => { ephemeral = true; }, init: w => { world = w; }, raw, get, cached:(x,y)=>mem.get(x+'/' + y), peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, landmarks, poisNear, setPlaces: p => { places = p; }, Z };
 })();

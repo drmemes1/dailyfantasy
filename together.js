@@ -339,3 +339,27 @@ async function spyMoment(kind,town){
   if(await tellTown(town)){Together.spotted();lastSpyT=T();}
   disc.town=(disc.town||0)+1;save();
 }
+
+async function discover(p){
+  lastSpyT=T();Together.spotted();
+  window.GrooSurprises?.stamp($('#game'),p.type,plabel(p));
+  say('Discovered '+plabel(p)+'!',p.type);
+  window.GrooSurprises?.inspire?.(p.type);
+  // A real place: Juniper tells its fun fact straight away, unless the family has heard it already (their places, kept on
+  // this device). Only a longer fact (one with a `more` part) ends with "Want to hear more?" and waits for a yes.
+  // The discovery cooldown (lastSpyT, the queue in checkPois) still keeps places close together from all firing.
+  if(!heardPlace(p)&&!window.GrooTogether?.toldLandmark(p.lm?.id)&&!Together.quiet()){
+    say('Juniper is telling',p.type);await clip(factClip(p));collectPlace(p);
+    const more=moreClip(p);
+    if(more){
+      if(await clip('fact_more_ask')!==false){
+      card('ask',{where:plabel(p),q:'Want to hear more?',st:'Say yes!'});$('#card').classList.add('on');
+      const r=await hear(5000,{answer:'yes'},null,'more:'+placeKey(p));$('#card').classList.remove('on');
+      if(r.kind==='answer'?r.verdict==='right':r.kind==='command'?r.command==='more':r.spoke){say('Juniper is telling');await clip(more)}else await clip('fact_skip');
+      }
+    }
+  }
+  spotted++;disc[p.type]=(disc[p.type]||0)+1;save();draw();
+  if(!passiveRide&&!guidedTrip&&journalOn){journal.push({name:plabel(p),type:p.type,date:new Date(T()).toISOString().slice(0,10)});saveJournal()}
+  say('Watching for treasure');lastSpyT=T();
+}
