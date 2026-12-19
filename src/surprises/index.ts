@@ -1,3 +1,4 @@
+import {crewGames,invited} from '../minigames/crew';
 import {familyKeys} from '../minigames/family-deck';
 import {rotation} from './rotation';
 import {notes} from '../minigames/earth';
@@ -268,10 +269,11 @@ export async function raceTurn(hit:boolean){
   await api?.raceTurn(hit);
 }
 function make(h: Host) {
-  const routeDirector=director(h.rand), stats=metrics();
   const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
+  const premiere=invited()&&plan.mode==='adventure';
+  const routeDirector=director(h.rand,premiere?crewGames:[]),stats=metrics();
   const energy=()=>plan.mode==='cruise'?'calm' as const:h.energy();
-  let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game?70000:12000),turn=0;
+  let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game&&!premiere?70000:12000),turn=0;
   const usedReplies=new Set<string>();
   function remember(words:string,game:string){
     if(plan.mode!=='adventure'||!words||stopTurn(words)||familyRequest(words))return;
@@ -984,7 +986,10 @@ function make(h: Host) {
 
     const r = await playChosen(gh, chosen, { rarity, key: 'chest:' + enc, cfg: cfgG });
     stats.end(r.ended==='finished');
-    if(plan.mode==='adventure')nextGame=h.now()+routeDirector.pause();
+    if(plan.mode==='adventure'){
+      const opening=premiere&&stats.read().started<crewGames.length&&energy()!=='calm';
+      nextGame=h.now()+(opening?55000:routeDirector.pause());
+    }
     if(r.ended==='finished'&&!opener){
       const friend=advance(h.stage);
       if(friend)setTimeout(()=>{if(!h.quiet()&&!h.guiding?.()){celebrate(h.stage,friend);}},1450);

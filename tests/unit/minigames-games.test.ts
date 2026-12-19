@@ -403,3 +403,12 @@ test('Bingo can finish from one family observation with a numeric vehicle name',
   await play(t.h,GAMES.find(g=>g.id==='bingo')!,4,{rarity:'common',key:'combined'});
   expect(captions).toContain('Bingo! All three!');
 });
+
+test('a family can fill the Skyline patch without a mic, retaining collectables and no duplicate stamps',async()=>{
+  const t=host({players:[mia],saved:{sets:{orbit:['pilot']}}});
+  for(const [i,id] of ['alien','bingo','rather','box','guardian','bingo'].entries()){
+    const r=await play(t.h,GAMES.find(g=>g.id===id)!,id==='guardian'?0:1,{rarity:'common',key:'family'+i});
+    expect(r.ended).toBe('finished');
+  }
+  expect(t.store().sets).toMatchObject({orbit:['pilot'],crew:['alien','bingo','rather','box','guardian'],earth:['pizza'],box:['key'],guardians:['guardian']});
+});
