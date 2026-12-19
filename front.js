@@ -132,6 +132,7 @@ const Front = (() => {
       energy: Family.energy(), onEnergy: e => { Family.setEnergy(e); drawHome(); },
       counts: { stars: E.wallet.balance(), treasures: found.length },
       earth: E.saved.get('minigames').sets?.earth,
+      crew: E.saved.get('minigames').sets?.crew,
       cards: Book.count(),
       onToggle: id => { const r = Family.riders().find(x => x.id === id); if (r) Family.put({ ...r, away: !r.away }); drawHome(); },
       onCollection: () => Book.openFromHome(),

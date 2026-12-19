@@ -1,3 +1,5 @@
+import {invited,crewProgress,crewGames} from '../minigames/crew';
+import {Skyline} from './Skyline';
 import { VehicleTile, type GarageProps } from './Garage';
 import {sprite} from '../minigames/field-kit';
 import {learned,notes} from '../minigames/earth';
@@ -29,6 +31,7 @@ export type RiderChoices = {
 };
 
 export type HomeProps = RiderChoices & {
+  crew?:string[];
   riders: Rider[];
   ride: { name: string; paint: () => Promise<HTMLCanvasElement | null> } | null;
   plan?: Plan;
@@ -114,6 +117,13 @@ const CSS = `
 .fr-counts{gap:18px;font-size:19px;font-weight:800;color:var(--ink)}.fr-counts span{display:flex;align-items:center;gap:8px}
 .fr-main{flex:1;min-height:0;display:flex;gap:24px}
 .fr-scene{flex:1;min-width:0;min-height:520px;position:relative;border-radius:32px;overflow:hidden;background:#D9E8F0}
+.fr-scene[data-crew]{background:#99cbe2}
+.fr-scene[data-crew] :is(.sun,.h1,.h2){display:none}
+.fr-skyline{position:absolute;inset:17% 0 50px}
+.fr-scene[data-crew] .fr-today{font-size:14px;max-width:90%}
+.fr-scene[data-crew] .fr-today b{font-size:16px}
+@media(max-width:1000px){.fr-skyline{top:23%;bottom:33px}.fr-scene[data-crew]{min-height:420px}}
+@media(max-width:600px){.fr-scene[data-crew]{min-height:340px}.fr-scene[data-crew] .fr-today{margin:0;padding:7px 10px}.fr-scene[data-crew] .fr-today small{display:none}.fr-scene[data-crew] .fr-today b{font-size:14px}}
 .fr-scene .sun{position:absolute;right:120px;top:150px;width:96px;height:96px;border-radius:48px;background:#FBE7B0}
 .fr-scene .h1{position:absolute;left:-80px;bottom:70px;width:560px;height:190px;border-radius:50%;background:#C8DCC6}
 .fr-scene .h2{position:absolute;right:-140px;bottom:60px;width:640px;height:230px;border-radius:50%;background:#BCD3BB}
@@ -328,6 +338,15 @@ function VoiceCheck(){
 export function Home(p: HomeProps) {
   const [planning, plan] = useState(false);
   const pages=learned(p.earth).length;
+  const [invite,setInvite]=useState(invited);
+  useEffect(()=>{
+    const update=()=>setInvite(invited());
+    window.addEventListener('hashchange',update);
+    return ()=>window.removeEventListener('hashchange',update);
+  },[]);
+  const premiere=invite&&p.plan?.mode==='adventure';
+  const stamps=crewProgress(p.crew).length;
+  const patch=stamps===crewGames.length?'Skyline patch earned!':stamps?stamps+' of 5 games · See Garage':'Five games to earn a Skyline patch';
   const { open, form } = useRiderForm(p);
   const img = Object.fromEntries(p.avatars.map(a => [a.id, a.img]));
   if (planning && p.onGuide) return <Frame label="Groo home"><Planner currentFix={p.currentFix} close={() => plan(false)} start={p.onGuide}/></Frame>;
@@ -343,11 +362,12 @@ export function Home(p: HomeProps) {
       </div>
     </div>
     <div className="fr-main">
-      <div className="fr-scene">
+      <div className="fr-scene" data-crew={premiere||undefined}>
+        {premiere&&<div className="fr-skyline"><Skyline/></div>}
         <div className="sun" /><div className="h1" /><div className="h2" /><div className="road" /><div className="lane" />
-        <div className="fr-hello"><Groo /><div><h1 id="hello">{greeting(p.riders,pages)}</h1>
-          <small>{pages ? 'Earth notebook in the Garage · '+pages+' of '+notes.length+' pages' : 'It’s my first trip to Earth. Show me around!'}</small></div></div>
-        {p.ride && <div className="fr-today"><small>Today's ride</small><b id="todayride">{p.ride.name}</b></div>}
+        <div className="fr-hello"><Groo /><div><h1 id="hello">{premiere?'I made this for us.':greeting(p.riders,pages)}</h1>
+          <small>{premiere?'For all the miles we get to spend together.':pages ? 'Earth notebook in the Garage · '+pages+' of '+notes.length+' pages' : 'It’s my first trip to Earth. Show me around!'}</small></div></div>
+        {premiere?<div className="fr-today"><small>Family crew</small><b>{patch}</b></div>:p.ride && <div className="fr-today"><small>Today's ride</small><b id="todayride">{p.ride.name}</b></div>}
         {p.ride && <RideImage ride={p.ride} />}
       </div>
       <div className="fr-side">

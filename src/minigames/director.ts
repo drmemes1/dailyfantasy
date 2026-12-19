@@ -21,7 +21,8 @@ const scenes:Record<string,[string,number][]>={
   bridge:[['bingo',2],['box',1]],farm:[['alien',5],['rather',4]],
   library:[['box',2]],town:[['bingo',3],['alien',1]],
 };
-export function director(rand:()=>number){
+export function director(rand:()=>number,opening:readonly string[]=[]){
+  const queue=[...opening];
   let index=0,wish='',lastGuardian=-Infinity;
   const recent:string[]=[];
   let thread:{until:number;options:[string,number][]}|undefined;
@@ -34,14 +35,26 @@ export function director(rand:()=>number){
     inspire(kind:string,now:number){
       if(Object.hasOwnProperty.call(scenes,kind))scene={until:now+75000,options:scenes[kind]};
     },
+    // Short conversations share several games with the full encounters.
+    // Reserve the opening games and give the last full game a break.
+    canChat(id:string){return recent[0]!==id&&!queue.includes(id);},
     takeRound(){const n=round;round=undefined;return n;},
     ask(text:string){const id=request(text);if(id)wish=id;return !!id;},
-    note(id:string,now:number){recent.unshift(id);recent.length=Math.min(recent.length,4);if(id==='guardian')lastGuardian=now;},
+    note(id:string,now:number){
+      const slot=queue.indexOf(id);
+      if(slot>=0)queue.splice(slot,1);
+      recent.unshift(id);recent.length=Math.min(recent.length,4);if(id==='guardian')lastGuardian=now;},
     ready(now:number){return now-lastGuardian>=480000;},
     next(now:number,on:(id:string)=>boolean,heard:ReadonlySet<string>=new Set()){
       round=undefined;
       const ok=(id:string)=>on(id)&&(id!=='guardian'||now-lastGuardian>=480000);
       if(wish&&ok(wish)){const id=wish;wish='';return id;}
+      // A spoken choice takes precedence. Disabled or unvoiced games
+      // never stall the invitation, and chests can fill a slot early.
+      while(queue.length){
+        const id=queue.shift()!;
+        if(ok(id)&&!recent.includes(id))return id;
+      }
       const cues=[thread,scene];thread=scene=undefined;
       for(const cue of cues)if(cue&&now<=cue.until){
         const pool=cue.options.filter(([id,n])=>ok(id)&&!recent.includes(id)&&!heard.has('mg_'+id+'_'+n));

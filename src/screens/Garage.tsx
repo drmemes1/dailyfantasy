@@ -1,3 +1,5 @@
+import {CrewPatch} from './Skyline';
+import {invited} from '../minigames/crew';
 import {Planet} from './Planet';
 import {learned,notes} from '../minigames/earth';
 import { keepers } from '../minigames/games/guardians';
@@ -320,6 +322,7 @@ export function Garage(p: GarageProps) {
         <span className="note">Tap a wrap to preview it on your car. Buy once and use it on any model.</span>
       </section>}
       {p.buddies && <TravelBuddies key={p.buddies.selected} p={p}/>}
+      {p.trophies&&(invited()||!!p.trophies.crew?.length)&&<CrewPatch ids={p.trophies.crew??[]}/>}
       {p.trophies && <Planet sets={p.trophies}/>}
       {p.trophies && <section id="field-museum" style={{background:'#143d38',borderRadius:24,padding:20,color:'ivory'}}>
         <b style={{fontSize:22}}>Guardian hall · {keepers.filter(k=>p.trophies?.guardians?.includes(k.id)).length} / 3</b>

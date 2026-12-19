@@ -1,3 +1,4 @@
+import {crewGames,invited} from '../minigames/crew';
 import {familyKeys} from '../minigames/family-deck';
 import {rotation} from './rotation';
 import {notes} from '../minigames/earth';
@@ -268,10 +269,11 @@ export async function raceTurn(hit:boolean){
   await api?.raceTurn(hit);
 }
 function make(h: Host) {
-  const routeDirector=director(h.rand), stats=metrics();
   const plan=(globalThis as {GrooPlan?:Plan}).GrooPlan ?? initialPlan();
+  const premiere=invited()&&plan.mode==='adventure';
+  const routeDirector=director(h.rand,premiere?crewGames:[]),stats=metrics();
   const energy=()=>plan.mode==='cruise'?'calm' as const:h.energy();
-  let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game?70000:12000),turn=0;
+  let nextGame=h.now()+(plan.mode==='adventure'&&!plan.game&&!premiere?70000:12000),turn=0;
   const usedReplies=new Set<string>();
   function remember(words:string,game:string){
     if(plan.mode!=='adventure'||!words||stopTurn(words)||familyRequest(words))return;
@@ -353,7 +355,7 @@ function make(h: Host) {
   }
   const playablePair=(id:string)=>recordedPair(id)||!!(h.localReader?.()&&G?.line(id));
   const canConverse=()=>!!G?.on()&&plan.mode==='adventure'&&conversation.hasNext(playablePair,
-    id=>configFrom(G.config() as any).enabled?.[id]!==false);
+    id=>routeDirector.canChat(id)&&configFrom(G.config() as any).enabled?.[id]!==false);
   const sched = createScheduler({ energy: energy(), now: h.now(), rand: h.rand, gaps: familyGaps(h.pacing?.()) });
   const decks = new Map<string, ReturnType<typeof createDeck<Item & { weight: number }>>>();
   const played: Played[] = [];
@@ -984,7 +986,10 @@ function make(h: Host) {
 
     const r = await playChosen(gh, chosen, { rarity, key: 'chest:' + enc, cfg: cfgG });
     stats.end(r.ended==='finished');
-    if(plan.mode==='adventure')nextGame=h.now()+routeDirector.pause();
+    if(plan.mode==='adventure'){
+      const opening=premiere&&stats.read().started<crewGames.length&&energy()!=='calm';
+      nextGame=h.now()+(opening?55000:routeDirector.pause());
+    }
     if(r.ended==='finished'&&!opener){
       const friend=advance(h.stage);
       if(friend)setTimeout(()=>{if(!h.quiet()&&!h.guiding?.()){celebrate(h.stage,friend);}},1450);
@@ -1138,7 +1143,7 @@ function make(h: Host) {
       if(G?.on() && plan.mode==='adventure' && (['voice','shout','dare'].includes(String(it.data.kind))||
         (it.data.kind==='wyr'&&h.canSay&&!h.localReader?.()&&!h.canSay(it.voice.say)))){
         const cfg=configFrom(G.config() as any);
-        const turn=conversation(playablePair,game=>cfg.enabled?.[game]!==false);
+        const turn=conversation(playablePair,game=>routeDirector.canChat(game)&&cfg.enabled?.[game]!==false);
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});

@@ -1,3 +1,4 @@
+import {crewGames,earnStamp} from './crew';
 import {familyRequest,remaining,stopTurn} from './companion';
 // Chest mini-games (docs/MINIGAMES.md): short games, played by voice or noise only, that start when a chest opens.
 //
@@ -577,10 +578,13 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     }
     saved.sets = sets;
   }
+  const stamps=ended==='finished'?earnStamp(saved.sets?.crew,game.id):undefined;
+  if(stamps)saved.sets={...saved.sets,crew:stamps};
+  const stamp=stamps?(stamps.length===crewGames.length?'Skyline patch earned!':'Family crew '+stamps.length+'/'+crewGames.length):'';
   const got = h.gems(o.key, n, game.id);
   const earth=prize?.set==='earth';
   card(earth ? (complete?'Groo’s Earth notebook is complete!':duplicate?'Groo remembers this one!':prize.name+' added to Groo’s notebook!') : prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!',
-    { sub: [prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} stars` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
+    { sub: [stamp,prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} stars` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
   if (prize?.line && !duplicate) await say(prize.line);
   if (prize && duplicate) await h.say(LINES.duplicate);
   if (complete) await h.say(LINES.setDone);
