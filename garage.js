@@ -35,6 +35,8 @@ window.GrooGarage = (() => {
       const f=buddies?.friends[i];
       return f?.bond===3?[{...item,name:f.wrap,owned:true,price:0}]:[];
     });
+    const crew=Cars.crewWraps?.()||[];
+    const finishes=(Cars.crewFinishes||[]).map(w=>({...w,price:0,owned:crew.includes(w)}));
     if(E.saved.get('minigames').sets?.orbit?.includes('champion'))
       rewards.push({id:'podium',name:'Orbit champion',price:0,owned:true,swatch:'linear-gradient(135deg,#16435b 35%,#ffe07a 35% 42%,#20dbc0 42%)'});
     shop = shop || m.createShop({ wallet: E.wallet, items: () => Cars.SHAPES.map(s => ({ id: s.id, kind: 'ride', name: s.name, price: s.price || 0, status: s.status })).concat(wraps,gear) });
@@ -56,9 +58,10 @@ window.GrooGarage = (() => {
       onBuddy: i=>{window.GrooSurprises?.equipBuddy(i);draw();},
       stamps: window.GrooSurprises?.album() || [],
       paint: Cars.paint,
-      wraps: spendOn() ? wraps.map(w=>({...w,owned:shop.owns('upgrade',w.id)})).concat(earned()?[rewardWrap]:[],rewards) : rewards,
+      wraps: spendOn() ? wraps.map(w=>({...w,owned:shop.owns('upgrade',w.id)})).concat(earned()?[rewardWrap]:[],rewards,finishes) : rewards.concat(finishes),
       onWrap: id => {
-        if(id&&!rewards.some(w=>w.id===id)){
+        if(finishes.some(w=>w.id===id&&!w.owned))return false;
+        if(id&&!crew.some(w=>w.id===id)&&!rewards.some(w=>w.id===id)){
           if(!spendOn() || (id==='grove'?!earned():!shop.owns('upgrade',id)&&!shop.buy('upgrade',id).ok))return false;
         }
         Cars.save({...Cars.ride(),wrap:id}); draw(); return true;
