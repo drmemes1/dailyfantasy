@@ -23,7 +23,7 @@ export type GarageProps = {
   onGear?: (id:string)=>boolean;
   onBuddy?: (i:number)=>void;
   stamps?: {kind:string;name:string;count:number}[];
-  wraps?: { id:string; name:string; price:number; swatch:string; owned:boolean }[];
+  wraps?: { id:string; name:string; price:number; swatch:string; need?:number; owned:boolean }[];
   onWrap?: (id:string)=>boolean;
   shapes: GarageShape[];
   paints: { name: string; c: string }[];
@@ -235,6 +235,8 @@ export function Garage(p: GarageProps) {
   const [preview, setPreview] = useState('');
   const sample = useRef<HTMLCanvasElement>(null);
   const finish = preview || p.ride.wrap || '';
+  const crew=p.wraps?.filter(w=>w.need)??[];
+  const trying=crew.find(w=>w.id===preview);
   const side = useRef<HTMLCanvasElement>(null), top = useRef<HTMLCanvasElement>(null);
   const { shape, paint } = p.ride, isDraw = padOpen || shape === 'draw', current = p.shapes.find(s => s.id === shape);
 
@@ -302,9 +304,27 @@ export function Garage(p: GarageProps) {
         {preview && <div style={{background:'linear-gradient(165deg,#162942,#433684)',borderRadius:24,padding:16,textAlign:'center'}}>
           <canvas ref={sample} aria-label="Wrap preview" style={{width:'min(94%,390px)',filter:'drop-shadow(0px 8px 8px #121437)'}}/>
         </div>}
+        {crew.length>0&&<div id="crew-customs" style={{padding:18,borderRadius:22,background:'#163551',color:'#fff'}}>
+          <b style={{fontSize:21}}>Crew designs</b>
+          <div style={{margin:'4px 0 12px',fontSize:16}}>Finish different crew games to unlock these designs. Pick any paint underneath.</div>
+          <div style={{display:'grid',gap:10,gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,185px),1fr))'}}>
+          {crew.map(w=><button type="button" key={w.id} data-crew-wrap={w.id} aria-pressed={finish===w.id}
+            style={{padding:10,borderRadius:16,background:'#f4f7f6',color:'#172d45',display:'grid',textAlign:'left',gap:5,border:finish===w.id?'3px solid #ffca74':'3px solid transparent'}}
+            onClick={()=>{setAsked(null);setPreview(w.id)}}>
+            <span style={{display:'grid',gridTemplateColumns:'minmax(0,1fr)',justifyItems:'center',background:'#e2eae9',borderRadius:10}}>
+              <VehicleTile id={shape} paint={p.paint} colour={paint} wrap={w.id}/>
+            </span>
+            <b style={{fontSize:18}}>{w.name}</b>
+            <small>{p.ride.wrap===w.id?'Equipped':w.owned?'Unlocked · Preview':'Preview · '+w.need+(w.need===1?' crew game':' crew games')}</small>
+          </button>)}
+          </div>
+          {trying&&<div style={{marginTop:12}}>{trying.owned?
+            <button className="soft" id="wear-crew" style={{color:"#122843",background:"#ffdb8d",minHeight:48}} onClick={()=>{if(p.onWrap?.(trying.id)){setPreview('');setNote(trying.name+' equipped!')}}}>Equip {trying.name}</button>:
+            <b>Finish {trying.need===1?"one crew game":trying.need+" different crew games"} to equip {trying.name}.</b>}</div>}
+        </div>}
         <div className="label">Car wraps · {p.stars} stars</div>
         <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
-          {[{id:'',name:'Original paint',price:0,swatch:paint,owned:true},...p.wraps].map(w=>{
+          {[{id:'',name:'Original paint',price:0,swatch:paint,owned:true},...p.wraps.filter(w=>!w.need)].map(w=>{
             const confirming = !!preview && w.id===preview;
             return <button type="button" className="soft" data-wrap={w.id} key={w.id} aria-pressed={finish===w.id}
               style={{display:'flex',alignItems:'center',gap:10,border:finish===w.id?'3px solid var(--accent)':'3px solid transparent',fontSize:16}}

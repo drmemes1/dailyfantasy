@@ -348,3 +348,23 @@ module.exports.push(['manual backup search after place lookup fails',async(b,U,c
       'manual backup returns business matches without sending GPS');
   }finally{await p.close()}
 }]);
+
+module.exports.push(['Crew designs preview without spending and unlock with distinct games',async(b,U,c)=>{
+  const p=await open(b,U,'?sim=park&flags=economy#crew');
+  try{
+    await home(p);
+    await p.evaluate(()=>{
+      const m=E.saved.get('minigames');
+      E.saved.set('minigames',{...m,sets:{...m.sets,crew:['bingo','alien','rather']}});
+    });
+    const before=await p.evaluate(()=>[E.wallet.balance(),Cars.ride().wrap]);
+    await p.click('#opengarage');
+    await p.click('[data-crew-wrap=skyline]');
+    c.ok(!await p.isVisible('#wear-crew')&&await p.evaluate(()=>Cars.ride().wrap)===before[1],'locked skyline preview leaves the car alone');
+    await p.click('[data-crew-wrap=harbor]');
+    await p.click('#wear-crew');
+    await p.reload();await home(p);
+    c.ok(await p.evaluate(()=>Cars.ride().wrap==='harbor')&&await p.evaluate(()=>E.wallet.balance())===before[0],'earned paint persists without spending');
+    c.ok(!p.errs.length,'crew garage has no script errors');
+  }finally{await p.close();}
+}]);

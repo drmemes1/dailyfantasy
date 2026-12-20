@@ -157,3 +157,11 @@ The #crew invitation prepares a fixed pack of published recordings after Play, i
 With a prepared pack, Adventure favors complete recorded question pairs while the browser reports offline. The regular mix returns automatically on reconnect. This is for brief interruptions after loading. Starting the site, navigation, map updates, downloading the recognition model and the full game library still require connectivity.
 
 When parked, Main menu shows a downloadable preview as soon as there is a ride highlight. While the browser reports offline, Home waits for reconnection so a reload cannot drop the family onto an offline error page.
+
+### Crew designs and conversations
+
+Complete different crew games to unlock Jetstream (one), Harbor wave (three), and Skyline gold (five). Explain It to Groo, Bingo, Would You Rather, What’s in the Box and Guardian Challenge count. Existing crew stamps count too. Open the Garage and choose a Crew design to preview. Equip saves an earned design on the car, preserving the chosen paint underneath. Original paint removes it. No stars, purchases, location history or extra account are involved.
+
+Bridge, tunnel and skyline illustrations move only in the parked view when reduced motion is off. They are stylized scenes, not a depiction of an identified bridge or neighborhood.
+
+When local recognition understands a specific explanation or preference, supported games can answer with a short, prewritten follow-up read by an on-device English voice. Each new line plays at most once in a ride. If reading is unavailable the usual game audio still works. Passenger words never enter a script or the saved crew collection.

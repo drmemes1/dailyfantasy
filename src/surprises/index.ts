@@ -1,5 +1,7 @@
 import {crossings, scenes, type Scene} from './crossings';
-import {emblem,packRide,postcard} from '../minigames/postcard';
+import {banter} from '../minigames/banter';
+import {windowArt,windowStyle} from './windows';
+import {packRide,postcard} from '../minigames/postcard';
 import {crewGames,invited} from '../minigames/crew';
 import {familyKeys} from '../minigames/family-deck';
 import {rotation} from './rotation';
@@ -352,6 +354,13 @@ function make(h: Host) {
     if(options.length&&options.every(n=>!audible(id,n)||heardPrompts.has('mg_'+id+'_'+n)))return false;
     return !h.canSay||h.localReader?.()||h.canSay(id==='guardian'?'mg_guardian_0intro':'mg_'+id+'_intro');
   }
+  const spokenReplies=new Set<string>();
+  async function respond(line:string|undefined){
+    if(!line||spokenReplies.has(line)||!h.localReader?.())return false;
+    const ok=await readPrompt(line,()=>!h.turnSpeaking?.()&&!h.quiet()&&!document.hidden);
+    if(ok)spokenReplies.add(line);
+    return ok;
+  }
   const recordedPair=(id:string)=>!!G?.line(id)&&!!h.canSay?.(id);
   function useReply(id:string){
     if(!recordedPair(id)||usedReplies.has(id))return false;
@@ -405,7 +414,7 @@ function make(h: Host) {
   const one = <T,>(list: T[]) => list[Math.floor(h.rand() * list.length)];
 
   // ------------------------------------------------------------------ the beat card, the map effects and the puff
-  const style = document.createElement('style'); drawBuddy(h.stage); style.textContent = CSS + soundStyle + OPEN_CSS + STAMP_STYLE + rewardStyle; document.head.appendChild(style);
+  const style = document.createElement('style'); drawBuddy(h.stage); style.textContent = CSS + windowStyle + soundStyle + OPEN_CSS + STAMP_STYLE + rewardStyle; document.head.appendChild(style);
   const card = document.createElement('div'); card.id = 'beat'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
   card.innerHTML = '<div class="art" aria-hidden="true"></div><div class="body"><span class="chip"></span><p class="txt"></p><p class="sub"></p>'
     + '<div class="heard" role="status"></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening… any noise counts</span></div>'
@@ -419,6 +428,7 @@ function make(h: Host) {
     if(card.classList.contains('listening')&&!e.open)q('.bars span').textContent='Checking on device…';
   });
   function show(kind: string, text: string, o: { sub?: string; golden?: boolean; art?: string | null } = {}) {
+    delete card.dataset.view;
     const look = LOOK[o.golden ? 'golden' : kind] ?? LOOK.gag, chip = q('.chip');
     q('.heard').textContent='';delete card.dataset.passenger;delete card.dataset.sound;
     chip.textContent = look.label; chip.style.color = look.ink; chip.style.background = look.tint;
@@ -800,7 +810,7 @@ function make(h: Host) {
   async function chest(rarity: Rarity, enc: string, e: Played, game?: string, item?: GameItem, words = true, answers?: Scripted, pool?: GameItem[],
     opener?: (c: Chosen | null) => Promise<void>,round?:number): Promise<boolean> {
     if (!G || !G.on()) { await opener?.(null); return false; }
-    let text = '',choice='';
+    let text = '',choice='',topic='',number=0,custom:string|undefined;
     const draw = (c: GameCard) => {
       show('chest', c.text || text, { sub: c.sub ?? (c.who ? c.who + '\'s turn' : ''), golden: c.golden, art: c.art });
       q('.chip').textContent = c.title;
@@ -839,6 +849,7 @@ function make(h: Host) {
             stats.listen(performance.now()-started,!!words);
             if(!words)sub('I heard a sound, but missed the words.');
           }
+          if(topic)custom=banter(topic,number,words);
           remember(words,chosen?.game.id??'');
           const mode=modeCommand(words);
           if(mode){
@@ -861,6 +872,20 @@ function make(h: Host) {
         if(part){
           const [,game,step]=part;
           card.dataset.passenger=game;
+          if(game==='alien'||game==='rather'){
+            const prompt=/^(\d+)a$/.exec(step);
+            if(prompt){topic=game;number=Number(prompt[1]);custom=undefined;}
+            else if(card.dataset.phase==='feedback'&&topic===game){
+              const line=custom;
+              topic='';custom=undefined;
+              if(line&&h.localReader?.()&&!spokenReplies.has(line)){
+                if(game==='rather')followCard(choice,line);else q('.txt').textContent=line;
+                if(await respond(line))return;
+                q('.txt').textContent=text;
+                if(h.quiet()||h.turnSpeaking?.())return;
+              }
+            }
+          }
           const prize=artFor(game,step);
           if(game==='guardian'){
             const k=keepers[Number(step[0])];
@@ -1136,7 +1161,8 @@ function make(h: Host) {
       const spoken=h.localReader?.();
       try{
         show('map',spoken?scene.intro:scene.name,{art:' '});
-        q('.art').innerHTML=emblem(k);
+        card.dataset.view=k;
+        q('.art').innerHTML=windowArt(k);
         q('.chip').textContent=spoken?scene.name:'Crew stamp';
         earned.add(k);h.say(scene.name);
         if(!spoken||!await readPrompt(scene.intro,allowed))await wait(1800);
@@ -1187,7 +1213,7 @@ function make(h: Host) {
         if(turn){
           const {id,game,ms}=turn;
           played.push({at:h.now(),category:s.category,id,kind:game,golden:s.golden});
-          let reply='',prompt='',repeated=false;
+          let reply='',prompt='',repeated=false,custom:string|undefined;
           try{
             for(let part=0;part<2;part++){
               const suffix=part?'b':'a';
@@ -1209,14 +1235,23 @@ function make(h: Host) {
               else if(game==='alien')q('.chip').textContent='Groo’s theory';
               else if(game==='chat'){q('.chip').textContent='One more thing';sub(prompt);}
               if(h.quiet()||h.turnSpeaking?.())break;
-              if(h.lineAudio){
+              let answered=false;
+              if(suffix==='b'&&custom&&h.localReader?.()&&!spokenReplies.has(custom)){
+                if(game==='rather')followCard(prompt,custom);else q('.txt').textContent=custom;
+                answered=await respond(custom);
+                if(!answered){
+                  if(game==='rather')followCard(prompt,text);else q('.txt').textContent=text;
+                  if(h.quiet()||h.turnSpeaking?.())break;
+                }
+              }
+              if(!answered&&h.lineAudio){
                 const played=original===text&&await h.lineAudio(key,text);
                 if(!played&&!await readPrompt(text,()=>!h.turnSpeaking?.()&&!h.quiet())){
                   // Do not play a disconnected punchline after a missed setup.
                   await wait(2200);break;
                 }
-              }else await h.clip(key);
-              const asks=suffix==='a'||game==='chat'||game==='rather'||(game==='alien'&&text.endsWith('?'));
+              }else if(!answered)await h.clip(key);
+              const asks=suffix==='a'||game==='chat'||game==='rather'||(game==='alien'&&(answered?custom!:text).endsWith('?'));
               const duration=suffix==='a'?ms:asks?10000:1600;
               const began=Date.now();
               let end=began+duration;
@@ -1239,6 +1274,7 @@ function make(h: Host) {
                       stats.listen(elapsed,!!words);
                       end=Date.now()+remaining(duration,elapsed,words,game!=='fact');
                       if(!words&&suffix==='a')sub('I heard a sound, but missed the words.');
+                      if(suffix==='a')custom=banter(game,n,words);
                       const response=suffix==='a'?reaction(game,n,words):{};
                       if(response.caption)sub(response.caption);
                       if(response.reply&&useReply(response.reply))reply=response.reply;

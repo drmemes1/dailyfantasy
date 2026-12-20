@@ -119,6 +119,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 .shapes button.soon{opacity:.55;cursor:default}.shapes button.soon img{filter:grayscale(1)}
 .shapes button{height:116px;border-radius:22px;background:#fff;border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;font-weight:800;padding:4px}
 .shapes button[aria-pressed=true],.paints button[aria-pressed=true]{border-color:var(--accent)}
+#crew-customs .vehicle-tile{width:100%;height:88px;object-fit:contain}
 .shapes .vehicle-tile{width:100%;max-width:136px;height:52px;object-fit:contain;filter:drop-shadow(0 2px 1px #1e2d4325)}
 .shapes img{display:block;width:100%;max-width:128px}
 .shapes small{font-size:13px;font-weight:700;color:var(--mute);line-height:1}
@@ -666,123 +667,6 @@ function card(state,o={}){
 function reward(icon,top,name){$('#rewardicon').setAttribute('href','#i-'+icon);$('#rewardtop').textContent=top;$('#rewardname').textContent=name;$('#card').classList.add('rewarded')}
 // The fun fact without the answer repeated at the start ("Water! Bridges help..." becomes "Bridges help...").
 const factOf=q=>{const s=q.s||'',a=q.a.replace(/[!.?]+$/,'');return s.toLowerCase().startsWith(a.toLowerCase())?s.slice(a.length).replace(/^[!.?,]*\s*/,''):s};
-async function treasure(enc){
-  draw();setParked();
-  let place=null,d=null;
-  if(!enc?.scene&&navigator.onLine&&mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
-  const who=enc?.scene||rideAudio&&!navigator.onLine?null:Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
-  const q=pick(place,who&&who.tier,enc?.scene);if(!q)return "empty";
-  // the real name of where the treasure is (from the map), or a plain description: Groo uses only real places
-  const where=enc?.scene?.name||(d&&d.name)||(place&&PLAIN[place])||(d&&d.town&&'Near '+d.town)||'Treasure ahead';
-  const category='mg_category_'+(q.topic||'general'),label=Content.text(category)?.replace(/[.]$/,'')||'Trivia';
-  card('ask',{where:label+' · '+where,q:q.q,st:'Listen…'});
-  $('#card').classList.add('on');$('#game').classList.add('asking');
-  say(enc?.scene?.name||'Treasure time');
-  if(who){await Together.announce(who);card('ask',{st:who.label})}
-  if(!Together.quiet()&&!guidance?.speaking()&&!(recordings?.has(category)&&await recorded(category)))
-    await reader?.readPrompt(label+'.',()=>!Together.quiet()&&!guidance?.speaking());
-  // Never ask for an answer when a fetch or playback failed and no reader could speak.
-  if(await clip(q.vq)===false && !await reader?.readPrompt(q.q,()=>!Together.quiet()&&!guidance?.speaking())){
-    card('answer',{a:q.a,fact:factOf(q),st:'Audio unavailable · Read along'});
-    await wait(4000);
-    $('#card').classList.remove('on');$('#game').classList.remove('asking');
-    lastT=T();prevAt=dist;nextAt=dist+SPACING;spot=null;say('Watching for treasure');
-    return 'skipped';
-  }
-  card('ask',{st:listenLabel()});
-  const expect={answer:q.a,accept:q.accept};
-  expect.age=youngest(audience(who));
-  const phone=window.GrooPassenger?.ready()?window.GrooPassenger:null;
-  const ask=async(ms,canRepeat=true)=>{
-    if(phone?.ready()&&!micOff()&&!Together.quiet()){
-      card('ask',{st:'Passenger phone listening…'});
-      const result=await phone.ask(q.id,ms);
-      if(result?.command==='repeat'&&canRepeat&&!Together.quiet()&&!guidance?.speaking()){
-        await clip('v_again');await clip(q.vq);return ask(ms,false);
-      }
-      if(result)return result;
-    }
-    if(phone)return {kind:'unclear',spoke:false};
-    const reply=await hear(ms,expect,who,enc&&enc.id,q.vq);
-    if(!reply.command&&reply.transcript?.provider==='on-device'&&reader?.detailRequest?.(q.id,reply.transcript.text))
-      return {kind:'command',command:'more',spoke:true};
-    return reply;
-  };
-  let r=await ask(11000);
-  const aiOn=!phone&&Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
-    encounter:{kind:'treasure',question:q.q,answer:q.a,accept:q.accept,fact:factOf(q)}});
-  // One bounded retry. Never reopen a silent mic, interrupt guidance or retry a skip.
-  const hint=r.kind==='command'&&r.command==='hint';
-  const retry=r.kind==='unclear'&&r.spoke&&!r.silentMic&&r.why==='no words recognized';
-  const partial=r.kind==='answer'&&r.verdict==='close';
-  const misheard=!aiOn&&r.kind==='answer'&&r.verdict==='wrong'&&r.transcript?.provider==='on-device';
-  if((hint||partial||retry||misheard)&&!r.silentMic&&!Together.quiet()&&!guidance?.speaking()){
-    const h=hint&&aiOn?await turn('hint','',0):null;
-    const first=q.a.replace(/^(a|an|the) /i,'').match(/^[a-z]/i)?.[0]?.toUpperCase();
-    const clue=h?.say||(hint&&first?'The first letter is '+first+'.':partial?'Almost! Can you give me the whole answer?':'One more try. Say it together!');
-    card('ask',{st:clue});
-    const ok=h?await juniper(clue):hint&&first&&await reader?.readPrompt(clue,()=>!Together.quiet()&&!guidance?.speaking());
-    if(!h&&!ok&&!Together.quiet()&&!guidance?.speaking()){
-      card('ask',{st:hint&&first?clue:'One more try'});
-      await clip('v_again');
-      if(!Together.quiet()&&!guidance?.speaking())await clip(q.vq);
-    }
-    if(!Together.quiet()&&!guidance?.speaking()){
-      card('ask',{st:listenLabel()});
-      const second=await ask(7000);
-      if(!partial||second.kind==='command'||second.verdict==='right')r=second;
-    }
-  }
-  // Praise only: right gets "You got it!", nearly gets "So close!", anything else is still a good guess.
-  let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
-  // Words the device could not settle ("the thing that swims and is really really big"): Juniper judges by meaning.
-  if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
-  // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
-  const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
-  card('ask',{st:(r.command==='more'?'Let’s find out more.':said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave&&r.command!=='more'?(r.transcript||said?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
-  await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave&&r.command!=='more'?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
-  card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
-  const extra='mg_extra_'+q.id.slice(2),note=Content.text(extra);
-  if(note)E.saved.set('fieldNotes',[extra,...E.saved.get('fieldNotes').filter(id=>id!==extra)].slice(0,128));
-  if(enc?.scene?.fact==='mg_extra_82c78ff8'&&!gave&&!hasReader()&&r.command!=='more'&&(!r.spoke||!phone&&!r.transcript)&&!Together.quiet()&&!guidance?.speaking()&&!document.hidden){
-    if(note)card('answer',{a:q.a,fact:note});await recorded(extra);
-  }
-  if(!aiOn&&!gave&&(r.command==='more'||r.spoke&&(phone||r.transcript))&&!P.has('say'))await reader?.afterAnswer(q,D.questions,{
-    ready:()=>!Together.quiet()&&!guidance?.speaking()&&!document.hidden&&!micOff()&&
-      (r.command==='more'||(phone?phone.ready():mic?.active()&&mic.canRecord()&&onDev?.state()==='ready')),
-    listen:()=>phone?phone.ask(q.id,6500):voice.listen({maxMs:6500,maxSpeechMs:6000,audience:{bands:['4-6'],known:false}}),
-    direct:r.command==='more',available:note&&(recordings?.has(extra)||hasReader()),
-    line:id=>Content.text(id),play:recorded,read:reader.readPrompt,wait
-  }).catch(()=>{});
-  // "Tell me more": a short window after the answer, only with AI answers on.
-  if(aiOn){$('#sttext').textContent='Say "tell me more" to hear more';const m=await hear(5000,undefined,who,enc&&enc.id);
-    if(m.kind==='command'&&m.command==='more'){const t=await turn('more','');if(t)await juniper(t.say)}}
-  // Stars: one for a right answer (only right counts; every try still gets praise above). The reward key is this
-  // treasure's encounter, so a replay never counts twice.
-  found.push(found.length);save();
-  const key=(enc&&enc.id)||('q'+q.id+':'+T());
-  if(said==='right'){E.bus.emit({type:'ANSWER_RIGHT',rewardKey:'answer:'+key,questionId:String(q.id),at:T()});draw();reward('star','You earned a','star!');await clip('star_won')}
-  if(found.length%5===0)await clip('mile');
-  // A calm, smooth stretch since the last treasure (never about speed): a star for the driver.
-  if(legGps>=.5&&!harsh){E.bus.emit({type:'CALM_LEG',rewardKey:'calm:'+key,at:T()});draw();reward('star','A calm star for','the driver');await clip('calm')}
-  legGps=0;harsh=false;
-  if(window.GrooPlan?.mode==='race')await window.GrooSurprises?.raceTurn(said==='right');
-  else if(navigator.onLine&&!enc?.scene&&found.length%3===0&&D.missions?.length&&(!recordings||recordings.has(D.missions[(found.length/3-1)%D.missions.length].clip))){
-    const mi=(found.length/3-1)%D.missions.length;
-    await wait(1200);card('ask',{where:'Kindness mission',q:D.missions[mi].text,st:''});
-    await clip(D.missions[mi].clip);card('ask',{st:'Listening. Say it out loud when you have done it.'});
-    if(await listen(12000)){draw();card('ask',{st:'That was kind!'});
-      E.bus.emit({type:'KINDNESS_DONE',rewardKey:'kind:'+key,at:T()});draw();   // stars for kindness
-      reward('star','That was kind!','+'+GrooEngine.STARS.kindness+' stars');await clip('kind')}
-    else{card('ask',{st:'We can try again later'});await clip('kindlater')}
-  }
-  await wait(2500);$('#card').classList.remove('on');$('#game').classList.remove('asking');say('Watching for treasure');
-  lastPlace=place;spot=null;
-  prevAt=dist;nextAt=dist+SPACING;lastT=T();
-  Together.fired('encounter','treasure'+(who?' · '+who.label:''));
-  return r.spoke?'answered':'quiet';
-}
-
 // ---------- Parked: the place panel and the garage are tapped only while the car is parked ----------
 // Parked means the last location fix was recent, slower than 1.2 mph, and the car has been still for 3 seconds (the world engine decides).
 const parked=()=>E.world.parked();

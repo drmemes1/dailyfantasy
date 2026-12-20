@@ -30,8 +30,52 @@ const Cars = (() => {
     const wrap = r.wrap ?? ride().wrap;
     return GrooEngine.saved.set('ride', { shape: r.shape, paint: r.paint, ...(wrap ? { wrap } : {}) });
   }
+  // Earned through games, never miles or a particular route. Each design
+  // keeps the family's paint as its base. Both views use the same body mask.
+  const crewFinishes=[
+    {id:'jetstream',need:1,name:'Jetstream',swatch:'linear-gradient(125deg,#18304b 33%,#7aead9 33% 49%,#18304b 49% 57%,#fff1c2 57% 68%,#18304b 68%)'},
+    {id:'harbor',need:3,name:'Harbor wave',swatch:'linear-gradient(165deg,#117989 45%,#ffefd2 45% 53%,#194361 53%)'},
+    {id:'skyline',need:5,name:'Skyline gold',swatch:'linear-gradient(155deg,#e48e58 40%,#ffdd8d 40% 57%,#132943 57%)'}
+  ];
+  function crewWraps(){
+    const stamps=E.saved.get('minigames').sets?.crew||[];
+    const count=['alien','bingo','rather','box','guardian'].filter(id=>stamps.includes(id)).length;
+    return crewFinishes.filter(w=>w.need<=count);
+  }
+  function crewPaint(g,w,h,id,top){
+    g.save();g.scale(w,h);
+    const ink='#122740',cream='#fff2ce',gold='#ffd272';
+    if(id==='jetstream'){
+      g.transform(1,0,-.36,1,.18,0);
+      for(const [x,width,c] of [[.35,.30,ink],[.39,.095,'#73efd7'],[.53,.075,cream]]){
+        g.fillStyle=c;g.fillRect(x,0,width,1);
+      }
+    }else if(id==='harbor'){
+      for(const [y,c] of [[.49,cream],[.52,'#45d7cc'],[.60,'#137687'],[.68,ink]]){
+        g.fillStyle=c;g.beginPath();g.moveTo(0,y);
+        for(let i=0;i<3;i++){
+          const x=i/3;
+          g.bezierCurveTo(x+.14,y+.24,x+.2,y-.24,x+1/3,y);
+        }
+        g.lineTo(1,1);g.lineTo(0,1);g.fill();
+      }
+      if(top){g.fillStyle=cream;g.fillRect(0,.21,1,.04)}
+    }else{
+      g.fillStyle=gold;g.beginPath();g.ellipse(.58,.53,.085,.085*w/h,0,0,Math.PI*2);g.fill();
+      for(let i=0;i<22;i++){
+        const x=i/22,y=.42+((i*17)%11)*.023;
+        g.fillStyle=ink;g.fillRect(x,y,.047,1-y);
+        if(i%5===0)g.fillRect(x+.018,y-.09,.006,.1);
+        g.fillStyle=gold;
+        for(let j=0;j<3;j++)g.fillRect(x+.011,y+.025+j*.05,.012,.019);
+      }
+      g.fillStyle=gold;g.fillRect(0,.76,1,.026);
+    }
+    g.restore();
+  }
   // Livery uses the existing body mask, preserving windows, tyres and highlights.
-  function livery(g, w, h, id) {
+  function livery(g, w, h, id,view) {
+    if(crewFinishes.some(f=>f.id===id))return crewPaint(g,w,h,id,view==='top');
     const duo = {fern:['#126758','#a6f068'],ember:['#932542','#ffb433'],midnight:['#22285d','#87dcff']}[id];
     if(Array.isArray(duo)){
       g.fillStyle=duo[0];g.fillRect(0,0,w,h);
@@ -128,7 +172,7 @@ const Cars = (() => {
     if (wrap == null && window.GrooEngine && typeof E !== 'undefined' && E.wallet) {
       const selected = ride().wrap;
       const buddy=['fern','ember','midnight'].indexOf(selected);
-      if (selected && ((selected==='podium'&&E.saved.get('minigames').sets?.orbit?.includes('champion')) || (buddy>=0 && E.saved.get('buddies').bonds[buddy]===3) || E.wallet.bought().includes('upgrade:' + selected) || (selected==='grove' && ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id))))) wrap = selected;
+      if (selected && (crewWraps().some(w=>w.id===selected) || (selected==='podium'&&E.saved.get('minigames').sets?.orbit?.includes('champion')) || (buddy>=0 && E.saved.get('buddies').bonds[buddy]===3) || E.wallet.bought().includes('upgrade:' + selected) || (selected==='grove' && ['guardian','flint','orbit'].every(id=>E.saved.get('minigames').sets?.guardians?.includes(id))))) wrap = selected;
     }
     if (shape === 'draw') {
       const url = drawing(); if (!url) return simple(view, colour);
@@ -139,11 +183,11 @@ const Cars = (() => {
       const [base, mask] = await Promise.all([img(DIR + shape + '-' + view + '.png'), img(DIR + shape + '-' + view + '-mask.png')]);
       const w = base.naturalWidth, h = base.naturalHeight;
       const tint = document.createElement('canvas'); tint.width = w; tint.height = h;
-      const t = tint.getContext('2d'); t.fillStyle = colour; t.fillRect(0, 0, w, h); livery(t,w,h,wrap); t.globalCompositeOperation = 'destination-in'; t.drawImage(mask, 0, 0, w, h);
+      const t = tint.getContext('2d'); t.fillStyle = colour; t.fillRect(0, 0, w, h); livery(t,w,h,wrap,view); t.globalCompositeOperation = 'destination-in'; t.drawImage(mask, 0, 0, w, h);
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const g = c.getContext('2d'); g.drawImage(daylight(base,mask,shape,view), 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(tint, 0, 0);
       return c;
     } catch (e) { return simple(view, colour); }
   }
-  return { SHAPES, PAINTS, DIR, load, ride, save, drawing, saveDrawing, paint };
+  return { SHAPES, PAINTS, DIR, load, ride, save, drawing, saveDrawing, paint, crewWraps, crewFinishes };
 })();

@@ -580,7 +580,12 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   }
   const stamps=ended==='finished'?earnStamp(saved.sets?.crew,game.id):undefined;
   if(stamps)saved.sets={...saved.sets,crew:stamps};
-  const stamp=stamps?(stamps.length===crewGames.length?'Skyline patch earned!':'Family crew '+stamps.length+'/'+crewGames.length):'';
+  let stamp='';
+  if(stamps){
+    const design=['','Jetstream','','Harbor wave','','Skyline gold'][stamps.length];
+    const patch=stamps.length===crewGames.length?'Skyline patch earned! · ':'';
+    stamp=design?patch+design+' unlocked in Garage':'Family crew '+stamps.length+'/'+crewGames.length;
+  }
   const got = h.gems(o.key, n, game.id);
   const earth=prize?.set==='earth';
   card(earth ? (complete?'Groo’s Earth notebook is complete!':duplicate?'Groo remembers this one!':prize.name+' added to Groo’s notebook!') : prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!',
