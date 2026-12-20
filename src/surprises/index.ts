@@ -1,3 +1,4 @@
+import crew from '../minigames/crew-voice.json';
 import {crossings, scenes, type Scene} from './crossings';
 import {banter} from '../minigames/banter';
 import {windowArt,windowStyle} from './windows';
@@ -355,9 +356,21 @@ function make(h: Host) {
     return !h.canSay||h.localReader?.()||h.canSay(id==='guardian'?'mg_guardian_0intro':'mg_'+id+'_intro');
   }
   const spokenReplies=new Set<string>();
+  const clips=new Map(Object.entries(crew).map(([id,text])=>[text,id]));
+  function crewId(line:string){
+    const id=clips.get(line);
+    return id&&h.canSay?.(id)?id:undefined;
+  }
+  const crewAudible=(line:string)=>crewId(line)||h.localReader?.();
+  async function playCrew(line:string,allowed:()=>boolean){
+    if(!allowed())return false;
+    const id=crewId(line);
+    if(id&&await h.lineAudio?.(id,line))return true;
+    return !!(allowed()&&h.localReader?.()&&await readPrompt(line,allowed));
+  }
   async function respond(line:string|undefined){
-    if(!line||spokenReplies.has(line)||!h.localReader?.())return false;
-    const ok=await readPrompt(line,()=>!h.turnSpeaking?.()&&!h.quiet()&&!document.hidden);
+    if(!line||spokenReplies.has(line)||!crewAudible(line))return false;
+    const ok=await playCrew(line,()=>!h.turnSpeaking?.()&&!h.quiet()&&!document.hidden);
     if(ok)spokenReplies.add(line);
     return ok;
   }
@@ -878,7 +891,7 @@ function make(h: Host) {
             else if(card.dataset.phase==='feedback'&&topic===game){
               const line=custom;
               topic='';custom=undefined;
-              if(line&&h.localReader?.()&&!spokenReplies.has(line)){
+              if(line&&crewAudible(line)&&!spokenReplies.has(line)){
                 if(game==='rather')followCard(choice,line);else q('.txt').textContent=line;
                 if(await respond(line))return;
                 q('.txt').textContent=text;
@@ -1158,14 +1171,14 @@ function make(h: Host) {
       const scene=scenes[k];
       const allowed=()=>!document.hidden&&!h.quiet()&&!h.turnSpeaking?.();
       if(!scene||!allowed())return 'skipped';
-      const spoken=h.localReader?.();
+      const spoken=crewAudible(scene.intro);
       try{
         show('map',spoken?scene.intro:scene.name,{art:' '});
         card.dataset.view=k;
         q('.art').innerHTML=windowArt(k);
         q('.chip').textContent=spoken?scene.name:'Crew stamp';
         earned.add(k);h.say(scene.name);
-        if(!spoken||!await readPrompt(scene.intro,allowed))await wait(1800);
+        if(!spoken||!await playCrew(scene.intro,allowed))await wait(1800);
         hide();
         if(!allowed())return 'skipped';
         const result=await h.chestQuestion?.(enc.id,scene);
@@ -1236,7 +1249,7 @@ function make(h: Host) {
               else if(game==='chat'){q('.chip').textContent='One more thing';sub(prompt);}
               if(h.quiet()||h.turnSpeaking?.())break;
               let answered=false;
-              if(suffix==='b'&&custom&&h.localReader?.()&&!spokenReplies.has(custom)){
+              if(suffix==='b'&&custom&&crewAudible(custom)&&!spokenReplies.has(custom)){
                 if(game==='rather')followCard(prompt,custom);else q('.txt').textContent=custom;
                 answered=await respond(custom);
                 if(!answered){

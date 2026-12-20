@@ -1,10 +1,11 @@
+import crew from '../minigames/crew-voice.json';
 import type {Fix} from '../engine/world';
 import type {TilesApi} from './roadside';
 
 export const scenes={
-  bridge:{name:'Bridge builders',intro:'My spaceship floats. How do Earthlings hold a road up in the air?',questions:['t-cd99e53e','t-cd02b948','t-4f622041','t-51011764'],fact:'mg_extra_4f622041'},
-  tunnel:{name:'Tunnel echoes',intro:'Echo! Echo! Did I just make friends with myself? Bats use echoes to hunt in the dark.',questions:['t-82c78ff8'],fact:'mg_extra_82c78ff8'},
-  skyline:{name:'Skyline scouts',intro:'Your buildings are so tall. Do the clouds ever knock on the windows?',questions:['t-1ce62098'],fact:'mg_extra_1ce62098'}
+  bridge:{name:'Bridge builders',intro:crew.mg_crew_bridge,questions:['t-cd99e53e','t-cd02b948','t-4f622041','t-51011764'],fact:'mg_extra_4f622041'},
+  tunnel:{name:'Tunnel echoes',intro:crew.mg_crew_tunnel,questions:['t-82c78ff8'],fact:'mg_extra_82c78ff8'},
+  skyline:{name:'Skyline scouts',intro:crew.mg_crew_skyline,questions:['t-1ce62098'],fact:'mg_extra_1ce62098'}
 };
 export type Scene=keyof typeof scenes;
 type Tile=Awaited<ReturnType<TilesApi['get']>>;
