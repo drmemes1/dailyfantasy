@@ -1,3 +1,4 @@
+import crewScripts from '../minigames/crew-voice.json';
 // Studio: Voice (owner's decision, December 2026). Juniper's recorded lines with ElevenLabs, cheap to redo while
 // content changes daily.
 //
@@ -216,11 +217,14 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   const previews=discoveries.filter(t=>sampleKeys.has(t.key));
   const selection=previews.length?previews:discoveries;
   const discoveryCost=selection.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
+  const crew=Object.entries(crewScripts).flatMap(([key,text])=>
+    p.todo.filter(t=>t.kind==='line'&&t.key===key&&t.text===text&&t.reason!=='revoice'));
+  const crewCost=crew.reduce((sum,t)=>sum+Math.ceil(creditsOf(t,m)),0);
   const progress = h('div', { class: 'progress' });
   let stop = false, busy = false;
   const run = async (t: Todo[]) => {
     if (busy) return;
-    const limited=t===family||t===categories||t===selection;
+    const limited=t===family||t===categories||t===selection||t===crew;
     stop = false; busy = true;
     const halt = h('button', { class: 'quiet small', onclick: () => { stop = true; } }, 'Stop');
     let done = 0, spent = 0, failed = 0;
@@ -354,6 +358,14 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
             h('div',{},...selection.map(t=>h('p',{},t.key+' · '+t.text))))},
           previews.length?'Review discovery samples':'Review remaining discoveries')
       : null);
+  const crewCard=card('Crew voices',
+    h('p',{},'Bridge, tunnel and skyline introductions plus replies to family explanations and votes. Only missing, matching scripts qualify.'),
+    h('p',{},crew.length+' selected · up to '+int(crewCost)+' estimated credits'),
+    manage && left && marks && recorded && crew.length && m.voice
+      ? h('button',{class:'quiet',id:'review-crew',disabled:left.remaining-crewCost<reserve||crewCost>900||crew.some(t=>creditsOf(t,m)>t.text.length*0.5),
+          onclick:()=>confirm(crew,'Record crew voices?',h('div',{},...crew.map(t=>h('p',{},t.key+' · '+t.text))))},
+          'Review crew voices')
+      : null);
   const rideCard=card('Family ride shortlist',
     h('p',{},'True or False, family conversations and trivia with a payoff. Completed clips and changed scripts are excluded.'),
     h('p',{id:'family-cost'},family.length+' lines waiting · up to '+int(estimate)+' estimated credits at current Studio rates'),
@@ -485,7 +497,7 @@ export async function voicePage(ctx: Ctx, rerender: () => void): Promise<HTMLEle
   draw();
   const lines = card('Lines', h('p', { class: 'muted' }, `${int(d.lines.length)} lines and names. Final lines use the best model; drafts the fast one. Marking a line final queues its best-model recording.`), search, list);
 
-  return h('div', {}, head, credits, discoveryCard, sampleCard, rideCard, categoryCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
+  return h('div', {}, head, credits, crewCard, discoveryCard, sampleCard, rideCard, categoryCard, unrecCard, listenCard, planCard, upgradeCard, month, pending, build, lines);
 }
 type MonthRow = ReturnType<typeof monthPlan>['steps'][number];
 

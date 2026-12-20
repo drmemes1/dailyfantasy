@@ -9,6 +9,7 @@ const questions=[
 ];
 const pack=[
   'time1','time2','heard1','heard2','v_right1','v_right2','v_again','v_close','star_won',
+  ...Object.keys(scenes).map(kind=>'mg_crew_'+kind),
   ...questions.flatMap(id=>[id+'_q',id+'_a','mg_extra_'+id.slice(2)])
 ];
 export function rideAudio(recordings:Set<string>,ext:string,request=fetch){
