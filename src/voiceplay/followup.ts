@@ -22,6 +22,12 @@ const details:Record<string,RegExp>={
   't-1ce62098':/^how (can|do) (we|i|you) see (farther|further)$/,
 };
 const normalize=(s:string)=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+// A child can ask this during the main answer window too. Only match
+// specific questions the current card can actually answer.
+export function detailRequest(id:string,input:string){
+  const words=normalize(input).replace(/^(hey )?(groo|grew|gru|grow) /,'');
+  return Object.prototype.hasOwnProperty.call(details,id)&&details[id].test(words);
+}
 export function followup(input:string,current:Question,deck:Question[],line?:(id:string)=>string|undefined):{text:string;clip?:string}|undefined{
   const words=normalize(input).replace(/^(hey )?(groo|grew|gru|grow) /,'');
   if(!words||/^(stop|skip|no|next|next question|no thanks)$/.test(words))return;
@@ -29,7 +35,7 @@ export function followup(input:string,current:Question,deck:Question[],line?:(id
   if(request==='repeat')return {text:current.s,clip:current.va};
   const match=deck.find(q=>normalize(q.q)===words);
   if(match)return {text:match.s,clip:match.va};
-  if(request==='more'||details[current.id??'']?.test(words)||asksAboutCard(input,current.q,current.a??'')){
+  if(request==='more'||detailRequest(current.id??'',input)||asksAboutCard(input,current.q,current.a??'')){
     const clip='mg_extra_'+current.id?.slice(2);
     const text=current.id?.startsWith('t-')&&line?.(clip);
     if(text)return {text,clip};

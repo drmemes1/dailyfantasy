@@ -670,7 +670,7 @@ async function treasure(enc){
   draw();setParked();
   let place=null,d=null;
   if(!enc?.scene&&navigator.onLine&&mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
-  const who=enc?.scene?null:Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
+  const who=enc?.scene||rideAudio&&!navigator.onLine?null:Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
   const q=pick(place,who&&who.tier,enc?.scene);if(!q)return "empty";
   // the real name of where the treasure is (from the map), or a plain description: Groo uses only real places
   const where=enc?.scene?.name||(d&&d.name)||(place&&PLAIN[place])||(d&&d.town&&'Near '+d.town)||'Treasure ahead';
@@ -703,7 +703,10 @@ async function treasure(enc){
       if(result)return result;
     }
     if(phone)return {kind:'unclear',spoke:false};
-    return hear(ms,expect,who,enc&&enc.id,q.vq);
+    const reply=await hear(ms,expect,who,enc&&enc.id,q.vq);
+    if(!reply.command&&reply.transcript?.provider==='on-device'&&reader?.detailRequest?.(q.id,reply.transcript.text))
+      return {kind:'command',command:'more',spoke:true};
+    return reply;
   };
   let r=await ask(11000);
   const aiOn=!phone&&Flags.on('voiceAi')&&ai,turn=(ask,heard,hintsGiven)=>aiTurn({ask,heard,age:hearAge||'all',hintsGiven,
@@ -736,7 +739,7 @@ async function treasure(enc){
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
   // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
   const why=P.get('why')?' ['+(r.why||'loudness only')+(r.transcript?': "'+r.transcript.text+'"':'')+']':'';
-  card('ask',{st:(said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave&&r.command!=='more'?(r.transcript||said?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
+  card('ask',{st:(r.command==='more'?'Let’s find out more.':said==='right'?'You got it!':said==='close'?'So close!':r.spoke&&!gave&&r.command!=='more'?(r.transcript||said?'I heard your guess!':'I heard a sound, but missed the words.'):'Let\'s find out!')+why});
   await clip(said==='right'?(rnd()?'v_right1':'v_right2'):said==='close'?'v_close':r.spoke&&!gave&&r.command!=='more'?(rnd()?'heard1':'heard2'):(rnd()?'time1':'time2'));
   card('answer',{a:q.a,fact:factOf(q)});await clip(q.va);
   const extra='mg_extra_'+q.id.slice(2),note=Content.text(extra);
@@ -1111,7 +1114,7 @@ async function start(route,auto=false){
   await GrooEngine.loadTogether();   // the family layer (together.js), fetched when the trip starts
   const VP=await Together.voicePlay();reader=VP;player=VP.clipPlayer(ctx,out);   // how Juniper is played (voiceplay.js)
   try{const f=await (await fetch('audio/format.json',{signal:AbortSignal.timeout(3000)})).json();ext=f.ext;recordings=f.recordings?new Set(f.recordings):null;spokenQuestions=new Set(f.spokenQuestions||[]);fill=VP.fill({...f,pass:heyPass})}catch(e){}
-  if(location.hash==='#crew'&&recordings&&!navigator.connection?.saveData){
+  if(location.hash==='#crew'&&VP.rideAudio&&recordings&&!navigator.connection?.saveData){
     rideAudio=VP.rideAudio(recordings,ext);void rideAudio.prepare();
   }
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
@@ -1155,6 +1158,7 @@ async function start(route,auto=false){
     // Under rendering load even a warm local worker can need more than six seconds.
     timeoutMs:said?undefined:onDev?12000:6000,firstTimeoutMs:onDev?16000:undefined,
     gate:GrooEngine.createGate({flag:f=>Flags.on(f),consent:()=>false,online:()=>navigator.onLine})});
+  if(!SIM&&!said&&VP.withListeningCheck)voice=VP.withListeningCheck(voice,()=>!!mic?.active());
   const aiMode=P.get('ai');   // simulated drives: ?ai=mock answers from the content itself (nothing leaves the page)
   // The server needs a signed-in grown-up (api/ai); until accounts reach the game they answer "sign in first"
   // and Juniper plays her recordings.
