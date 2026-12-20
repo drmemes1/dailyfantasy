@@ -113,3 +113,9 @@ The car asks the phone to check one trivia answer at a time. Other games still u
 The browsers use Supabase Realtime Broadcast. A random 128-bit topic and independent 256-bit AES-GCM key are passed in the URL fragment and cleared on phone load. No key is sent to the relay. Only connection controls, public trivia IDs, turn IDs, durations, and a bounded answer result or command are sent, encrypted and padded. No database writes, replay subscriptions, names, child profiles, coordinates, audio or transcripts. The service can observe IP addresses, connection timing, and encrypted traffic. Without this opt-in the passenger code and relay are unused.
 
 For a parked test use a published trivia question. Check a correct answer, a skip, a repeat, a quiet turn and a disconnect. Confirm an answer only earns once and the phone stops listening when hidden. Test again on the actual vehicle and phone before relying on this setup.
+
+### Checking the last few turns while parked
+
+Open the map menu after playing. Under the microphone status, **This device · Listening turns** counts completed voice windows on this browser while its mic was active. Each retry is a new turn. Words means the recognizer returned text, even if it misheard it. Sound only means activity without text. Quiet means the detector found no speech. Matched answers count accepted guesses, including retries. Paired phone answers are handled separately. The summary is in memory, never uploaded, and resets with the ride.
+
+An exact supported question about the current crossing can also request its extra fact before the normal follow-up window. For example, “What are bridge cables made of?” on the suspension bridge card will play the answer and the cable fact. Other cards keep their own facts. A request for information does not earn a correct-answer star.
