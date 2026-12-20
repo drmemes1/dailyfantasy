@@ -161,7 +161,7 @@ function Ridge(){
   </svg>;
 }
 
-export function VehicleTile({id,paint,colour,wrap}:{id:string;paint:GarageProps['paint'];colour:string;wrap:string}){
+export function VehicleTile({id,paint,colour,wrap,design=false}:{design?:boolean;id:string;paint:GarageProps['paint'];colour:string;wrap:string}){
   const tile=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     let active=true;
@@ -176,7 +176,7 @@ export function VehicleTile({id,paint,colour,wrap}:{id:string;paint:GarageProps[
     });
     return ()=>{active=false;};
   },[id,paint,colour,wrap]);
-  return <canvas className="vehicle-tile" ref={tile} width="300" height="140" aria-hidden="true"/>;
+  return <canvas className={design?"design-tile":"vehicle-tile"} ref={tile} width="300" height="140" aria-hidden="true"/>;
 }
 
 function TravelBuddies({p}: {p:GarageProps}){
@@ -312,7 +312,7 @@ export function Garage(p: GarageProps) {
             style={{padding:10,borderRadius:16,background:'#f4f7f6',color:'#172d45',display:'grid',textAlign:'left',gap:5,border:finish===w.id?'3px solid #ffca74':'3px solid transparent'}}
             onClick={()=>{setAsked(null);setPreview(w.id)}}>
             <span style={{display:'grid',gridTemplateColumns:'minmax(0,1fr)',justifyItems:'center',background:'#e2eae9',borderRadius:10}}>
-              <VehicleTile id={shape} paint={p.paint} colour={paint} wrap={w.id}/>
+              <VehicleTile design id={shape} paint={p.paint} colour={paint} wrap={w.id}/>
             </span>
             <b style={{fontSize:18}}>{w.name}</b>
             <small>{p.ride.wrap===w.id?'Equipped':w.owned?'Unlocked · Preview':'Preview · '+w.need+(w.need===1?' crew game':' crew games')}</small>
