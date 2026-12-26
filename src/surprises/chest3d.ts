@@ -163,14 +163,16 @@ export function chestLayer(o: {
       dirty = false;
     }
     // the glow: brighter as the car comes closer, with a slow shimmer (about 2.6 seconds a breath; nothing flashes)
-    if (now - lastGlow > (light ? 400 : 100)) {
+    // On Simple, slow or reduced-motion screens the paint defaults give a
+    // static glow. Animating it would redraw the whole map even while parked.
+    if (!light && now - lastGlow > 140) {
       lastGlow = now;
       const px = size / mpp(lat, z);
       for (const t of list) if (!t.found) {
         const near = at ? Math.max(0, 1 - metres(at, t) / APPROACH_M) : 0, shimmer = 0.88 + 0.12 * Math.sin(now / 2600 * Math.PI * 2 + phase(t.id));
         try { map.setFeatureState({ source: PTS, id: t.id }, { g: Math.min(0.95, (0.55 + 0.4 * near) * shimmer), r: px * (1.35 + 0.6 * near) }); } catch { /* not drawn yet */ }
       }
-      try { map.setPaintProperty('gc-beam', 'fill-extrusion-opacity', 0.26 + 0.08 * Math.sin(now / 3200 * Math.PI * 2)); } catch { /* not there */ }
+      if(list.some(t=>!t.found&&t.rarity!=='common'))try { map.setPaintProperty('gc-beam', 'fill-extrusion-opacity', 0.26 + 0.08 * Math.sin(now / 3200 * Math.PI * 2)); } catch { /* not there */ }
     }
   }
   function loop() { raf = 0; try { draw(performance.now()); } catch { /* the map went away: try next frame */ } if (list.some(t => !t.found) || bursts.size) schedule(); }

@@ -870,7 +870,14 @@ window.Groo={
 function seekSpot(){}
 // Give parked passengers time to use another control after closing a panel.
 let controlsUntil=0;
-function controlsUsed(){controlsUntil=parked()?performance.now()+7000:0}
+function controlsUsed(ms=7000){
+  controlsUntil=parked()?Math.max(controlsUntil,performance.now()+ms):0;
+}
+// A queued encounter can otherwise consume the first free tick after the
+// greeting, an activity or parking. Use wall time so a slow screen can paint.
+E.bus.on('ADVENTURE_READY',()=>controlsUsed(4000));
+E.bus.on('MOTION_CHANGED',e=>{if(e.state==='parked')controlsUsed(4000);else controlsUntil=0});
+E.bus.on('CHALLENGE_COMPLETED',()=>controlsUsed(4000));
 E.bus.on('PANEL_CHANGED',e=>{if(!e.panel)controlsUsed()});
 function tick(){
   E.world.tick();
