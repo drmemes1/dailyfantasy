@@ -36,17 +36,13 @@ export const CSS = `
   #chestshow,#chestday{background:#20253e!important;color:#fff8ed!important}
   #chestshow .chip,#chestday b{color:var(--glow,#ffe1a4)!important}
 }
-.cs-gem{position:absolute;z-index:8;width:22px;height:22px;pointer-events:none;
-  clip-path:polygon(50% 0,65% 32%,100% 38%,75% 63%,81% 100%,50% 83%,19% 100%,25% 63%,0 38%,35% 32%);
-  transition:left .75s cubic-bezier(.5,0,.75,0),top .75s cubic-bezier(.2,.6,.3,1),opacity .3s ease}
-#counts.cs-tick{animation:cs-tick .45s ease-out}
 @keyframes cs-tick{50%{transform:scale(1.12)}}
 #chestday{position:absolute;z-index:3;right:24px;top:96px;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:999px;
   background:rgba(255,255,255,.94);box-shadow:0 6px 18px rgba(20,24,50,.16);font:700 20px/1 Figtree,system-ui,sans-serif;color:#1F2440;pointer-events:none}
 #chestday b{font:600 28px/1 Fredoka,Figtree,system-ui,sans-serif;color:#7A4A00}#chestday i{display:flex;width:32px;--band:#613b23;--lid:#de9245;--wood:#ad6428}
 #chestday.up{animation:cs-tick .5s ease-out}
 @media (max-height:539px){#chestday{font-size:14px;top:86px;right:12px;padding:6px 12px;gap:6px}#chestday b{font-size:20px}}
-@media (prefers-reduced-motion:reduce){#chestshow .spark,.cs-gem{display:none}#chestshow .item svg,#chestshow .lid{transform:none!important}#counts.cs-tick,#chestday.up{animation:none}}
+@media (prefers-reduced-motion:reduce){#chestshow .spark{display:none}#chestshow .item svg,#chestshow .lid{transform:none!important}#chestday.up{animation:none}}
 @media (max-width:760px) and (min-height:540px){#chestday{font-size:16px;top:80px;right:auto;left:12px;padding:8px 14px 8px 10px}#chestday b{font-size:22px}}
 `;
 
@@ -61,7 +57,7 @@ export function revealBox(stage: { width: number; height: number }, car: { top: 
 const wait = (ms: number) => new Promise<void>(ok => setTimeout(ok, ms));
 
 /** Shows the reveal; resolves after REVEAL_MS (the game can start then) and fades itself away. */
-export async function reveal(stage: HTMLElement, car: HTMLElement | null, o: { rarity: Rarity; name: string; game?: string; light: boolean }): Promise<HTMLElement> {
+export async function reveal(stage: HTMLElement, car: HTMLElement | null, o: { rarity: Rarity; name: string; game?: string; stars:number; light: boolean }): Promise<HTMLElement> {
   document.getElementById('chestshow')?.remove();
   const T = TINT[o.rarity], s = stage.getBoundingClientRect(), c = car && car.offsetWidth ? car.getBoundingClientRect() : null;
   const b = revealBox(s, c ? { top: c.top - s.top } : null);
@@ -72,7 +68,7 @@ export async function reveal(stage: HTMLElement, car: HTMLElement | null, o: { r
   if (b.height < 180) el.classList.add('compact');
   el.innerHTML = '<span class="chip"></span><div class="scene">' + chestArt +
     '<div class="item">' + prizeArt(o.game) + '</div><i class="spark"></i><i class="spark"></i></div><div class="name"></div>';
-  (el.querySelector('.chip') as HTMLElement).textContent = T.label;
+  (el.querySelector('.chip') as HTMLElement).textContent = T.label+(o.stars?' · +'+o.stars+' ★':'');
   (el.querySelector('.name') as HTMLElement).textContent = o.name;
   stage.appendChild(el);
   void el.offsetWidth;   // start the transitions from their first state
@@ -81,32 +77,6 @@ export async function reveal(stage: HTMLElement, car: HTMLElement | null, o: { r
   el.classList.remove('on');
   setTimeout(() => el.remove(), 400);
   return el;
-}
-
-/** Stars fly from the reveal to the stars counter, which ticks up from `from` to `to` as they land. */
-export async function flyGems(stage: HTMLElement, at: { x: number; y: number }, counter: HTMLElement | null, from: number, to: number, light: boolean): Promise<void> {
-  const target = counter?.getBoundingClientRect(), s = stage.getBoundingClientRect();
-  const n = Math.max(1, Math.min(light ? 3 : 10, to - from || 3)), colours = ['#ffac18', '#ffd43b', '#ffbc40'];
-  const card = stage.querySelector('#chestshow')?.getBoundingClientRect();
-  if (card) at = { x: card.right - s.left - 32, y: card.top - s.top + card.height / 2 };
-  const els: HTMLElement[] = [];
-  for (let i = 0; i < n; i++) {
-    const g = document.createElement('i'); g.className = 'cs-gem'; g.style.background = colours[i % colours.length];
-    g.style.left = (at.x + (i % 3 - 1) * 26) + 'px'; g.style.top = (at.y - 20 - (i % 2) * 18) + 'px';
-    stage.appendChild(g); els.push(g);
-  }
-  void stage.offsetWidth;
-  const tx = target ? target.left - s.left + target.width / 2 - 11 : s.width - 60, ty = target ? target.top - s.top + target.height / 2 - 11 : 30;
-  for (let i = 0; i < n; i++) {
-    setTimeout(() => { els[i].style.left = tx + 'px'; els[i].style.top = ty + 'px'; }, i * 70);
-    setTimeout(() => {
-      els[i].style.opacity = '0'; setTimeout(() => els[i].remove(), 320);
-      if (counter && to > from) counter.textContent = String(Math.round(from + (to - from) * (i + 1) / n));
-      const pill = counter?.closest('#counts'); if (pill) { pill.classList.remove('cs-tick'); void (pill as HTMLElement).offsetWidth; pill.classList.add('cs-tick'); }
-    }, i * 70 + 760);
-  }
-  await wait(n * 70 + 1100);
-  if (counter && to > from) counter.textContent = String(to);
 }
 
 /** "Chests found today": a pill under the counters, so spotting them feels like progress. */

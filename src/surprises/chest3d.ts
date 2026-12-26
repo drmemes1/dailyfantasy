@@ -163,14 +163,16 @@ export function chestLayer(o: {
       dirty = false;
     }
     // the glow: brighter as the car comes closer, with a slow shimmer (about 2.6 seconds a breath; nothing flashes)
-    if (now - lastGlow > (light ? 400 : 100)) {
+    // On Simple, slow or reduced-motion screens the paint defaults give a
+    // static glow. Animating it would redraw the whole map even while parked.
+    if (!light && now - lastGlow > 140) {
       lastGlow = now;
       const px = size / mpp(lat, z);
       for (const t of list) if (!t.found) {
         const near = at ? Math.max(0, 1 - metres(at, t) / APPROACH_M) : 0, shimmer = 0.88 + 0.12 * Math.sin(now / 2600 * Math.PI * 2 + phase(t.id));
         try { map.setFeatureState({ source: PTS, id: t.id }, { g: Math.min(0.95, (0.55 + 0.4 * near) * shimmer), r: px * (1.35 + 0.6 * near) }); } catch { /* not drawn yet */ }
       }
-      try { map.setPaintProperty('gc-beam', 'fill-extrusion-opacity', 0.26 + 0.08 * Math.sin(now / 3200 * Math.PI * 2)); } catch { /* not there */ }
+      if(list.some(t=>!t.found&&t.rarity!=='common'))try { map.setPaintProperty('gc-beam', 'fill-extrusion-opacity', 0.26 + 0.08 * Math.sin(now / 3200 * Math.PI * 2)); } catch { /* not there */ }
     }
   }
   function loop() { raf = 0; try { draw(performance.now()); } catch { /* the map went away: try next frame */ } if (list.some(t => !t.found) || bursts.size) schedule(); }
@@ -180,9 +182,10 @@ export function chestLayer(o: {
     /** The chests to draw (the found ones go, unless they are bursting). */
     set(next: Treasure[]) { list = next.filter(t=>!t.found); dirty = true; schedule(); },
     /** The chest bursts open: lid off with a bounce, gems arc out to land around the car. Resolves after about 2 s. */
-    burst(t: Treasure): Promise<void> {
+    burst(t: Treasure, award=0): Promise<void> {
       const at = o.car() ?? t, land: Array<{ lat: number; lon: number }> = [];
-      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + 0.4, r = 14 + (i % 3) * 7; const [lon, lat] = offset(at.lat, at.lon, Math.cos(a) * r, Math.sin(a) * r); land.push({ lat, lon }); }
+      const count=Math.max(0,Math.min(10,Math.floor(award)));
+      for (let i = 0; i < count; i++) { const a = i / count * Math.PI * 2 + 0.4, r = 17; const [lon, lat] = offset(at.lat, at.lon, Math.cos(a) * r, Math.sin(a) * r); land.push({ lat, lon }); }
       dirty = true; schedule();
       if (!ready()) return Promise.resolve();
       // Completion must not depend on a future animation frame or GPS fix.
@@ -196,7 +199,7 @@ export function chestLayer(o: {
         bursts.set(t.id,{chest:t,t0:performance.now(),land,done});
       });
     },
-    /** Where a chest is on screen now (for the gems that fly to the counter), or null. */
+    /** Where a chest is on screen now (for the opening), or null. */
     screen(p: { lat: number; lon: number }): { x: number; y: number } | null { const m = ready(); if (!m) return null; const q = m.project([p.lon, p.lat]); return { x: q.x, y: q.y }; },
     /** How many chest shapes are drawn now (tests). */
     drawn(): number { const m = o.map(); try { return m?.getSource(PTS) ? (m.querySourceFeatures(PTS) ?? []).length : 0; } catch { return 0; } },

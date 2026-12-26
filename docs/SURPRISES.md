@@ -8,7 +8,7 @@ Something fun happens all the time on a drive, and a question is only one beat i
 | a | Location status and the grown-ups' location line | built |
 | b | Beat scheduler, gags (30), Silly sounds setting | built |
 | c | Shout moments (12), dares (30), silly voices (15), would-you-rathers (25), world gags (12) | built |
-| d | Hitchhikers (8), mystery boxes, chases, streaks | built |
+| d | Hitchhikers (8), mystery boxes, chases, star boost | built |
 | e | Map treasures (6 prize kinds) | built |
 
 With the `chestGames` flag, every map treasure and mystery box opens into a chest mini-game instead (docs/MINIGAMES.md).
@@ -53,16 +53,17 @@ One at a time: while something rides along or waits ahead, no other reward beat 
 short moment (the `surprise` encounter, priority 34, which counts as a beat for the gap).
 
 - **Hitchhiker**: a creature hops on and rides beside the car (never on top of it) for 45 to 90 seconds of game time,
-  with a new idle move every 15 seconds (bob, wave, hop), then hops off and leaves a small gift (2 gems).
+  with a new idle move every 15 seconds (bob, wave, hop), then hops off and leaves a small gift (2 stars).
 - **Mystery box**: appears ahead on the road and comes closer as the car goes; it opens after 0.2 miles of driving. What
   is inside comes from the loot table (the `box` beats, by weight), with joke prizes (a rubber chicken, one sock) worth 0.
 - **Chase**: something runs ahead and is caught after the car has gone a set distance further (0.2 to 0.3 miles).
   Distance, never speed: driving faster never helps. A box or chase not reached after 15 minutes (parked) quietly goes.
-- **Streak**: three answers in a row (a shout, a silly voice, a would-you-rather or a question, heard by the microphone)
-  make the car glow and add 3 bonus gems. Quiet breaks the streak; no microphone neither counts nor breaks it.
+- **Star boost** fills the three facets below the balance. Answering a question, completing a game or
+  two-part conversation, or opening a chest counts once per encounter. A chest with a game counts once.
+  A quiet question leaves progress alone. The third charge pays 3 extra stars immediately with its own
+  mission key, without scheduling another interruption. The meter resets between rides.
 
-Gems only with the `economy` flag on, each with its own reward key (counted once only). A gift, a box prize or a chase
-counts as a discovery; a streak as a mission. Nothing is ever given for speed.
+The wallet is the source of truth. Stars are never awarded for speed.
 
 ## Map treasures (stage e)
 
@@ -88,20 +89,16 @@ at least 24 metres (76 pixels) across, so it reads from the back seat.
 expressway, a tunnel, a private road or a dead end (the road must reach a junction within 3 km). With no road near,
 the place is skipped.
 
-**Approach** (from 300 metres): a quiet sparkle (made on the device, at most 0.12) rises as the car nears, the glow
-brightens and Juniper notices it once (`chest_near_1..4`). In the last 50 metres the chest wobbles. The car collects it
-by passing within 30 metres, at any speed: the path between two positions is checked, so a fast car never skips one.
+**Approach**. At most three nearby chests appear, or just the one picked while parked. The panel
+shows the opening reward and stays with its current option until a different chest is about 72 m closer.
+The car collects a chest by passing within 30 metres. The path between two fixes counts.
 
-**Opening** (`src/surprises/opening.ts`, under 4 seconds before the game begins, measured about 3 s): the chest bursts
-open with a bounce and 12 gems arc out and land around the car; a thunk, a chime and a short fanfare per rarity fade
-in under Juniper's voice; a 2-second reveal in the middle of the screen (the lid flies, light spills out, the prize
-rises with its name, such as "A Mystery Egg!") always stays above the car; the gems fly to the counter, which ticks
-up; Juniper reacts (`chest_open_<rarity>_1..3`) and the chest's mini-game starts. On the simple map, a slow screen
-(under 20 frames a second) or with reduced motion, a lighter version plays: no wobble and no gems in the map, the
-same reveal. A missed chest has no sad line.
+**Opening**. The two-second reveal above the car shows the star reward and what is inside.
+When parked on a capable screen, the chest releases the awarded stars (up to 10). Moving, reduced motion
+and simple displays omit those particles. The wallet updates the balance immediately. Animations never
+write to it. Juniper reacts and the chest's game starts. Missing a chest costs nothing.
 
-**On screen**: "N chests found today" (top right; top left on a phone). The driving zoom eases out (no further than
-zoom 14) to keep at least 3 unfound chests within 1.6 miles in view.
+**On screen**: "N chests found today" (top right; top left on a phone).
 
 **By voice** (Hey Groo, tester car): "Where's the golden one?" or "Where's the nearest chest?" gets the place name and a
 rough side ("over to our left", "just ahead of us"), worked out on the device. Juniper never gives turn-by-turn

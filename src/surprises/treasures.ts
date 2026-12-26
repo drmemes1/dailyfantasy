@@ -90,6 +90,12 @@ export function scatter(o: { at: { lat: number; lon: number }; places: Place[]; 
     const p = pick(pool.filter(p => p.name && miles(o.at, p) >= c.rareFrom && free(p)));
     if (p) add(p, 'rare');
   }
+  // Reserve a slot for the closest eligible place, even if a large park
+  // or many far-away places would otherwise dominate a random draw.
+  if(want>0&&!out_.some(t=>miles(o.at,t)<.2)){
+    const first=pool.filter(free).sort((a,b)=>miles(o.at,a)-miles(o.at,b))[0];
+    if(first&&miles(o.at,first)<=c.nearMiles)add(first,'common');
+  }
   // the rest are common, close places first
   while (want > 0 && pool.length) {
     const near = pool.filter(p => miles(o.at, p) <= Math.min(reach, c.nearMiles) && free(p));
