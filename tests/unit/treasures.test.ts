@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { scatter, reached, spotted, miles, cfg, DEFAULTS, type Place, type Treasure } from '../../src/surprises/treasures';
+import { driveSpot, metres, scatter, reached, spotted, miles, cfg, DEFAULTS, type Place, type Treasure } from '../../src/surprises/treasures';
 import { createRng } from '../../src/engine/rng';
 
 const at = { lat: 37.8044, lon: -122.2712 };
@@ -60,5 +60,25 @@ describe('map treasures', () => {
     expect(spotted(at, [r])).toBe(r);
     r.told = true;
     expect(spotted(at, [r])).toBeNull();
+  });
+});
+
+describe('staged drive chests', () => {
+  const a = {lat:37.81,lon:-122.48}, b = {...a,lat:37.824};
+  it('stays 420 metres ahead on either side of the midpoint of a long bridge', () => {
+    for (const lat of [37.815,37.8169,37.8171,37.818]) {
+      const car = {...a,lat};
+      const spot = driveSpot(car,[a,a,b])!;
+      expect(spot.lat).toBeGreaterThan(lat);
+      expect(metres(car,spot)).toBeCloseTo(420,2);
+    }
+  });
+  it('carries the remaining distance around a bend and ignores duplicate points', () => {
+    const car = {...a,lat:37.822};
+    const spot = driveSpot(car,[a,b,b,{...b,lon:-122.47}])!;
+    expect(spot.lat).toBe(b.lat);
+    expect(spot.lon).toBeGreaterThan(b.lon);
+    expect(metres(car,b)+metres(b,spot)).toBeCloseTo(420,2);
+    expect(driveSpot(car,[a,b])).toBeNull();
   });
 });

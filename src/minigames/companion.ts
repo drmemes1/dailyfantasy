@@ -32,6 +32,7 @@ export function reaction(game:string,n:number,text:string):{reply?:string;captio
   return {};
 }
 
+export const needsHelp=(text:string)=>/^(?:(?:i|we) (?:don['’]?t|do not) know|no idea|not sure|help(?: me| us)?)[.!?]?$/i.test(text.trim());
 export const stopTurn=(text:string)=>/^(please )?(skip|skip it|stop game|stop the game)[.!?]?$/i.test(text.trim());
 
 // A single connection to the next activity, with a normal draw for ambiguous answers.

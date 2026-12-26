@@ -119,15 +119,13 @@ const CSS = `
 .fr-main{flex:1;min-height:0;display:flex;gap:24px}
 .fr-scene{flex:1;min-width:0;min-height:520px;position:relative;border-radius:32px;overflow:hidden;background:#D9E8F0}
 .fr-scene[data-crew]{background:#99cbe2}
-.fr-scene[data-crew] :is(.sun,.h1,.h2){display:none}
+.fr-scene:not([data-crew]){background:#afe0df url("assets/adventure/valley.svg") center/cover no-repeat}
+.fr-scene:not([data-crew]) .road{box-shadow:0 -5px #d7d1b9,0 -10px #627989}
 .fr-skyline{position:absolute;inset:17% 0 50px}
 .fr-scene[data-crew] .fr-today{font-size:14px;max-width:90%}
 .fr-scene[data-crew] .fr-today b{font-size:16px}
 @media(max-width:1000px){.fr-skyline{top:23%;bottom:33px}.fr-scene[data-crew]{min-height:420px}}
 @media(max-width:600px){.fr-scene[data-crew]{min-height:340px}.fr-scene[data-crew] .fr-today{margin:0;padding:7px 10px}.fr-scene[data-crew] .fr-today small{display:none}.fr-scene[data-crew] .fr-today b{font-size:14px}}
-.fr-scene .sun{position:absolute;right:120px;top:150px;width:96px;height:96px;border-radius:48px;background:#FBE7B0}
-.fr-scene .h1{position:absolute;left:-80px;bottom:70px;width:560px;height:190px;border-radius:50%;background:#C8DCC6}
-.fr-scene .h2{position:absolute;right:-140px;bottom:60px;width:640px;height:230px;border-radius:50%;background:#BCD3BB}
 .fr-scene .road{position:absolute;left:0;right:0;bottom:0;height:96px;background:#3A4156}
 .fr-scene .lane{position:absolute;left:0;right:0;bottom:18px;height:4px;background:repeating-linear-gradient(90deg,#E9ECF2 0 44px,transparent 44px 88px)}
 .fr-hello{position:absolute;left:24px;top:24px;right:24px;display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border-radius:26px;background:#fff}
@@ -199,8 +197,6 @@ const CSS = `
   .fr-today{margin-top:8px;width:fit-content;align-items:center;flex-direction:row;padding:6px 12px}
   .fr-today b{font-size:15px}.fr-ride{bottom:18px;max-width:74%}
   .fr-scene .road{height:54px}.fr-scene .lane{bottom:9px;height:3px}
-  .fr-scene .h1,.fr-scene .h2{height:115px;bottom:25px}.fr-scene .h2{right:-380px}
-  .fr-scene .sun{width:52px;height:52px;right:24px;top:auto;bottom:125px}
   .fr-side .fr-card{padding:12px;gap:8px;border-radius:20px}.fr-side h2{font-size:20px}
   .fr-tile,.fr-add{height:62px;gap:6px;padding:0 7px;font-size:15px}.fr-seg button{font-size:15px;padding:0}
   .fr-link{padding:12px;border-radius:18px}.fr-link .fr-head{font-size:18px}
@@ -375,7 +371,7 @@ export function Home(p: HomeProps) {
         </div>
       </section>:<div className="fr-scene" data-crew={premiere||undefined}>
         {premiere&&<div className="fr-skyline"><Skyline/></div>}
-        <div className="sun" /><div className="h1" /><div className="h2" /><div className="road" /><div className="lane" />
+        <div className="road" /><div className="lane" />
         <div className="fr-hello"><Groo /><div><h1 id="hello">{premiere?'I made this for us.':greeting(p.riders,pages)}</h1>
           <small>{premiere?'For all the miles we get to spend together.':pages ? 'Earth notebook in the Garage · '+pages+' of '+notes.length+' pages' : 'It’s my first trip to Earth. Show me around!'}</small></div></div>
         {premiere?<div className="fr-today"><small>Family crew</small><b>{patch}</b></div>:p.ride && <div className="fr-today"><small>Today's ride</small><b id="todayride">{p.ride.name}</b></div>}

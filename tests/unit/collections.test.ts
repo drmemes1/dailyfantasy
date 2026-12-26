@@ -143,3 +143,17 @@ describe('choosing', () => {
     expect([5, 6, 12, 18, 19, 23].map(h => isNight(at(h)))).toEqual([true, false, false, false, true, true]);
   });
 });
+
+test('fills the local set before duplicates and rotates even when the family owns it all',()=>{
+  const {col,find}=make(7);
+  const w={places:[],night:false};
+  let last='';
+  for(let turn=0;turn<30;turn++){
+    const options=col.eligible(w);
+    const next=col.choose(w)!;
+    if(options.some(card=>!col.has(card.id)))expect(col.has(next.id)).toBe(false);
+    if(options.length>1)expect(next.id).not.toBe(last);
+    last=next.id;
+    find(next.id);
+  }
+});

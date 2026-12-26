@@ -1,5 +1,5 @@
 import {crewGames,earnStamp} from './crew';
-import {familyRequest,remaining,stopTurn} from './companion';
+import {familyRequest,remaining,stopTurn,needsHelp} from './companion';
 // Chest mini-games (docs/MINIGAMES.md): short games, played by voice or noise only, that start when a chest opens.
 //
 // A game is a definition plus content: an intro, rounds (each a prompt, a listening window, a hint ladder and a reveal),
@@ -45,6 +45,8 @@ export interface Expect { answer: string; accept?: readonly string[] }
 
 export type Phase='introduction'|'instructions'|'listening'|'interpretation'|'feedback'|'resolution'|'rewards';
 export interface Round {
+  /** Optional on-device explanation for a help request in a family round. */
+  explanation?:Line;
   /** The feedback itself asks a question. Allow a second passenger to answer. */
   followUpMs?:number;
   onFollowUp?:(text:string)=>void;
@@ -313,7 +315,7 @@ export const GAME_MS = 100_000;
 const HOLD_LIMIT = 45_000;   // held this long in total (traffic, a run of turns): wrap up kindly
 const PAUSE_MS = 30_000;     // "pause": wait this long, then ask once whether to carry on
 
-/** Plays one game to the end. Never throws for a failed listen or line; always gives the small prize at least. */
+/** Plays one game to the end. Never throws for a failed listen or line; keeps participation rewards for played rounds. */
 export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rarity: Rarity; key: string; cfg?: Config }): Promise<Played> {
   const cfg = o.cfg ?? DEFAULT_CONFIG, saved = h.saved.get();
   const results: RoundResult[] = [];
@@ -456,6 +458,11 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
           phase('interpretation');
           // A question about the game should not use up a Bingo find or a team's turn.
           const request=familyRequest(answer);
+          if(r.explanation&&(request==='more'||needsHelp(answer))){
+            reply=r.explanation;
+            h.caption?.('Groo’s Earth notebook');
+            break;
+          }
           if(request&&!helped){
             helped=true;
             const tip=game.id==='bingo'&&typeof r.prompt==='string'&&/^mg_bingo_\d+a$/.test(r.prompt)
@@ -554,6 +561,13 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
     results.push(out);
   }
   phase('resolution');
+  // Keep participation rewards on played rounds, but a game passed in
+  // full must not award a card, set progress, or charge the boost.
+  if((results.length||ended!=='finished')&&!results.some(r=>r.outcome!=='skipped')){
+    if(ended==='wrapped')await h.say(LINES.wrap);
+    else if(ended==='stopped')await h.say(LINES.stop);
+    return {game:game.id,results,gems:0,prize:null,duplicate:false,complete:false,ended:ended==='wrapped'?'wrapped':'stopped'};
+  }
   if (ended === 'stopped') await h.say(LINES.stop);
   else if (ended === 'wrapped') await h.say(LINES.wrap);
   else {
@@ -590,7 +604,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
   const got = h.gems(o.key, n, game.id);
   const earth=prize?.set==='earth';
   card(earth ? (complete?'Groo’s Earth notebook is complete!':duplicate?'Groo remembers this one!':prize.name+' added to Groo’s notebook!') : prize ? (duplicate ? `Another ${prize.name}!` : `${prize.name} joins your collection!`) : 'Well played!',
-    { sub: [stamp,prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} stars` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
+    { sub: [stamp,prize?.of && !duplicate ? `${saved.sets![prize.set].length} of ${prize.of}` : '', got ? `+${n} ${n===1?'star':'stars'}` : ''].filter(Boolean).join(' · '), art: prize?.art ?? game.art });
   if (prize?.line && !duplicate) await say(prize.line);
   if (prize && duplicate) await h.say(LINES.duplicate);
   if (complete) await h.say(LINES.setDone);

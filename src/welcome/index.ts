@@ -21,7 +21,8 @@ const seen = (s: Saved): Seen => s.get('seen') ?? emptySeen();
 const today = () => (typeof Family === 'undefined' ? [] : Family.riders().filter(r => !r.away))
   .map(r => ({ id: r.id, spoken: !!(typeof Together !== 'undefined' && Together.spoken ? Together.spoken(r) : r.callsign), r }));
 const lines = (): WelcomeLine[] => (typeof Content === 'undefined' ? [] : Content.query('line', { topic: 'fun' }))
-  .filter(i => i.data?.tier).map(i => ({ id: i.id, tier: i.data!.tier as WelcomeLine['tier'] }));
+  // Retire the old tap-the-map-to-open-Garage recording.
+  .filter(i => i.data?.tier && i.id!=='w_tip3').map(i => ({ id: i.id, tier: i.data!.tier as WelcomeLine['tier'] }));
 
 let off: (() => void)[] = [];
 
@@ -31,9 +32,9 @@ export async function greet(clip: (id: string) => Promise<void>, quick=false): P
   const plan = planWelcome(seen(E.saved), riders, lines(), E.clock.now(), () => g.next(),quick);
   E.saved.set('seen', plan.seen);
   off.forEach(f => f());
-  const add = (what: 'stars' | 'cards' | 'places') => E.saved.set('seen', tally(seen(E.saved), what));
+  const add = (what: 'stars' | 'cards' | 'places', n=1) => E.saved.set('seen', tally(seen(E.saved), what, n));
   off = [
-    E.bus.on('ANSWER_RIGHT', () => add('stars')),
+    E.bus.on('GEMS_CHANGED', e => { if(e.amount>0)add('stars',e.amount); }),
     E.bus.on('COLLECTIBLE_DISCOVERED', e => { if (!e.duplicate) add('cards'); }),
     (() => { let n = (E.saved.get('places') as unknown[] | null)?.length ?? 0;
       return E.saved.onChange(k => { if (k !== 'places') return; const m = (E.saved.get('places') as unknown[]).length; if (m > n) add('places'); n = m; }); })(),

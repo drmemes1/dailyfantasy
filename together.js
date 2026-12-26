@@ -385,6 +385,11 @@ async function treasure(enc){
   draw();setParked();
   let place=null,d=null;
   if(!enc?.scene&&navigator.onLine&&mapOn&&pos&&real()){try{d=await Promise.race([Around.here(pos.la,pos.lo),wait(2500)])||here;here=d;if(d.kind&&W&&W.places[d.kind]&&d.kind!==lastPlace)place=d.kind}catch(e){}}
+  const closeQuestion=()=>{
+    $('#card').classList.remove('on','listening');$('#game').classList.remove('asking');
+    lastPlace=place;spot=null;prevAt=dist;nextAt=dist+SPACING;lastT=T();
+    say('Watching for treasure');
+  };
   const who=enc?.scene||rideAudio&&!navigator.onLine?null:Together.choose();   // with turn-taking on: one person, the kids, the grown-ups or the whole car
   const q=pick(place,who&&who.tier,enc?.scene);if(!q)return "empty";
   // the real name of where the treasure is (from the map), or a plain description: Groo uses only real places
@@ -400,8 +405,7 @@ async function treasure(enc){
   if(await clip(q.vq)===false && !await reader?.readPrompt(q.q,()=>!Together.quiet()&&!guidance?.speaking())){
     card('answer',{a:q.a,fact:factOf(q),st:'Audio unavailable · Read along'});
     await wait(4000);
-    $('#card').classList.remove('on');$('#game').classList.remove('asking');
-    lastT=T();prevAt=dist;nextAt=dist+SPACING;spot=null;say('Watching for treasure');
+    closeQuestion();
     return 'skipped';
   }
   card('ask',{st:listenLabel()});
@@ -448,8 +452,16 @@ async function treasure(enc){
       if(!partial||second.kind==='command'||second.verdict==='right')r=second;
     }
   }
+  // A pass ends the question, including a retry. It isn't an answer, a
+  // discovery, or a reason to launch a kindness mission or a follow-up.
+  if(r.command==='skip'){
+    card('ask',{st:'Skipped'});
+    if(!Together.quiet()&&!guidance?.speaking()&&!await recorded('mg_skip'))await wait(650);
+    closeQuestion();
+    return 'skipped';
+  }
   // Praise only: right gets "You got it!", nearly gets "So close!", anything else is still a good guess.
-  let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&(r.command==='skip'||r.command==='dont_know');
+  let said=r.kind==='answer'?r.verdict:null;const gave=r.kind==='command'&&r.command==='dont_know';
   // Words the device could not settle ("the thing that swims and is really really big"): Juniper judges by meaning.
   if(aiOn&&!said&&r.kind==='unclear'&&r.transcript&&r.transcript.text){const j=await turn('judge',r.transcript.text);if(j&&(j.verdict==='right'||j.verdict==='close'))said=j.verdict}
   // Testing only (?why=1): why Juniper did or didn't understand, and the words the speech server heard.
@@ -491,9 +503,7 @@ async function treasure(enc){
       reward('star','That was kind!','+'+GrooEngine.STARS.kindness+' stars');await clip('kind')}
     else{card('ask',{st:'We can try again later'});await clip('kindlater')}
   }
-  await wait(2500);$('#card').classList.remove('on');$('#game').classList.remove('asking');say('Watching for treasure');
-  lastPlace=place;spot=null;
-  prevAt=dist;nextAt=dist+SPACING;lastT=T();
+  await wait(2500);closeQuestion();
   Together.fired('encounter','treasure'+(who?' · '+who.label:''));
-  return r.spoke?'answered':'quiet';
+  return r.spoke&&r.kind!=='command'?'answered':'quiet';
 }

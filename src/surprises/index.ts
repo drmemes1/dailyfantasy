@@ -7,7 +7,7 @@ import {crewGames,invited} from '../minigames/crew';
 import {familyKeys} from '../minigames/family-deck';
 import {rotation} from './rotation';
 import {notes} from '../minigames/earth';
-import {familyRequest,choiceFollowUp,reaction,remaining,stopTurn} from '../minigames/companion';
+import {familyRequest,choiceFollowUp,reaction,remaining,stopTurn,needsHelp} from '../minigames/companion';
 import {headphones,soundStyle} from './sound-card';
 import { conversationDeck, familyGaps, quizText, numberedRounds } from './flow';
 import {advanceCup,startCup,track as orbitTrack,commentary,gates} from '../minigames/orbit';
@@ -42,7 +42,7 @@ export { buddies, equipBuddy, equipGear, previewGear } from './buddies';
 import { STAMP_STYLE } from './stamps';
 export { stamp, album } from './stamps';
 import { play, type Sound } from './sounds';
-import { ICON, cfg, scatter, reachedAlong, approaching, whereIs, metres as metresTo, bearing, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { ICON, cfg, scatter, driveSpot, reachedAlong, approaching, whereIs, metres as metresTo, bearing, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
 import { chestLayer } from './chest3d';
 
 import {BOOST_STYLE,boostDisplay,BONUS} from './boost';
@@ -461,6 +461,14 @@ function make(h: Host) {
     card.classList.remove('listening', 'timed'); card.classList.add('on');
   }
   const sub = (t: string) => { q('.sub').textContent = t; };
+  async function earthNote(line:string){
+    const allowed=()=>!h.turnSpeaking?.()&&!h.quiet()&&!document.hidden;
+    if(!allowed())return;
+    q('.heard').textContent='';
+    q('.txt').textContent=line;
+    sub('Groo’s Earth notebook');
+    if(!await playCrew(line,allowed)&&allowed())await wait(Math.min(5200,1050+line.length*40));
+  }
   const hide = () => {card.classList.remove('on','listening','timed');delete card.dataset.phase;};
   const SHAPE = [.4, .7, .9, 1, .9, .7, .4];
   const level = (l: number) => card.querySelectorAll<HTMLElement>('.bars i').forEach((b, i) => { b.style.height = Math.round(16 + Math.min(1, l / 0.02) * 30 * SHAPE[i]) + 'px'; });
@@ -730,13 +738,7 @@ function make(h: Host) {
     const sim = new URLSearchParams(location.search).get('sim');
     if (sim) try {   // along the simulated route itself
       const pts = ((await (await fetch('routes/' + encodeURIComponent(sim) + '.json')).json()).points as number[][]).map(p => ({ lat: p[0], lon: p[1] }));
-      let k = 0; pts.forEach((p, i) => { if (between(at!, p) < between(at!, pts[k])) k = i; });
-      let left = 420;
-      for (let i = k; i < pts.length - 1 && !spot; i++) {
-        const d = metresTo(pts[i], pts[i + 1]);
-        if (d >= left) { const f = left / d, ang = bearing(pts[i], pts[i + 1]); spot = { lat: pts[i].lat + (pts[i + 1].lat - pts[i].lat) * f, lon: pts[i].lon + (pts[i + 1].lon - pts[i].lon) * f, angle: ang }; }
-        else left -= d;
-      }
+      spot = driveSpot(h.position?.() ?? at, pts);
     } catch { /* no route file: straight ahead below */ }
     if (!spot) {   // straight ahead along the way the car is going
       const hd = track.length === 2 ? bearing(track[0], track[1]) : 0, r = 420 / 6371000;
@@ -882,6 +884,20 @@ function make(h: Host) {
       }:undefined,
       rand: h.rand, now: () => Date.now(), players,   // real time: the two-minute cap and the humming meter are about people, not the simulated clock
       async say(id, more, own) {
+        // The old stop recording promises a prize even when the family passed.
+        // Clear the old clue and the speech indicator before acknowledging them.
+        if(id==='mg_stop'||id==='mg_skip'){
+          sub('');
+          q('.heard').textContent='';
+          q('.txt').textContent='On we go!';
+          if(!h.quiet()&&!h.turnSpeaking?.())await h.lineAudio?.('mg_skip','On we go!');
+          return;
+        }
+        if(own&&/^mg_alien_note[0-9]+$/.test(id)){
+          topic='';custom=undefined;
+          await earthNote(own);
+          return;
+        }
         const original = own ?? G.line(id) ?? '';
         const t = quizText(id,original);
         if(card.dataset.phase==='rewards'){
@@ -1033,6 +1049,7 @@ function make(h: Host) {
     }
     await opener?.(chosen);   // the chest's opening names what is inside before the game begins
     if (!chosen) return false;
+    h.say(chosen.name);
     stats.start(chosen.game.id);
     routeDirector.note(chosen.game.id,h.now());
 
@@ -1178,7 +1195,7 @@ function make(h: Host) {
         const result=await h.chestQuestion?.(enc.id,scene);
         if(result==='empty'&&allowed())await h.lineAudio?.(scene.fact,'');
         countQuestion(result);
-        if(result==='answered'||result==='quiet')return result;
+        if(result==='answered'||result==='quiet'||result==='skipped')return result;
         return 'done';
       }finally{hide();h.say('Watching for treasure');}
     },
@@ -1275,6 +1292,11 @@ function make(h: Host) {
                     if(stopTurn(words))break;
                     if(result.spoke){
                       const request=familyRequest(words);
+                      if(game==='alien'&&(request==='more'||needsHelp(words))&&notes[n-1]){
+                        card.classList.remove('listening');
+                        await earthNote(notes[n-1].note);
+                        break;
+                      }
                       if(request==='repeat'&&!repeated){repeated=true;part--;continue;}
                       if(request==='more'&&suffix==='a')continue;
                       const elapsed=Date.now()-began;

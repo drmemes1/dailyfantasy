@@ -25,6 +25,10 @@ export const BOOST_STYLE=`
 #counts .star-boost svg.charged .cut{opacity:1}
 #counts .star-boost.won{color:#916000}
 #game.mapv2 .star-boost.won{color:#ffdc80}
+@media(prefers-color-scheme:dark){
+  #game .star-boost{color:#a2eedc}
+  #game .star-boost.won{color:#ffdc80}
+}
 #counts .star-boost.won svg{color:#c57e24}
 #counts .star-boost.won .cut{fill:#ffca55}
 #game.parked .star-boost.won svg{animation:facet-in .42s ease-out}
