@@ -192,12 +192,16 @@ const WorldMap = (() => {
     exploring = on;
     stillView = '';
     if (on) {
+      // Constrain browsing to the local atlas. Clear before resuming GPS follow.
+      const x=map.getCenter().lng < -100?2616:4805, y=x===2616?6327:6155;
+      const corner=(a,b)=>Tiles.fromG(a*4096,b*4096).reverse();
+      map.setMaxBounds([corner(x,y+(x===2616?7:15)),corner(x+(x===2616?7:26),y)]);
       if (car) {   // the car stays where it is on the map while the map moves
         const d = document.createElement('div'); d.className = 'you'; const i = new Image(); i.src = car.src; i.style.width = car.width + 'px'; d.appendChild(i);
         youEl = new maplibregl.Marker({ element: d, rotationAlignment: 'map', rotation: car.rotation }).setLngLat([car.lon, car.lat]).addTo(map);
       }
     } else {
-      map.stop();
+      map.stop();map.setMaxBounds(null);
       if (youEl) { youEl.remove(); youEl = null; }
     }
     el.classList.toggle('exploring', on);

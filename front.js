@@ -106,12 +106,14 @@ const Front = (() => {
   async function drawHome() {
     if (started || !ready) return;
     const [ui] = await Promise.all([GrooEngine.loadScreens(), Cars.load()]);
+    if(started)return;
+    void guardParked();
     // The first visit: nobody added yet and never welcomed. Simulated drives (?sim=) skip it.
     if (!Family.riders().length && !E.saved.get('welcomed') && !P.get('sim')) {
       ui.firstVisit($('#home'), {
         avatars: avatars(), fresh: choices().fresh,
         paint: Cars.paint, shapes: Cars.SHAPES.filter(s => s.status === 'ready' && !s.price).map(s => ({ id: s.id, name: s.name, img: Cars.DIR + s.id + '-side.png' })),
-        skip: () => { E.saved.set('welcomed','on'); draw(); },
+        skip: () => { E.saved.set('welcomed','on'); play(); },
         onDone: (r, shape) => {
           Family.put(r);
           if (shape) Cars.save({ ...Cars.ride(), shape });
@@ -147,6 +149,7 @@ const Front = (() => {
   async function drawGrown() {
     if (started || !ready) return;
     const ui = await GrooEngine.loadScreens();
+    if(started)return;
     ui.grownUps($('#grown'), {
       ...choices(),
       riders: Family.riders(),
@@ -181,38 +184,11 @@ const Front = (() => {
     if (link && spot && link.parentElement !== spot) spot.appendChild(link);
   }
 
-  // Setup opens without a location prompt. With existing GPS permission, pause
-  // on observed movement and keep that pause through signal loss until parked.
-  let watch = null, lockTimer = null, paused = false, gearUntil = 0, car = null;
-  window.GrooTeslaImport=()=>on('teslaLink')&&window.GrooCloud?.link?.()?.token
-    ? async()=> (await tesla())?.car.route() : null;
-  function tesla() {
-    if (!on('teslaLink')) return Promise.resolve(null);
-    const token = () => { const l = window.GrooCloud && GrooCloud.link && GrooCloud.link(); return l && l.token ? 'Device ' + l.token : null; };
-    return GrooEngine.loadTesla().then(X => ({ X, car: car = car || X.teslaCar({ token }) })).catch(() => null);
-  }
-  function lock(on) {
-    $('#parkwait').hidden = !on;
-    for (const id of ['#setup', '#garage']) { const el = $(id); if (el) el.inert = on; }
-  }
-  function unlocked() {
-    if (watch.driving()) { paused = true; gearUntil = 0; }
-    if (watch.parked()) paused = false;
-    return !paused || Date.now() < gearUntil;
-  }
-  function check() {
-    if (!watch) return;
-    const locked=!unlocked();
-    if (locked || watch.driving()) cancelCheck();
-    // An automatic ride may reuse an explicitly enabled, already granted local mic.
-    // It never opts into routing or a paid voice pass.
-    if (locked && watch.driving() && watch.status().usable && watch.fix()?.mph >= 5
-        && view==='home' && $('#play')?.getClientRects().length && !$('#home .fr-sheet')
-        && $('#setupbook').style.display==='none' && E.saved.get('welcomed')) {
-      begin(null,true);return;
-    }
-    lock(locked);
-    $('#pwtesla').disabled = watch.driving();
+  // Permission was granted earlier. Movement goes directly to hands-free play,
+  // including a first visit. Never save an unfinished profile or destination.
+  let watch=null,lockTimer=null;
+  function check(){
+    if(!started&&watch?.driving()&&watch.status().usable)begin(null,true);
   }
   async function guardParked() {
     if (P.get('sim') || watch) return;
@@ -221,21 +197,22 @@ const Front = (() => {
     } catch { return; } // Browsers without permission queries ask only at trip start.
     if (started || watch) return;
     watch = GrooEngine.parkedWatch();
-    const gear = $('#pwtesla');
-    tesla().then(t => t && watch && t.X.coverTap(gear, gear, t.car, () => { gearUntil = Date.now() + 60000; check(); }));
-    check(); lockTimer = setInterval(check, 500);
+    lockTimer=setInterval(check,500);check();
   }
-  function stopGuard() { clearInterval(lockTimer); if (watch) watch.stop(); watch = null; lock(false); }
+  function stopGuard(){clearInterval(lockTimer);watch?.stop();watch=null;}
 
   function draw() { if (!ready) return; if (view === 'grown') { drawGrown(); } else { show('home'); drawHome(); } }
   // Called once riders, flags and content are loaded, so the first visit is never shown by mistake.
-  function init() { ready = true; guardParked(); draw(); }
+  function init() { ready = true; draw(); }
 
   // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
-  function play(route) { if (started || watch && !unlocked()) return; begin(route,false); }
-  function begin(route,auto){ started=true;stopGuard();$('#setup').style.display='none';GrooScreens.clearHome($('#home'));onStart(route,auto); }
+  function play(route) { if (started || watch?.driving()) return; begin(route,false); }
+  function begin(route,auto){ started=true;cancelCheck();stopGuard();
+    $('#setupbook').style.display='none';
+    GrooScreens.clearHome($('#grown'));
+    $('#setup').style.display='none';GrooScreens.clearHome($('#home'));onStart(route,auto); }
 
-  return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play, tesla };
+  return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play };
 })();
 // Home's "Let's play" and the garage's "Start the trip" both start the trip (start() in index.html); the garage's Back returns here.
 Front.startWith(start);

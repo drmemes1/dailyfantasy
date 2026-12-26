@@ -23,11 +23,11 @@ const c = (p: P, k: string) => String(p[k]);
 // Widths in screen pixels by zoom. At driving zoom (16 to 17) a big road is about one and a half times the car's
 // width (the car is about 42 pixels across), a street a little under one car, so roads read as roads.
 const W = {
-  major: [14, 12, 15, 30, 16, 58, 17, 64, 18, 110],
-  minor: [14, 5, 15, 14, 16, 32, 17, 38, 18, 70],
-  service: [14, 1.5, 15, 5, 16, 14, 17, 20, 18, 34],
+  major: [10,1.2,12,4,14, 12, 15, 30, 16, 58, 17, 64, 18, 110],
+  minor: [10,.3,12,1.45,14, 5, 15, 14, 16, 32, 17, 38, 18, 70],
+  service: [10,.1,12,.35,14, 1.5, 15, 5, 16, 14, 17, 20, 18, 34],
 };
-const zoomed = (stops: number[], k = 1, add = 0): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...stops.flatMap((v, i) => (i % 2 ? [v * k + add] : [v]))];
+const zoomed = (stops: number[], k = 1, add = 0): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...stops.flatMap((v, i) => (i % 2 ? [v * k + add*Math.min(1,v/6)] : [v]))];
 // One zoom curve whose value at each stop depends on the road's class (MapLibre allows only one zoom curve per value).
 const byClass = (add = 0): Expr => ['interpolate', ['exponential', 1.6], ['zoom'], ...W.major.flatMap((v, i): unknown[] => (i % 2 ? [['match', ['get', 'class'], MAJOR, v + add, MINOR, W.minor[i] + add, W.service[i] + add]] : [v]))];
 const MAJOR = ['motorway', 'trunk', 'primary'], MINOR = ['secondary', 'tertiary', 'minor'], SERVICE = ['service'];
@@ -66,10 +66,32 @@ export function style(o: Opts) {
   src('landcover', cls(['sand']), { id: 'sand', type: 'fill', paint: { 'fill-color': c(p, 'sand') } });
   src('landcover', cls(['wood', 'forest']), { id: 'wood', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
   src('park', ['all'], { id: 'park', type: 'fill', paint: { 'fill-color': c(p, 'park') } });
+  if(!simple){
+    // A single Mercator image made from USGS heights. It shades the land only:
+    // water, tracks and roads above it retain their exact surveyed positions.
+    L.push({id:'relief',source:'ridges',type:'raster',paint:{
+      'raster-opacity':['interpolate',['linear'],['zoom'],10,night?.42:.85,14,night?.54:1,17,night?.24:.63,19,0],
+      'raster-fade-duration':0}});
+    src('landuse',cls(['pitch','playground','cemetery','school','hospital','university','parking']),{
+      id:'grounds',type:'fill',paint:{'fill-color':['match',['get','class'],
+        ['pitch','playground','cemetery'],night?'#2f6656':'#85cd98',
+        'parking',night?'#48556d':'#c5c7be',night?'#544859':'#edc9ad'],'fill-opacity':.75}});
+    src('landuse',cls(['pitch']),{id:'pitch-lines',type:'line',minzoom:15,
+      paint:{'line-color':night?'#5b9186':'#fff9d9','line-width':1.6}});
+    src('landcover',cls(['wood','forest']),{id:'grove-edge',type:'line',minzoom:12,paint:{
+      'line-color':night?'#122b39':'#317954','line-width':14,'line-blur':12,'line-opacity':.34}});
+  }
   // The canopy texture is transparent between groves.
   if (!simple) for (const layer of ['park', 'landcover'])
     src(layer, layer === 'park' ? ['all'] : cls(['wood', 'forest']), { id: 'trees-' + layer, type: 'fill', minzoom: 13, paint: { 'fill-pattern': 'm2trees-' + mode } });
-  src('water', ['all'], { id: 'water', type: 'fill', paint: { 'fill-color': c(p, 'water') } });
+  if(!simple){
+    src('water',['all'],{id:'bank',type:'line',minzoom:12,paint:{
+      'line-color':night?'#10253c':'#478772','line-opacity':.67,'line-blur':3,
+      'line-width':['interpolate',['linear'],['zoom'],12,3,15,12,17,22]}});
+    src('waterway',['all'],{id:'creek-edge',type:'line',minzoom:14,paint:{
+      'line-color':night?'#316583':'#599881','line-width':['interpolate',['linear'],['zoom'],14,3,17,16]}});
+  }
+  src('water', ['all'], { id: 'water', type: 'fill', paint: { 'fill-color': simple?c(p,'water'):night?'#193c62':'#40afc9' } });
   // Feather the shallows under a thin, bright waterline.
   if (!simple) src('water', ['all'], { id: 'shallows', type: 'line', paint: {
     'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 5, 17, 36],
@@ -86,14 +108,19 @@ export function style(o: Opts) {
   if (!simple) {
     road('pier', cls(['pier']), zoomed(W.service), c(p, 'sand'));
     road('path', ['all', cls(['path', 'track']), notTunnel], ['interpolate', ['linear'], ['zoom'], 14, 0.6, 17, 2.5], c(p, 'path'), { 'line-dasharray': [2, 1.5] });
+    road('sleepers',['all',cls(['rail']),notTunnel],zoomed(W.service,.45),night?'#736375':'#917966',
+      {'line-dasharray':[.25,.45],'line-opacity':.8});
     road('rail', ['all', cls(['rail', 'transit']), notTunnel], ['interpolate', ['linear'], ['zoom'], 14, 0.8, 17, 2.5], c(p, 'rail'));
     road('tunnel', ['all', cls([...MAJOR, ...MINOR]), ['==', ['get', 'brunnel'], 'tunnel']], zoomed(W.minor, 0.6), c(p, 'casing'), { 'line-opacity': 0.35 });
   }
 
   // Roads on land: a darker casing and a lighter centre.
   const onLand = (list: string[]): Expr => ['all', cls(list), notBridge, notTunnel];
-  if (!simple) road('curb-shadow', ['all',cls([...MINOR,...MAJOR]),notBridge,notTunnel],
+  if (!simple) {
+    road('curb-shadow', ['all',cls([...MINOR,...MAJOR]),notBridge,notTunnel],
     byClass(9),c(p,'shadow'),{'line-opacity':night?0.33:0.18,'line-translate':[-1,2],'line-translate-anchor':'viewport'});
+    L[L.length-1].minzoom=14;
+  }
   road('service-case', onLand(SERVICE), zoomed(W.service, 1, 2), c(p, 'minorCasing'), { 'line-opacity': simple ? 0 : 1 });
   road('minor-case', onLand(MINOR), zoomed(W.minor, 1, 6), c(p, 'minorCasing'));
   road('major-case', onLand(MAJOR), zoomed(W.major, 1, 8), c(p, 'casing'));
@@ -146,11 +173,21 @@ export function style(o: Opts) {
       'fill-color':c(p,'shadow'),'fill-opacity':night?.32:.22,
       'fill-translate':[-3,3],'fill-translate-anchor':'viewport'}});
     src('building', ['all'], { id: 'building-edge', type: 'line', minzoom: 15, paint: { 'line-color': c(p, 'buildingEdge'), 'line-width': 1 } });
-    src('building', ['all'], { id: 'building', type: 'fill-extrusion', minzoom: 15, paint: {
-      ...(night ? { 'fill-extrusion-pattern': 'm2windows-night' } : { 'fill-extrusion-color': ['case', ['>=', h, 30], c(p, 'tall'),
-        ['match', ['%', ['round', ['*', h, 3]], 5], 1, c(p, 'buildingEdge'), 2, c(p, 'sand'), c(p, 'building')]] }),
+    const house=['!', ['has','pylon']];
+    src('building',house,{id:'building',type:'fill-extrusion',minzoom:15,paint:{
+      'fill-extrusion-pattern':night?'m2windows-night':['case',['>=',h,25],'m2glass-day','m2windows-day'],
       'fill-extrusion-height': ['*', ['min', h, 80], 0.85], 'fill-extrusion-base': ['*', ['min', ['coalesce', ['get', 'render_min_height'], 0], 80], 0.85],
-      'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true } });
+      'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': true } });
+    src('building',['has','pylon'],{id:'stone-pylons',type:'symbol',minzoom:14,layout:{
+      'icon-image':['match',['get','pylon'],'#d8d5ca','m2arch-stone','m2arch-steel'],
+      'icon-anchor':'bottom','icon-size':['interpolate',['exponential',1.55],['zoom'],14,.22,16,.74,18,1.46],
+      'icon-allow-overlap':true,'icon-ignore-placement':true}});
+    const roof=['*',['min',h,80],.85];
+    src('building',house,{id:'roofs',type:'fill-extrusion',minzoom:15,paint:{
+      'fill-extrusion-height':['+',roof,.45],'fill-extrusion-base':roof,
+      'fill-extrusion-color':['case',['>=',h,30],night?'#536780':'#99c1cc',
+        ['match',['%', ['round',['*',h,3]],5],1,c(p,'buildingEdge'),2,c(p,'sand'),c(p,'building')]]}});
+
   }
 
   // Lamps along motorways at night (a bridge's own lamps are drawn with its deck).
@@ -180,7 +217,8 @@ export function style(o: Opts) {
   });
   return {
     version: 8, glyphs: o.glyphs ?? new URL('vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
-    sources: { osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: o.attribution }, m2bridges: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
+    sources: { ...(!simple?{ridges:{type:'image',url:'assets/atlas/ridges.webp',
+      coordinates:[[-74.44,40.82],[-73.84,40.82],[-73.84,40.52],[-74.44,40.52]]}}:{}), osm: { type: 'vector', tiles: ['trt://{z}/{x}/{y}'], maxzoom: 14, attribution: o.attribution }, m2bridges: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
     sky: { 'sky-color': c(p, 'sky'), 'horizon-color': c(p, 'sky'), 'fog-color': c(p, 'sky'), 'sky-horizon-blend': 0.8, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 },
     // sunlight (moonlight at night) from the upper right of the screen: lit walls and shaded walls give buildings depth
     light: { anchor: 'viewport', color: '#ffffff', intensity: night ? 0.25 : 0.4, position: [1.5, 60, 35] },
@@ -235,7 +273,13 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
       for(const [dx,dy,size] of [[0,0,13],[16,10,8],[-9,16,6]].slice(0,1+i%3)){
         const a=x+dx,b=y+dy,t=size*(.85+r()*.45);
         g.globalAlpha=.19;oval(a-3,b+t*.54,t*1.28,t*.82,c(p,'shadow'));
-        g.globalAlpha=1;oval(a,b,t,t*1.14,c(p,'treeDark'));
+        g.globalAlpha=1;
+        // Branching crowns with a cool lower canopy and a sunlit rim.
+        oval(a-2,b+2,t*1.08,t*1.12,c(p,'treeDark'));
+        for(let j=0;j<6;j++){
+          const angle=j*1.047;
+          oval(a+t*.64*Math.cos(angle),b+t*.67*Math.sin(angle),t*.52,t*.54,j<3?c(p,'treeDark'):c(p,'tree'));
+        }
         oval(a+1,b-2,t*.96,t*.97,i%3===1?(dark?'#477864':'#7CB661'):c(p,'tree'));
         oval(a+t*.28,b-t*.47,t*.59,t*.48,dark?'#58947C':i%3===1?'#ADD65E':'#95D685');
         if(i===4||i===2)for(const u of [-.54,.26,.68])oval(a+u*t,b+r()*4-2,1.8,2,dark?'#d09c74':'#fdb065');
@@ -279,6 +323,19 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
   }
   if (kind === 'm2glint') {   // stagger small ripples and their reflections
     const S = 440, k = canvas(S, S); k.g.strokeStyle = c(p, 'glint'); k.g.globalAlpha = mode === 'night' ? 0.6 : 0.85; k.g.lineWidth = 3; k.g.lineCap = 'round';
+    // Fine, staggered bands of surface current, wrapping across the tile seam.
+    const g=k.g;
+    const r=seeded(838);
+    for(let i=0;i<65;i++){
+      const x=(r()*S+shift)%S,y=r()*S,w=8+r()*61;
+      g.globalAlpha=.08+r()*.18;
+      g.strokeStyle=i%3?c(p,'glint'):mode==='night'?'#06182b':'#16669a';
+      g.lineWidth=1+r()*3;
+      for(const a of [x,x-S]){
+        g.beginPath();g.moveTo(a,y);g.bezierCurveTo(a+w*.28,y-3,a+w*.67,y+4,a+w,y);g.stroke();
+      }
+    }
+    g.globalAlpha=mode==='night'?.54:.74;g.strokeStyle=c(p,'glint');g.lineWidth=2.3;
     for (const [x0, y] of [[60, 90], [290, 320], [195, 190], [377, 42], [80, 375], [395, 221]]) {
       const x = (x0 + shift) % S;
       for (const dx of [0, -S]) { k.g.beginPath(); k.g.moveTo(x + dx + 9, y + 8); k.g.lineTo(x + dx + 19, y + 8); k.g.moveTo(x + dx, y); k.g.quadraticCurveTo(x + dx + 6, y - 6, x + dx + 12, y); k.g.quadraticCurveTo(x + dx + 18, y + 6, x + dx + 24, y); k.g.stroke(); }
@@ -296,6 +353,55 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
     g.addColorStop(0, 'rgba(255,217,138,1)'); g.addColorStop(0.32, 'rgba(255,217,138,1)'); g.addColorStop(0.36, 'rgba(255,217,138,.22)'); g.addColorStop(1, 'rgba(255,217,138,0)');
     k.g.fillStyle = g; k.g.fillRect(0, 0, S, S);
     return { data: data(k), pixelRatio: PR };
+  }
+  if(kind==='m2arch'){
+    const k=canvas(88,112),g=k.g,stone=mode==='stone';
+    const face=stone?'#c79f77':'#80abc1',shade=stone?'#855c47':'#324f69';
+    // Twin pointed arches or steel cross braces. The gap under the deck stays open.
+    for(const dx of [-4,0]){
+      g.save();g.translate(dx+4,dx?-1:-4);
+      g.fillStyle=dx?shade:face;
+      for(const x of [4,34,64]){
+        if(!stone&&x===34)continue;
+        g.fillRect(x,13,12,100);g.fillRect(x-2,8,16,9);
+      }
+      g.fillRect(4,14,72,12);
+      g.fillRect(1,93,78,9);
+      g.strokeStyle=dx?shade:face;g.lineWidth=5;
+      for(const x of [14,44]){
+        g.beginPath();g.moveTo(x,50);g.quadraticCurveTo(x,34,x+11,25);g.quadraticCurveTo(x+22,34,x+22,50);
+        if(stone)g.stroke();
+      }
+      if(!stone)for(const y of [27,59]){
+        g.beginPath();g.moveTo(14,y);g.lineTo(66,y+32);g.moveTo(66,y);g.lineTo(14,y+32);g.stroke();
+      }
+      g.restore();
+    }
+    g.fillStyle=stone?'#fbe1ad':'#ccf0ff';
+    for(const x of [8,38,68])if(stone||x!==38)g.fillRect(x,5,12,3);
+    return {data:data(k),pixelRatio:PR};
+  }
+  if(kind==='m2glass'){
+    const k=canvas(48,48),g=k.g;
+    g.fillStyle='#7497ad';g.fillRect(0,0,48,48);
+    for(let y=0;y<48;y+=12)for(let x=0;x<48;x+=12){
+      g.fillStyle=x===12?'#bfdbdc':'#a0c4cd';g.fillRect(x,y,10,9);
+      g.fillStyle='#cde2e5';g.fillRect(x,y,2,9);
+    }
+    return {data:data(k),pixelRatio:PR};
+  }
+  if(kind==='m2windows'&&mode==='day'){
+    const k=canvas(64,64),g=k.g;
+    g.fillStyle='#e5bd95';g.fillRect(0,0,64,64);
+    for(let y=0;y<64;y+=16){
+      g.fillStyle='#fbdbb5';g.fillRect(0,y,64,2);
+      for(let x=4;x<64;x+=16){
+        g.fillStyle='#ffe6be';g.fillRect(x-1,y+5,10,9);
+        g.fillStyle='#648793';g.fillRect(x,y+4,8,8);
+        g.fillStyle='#97b4b5';g.fillRect(x+1,y+6,6,5);
+      }
+    }
+    return {data:data(k),pixelRatio:PR};
   }
   if (kind === 'm2windows') {   // the night buildings: the building colour with a few warm lit windows
     const S = 64, k = canvas(S, S), r = seeded(11); k.g.fillStyle = c(p, 'building'); k.g.fillRect(0, 0, S, S);

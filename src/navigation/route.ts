@@ -1,4 +1,3 @@
-// Standard directions use per-ride consent. Only live.ts can request automatic rerouting.
 export type Point = [number, number]; // longitude, latitude
 export type Destination = { label: string; point: Point };
 type Maneuver = { type: string; modifier?: string; exit?: number };
@@ -10,49 +9,6 @@ export type Route = {
   steps: { at: number; instruction: string; seconds: number }[];
 };
 export const valid = (p: Point) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
-const last = new Map<string, number>();
-async function read(url: URL, signal: AbortSignal) {
-  // Queue a recent edit behind the provider limit. Superseded edits never leave this device.
-  while(true){
-    if(signal.aborted)throw Error('Cancelled');
-    const delay=1100-performance.now()+(last.get(url.host)??-Infinity);
-    if(delay<=0)break;
-    await new Promise(resolve=>setTimeout(resolve,Math.ceil(delay)));
-  }
-  last.set(url.host, performance.now());
-  const r = await fetch(url, { signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'origin', redirect: 'error' });
-  if (!r.ok) throw Error('Lookup failed');
-  return r.json();
-}
-export async function search(q: string, signal: AbortSignal): Promise<Destination[]> {
-  const u = new URL('https://photon.komoot.io/api/');
-  u.search = new URLSearchParams({ q, limit:'15', lang:'en' }).toString();
-  const { features } = await read(u, signal);
-  const seen=new Set<string>();
-  return features.flatMap((f: { geometry: { coordinates: Point }; properties: Record<string,string> }) => {
-    const p = f?.properties, point = f?.geometry?.coordinates;
-    if(!p || !valid(point))return [];
-    const label = [...new Set([p.name, [p.housenumber,p.street].filter(Boolean).join(' '), p.city || p.town || p.village, p.state, p.postcode, p.country].filter(Boolean))].join(', ');
-    const key=label.toLowerCase();
-    if(!label || seen.has(key))return [];
-    seen.add(key);
-    return [{label,point}];
-  });
-}
-// Manual single lookup only. No autocomplete or automatic provider switching.
-export async function alternateSearch(q:string,signal:AbortSignal):Promise<Destination[]>{
-  const url=new URL('https://nominatim.openstreetmap.org/search');
-  url.search=new URLSearchParams({q,format:'jsonv2',limit:'8','accept-language':'en'}).toString();
-  const rows=await read(url,signal);
-  if(!Array.isArray(rows))throw Error('Invalid results');
-  const out:Destination[]=[];
-  for(const row of rows){
-    if(!row?.display_name||typeof row.display_name!=='string'||!row.lon||!row.lat)continue;
-    const point:Point=[Number(row.lon),Number(row.lat)];
-    if(valid(point)&&!out.some(d=>d.label===row.display_name))out.push({point,label:row.display_name});
-  }
-  return out;
-}
 // Prefer nearby branches among the returned matches. No position leaves the device.
 export function nearbyMatches(matches:Destination[],fix?:{lon:number;lat:number}|null){
   if(!fix||!valid([fix.lon,fix.lat]))return matches;
@@ -98,15 +54,6 @@ export function parseRoute(label: string, steps: Step[]): Route {
   if (!r.segments.length || steps[steps.length-1].maneuver.type !== 'arrive') throw Error('No route');
   return r;
 }
-export async function directions(start: Point, dest: Destination, signal: AbortSignal) {
-  if (!valid(start) || !valid(dest.point)) throw Error('Bad point');
-  const coords = [start,dest.point].map(p => p.map(n => n.toFixed(5)).join(',')).join(';');
-  const u = new URL('https://routing.openstreetmap.de/routed-car/route/v1/driving/' + coords);
-  u.search = 'overview=false&geometries=geojson&steps=true&radiuses=100;500';
-  const data = await read(u, signal);
-  return parseRoute(dest.label, data.routes[0].legs[0].steps);
-}
-
 // Match the fix to a road segment. Avoid jumping forward at crossings and backtracking on GPS jitter.
 export function match(route: Route, point: Point, previous = 0, maxAdvance = Infinity) {
   let best: Segment | undefined, score = Infinity, along = 0;

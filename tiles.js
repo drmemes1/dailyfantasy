@@ -1,14 +1,10 @@
-// tiles.js: map data for Groo.
-// Fetches OpenStreetMap vector tiles from OpenFreeMap, keeps them in the browser's cache, decodes them without any
-// library, follows the road the car is on, and picks treasure spots along it (bridges, water, parks, villages).
-// Fetching a tile tells OpenFreeMap roughly where the car is. Nothing else leaves the device.
+// All rides read the same public atlas. No tile URLs, range requests, or coordinates leave the browser.
 const Tiles = (() => {
-  const TILEJSON = 'https://tiles.openfreemap.org/planet', Z = 14, CACHE = 'tr-tiles-1', MAX_CACHED = 2000;
+  const Z = 14;
   const KEEP = new Set(['water', 'waterway', 'park', 'landcover', 'transportation', 'building', 'place', 'poi', 'aerodrome_label', 'water_name', 'transportation_name']);
   const N = 4096 * 2 ** Z;            // size of the world in "G" units: z14 tile pixels at 4096 per tile
   const td = new TextDecoder();
-  let ephemeral = false;
-  let urlTmpl = null, world = null, places = null, puts = 0;
+  let world = {roads:[]}, places = null;
   const mem = new Map();               // "x/y" -> Promise of a decoded z14 tile
 
   // ---------- coordinates ----------
@@ -16,25 +12,33 @@ const Tiles = (() => {
   const fromG = (gx, gy) => { const n = Math.PI - 2 * Math.PI * gy / N; return [Math.atan(Math.sinh(n)) * 180 / Math.PI, gx / N * 360 - 180]; };
   const metresPerG = lat => 40075016.686 * Math.cos(lat * Math.PI / 180) / N;
 
-  // ---------- fetching with a cache and a timeout, so a slow connection never blocks the game ----------
-  function timedFetch(url, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal, cache: ephemeral ? 'no-store' : 'default' }).finally(() => clearTimeout(t)); }
-  async function template() {
-    if (urlTmpl) return urlTmpl;
-    try { urlTmpl = (await (await timedFetch(TILEJSON, 8000)).json()).tiles[0]; if (window.GrooEngine) GrooEngine.saved.set('tileurl', urlTmpl); }
-    catch (e) { urlTmpl = window.GrooEngine && GrooEngine.saved.get('tileurl'); if (!urlTmpl) throw e; }
-    return urlTmpl;
+  let book, loaded=false, failed=false;
+  const covers=(lat,lon)=>{
+    const [a,b]=toG(lat,lon), x=Math.floor(a/4096), y=Math.floor(b/4096);
+    return (x>=4805&&x<=4830&&y>=6155&&y<=6169)||(x>=2616&&x<=2622&&y>=6327&&y<=6333);
+  };
+  async function atlas(){
+    const res=await fetch('assets/atlas/metro-v1.bin',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(90000)});
+    if(!res.ok||typeof DecompressionStream==='undefined')throw Error('Atlas unavailable');
+    const bytes=await res.arrayBuffer(),view=new DataView(bytes), entries=new Map();
+    for(let i=0;i<bytes.byteLength;){
+      const id=[0,2,4].map(n=>view.getUint16(i+n,true)).join('/');
+      const length=view.getUint32(i+6,true);
+      i+=10;
+      entries.set(id,new Uint8Array(bytes,i,length));
+      i+=length;
+    }
+    if(!entries.size)throw Error('Empty atlas');
+    loaded=true;
+    return entries;
   }
-  async function raw(z, x, y) {
-    const url = (await template()).replace('{z}', z).replace('{x}', x).replace('{y}', y);
-    let c = null;
-    if (!ephemeral) try { c = await caches.open(CACHE); const hit = await c.match(url); if (hit) return await hit.arrayBuffer(); } catch (e) {}
-    const r = await timedFetch(url, 10000);
-    if (!r.ok) { if (r.status === 204 || r.status === 404) return new ArrayBuffer(0); throw new Error('tile ' + r.status); }
-    const b = await r.arrayBuffer();
-    if (c) c.put(url, new Response(b.slice(0))).then(() => { if (++puts % 50 === 0) trim(c); }).catch(() => {});
-    return b;
+  async function raw(z,x,y){
+    book??=atlas().catch(()=>{failed=true;return new Map()});
+    const data=(await book).get([z,x,y].join('/'));
+    if(!data)return new ArrayBuffer(0);
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).arrayBuffer();
   }
-  async function trim(c) { const k = await c.keys(); for (let i = 0; i < k.length - MAX_CACHED; i++) await c.delete(k[i]); }
 
   // ---------- Mapbox Vector Tile decoding (a small protobuf reader) ----------
   function decode(buf) {
@@ -180,7 +184,8 @@ const Tiles = (() => {
         P.pois.push({ x, y, type: ty.id, name });
       }
     }
-    return (t.prep = P);
+    if(world.roads.length)t.prep=P;
+    return P;
   }
 
   // The best name for a map feature: English first, then the local name. Null if it has none.
@@ -366,5 +371,5 @@ const Tiles = (() => {
     return { lat: la, lon: lo2, place: best.place, metres: best.along, trail };   // trail is [lon, lat] pairs from the car to the spot
   }
 
-  return { memoryOnly: () => { ephemeral = true; }, init: w => { world = w; }, raw, get, cached:(x,y)=>mem.get(x+'/' + y), peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, landmarks, poisNear, setPlaces: p => { places = p; }, Z };
+  return { covers, loading:()=>!!book&&!loaded&&!failed, failed:()=>failed, init: w => { world = w; }, raw, get, cached:(x,y)=>mem.get(x+'/' + y), peek, toG, fromG, metresPerG, roadAhead, findSpot, spotsAhead, around, describe, landmarks, poisNear, setPlaces: p => { places = p; }, Z };
 })();

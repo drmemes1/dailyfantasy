@@ -17,7 +17,7 @@ const CACHE = 'groo-landmarks-1';
 /** Network first, kept in the Cache API; without a network the last copy is used (the art works offline). */
 export async function cachedFetch(url: string): Promise<Response> {
   try {
-    const r = await fetch(url, { cache: 'no-cache' });
+    const r = await fetch(url, { cache: 'no-cache', redirect: 'error' });
     if (r.ok) { try { (await caches.open(CACHE)).put(url, r.clone()); } catch { /* private mode: no cache */ } return r; }
     throw new Error(String(r.status));
   } catch (e) {
@@ -87,6 +87,7 @@ export function attachLandmarks(map: any, o: { mode: () => 'day' | 'night'; pack
     if (loaded.has(id) || map.hasImage(id)) return;
     loaded.add(id);
     try {
+      if (new URL(base + url, location.href).origin !== location.origin) return;
       const bmp = await createImageBitmap(await (await cachedFetch(base + url)).blob());
       if (!map.hasImage(id)) map.addImage(id, bmp, { pixelRatio: 2 });
     } catch { loaded.delete(id); }

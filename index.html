@@ -29,9 +29,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go{height:64px;padding:0 40px;border-radius:32px;border:0;background:var(--accent);color:#fff;font-size:22px;font-weight:800;white-space:nowrap}
 .quiet{height:52px;padding:0 24px;border-radius:26px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:800}
 
-#parkwait{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;z-index:9000;background:#202841;color:white;text-align:center;border-radius:16px;padding:12px 18px;font-weight:700;box-shadow:0 4px 16px #14204033}
-#pwtesla{background:transparent;color:inherit;border:0;font:inherit;text-decoration:underline;padding:12px}
-#pwtesla:disabled{display:none}
 /* ---------- start screen (parked only) ---------- */
 #crewlist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#crewlist .empty{color:var(--mute);font-weight:700}
 .rider{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:22px;border:2px solid #fff;background:#fff;text-align:left;font:inherit}
@@ -141,7 +138,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #guidance{position:absolute;top:98px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 32px));background:#163966;color:white;border:2px solid #ffffffba;border-radius:22px;padding:13px 20px;box-shadow:0 5px 18px #1d315828;pointer-events:none;display:grid;gap:4px;text-align:center}
 #guidance strong{font-size:21px;line-height:1.15;overflow-wrap:anywhere}
 #guidance span{font-size:15px;font-weight:700;color:#cde9ff}
-#game:is(.menuopen,.explore,.askopen,.poiopen) #guidance{display:none}
+#game:is(.menuopen,.explore,.askopen,.poiopen,.asking,:has(#beat.on)) #guidance{display:none}
 @media(max-width:760px){#guidance{top:84px;padding:10px 13px}#game.parked #guidance{left:12px;transform:none;width:calc(100% - 94px)}#guidance strong{font-size:17px}#guidance span{font-size:13px}}
 @media(max-width:760px){
  #game #lines{bottom:165px;font-size:12px}
@@ -187,8 +184,8 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 #lines{display:none} /* Keep device status available to diagnostics only. */
 #lines span{display:flex;align-items:center;gap:8px}
 #lines i{width:8px;height:8px;border-radius:4px;background:#9AA1B5}
-#gpshint{position:absolute;top:96px;left:24px;background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:24px;font-weight:700;pointer-events:none}
-#game.parked #gpshint,#game.asking #gpshint,#game:has(#beat.on,#guidance) #gpshint{display:none}
+#gpshint{position:absolute;top:20%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:24px;font-weight:700;pointer-events:none}
+#game.asking #gpshint,#game:has(#beat.on,#guidance) #gpshint{display:none}
 #ridegps{display:none;position:absolute;top:98px;left:24px;width:min(420px,calc(100% - 48px));z-index:12}
 #game.parked:not(.explore,.menuopen,.poiopen,.bookopen,.asking,.askopen) #ridegps:not([hidden]){display:block}
 #ridegps .front,#ridegps .fr-page,#ridegps .fr-sheet{position:static;background:transparent;padding:0;display:block;overflow:visible}
@@ -332,7 +329,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 </div>
 
 <div id="garage"></div>
-<div id="parkwait" hidden><span role="status">Finish setup when parked.</span><button type="button" id="pwtesla" hidden></button></div>
+<div id="parkwait" hidden></div>
 
 
 <div id="game">
@@ -349,7 +346,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
   <button id="enableaudio" class="soft" hidden style="position:absolute;right:18px;top:154px;z-index:8">Enable sound</button>
-  <div id="gpshint" hidden>GPS · Set destination when parked</div>
+  <div id="gpshint" role="status" hidden>Loading local map…</div>
   <div id="ridegps" hidden></div>
   <div id="lines"><span><i id="micdot"></i><span id="mictext">Mic off</span></span><span id="gpsline"><i id="gpsdot"></i><span id="gpstext">Location: waiting</span></span></div>
   <div id="exploreui"><button class="pill" id="backcar"><svg class="ico"><use href="#i-road"/></svg>Back to the car</button><button class="pill" id="zin" aria-label="Zoom in">+</button><button class="pill" id="zout" aria-label="Zoom out">−</button></div>
@@ -360,11 +357,11 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
     <div id="leavechoice" hidden>
       <a id="ridepreview" hidden download="Groo-crew.svg" style="display:block;text-align:center"><img style="width:100%;border-radius:14px" alt="Our ride so far">Save postcard</a>
       <p id="stayoffline" hidden>Offline · Your ride can continue. Reconnect to return home.</p>
-      <p style="margin:4px 6px 12px;font-size:16px">Return home? This ends the ride and directions. Your stars and collection stay saved.</p>
+      <p style="margin:4px 6px 12px;font-size:16px">Return home? This ends the ride. Your stars and collection stay saved.</p>
       <button id="leavegame" class="go" role="menuitem" style="width:100%">End ride and go home</button>
       <button id="staygame" class="soft" role="menuitem" style="width:100%;margin-top:8px">Stay on map</button>
     </div>
-    <button id="endroute" class="soft" role="menuitem" style="display:none">End directions</button>
+    <button id="endroute" class="soft" role="menuitem" style="display:none">End finish-line mission</button>
     <div id="micmenu" hidden>
       <button class="soft" id="micretry" role="menuitem" style="width:100%">Enable microphone</button>
       <div id="micreason" role="status" style="padding:8px;font-size:15px;line-height:1.35"></div>
@@ -494,6 +491,11 @@ async function recorded(id){
   return false
 }
 async function clip(id){
+  // Named landmark IDs can reveal where the crew is. Use the local reader only.
+  if(id?.startsWith('lm_')){
+    const text=Content.text(id)||await reader?.script(id).catch(()=>'');
+    return !!(text&&reader&&!Together.quiet()&&await reader.readPrompt(text,()=>!Together.quiet()));
+  }
   if(await recorded(id))return true;
   // A greeting tier describes what to say, not whether the studio has recorded it.
   if(/^(intro$|w_(first|newcomer|early|returning|regular))/.test(id)){
@@ -874,14 +876,18 @@ function tick(){
   const now=T(),dt=Math.min(5*SPEED,(now-lastTick)/1000);lastTick=now;
   const loc=E.world.status(),gps=loc.usable;   // a recent, accurate fix (live or simulated); otherwise the game plays on time
   if(!gps)dist+=MPS*dt;
-  if(guidance)guidance.update(gps?E.world.fix():null,WorldMap.gl())
-  $('#gpshint').hidden=!!SIM||!mapOn||!!guidance;$('#gpstext').textContent=locLine(loc);$('#gpsdot').classList.toggle('on',gps);$('#gpsline').title=loc.reason;
+  if(guidance)guidance.update(gps?E.world.fix():null)
+  $('#gpstext').textContent=locLine(loc);$('#gpsdot').classList.toggle('on',gps);$('#gpsline').title=loc.reason;
   $('#mictext').textContent=ctx.state==='suspended'?'Audio blocked · Enable when parked':micStatus();$('#micdot').classList.toggle('on',!!mic&&mic.active()&&!micSilent);
   // the storybook map when we know where the car is; otherwise a short note from Juniper
-  const want=mapOn&&gps&&WorldMap.tier()?'map':'note';
+  const fix=gps&&E.world.fix(), outside=fix&&!Tiles.covers(fix.lat,fix.lon);
+  const want=mapOn&&gps&&!outside&&!Tiles.failed()&&WorldMap.tier()?'map':'note';
+  $('#gpshint').hidden=want!=='map'||!Tiles.loading();
   if(want==='note'){
     const [t,x]=!mapOn?['The map is off','Treasures still come as you drive. Turn the map on from the start screen.']
       :!gps?[loc.source==='denied'?'Location is blocked':'Finding the car…',loc.reason+' Treasures still come as you drive.']
+      :outside?['Beyond the street map','GPS is local. Keep playing together as you travel.']
+      :Tiles.failed()?['Map unavailable','Games continue. Reload when parked with a connection.']
       :WorldMap.why()?['No map on this screen','The map could not be shown here ('+WorldMap.why()+'). Treasures still come as you drive.']
       :['Drawing the map…','Treasures still come as you drive.'];
     $('#notetitle').textContent=t;$('#notetext').textContent=x;
@@ -924,15 +930,16 @@ function beatEnded(){const g=gaps();lastBeat=T();beatGap=(g[0]+(g[1]-g[0])*RP.ne
 const beatDue=(now,due)=>now-lastBeat>=beatGap||(!!due&&now-lastBeat>=gaps()[0]*1000);
 // When any encounter ends, the screens catch up at once (the parked-only buttons may come back).
 E.bus.on('CHALLENGE_COMPLETED',e=>{if(!(e.kind==='question'&&e.outcome==='quiet'))beatEnded();draw();setParked()});
+const finishId=Date.now();
 let guidance=null,guidedTrip=false;
 function clearDirections(){
   controlsUsed();
   guidance?.remove();guidance=null;$('#endroute').style.display='none';$('#ridegps').hidden=!!SIM;menu(false);
 }
 function beginGuide(route){
-  guidedTrip=true;Tiles.memoryOnly();
+  guidedTrip=true;
   if(!mapOn&&W)WorldMap.init($('#map'),W).catch(()=>{});
-  mapOn=true;guidance=GrooScreens.guide(route,clearDirections);
+  mapOn=true;guidance=GrooScreens.guide(route,clearDirections,()=>E.wallet.apply({rewardKey:'crew-finish:'+finishId,amount:3,reason:'mission',ref:'crew-finish'}).ok);
   $('#endroute').style.display='flex';$('#ridegps').hidden=true;
 }
 function closePlan(){
@@ -988,6 +995,11 @@ async function start(route,auto=false){
   mountMapSearch();
   if(route){beginGuide(route);route=null}else $('#ridegps').hidden=!!SIM;
   S.begin('car',E.seed);
+  // Independent assets fetch together. Slow scenery must never hold up the greeting.
+  const json=(url,ms)=>fetch(url,{signal:AbortSignal.timeout(ms)}).then(r=>r.json()).catch(()=>null);
+  const audioInfo=json('audio/format.json',3000);
+  const together=GrooEngine.loadTogether().then(()=>Together.voicePlay());
+  const places=json('places.json',8000),world=json('world.json',8000);
   await E.saved.ready;
   await Cars.load();ride=Cars.ride();
   $('#setup').style.display='none';$('#garage').style.display='none';$('#game').style.display='block';
@@ -995,29 +1007,29 @@ async function start(route,auto=false){
   draw();paintMapCar();
   await loadContent();
   if(!E.earning)E.earning=GrooEngine.earnStars(E.bus,E.wallet);   // stars are on for everyone; spending needs the economy flag
-  await GrooEngine.loadTogether();   // the family layer (together.js), fetched when the trip starts
-  const VP=await Together.voicePlay();reader=VP;player=VP.clipPlayer(ctx,out);   // how Juniper is played (voiceplay.js)
-  try{const f=await (await fetch('audio/format.json',{signal:AbortSignal.timeout(3000)})).json();ext=f.ext;recordings=f.recordings?new Set(f.recordings):null;spokenQuestions=new Set(f.spokenQuestions||[]);fill=VP.fill({...f,pass:heyPass})}catch(e){}
+  const VP=await together;reader=VP;player=VP.clipPlayer(ctx,out);   // how Juniper is played (voiceplay.js)
+  try{const f=await audioInfo;ext=f.ext;recordings=f.recordings?new Set(f.recordings):null;spokenQuestions=new Set(f.spokenQuestions||[]);fill=VP.fill({...f,pass:heyPass})}catch(e){}
   if(location.hash==='#crew'&&VP.rideAudio&&recordings&&!navigator.connection?.saveData){
     rideAudio=VP.rideAudio(recordings,ext);void rideAudio.prepare();
   }
   await Together.begin();   // riders, turn-taking, pacing and the names pack (each only if its flag is on)
   // The surprise layer (docs/SURPRISES.md): its own script, fetched only with the surprises flag on.
-  // The family's Tesla (teslaLink flag, docs/TESLA.md): "halfway there" and "almost there" from the car's own route.
-  if(Flags.on('teslaLink'))Front.tesla().then(t=>t&&t.X.startArrivals({car:t.car,encounters:E.encounters,driving:()=>!parked(),say,clip,line:id=>Content.text(id)||null}));
   if(Flags.on('surprises'))GrooEngine.loadSurprises().then(X=>X.start({bus:E.bus,encounters:E.encounters,now:T,rand:E.rng.fork('surprises').next,
     promptHistory:E.saved.get('promptHistory'),savePrompts:ids=>E.saved.set('promptHistory',ids),
     items:()=>Content.query('beat'),pacing:()=>Content.config('pacing'),questions:()=>D.questions.length>0,backup:()=>!!rideAudio&&!navigator.onLine&&D.questions.some(rideAudio.ready),riders:Family.riders,energy:Family.energy,quiet:Together.quiet,
-    lineAudio:recorded,localReader:hasReader,tiles:Tiles,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'&&!micOff())),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>!!guidance,silly:()=>E.saved.get('surprises').silly==='on',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
+    lineAudio:recorded,localReader:hasReader,tiles:Tiles,canSay:id=>!recordings||recordings.has(id),localSpeech:()=>!!(said||(mic?.active()&&mic.canRecord()&&onDev?.state()==='ready'&&!micOff())),micLabel:listenLabel,turnSpeaking:()=>!!guidance?.speaking(),guiding:()=>false,silly:()=>E.saved.get('surprises').silly==='on',audio:()=>ctx,clip,say,sayName:Together.sayName,stage:$('#game'),car:$('#car'),
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept
-    routeChests:()=>guidance?.chests()??[],chestQuestion:(id,scene)=>treasure({id,scene}),
+    missionRound:()=>guidance?.round(),chestQuestion:(id,scene)=>treasure({id,scene}),
     position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),map:WorldMap,
     mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures'),v:()=>voice})).catch(e=>console.error(e));
-  try{PL=await (await fetch('places.json')).json();Tiles.setPlaces(PL)}catch(e){PL=null}
-  try{W=await (await fetch('world.json')).json();Tiles.init(W)}catch(e){mapOn=false}
-  if(mapOn)WorldMap.init($('#map'),W).catch(()=>{});
+  void places.then(data=>{if(data){PL=data;Tiles.setPlaces(PL)}});
+  void world.then(data=>{
+    if(!data){mapOn=false;return}
+    W=data;Tiles.init(W);
+    if(mapOn)WorldMap.init($('#map'),W).then(()=>{if(pos)WorldMap.follow(pos.la,pos.lo,heading,pos.mph||0)}).catch(()=>{});
+  });
   const hook=setInterval(()=>{if(WorldMap.onMove(()=>{if(S.exploring()){poiTry=0;seekPois()}}))clearInterval(hook)},1000);
   E.world.start();   // the route simulator with ?sim=…, otherwise the device's location
   // A connected microphone is read only inside listening windows.

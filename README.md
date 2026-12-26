@@ -6,7 +6,7 @@ The real drive is the game board. A storybook map follows the car: roads become 
 
 ## Privacy
 - No accounts, no names, no location history. Treasures and scores stay in this browser's local storage.
-- **The map reveals rough location to OpenFreeMap.** To draw the map, the game downloads OpenStreetMap pieces (tiles) from [OpenFreeMap](https://openfreemap.org). Each tile covers about a square mile, so their servers can tell roughly where the car is. OpenFreeMap says it keeps no IP addresses in its access logs; error logs may hold an IP address and the requested tile for up to 7 days, and requests pass through Cloudflare. Tiles already downloaded are kept in the browser's cache. The start screen says this, and unticking "Show the storybook map" turns it off completely.
+- **The map runs locally.** The game uses a fixed regional atlas hosted with Groo. Location and finish-line searches stay on the device. See [coverage, downloads and limits](docs/TRIP_GPS.md).
 - Microphone audio never leaves the device. The game only measures loudness to tell when someone has answered.
 - Coming, switched off for now: parent accounts with cloud sync, and voice recognition with an AI Juniper. Both follow section 0 of [RULES.md](RULES.md): pseudonymous child profiles, short listening windows, no voiceprints, and nothing for children until the privacy review and parental consent are done.
 
@@ -28,8 +28,8 @@ Groo uses only real places. Real names come from the map data on the device and 
 
 While driving, small sparkles appear beside the road the car is already on: bridges, rivers, lakes, woods, parks, farms and towns, read from the map on this device. Drive past one and Juniper says what you spotted; it counts in the sparkle number. Nothing to tap, and nothing ever leads off your route: sparkles come from whatever road you choose. The lines Juniper says are in `content/juniper.txt` (the spy_ lines), recorded at build time.
 
-## Ask Groo
-While the car is parked, an "Ask Groo" button appears. It opens six starter questions with fixed, pre-recorded answers. Edit them in `ask.txt`. The buttons disappear as soon as the car moves; there is no open voice question yet (that needs a speech service and a kid-safe filter, and is not built).
+## Starting a ride
+Use **Play now as guests** for a quick start. While parked, optionally choose a finish line and play three rounds together for a crew bonus. Use the car for navigation.
 
 ## Pick your ride
 
@@ -55,7 +55,7 @@ Every addition is read by a person before it goes live. Questions must be true, 
 ## How the map works
 
 Map labels use the game's own Nunito font, turned into map glyph files by `tools/make_glyphs.py` (in `vendor/glyphs`), so no font server is used. `world.json` lists the looks and labels; ones marked `detail` are left out of the simpler style. Open the game with `?fps=1` to see how many frames a second the map draws; under 20 for half a minute switches to the simpler style automatically (or choose Full or Simple on the start screen).
-- `tiles.js` downloads and caches vector tiles, decodes them, follows the road the car is on, and chooses treasure spots on it. If the network is slow, treasures simply come by distance instead.
+- `tiles.js` reads vector tiles from the regional atlas, follows the road and chooses treasure spots. Play continues during the download.
 - `map.js` draws the world as a gently tilted MapLibre GL map (in `vendor/`, BSD licence), with the family's car drawn on top. If there is no location yet, the map is turned off, or the screen cannot draw 3D, Juniper shows a short note instead and the game carries on by voice.
 - Map data © OpenStreetMap contributors, tiles from OpenFreeMap © OpenMapTiles.
 - The Nunito font is stored in `vendor/fonts/` (SIL Open Font License), so no font is fetched from another site.

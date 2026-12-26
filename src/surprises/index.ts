@@ -59,6 +59,7 @@ import {missionPicker} from './missions';
 export interface Host {
   promptHistory?:string[];
   savePrompts?:(ids:string[])=>void;
+  missionRound?:()=>void;
   routeChests?:()=>Treasure[];
   backup?:()=>boolean;
   chestQuestion?:(id:string,scene?:typeof scenes[Scene])=>Promise<unknown>;
@@ -1030,6 +1031,7 @@ function make(h: Host) {
 
     const r = await playChosen(gh, chosen, { rarity, key: 'chest:' + enc, cfg: cfgG });
     stats.end(r.ended==='finished');
+    if(r.ended==='finished')h.missionRound?.();
     if(plan.mode==='adventure'){
       const opening=premiere&&stats.read().started<crewGames.length&&energy()!=='calm';
       nextGame=h.now()+(opening?55000:routeDirector.pause());
@@ -1159,7 +1161,7 @@ function make(h: Host) {
   h.bus.on('GEMS_CHANGED',e=>{stars+=Math.max(0,e.amount);});
   h.bus.on('COLLECTIBLE_DISCOVERED',e=>{if(!e.duplicate)cards++;});
   function countQuestion(outcome:unknown){
-    if(outcome==='answered'||outcome==='quiet')questions++;
+    if(outcome==='answered'||outcome==='quiet'){questions++;h.missionRound?.();}
   }
   h.bus.on('CHALLENGE_COMPLETED',e=>{if(e.kind==='treasure')countQuestion(e.outcome);});
   h.encounters.register<Scene>({

@@ -61,22 +61,17 @@ module.exports = [
     await p.close();
   }],
 
-  ['front page: opens without waiting for GPS, pauses during motion and resumes when parked', async (b, U, c) => {
-    const p = await open(b, U, '');
-    await p.waitForSelector('#fvname', { state: 'attached', timeout: 20000 });
-    const covered = () => p.evaluate(() => !document.querySelector('#parkwait').hidden && document.querySelector('#setup').inert);
-    c.ok(!(await covered()), 'first visit is usable immediately');
-    // Drive north at about 25 mph for 8 seconds.
-    let lat = HERE.latitude;
-    for (let i = 0; i < 16; i++) { lat += 0.00005; await p.context().setGeolocation({ ...HERE, latitude: lat }); await p.waitForTimeout(500); if (i === 10) c.ok(await covered(), 'while driving setup is paused'); }
-    c.ok(await covered(), 'still paused at the end of the drive');
-    c.ok(!(await p.click('#fvname', { timeout: 1000, trial: true }).then(() => true, () => false)), 'the name box cannot be tapped while moving');
-    // Stop: once still for a few seconds, the page opens.
-    await parked(p);
-    c.ok(!(await covered()), 'parked: setup resumes');
-    await p.fill('#fvname', 'Mia');
-    c.ok((await p.inputValue('#fvname')) === 'Mia', 'and the first visit can be filled in');
-    c.ok(p.errs.length === 0, 'no script errors ' + p.errs.join(' | '));
+  ['front page: motion starts hands-free play on a first visit',async(b,U,c)=>{
+    const p=await open(b,U,'');
+    await p.waitForSelector('#fvname');
+    await p.fill('#fvname','Unfinished');
+    let lat=HERE.latitude;
+    for(let i=0;i<16&&!await p.isVisible('#game');i++){
+      lat+=.00005;await p.context().setGeolocation({...HERE,latitude:lat});await p.waitForTimeout(500);
+    }
+    await p.waitForSelector('#game',{timeout:10000});
+    c.ok(!await p.isVisible('#parkwait')&&!await p.isVisible('#fvname'),'no locked setup or typing while driving');
+    c.ok(!await p.evaluate(()=>Family.riders().length)&&!p.errs.length,'unfinished profile is not saved');
     await p.close();
     // A phone without permission can finish setup. Starting a trip still uses the normal GPS flow.
     const q = await open(b, U, '', { permissions: [], viewport: { width: 390, height: 844 } });
@@ -91,34 +86,13 @@ module.exports = [
     await q.close();
   }],
 
-  ['front page with the family Tesla (teslaLink): a tap asks the car once, and only Park opens it', async (b, U, c) => {
-    // After movement, simulate an initial stop before GPS can confirm parking. Check the linked car only on explicit request.
-    const run = async (gear) => {
-      const p = await open(b, U, '?flags=teslaLink', { before: p => p.addInitScript(() => {
-        navigator.geolocation.watchPosition = cb => {
-          cb({ coords: { latitude: 37, longitude: -122, accuracy: 5, speed: window.stopped ? 0 : 10 } });
-          return 1;
-        };
-      }) });
-      let asks = 0;
-      await p.route('**/api/tesla/car', r => { asks++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ state: 'online', gear, mph: 0, heading: 0, route: null }) }); });
-      await p.evaluate(() => { window.GrooCloud = { link: () => ({ token: 'a'.repeat(64) }) }; });
-      await p.waitForSelector('#parkwait', { state: 'visible', timeout: 20000 });
-      c.ok(!await p.isVisible('#pwtesla'), 'no gear button while moving');
-      await p.evaluate(() => { window.stopped = true; });
-      await p.click('#pwtesla', { timeout: 5000 }); await p.waitForTimeout(800);
-      const opened = await p.evaluate(() => document.querySelector('#parkwait').hidden);
-      await p.close();
-      return { open: opened, asks };
-    };
-    const P = await run('P'), D = await run('D');
-    c.ok(P.open && P.asks === 1, `in Park, one tap opens the page with one read (${JSON.stringify(P)})`);
-    c.ok(!D.open && D.asks === 1, `in Drive setup stays paused (${JSON.stringify(D)})`);
-    const q = await open(b, U, '', { permissions: [] }), got = [];
-    q.on('request', r => got.push(r.url()));
-    await q.waitForSelector('#fvname'); await q.waitForTimeout(1000);
-    c.ok(!got.some(u => /tesla/.test(u)), 'without the flag, tesla.js is never fetched and the car is never asked');
-    await q.close();
+  ['guest shortcut needs neither a profile nor a linked car',async(b,U,c)=>{
+    const p=await open(b,U,'?flags=teslaLink',{permissions:[]});
+    await p.click('#quickride');
+    await p.waitForSelector('#game');
+    c.ok(!await p.evaluate(()=>Family.riders().length)&&!await p.isVisible('#parkwait'),'one tap to a guest game');
+    c.ok(![...p.hosts].some(h=>/tesla/.test(h))&&!p.errs.length,'no Tesla provider or script errors');
+    await p.close();
   }],
 
   ['front page: the first visit, then Home with who is riding today', async (b, U, c) => {
@@ -165,7 +139,7 @@ module.exports = [
     await p.waitForSelector('#gudone');
     c.ok(!(await p.isVisible('#play')), 'Grown-ups replaces Home');
     const text = await p.textContent('#grown');
-    for (const w of ['OpenFreeMap, which tells their servers roughly where you are', 'Never where you were or your route', 'Nothing anyone said is recorded', 'never sent', 'Nothing about your children is sent anywhere'])
+    for (const w of ['GPS stays on your device', 'Never where you were or your route', 'Nothing anyone said is recorded', 'never sent', 'Nothing about your children is sent anywhere'])
       c.ok(text.includes(w), 'the privacy wording is kept: "' + w + '"');
     await p.click('#mapon'); await p.click('button[data-v="simple"]'); await p.click('button[data-v="harder"]'); await p.click('#micon'); await p.click('#nameson');
     const s = await p.evaluate(() => ({ map: Groo.engine.saved.get('map'), style: Groo.engine.saved.get('mapstyle'), level: Groo.engine.saved.get('level'), mic: Groo.engine.saved.get('mic'), names: Family.namesOn() }));

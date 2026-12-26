@@ -27,10 +27,10 @@ export const firstVisit = (el: Element, p: FirstVisitProps) => show(el, <FirstVi
 export const garage = (el: Element, p: GarageProps) => show(el, <Garage {...p} />);
 export type { BookProps, MomentsProps, HomeProps, GrownUpsProps, FirstVisitProps, GarageProps };
 
-export { guide } from '../navigation/guide';
+export { guide } from '../navigation/finish';
 export function clearHome(el: Element) { roots.get(el)?.unmount(); roots.delete(el); }
 
-// Reuse the same trip-only consent and search form on an already running ride.
+// Reuse the same local finish-line search form on an already running ride.
 export function planRide(el: HTMLElement, props: Parameters<typeof Planner>[0]) {
-  show(el, <Frame label="GPS directions"><Planner {...props}/></Frame>);
+  show(el, <Frame label="Finish line"><Planner {...props}/></Frame>);
 }
