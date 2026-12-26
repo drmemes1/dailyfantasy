@@ -53,6 +53,37 @@ export function miles(a: { lat: number; lon: number }, b: { lat: number; lon: nu
   return R * Math.hypot(x, y);
 }
 export const metres = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => miles(a, b) * 1609.34;
+
+type Point = { lat: number; lon: number };
+/** Stage a test chest ahead of the simulated car. The sample bridge spans
+ * 1.5 km between vertices, so the closest vertex may be far behind us. */
+export function driveSpot(at: Point, route: Point[], ahead = 420) {
+  const scale = Math.cos(at.lat * rad);
+  let closest = Infinity, start = 0, left = ahead;
+  for (let i = 1; i < route.length; i++) {
+    const a = route[i-1], b = route[i];
+    const x = (b.lon-a.lon)*scale, y = b.lat-a.lat;
+    const d2 = x*x+y*y;
+    if (!d2) continue;
+    const u = (at.lon-a.lon)*scale, v = at.lat-a.lat;
+    const f = Math.max(0, Math.min(1, (x*u+y*v)/d2));
+    const gap = Math.hypot(u-f*x, v-f*y);
+    if (gap < closest) {
+      closest = gap;
+      start = i-1;
+      left = ahead + f*metres(a,b);
+    }
+  }
+  for (let i = start; i+1 < route.length; i++) {
+    const a = route[i], b = route[i+1], length = metres(a,b);
+    if (length > 0 && length >= left) {
+      const f = left/length;
+      return { lat: a.lat+(b.lat-a.lat)*f, lon: a.lon+(b.lon-a.lon)*f, angle: bearing(a,b) };
+    }
+    left -= length;
+  }
+  return null;
+}
 export const cfg = (c: Partial<TreasureConfig> | null | undefined): TreasureConfig => ({ ...DEFAULTS, ...(c || {}), gems: { ...DEFAULTS.gems, ...(c?.gems || {}) } });
 
 /**

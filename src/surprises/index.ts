@@ -42,7 +42,7 @@ export { buddies, equipBuddy, equipGear, previewGear } from './buddies';
 import { STAMP_STYLE } from './stamps';
 export { stamp, album } from './stamps';
 import { play, type Sound } from './sounds';
-import { ICON, cfg, scatter, reachedAlong, approaching, whereIs, metres as metresTo, bearing, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
+import { ICON, cfg, scatter, driveSpot, reachedAlong, approaching, whereIs, metres as metresTo, bearing, miles as between, type Place, type Setting, type Treasure, type TreasureConfig } from './treasures';
 import { chestLayer } from './chest3d';
 
 import {BOOST_STYLE,boostDisplay,BONUS} from './boost';
@@ -738,13 +738,7 @@ function make(h: Host) {
     const sim = new URLSearchParams(location.search).get('sim');
     if (sim) try {   // along the simulated route itself
       const pts = ((await (await fetch('routes/' + encodeURIComponent(sim) + '.json')).json()).points as number[][]).map(p => ({ lat: p[0], lon: p[1] }));
-      let k = 0; pts.forEach((p, i) => { if (between(at!, p) < between(at!, pts[k])) k = i; });
-      let left = 420;
-      for (let i = k; i < pts.length - 1 && !spot; i++) {
-        const d = metresTo(pts[i], pts[i + 1]);
-        if (d >= left) { const f = left / d, ang = bearing(pts[i], pts[i + 1]); spot = { lat: pts[i].lat + (pts[i + 1].lat - pts[i].lat) * f, lon: pts[i].lon + (pts[i + 1].lon - pts[i].lon) * f, angle: ang }; }
-        else left -= d;
-      }
+      spot = driveSpot(h.position?.() ?? at, pts);
     } catch { /* no route file: straight ahead below */ }
     if (!spot) {   // straight ahead along the way the car is going
       const hd = track.length === 2 ? bearing(track[0], track[1]) : 0, r = 420 / 6371000;
