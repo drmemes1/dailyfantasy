@@ -17,7 +17,7 @@ export function routeChests(route:Route,along:number,revision:number):Treasure[]
 export function missionPicker(stage:HTMLElement){
   const panel=document.createElement('div');
   panel.id='sidequest';
-  panel.innerHTML='<strong></strong><span></span><button>Pick</button><button>Skip</button><button>Next</button>';
+  panel.innerHTML='<small></small><strong></strong><span></span><button>Pick</button><button>Skip</button><button>Next</button>';
   stage.append(panel);
   const [pick,skip,next]=panel.querySelectorAll('button');
   const skipped=new Set<string>();
@@ -43,7 +43,8 @@ export function missionPicker(stage:HTMLElement){
       if(current.id!==chosen)chosen='';
       panel.hidden=false;
       next.hidden=!!chosen||sorted.length<2;
-      panel.querySelector('strong')!.textContent=(chosen?'Picked':'Bonus quiz')+' · '+(current.type==='route'?'On route':current.name||'Nearby '+current.type);
+      panel.querySelector('small')!.textContent=chosen?'Quiz selected':'Bonus quiz';
+      panel.querySelector('strong')!.textContent=current.type==='route'?'On route':current.name||'Nearby '+current.type;
       panel.querySelector('span')!.textContent=miles(at,current).toFixed(1)+' mi away · '+(guided?'Route unchanged':'Optional');
       pick.textContent=chosen?'Unpick':'Pick';
     }

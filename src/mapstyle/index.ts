@@ -1,9 +1,11 @@
+import {water} from './harbor';
+import {addDiorama} from "./diorama";
 export { visitors } from './wildlife';
 import { attachWildlife, wildlifeCSS } from './wildlife';
 // The sharper map (flag map_style_v2), built into mapstyle.js and fetched by map.js only when the flag is on, so the
 // first map and the start-up scripts are unchanged without it. It builds a MapLibre style from world.json (palette2 and
 // bridges), draws its small pictures on the device at twice the screen's pixels, and runs the few slow touches the
-// style cannot: water highlights that drift, one moon reflection, the headlight beam and labels kept clear of the card.
+// style cannot: the 3D scene, one moon reflection, the headlight beam and labels kept clear of the card.
 // Nothing here talks to a server. Everything is drawn from the map tiles the game already has.
 
 import { bridgesFrom, type Line } from './bridges';
@@ -45,12 +47,14 @@ function bridgeColour(world: any, p: P, k = 1): Expr | string {
 const darker = (hex: string, k = 0.75) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 
 export function style(o: Opts) {
-  const { world, mode, simple } = o, p: P = world.palette2[mode], night = mode === 'night';
+  const { world, mode, simple } = o, night = mode === 'night';
+  const p:P={...world.palette2[mode]};
   const L: any[] = [];
   const src = (layer: string, filter: Expr, extra: any) => L.push({ source: 'osm', 'source-layer': layer, filter, ...extra });
   const road = (id: string, filter: Expr, width: Expr, color: string | Expr, extra: any = {}) =>
     src('transportation', filter, { id, type: 'line', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width, ...extra } });
   const bc = bridgeColour(world, p);
+  if(!night&&!simple)Object.assign(p,{land:'#adce8f',park:'#7dbf7e',meadow:'#99cd76',road:'#586b82',minor:'#798997',minorCasing:'#ede7d4',building:'#deccac'});
 
   L.push({ id: 'land', type: 'background', paint: { 'background-color': c(p, 'land') } });
   // A tile of miniature shrubs, tufts and flowers. Roads, water and buildings
@@ -83,7 +87,7 @@ export function style(o: Opts) {
   }
   // The canopy texture is transparent between groves.
   if (!simple) for (const layer of ['park', 'landcover'])
-    src(layer, layer === 'park' ? ['all'] : cls(['wood', 'forest']), { id: 'trees-' + layer, type: 'fill', minzoom: 13, paint: { 'fill-pattern': 'm2trees-' + mode } });
+    src(layer, layer === 'park' ? ['all'] : cls(['wood', 'forest']), { id: 'trees-' + layer, type: 'fill', minzoom: 13, paint: { 'fill-pattern': 'm2trees-' + mode, 'fill-opacity':['interpolate',['linear'],['zoom'],15.5,.9,16.5,.13] } });
   if(!simple){
     src('water',['all'],{id:'bank',type:'line',minzoom:12,paint:{
       'line-color':night?'#10253c':'#478772','line-opacity':.67,'line-blur':3,
@@ -92,19 +96,19 @@ export function style(o: Opts) {
       'line-color':night?'#316583':'#599881','line-width':['interpolate',['linear'],['zoom'],14,3,17,16]}});
   }
   src('water', ['all'], { id: 'water', type: 'fill', paint: { 'fill-color': simple?c(p,'water'):night?'#193c62':'#40afc9' } });
+  // Wave texture, kept below road decks and bank highlights.
+  if (!simple) src('water', ['all'], { id: 'glints', type: 'fill', minzoom: 12, paint: { 'fill-pattern': 'm2glint-' + mode } });
+
   // Feather the shallows under a thin, bright waterline.
   if (!simple) src('water', ['all'], { id: 'shallows', type: 'line', paint: {
-    'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 5, 17, 36],
-    'line-blur': 14, 'line-opacity': 0.55 } });
-  src('water', ['all'], { id: 'shore', type: 'line', paint: { 'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 3, 15, 7, 17, 8], 'line-blur': 2 } });
+    'line-color': night?'#347fa2':'#76efdc', 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 7, 17, 69],
+    'line-blur': 48, 'line-opacity': 0.69 } });
+  src('water', ['all'], { id: 'shore', type: 'line', paint: { 'line-color': c(p, 'shore'), 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 3, 15, 7, 17, 5], 'line-blur': 3 } });
   // Two strokes give shores a cut-paper edge above a softly lit bank.
   if(!simple)src('water',['all'],{id:'water-rim',type:'line',minzoom:14,paint:{
     'line-color':night?'#76b7ce':'#fff6cf','line-opacity':night?.45:.82,
     'line-width':['interpolate',['linear'],['zoom'],14,.7,17,2.4]}});
   src('waterway', ['all'], { id: 'river', type: 'line', layout: { 'line-cap': 'round' }, paint: { 'line-color': c(p, 'water'), 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, 1, 17, 10] } });
-  // A few sparse highlights on open water (the picture drifts slowly; see attach()).
-  if (!simple) src('water', ['all'], { id: 'glints', type: 'fill', minzoom: 12, paint: { 'fill-pattern': 'm2glint-' + mode } });
-
   if (!simple) {
     road('pier', cls(['pier']), zoomed(W.service), c(p, 'sand'));
     road('path', ['all', cls(['path', 'track']), notTunnel], ['interpolate', ['linear'], ['zoom'], 14, 0.6, 17, 2.5], c(p, 'path'), { 'line-dasharray': [2, 1.5] });
@@ -268,10 +272,10 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
       }
     }
     // Clustered crowns with a sunlit shoulder, a grounded shadow and a few fruit trees.
-    const groves=[[54,69],[218,38],[335,125],[139,189],[55,292],[275,259],[190,344],[347,353]];
+    const groves=[[54,69],[335,125],[55,292],[190,344]];
     for(const [i,[x,y]] of groves.entries()){
       for(const [dx,dy,size] of [[0,0,13],[16,10,8],[-9,16,6]].slice(0,1+i%3)){
-        const a=x+dx,b=y+dy,t=size*(.85+r()*.45);
+        const a=x+dx,b=y+dy,t=size*(.36+r()*.35);
         g.globalAlpha=.19;oval(a-3,b+t*.54,t*1.28,t*.82,c(p,'shadow'));
         g.globalAlpha=1;
         // Branching crowns with a cool lower canopy and a sunlit rim.
@@ -321,27 +325,7 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
     }
     return { data: data(k), pixelRatio: PR };
   }
-  if (kind === 'm2glint') {   // stagger small ripples and their reflections
-    const S = 440, k = canvas(S, S); k.g.strokeStyle = c(p, 'glint'); k.g.globalAlpha = mode === 'night' ? 0.6 : 0.85; k.g.lineWidth = 3; k.g.lineCap = 'round';
-    // Fine, staggered bands of surface current, wrapping across the tile seam.
-    const g=k.g;
-    const r=seeded(838);
-    for(let i=0;i<65;i++){
-      const x=(r()*S+shift)%S,y=r()*S,w=8+r()*61;
-      g.globalAlpha=.08+r()*.18;
-      g.strokeStyle=i%3?c(p,'glint'):mode==='night'?'#06182b':'#16669a';
-      g.lineWidth=1+r()*3;
-      for(const a of [x,x-S]){
-        g.beginPath();g.moveTo(a,y);g.bezierCurveTo(a+w*.28,y-3,a+w*.67,y+4,a+w,y);g.stroke();
-      }
-    }
-    g.globalAlpha=mode==='night'?.54:.74;g.strokeStyle=c(p,'glint');g.lineWidth=2.3;
-    for (const [x0, y] of [[60, 90], [290, 320], [195, 190], [377, 42], [80, 375], [395, 221]]) {
-      const x = (x0 + shift) % S;
-      for (const dx of [0, -S]) { k.g.beginPath(); k.g.moveTo(x + dx + 9, y + 8); k.g.lineTo(x + dx + 19, y + 8); k.g.moveTo(x + dx, y); k.g.quadraticCurveTo(x + dx + 6, y - 6, x + dx + 12, y); k.g.quadraticCurveTo(x + dx + 18, y + 6, x + dx + 24, y); k.g.stroke(); }
-    }
-    return { data: data(k), pixelRatio: PR };
-  }
+  if(kind==='m2glint')return {data:water(mode==='night'),pixelRatio:1};
   if (kind === 'm2tower') {   // a tower across the deck: two posts and a beam (coloured by the style, so drawn as a mask)
     const w = 40, h = 100, k = canvas(w, h); k.g.fillStyle = '#000';
     const rr = (x: number, y: number, ww: number, hh: number, r: number) => { k.g.beginPath(); k.g.roundRect(x, y, ww, hh, r); k.g.fill(); };
@@ -418,6 +402,73 @@ export function image(id: string, world: any, shift = 0): { data: ImageData; pix
 
 // ------------------------------------------------------------------ what moves: highlights, the moon, the beam, labels
 const CSS = `
+#game.mapv2 #sidequest{
+  width:min(264px,32vw);max-width:none;right:24px;bottom:32px;
+  color:#fffcf7;background:#14273bf5;border-radius:21px;padding:14px;
+  border:1px solid #f2fbff44;box-shadow:0 3px 0 #0d253ec2,0 7px 16px #0a334538}
+#game.mapv2 #sidequest small{display:block;text-transform:uppercase;letter-spacing:1.3px;color:#ffcd74;font-size:11px;font-weight:800}
+#game.mapv2 #sidequest strong{font-size:17px;line-height:1.5}
+#game.mapv2 #sidequest span{font-size:13px;color:#c5d8e0}
+#game.mapv2 #sidequest button{border:0;border-radius:12px;font:800 15px Figtree,sans-serif;background:#324b60;color:white;padding:0 12px;height:44px;margin:12px 5px 0 0;min-width:60px;cursor:pointer}
+#game.mapv2 #sidequest button:first-of-type{background:#91e4cf;color:#153752}
+#game.mapv2 #sidequest button:last-of-type{margin-right:0}
+#game.mapv2 #sidequest button:active{transform:translateY(1px)}
+#game.mapv2 #sidequest button:focus-visible{outline:3px solid #ffd57a}
+@media(max-width:1030px){
+ #game.mapv2 #sidequest{width:230px;right:14px;bottom:149px}
+ #game.mapv2 #sidequest button{padding:0 9px}
+}
+@media(max-width:690px){
+ #game.mapv2 #sidequest{bottom:auto;top:150px;left:12px;right:auto;max-width:calc(100% - 24px)}
+ #game.mapv2:not(.parked) #sidequest{top:85px}
+}
+@media(max-height:540px){
+ #game.mapv2 #sidequest{bottom:auto;top:99px;left:auto;right:12px}
+ #game.mapv2 #sidequest button{min-width:48px;padding:0 8px}
+}
+@media(max-height:540px) and (max-width:690px){
+ #game.mapv2 #sidequest{display:none!important}
+}
+/* Draw atmospheric perspective only across the canvas, never over labels in the HUD. */
+#game.mapv2 #map .maplibregl-canvas-container::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#f7f1dbad,rgba(238,244,226,.20) 15%,transparent 31%,transparent 80%,#14374a23);
+}
+#game.mapv2.night #map .maplibregl-canvas-container::after{
+  background:linear-gradient(180deg,#415a83b3,transparent 32%,transparent 76%,#08112742)}
+#game.mapv2.explore #map .maplibregl-canvas-container::after{display:none}
+#game.mapv2 :is(#status,#counts,#menubtn,#next){
+  background:rgba(20,39,59,.96);color:#fffaf0;border:1px solid #f2fbff44;
+  box-shadow:0 3px 0 #0d253ec2,0 7px 16px #0a334538,inset 0 1px #ffffff15}
+#game.mapv2 #status{border-radius:20px;gap:10px;padding:0 18px 0 8px}
+#game.mapv2 #status .av{background:#dff2ed;border:2px solid #fff7cd;box-shadow:0 2px 0 #0003}
+#game.mapv2 #status .av svg{width:40px;height:40px}
+#game.mapv2 #status small,#game.mapv2 #next small{color:#8de0d2;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1.3px}
+#game.mapv2 #status .dot{background:#8de0d2}
+#game.mapv2 #counts{border-radius:20px;gap:14px;padding:0 18px;font-variant-numeric:tabular-nums}
+#game.mapv2 #counts>span+span{padding-left:14px;border-left:1px solid #ffffff33}
+#game.mapv2 #counts .ico{fill:#ffca52;color:#ffe398!important;filter:drop-shadow(0 2px 0 #ba640b)}
+#game.mapv2 #menubtn{border-radius:20px}
+#game.mapv2 #ridegps:not(:has(.expanded)){width:min(260px,calc(100% - 96px))}
+#game.mapv2 #ridegps .fr-form:not(.expanded) input[type=text]{height:48px;border:1px solid #29516128;box-shadow:0 3px 0 #16334b38,0 5px 14px #173a4c24}
+#game.mapv2 #next{border-radius:22px;gap:10px;padding:15px 20px 13px;width:min(414px,calc(100% - 32px))}
+#game.mapv2 #next .row{align-items:center;gap:12px}
+#game.mapv2 #next .row:not(:has(.buddy))::before{
+  content:'';height:51px;width:51px;flex:none;background:url(assets/adventure/field-kit.webp) 0 50% /300% 300% no-repeat;}
+#game.mapv2 #next .t{flex:1;gap:2px}
+#game.mapv2 #next #left{font-size:19px;color:#ffcf66;font-variant-numeric:tabular-nums}
+#game.mapv2 #bar{background:#354e62;box-shadow:inset 0 2px 3px #07192c67;height:6px}
+#game.mapv2 #fill{background:#ffcc58}
+#game.mapv2 #next .buddy{background:#33516b;border:1px solid #7194a4}
+#game.mapv2 #next .buddy b{background:#247572;color:white}
+@media(max-width:760px){
+ #game.mapv2 #counts{gap:8px;padding:0 11px}
+ #game.mapv2 #counts>span+span{padding-left:8px}
+ #game.mapv2 #next{padding:10px 15px;bottom:25px}
+ #game.mapv2 #nextname{font-size:18px}
+ #game.mapv2 #status{padding:0 10px 0 6px;gap:7px}
+}
+
 #game.mapv2 #lines{padding:8px 12px;border-radius:16px;background:var(--surface);text-shadow:none;max-width:calc(100% - 32px)}
 #game.mapv2 .maplibregl-ctrl-attrib{background:var(--surface)!important;padding:1px 5px!important;border-radius:6px 0 0 0}
 @media(min-width:1001px){
@@ -437,7 +488,7 @@ const CSS = `
  background:linear-gradient(to top,rgba(255,233,168,.30),rgba(255,233,168,0));clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);z-index:0}
 #game.mapv2.night .m2beam{opacity:1}
 .m2moon{position:absolute;left:24%;top:46%;width:340px;height:120px;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 2s;
- background:radial-gradient(closest-side,rgba(244,247,255,.42) 0 12%,rgba(220,230,255,.16) 13% 48%,rgba(220,230,255,.07) 49% 100%,transparent)}
+ background:radial-gradient(closest-side,#afceff35,transparent)}
 #game.mapv2.night .m2moon.on{opacity:1}
 .poi.m2up .pn{order:-1}
 @media (min-width:900px){
@@ -455,6 +506,7 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
   const timers: number[] = [];
   if (!document.getElementById('m2css')) { const s = document.createElement('style'); s.id = 'm2css'; s.textContent = CSS + wildlifeCSS; document.head.appendChild(s); }
   const game = h.game, mapEl = map.getContainer() as HTMLElement;
+  const removeDiorama=addDiorama(map,h);
   const removeWildlife = attachWildlife(map, h);
   game?.classList.add('mapv2');
   const night = () => { game?.classList.toggle('night', h.mode() === 'night'); };
@@ -502,15 +554,6 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
   map.on('styledata', () => { lastSig = ''; });
   map.on('idle', joinBridges);
   timers.push(window.setInterval(joinBridges, 2000));
-  // Highlights drift slowly: the picture moves a pixel at a time.
-  let shift = 0;
-  timers.push(window.setInterval(() => {
-    if (h.simple() || document.hidden || game?.classList.contains("parked")) return;
-    const id = 'm2glint-' + h.mode();
-    if (!map.hasImage || !map.hasImage(id)) return;
-    shift = (shift + 1) % 440;
-    const im = image(id, h.world, shift); if (im) try { map.updateImage(id, im.data); } catch (e) {}
-  }, 400));
   // A place label is never under the card: a marker label the card would cover moves above its dot.
   timers.push(window.setInterval(() => {
     const card = document.getElementById('card');
@@ -520,7 +563,7 @@ export function attach(map: any, h: { world: any; mode: () => 'day' | 'night'; s
       m.classList.toggle('m2up', hit);
     }
   }, 500));
-  return () => { removeWildlife(); timers.forEach(t => clearInterval(t)); beam?.remove(); moon.remove(); game?.classList.remove('mapv2', 'night'); };
+  return () => { removeDiorama();removeWildlife(); timers.forEach(t => clearInterval(t)); beam?.remove(); moon.remove(); game?.classList.remove('mapv2', 'night'); };
 }
 
 /**

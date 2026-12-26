@@ -3,23 +3,36 @@
 `map.js` draws the storybook world around the car with MapLibre GL from the [regional atlas](TRIP_GPS.md) sourced from OpenFreeMap. Nobody
 touches it while the car moves. If a screen cannot draw it, the game carries on by voice.
 
-## The sharper map (flag `map_style_v2`, off)
+## The sharper map (flag `map_style_v2`, on)
 
-Stage 1 of the sharper map. It is `src/mapstyle/index.ts`, built into `mapstyle.js` by `vite.mapstyle.config.mjs`.
+The style lives in `src/mapstyle/index.ts`, built into `mapstyle.js` by `vite.mapstyle.config.mjs`.
 `map.js` fetches it only when the flag is on, so without the flag the first map and the start-up scripts are
 unchanged. Try it with `?flags=map_style_v2`. Add `&sim=sample` to drive across the Golden Gate Bridge.
 
-The colours are data: `palette2` in `world.json` (day and night; nothing at night is darker than `#10182C`). The look
-matches `docs/reference/sharper-map/` (the owner's drawings of the bridge by day and by night).
+The style builds on the day and night colours in `world.json`. The miniature scene uses
+a WebGL 2 layer in the same camera and depth buffer as the map. The layer draws in metres
+relative to each model origin. The browser converts the origin to camera space before
+reducing the matrix to single precision. No additional assets are downloaded for these models.
+
+* `crossings.ts` uses mapped pier centres for Brooklyn and Manhattan bridges. Portal sizes,
+  suspension cables, road widths and lights are stylised. The little ferry in `harbor.ts`
+  is scenery and never appears in the place index or mission list.
+* `neighborhood.ts` samples nearby atlas tiles. Trees are decorative, with exclusion masks
+  for roads, buildings and water. Roof shapes are illustrations based on footprint geometry.
+  The local scene refreshes after 95 metres of movement with at most 510 trees and 440
+  nearby roof candidates. No player positions are persisted.
+* The simple map skips the new geometry. If the shaders are unsupported, the native
+  map keeps its bridge icons. To check rendering on a real car, follow the
+  [vehicle checklist](TESLA_CHECK.md) and compare Automatic and Full while parked.
 
 | What | How |
 | --- | --- |
 | Roads | Darker casing, lighter centre. At driving zoom a big road is about 1.5 times the car's width; streets are a little under one car. Dashed centre line on big roads. |
 | Car | In the lower third, facing up, and the map turns to the heading. A soft shadow under it. At night, a faint headlight beam ahead (`.m2beam`). |
-| Tilt | 52 degrees while driving (raised from 40, December 2026: the owner asked for a more 3D map). Flat while exploring (panning or zooming, parked only) and on the simple map. |
-| Water | Flat colour, a soft lighter band at the shore and a few sparse highlights that drift slowly (one picture, moved a pixel at a time). At night, one soft moon reflection, shown only while there is water under it. |
+| Tilt | 42–55 degrees while following the car, easing down as the camera pulls back at speed. Flat while exploring (panning or zooming, parked only) and on the simple map. |
+| Water | World-aligned procedural water texture with fine ripples and a lighter shoreline. At night, one soft moon reflection, shown only while there is water under it. |
 | Parks | Soft clusters of trees, not a flat fill. |
-| Bridges | Drawn from the map's own bridge lines: a shadow on the water, a deck, cables along both sides, lamps at night and towers across it. Where a bridge is two carriageways side by side (within about 40 m), `src/mapstyle/bridges.ts` joins them on the device into one deck as wide as both, with one set of cables and lamps on the outer edges. A bridge at least 300 m long gets one pair of towers, a quarter and three quarters of the way along; shorter bridges (overpasses) get none. Steel grey, unless an entry in `bridges` in `world.json` gives the true colour for bridges inside its area (the Golden Gate is International Orange). Landmark records (Stage 2) will add entries and the real tower positions. |
+| Bridges | Drawn from the map's own bridge lines: a shadow on the water, a deck, cables along both sides, lamps at night and towers across it. Where a bridge is two carriageways side by side (within about 40 m), `src/mapstyle/bridges.ts` joins them on the device into one deck as wide as both, with one set of cables and lamps on the outer edges. Generic bridges at least 300 m long get two tower markers. Steel grey, unless an entry in `bridges` in `world.json` gives the true colour for bridges inside its area (the Golden Gate is International Orange). |
 | Buildings | Raised to 85 % of the map's real heights where it has them (6 m where not, up to 80 m), lit from the upper right so each has a bright and a shaded side, with a soft shadow on the ground and a 1 px edge (by day `#E6DCC6` with `#C9BBA0`, so they stand apart from the cream roads). At night, a few warm lit windows. |
 | Lamps | At night, along bridges and motorways. |
 | Labels | Place names on a pill (white by day, dark by night). A road name never lies across a bridge deck. A marker label that the card would cover moves above its dot. |
@@ -32,7 +45,6 @@ Nothing in the sharper map talks to a server. All of it is drawn from the bundle
 
 ### Not done yet
 
-- Towers are placed a quarter and three quarters of the way along, not at the real towers. Landmark records in Stage 2
-  will set the real positions.
+- Generic tower markers outside the two modelled East River spans have approximate positions.
 - Map labels drawn by MapLibre (town and road names) cannot be kept out from under the card; only the game's own
   markers move. The compact answer card covers much less of the map.

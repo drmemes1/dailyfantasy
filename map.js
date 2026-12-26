@@ -5,7 +5,7 @@
 const WorldMap = (() => {
   let world, el, tier = null, map = null, zcap = 99;   // zcap: the surprise layer's zoom limit, so several chests stay in view
   let bear = 0, zoom = 16, why = '', simple = false;
-  const PITCH = 52;   // tilted enough to look out across the world (the owner asked for more 3D), still slow and calm
+  const PITCH = 55;   // tilted enough to look out across the world (the owner asked for more 3D), still slow and calm
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const pal = () => world.palette[dark.matches ? 'night' : 'day'];
   // mapstyle.js: the sharper map (map_style_v2) and landmark art (landmark_art), fetched only with a flag on
@@ -106,6 +106,7 @@ const WorldMap = (() => {
     try {
       map = new maplibregl.Map({
         container: el, style: style(), center: [lon, lat], zoom, pitch: pitch(), bearing: bear, interactive: false, fadeDuration: 0,
+        canvasContextAttributes: { antialias: v2() && styleChoice === 'full' && devicePixelRatio < 1.5 },
         attributionControl: { compact: false }, pixelRatio: Math.min(devicePixelRatio || 1, v2() ? 2 : 1.5), maxPitch: 60
       });
     } catch (e) { return fallback('the map could not start'); }
@@ -170,7 +171,8 @@ const WorldMap = (() => {
     requestAnimationFrame(countFrames);
   }
   function setSimple(on) { if (simple === on) return; simple = on; if (map) { map.setStyle(style()); if (v2()) map.easeTo({ pitch: pitch(), duration: 600 }); } }
-  const pitch = () => (v2() && (simple || exploring) ? 0 : PITCH);
+  // As the camera pulls back at speed, limit the horizon and distant geometry.
+  const pitch = () => !v2() ? 52 : simple || exploring ? 0 : Math.max(42, PITCH - Math.max(0, 17 - zoom) * 17);
 
   // ---------- follow the car ----------
   // ---------- explore: only while parked, the map can be dragged and zoomed; it locks and follows the car again on the move ----------
