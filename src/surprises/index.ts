@@ -794,6 +794,7 @@ function make(h: Host) {
     if (mapFind) return 'find';
     if (drivePending && h.position?.()) return 'drive';
     if (streakDue) return 'streak';
+    if(quickOpener&&!played.length&&h.questions())return null;
     if(!extra && !(plan.mode==='adventure'&&h.backup?.()) && now>=nextGame && now>=held && G?.on() && plan.mode!=='cruise'){
       const cfg=configFrom(G.config() as any);
       const allowed=(id:string)=>Object.prototype.hasOwnProperty.call(library,id)&&cfg.enabled?.[id]!==false;
@@ -818,6 +819,9 @@ function make(h: Host) {
   let held = 0;   // until when sharp turns and stop-and-go hold a game
   const players = () => h.riders().filter(r => !r.away && (!r.driver || r.joins)).map(r => ({ id: r.id, name: r.name, level: levelOfBand(r.band, G?.level()) }));
   const asked = String(G?.chestNow() || '').split(':'), RARITIES: Rarity[] = ['common', 'rare', 'golden'];
+  // Keep the first ordinary Adventure turn short. A long welcome or slow device
+  // must not let the first scheduled mini-game jump ahead of the first question.
+  const quickOpener=plan.mode==='adventure'&&!plan.game&&!premiere&&!asked[0]&&energy()!=='calm';
   let chestDue: { at: number; rarity: Rarity; game?: string; round?:number; item?: GameItem; words?: boolean; answers?: Scripted; pool?: GameItem[] } | null = RARITIES.includes(asked[0] as Rarity)
     ? { at: h.now() + 8000, rarity: asked[0] as Rarity, game: asked[1] || undefined } : null;
   /** A chest opened: play a mini-game in the card. False when games are off or none can be played (the usual prize then). */
@@ -1362,7 +1366,7 @@ function make(h: Host) {
       if(plan.mode==='race')return h.questions()&&now>=sched.nextAt()&&now>=held;
       if(mapFind)return false;
       const slot=due(now);
-      return !!slot&&(slot.category==='question'||(plan.mode==='adventure'&&energy()!=='calm'&&played[played.length-1]?.category!=='question'&&h.questions()&&elapsed>=(distanceDue?32000:65000)));
+      return !!slot&&((quickOpener&&!played.length&&h.questions())||slot.category==='question'||(plan.mode==='adventure'&&energy()!=='calm'&&played[played.length-1]?.category!=='question'&&h.questions()&&elapsed>=(distanceDue?32000:65000)));
     },
     timeline: () => played.slice(),
     riding: () => (extra ? { type: extra.type, id: extra.it.id } : null),

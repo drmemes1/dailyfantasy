@@ -113,7 +113,7 @@ const Front = (() => {
       ui.firstVisit($('#home'), {
         avatars: avatars(), fresh: choices().fresh,
         paint: Cars.paint, shapes: Cars.SHAPES.filter(s => s.status === 'ready' && !s.price).map(s => ({ id: s.id, name: s.name, img: Cars.DIR + s.id + '-side.png' })),
-        skip: () => { E.saved.set('welcomed','on'); play(); },
+        skip: () => { E.saved.set('welcomed','on'); play(null,true); },
         onDone: (r, shape) => {
           Family.put(r);
           if (shape) Cars.save({ ...Cars.ride(), shape });
@@ -206,11 +206,11 @@ const Front = (() => {
   function init() { ready = true; draw(); }
 
   // "Let's play": the trip starts with today's riders. Only those riding today are asked anything.
-  function play(route) { if (started || watch?.driving()) return; begin(route,false); }
-  function begin(route,auto){ started=true;cancelCheck();stopGuard();
+  function play(route,quick=false) { if (started || watch?.driving()) return; begin(route,false,quick); }
+  function begin(route,auto,quick=auto){ started=true;cancelCheck();stopGuard();
     $('#setupbook').style.display='none';
     GrooScreens.clearHome($('#grown'));
-    $('#setup').style.display='none';GrooScreens.clearHome($('#home'));onStart(route,auto); }
+    $('#setup').style.display='none';GrooScreens.clearHome($('#home'));onStart(route,auto,quick); }
 
   return { init, draw, drawHome, drawGrown, startWith: f => { onStart = f; }, play };
 })();

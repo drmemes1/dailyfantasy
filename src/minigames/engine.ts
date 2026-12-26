@@ -87,7 +87,7 @@ export interface Round {
   quiet?: 'hint' | 'reveal';
 }
 
-export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean; picked?: 'a' | 'b'; point?:boolean; points?:number[] }
+export interface RoundResult { player: Player | null; level: Level; outcome: 'right' | 'revealed' | 'skipped'; tries: number; fallback: boolean; answeredInWords?:boolean; picked?: 'a' | 'b'; point?:boolean; points?:number[] }
 
 /** A place near the car for the magic compass: its kind (park, cafe…) and which side it is on, when that is known. */
 export interface Nearby { kind: string; side?: 'left' | 'right' | 'ahead' }
@@ -473,6 +473,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
             phase('listening');
             continue;
           }
+          if(answer)res.answeredInWords=true;
           const reaction=r.react?.(answer,step);
           if(reaction?.reply){
             const candidate=reaction.reply;
@@ -497,7 +498,7 @@ export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rari
         if(r.followUpMs){
           const result=await followUp(r.followUpMs,r.onFollowUp);
           if(result)return result;
-        }else await h.wait(game.id==='twenty'?1800:['fact','sound','teams','finish','invent'].includes(game.id)?2000:5000);
+        }else await h.wait(game.id==='twenty'?1800:['fact','sound','teams','finish','invent','alien'].includes(game.id)?2000:5000);
         res.outcome = 'right'; res.tries = 1; return res;
       }
       if (r.mode === 'sustain') { await sustain(r); res.outcome = 'right'; res.tries = 1; if (r.yes) await say(r.yes); return res; }

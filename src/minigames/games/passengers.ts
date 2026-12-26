@@ -107,7 +107,7 @@ alien.pick=ctx=>{
 alien.prize=n=>({kind:'card',set:'earth',id:notes[n-1].id,name:notes[n-1].name+' page',art:'👽',of:notes.length});
 const alienRound=alien.round;
 alien.round=(n,p,ctx)=>{
-  if(ctx.results.length===1&&!ctx.saved.sets?.earth?.length)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:text=>{
+  if(ctx.results.length===1&&ctx.results[0].answeredInWords&&!ctx.saved.sets?.earth?.length)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:text=>{
     const count=text.match(/[a-z]+(?:['’][a-z]+)*/gi)?.length??0;
     return count===3?{caption:'Three words! Ready for the captain.'}:{};
   },caption:'A message for the captain',prompt:'mg_alien_reply',reveal:'mg_alien_captain'};

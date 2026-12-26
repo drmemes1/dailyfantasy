@@ -966,7 +966,7 @@ document.addEventListener('pointerdown',e=>{
 window.addEventListener('pagehide',closePlan);
 $('#endroute').onclick=()=>{if(parked())clearDirections()};
 window.addEventListener('pagehide',clearDirections);
-async function start(route,auto=false){
+async function start(route,auto=false,quick=false){
   passiveRide=auto;
   if(micOff()||!window.GrooPassenger?.ready())window.GrooPassenger?.stop();
   // Start the audio context inside the actual tap before doing any asynchronous work.
@@ -1066,7 +1066,7 @@ async function start(route,auto=false){
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   // welcomeTiers: greetings by tier (welcome.js), so families aren't told the same thing every trip; otherwise the introduction
-  say('Saying hello');await chime();if(!(Flags.on('welcomeTiers')&&await GrooEngine.loadWelcome().then(w=>w.greet(clip),()=>0)))await clip('intro');await Together.rollCall();say('Watching for treasure');
+  say('Saying hello');await chime();if(!(Flags.on('welcomeTiers')&&await GrooEngine.loadWelcome().then(w=>w.greet(clip,quick),()=>0)))await clip('intro');if(!quick)await Together.rollCall();say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
   lastT=T()-20000;beatEnded();beatGap/=2;S.ready();   // the first beat comes half a gap after the welcome
   // Hey Groo: only with the owner's tester-car pass on this device (tester.html), and on-device listening.
