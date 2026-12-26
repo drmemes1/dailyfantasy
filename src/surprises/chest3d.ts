@@ -14,8 +14,8 @@
 import { metres, WOBBLE_M, APPROACH_M, type Rarity, type Treasure } from './treasures';
 
 export const LOOK: Record<Rarity, { body: string; lid: string; band: string; lock: string; glow: string; beam: number }> = {
-  common: { body: '#A0612B', lid: '#BC7A3E', band: '#5B3A1E', lock: '#E8B64C', glow: '#FFD9A0', beam: 0 },
-  rare: { body: '#8E5B2E', lid: '#A56C38', band: '#1F5FD0', lock: '#7FD0FF', glow: '#6FB6FF', beam: 6 },
+  common: { body: '#9D352D', lid: '#CD5534', band: '#F4A239', lock: '#FFDB74', glow: '#FFD9A0', beam: 0 },
+  rare: { body: '#23458C', lid: '#3C83BB', band: '#73D2DC', lock: '#FFDC79', glow: '#6FB6FF', beam: 6 },
   golden: { body: '#E7B030', lid: '#F7D15C', band: '#B07A12', lock: '#FFF6C8', glow: '#FFD84D', beam: 9 },
 };
 const GEMS = ['#FFAC18', '#FFD43B', '#FFBC40'];
@@ -58,21 +58,28 @@ function ellipse(lat: number, lon: number, deg: number, rx: number, ry: number, 
 export function chestParts(t: { lat: number; lon: number; rarity: Rarity; angle?: number }, size: number, o: { wobble?: number; open?: number; bounce?: number } = {}): Part[] {
   const L = LOOK[t.rarity], W = size, D = size * 0.62, deg = (t.angle ?? 0) + (o.wobble ?? 0), b = o.bounce ?? 1, open = o.open ?? 0;
   const P = (part: string, color: string, base: number, height: number, ring: LngLat[]): Part => ({ part, color, base, height, ring });
-  const body = 0.5 * W * b, lift = open * 1.5 * W, lidTop = body + 0.3 * W;
+  const body = 0.5 * W * b, lift = open * 1.5 * W, lidTop = body + 0.17 * W;
   const parts: Part[] = [
     P('shadow', '#1A1430', 0, 0, ellipse(t.lat, t.lon, deg, W * 0.62, D * 0.72, W * 0.1, -D * 0.1)),
     P('body', L.body, 0, body, box(t.lat, t.lon, deg, 0, 0, W, D)),
     P('band', L.band, 0, body + 0.02 * W, box(t.lat, t.lon, deg, -0.3 * W, 0, 0.11 * W, D * 1.05)),
     P('band', L.band, 0, body + 0.02 * W, box(t.lat, t.lon, deg, 0.3 * W, 0, 0.11 * W, D * 1.05)),
     P('rim', L.lock, body * 0.91, body, box(t.lat, t.lon, deg, 0, 0, W * 1.03, D * 1.1)),
-    P('lock', L.lock, body * 0.55, body * 1.02, box(t.lat, t.lon, deg, 0, -D * 0.53, 0.18 * W, 0.08 * D)),
+    P('foot',L.band,0,W*.065,box(t.lat,t.lon,deg,0,0,W*1.04,D*1.06)),
   ];
-  if (open < 1) {
-    parts.push(P('badge', L.lock, lidTop + lift + W * 0.12, lidTop + lift + W * 0.15, star(t.lat, t.lon, W * 0.18)));
-    parts.push(P('lid', L.lid, body + lift, lidTop + lift, box(t.lat, t.lon, deg, 0, 0, W * 1.04, D * 1.05)));
-    parts.push(P('lid', L.lid, lidTop + lift, lidTop + 0.12 * W + lift, box(t.lat, t.lon, deg, 0, 0, W * 0.94, D * 0.62)));
-    parts.push(P('lidband', L.band, body + lift, lidTop + 0.13 * W + lift, box(t.lat, t.lon, deg, -0.3 * W, 0, 0.12 * W, D * 1.07)));
-    parts.push(P('lidband', L.band, body + lift, lidTop + 0.13 * W + lift, box(t.lat, t.lon, deg, 0.3 * W, 0, 0.12 * W, D * 1.07)));
+  for(const side of [-1,1]){
+    parts.push(P('lock',L.lock,body*.51,body*1.1,box(t.lat,t.lon,deg,0,side*D*.55,W*.235,D*.09)));
+    parts.push(P('keyhole','#381D29',body*.62,body*.9,box(t.lat,t.lon,deg,0,side*D*.61,W*.064,D*.05)));
+  }
+  if(open<1){
+    // Stepped curved lid with wraparound brass straps and a recessed lock.
+    for(const [lo,hi,depth] of [[-.17,0,1.04],[0,.087,.91],[.087,.138,.67],[.138,.16,.42]]){
+      const z=lidTop+lift;
+      parts.push(P('lid',L.lid,z+lo*W,z+hi*W,box(t.lat,t.lon,deg,0,0,W*1.025,D*depth)));
+      for(const side of [-1,1])parts.push(P('lidband',L.band,z+lo*W,z+(hi+.012)*W,
+        box(t.lat,t.lon,deg,side*W*.3,0,W*.115,D*(depth+.045))));
+    }
+    parts.push(P('badge',L.lock,lidTop+lift+W*.16,lidTop+lift+W*.18,star(t.lat,t.lon,W*.18)));
   }
   if (L.beam) parts.push(P('beam', L.glow, lidTop, lidTop + L.beam * W, box(t.lat, t.lon, deg, 0, 0, W * 0.45, D * 0.45)));
   return parts;
