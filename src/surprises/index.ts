@@ -890,6 +890,15 @@ function make(h: Host) {
       }:undefined,
       rand: h.rand, now: () => Date.now(), players,   // real time: the two-minute cap and the humming meter are about people, not the simulated clock
       async say(id, more, own) {
+        // The old stop recording promises a prize even when the family passed.
+        // Clear the old clue and the speech indicator before acknowledging them.
+        if(id==='mg_stop'||id==='mg_skip'){
+          sub('');
+          q('.heard').textContent='';
+          q('.txt').textContent='On we go!';
+          if(!h.quiet()&&!h.turnSpeaking?.())await h.lineAudio?.('mg_skip','On we go!');
+          return;
+        }
         if(own&&/^mg_alien_note[0-9]+$/.test(id)){
           topic='';custom=undefined;
           await earthNote(own);

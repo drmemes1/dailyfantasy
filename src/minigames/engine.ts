@@ -315,7 +315,7 @@ export const GAME_MS = 100_000;
 const HOLD_LIMIT = 45_000;   // held this long in total (traffic, a run of turns): wrap up kindly
 const PAUSE_MS = 30_000;     // "pause": wait this long, then ask once whether to carry on
 
-/** Plays one game to the end. Never throws for a failed listen or line; always gives the small prize at least. */
+/** Plays one game to the end. Never throws for a failed listen or line; keeps participation rewards for played rounds. */
 export async function play(h: Host, game: GameDef<any>, item: unknown, o: { rarity: Rarity; key: string; cfg?: Config }): Promise<Played> {
   const cfg = o.cfg ?? DEFAULT_CONFIG, saved = h.saved.get();
   const results: RoundResult[] = [];
