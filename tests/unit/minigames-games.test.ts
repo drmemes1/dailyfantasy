@@ -422,3 +422,29 @@ test('Groo skips the extra captain question when no words came through',async()=
   expect(t.said).not.toContain('mg_alien_reply');
   expect(result?.prize?.set).toBe('earth');
 });
+
+test.each(['tell me more', "I don't know", 'help me'])('Groo uses a matching Earth note for %s, without repeating the question',async request=>{
+  const t=host();
+  t.h.localWords=async()=>request;
+  await play(t.h,GAMES.find(g=>g.id==='alien')!,5,{rarity:'common',key:'learn-dogs'});
+  expect(t.said.filter(id=>id==='mg_alien_5a')).toHaveLength(1);
+  expect(t.said).toContain('mg_alien_note5');
+  expect(t.said).not.toContain('mg_alien_reply');
+  expect(t.said).not.toContain('mg_alien_captain');
+});
+test('a request during the captain follow-up answers once and closes the conversation',async()=>{
+  const t=host(),answers=['they are greeting us','Groo, tell me more!'];
+  t.h.localWords=async()=>answers.shift()??'';
+  await play(t.h,GAMES.find(g=>g.id==='alien')!,5,{rarity:'common',key:'captain'});
+  expect(t.said.filter(id=>id==='mg_alien_reply')).toHaveLength(1);
+  expect(t.said.filter(id=>id==='mg_alien_note5')).toHaveLength(1);
+  expect(t.said).not.toContain('mg_alien_captain');
+});
+test.each(['alien','bingo'])('skipping %s gives no stars, stamp or notebook page',async game=>{
+  const t=host();
+  t.h.localWords=async()=>'skip';
+  const result=await play(t.h,GAMES.find(g=>g.id===game)!,1,{rarity:'common',key:'pass-'+game});
+  expect(result).toMatchObject({ended:'stopped',gems:0,prize:null});
+  expect(t.store().sets?.earth).toBeUndefined();
+  expect(t.store().sets?.crew).toBeUndefined();
+});

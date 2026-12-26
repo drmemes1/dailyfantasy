@@ -107,12 +107,13 @@ alien.pick=ctx=>{
 alien.prize=n=>({kind:'card',set:'earth',id:notes[n-1].id,name:notes[n-1].name+' page',art:'👽',of:notes.length});
 const alienRound=alien.round;
 alien.round=(n,p,ctx)=>{
+  const explanation={clip:'mg_alien_note'+n,text:notes[n-1].note};
   if(ctx.results.length===1&&ctx.results[0].answeredInWords&&!ctx.saved.sets?.earth?.length)return {mode:'family',together:true,level:'easy',hints:[],listenMs:9000,react:text=>{
     const count=text.match(/[a-z]+(?:['’][a-z]+)*/gi)?.length??0;
     return count===3?{caption:'Three words! Ready for the captain.'}:{};
-  },caption:'A message for the captain',prompt:'mg_alien_reply',reveal:'mg_alien_captain'};
+  },explanation,caption:'A message for the captain',prompt:'mg_alien_reply',reveal:'mg_alien_captain'};
   const r=alienRound(n,p,ctx);
-  return r?{...r,caption:'Teach Groo about '+notes[n-1].name.toLowerCase(),react:t=>reaction('alien',n,t)}:null;
+  return r?{...r,explanation,caption:'Teach Groo about '+notes[n-1].name.toLowerCase(),react:t=>reaction('alien',n,t)}:null;
 };
 export const passengerGames=[
   box,

@@ -52,6 +52,7 @@ export const isNight = (at: number) => { const h = new Date(at).getHours(); retu
 
 export function createCollection(o: { bus: EventBus; saved: Saved; rng: Rng; cards: Card[]; now: () => number }): Collection {
   const all = o.cards.slice();
+  let latest = "";
   const byId = new Map(all.map(c => [c.id, c]));
   const book = () => o.saved.get('collection');
   const ownedIn = (cat: Category) => { const b = book().owned; return all.filter(c => c.category === cat && b[c.id]).length; };
@@ -77,11 +78,15 @@ export function createCollection(o: { bus: EventBus; saved: Saved; rng: Rng; car
     unlocked,
     eligible,
     choose(w) {
-      const list = eligible(w);
-      if (!list.length) return null;
+      const pool = eligible(w);
+      if (!pool.length) return null;
+      // First complete the local set. On return visits rotate through the
+      // least-seen cards, without immediately repeating the last discovery.
       const b = book().owned;
-      // New cards three times as likely as ones already in the book; a card's favourite places twice as likely.
-      const weight = (c: Card) => (b[c.id] ? 1 : 3) * (c.often.some(p => w.places.includes(p)) ? 2 : 1);
+      const choices = pool.length>1 ? pool.filter(c=>c.id!==latest) : pool;
+      const least = Math.min(...choices.map(c=>b[c.id]?.finds??0));
+      const list = choices.filter(c=>(b[c.id]?.finds??0)===least);
+      const weight = (c: Card) => c.often.some(p => w.places.includes(p)) ? 2 : 1;
       let r = o.rng.next() * list.reduce((s, c) => s + weight(c), 0);
       for (const c of list) { r -= weight(c); if (r < 0) return c; }
       return list[list.length - 1];
@@ -94,6 +99,7 @@ export function createCollection(o: { bus: EventBus; saved: Saved; rng: Rng; car
       b.owned[cardId] = { first: prev?.first || new Date(o.now()).toISOString().slice(0, 10), finds };
       b.keys = [...b.keys, rewardKey].slice(-1000);
       o.saved.set('collection', b);
+      latest=cardId;
       o.bus.emit({ type: 'COLLECTIBLE_DISCOVERED', collectibleId: cardId, profileIds, rewardKey, duplicate: !!prev, at: o.now() });
       return { card, duplicate: !!prev, finds, rewardKey };
     },

@@ -148,10 +148,13 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 /* ---------- the game ---------- */
 #game{height:100%;display:none;position:relative;overflow:hidden;background:var(--water);color:var(--ink)}
 #map{touch-action:none;position:absolute;inset:0;display:none;background:var(--water)}
-#note{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 200px;background:var(--land)}
-#note svg{width:120px;height:120px}
-#notetitle{font-size:30px;font-weight:800;margin:8px 0 6px}
-#notetext{font-size:20px;color:var(--mute);max-width:40ch}
+#note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px 22vh;background:#a4d2d3 url("assets/adventure/valley.svg") center/cover no-repeat}
+#signal{display:flex;align-items:center;gap:12px;max-width:min(440px,90%);padding:13px 19px;background:#182b41f5;color:white;border-radius:20px;box-shadow:0 5px 16px #132b4424}
+#signal svg{width:44px;height:44px;flex:none}
+#notetitle{font-size:20px;font-weight:800}
+#notetext{font-size:16px;color:#c4f6ed;line-height:1.3}
+#game:is(.asking,.menuopen,.poiopen,:has(#beat.on)) #signal{visibility:hidden}
+@media (prefers-color-scheme:dark){#note{background-color:#506080;background-blend-mode:multiply}}
 #scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .8s;pointer-events:none}
 #game.asking #scrim{opacity:1}
 #car{position:absolute;left:50%;top:58%;width:84px;transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none;display:none;filter:drop-shadow(0 3px 4px rgba(10,12,24,.35));transition:transform 1s linear}
@@ -334,7 +337,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
 
 <div id="game">
   <!-- shown when the map cannot be: waiting for location, map turned off, or a screen without 3D -->
-  <div id="note"><svg><use href="#fox"/></svg><div id="notetitle">Finding the car…</div><div id="notetext">Treasures still come as you drive.</div></div>
+  <div id="note"><div id="signal"><svg><use href="#fox"/></svg><div><div id="notetitle">Finding the car…</div><div id="notetext">Play continues without the map.</div></div></div></div>
   <div id="map"></div>
   <!-- the family car, seen from above, pointing the way the car is going -->
   <canvas id="car" aria-hidden="true"></canvas>
@@ -433,7 +436,7 @@ loadSaved();E.saved.ready.then(loadSaved);   // at once from the old keys, then 
 
 const miles=(a,b)=>{const R=3958.8,r=Math.PI/180,dLa=(b.la-a.la)*r,dLo=(b.lo-a.lo)*r,x=Math.sin(dLa/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 function remaining(){
-  if(spot&&pos)return{rem:miles(pos,{la:spot.lat,lo:spot.lon}),span:Math.max(.05,spot.d0)};
+  if(spot&&pos&&E.world.status().usable)return{rem:miles(pos,{la:spot.lat,lo:spot.lon}),span:Math.max(.05,spot.d0)};
   return{rem:Math.max(0,nextAt-dist),span:Math.max(.01,nextAt-prevAt)};
 }
 // Everything Juniper can say or show comes from the content bundle (content.js). D keeps the shapes the game already uses.
@@ -451,8 +454,9 @@ const PLAIN={bridge:'A bridge',river:'A river',lake:'A lake',coast:'The coast',f
 function draw(){
   const {rem,span}=remaining();
   $('#fill').style.width=Math.max(0,Math.min(100,100*(1-rem/span)))+'%';
-  $('#left').textContent=S.round()?'Treasure time!':rem<.1?'Almost there':rem.toFixed(1)+' mi';
-  $('#nextname').textContent=here.town?'Near '+here.town:'Wherever we go';
+  const gps=E.world.status().usable;
+  $('#left').textContent=S.round()?'Treasure time!':!gps?'':rem<.1?'Almost there':rem.toFixed(1)+' mi';
+  $('#nextname').textContent=!gps?'Family adventure':mapOn&&here.town?'Near '+here.town:'Wherever we go';
   $('#nstars').textContent=E.wallet.balance();$('#nspot').textContent=spotted;
 }
 const say=(t,kind)=>{
@@ -893,7 +897,7 @@ function tick(){
   $('#gpshint').hidden=want!=='map'||!Tiles.loading();
   if(want==='note'){
     const [t,x]=!mapOn?['The map is off','Treasures still come as you drive. Turn the map on from the start screen.']
-      :!gps?[loc.source==='denied'?'Location is blocked':'Finding the car…',loc.reason+' Treasures still come as you drive.']
+      :!gps?[loc.source==='denied'?'Location is blocked':'Finding the car…','Play continues without the map.']
       :outside?['Beyond the street map','GPS is local. Keep playing together as you travel.']
       :Tiles.failed()?['Map unavailable','Games continue. Reload when parked with a connection.']
       :WorldMap.why()?['No map on this screen','The map could not be shown here ('+WorldMap.why()+'). Treasures still come as you drive.']
@@ -1073,7 +1077,12 @@ async function start(route,auto=false,quick=false){
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   lastTick=T();setInterval(tick,1000);   // keep the map and status up to date while Juniper says hello
   // welcomeTiers: greetings by tier (welcome.js), so families aren't told the same thing every trip; otherwise the introduction
-  say('Saying hello');await chime();if(!(Flags.on('welcomeTiers')&&await GrooEngine.loadWelcome().then(w=>w.greet(clip,quick),()=>0)))await clip('intro');if(!quick)await Together.rollCall();say('Watching for treasure');
+  say('Saying hello');await chime();
+  const greeting=Flags.on('welcomeTiers')&&await GrooEngine.loadWelcome().then(w=>w.greet(clip,quick),()=>0);
+  if(!greeting)await clip('intro');
+  // Don't stack a second introduction on top of the tutorial or a personal greeting.
+  if(!quick&&(!greeting||greeting==='early'||greeting==='returning'))await Together.rollCall();
+  say('Watching for treasure');
   if(!spot){prevAt=dist;nextAt=dist+FIRST}  // count the first stretch from the end of the welcome
   lastT=T()-20000;beatEnded();beatGap/=2;S.ready();   // the first beat comes half a gap after the welcome
   // Hey Groo: only with the owner's tester-car pass on this device (tester.html), and on-device listening.

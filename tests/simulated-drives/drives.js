@@ -79,6 +79,7 @@ module.exports = [
     const p = await open(b, U, '?sim=none&speed=20'); await startTrip(p);
     await p.waitForTimeout(3000);
     c.ok(await p.isVisible('#note'), 'a note explains there is no location');
+    c.ok(!/ mi$/.test(await p.textContent('#left')) && !/^Near /.test(await p.textContent('#nextname')), 'no invented distance or town when playing by time');
     c.ok(!(await p.isVisible('#menubtn')), 'no the parked menu without location');
     const got = await p.waitForFunction(() => found.length >= 1 && !Groo.engine.session.busy(), null, { timeout: 120000 }).then(() => true, () => false);
     c.ok(got, 'a treasure still comes');
