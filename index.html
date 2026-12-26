@@ -438,7 +438,8 @@ function remaining(){
 }
 // Everything Juniper can say or show comes from the content bundle (content.js). D keeps the shapes the game already uses.
 async function loadContent(){
-  await Promise.all([Content.load(),Flags.load()]);
+  // Home already validated the pack and applied the flags. Retry only a missing pack.
+  if(!Content.version())await Content.load();
   const tier=i=>DT[i.difficulty]||(i.ages.includes('4-6')?'e':i.ages.includes('7-10')?'b':'g');   // older cached content has only ages
   D.questions=Content.query('trivia').map(i=>({id:i.id,tier:tier(i),topic:i.topic,q:i.text,a:i.answer,accept:i.accept||[],s:i.fact,place:i.place&&i.place.kind,vq:i.voice.ask,va:i.voice.answer}));
   D.missions=Content.query('kindness').map(i=>({text:i.text,clip:i.voice.say}));

@@ -75,7 +75,7 @@ const Book = (() => {
   function close() { if (S.panel() === 'book') S.closePanel(); $('#game').classList.remove('bookopen'); if (!S.round()) say('Watching for treasure'); }
 
   async function init() {
-    await Promise.all([Flags.load(), Content.load(), E.saved.ready]);
+    await homeReady;   // share the same validated pack and settings as Home
     if (!on()) return;
     $('#mbook').style.display = '';
     $('#bookclose').onclick = close;

@@ -91,6 +91,10 @@ module.exports = [
     await p.click('#quickride');
     await p.waitForSelector('#game');
     c.ok(!await p.evaluate(()=>Family.riders().length)&&!await p.isVisible('#parkwait'),'one tap to a guest game');
+    await p.waitForFunction(()=>D.questions.length>0);
+    const counts=await p.evaluate(()=>['content/bundle.json','flags.json','rides.json'].map(path=>
+      performance.getEntriesByName(new URL(path,location.href).href,'resource').length));
+    c.ok(counts.every(n=>n===1),'Play reuses the question pack, settings and rides from Home '+counts.join(','));
     c.ok(![...p.hosts].some(h=>/tesla/.test(h))&&!p.errs.length,'no Tesla provider or script errors');
     await p.close();
   }],
