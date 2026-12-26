@@ -342,7 +342,7 @@ button.soft{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border
   <div class="pill" id="status"><span class="av"><svg><use href="#fox"/></svg></span><span class="dot"></span><span class="t"><small>Juniper</small><span id="jtext">Getting ready</span></span></div>
   <div class="pill" id="counts">
     <span><svg class="ico" role="img" aria-label="Stars" style="color:var(--amberInk)"><use href="#i-star"/></svg><span id="nstars">0</span></span>
-    <span><svg class="ico" role="img" aria-label="Things spotted" viewBox="0 0 40 40" style="stroke:none"><use href="#spark"/></svg><span id="nspot">0</span></span>
+    <span><svg class="ico" role="img" aria-label="Things spotted" viewBox="0 0 32 32" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round"><path d="M2 20 7 7h5l2 7h4l2-7h5l5 13M14 19h4"/><circle cx="8" cy="20" r="6"/><circle cx="24" cy="20" r="6"/></svg><span id="nspot">0</span></span>
   </div>
   <div id="next"><div class="row"><div class="t"><small>Next treasure</small><span id="nextname">Wherever we go</span></div><span id="left">&nbsp;</span></div><div id="bar"><div id="fill"></div></div></div>
   <button id="enableaudio" class="soft" hidden style="position:absolute;right:18px;top:154px;z-index:8">Enable sound</button>
@@ -1022,7 +1022,7 @@ async function start(route,auto=false,quick=false){
     hear:(ms,f)=>mic&&!micSilent?mic.window({waitMs:ms,record:false,age:'4-6',onLevel:f}).then(h=>{micSilent=!!h.silentMic;return h.spoke}):Promise.resolve(null),   // loudness only
     miles:()=>dist,gems:(k,n,r,ref)=>E.wallet.apply({rewardKey:k,amount:n,reason:r,ref}).ok,   // stars
     // map treasures: the position is used now, never kept
-    missionRound:()=>guidance?.round(),chestQuestion:(id,scene)=>treasure({id,scene}),
+    parked,missionRound:()=>guidance?.round(),chestQuestion:(id,scene)=>treasure({id,scene}),
     position:()=>real()&&pos&&mapOn?{lat:pos.la,lon:pos.lo}:null,placesNear:(la,lo,m)=>Tiles.poisNear(la,lo,m),map:WorldMap,
     mapTreasures:()=>E.saved.get('surprises').treasures||'everywhere',treasureConfig:()=>Content.config('treasures'),v:()=>voice})).catch(e=>console.error(e));
   void places.then(data=>{if(data){PL=data;Tiles.setPlaces(PL)}});
