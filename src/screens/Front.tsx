@@ -13,7 +13,7 @@ import { modes, type Plan } from '../minigames/modes';
 // what is kept) stay in family.js, garage.js and the saved-data store.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Planner } from '../navigation/Planner';
-import type { Route } from '../navigation/route';
+import type { Destination } from '../navigation/route';
 import type { Fix } from '../engine/world';
 import { Moments } from './Moments';
 
@@ -52,7 +52,7 @@ export type HomeProps = RiderChoices & {
   onGarage: () => void;
   onPlay: () => void;
   mapOff?: boolean;
-  onGuide?: (route: Route) => void;
+  onGuide?: (route: Destination) => void;
   currentFix?: () => Fix | null;
   onGrownUps: () => void;
 };
@@ -384,7 +384,7 @@ export function Home(p: HomeProps) {
       <div className="fr-side">
         <div className="fr-launch">
           <button id="play" type="button" className="fr-play" onClick={p.onPlay}>Let's play<small>{p.mapOff?'Map off':'Follow on map'}</small></button>
-          {p.onGuide && <button id="directions" type="button" onClick={()=>plan(true)}>GPS<small>{p.mapOff?'Route with map':'Set destination'}</small></button>}
+          {p.onGuide && <button id="directions" type="button" onClick={()=>plan(true)}>Finish line<small>Pick a place</small></button>}
         </div>
         <VoiceCheck/>
         {!!p.fieldNotes?.length&&<FieldNotes lines={p.fieldNotes}/>}
@@ -514,7 +514,7 @@ export function GrownUps(p: GrownUpsProps) {
         {p.mic && p.onAutoMic && <AutoMicrophone on={!!p.autoMic} change={p.onAutoMic}/>}
         {p.mic && p.checkVoice && <AnswerCheck check={p.checkVoice} />}
         {p.mic && p.loadPhone && <PassengerPhone load={p.loadPhone}/>}
-        {p.silly != null && <div className="fr-row"><span className="t"><b>Fart jokes</b><small>Allow an occasional loud toot between games. Off during directions and quiet time.</small></span>
+        {p.silly != null && <div className="fr-row"><span className="t"><b>Fart jokes</b><small>Allow an occasional loud toot between games. Off during quiet time.</small></span>
           <Switch id="sillyon" on={p.silly} set={p.onSilly} label="Fart jokes" /></div>}
         {p.treasures != null && <div className="fr-row"><span className="t"><b>Map treasures</b><small>Chests and stars at real public places like parks and libraries. Pass close by to collect one, moving or parked. Missing one costs nothing.</small></span>
           <Seg label="Map treasures" value={p.treasures} set={p.onTreasures} list={[{ id: 'off', text: 'Off' }, { id: 'nearby', text: 'Nearby only' }, { id: 'everywhere', text: 'Everywhere' }]} /></div>}
@@ -528,7 +528,7 @@ export function GrownUps(p: GrownUpsProps) {
       </div>
       <div className="fr-card">
         <h2>Map</h2>
-        <div className="fr-row"><span className="t"><b>Show the storybook map</b><small>The map is drawn from OpenStreetMap pieces fetched from OpenFreeMap, which tells their servers roughly where you are. No names or accounts are sent, and your treasures stay on this device. Turn off to play without the map.</small></span>
+        <div className="fr-row"><span className="t"><b>Show the storybook map</b><small>GPS stays on your device. Everyone gets the same OpenStreetMap download (about 32 MB) covering Westfield to Brooklyn and the Golden Gate demo. Outside it, games continue without streets.</small></span>
           <Switch id="mapon" on={p.map} set={p.onMap} label="Show the storybook map" /></div>
         <div className="fr-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}><span className="t"><b>Map detail</b></span>
           <Seg label="Map detail" value={p.detail} set={p.onDetail} list={[{ id: 'auto', text: 'Automatic' }, { id: 'full', text: 'Full' }, { id: 'simple', text: 'Simple' }]} />
@@ -575,13 +575,14 @@ export function FirstVisit(p: FirstVisitProps) {
       {step === 1 ? <>
         <div style={{display:'flex',alignItems:'center',gap:14}}><Groo/><div><h2>Hi, I’m Groo!</h2>
           <p className="fr-small">I flew here from another planet. Juniper’s our guide. Who can teach me about Earth?</p></div></div>
-        <p className="fr-small">Set up while parked. Next, choose a free ride or turn-by-turn navigation.</p>
+        <div className="fr-btns">{p.skip&&<button id="quickride" type="button" className="go" onClick={p.skip}>Play now as guests</button>}</div>
+        <p className="fr-small">Or add an explorer while parked</p>
         <label>First name or nickname
           <input type="text" id="fvname" maxLength={20} autoComplete="off" spellCheck={false} value={name} onChange={e => setName(e.target.value)} /></label>
         <div className="fr-chips av" role="group" aria-label="Avatar">{p.avatars.map(a =>
           <button key={a.id} type="button" aria-label={a.id} aria-pressed={a.id === avatar} onClick={() => setAvatar(a.id)}><img src={a.img} alt="" /></button>)}</div>
         <p className="fr-small">Names stay in this browser and are never sent anywhere.</p>
-        <div className="fr-btns"><button id="fvnext" className="go" type="button" disabled={!name.trim()} onClick={() => setStep(2)}>Next</button>{p.skip&&<button type="button" onClick={p.skip}>Continue as guest</button>}</div>
+        <div className="fr-btns"><button id="fvnext" className="go" type="button" disabled={!name.trim()} onClick={() => setStep(2)}>Next</button></div>
       </> : <>
         <h2>Pick a ride</h2>
         <div className="fr-rides" role="group" aria-label="Rides">{p.shapes.map(s =>

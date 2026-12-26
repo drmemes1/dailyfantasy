@@ -1,22 +1,53 @@
-# Optional GPS directions
+# Local map and finish lines
 
-While parked, a grown-up can type in **Where to?** on the map or open GPS from Home. Allow online directions for this trip to get a dropdown after three characters. Pick a place, review the route and start guidance. Spoken turns require a local English voice. Follow posted signs. The game works without directions.
+Use **Play now as guests** to start without setting up profiles. A ride can
+start without a finish line, microphone, GPS fix or map download. The browser
+still controls access to GPS, the microphone and sound playback. Motion
+switches the front screen to passive play. Set up a finish line while parked.
 
-## What leaves the device
+## What the family sees
 
-After consent, Photon receives partial searches for suggestions. Selecting a result sends the start and destination directly to the chosen provider. Standard directions use FOSSGIS OSRM, exclude live traffic and pause off route. See [Photon](https://github.com/komoot/photon) and [FOSSGIS](https://routing.openstreetmap.de/about.html) for public service limits. Arrange dedicated capacity before broad rollout.
+Type at least three letters of a town, park or landmark and pick a match.
+The game shows straight-line distance. Play three rounds together for three
+bonus stars once per ride. Driving speed, distance and the route taken do
+not affect the award. Two accurate nearby fixes at least four seconds apart
+trigger a welcome. Cancelling or leaving clears the destination.
 
-Live GPS is a second opt-in, off by default. It uses TomTom Routing for the initial trip and sends the current position and destination again for traffic updates and missed turns. Either can change the route automatically. Orange and red sections show reported delays on the selected route. The ETA already includes traffic. Coverage varies.
+Use the vehicle's navigation for routing, turns and traffic. The game has no
+online routing, traffic updates, automatic rerouting, address lookup or Tesla
+destination import. Map coverage includes the Westfield to Brooklyn area and
+a Golden Gate demo area. Beyond the atlas, or without a usable fix, play
+continues without a street map. The map needs a modern browser with gzip
+DecompressionStream support and a connection for the first download.
 
-Provider requests bypass Groo servers and Supabase. Providers can log requests, including IP addresses, and repeated fixes can reveal a journey. OpenFreeMap sees the approximate area requested for tiles. Guided trips use in-memory tiles and skip place and travel journal writes. Normal game progress remains. Ending guidance, arrival or leaving the page stops updates. Existing device history is unaffected.
+## Data flow
 
-## Configuration
+* tiles.js fetches one fixed atlas (about 33 MB) from Groo. The browser indexes
+  the entire file in memory and decompresses individual tiles on demand.
+  MapLibre and the gameplay engine share it. No external tile service, tile URL
+  parameters or byte ranges identify the player's position.
+* The local picker searches the same static place index for everyone (about
+  3.6 MB uncompressed). GPS, typed text and destination stay in memory.
+  Distance, ranking and arrival checks run on the device. The wallet stores
+  the bonus without coordinates or place names.
+* Groo's web host still receives normal web requests including an IP address.
+  Browser caching can save bandwidth on repeat rides. A cached atlas alone
+  does not guarantee a fully offline game. Studio's editorial preview of
+  published landmarks is separate from the player map.
 
-Leave VITE_TOMTOM_ROUTING_KEY unset to hide Live GPS. Use a dedicated browser key restricted to Routing API and the exact deployment domain. Vite embeds it in public JavaScript. Never use an unrestricted or private key. Set it in the Vercel target environment and rebuild. Verify domain restrictions, evaluation terms, attribution, quotas and billing before rollout. No Location History API or traffic tile service is needed.
+## Rebuilding the map
 
-## Vehicle checks
+Run `python tools/atlas.py CACHE` with mapbox-vector-tile installed. The
+builder reads cached PBFs or downloads a fixed public OpenFreeMap snapshot
+at zooms 9 through 14. If retiring a snapshot, update the URL and provenance.
+Each record contains three little-endian uint16 values (z, x, y), a
+little-endian uint32 compressed length and the gzip-compressed MVT. The place
+index stores name, kind, longitude and latitude. Keep the tile bounds in
+tiles.js and map.js in sync with the builder.
 
-- Confirm no TomTom requests before opt-in or during standard guidance. Check search, spoken turns, delay and map on a parked device.
-- Expect traffic refresh after five minutes when at least 350 m from the next turn. A missed turn requires three distinct accurate fixes spanning at least six seconds. Backgrounding cancels pending updates.
-- Simulate poor GPS, offline operation and recovery. Failed updates retain the prior route and back off. No automatic provider switch.
-- End guidance while parked and check that a new trip requires fresh consent. Verify on the actual Tesla with a passenger observing. Browser tests alone cannot establish vehicle compatibility.
+Run `python tools/relief.py CACHE` with NumPy, SciPy and Pillow for the
+regional shaded relief. See [credits and licensing](../assets/atlas/LICENSE.txt).
+Version changed files with new URLs before release to avoid stale cached data.
+Check a fresh load, an out-of-area fix and the network log for two distant
+points. Neither place names nor coordinates should be part of search or tile
+requests. See also [in-car checks](TESLA_CHECK.md).

@@ -1,10 +1,6 @@
-// Direct browser calls only. The build may contain a public, Routing-only,
-// origin-restricted key. No trip data is sent to Groo or written to storage.
 import {parseRoute, valid, type Destination, type Point, type Route} from './route';
 import type {Fix} from '../engine/world';
 
-const key = import.meta.env.VITE_TOMTOM_ROUTING_KEY?.trim();
-export const available = !!key;
 export type Traffic = {start:number; end:number; color:string};
 export type Live = {destination:Destination; checked:number; delay:number; sections:Traffic[]};
 type Turn = {pointIndex:number; travelTimeInSeconds:number; instructionType:string; message:string};
@@ -54,14 +50,7 @@ export function parseLive(destination:Destination, data:Result, now=Date.now()):
 }
 
 export async function trafficRoute(start:Point,destination:Destination,signal:AbortSignal):Promise<Route>{
-  if(!key||!valid(start)||!valid(destination.point)||signal.aborted)throw Error('Live GPS unavailable');
-  const coords=[start,destination.point].map(([x,y])=>y.toFixed(5)+','+x.toFixed(5)).join(':');
-  const url=new URL('https://api.tomtom.com/routing/1/calculateRoute/'+coords+'/json');
-  url.search=new URLSearchParams({traffic:'true',routeType:'fastest',travelMode:'car',instructionsType:'text',
-    language:'en-US',sectionType:'traffic',key}).toString();
-  const response=await fetch(url,{signal,cache:'no-store',credentials:'omit',referrerPolicy:'origin',redirect:'error'});
-  if(!response.ok)throw Error('Traffic unavailable');
-  return parseLive(destination,(await response.json()).routes[0]);
+  throw Error('External routing disabled');
 }
 
 export function delayLabel(seconds:number){

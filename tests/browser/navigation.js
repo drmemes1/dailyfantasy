@@ -1,58 +1,31 @@
 const {open, home} = require('./lib');
-module.exports = [['trip GPS consent and cleanup', async (b,U,c) => {
+module.exports = [['private finish line and cleanup',async(b,U,c)=>{
   const calls=[];
-  const p=await open(b,U,'',{before:async page=>{
-    await page.route('https://photon.komoot.io/**', r=>{
-      calls.push(r.request().url());
-      return r.fulfill({json:{features:[{properties:{name:'Example Pier'},geometry:{coordinates:[-122.4743,37.812]}}]}});
-    });
-    await page.route('https://routing.openstreetmap.de/**', r=>{
-      calls.push(r.request().url());
-      const steps=[{maneuver:{type:'depart'},duration:90,geometry:{coordinates:[[-122.4743,37.8063],[-122.4743,37.812]]}},
-        {maneuver:{type:'arrive'},duration:0,geometry:{coordinates:[[-122.4743,37.812]]}}];
-      return r.fulfill({json:{routes:[{legs:[{steps}]}]}});
-    });
-  }});
-  try {
-    await home(p); await p.click('#directions'); await p.fill('#destination','Example Pier');
-    await p.press('#destination','Enter');
-    c.ok(!calls.length && await p.isDisabled('.fr-form .go'),'no requests before opt-in');
-    await p.check('#gpsconsent');await p.click('.fr-form .go');
-    await p.click('.fr-form .fr-link',{timeout:5000});
-    await p.getByText('Start guided ride').click({timeout:12000});
-    await p.waitForFunction(()=>document.querySelector('#guidance')?.textContent.includes('ETA'),null,{timeout:20000});
-    c.ok(calls.length===2 && !calls[0].includes('37.806') && !calls[1].includes('Example'),'only search text to Photon and coordinates to OSRM');
+  const p=await open(b,U,'',{before:page=>page.route('https://**',r=>{
+    calls.push(r.request().url());return r.abort();
+  })});
+  try{
+    await home(p);await p.click('#directions');await p.fill('#destination','Brooklyn');
+    await p.click('#place-0');await p.getByText('Start mission').click();
+    await p.waitForFunction(()=>document.querySelector('#guidance')?.innerText.includes('direct'));
+    c.ok(!calls.length&&!await p.$('#gpsconsent'),'no external requests or online opt-in');
+    await p.evaluate(()=>{guidance.round();guidance.round();guidance.round();});
+    await p.waitForFunction(()=>document.querySelector('#guidance')?.innerText.includes('+3 stars'));
     await p.click('#menubtn');await p.click('#endroute');
-    c.ok(!await p.$('#guidance') && !await p.$('#destination') && !await p.evaluate(()=>JSON.stringify(localStorage).includes('Example Pier')),'end clears guidance and destination');
-    c.ok(await p.isVisible('#game #map-destination'),'destination search sits on the parked map');
-    await p.click('#map-destination');
-    c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination'),'in-game GPS starts fresh');
-    await p.fill('#destination','Example Pier');
-    await p.check('#gpsconsent');
+    c.ok(!await p.$('#guidance')&&!await p.evaluate(()=>JSON.stringify(localStorage).includes('Brooklyn')),'no destination retained');
+    await p.click('#map-destination');await p.fill('#destination','Golden Gate Bridge');
     await p.waitForSelector('#game #place-0');
-    const field=await p.locator('#destination').boundingBox(), list=await p.locator('#gps-options').boundingBox();
-    c.ok(list.y>=field.y+field.height && list.y<field.y+field.height+15 && !await p.$('dialog[open]'),'matches drop directly below the map field without opening a dialog');
-    await p.click('#place-0');
-    await p.getByText('Start guided ride').click();
+    const field=await p.locator('#destination').boundingBox(),list=await p.locator('#gps-options').boundingBox();
+    c.ok(list.y>=field.y+field.height && list.y<field.y+field.height+15,'dropdown sits beneath search');
+    await p.click('#place-0');await p.getByText('Start mission').click();
     await p.waitForSelector('#guidance');
-    c.ok(calls.length===4 && !await p.isVisible('#ridegps') && !await p.$('#destination'),'parked GPS starts guidance in the same ride');
     await p.click('#menubtn');await p.click('#endroute');
-    await p.click('#ridegps');await p.fill('#destination','Example Pier');
+    await p.click('#map-destination');await p.fill('#destination','Westfield');
     await p.evaluate(()=>E.world.push({lat:pos.la,lon:pos.lo,speed:12,heading:90,accuracy:7,at:T()}));
-    c.ok(!await p.$('#destination') && !await p.isVisible('#ridegps') && !p.errs.length,'motion dismisses planning and locks GPS controls');
-    calls.length=0;
-    await p.reload();await home(p);
-    await p.evaluate(()=>{window.carReads=0;window.GrooTeslaImport=()=>async()=>{
-      window.carReads++;return {lat:37.812,lon:-122.4743,destination:'Mock destination'};
-    };});
-    await p.click('#directions');
-    c.ok(!await p.isChecked('#gpsconsent') && !await p.inputValue('#destination') && calls.length===0,'consent and destination reset');
-    const useCar=p.getByText('Use Tesla destination');
-    c.ok(!await useCar.count()&&!await p.evaluate(()=>window.carReads),'linked car is never queried on open');
-    await p.check('#gpsconsent');await useCar.click();
-    await p.getByText('Start guided ride').waitFor({timeout:12000});
-    c.ok(await p.evaluate(()=>window.carReads===1)&&calls.length===1&&calls[0].includes('routing.openstreetmap.de')&&!calls[0].includes('Mock'),'explicit import previews coordinates without searching for the name');
-  } finally {await p.close();}
+    c.ok(!await p.$('#destination')&&!await p.isVisible('#ridegps')&&!p.errs.length,'motion dismisses planning');
+    await p.reload();await home(p);await p.click('#directions');
+    c.ok(!await p.inputValue('#destination')&&!calls.length,'fresh search on reload, zero third-party requests');
+  }finally{await p.close();}
 }]];
 module.exports.push(['Garage wrap purchase',async(b,U,c)=>{
   const p=await open(b,U,'?sim=park&flags=economy',{viewport:{width:390,height:844}});
@@ -158,30 +131,20 @@ module.exports.push(['Answer timing and interrupted prompts',async(b,U,c)=>{
   }finally{await p.close();}
 }]);
 
-module.exports.push(['Consent-gated destination autocomplete',async (b,U,c)=>{
-  const calls=[];
-  const p=await open(b,U,'?flags=-onDeviceListening',{viewport:{width:390,height:844},before:async page=>{
-    await page.route('https://photon.komoot.io/**',r=>{
-      const u=new URL(r.request().url());
-      calls.push(u.searchParams.get('q'));
-      const features=['Pier 39','Pier 39','Pier 41'].map(name=>({properties:{name,city:'San Francisco',state:'California'},geometry:{coordinates:[-122.41,37.81]}}));
-      return r.fulfill({json:{features}});
-    });
-  }});
+module.exports.push(['on-device place search',async(b,U,c)=>{
+  const p=await open(b,U,'?flags=-onDeviceListening',{viewport:{width:390,height:844}});
   try{
     await home(p);await p.click('#directions');
-    await p.fill('#destination','Pier');await p.waitForTimeout(550);
-    c.ok(!calls.length,'typing without consent sends nothing');
-    await p.check('#gpsconsent');
+    const urls=[];p.on('request',r=>urls.push(r.url()));
     await p.fill('#destination','Pier 3');await p.fill('#destination','Pier 39');
     await p.waitForSelector('#place-0');
-    c.ok(calls.join()==='Pier 39' && await p.locator('#gps-options button').count()===2,'one request after typing stops, duplicates removed');
+    c.ok((await p.innerText('#place-0')).includes('Pier 39')&&!urls.some(u=>/pier/i.test(u)),'typed terms stay in memory');
     await p.press('#destination','ArrowDown');
-    c.ok(await p.getAttribute('#destination','aria-activedescendant')==='place-0','keyboard highlights the first result');
+    c.ok(await p.getAttribute('#destination','aria-activedescendant')==='place-0','keyboard highlights first match');
     await p.press('#destination','Escape');
     c.ok(!await p.isVisible('#gps-options'),'Escape closes the dropdown');
-    await p.fill('#destination','Pier 41');await p.uncheck('#gpsconsent');await p.waitForTimeout(1250);
-    c.ok(calls.length===1&&!p.errs.length,'revoking consent cancels a queued search');
+    await p.fill('#destination','Westfield');await p.waitForSelector('#place-0');
+    c.ok(urls.filter(u=>u.includes('places-v1.json')).length===1&&!p.errs.length,'one fixed index across searches');
   }finally{await p.close();}
 }]);
 
@@ -327,25 +290,14 @@ module.exports.push(['Auto ride microphone reuses only an explicit device opt-in
   }finally{await p.close();}
 }]);
 
-module.exports.push(['manual backup search after place lookup fails',async(b,U,c)=>{
-  const calls=[];
-  const p=await open(b,U,'',{before:async page=>{
-    await page.route('https://photon.komoot.io/**',r=>r.fulfill({status:503,json:{}}));
-    await page.route('https://nominatim.openstreetmap.org/**',r=>{
-      calls.push(new URL(r.request().url()));
-      return r.fulfill({json:[{display_name:'Pure Hockey, Exampletown',lon:'-122.47',lat:'37.8'}]});
-    });
-  }});
+module.exports.push(['unavailable local search never contacts remote providers',async(b,U,c)=>{
+  const p=await open(b,U,'',{before:page=>page.route('**/places-v1.json',r=>r.fulfill({status:503,json:{}}))});
   try{
     await home(p);await p.click('#directions');await p.fill('#destination','pure hockey');
-    await p.check('#gpsconsent');await p.click('.fr-form .go');
-    const backup=p.getByText('Search OpenStreetMap instead');
-    await backup.waitFor({timeout:6000});
-    c.ok(!calls.length,'backup waits for explicit selection');
-    await backup.click();await p.waitForSelector('#place-0',{timeout:6000});
-    c.ok(calls.length===1 && calls[0].searchParams.get('q')==='pure hockey' &&
-      !calls[0].search.includes('37.806') && (await p.innerText('#place-0')).includes('Pure Hockey'),
-      'manual backup returns business matches without sending GPS');
+    await p.getByText('Map index unavailable.',{exact:false}).waitFor({timeout:6000});
+    c.ok(![...p.hosts].some(h=>h&&h!==new URL(U).host),'failure stays local');
+    await p.click('.fr-form button:has-text("Cancel")');
+    c.ok(await p.isVisible('#play'),'normal play remains available');
   }finally{await p.close()}
 }]);
 

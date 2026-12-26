@@ -105,3 +105,10 @@ describe('mini-game rules', () => {
     expect(s.riders.mia1.tours).toEqual({ garage: 5 });
   });
 });
+
+test('a quick guest ride greets once without marking the tutorial heard',()=>{
+  const p=planWelcome(emptySeen(),[],LINES,T0,rand,true);
+  expect(clips(p)).toEqual([expect.stringMatching(/^w_first/)]);
+  expect(Object.values(p.seen.riders)[0].howto).toBeUndefined();
+  expect(p.seen.family.last?.howto).toBeUndefined();
+});

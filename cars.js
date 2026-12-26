@@ -7,7 +7,7 @@ const Cars = (() => {
   const SHAPES = [['sedan', 'Swift', 'Sedan'], ['hatch', 'Pebble', 'Hatchback'], ['suv', 'Roamer', 'SUV'], ['pickup', 'Timber', 'Pickup'], ['van', 'Wander', 'Van']].map(([id, name, kind]) => ({ id, name, kind, status: 'ready' }));
   let loaded = null;
   function load() {
-    return loaded || (loaded = fetch('rides.json').then(r => r.json()).then(d => {
+    return loaded || (loaded = fetch('rides.json', { signal: globalThis.AbortSignal?.timeout?.(4000) }).then(r => r.json()).then(d => {
       const list = (d.rides || []).filter(r => /^[a-z0-9]+$/.test(r.id || '') && r.name);
       if (list.length) SHAPES.splice(0, SHAPES.length, ...list.map(r => ({ id: r.id, name: r.name, kind: r.kind || '', status: r.status === 'soon' ? 'soon' : 'ready', mapWidth: +r.mapWidth || 84, price: Math.max(0, parseInt(r.price, 10) || 0) })));
     }).catch(() => {}));

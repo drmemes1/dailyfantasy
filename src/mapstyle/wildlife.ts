@@ -42,7 +42,7 @@ export function art(kind: Visitor) {
 }
 
 // A symbol or any unrecognised overlay (including the route) reserves the space.
-const ground = new Set(['meadow','flowers','wood','park','trees-park','trees-landcover','district','garden','land']);
+const ground = new Set(['meadow','flowers','wood','park','trees-park','trees-landcover','relief','district','garden','land']);
 export function clearGround(ids:string[]) { return ids.every(id=>ground.has(id)); }
 export function species(night:boolean, roll:number):Visitor {
   return roll < .05 ? 'silver' : roll < .55 ? (night ? 'owl' : 'fox') : 'hare';

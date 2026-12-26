@@ -412,3 +412,13 @@ test('a family can fill the Skyline patch without a mic, retaining collectables 
   }
   expect(t.store().sets).toMatchObject({orbit:['pilot'],crew:['alien','bingo','rather','box','guardian'],earth:['pizza'],box:['key'],guardians:['guardian']});
 });
+
+test('Groo skips the extra captain question when no words came through',async()=>{
+  const t=host();
+  t.h.localWords=async()=>'';
+  const result=await openChest(t.h,{rarity:'common',game:'alien',key:'short-earth'});
+  expect(result?.ended).toBe('finished');
+  expect(result?.results).toHaveLength(1);
+  expect(t.said).not.toContain('mg_alien_reply');
+  expect(result?.prize?.set).toBe('earth');
+});

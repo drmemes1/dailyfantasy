@@ -26,9 +26,9 @@ const lines = (): WelcomeLine[] => (typeof Content === 'undefined' ? [] : Conten
 let off: (() => void)[] = [];
 
 /** Greets the family by tier, counts the trip, and starts counting this trip's stars, cards and places for next time. */
-export async function greet(clip: (id: string) => Promise<void>): Promise<string> {
+export async function greet(clip: (id: string) => Promise<void>, quick=false): Promise<string> {
   const E = env(), riders = today(), g = E.rng.fork('welcome');   // seeded: a replayed drive greets the same way
-  const plan = planWelcome(seen(E.saved), riders, lines(), E.clock.now(), () => g.next());
+  const plan = planWelcome(seen(E.saved), riders, lines(), E.clock.now(), () => g.next(),quick);
   E.saved.set('seen', plan.seen);
   off.forEach(f => f());
   const add = (what: 'stars' | 'cards' | 'places') => E.saved.set('seen', tally(seen(E.saved), what));

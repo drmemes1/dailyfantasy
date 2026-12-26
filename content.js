@@ -11,7 +11,7 @@ const Content = (() => {
   let bundle = null, byId = new Map(), byType = new Map(), from = 'none';
 
   const sources = [
-    { name: 'bundled', fetch: () => fetch('content/bundle.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('bundle ' + r.status); return r.json(); }) },
+    { name: 'bundled', fetch: () => fetch('content/bundle.json', { cache: 'no-cache', signal: globalThis.AbortSignal?.timeout?.(9000) }).then(r => { if (!r.ok) throw new Error('bundle ' + r.status); return r.json(); }) },
     // Later: { name: 'published', fetch: () => fetch(PUBLISHED_URL + '/latest.json').then(...) }, switched on by the remoteContent flag.
   ];
 
@@ -73,10 +73,11 @@ const Content = (() => {
 const Flags = (() => {
   let flags = {};
   async function load() {
-    try { flags = (await (await fetch('flags.json', { cache: 'no-cache' })).json()).flags || {}; } catch (e) { flags = {}; }
+    try { flags = (await (await fetch('flags.json', { cache: 'no-cache', signal: globalThis.AbortSignal?.timeout?.(4000) })).json()).flags || {}; } catch (e) { flags = {}; }
     const q = new URLSearchParams(location.search).get('flags');
     if (q) for (const f of q.split(',')) { const n = f.trim(); if (n) flags[n.replace(/^-/, '')] = !n.startsWith('-'); }
     return flags;
   }
-  return { load, on: name => !!flags[name], all: () => ({ ...flags }), _set: f => { flags = f; } };
+  let first;
+  return { initial: () => first ??= load(), load, on: name => !!flags[name], all: () => ({ ...flags }), _set: f => { flags = f; } };
 })();

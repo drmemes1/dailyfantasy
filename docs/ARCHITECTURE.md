@@ -37,7 +37,7 @@ flowchart TB
   BUS{{Typed event bus}}
   subgraph Providers["Providers (replaceable adapters)"]
     LOC[Location: BrowserGPS, RouteSimulator, VirtualExplorer, TeslaTelemetry later]
-    MAP[Map: OpenFreeMap tiles, MapLibre renderer, Canvas fallback]
+    MAP[Map: local atlas, MapLibre renderer, Canvas fallback]
     STO[Storage: IndexedDB, cloud sync later]
     SPE[Speech: loudness only now, on-device or consented server later]
     AI[AI content: offline studio now, Claude or OpenAI adapter later]
@@ -69,7 +69,7 @@ Rules of the structure:
 | Screens | React | For setup, garage, collection, family and studio screens. The car view (map, card, Juniper) stays plain DOM and canvas: see D1 |
 | State | Zustand | One store per area (session, profile, wallet). Engines own the logic; stores mirror state for screens |
 | Validation | Zod | **One schema source** for content, events, saved data and API payloads, shared by the game, the build tools, the studio and the server functions |
-| Map | MapLibre GL JS, pinned to the version in `vendor/` (5.24.1) until the diagnostics page proves another works in the Tesla | OpenFreeMap / OpenStreetMap data; attribution always visible |
+| Map | MapLibre GL JS, pinned to the version in `vendor/` (5.24.1) until the diagnostics page proves another works in the Tesla | Local OpenStreetMap atlas via OpenFreeMap with visible attribution |
 | Sprites | Canvas 2D and MapLibre symbol/sprite layers | Rides are already painted on canvas |
 | Geography | Turf.js modules (only the ones used) | Plus the existing tile decoder in `tiles.js` |
 | Spatial cells | Map tiles at zoom 14 as cells (`z14/x/y`), H3 later only if needed | See D5 |

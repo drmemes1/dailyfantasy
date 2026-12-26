@@ -71,12 +71,12 @@ export function tierOf(seen: Seen, riders: readonly { id: string }[], now: numbe
  * This trip's greeting, and `seen` with the trip counted: every rider in the car has a trip more and today's date; anyone
  * who hears the introduction or the how-to has it marked. Call once, at the start of the trip.
  */
-export function planWelcome(seen: Seen, riders: readonly { id: string; spoken?: boolean }[], lines: readonly WelcomeLine[], now: number, rand: () => number): Plan & { seen: Seen } {
+export function planWelcome(seen: Seen, riders: readonly { id: string; spoken?: boolean }[], lines: readonly WelcomeLine[], now: number, rand: () => number, quick=false): Plan & { seen: Seen } {
   const { tier, newcomers } = tierOf(seen, riders, now);
   const steps: Step[] = [];
   let s = seen;
   const line = (t: LineTier) => { const p = pickLine(s, lines, t, rand); s = p.seen; if (p.id) steps.push({ clip: p.id }); return p.id; };
-  if (tier === 'first') { line('first'); line('howto'); }
+  if (tier === 'first') { line('first'); if(!quick)line('howto'); }
   else if (tier === 'newcomer') {
     for (const id of newcomers) { const r = riders.find(x => x.id === id); if (r?.spoken) steps.push({ name: id }); }
     line('newcomer'); line('short');
@@ -99,7 +99,7 @@ export function planWelcome(seen: Seen, riders: readonly { id: string; spoken?: 
     const r = { ...(rs[id] ?? {}) };
     r.trips = (r.trips ?? 0) + 1; r.lastTrip = today;
     if (heardIntro && !r.intro) r.intro = now;
-    if (tier === 'first' && !r.howto) r.howto = now;
+    if (tier === 'first' && !quick && !r.howto) r.howto = now;
     rs[id] = r;
   }
   s = { riders: rs, family: { ...s.family, prev: s.family.cur ?? {}, cur: {} } };

@@ -12,9 +12,15 @@ export function flagsFrom(file: Record<string, unknown> | null, search: string):
   return flags;
 }
 
+// The game loads content.js first. Other entry points can use the engine on its own.
+declare const Flags: { initial(): Promise<Record<string, boolean>> } | undefined;
 export async function loadCloud(doc: Document = document, loc: Location = location): Promise<boolean> {
   let file: Record<string, unknown> | null = null;
-  try { file = (await (await fetch('flags.json', { cache: 'no-cache' })).json()).flags ?? null; } catch { file = null; }
+  try {
+    file = typeof Flags !== 'undefined' && Flags.initial
+      ? await Flags.initial()
+      : (await (await fetch('flags.json', { cache: 'no-cache' })).json()).flags ?? null;
+  } catch { file = null; }
   const flags = flagsFrom(file, loc.search);
   if (!CLOUD_FLAGS.some(f => flags[f])) return false;
   const s = doc.createElement('script');

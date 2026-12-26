@@ -1,6 +1,6 @@
 # The map
 
-`map.js` draws the storybook world around the car with MapLibre GL from OpenStreetMap tiles (via OpenFreeMap). Nobody
+`map.js` draws the storybook world around the car with MapLibre GL from the [regional atlas](TRIP_GPS.md) sourced from OpenFreeMap. Nobody
 touches it while the car moves. If a screen cannot draw it, the game carries on by voice.
 
 ## The sharper map (flag `map_style_v2`, off)
@@ -28,7 +28,7 @@ matches `docs/reference/sharper-map/` (the owner's drawings of the bridge by day
 | Sharpness | Drawn at the screen's pixel ratio, capped at 2 (the first map caps at 1.5). The small pictures are drawn on the device at twice the pixels. |
 | Slow screens | Below 30 frames a second for half a minute, it switches to the simple map (no tilt, no raised buildings, no trees, highlights or lamps). This uses the existing "Map detail" setting: Automatic does this, Full never does, Simple always is. |
 
-Nothing in the sharper map talks to a server. All of it is drawn from the tiles the game already fetches.
+Nothing in the sharper map talks to a server. All of it is drawn from the bundled regional data.
 
 ### Not done yet
 
